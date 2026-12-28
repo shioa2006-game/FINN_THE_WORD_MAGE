@@ -4,10 +4,13 @@
 
 [本編を遊ぶ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/) ・ [GitHub](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE) ・ [このフォルダで遊ぶ](index.html)
 
-第62作『塔は六つ、影は七つ』の第一章を移植しました。Beyond版では「言葉の魔法使いフィン」を作品名とし、主人公たちの表情、学院や町の風景、魔法の光と動きを新しく描いています。物語、魔法の法則、戦いの難しさ、音楽は原作のままです。
+[第62作『塔は六つ、影は七つ』](https://github.com/shioa2006-game/ONE_PROMPT_WORLDS/tree/eec174fc0e83122f3f2281a1d19984573c210627/game62)（game62）の第一章を移植しました。Beyond版では「言葉の魔法使いフィン」を作品名とし、主人公たちの表情、学院や町の風景、魔法の光と動きを新しく描いています。物語、魔法の法則、戦いの難しさ、音楽は原作のままです。
 
 - 原作・ゲームデザイン・物語　Claude Opus 5.6
 - Beyond版移植・ビジュアル強化　GPT-6.3 Astra
+- 環境オブジェクト研究　Claude Opus 5.6
+
+シリーズ名と本編バージョンを保ち、長編化に向けて専用リポジトリに移りました。第一章は最後まで遊べます。下記の研究室で試作中の人物や背景部品は、本編とは別に公開しています。
 
 ## どんなゲーム？
 
@@ -24,6 +27,14 @@
 
 `index.html` をブラウザで開くだけで遊べます（インストール・通信は不要）。
 公開時は GitHub Pages の静的ファイルとして、そのまま動きます。
+
+研究室を含めて手元で確認する場合は、リポジトリ直下で次を実行します。ビルドは不要です。
+
+```powershell
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+[本編](http://127.0.0.1:8000/) または [描画方式の比較室](http://127.0.0.1:8000/lab/object-render-bench/) を開きます。各デモのパスは `lab/研究室名/` です。比較室で画像の画素を検査する場合は HTTP で開いてください。終了は Ctrl+C です。
 
 ## 操作
 
@@ -51,7 +62,9 @@
 ## 保存
 
 進みぐあいは自動でブラウザに保存されます。扉の画面の「つづきから」で再開できます。
-記録は `opw.beyond9.finn.v1`、設定は `opw.beyond9.finn.opt` に保存します。原作の記録は読み込みません。ブラウザや公開先を変えたとき、ローカルファイルと公開ページを行き来したときは、記録が別になります。保存を許可していない環境では再開できないことがあります。
+記録は `opw.beyond9.finn.v1`、設定は `opw.beyond9.finn.opt` に保存します。原作 game62 の記録は読み込みません。保存を許可していない環境では再開できないことがあります。
+
+**旧 Beyond9 と新しい公開ページは同じ保存先を使います。** 同じブラウザの同じプロファイルで新ページを開き、タイトルの「つづきから」を選んでください。両方のタブで同時に遊んだり「はじめから」で記録を消したりすると、もう一方にも影響します。別の端末・プロファイルやローカル起動の記録は自動で同期されません。
 
 ## 対応環境
 
@@ -67,8 +80,35 @@
 | [CHANGELOG.md](CHANGELOG.md) | 更新履歴 |
 | [ART_DIRECTION.md](ART_DIRECTION.md) | 描画と拡張の手引き（ネタバレあり） |
 | [VISUAL_COMPARISON.md](VISUAL_COMPARISON.md) | 新旧の画面。物語後半は別フォルダ |
-| `GAME_DESIGN.md` | 設計資料（**ネタバレあり**） |
-| `FUTURE_PLAN.md` | 長編としての構想（**核心のネタバレあり**） |
-| `VERIFICATION.md` | 検証の記録（ネタバレあり） |
+| [GAME_DESIGN.md](GAME_DESIGN.md) | 設計資料（**ネタバレあり**） |
+| [FUTURE_PLAN.md](FUTURE_PLAN.md) | 長編としての構想（**核心のネタバレあり**） |
+| [VERIFICATION.md](VERIFICATION.md) | 本編移植時の検証と再実行手順（ネタバレあり） |
 | `NETABARE.md` | 攻略・隠し要素（**ネタバレ**） |
 | `tools/` | 検証用のスクリプト |
+| [docs/](docs/) | 本編の比較画像。後半は spoilers に分離 |
+| [lab/](lab/) | 個別に起動する研究室。共通の描画コードを相対参照 |
+| [AGENTS.md](AGENTS.md) | 開発と検証の共通手順。Claude 用の入口は [CLAUDE.md](CLAUDE.md) |
+
+## 技術検証デモ
+
+左列は公開デモです。研究室の案内から比較画像、技術資料、撮影手順を参照できます。第一章の後半を含む資料があります。
+
+| 公開デモ | 試作内容と案内 | 設計・制作資料 | 検証記録 |
+|---|---|---|---|
+| [人物画](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art/) | [Phase 1　原画とコード描画の比較](lab/character-art/README.md) | [技術設計](lab/character-art/TECHNICAL_DESIGN.md) | [操作・計測](lab/character-art/VERIFICATION.md) |
+| [主人公3人](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/) | [2・2.1　造形とポーズ](lab/character-art-phase2/README.md) | [人物画ガイド](lab/character-art-phase2/CHARACTER_ART_GUIDE.md) | [検証](lab/character-art-phase2/VERIFICATION.md) |
+| [新しい人物](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2-5/) | [2.5・2.6　自律制作、表情と固有動作](lab/character-art-phase2-5/README.md) | [人物設計](lab/character-art-phase2-5/CHARACTER_DESIGN.md) | [検証](lab/character-art-phase2-5/VERIFICATION.md) |
+| [人物図録](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2-7/) | [2.7〜2.7.2　第一章の20人と候補3人、手と道具](lab/character-art-phase2-7/README.md) | [人物設計](lab/character-art-phase2-7/CHARACTER_DESIGN.md) | [検証](lab/character-art-phase2-7/VERIFICATION.md) |
+| [魔物と動物](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/) | [2.8・2.9　特殊キャラクターを含む図鑑](lab/creature-art-phase2-8/README.md) | [種別設計](lab/creature-art-phase2-8/CREATURE_DESIGN.md) | [検証](lab/creature-art-phase2-8/VERIFICATION.md) |
+| [動作ギャラリー](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-motion-phase2-10/) | [2.10　動作基盤と代表9体](lab/character-motion-phase2-10/README.md) | [動作設計](lab/character-motion-phase2-10/MOTION_DESIGN.md) | [検証](lab/character-motion-phase2-10/VERIFICATION.md) |
+| [環境オブジェクト](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/object-art/) | [3.0-A・B　調査と自然物5点の試作](lab/object-art/README.md) | [調査](lab/object-art/ENVIRONMENT_ART_RESEARCH.md)・[技術設計](lab/object-art/TECHNICAL_DESIGN.md) | [検証](lab/object-art/VERIFICATION.md) |
+| [描画方式の比較室](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/object-render-bench/) | [3.0-C　描画方式の比較](lab/object-render-bench/README.md) | [量産と背景制作](lab/object-render-bench/PRODUCTION_GUIDE.md) | [検証](lab/object-render-bench/VERIFICATION.md)・[性能](lab/object-render-bench/PERFORMANCE.md) |
+
+## 今後の制作候補
+
+第一章の量産では、コードから描いて場面単位でキャッシュする方式を基本とし、生成に時間のかかる背景層だけを事前画像化する方針が決まっています。量産と本編統合はこれからです。
+
+- 背景デザインと、背景・人物・オブジェクトを一緒に置いたときの見え方を検証する
+- 環境オブジェクトや動作の制作、魔法演出や UI の改善を進める
+- 本編統合に必要な構造を検討し、PC や iPad 実機で性能を確かめる
+- 第一章のビジュアル刷新を本編に反映し、第二章以降の制作を検討する
