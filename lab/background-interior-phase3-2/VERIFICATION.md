@@ -43,6 +43,14 @@ python -B tools/check.py --url https://shioa2006-game.github.io/FINN_THE_WORD_MA
 - 撮影は各室10点と三景の一覧を再生成する。画布を直接読み出し、Pillow は縮小、並置と WebP 圧縮に使う。初稿は一時保存した制作時の記録なので、通常の撮影では改善図に上書きしない。手元に初稿2点がある場合のみ `--drafts` を使う。公開図版は合計22点、6,032,588バイト。動画・連続フレーム・一時PNGは含めない。
 - 計測は単独で実行する。16条件各120枚と、図書館の会話・物語を各3回の追試。B′ と中庭の比較、保持量、初演と反復の違いは [性能記録](PERFORMANCE.md) に分けた。実際の Pages の初回配信速度は測定対象外。
 
+## GitHub Pages での確認
+
+2026年12月28日、[初版 27ace5a](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE/commit/27ace5a83ca829656774ac6625c0d1b77b71db2a) の [Pages のビルドと公開](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE/actions/runs/52310592685) 成功後、公開先で再検査した。
+
+- Edge で `check.py --url` が正常終了。初期応答74件、script 要素69個。両室 A〜I、中庭 A・C・D・H、対象選択、画布のタッチ操作による魔法、共有URLからの復帰、巻き戻し、PNG ダウンロードを確認。通信エラーとページ例外なし。テスト中の Storage 操作なし。
+- 別の専用ブラウザーで [教室](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/background-interior-phase3-2/?room=class&mode=D) と [図書館](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/background-interior-phase3-2/?room=library&mode=D) の探索、両室の会話停止位置、両室の物語再生、[図書館の14.73秒](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/background-interior-phase3-2/?room=library&mode=I&t=14.73&play=0) の計7 URLを開いた。時刻、停止・再生状態、部屋、展示が指定と一致。
+- 研究室直下の HTML・CSS・JS 計9点と、WebP 22点を公開URLから読み直した。全31件が HTTP 200。合計6,152,293バイトがローカルファイルと一致した。この合計に文書、計測データ、検証ツール、他の研究室から参照するファイルは含めない。
+
 ## 未確認のことと評価の依頼
 
 | 評価者 | 状況と確認したい点 |
