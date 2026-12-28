@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- いちばん小さい組み込み例。本編の core.js と pen.js のあとに、一式を1つ読むだけ。使い方の全体は ../INTEGRATION_GUIDE.md -->
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>第一章の環境オブジェクト　組み込み例</title>
+<style>body{margin:0;background:#f7f1e2;color:#3a3450;font:16px/1.8 "Yu Gothic UI",Meiryo,sans-serif}canvas{display:block;width:100%;max-width:1200px;margin:auto}p{max-width:1100px;margin:12px auto;padding:0 20px}</style>
+<canvas width="1200" height="420"></canvas>
+<p>五つの物を、本編と同じ状態の旗（<code>e.s</code>）から描いています。左から、かわいたヒマワリ、水をすって咲いたヒマワリ、割れたまま凍ったじょうろ、灯った松明、ふくらんだ生地。</p>
+<script src="../../../js/core.js"></script><script src="../../../js/pen.js"></script><script src="objects.js"></script>
+<script>
+  const A = ObjectArt, c = document.querySelector('canvas').getContext('2d'), BODY = 265; // BODY … 画面のなかでの、フィンの背丈
+  // e は本編の個体と同じ形。s … 状態の旗、size と size0 … 大きさの段、lost … 失った言葉、open … 開いているか
+  const list = [{ kind: 'sunflower', x: 130, s: {} }, { kind: 'sunflower', x: 370, s: { wet: 1, plant: 1, flower: 1 }, size: 2 }, { kind: 'can', x: 620, s: { hurt: 1, ice: 1, wet: 1 } }, { kind: 'torch', x: 830, y: 240, s: { fire: 1 } }, { kind: 'dough', x: 1040, s: {}, size: 2 }];
+  A.bank.enter('組み込み例'); // 場面に入ったとき1回
+  function frame(ms) {
+    A.bank.tick(); c.clearRect(0, 0, 1200, 420); // 1コマに1回
+    for (const e of list) {
+      const grown = (e.size || 1) - 1, r = A.resolve(e.kind, e.s, { pale: false, open: false, grown, size: e.size || 1 }), o = { state: r.state, up: r.up, role: 'target', lod: 2, mag: 1.46 ** grown }, k = A.scaleOf(e.kind, BODY) * 1.46 ** grown;
+      c.save(); c.translate(e.x, e.y || 380); c.scale(k, k); A.paint(c, e.kind, 1, o); A.live(c, e.kind, 1, { ...o, t: ms / 1000 }); A.glow(c, e.kind, 1, o); c.restore();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script></html>

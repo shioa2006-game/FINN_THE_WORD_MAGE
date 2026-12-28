@@ -52,7 +52,7 @@
     const q = clean(o), P = 3, { T, G, b, w, h, cv, c, fit, ink, opt } = surface(kind, seed, q, scale, P), inner = T.clear ? T.clear(G, opt) : []; if (inner.length > 2) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, w, h); fit(); c.beginPath(); inner.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.fill(); const g = c.getImageData(0, 0, w, h).data; for (let i = 0; i < w * h; i++) if (g[i * 4 + 3] > 128) ink[i] = glass ? 1 : 0; } cv.width = 0;
     return { x: b.x0 - P, y: b.y0 - P, w, h, scale, alpha: ink.map(v => v * 255) };
   };
-  A.reach.clear = () => made.clear(); A.reach.key = (kind, seed, o) => keyOf(kind, seed, clean(o)); Object.defineProperty(A.reach, 'size', { get: () => made.size });
+  A.reach.HIT = HIT; A.reach.clear = () => made.clear(); A.reach.key = (kind, seed, o) => keyOf(kind, seed, clean(o)); Object.defineProperty(A.reach, 'size', { get: () => made.size });
   A.reach.bytes = () => [...made.values()].reduce((n, q) => n + 4 * (q.outline.length + q.simple.length + q.clear.length + q.holes.reduce((m, k) => m + k.length, 0) + q.parts.reduce((m, k) => m + k.length, 0)), 0); // 1点を整数2つ(4バイト)で持つとき
 
   const within = (q, x, y) => { let on = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) if ((q[i][1] > y) !== (q[j][1] > y) && x < (q[j][0] - q[i][0]) * (y - q[i][1]) / (q[j][1] - q[i][1]) + q[i][0]) on = !on; return on; };
