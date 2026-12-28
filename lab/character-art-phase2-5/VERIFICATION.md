@@ -25,19 +25,21 @@ Windows、Edge 159.0.4402.78 ヘッドレス、Python 3.12.1、Playwright 1.55.0
 
 ## 再実行
 
-Python Playwright と Edge を利用。次はリポジトリ直下の PowerShell 用。作業領域を別に用意し、検証用メディアの再出力で保存済みの記録を上書きしない。公開先には `check.py` と `check26.py` に `--url https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2-5/` を付ける。
+Python Playwright と Edge を利用。次はリポジトリ直下の PowerShell 用。作業領域を別に用意し、検証用メディアの再出力で保存済みの記録を上書きしない。公開先には `check.py` と `check26.py` に `--url https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2-5/` を付ける。
 
 ```powershell
-$lab = 'beyond9/lab/character-art-phase2-5'
+$lab = 'lab/character-art-phase2-5'
+# 旧版比較のみ。履歴を保持している旧リポジトリのルートを指定する。
+$opw = 'C:\DevelopmentEnvironment\ONE_PROMPT_WORLDS'
 $work = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
 New-Item -ItemType Directory -Path $work
-git archive --format=zip --output="$work/base.zip" d777651 beyond9/js beyond9/lab/character-art beyond9/lab/character-art-phase2 $lab
+git -C $opw archive --format=zip --output="$work/base.zip" d777651:beyond9 js lab/character-art lab/character-art-phase2 $lab
 Expand-Archive -LiteralPath "$work/base.zip" -DestinationPath "$work/base"
 $old = "$work/base/$lab"
 python -B "$lab/tools/check.py"
 python -B "$lab/tools/check26.py"
-python -B beyond9/lab/character-art-phase2/tools/check.py
-python -B beyond9/lab/character-art-phase2/tools/pose_check.py
+python -B lab/character-art-phase2/tools/check.py
+python -B lab/character-art-phase2/tools/pose_check.py
 python -B "$lab/tools/capture26.py" --base $old --legacy
 python -B "$lab/tools/capture26.py" --base $old --out "$work/shots" --review --video
 python -B "$lab/tools/bench.py" --source $old --poses --out "$work/before.json"
@@ -93,7 +95,7 @@ Python と Playwright、Edge を利用できる環境で、このディレクト
 
 ```powershell
 python -X utf8 -B tools/check.py
-python -X utf8 -B tools/check.py --url https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2-5/
+python -X utf8 -B tools/check.py --url https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2-5/
 python -X utf8 -B tools/capture.py
 python -X utf8 -B tools/bench.py --quick --out quick.json
 python -X utf8 -B tools/bench.py

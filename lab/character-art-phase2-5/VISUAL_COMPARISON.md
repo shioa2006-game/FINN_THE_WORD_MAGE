@@ -1,6 +1,6 @@
 # Phase 2.6　同じ瞬間のしぐさを比べる
 
-[公開デモ](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2-5/)　・　[指摘別の変更と残課題](PHASE_2_6_CHANGELOG.md)　・　[再撮影用コード](tools/capture26.py)
+[公開デモ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2-5/)　・　[指摘別の変更と残課題](PHASE_2_6_CHANGELOG.md)　・　[再撮影用コード](tools/capture26.py)
 
 修正前は d777651、修正後はこの版。両方のデモを Edge の別フレームで実行し、同じ時刻の Canvas を並べた。**紫の帯が修正前、青緑の帯が修正後。** 組み合わせごとに倍率、目の基準位置、画角、装備、背景、正面・反転なしの条件を統一した。人物比較は High で自動の表情、探索は Standard。動画は1周約4秒の無音 WebM で左が修正前。動画と図版は閲覧専用で、デモはこれらを読み込まない。
 
@@ -18,25 +18,25 @@
 
 [フィンたち三人との集合](docs/phase26/friends.jpg)　・　[ロッタとの会話4/5](docs/phase26/talk-3.jpg)
 
-## P25-003　水面を追う　[動画](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2-5/docs/phase26/mirea.webm)
+## P25-003　水面を追う　[動画](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2-5/docs/phase26/mirea.webm)
 
 ![瓶を持つミレアの時間変化](docs/phase26/mirea.jpg)
 
 目を瓶へ、少し遅れて顔を傾ける。読み終えたら手が下がる前に相手を見る。目盛りだけに注目すると小さいので、顎と右肩の間隔の変化も見てほしい。
 
-## P25-001　額から指を離す　[動画](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2-5/docs/phase26/axel.webm)
+## P25-001　額から指を離す　[動画](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2-5/docs/phase26/axel.webm)
 
 ![額から離れたあとに一房が戻る](docs/phase26/axel.jpg)
 
 1秒で触れ、1.74秒で額が見え、2.30秒で手を離している。最後に得意げな笑みが残る。[会話1/5](docs/phase26/talk-0.jpg)では、片手を上げた瞬間だけよりも一連の動きの方がよく伝わる。
 
-## P25-002　講義の途中で一口　[動画](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2-5/docs/phase26/morten.webm)
+## P25-002　講義の途中で一口　[動画](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2-5/docs/phase26/morten.webm)
 
 ![モルテンのパン、頬と人差し指](docs/phase26/morten.jpg)
 
 パンが離れた後の欠けと頬で一口を示す。[会話5/5](docs/phase26/talk-1.jpg)は短い台詞なので、口髭の動きを見るには低速が向く。
 
-## P25-005　糸と爪の重なり　[動画](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2-5/docs/phase26/tera.webm)
+## P25-005　糸と爪の重なり　[動画](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2-5/docs/phase26/tera.webm)
 
 ![親指の奥で糸を受ける](docs/phase26/tera.jpg)
 
@@ -44,7 +44,7 @@
 
 ## P25-007　余韻の長さを比べる
 
-[六人を同時に開く](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2-5/?issue=P25-007)。上段では3.30秒から3.40秒に表情が戻る。下段では腕を戻しながら、瞼、眉、頬、口が違う速さで緩む。ミレアは途中で瞬きする。
+[六人を同時に開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2-5/?issue=P25-007)。上段では3.30秒から3.40秒に表情が戻る。下段では腕を戻しながら、瞼、眉、頬、口が違う速さで緩む。ミレアは途中で瞬きする。
 
 ### アクセル
 
@@ -74,7 +74,7 @@
 
 ![左7.99秒・右8.00秒。下段ではアクセルが話し続ける](docs/phase26/duel.jpg)
 
-[終端を開く](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2-5/?issue=P25-008)。停止時の右列で二人の姿勢と話者を確認できる。再生を押すと次の周回へ移る。
+[終端を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2-5/?issue=P25-008)。停止時の右列で二人の姿勢と話者を確認できる。再生を押すと次の周回へ移る。
 
 ## 九人と探索
 
@@ -88,7 +88,7 @@
 
 # 旧記録　学院と町の九人　比較図版
 
-[動かして比べる](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2-5/)　・　[人物の設定と意図](CHARACTER_DESIGN.md)　・　[撮影手順](tools/capture.py)
+[動かして比べる](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2-5/)　・　[人物の設定と意図](CHARACTER_DESIGN.md)　・　[撮影手順](tools/capture.py)
 
 すべて実際のデモを Edge で表示した画面。撮影時は同じ描画関数に時刻と選択状態を渡し、基本は操作欄を隠した。個別原画・描き足し・仕上げ用の別モデルは使っていない。画像を開くと原寸を確認できる。以下は制作側の所見。
 

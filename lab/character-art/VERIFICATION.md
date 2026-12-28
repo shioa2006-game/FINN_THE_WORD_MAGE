@@ -76,7 +76,7 @@ python -B tools/check.py
 python -B tools/capture.py
 python -B tools/bench.py --frames 72
 python -B tools/live.py
-python -B tools/check.py --url https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art/
+python -B tools/check.py --url https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art/
 ```
 
 初稿比較だけは当時のブラウザ出力3枚を `--draft` で与えて作成した記録で、通常の再撮影で更新されない。初稿の単体ファイルは配布物に含めていない。

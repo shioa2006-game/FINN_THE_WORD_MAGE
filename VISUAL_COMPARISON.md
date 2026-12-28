@@ -68,4 +68,4 @@ Edge で各版の index.html を開いた。各片は1280×720、同じ進行記
 
 ## 再撮影
 
-[検証手順](VERIFICATION.md) の main と free を順に実行し、`python -B tools/capture.py 作業先 ../game62` を使う。作業先には空の一時フォルダを指定する。元画像はその下の base と new に分け、成果物は [比較画像](docs/visual-comparison/) とその中の spoilers に出力する。01からギャラリーの大小2枚も作る。特定場面だけの更新は `--only 3 6 24` のように番号を渡す。原作を必要とするのは比較の再撮影時だけ。
+[検証手順](VERIFICATION.md) の main と free を順に実行し、`python -B tools/capture.py 作業先 原作game62のパス` を使う。作業先には空の一時フォルダを指定する。元画像はその下の base と new に分け、成果物は [比較画像](docs/visual-comparison/) とその中の spoilers に出力する。01からギャラリー用の大小2枚も作業先の thumbs に作る。特定場面だけの更新は `--only 3 6 24` のように番号を渡す。原作を必要とするのは比較の再撮影時だけ。

@@ -2,7 +2,7 @@
 
 ONE PROMPT WORLDS Beyond9　Phase 2.8・2.9　／　第一章「塔は六つ、影は七つ」
 
-[図鑑を開く](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/)　・　[本編](../../)　・　[人物図録](../character-art-phase2-7/)
+[図鑑を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/)　・　[本編](../../)　・　[人物図録](../character-art-phase2-7/)
 
 物語に登場する生き物と魔法の宿る道具を、通常の姿から見直すための独立した研究室。戦闘12種、動物6種、特殊5種、特別展示1種の計24種と、代表的な静止差分を収録しています。**全種一覧と以下の資料には、第一章終盤の姿や状態が含まれます。**
 
@@ -19,7 +19,7 @@ ONE PROMPT WORLDS Beyond9　Phase 2.8・2.9　／　第一章「塔は六つ、�
 
 ## レビューの入口
 
-[ミケと石像](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?group=stone)　・　[六株](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?group=six)　・　[紙魚の比較](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?group=kin)　・　[特別展示](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=libra)　・　[名のない間](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?mode=stage&place=ruin2)
+[ミケと石像](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?group=stone)　・　[六株](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?group=six)　・　[紙魚の比較](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?group=kin)　・　[特別展示](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=libra)　・　[名のない間](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?mode=stage&place=ruin2)
 
 | 資料 | 内容 |
 |---|---|

@@ -2,7 +2,7 @@
 
 ONE PROMPT WORLDS Beyond9　キャラクター描画技術検証 Phase 1
 
-[比較デモを開く](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art/)　·　[比較画像](VISUAL_COMPARISON.md)　·　[技術設計](TECHNICAL_DESIGN.md)　·　[検証記録](VERIFICATION.md)　·　[評価](EVALUATION.md)
+[比較デモを開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art/)　·　[比較画像](VISUAL_COMPARISON.md)　·　[技術設計](TECHNICAL_DESIGN.md)　·　[検証記録](VERIFICATION.md)　·　[評価](EVALUATION.md)
 
 ![三人の見習い魔法使いの比較デモ](docs/gallery.jpg)
 

@@ -1,5 +1,6 @@
 """Phase 2.7.1。実際の図録と Git 上の修正前を同じ Edge で描き、画素・時間・図版を比較する。"""
 import argparse
+import os
 import base64
 import statistics
 import subprocess
@@ -26,7 +27,7 @@ def serve(route, *, base=BASE, current=PHASE_271):
     raw = f.read_bytes()
     revision = base if version == 'old' else current
     if revision and f.parent == ROOT:
-        raw = subprocess.check_output(['git', 'show', f'{revision}:beyond9/{rel}'], cwd=ROOT)
+        raw = subprocess.check_output(['git', 'show', f'{revision}:beyond9/{rel}'], cwd=os.environ['OPW_REPO'])
     route.fulfill(body=raw, content_type=TYPES[f.suffix] + '; charset=utf-8')
 
 
@@ -215,6 +216,8 @@ def run(*, source=serve, versions=('2.7', '2.7.1'), verify=audit, timing=bench, 
     parser = argparse.ArgumentParser()
     parser.add_argument('--capture', action='store_true')
     args = parser.parse_args()
+    if not os.environ.get('OPW_REPO') or not Path(os.environ['OPW_REPO']).is_dir():
+        parser.error('旧版の比較には環境変数 OPW_REPO に ONE_PROMPT_WORLDS のローカルルートを指定してください。')
     with sync_playwright() as p:
         browser = p.chromium.launch(channel='msedge')
         print('Edge', browser.version)

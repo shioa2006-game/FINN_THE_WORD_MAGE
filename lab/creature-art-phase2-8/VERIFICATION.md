@@ -56,7 +56,7 @@
 python -B tools/check.py
 python -B tools/capture.py
 python -B tools/bench.py
-python -B tools/check.py --url https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/
+python -B tools/check.py --url https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/
 ```
 
 `capture.py` は実際の描画関数を通して98図を更新。`bench.py` は集計JSONを上書きする。公開先の検査は表示と操作に加えて図版4点を直接取得する。本編名簿は手元のチェックアウトを使用する。

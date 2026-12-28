@@ -1,6 +1,6 @@
 # 人物画の比較記録　Phase 1
 
-[デモ](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art/)　·　[原画ファイル](reference.png)　·　[計測と再撮影](VERIFICATION.md)　·　[採用案](EVALUATION.md)
+[デモ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art/)　·　[原画ファイル](reference.png)　·　[計測と再撮影](VERIFICATION.md)　·　[採用案](EVALUATION.md)
 
 Edge で実際に描画した画面を撮影した。立ち絵はフィン、ロッタ、ニルスの順。絵の比較は操作欄を隠し、舞台の比較では同じ場面の各版を縦に並べた。JPEG の圧縮で髪や紙目の細部が変わるため、拡大や透過の確認にはデモの PNG 保存も使える。以下は制作者による目視所見。
 

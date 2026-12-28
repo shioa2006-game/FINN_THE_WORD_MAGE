@@ -1,6 +1,6 @@
 # Phase 2.1　ポーズの修正前後
 
-[比較デモ](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/) ・ [原因と変更箇所](POSE_FIX_REPORT.md) ・ [再検証](VERIFICATION.md)
+[比較デモ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/) ・ [原因と変更箇所](POSE_FIX_REPORT.md) ・ [再検証](VERIFICATION.md)
 
 二段の連続画像は**上が修正前、下が修正後**。同じ列は同じ時刻、画角、倍率。右へ時間が進む。装備と反転を比べる三段・四段の画像だけは全段が修正後。
 
@@ -12,12 +12,12 @@
 
 | 指摘 | 動作 | 秒 | 修正前 | 修正後 | 同期比較 |
 |---|---|---:|---|---|---|
-| 001 | 11 腰に手 | 2.00 | [旧画面](docs/pose21/original-1.jpg) | [新画面](docs/pose21/current-1.jpg) | [再生](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/?pose=001)・[比較画面](docs/pose21/ui-001.jpg) |
-| 002 | 12 読む | 1.40 | [旧画面](docs/pose21/original-2.jpg) | [新画面](docs/pose21/current-2.jpg) | [再生](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/?pose=002)・[比較画面](docs/pose21/ui-002.jpg) |
-| 003 | 13 担ぐ | 2.00 | [旧画面](docs/pose21/original-3.jpg) | [新画面](docs/pose21/current-3.jpg) | [再生](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/?pose=003)・[比較画面](docs/pose21/ui-003.jpg) |
-| 004 | 09 歩く | 0.25 | [旧画面](docs/pose21/original-4.jpg) | [新画面](docs/pose21/current-4.jpg) | [再生](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/?pose=004)・[比較画面](docs/pose21/ui-004.jpg) |
-| 005 | 07 うつむく | 3.50 | [旧画面](docs/pose21/original-5.jpg) | [新画面](docs/pose21/current-5.jpg) | [再生](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/?pose=005)・[比較画面](docs/pose21/ui-005.jpg) |
-| 005 | 07 うつむく | 3.60 | [旧画面](docs/pose21/original-6.jpg) | [新画面](docs/pose21/current-6.jpg) | [再生後に時刻指定](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/?pose=005)・[比較画面](docs/pose21/ui-005.jpg) |
+| 001 | 11 腰に手 | 2.00 | [旧画面](docs/pose21/original-1.jpg) | [新画面](docs/pose21/current-1.jpg) | [再生](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/?pose=001)・[比較画面](docs/pose21/ui-001.jpg) |
+| 002 | 12 読む | 1.40 | [旧画面](docs/pose21/original-2.jpg) | [新画面](docs/pose21/current-2.jpg) | [再生](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/?pose=002)・[比較画面](docs/pose21/ui-002.jpg) |
+| 003 | 13 担ぐ | 2.00 | [旧画面](docs/pose21/original-3.jpg) | [新画面](docs/pose21/current-3.jpg) | [再生](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/?pose=003)・[比較画面](docs/pose21/ui-003.jpg) |
+| 004 | 09 歩く | 0.25 | [旧画面](docs/pose21/original-4.jpg) | [新画面](docs/pose21/current-4.jpg) | [再生](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/?pose=004)・[比較画面](docs/pose21/ui-004.jpg) |
+| 005 | 07 うつむく | 3.50 | [旧画面](docs/pose21/original-5.jpg) | [新画面](docs/pose21/current-5.jpg) | [再生](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/?pose=005)・[比較画面](docs/pose21/ui-005.jpg) |
+| 005 | 07 うつむく | 3.60 | [旧画面](docs/pose21/original-6.jpg) | [新画面](docs/pose21/current-6.jpg) | [再生後に時刻指定](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/?pose=005)・[比較画面](docs/pose21/ui-005.jpg) |
 
 ## 回帰確認　三人の15動作
 

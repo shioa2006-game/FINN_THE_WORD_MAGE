@@ -1,6 +1,6 @@
 # 制服の三人　原画から舞台まで
 
-[ブラウザで比較する](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/)　·　[技術設計](TECHNICAL_DESIGN.md)　·　[採用についての考察](EVALUATION.md)
+[ブラウザで比較する](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/)　·　[技術設計](TECHNICAL_DESIGN.md)　·　[採用についての考察](EVALUATION.md)
 
 ここで比べる原画は依頼者提供の[統一制服版](reference.png)。フィン、ロッタ、ニルスの順。各図は Edge で研究室を描画し、[撮影スクリプト](tools/capture.py)で保存した。組写真は同じページの Canvas を各条件で描き、ブラウザ内で並べて撮影した。画像はクリックで拡大できる。所見は制作側の目視による。
 

@@ -175,7 +175,8 @@ def compare(work,only):
         pair.paste(imgs[0]); pair.paste(imgs[1],(0,720) if portrait else (1280,0))
         pair.save(out/(name+'.webp'),quality=90,method=5)
         if n==1:
-            dest=ROOT.parent/'assets'/'thumbs'
+            dest=work/'thumbs'
+            dest.mkdir(exist_ok=True)
             imgs[1].save(dest/'beyond9.webp',quality=92,method=5)
             imgs[1].resize((640,360),Image.Resampling.LANCZOS).save(dest/'beyond9-640.webp',quality=92,method=5)
 

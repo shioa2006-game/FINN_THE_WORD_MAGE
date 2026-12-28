@@ -50,13 +50,14 @@ Windows 11、Python 3.12.1、Playwright 1.55.0、Edge 159.0.4402.78 ヘッドレ
 
 ### 追試方法
 
-Git 履歴を含む作業ツリーに Python、Playwright、Edge を用意し、図録ディレクトリで実行する。旧版の読み取りに `git show` を使用し、作業中のファイルやブランチを切り替えない。
+Python、Playwright、Edge を用意し、図録ディレクトリで実行する。`grip.py` と `refinement.py` の旧版比較だけは旧リポジトリの履歴が必要。以下はその保存先の例。旧版の読み取りに `git show` を使用し、作業中のファイルやブランチを切り替えない。
 
 ```powershell
 python -B tools/check.py
+$env:OPW_REPO = 'C:\DevelopmentEnvironment\ONE_PROMPT_WORLDS'
 python -B tools/grip.py
 python -B tools/refinement.py
-python -B tools/check.py --url https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2-7/
+python -B tools/check.py --url https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2-7/
 ```
 
 図版を再作成する場合のみ `python -B tools/grip.py --capture` を使う。出力先は `docs/grip272/`。前回の `docs/refinement/` と分けている。
@@ -110,7 +111,7 @@ python -B tools/check.py --url https://shioa2006-game.github.io/ONE_PROMPT_WORLD
 
 ### 追試
 
-このフォルダで、基準コミットを含む Git 履歴と上記の環境を使用する。通常の差分検査は図版を書き換えない。保存まで行う場合だけ `python -B tools/refinement.py --capture` を使う。従来の `capture.py` は公開当初の画像を上書きするので過去の記録と分ける。
+このフォルダで、上記と同じく `OPW_REPO` に基準コミットを含む旧リポジトリのルートを指定する。通常の差分検査は図版を書き換えない。保存まで行う場合だけ `python -B tools/refinement.py --capture` を使う。従来の `capture.py` は公開当初の画像を上書きするので過去の記録と分ける。
 
 ```powershell
 python -B tools/check.py
@@ -118,7 +119,7 @@ python -B tools/refinement.py
 python -B ../character-art-phase2/tools/pose_check.py
 python -B ../character-art-phase2-5/tools/check26.py
 python -B ../creature-art-phase2-8/tools/check.py
-python -B tools/check.py --url https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2-7/
+python -B tools/check.py --url https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2-7/
 ```
 
 ---
@@ -172,7 +173,7 @@ Python、Playwright と Edge がある環境でこのディレクトリから実
 
 ```powershell
 python -B tools/check.py
-python -B tools/check.py --url https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2-7/
+python -B tools/check.py --url https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2-7/
 python -B tools/capture.py
 ```
 

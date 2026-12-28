@@ -97,14 +97,14 @@ alt と free では、不在の相手、残った語がノンだけのとき、�
 
 ## 再現コマンド
 
-beyond9 を作業ディレクトリとする。テストには Node、Python、Playwright、Edge、Pillow を使う。テスト用の進行 JSON は OS の一時領域の beyond9_ck に出力する。各スクリプトは独立したブラウザで動作し、普段使いのセーブを参照しない。play.py は最後の段 zz と「誤り 0」、ほかの手順も失敗行と到達点を確認する。
+独立リポジトリのルートを作業ディレクトリとする。テストには Node、Python、Playwright、Edge、Pillow を使う。テスト用の進行 JSON は OS の一時領域の beyond9_ck に出力する。各スクリプトは独立したブラウザで動作し、普段使いのセーブを参照しない。play.py は最後の段 zz と「誤り 0」、ほかの手順も失敗行と到達点を確認する。
 
 ```powershell
 node tools/rules_test.cjs
 node tools/script_check.cjs
 node tools/sim.cjs
 node tools/calm_ways.cjs
-python -B tools/opening.py ../game62
+python -B tools/opening.py
 python -B tools/play.py main - 50 - reload
 python -B tools/play.py alt - 50
 python -B tools/play.py main - 60
@@ -116,16 +116,16 @@ python -B tools/ways.py r2 river two
 python -B tools/ways.py i3 door two
 python -B tools/tour.py
 python -B tools/tour.py --size 844x390 --laps 1
-python -B tools/bench.py ../game62 --width 1280 1920 2560
+python -B tools/bench.py --width 1280 1920 2560
 $work = Join-Path ([IO.Path]::GetTempPath()) 'beyond9-check'
 New-Item -ItemType Directory -Force -Path $work
 python -B tools/shot.py $work 1280x720 shottitle
 python -B tools/view.py $work 1280x720 main_k1 main_f2
 python -B tools/viewport.py $work
-python -B tools/capture.py $work ../game62
+python -B tools/capture.py $work --side new
 ```
 
-最後の capture.py は比較画像とギャラリーのサムネイルを更新する。原作フォルダ指定は検証時の比較用。単体で検証する場合は opening.py、bench.py の原作引数を省き、撮影は `--side new` を使う。
+上記は本作単体の手順。原作比較時のみ、opening.py・bench.py に原作 game62 のパスを位置引数で渡し、capture.py は [再撮影](VISUAL_COMPARISON.md#再撮影) の手順を使う。比較画像を更新する場合もサムネイルは作業先の thumbs 内に保存する。
 
 ## 未確認事項
 

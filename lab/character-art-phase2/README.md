@@ -2,11 +2,11 @@
 
 『言葉の魔法使いフィン』　ONE PROMPT WORLDS Beyond9
 
-[公開デモ](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/)　·　[比較画像](VISUAL_COMPARISON.md)　·　[設計](TECHNICAL_DESIGN.md)　·　[作画ガイド](CHARACTER_ART_GUIDE.md)　·　[検証](VERIFICATION.md)　·　[性能](PERFORMANCE.md)　·　[自己評価](EVALUATION.md)
+[公開デモ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/)　·　[比較画像](VISUAL_COMPARISON.md)　·　[設計](TECHNICAL_DESIGN.md)　·　[作画ガイド](CHARACTER_ART_GUIDE.md)　·　[検証](VERIFICATION.md)　·　[性能](PERFORMANCE.md)　·　[自己評価](EVALUATION.md)
 
 ## Phase 2.1　ポーズの修正前後を見る
 
-[腰に手](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/?pose=001) ・ [魔法書](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/?pose=002) ・ [金槌](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/?pose=003) ・ [歩行](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/?pose=004) ・ [うつむく](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/?pose=005)
+[腰に手](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/?pose=001) ・ [魔法書](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/?pose=002) ・ [金槌](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/?pose=003) ・ [歩行](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/?pose=004) ・ [うつむく](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/?pose=005)
 
 ![ロッタの肩と髪の間に金槌が納まるまで。上段は修正前、下段は修正後](docs/pose21/hammer.jpg)
 

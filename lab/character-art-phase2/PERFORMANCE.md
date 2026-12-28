@@ -33,7 +33,7 @@ High の読書は約0.08 ms、High の探索は約0.22 ms増えた。同じ場�
 
 # 描画負荷の実測　Phase 2 初版
 
-[全条件の測定値](docs/performance.json) · [ブラウザの計測画面](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/) · [操作と描画の検証](VERIFICATION.md)
+[全条件の測定値](docs/performance.json) · [ブラウザの計測画面](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/) · [操作と描画の検証](VERIFICATION.md)
 
 ## 何を測ったか
 

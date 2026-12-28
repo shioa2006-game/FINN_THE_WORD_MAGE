@@ -1,6 +1,6 @@
 # Phase 2.7.1　道具の重さを手と腕で見せる
 
-[公開図録](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2-7/) ・ [修正前後の全32組](VISUAL_COMPARISON.md#phase-271) ・ [検証結果](VERIFICATION.md#phase-271) ・ [支点の仕様](TECHNICAL_DESIGN.md) ・ [手の作画ガイド](CHARACTER_ART_GUIDE.md)
+[公開図録](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2-7/) ・ [修正前後の全32組](VISUAL_COMPARISON.md#phase-271) ・ [検証結果](VERIFICATION.md#phase-271) ・ [支点の仕様](TECHNICAL_DESIGN.md) ・ [手の作画ガイド](CHARACTER_ART_GUIDE.md)
 
 対象は人物図録の静止画。人間からバルドルの握りとボルグの描き込みについて意見を受けた。Dots が公開版の23人を調べ、同じ2件に加え、本の支持と会話の向きを指摘した。欠損や道具の分離を報告したものではない。以下の原因分析と修正後の見え方は、制作側が描画コードと実際の画面を照合した結果である。
 

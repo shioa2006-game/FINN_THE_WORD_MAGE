@@ -3,7 +3,7 @@
 『言葉の魔法使いフィン』の世界に置く自然物5点を、コードだけで描いた技術検証デモです。
 制作は環境オブジェクト担当の Claude Opus 5.6。**まだ人間による試作後の評価は受けていません。**
 
-- 公開URL：https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/object-art/
+- 公開URL：https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/object-art/
 - 描いた物：大きな岩（`rock`）、石（`stone`）、しげみ（`bush`）、丸太（`log`）、背景用の広葉樹（`tree`）
 - ゲーム本編には組み込んでいません。本編・人物画研究室のファイルは読むだけで、変更していません
 - 画像ファイルは使っていません。`docs/` の画像は資料用で、描画には使いません

@@ -10,7 +10,7 @@ Dots が指摘した5件を、Phase 2 の三人の体形・制服・顔を保っ
 
 ## POSE-001（A）ロッタの左手を腰に添える
 
-[動作11「腰に手」を2.00秒で比較](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/?pose=001) · [全身](docs/pose21/wrist-full.jpg) · [手首の拡大](docs/pose21/wrist.jpg) · [動作13の左手](docs/pose21/hip-ready.jpg)
+[動作11「腰に手」を2.00秒で比較](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/?pose=001) · [全身](docs/pose21/wrist-full.jpg) · [手首の拡大](docs/pose21/wrist.jpg) · [動作13の左手](docs/pose21/hip-ready.jpg)
 
 - **原因**　本人の左手（画面右）の指先が、バックルをつまむように中央へ向いていた。肘が胴の近くに残り、ほぼ縦向きの袖口から手だけが内側に折れていた。
 - **修正**　[arms.js](arms.js) の `armPlan` で肘を外へ張り、手首を腰の側面へ移した。前腕の方向から手の角度を決め、`hipHand` で親指を奥に回しながら、手前の四指を開く。動作11と13で同じ手形を使う。
@@ -19,7 +19,7 @@ Dots が指摘した5件を、Phase 2 の三人の体形・制服・顔を保っ
 
 ## POSE-002（A）ニルスが両手で魔法書を開く
 
-[動作12「読む」を1.40秒で比較](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/?pose=002) · [全身](docs/pose21/book-full.jpg) · [開き始めを0.05秒刻みで見る](docs/pose21/binding.jpg) · [読む](docs/pose21/book-watch.jpg) · [開く](docs/pose21/book-ready.jpg) · [詠唱](docs/pose21/book-cast.jpg)
+[動作12「読む」を1.40秒で比較](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/?pose=002) · [全身](docs/pose21/book-full.jpg) · [開き始めを0.05秒刻みで見る](docs/pose21/binding.jpg) · [読む](docs/pose21/book-watch.jpg) · [開く](docs/pose21/book-ready.jpg) · [詠唱](docs/pose21/book-cast.jpg)
 
 - **原因**　閉じた本を片手で持つ位置に月の表紙を残し、その横に紙を描き足していた。両腕を別々に描いていたため、一方の袖が紙の上を横切っていた。
 - **修正**　[arms.js](arms.js) の `cradle` で背の位置と開き具合から左右の手首を決め、`spread` で表裏の表紙と紙束を一つの背につないだ。前腕、本、支える指と袖口の順で描く。読者はニルスなので、正面から見えるのは月と星の装丁と紙の上端。[nils.js](nils.js) で目を伏せ、発動時には視線を上げる。発光位置も背の上端に追従する。
@@ -28,7 +28,7 @@ Dots が指摘した5件を、Phase 2 の三人の体形・制服・顔を保っ
 
 ## POSE-003（B）ロッタが金槌を肩に担ぐ
 
-[動作13「肩に担ぐ」を2.00秒で比較](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/?pose=003) · [全身](docs/pose21/hammer-full.jpg) · [肩と握りの拡大](docs/pose21/hammer.jpg) · [探索での担ぎ姿](docs/pose21/field-ready.jpg) · [打撃](docs/pose21/field-cast.jpg)
+[動作13「肩に担ぐ」を2.00秒で比較](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/?pose=003) · [全身](docs/pose21/hammer-full.jpg) · [肩と握りの拡大](docs/pose21/hammer.jpg) · [探索での担ぎ姿](docs/pose21/field-ready.jpg) · [打撃](docs/pose21/field-cast.jpg)
 
 - **原因**　右手を外へ伸ばしたまま柄を大きく回していた。槌頭が結び目と重なり、肩と金槌の間に隙間ができていた。
 - **修正**　[arms.js](arms.js) で肘を外へ回し、握りを胸の近くへ引いて槌頭の下辺を肩に寄せた。`shoulderGrip` は柄を握る指を手前に描く。[motion.js](motion.js) で頭を少し反対側へ傾け、[lotta.js](lotta.js) で担ぐ側の髪だけを結び目から後方へ流した。担いでいる間は炎を金槌の印にとどめ、打撃で噴き出す。
@@ -37,7 +37,7 @@ Dots が指摘した5件を、Phase 2 の三人の体形・制服・顔を保っ
 
 ## POSE-004（B）三人の歩行時の足滑り
 
-[動作09「歩く」を0.25秒で比較](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/?pose=004) · [固定背景の中庭](docs/pose21/walk-field.jpg) · [フィン](docs/pose21/feet-fin.jpg) · [ロッタ](docs/pose21/feet-lotta.jpg) · [ニルス](docs/pose21/feet-nils.jpg) · [一周の境界](docs/pose21/loop-lotta.jpg)
+[動作09「歩く」を0.25秒で比較](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/?pose=004) · [固定背景の中庭](docs/pose21/walk-field.jpg) · [フィン](docs/pose21/feet-fin.jpg) · [ロッタ](docs/pose21/feet-lotta.jpg) · [ニルス](docs/pose21/feet-nils.jpg) · [一周の境界](docs/pose21/loop-lotta.jpg)
 
 - **原因**　腰の横移動が両足にそのまま加わり、地面を踏んでいる靴まで背景に対して移動した。
 - **修正**　[uniform.js](uniform.js) の `walkCycle` が4秒間の6歩に対して足跡を先に決める。支える足では腰の移動量を差し引き、浮く足だけを次の足跡まで運ぶ。膝・靴の傾き・反対の腕を合わせ、[actor.js](actor.js) で靴の下に接触影を置く。動作09に限定し、一歩前へ出る動作や跳ねる動作には適用しない。
@@ -46,7 +46,7 @@ Dots が指摘した5件を、Phase 2 の三人の体形・制服・顔を保っ
 
 ## POSE-005（C）うつむいた後の表情
 
-[動作07「うつむく」を3.50秒で比較](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/?pose=005) · [フィン](docs/pose21/down-fin.jpg) · [ロッタ](docs/pose21/down-lotta.jpg) · [ニルス](docs/pose21/down-nils.jpg)
+[動作07「うつむく」を3.50秒で比較](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/?pose=005) · [フィン](docs/pose21/down-fin.jpg) · [ロッタ](docs/pose21/down-lotta.jpg) · [ニルス](docs/pose21/down-nils.jpg)
 
 - **原因**　動きの強さが一定値を下回ると、目・眉・口が一斉に「悲しみ」から「通常」へ戻っていた。通常時に口を開けて笑うロッタで変化が特に大きかった。
 - **修正**　[motion.js](motion.js) の `frame` と `faceValues` で、頭を起こす動き、目と眉、口元の戻る時刻をずらし、途中に瞬きを入れた。[fin.js](fin.js)・[lotta.js](lotta.js)・[nils.js](nils.js) は各自の表情表の数値を補間して輪郭を描く。表情を明示した場合は、その指定を保つ。

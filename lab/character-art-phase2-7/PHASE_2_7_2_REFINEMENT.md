@@ -1,6 +1,6 @@
 # Phase 2.7.2　道具を持つ手と腕の向き
 
-[5人の全身を開く](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2-7/?group=tools) ・ [全比較図版](VISUAL_COMPARISON.md#phase-272) ・ [作画ガイド](CHARACTER_ART_GUIDE.md) ・ [自動検査と計測](VERIFICATION.md#phase-272) ・ [前回の記録](PHASE_2_7_1_REFINEMENT.md)
+[5人の全身を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2-7/?group=tools) ・ [全比較図版](VISUAL_COMPARISON.md#phase-272) ・ [作画ガイド](CHARACTER_ART_GUIDE.md) ・ [自動検査と計測](VERIFICATION.md#phase-272) ・ [前回の記録](PHASE_2_7_1_REFINEMENT.md)
 
 ![修正後のフィン、ロッタ、バルドル、ハンネ、オーレ](docs/grip272/lineup.png)
 

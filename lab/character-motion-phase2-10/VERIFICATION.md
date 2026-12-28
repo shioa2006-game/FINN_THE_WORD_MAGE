@@ -41,5 +41,5 @@ python -B tools/check.py
 python -B tools/bench.py
 python -B tools/bench.py --landscape
 python -B tools/pictures.py
-python -B tools/check.py --smoke --url https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-motion-phase2-10/
+python -B tools/check.py --smoke --url https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-motion-phase2-10/
 ```

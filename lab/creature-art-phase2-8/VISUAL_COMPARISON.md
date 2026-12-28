@@ -26,30 +26,30 @@
 
 | 個別デモ | 全身 | 旧画と新作 |
 |---|---|---|
-| [木人くん](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=mokujin) | [![木人くん](docs/full/mokujin.jpg)](docs/full/mokujin.jpg) | [![木人くんの比較](docs/old/mokujin.jpg)](docs/old/mokujin.jpg) |
-| [ホコリン](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=hokori) | [![ホコリン](docs/full/hokori.jpg)](docs/full/hokori.jpg) | [![ホコリンの比較](docs/old/hokori.jpg)](docs/old/hokori.jpg) |
-| [紙魚（しみ）](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=shimi) | [![紙魚（しみ）](docs/full/shimi.jpg)](docs/full/shimi.jpg) | [![紙魚（しみ）の比較](docs/old/shimi.jpg)](docs/old/shimi.jpg) |
-| [ツノウサギ](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=usagi) | [![ツノウサギ](docs/full/usagi.jpg)](docs/full/usagi.jpg) | [![ツノウサギの比較](docs/old/usagi.jpg)](docs/old/usagi.jpg) |
-| [カラカラガエル](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=kaeru) | [![カラカラガエル](docs/full/kaeru.jpg)](docs/full/kaeru.jpg) | [![カラカラガエルの比較](docs/old/kaeru.jpg)](docs/old/kaeru.jpg) |
-| [カブっこ](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=kabu) | [![カブっこ](docs/full/kabu.jpg)](docs/full/kabu.jpg) | [![カブっこの比較](docs/old/kabu.jpg)](docs/old/kabu.jpg) |
-| [ネムレズダケ](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=dake) | [![ネムレズダケ](docs/full/dake.jpg)](docs/full/dake.jpg) | [![ネムレズダケの比較](docs/old/dake.jpg)](docs/old/dake.jpg) |
-| [ヒノコトカゲ](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=hino) | [![ヒノコトカゲ](docs/full/hino.jpg)](docs/full/hino.jpg) | [![ヒノコトカゲの比較](docs/old/hino.jpg)](docs/old/hino.jpg) |
-| [イワモグラ](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=mogu) | [![イワモグラ](docs/full/mogu.jpg)](docs/full/mogu.jpg) | [![イワモグラの比較](docs/old/mogu.jpg)](docs/old/mogu.jpg) |
-| [カミナリジカ](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=shika) | [![カミナリジカ](docs/full/shika.jpg)](docs/full/shika.jpg) | [![カミナリジカの比較](docs/old/shika.jpg)](docs/old/shika.jpg) |
-| [さまようよろい](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=yoroi) | [![さまようよろい](docs/full/yoroi.jpg)](docs/full/yoroi.jpg) | [![さまようよろいの比較](docs/old/yoroi.jpg)](docs/old/yoroi.jpg) |
-| [カゲヒョウ](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=kage) | [![カゲヒョウ](docs/full/kage.jpg)](docs/full/kage.jpg) | [![カゲヒョウの比較](docs/old/kage.jpg)](docs/old/kage.jpg) |
-| [牛](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=cow) | [![牛](docs/full/cow.jpg)](docs/full/cow.jpg) | [![牛の比較](docs/old/cow.jpg)](docs/old/cow.jpg) |
-| [ヒツジ](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=sheep) | [![ヒツジ](docs/full/sheep.jpg)](docs/full/sheep.jpg) | [![ヒツジの比較](docs/old/sheep.jpg)](docs/old/sheep.jpg) |
-| [ネコ](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=cat) | [![ネコ](docs/full/cat.jpg)](docs/full/cat.jpg) | [![ネコの比較](docs/old/cat.jpg)](docs/old/cat.jpg) |
-| [フクロウ](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=owl) | [![フクロウ](docs/full/owl.jpg)](docs/full/owl.jpg) | [![フクロウの比較](docs/old/owl.jpg)](docs/old/owl.jpg) |
-| [つがいのオシドリ](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=birds) | [![つがいのオシドリ](docs/full/birds.jpg)](docs/full/birds.jpg) | [![つがいのオシドリの比較](docs/old/birds.jpg)](docs/old/birds.jpg) |
-| [びんのカエル](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=jarfrog) | [![びんのカエル](docs/full/jarfrog.jpg)](docs/full/jarfrog.jpg) | [![びんのカエルの比較](docs/old/jarfrog.jpg)](docs/old/jarfrog.jpg) |
-| [石の獅子](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=lion) | [![石の獅子](docs/full/lion.jpg)](docs/full/lion.jpg) | [![石の獅子の比較](docs/old/lion.jpg)](docs/old/lion.jpg) |
-| [肖像画](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=portrait) | [![肖像画](docs/full/portrait.jpg)](docs/full/portrait.jpg) | [![肖像画の比較](docs/old/portrait.jpg)](docs/old/portrait.jpg) |
-| [眠る禁書](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=chainbook) | [![眠る禁書](docs/full/chainbook.jpg)](docs/full/chainbook.jpg) | [![眠る禁書の比較](docs/old/chainbook.jpg)](docs/old/chainbook.jpg) |
-| [かかし](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=scarecrow) | [![かかし](docs/full/scarecrow.jpg)](docs/full/scarecrow.jpg) | [![かかしの比較](docs/old/scarecrow.jpg)](docs/old/scarecrow.jpg) |
-| [眠る扉](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=door) | [![眠る扉](docs/full/door.jpg)](docs/full/door.jpg) | [![眠る扉の比較](docs/old/door.jpg)](docs/old/door.jpg) |
-| [大紙魚リブラ](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/creature-art-phase2-8/?id=libra) | [![大紙魚リブラ](docs/full/libra.jpg)](docs/full/libra.jpg) | [![大紙魚リブラの比較](docs/old/libra.jpg)](docs/old/libra.jpg) |
+| [木人くん](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=mokujin) | [![木人くん](docs/full/mokujin.jpg)](docs/full/mokujin.jpg) | [![木人くんの比較](docs/old/mokujin.jpg)](docs/old/mokujin.jpg) |
+| [ホコリン](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=hokori) | [![ホコリン](docs/full/hokori.jpg)](docs/full/hokori.jpg) | [![ホコリンの比較](docs/old/hokori.jpg)](docs/old/hokori.jpg) |
+| [紙魚（しみ）](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=shimi) | [![紙魚（しみ）](docs/full/shimi.jpg)](docs/full/shimi.jpg) | [![紙魚（しみ）の比較](docs/old/shimi.jpg)](docs/old/shimi.jpg) |
+| [ツノウサギ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=usagi) | [![ツノウサギ](docs/full/usagi.jpg)](docs/full/usagi.jpg) | [![ツノウサギの比較](docs/old/usagi.jpg)](docs/old/usagi.jpg) |
+| [カラカラガエル](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=kaeru) | [![カラカラガエル](docs/full/kaeru.jpg)](docs/full/kaeru.jpg) | [![カラカラガエルの比較](docs/old/kaeru.jpg)](docs/old/kaeru.jpg) |
+| [カブっこ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=kabu) | [![カブっこ](docs/full/kabu.jpg)](docs/full/kabu.jpg) | [![カブっこの比較](docs/old/kabu.jpg)](docs/old/kabu.jpg) |
+| [ネムレズダケ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=dake) | [![ネムレズダケ](docs/full/dake.jpg)](docs/full/dake.jpg) | [![ネムレズダケの比較](docs/old/dake.jpg)](docs/old/dake.jpg) |
+| [ヒノコトカゲ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=hino) | [![ヒノコトカゲ](docs/full/hino.jpg)](docs/full/hino.jpg) | [![ヒノコトカゲの比較](docs/old/hino.jpg)](docs/old/hino.jpg) |
+| [イワモグラ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=mogu) | [![イワモグラ](docs/full/mogu.jpg)](docs/full/mogu.jpg) | [![イワモグラの比較](docs/old/mogu.jpg)](docs/old/mogu.jpg) |
+| [カミナリジカ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=shika) | [![カミナリジカ](docs/full/shika.jpg)](docs/full/shika.jpg) | [![カミナリジカの比較](docs/old/shika.jpg)](docs/old/shika.jpg) |
+| [さまようよろい](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=yoroi) | [![さまようよろい](docs/full/yoroi.jpg)](docs/full/yoroi.jpg) | [![さまようよろいの比較](docs/old/yoroi.jpg)](docs/old/yoroi.jpg) |
+| [カゲヒョウ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=kage) | [![カゲヒョウ](docs/full/kage.jpg)](docs/full/kage.jpg) | [![カゲヒョウの比較](docs/old/kage.jpg)](docs/old/kage.jpg) |
+| [牛](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=cow) | [![牛](docs/full/cow.jpg)](docs/full/cow.jpg) | [![牛の比較](docs/old/cow.jpg)](docs/old/cow.jpg) |
+| [ヒツジ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=sheep) | [![ヒツジ](docs/full/sheep.jpg)](docs/full/sheep.jpg) | [![ヒツジの比較](docs/old/sheep.jpg)](docs/old/sheep.jpg) |
+| [ネコ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=cat) | [![ネコ](docs/full/cat.jpg)](docs/full/cat.jpg) | [![ネコの比較](docs/old/cat.jpg)](docs/old/cat.jpg) |
+| [フクロウ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=owl) | [![フクロウ](docs/full/owl.jpg)](docs/full/owl.jpg) | [![フクロウの比較](docs/old/owl.jpg)](docs/old/owl.jpg) |
+| [つがいのオシドリ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=birds) | [![つがいのオシドリ](docs/full/birds.jpg)](docs/full/birds.jpg) | [![つがいのオシドリの比較](docs/old/birds.jpg)](docs/old/birds.jpg) |
+| [びんのカエル](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=jarfrog) | [![びんのカエル](docs/full/jarfrog.jpg)](docs/full/jarfrog.jpg) | [![びんのカエルの比較](docs/old/jarfrog.jpg)](docs/old/jarfrog.jpg) |
+| [石の獅子](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=lion) | [![石の獅子](docs/full/lion.jpg)](docs/full/lion.jpg) | [![石の獅子の比較](docs/old/lion.jpg)](docs/old/lion.jpg) |
+| [肖像画](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=portrait) | [![肖像画](docs/full/portrait.jpg)](docs/full/portrait.jpg) | [![肖像画の比較](docs/old/portrait.jpg)](docs/old/portrait.jpg) |
+| [眠る禁書](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=chainbook) | [![眠る禁書](docs/full/chainbook.jpg)](docs/full/chainbook.jpg) | [![眠る禁書の比較](docs/old/chainbook.jpg)](docs/old/chainbook.jpg) |
+| [かかし](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=scarecrow) | [![かかし](docs/full/scarecrow.jpg)](docs/full/scarecrow.jpg) | [![かかしの比較](docs/old/scarecrow.jpg)](docs/old/scarecrow.jpg) |
+| [眠る扉](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=door) | [![眠る扉](docs/full/door.jpg)](docs/full/door.jpg) | [![眠る扉の比較](docs/old/door.jpg)](docs/old/door.jpg) |
+| [大紙魚リブラ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/creature-art-phase2-8/?id=libra) | [![大紙魚リブラ](docs/full/libra.jpg)](docs/full/libra.jpg) | [![大紙魚リブラの比較](docs/old/libra.jpg)](docs/old/libra.jpg) |
 
 [ネコの石像の新旧](docs/old/stonecat.jpg) ｜ [ミケの肉球](docs/details/cat-awake-paw.jpg) ｜ [石化前後](docs/stone.jpg)
 

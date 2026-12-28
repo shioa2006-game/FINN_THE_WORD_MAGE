@@ -27,16 +27,18 @@ Windows のヘッドレス Microsoft Edge 159.0.4402.78、Python 3.12、Playwrig
 リポジトリのルートで PowerShell を使用する。Python と Playwright、Edge が必要。撮影と負荷測定の出力は一時フォルダに分けられる。旧版との比較を省く場合は `--base` を外せる。
 
 ```powershell
-$lab = 'beyond9/lab/character-art-phase2'
+$lab = 'lab/character-art-phase2'
+# 旧版比較のみ。履歴を保持している旧リポジトリのルートを指定する。
+$opw = 'C:\DevelopmentEnvironment\ONE_PROMPT_WORLDS'
 $work = Join-Path $env:TEMP ('pose-' + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $work
-git archive --format=zip --output="$work/before.zip" 7f235157391d00c39d6b02ca31c44f8958f9e044 beyond9/js beyond9/lab/character-art beyond9/lab/character-art-phase2
+git -C $opw archive --format=zip --output="$work/before.zip" 7f235157391d00c39d6b02ca31c44f8958f9e044:beyond9 js lab/character-art $lab
 Expand-Archive -LiteralPath "$work/before.zip" -DestinationPath "$work/base"
 python -B "$lab/tools/check.py"
 python -B "$lab/tools/pose_check.py" --base "$work/base/$lab"
 python -B "$lab/tools/pose_frames.py" --base "$work/base/$lab" --out "$work/frames"
 python -B "$lab/tools/pose_bench.py" --out "$work/results.json"
-python -B beyond9/lab/character-art-phase2-5/tools/check.py
+python -B lab/character-art-phase2-5/tools/check.py
 ```
 
 ---
@@ -80,7 +82,7 @@ Windows、Microsoft Edge 159.0.4402.78（ヘッドレス、ANGLE D3D11、NVIDIA 
 
 ## GitHub Pages での検証
 
-[公開ページ](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/)で 97f3edd の配信を確認した。HTTP 200、比較用原画の表示、二人会話の再生と台詞送り、相対パスでの比較画像25枚のデコード、性能記録504件の読み込みを確認。実際に配信された左右比較と会話の画面も目視した。
+[公開ページ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/)で 97f3edd の配信を確認した。HTTP 200、比較用原画の表示、二人会話の再生と台詞送り、相対パスでの比較画像25枚のデコード、性能記録504件の読み込みを確認。実際に配信された左右比較と会話の画面も目視した。
 
 最初の公開試験では、表示用 Canvas の PNG をバイト単位で比べたところ、原画遮断時の一致判定で停止した。原因を調べるため原画を一度も読まず、同一の姿勢・時刻を繰り返し描画した。10回の観察で初回との差が最大4色成分、各1階調となり、同じ絵でも PNG のバイト列が変わることを確認した。
 
@@ -102,7 +104,7 @@ Windows、Microsoft Edge 159.0.4402.78（ヘッドレス、ANGLE D3D11、NVIDIA 
 python -B tools/check.py
 python -B tools/bench.py
 python -B tools/capture.py
-python -B tools/check.py --url https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/lab/character-art-phase2/
+python -B tools/check.py --url https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/
 ```
 
 初稿だけは当時のブラウザ出力を `--draft` に指定した。保存済み比較図を通常の再撮影では上書きしない。

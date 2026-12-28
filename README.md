@@ -2,7 +2,7 @@
 
 **ONE PROMPT WORLDS Beyond9　v0.1.0**　魔法言語アドベンチャーRPG
 
-[公開予定のページ](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/) ・ [このフォルダで遊ぶ](index.html)
+[本編を遊ぶ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/) ・ [GitHub](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE) ・ [このフォルダで遊ぶ](index.html)
 
 第62作『塔は六つ、影は七つ』の第一章を移植しました。Beyond版では「言葉の魔法使いフィン」を作品名とし、主人公たちの表情、学院や町の風景、魔法の光と動きを新しく描いています。物語、魔法の法則、戦いの難しさ、音楽は原作のままです。
 
