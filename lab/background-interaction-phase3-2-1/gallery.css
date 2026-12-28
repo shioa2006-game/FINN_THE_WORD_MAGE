@@ -1,0 +1,35 @@
+/* 魔法の比較見本と、画面の中だけで使える対象選択。 */
+#examples,#stack{display:flex;gap:6px;flex-wrap:wrap}
+#examples button{flex:1 0 41%;font-size:13px;padding:7px 4px}
+#before{display:block;margin:10px 0 1px;color:#245772;font-weight:bold;font-size:13px}
+#stack{position:absolute;left:50%;bottom:1.5%;transform:translateX(-50%);background:#17273ff7;border:2px solid #e8be70;border-radius:12px;box-shadow:0 2px 20px #121b3990;padding:12px;color:#fff2ca;max-height:94%;overflow:auto;align-items:center;width:min(96%,560px);touch-action:pan-y;z-index:4}
+#stack strong{width:100%;font-size:15px}
+#stack button{min-height:38px;padding:5px 10px;font-size:14px;flex:auto}
+#stack button:last-child{background:#293b54;color:white}
+#local #choices{max-height:106px}
+#local #choices button{padding:5px 8px}
+#local #undo:disabled{opacity:.6;cursor:default}
+#local #go{flex:2}
+@media(max-width:600px){#stack{padding:6px;gap:4px}#stack button{font-size:13px;padding:5px;min-height:33px}}
+#notice{display:none}
+#transport #notice{padding:6px 0;margin:0;font-weight:600;color:#164654}
+#local #choices{scrollbar-width:thin}
+#stack button:not(.active):not(:last-child){color:#23354c}
+#stack button:focus-visible{outline-color:#ffcd63}
+#local button.active{background:#146570}
+#local .row:has(#go){flex-wrap:nowrap}
+#local .row:has(#go) button{padding:5px 4px}
+@media(max-width:750px){#transport #notice:not(:empty){display:block}#stack{font-size:13px}}
+@media(max-height:520px) and (min-width:690px) and (orientation:landscape){
+ body:not(.full) .work{grid-template-columns:minmax(0,1fr) minmax(212px,28vw);gap:9px}
+ body:not(.full) #stage{width:min(100%,calc((100dvh - 91px) * 16 / 9));margin:auto}
+ .brand{padding:3px 0;min-height:43px;justify-content:space-between}
+ .brand img,.brand small,.tools a{display:none}
+ .tools{width:auto;margin-left:0}
+ .tools button,#rooms button{padding:3px 6px;font-size:12px;min-height:32px}
+ .brand h1{font-size:16px}#rooms{width:auto;order:0;padding:1px}
+ nav button{flex:auto;font-size:12px;padding:4px 2px;min-height:30px}
+ aside{display:block;padding:10px}fieldset+fieldset,#local:not(:empty)+fieldset{margin-top:10px}
+ #local #choices{max-height:88px}
+ .player{flex-wrap:wrap}
+}
