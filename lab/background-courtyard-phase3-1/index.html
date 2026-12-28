@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ハルヴェルン魔法学院・中庭 ｜ 言葉の魔法使いフィン</title>
+<link rel="icon" href="../character-art/crest.svg">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<header><div class="wrap brand">
+  <img src="../character-art/crest.svg" width="47" height="54" alt="">
+  <div><small>言葉の魔法使いフィン　 /　背景美術研究室　3.1</small><h1>ハルヴェルン魔法学院<span>中庭</span></h1></div>
+  <div class="tools"><a href="https://github.com/shioa2006-game/FINN_THE_WORD_MAGE/tree/main/lab/background-courtyard-phase3-1/" target="_blank" rel="noopener">制作資料 ↗</a>
+  <button id="link">URLをコピー</button><button id="png">PNG保存</button><button id="full" title="操作欄を隠す（H）">全画面</button></div>
+</div></header>
+<main class="wrap">
+  <nav id="tabs" aria-label="展示"></nav>
+  <div class="work">
+    <section>
+      <div id="stage">
+        <canvas id="view" width="1600" height="900" aria-label="学院の中庭。探索と実験では人や物を選択できます"></canvas>
+        <div id="divider" hidden><b>↔</b></div>
+        <output id="busy">校舎に明かりを入れています…</output>
+      </div>
+      <div id="transport">
+        <div><b id="title"></b><output id="info"></output></div>
+        <div class="player">
+          <button id="restart" aria-label="最初に戻す">↺</button><button id="prev" aria-label="1コマ戻す">◁</button>
+          <button id="play">再生</button><button id="next" aria-label="1コマ進む">▷</button>
+          <input type="range" aria-label="再生位置" id="time" min="0" max="6" step=".001" value="0">
+          <output id="clock"></output><select id="speed" aria-label="再生速度"></select>
+        </div>
+        <div id="marks"></div>
+      </div>
+      <p id="hint"></p>
+    </section>
+    <aside id="controls">
+      <div id="local"></div>
+      <fieldset id="general"><legend>見比べる</legend>
+        <select id="compare" aria-label="比較の相手"><option value="none">コード画のみ</option><option value="ref">左に参考画像</option><option value="old">左に現行本編の背景</option></select>
+        <label id="splitLabel" hidden>境目<input type="range" id="split" min="0" max="100" step=".1"></label>
+        <div id="dusk" class="row"></div>
+        <div class="row" id="layers"><label><input type="checkbox" id="people">人物</label><label><input type="checkbox" id="objects">物</label><label><input type="checkbox" id="ui">UI</label></div>
+      </fieldset>
+      <fieldset id="cast"><legend>人物</legend>
+        <div id="sizes" class="row"></div><div id="counts" class="row"></div>
+        <select id="action" aria-label="人物の動作"></select>
+        <label><input type="checkbox" id="load">負荷配置・重なりを試す</label>
+      </fieldset>
+      <fieldset id="lens"><legend>画角・描画</legend>
+        <label><button id="home">等倍</button><input type="range" aria-label="表示倍率" id="zoom" min="1" max="4" step=".01"><output id="scale"></output></label>
+        <select id="way" aria-label="描画方式"><option value="B">B′　コードから生成</option><option value="C">C′　中景のみ事前画像</option></select>
+        <small id="stats"></small>
+      </fieldset>
+    </aside>
+  </div>
+  <footer>ドラッグで移動　／　ホイールで拡大　／　空白で再生と停止　／　左右でコマ送り　／　Hで画面切替</footer>
+</main>
+<button id="exit" hidden>操作を戻す</button><output id="toast" hidden></output>
+<dialog id="warn"><form method="dialog"><h2>第一章後半の展示</h2><p>物語の核心に触れる場面があります。</p><div class="row"><button value="cancel">戻る</button><button value="open" class="solid">ネタバレを表示</button></div></form></dialog>
+<noscript>この研究室には JavaScript が必要です。</noscript>
+<!-- 先行研究室の筆・図録・演技。進行と保存を起動しない。 -->
+<script src="../character-art/motion.js"></script>
+<script src="../../js/lexicon.js"></script>
+<script src="../../js/laws.js"></script>
+<script src="../../js/things.js"></script>
+<script src="../../js/pen.js"></script>
+<script src="../../js/gear.js"></script>
+<script src="../../js/chars.js"></script>
+<script src="../../js/beasts.js"></script>
+<script src="../../js/props.js"></script>
+<script src="../../js/scenes/kit.js"></script>
+<script src="../../js/scenes/outdoor.js"></script>
+<script src="../../js/scenes/indoor.js"></script>
+<script src="../../js/magic.js"></script>
+<script src="../../js/fx.js"></script>
+<script src="../character-art/scenes.js"></script>
+<script src="../character-art-phase2/motion.js"></script>
+<script src="../character-art-phase2/uniform.js"></script>
+<script src="../character-art-phase2/arms.js"></script>
+<script src="../character-art-phase2/fin.js"></script>
+<script src="../character-art-phase2/lotta.js"></script>
+<script src="../character-art-phase2/nils.js"></script>
+<script src="../character-art-phase2/actor.js"></script>
+<script src="../character-art-phase2-5/cast.js"></script>
+<script src="../character-art-phase2-5/pupils.js"></script>
+<script src="../character-art-phase2-5/teachers.js"></script>
+<script src="../character-art-phase2-5/town.js"></script>
+<script src="../character-art-phase2-7/folio.js"></script>
+<script src="../character-art-phase2-7/school.js"></script>
+<script src="../character-art-phase2-7/family.js"></script>
+<script src="../character-art-phase2-7/town.js"></script>
+<script src="../character-art-phase2-7/keepers.js"></script>
+<script src="../creature-art-phase2-8/atlas.js"></script>
+<script src="../creature-art-phase2-8/libra.js"></script>
+<script src="../creature-art-phase2-8/guardians.js"></script>
+<script src="../creature-art-phase2-8/animals.js"></script>
+<script src="../creature-art-phase2-8/wild.js"></script>
+<script src="../creature-art-phase2-8/relics.js"></script>
+<script src="../creature-art-phase2-8/catalog.js"></script>
+<script src="../character-motion-phase2-10/motion.js"></script>
+<script src="../character-motion-phase2-10/students.js"></script>
+<script src="../character-motion-phase2-10/artisans.js"></script>
+<script src="../character-motion-phase2-10/heron.js"></script>
+<script src="../character-motion-phase2-10/fish.js"></script>
+<script src="../character-motion-phase2-10/deer.js"></script>
+<script src="../character-motion-phase2-10/armor.js"></script>
+<script src="../character-motion-phase2-10/plays.js"></script>
+<script src="../object-art/art/material.js"></script>
+<script src="../object-art/art/foliage.js"></script>
+<script src="../object-art/art/tree.js"></script>
+<script src="../object-art/art/stone.js"></script>
+<script src="../object-art/art/bush.js"></script>
+<script src="../object-art/art/log.js"></script>
+<script src="../object-art/art/compose.js"></script>
+<script src="../object-art/gallery/world.js"></script>
+<script src="../object-render-bench/core/source.js"></script>
+<script src="../object-render-bench/core/hit.js"></script>
+<script src="academy.js"></script>
+<script src="garden.js"></script>
+<script src="layers.js"></script>
+<script src="actors.js"></script>
+<script src="hud.js"></script>
+<script src="meter.js"></script>
+<script src="gallery.js"></script>
+</body></html>
