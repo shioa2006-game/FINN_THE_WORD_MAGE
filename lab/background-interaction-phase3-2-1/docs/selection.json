@@ -1,0 +1,573 @@
+{
+  "edge": "159.0.4402.78",
+  "previous": [
+    {
+      "screen": [
+        1363,
+        936
+      ],
+      "room": "class",
+      "canvasCSS": 1033.5,
+      "count": 36,
+      "mismatches": {
+        "twoM": [
+          [
+            0,
+            "teacup",
+            "pot"
+          ],
+          [
+            1,
+            "jarfrog",
+            "pot"
+          ],
+          [
+            3,
+            "jarfrog",
+            "pot"
+          ],
+          [
+            5,
+            "teacup",
+            "pot"
+          ]
+        ],
+        "twoT": [
+          [
+            0,
+            "teacup",
+            "pot"
+          ],
+          [
+            1,
+            "jarfrog",
+            "pot"
+          ],
+          [
+            3,
+            "jarfrog",
+            "pot"
+          ],
+          [
+            5,
+            "teacup",
+            "pot"
+          ]
+        ],
+        "bothM": [
+          [
+            0,
+            "teacup",
+            "pot"
+          ],
+          [
+            1,
+            "jarfrog",
+            "pot"
+          ],
+          [
+            3,
+            "jarfrog",
+            "pot"
+          ],
+          [
+            5,
+            "teacup",
+            "pot"
+          ]
+        ],
+        "bothT": [
+          [
+            0,
+            "teacup",
+            "pot"
+          ],
+          [
+            1,
+            "jarfrog",
+            "pot"
+          ],
+          [
+            3,
+            "jarfrog",
+            "pot"
+          ],
+          [
+            5,
+            "teacup",
+            "pot"
+          ]
+        ]
+      }
+    },
+    {
+      "screen": [
+        1363,
+        936
+      ],
+      "room": "library",
+      "canvasCSS": 1033.5,
+      "count": 36,
+      "mismatches": {
+        "twoM": [
+          [
+            0,
+            "chainbook",
+            "bowl"
+          ],
+          [
+            1,
+            "chainbook",
+            "bowl"
+          ]
+        ],
+        "twoT": [
+          [
+            0,
+            "chainbook",
+            "bowl"
+          ],
+          [
+            1,
+            "chainbook",
+            "bowl"
+          ]
+        ],
+        "bothM": [
+          [
+            0,
+            "chainbook",
+            "bowl"
+          ],
+          [
+            1,
+            "chainbook",
+            "bowl"
+          ]
+        ],
+        "bothT": [
+          [
+            0,
+            "chainbook",
+            "bowl"
+          ],
+          [
+            1,
+            "chainbook",
+            "bowl"
+          ]
+        ]
+      }
+    },
+    {
+      "screen": [
+        844,
+        390
+      ],
+      "room": "class",
+      "canvasCSS": 827.1,
+      "count": 36,
+      "mismatches": {
+        "twoM": [
+          [
+            0,
+            "teacup",
+            "pot"
+          ],
+          [
+            1,
+            "jarfrog",
+            "pot"
+          ],
+          [
+            3,
+            "jarfrog",
+            "pot"
+          ],
+          [
+            5,
+            "teacup",
+            "pot"
+          ]
+        ],
+        "twoT": [
+          [
+            0,
+            "teacup",
+            "pot"
+          ],
+          [
+            1,
+            "jarfrog",
+            "pot"
+          ],
+          [
+            3,
+            "jarfrog",
+            "pot"
+          ],
+          [
+            5,
+            "teacup",
+            "pot"
+          ]
+        ],
+        "bothM": [
+          [
+            0,
+            "teacup",
+            "pot"
+          ],
+          [
+            1,
+            "jarfrog",
+            "pot"
+          ],
+          [
+            3,
+            "jarfrog",
+            "pot"
+          ],
+          [
+            5,
+            "teacup",
+            "pot"
+          ]
+        ],
+        "bothT": [
+          [
+            0,
+            "teacup",
+            "pot"
+          ],
+          [
+            1,
+            "jarfrog",
+            "pot"
+          ],
+          [
+            3,
+            "jarfrog",
+            "pot"
+          ],
+          [
+            5,
+            "teacup",
+            "pot"
+          ]
+        ]
+      }
+    },
+    {
+      "screen": [
+        844,
+        390
+      ],
+      "room": "library",
+      "canvasCSS": 827.1,
+      "count": 36,
+      "mismatches": {
+        "twoM": [
+          [
+            0,
+            "chainbook",
+            "bowl"
+          ],
+          [
+            1,
+            "chainbook",
+            "bowl"
+          ]
+        ],
+        "twoT": [
+          [
+            0,
+            "chainbook",
+            "bowl"
+          ],
+          [
+            1,
+            "chainbook",
+            "bowl"
+          ]
+        ],
+        "bothM": [
+          [
+            0,
+            "chainbook",
+            "bowl"
+          ],
+          [
+            1,
+            "chainbook",
+            "bowl"
+          ]
+        ],
+        "bothT": [
+          [
+            0,
+            "chainbook",
+            "bowl"
+          ],
+          [
+            1,
+            "chainbook",
+            "bowl"
+          ]
+        ]
+      }
+    }
+  ],
+  "menu": [
+    "teacup",
+    "pot"
+  ],
+  "effects": {
+    "ak": [
+      "wet",
+      1,
+      0,
+      0,
+      0
+    ],
+    "ig": [
+      "hotstone",
+      0,
+      1,
+      0,
+      0
+    ],
+    "ak ig": [
+      "steam",
+      0,
+      0,
+      0,
+      0
+    ],
+    "ig ak": [
+      "crack",
+      0,
+      0,
+      0,
+      1
+    ],
+    "ak cold": [
+      "freeze",
+      1,
+      0,
+      1,
+      0
+    ],
+    "ak cold ig": [
+      "melt",
+      1,
+      0,
+      0,
+      0
+    ],
+    "cold": [
+      "chill",
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "flight": {
+    "n": 81,
+    "tail": 87,
+    "body": 207
+  },
+  "silhouette": [
+    {
+      "exposed": 747,
+      "front": 9,
+      "holes": 37,
+      "edge": 0
+    },
+    {
+      "exposed": 529,
+      "front": 271,
+      "holes": 25,
+      "edge": 0
+    }
+  ],
+  "practice": {
+    "class": {
+      "frames": 297,
+      "targets": [
+        "dragonbone",
+        "globe",
+        "jarfrog",
+        "teacup",
+        "broom",
+        "morten",
+        "nils",
+        "lotta",
+        "pot",
+        "cstone",
+        "fin"
+      ],
+      "spells": [
+        "ruf",
+        "land",
+        "gran",
+        "sil",
+        "ig",
+        "ak",
+        "cold",
+        "lumi",
+        "small"
+      ]
+    },
+    "library": {
+      "frames": 297,
+      "targets": [
+        "dict",
+        "rl1",
+        "rl2",
+        "ladder",
+        "chainbook",
+        "hegel",
+        "nils",
+        "lotta",
+        "bowl",
+        "lpile",
+        "fin"
+      ],
+      "spells": [
+        "ruf",
+        "land",
+        "gran",
+        "sil",
+        "ig",
+        "ak",
+        "cold",
+        "lumi",
+        "small"
+      ]
+    }
+  },
+  "current": [
+    {
+      "screen": [
+        1920,
+        1080
+      ],
+      "room": "class",
+      "canvasCSS": 1544.4,
+      "count": 96,
+      "mismatches": {}
+    },
+    {
+      "screen": [
+        1920,
+        1080
+      ],
+      "room": "library",
+      "canvasCSS": 1544.4,
+      "count": 96,
+      "mismatches": {}
+    },
+    {
+      "screen": [
+        1366,
+        768
+      ],
+      "room": "class",
+      "canvasCSS": 1035.8,
+      "count": 96,
+      "mismatches": {}
+    },
+    {
+      "screen": [
+        1366,
+        768
+      ],
+      "room": "library",
+      "canvasCSS": 1035.8,
+      "count": 96,
+      "mismatches": {}
+    },
+    {
+      "screen": [
+        1280,
+        720
+      ],
+      "room": "class",
+      "canvasCSS": 969.6,
+      "count": 96,
+      "mismatches": {}
+    },
+    {
+      "screen": [
+        1280,
+        720
+      ],
+      "room": "library",
+      "canvasCSS": 969.6,
+      "count": 96,
+      "mismatches": {}
+    },
+    {
+      "screen": [
+        1024,
+        768
+      ],
+      "room": "class",
+      "canvasCSS": 1003.5,
+      "count": 96,
+      "mismatches": {}
+    },
+    {
+      "screen": [
+        1024,
+        768
+      ],
+      "room": "library",
+      "canvasCSS": 1003.5,
+      "count": 96,
+      "mismatches": {}
+    },
+    {
+      "screen": [
+        844,
+        390
+      ],
+      "room": "class",
+      "canvasCSS": 531.5,
+      "count": 96,
+      "mismatches": {}
+    },
+    {
+      "screen": [
+        844,
+        390
+      ],
+      "room": "library",
+      "canvasCSS": 531.5,
+      "count": 96,
+      "mismatches": {}
+    },
+    {
+      "screen": [
+        390,
+        844
+      ],
+      "room": "class",
+      "canvasCSS": 382.2,
+      "count": 96,
+      "mismatches": {}
+    },
+    {
+      "screen": [
+        390,
+        844
+      ],
+      "room": "library",
+      "canvasCSS": 382.2,
+      "count": 96,
+      "mismatches": {}
+    }
+  ]
+}

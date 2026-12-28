@@ -1,0 +1,2972 @@
+{
+  "stamp": "2026-12-29T04:24:05+09:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "pw": "1.55.0",
+  "files": {
+    "background-interior-phase3-2": "1198de6f275d73ce503e840f1663ac47c21c16684b1fe7bc88a76f7989eff819",
+    "background-interaction-phase3-2-1": "e0a92297e42fd487b7a49664662200b2b1658bd754e14439177fe3a64834ec5f"
+  },
+  "cases": [
+    {
+      "size": [
+        1920,
+        1080,
+        1,
+        1600
+      ],
+      "edition": "3.2",
+      "start": {
+        "elapsed": 1098.6,
+        "wall": 756.9,
+        "make": 13.8,
+        "first": 55.2,
+        "total": 870.3,
+        "hit": false,
+        "canvas": 1600,
+        "css": 1544
+      },
+      "switches": [
+        {
+          "room": "library",
+          "elapsed": 143.4,
+          "wall": 110.5,
+          "make": 3.4,
+          "first": 11.2,
+          "total": 143.2,
+          "hit": false,
+          "canvas": 1600,
+          "css": 1544
+        },
+        {
+          "room": "class",
+          "elapsed": 28.7,
+          "wall": 0,
+          "make": 0.1,
+          "first": 4.9,
+          "total": 28.7,
+          "hit": true,
+          "canvas": 1600,
+          "css": 1544
+        },
+        {
+          "room": "library",
+          "elapsed": 48.8,
+          "wall": 0,
+          "make": 0.1,
+          "first": 5.1,
+          "total": 48.6,
+          "hit": true,
+          "canvas": 1600,
+          "css": 1544
+        },
+        {
+          "room": "class",
+          "elapsed": 25.8,
+          "wall": 0,
+          "make": 0.1,
+          "first": 5.3,
+          "total": 25.7,
+          "hit": true,
+          "canvas": 1600,
+          "css": 1544
+        }
+      ],
+      "samples": [
+        {
+          "room": "class",
+          "label": "探索",
+          "mode": "D",
+          "n": 90,
+          "start": 0,
+          "end": 4,
+          "fps": 60.0,
+          "gap": {
+            "mean": 16.666667,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "peak": 16.8
+          },
+          "js": {
+            "mean": 3.982222,
+            "med": 3.95,
+            "p95": 4.4,
+            "p99": 4.7,
+            "peak": 4.7
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 0.577778,
+          "jsAtPeak": 3.7,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "scale": 0.965,
+          "pick": {
+            "center": {
+              "mean": 0.002292,
+              "med": 0.0,
+              "p95": 0.008333,
+              "p99": 0.020833,
+              "peak": 0.020833,
+              "selected": "teacup",
+              "x": 1001,
+              "y": 414.5,
+              "first": 0.1,
+              "batch": 24
+            },
+            "edge": {
+              "mean": 0.000208,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "teacup",
+              "x": 976.95,
+              "y": 425.42,
+              "first": 0,
+              "batch": 24
+            },
+            "empty": {
+              "mean": 0.000833,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": null,
+              "x": 805,
+              "y": 35,
+              "first": 0,
+              "batch": 24
+            },
+            "near": {
+              "mean": 0.000417,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "jarfrog",
+              "x": 1098,
+              "y": 400,
+              "first": 0,
+              "batch": 24
+            },
+            "person": {
+              "mean": 0.0,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0,
+              "peak": 0,
+              "selected": "fin",
+              "x": 425,
+              "y": 428.413,
+              "first": 0,
+              "batch": 3
+            }
+          },
+          "cache": {
+            "retained": 34560000,
+            "bank": 0,
+            "legacy": 260040,
+            "mask": {
+              "bytes": 0,
+              "count": 0,
+              "hits": 0,
+              "builds": 0,
+              "patches": 0,
+              "scratch": 0
+            },
+            "totals": {
+              "hits": 321,
+              "misses": 4,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "class",
+          "label": "蒸発",
+          "mode": "G",
+          "n": 90,
+          "start": 3.9,
+          "end": 7.5,
+          "fps": 57.449253,
+          "gap": {
+            "mean": 17.406667,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 83.3,
+            "peak": 83.3
+          },
+          "js": {
+            "mean": 3.886667,
+            "med": 3.8,
+            "p95": 4.7,
+            "p99": 6,
+            "peak": 6
+          },
+          "late": [
+            1,
+            1,
+            0
+          ],
+          "peakTime": 5.86,
+          "jsAtPeak": 3.6,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "cache": {
+            "retained": 34560000,
+            "bank": 0,
+            "legacy": 260040,
+            "mask": {
+              "bytes": 0,
+              "count": 0,
+              "hits": 0,
+              "builds": 0,
+              "patches": 0,
+              "scratch": 0
+            },
+            "totals": {
+              "hits": 622,
+              "misses": 4,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "class",
+          "label": "鉢植え",
+          "mode": "G",
+          "n": 90,
+          "start": 8.1,
+          "end": 11,
+          "fps": 60.004,
+          "gap": {
+            "mean": 16.665556,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "peak": 16.8
+          },
+          "js": {
+            "mean": 3.673333,
+            "med": 3.65,
+            "p95": 4.1,
+            "p99": 4.5,
+            "peak": 4.5
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 9.002222,
+          "jsAtPeak": 3.7,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "state": {
+            "delta": 2,
+            "lift": 77.943685
+          },
+          "scale": 0.965,
+          "pick": {
+            "center": {
+              "mean": 0.000417,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "pot",
+              "x": 1001,
+              "y": 414.5,
+              "first": 0,
+              "batch": 24
+            },
+            "edge": {
+              "mean": 0.000208,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "teacup",
+              "x": 976.95,
+              "y": 425.42,
+              "first": 0,
+              "batch": 24
+            },
+            "empty": {
+              "mean": 0.000208,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": null,
+              "x": 805,
+              "y": 35,
+              "first": 0,
+              "batch": 24
+            },
+            "near": {
+              "mean": 0.0,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0,
+              "peak": 0,
+              "selected": "pot",
+              "x": 1098,
+              "y": 400,
+              "first": 0,
+              "batch": 24
+            },
+            "person": {
+              "mean": 0.0,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0,
+              "peak": 0,
+              "selected": "fin",
+              "x": 425,
+              "y": 428.413,
+              "first": 0,
+              "batch": 3
+            }
+          },
+          "cache": {
+            "retained": 34560000,
+            "bank": 0,
+            "legacy": 682176,
+            "mask": {
+              "bytes": 0,
+              "count": 0,
+              "hits": 0,
+              "builds": 0,
+              "patches": 0,
+              "scratch": 0
+            },
+            "totals": {
+              "hits": 927,
+              "misses": 5,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "library",
+          "label": "探索",
+          "mode": "D",
+          "n": 90,
+          "start": 0,
+          "end": 4,
+          "fps": 60.0,
+          "gap": {
+            "mean": 16.666667,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.9,
+            "peak": 16.9
+          },
+          "js": {
+            "mean": 4.293333,
+            "med": 4.2,
+            "p95": 5.5,
+            "p99": 7.2,
+            "peak": 7.2
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 1.244444,
+          "jsAtPeak": 4.4,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "scale": 0.965,
+          "pick": {
+            "center": {
+              "mean": 0.000417,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "bowl",
+              "x": 1015,
+              "y": 586,
+              "first": 0.1,
+              "batch": 24
+            },
+            "edge": {
+              "mean": 0.000208,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "bowl",
+              "x": 964.68,
+              "y": 612.32,
+              "first": 0,
+              "batch": 24
+            },
+            "empty": {
+              "mean": 0.000208,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": null,
+              "x": 805,
+              "y": 35,
+              "first": 0,
+              "batch": 24
+            },
+            "near": {
+              "mean": 0.000208,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "chainbook",
+              "x": 1148,
+              "y": 534,
+              "first": 0,
+              "batch": 24
+            },
+            "person": {
+              "mean": 0.0,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0,
+              "peak": 0,
+              "selected": "fin",
+              "x": 425,
+              "y": 428.413,
+              "first": 0,
+              "batch": 3
+            }
+          },
+          "cache": {
+            "retained": 34560000,
+            "bank": 0,
+            "legacy": 682176,
+            "mask": {
+              "bytes": 0,
+              "count": 0,
+              "hits": 0,
+              "builds": 0,
+              "patches": 0,
+              "scratch": 0
+            },
+            "totals": {
+              "hits": 1028,
+              "misses": 5,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "library",
+          "label": "融解",
+          "mode": "G",
+          "n": 90,
+          "start": 3.9,
+          "end": 7.5,
+          "fps": 60.008001,
+          "gap": {
+            "mean": 16.664444,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "peak": 16.8
+          },
+          "js": {
+            "mean": 4.19,
+            "med": 4.1,
+            "p95": 4.6,
+            "p99": 5.6,
+            "peak": 5.6
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 3.94,
+          "jsAtPeak": 4.1,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "cache": {
+            "retained": 34560000,
+            "bank": 0,
+            "legacy": 682176,
+            "mask": {
+              "bytes": 0,
+              "count": 0,
+              "hits": 0,
+              "builds": 0,
+              "patches": 0,
+              "scratch": 0
+            },
+            "totals": {
+              "hits": 1128,
+              "misses": 5,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "library",
+          "label": "水鉢",
+          "mode": "G",
+          "n": 90,
+          "start": 8.1,
+          "end": 11,
+          "fps": 59.996,
+          "gap": {
+            "mean": 16.667778,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "peak": 16.8
+          },
+          "js": {
+            "mean": 4.21,
+            "med": 4.1,
+            "p95": 5.1,
+            "p99": 6,
+            "peak": 6
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 9.066667,
+          "jsAtPeak": 4,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "state": {
+            "delta": 2,
+            "lift": 80.343106
+          },
+          "scale": 0.965,
+          "pick": {
+            "center": {
+              "mean": 0.000417,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "bowl",
+              "x": 1015,
+              "y": 452.471694,
+              "first": 0.1,
+              "batch": 24
+            },
+            "edge": {
+              "mean": 0.000208,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "bowl",
+              "x": 907.737888,
+              "y": 508.575406,
+              "first": 0,
+              "batch": 24
+            },
+            "empty": {
+              "mean": 0.000625,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": null,
+              "x": 805,
+              "y": 35,
+              "first": 0,
+              "batch": 24
+            },
+            "near": {
+              "mean": 0.0,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0,
+              "peak": 0,
+              "selected": "bowl",
+              "x": 1148,
+              "y": 534,
+              "first": 0,
+              "batch": 24
+            },
+            "person": {
+              "mean": 0.0,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0,
+              "peak": 0,
+              "selected": "fin",
+              "x": 425,
+              "y": 428.413,
+              "first": 0,
+              "batch": 3
+            }
+          },
+          "cache": {
+            "retained": 34560000,
+            "bank": 0,
+            "legacy": 682176,
+            "mask": {
+              "bytes": 0,
+              "count": 0,
+              "hits": 0,
+              "builds": 0,
+              "patches": 0,
+              "scratch": 0
+            },
+            "totals": {
+              "hits": 1230,
+              "misses": 5,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "library",
+          "label": "紙魚",
+          "mode": "I",
+          "n": 90,
+          "start": 10.8,
+          "end": 15.3,
+          "fps": 56.253516,
+          "gap": {
+            "mean": 17.776667,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 116.7,
+            "peak": 116.7
+          },
+          "js": {
+            "mean": 4.92,
+            "med": 4.9,
+            "p95": 6,
+            "p99": 7.2,
+            "peak": 7.2
+          },
+          "late": [
+            1,
+            1,
+            1
+          ],
+          "peakTime": 11.7,
+          "jsAtPeak": 5.7,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "cache": {
+            "retained": 34560000,
+            "bank": 0,
+            "legacy": 682176,
+            "mask": {
+              "bytes": 0,
+              "count": 0,
+              "hits": 0,
+              "builds": 0,
+              "patches": 0,
+              "scratch": 0
+            },
+            "totals": {
+              "hits": 1330,
+              "misses": 5,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "library",
+          "label": "紙魚再演",
+          "mode": "I",
+          "n": 90,
+          "start": 10.8,
+          "end": 15.3,
+          "fps": 60.004,
+          "gap": {
+            "mean": 16.665556,
+            "med": 16.7,
+            "p95": 16.7,
+            "p99": 16.8,
+            "peak": 16.8
+          },
+          "js": {
+            "mean": 4.817778,
+            "med": 4.7,
+            "p95": 6.1,
+            "p99": 8.2,
+            "peak": 8.2
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 13.85,
+          "jsAtPeak": 4.8,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "cache": {
+            "retained": 34560000,
+            "bank": 0,
+            "legacy": 682176,
+            "mask": {
+              "bytes": 0,
+              "count": 0,
+              "hits": 0,
+              "builds": 0,
+              "patches": 0,
+              "scratch": 0
+            },
+            "totals": {
+              "hits": 1430,
+              "misses": 5,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        }
+      ],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1660 SUPER (0x000021C4) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "size": [
+        1920,
+        1080,
+        1,
+        1600
+      ],
+      "edition": "3.2.1",
+      "start": {
+        "elapsed": 314.2,
+        "wall": 84.9,
+        "make": 21.6,
+        "first": 34.5,
+        "total": 165.8,
+        "hit": false,
+        "canvas": 1600,
+        "css": 1544
+      },
+      "switches": [
+        {
+          "room": "library",
+          "elapsed": 159.6,
+          "wall": 109.8,
+          "make": 13.3,
+          "first": 13.1,
+          "total": 159.3,
+          "hit": false,
+          "canvas": 1600,
+          "css": 1544
+        },
+        {
+          "room": "class",
+          "elapsed": 12,
+          "wall": 0,
+          "make": 0.4,
+          "first": 5.2,
+          "total": 11.9,
+          "hit": true,
+          "canvas": 1600,
+          "css": 1544
+        },
+        {
+          "room": "library",
+          "elapsed": 29,
+          "wall": 0,
+          "make": 0.1,
+          "first": 5.2,
+          "total": 28.9,
+          "hit": true,
+          "canvas": 1600,
+          "css": 1544
+        },
+        {
+          "room": "class",
+          "elapsed": 28.8,
+          "wall": 0,
+          "make": 0.2,
+          "first": 4.6,
+          "total": 28.8,
+          "hit": true,
+          "canvas": 1600,
+          "css": 1544
+        }
+      ],
+      "samples": [
+        {
+          "room": "class",
+          "label": "探索",
+          "mode": "D",
+          "n": 90,
+          "start": 0,
+          "end": 4,
+          "fps": 60.004,
+          "gap": {
+            "mean": 16.665556,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.9,
+            "peak": 16.9
+          },
+          "js": {
+            "mean": 4.138889,
+            "med": 4.0,
+            "p95": 5,
+            "p99": 8.7,
+            "peak": 8.7
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 1.688889,
+          "jsAtPeak": 4.3,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "scale": 0.965,
+          "pick": {
+            "center": {
+              "mean": 0.001458,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.008333,
+              "peak": 0.008333,
+              "selected": "teacup",
+              "x": 1001,
+              "y": 414.5,
+              "first": 0.4,
+              "batch": 24
+            },
+            "edge": {
+              "mean": 0.000625,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "teacup",
+              "x": 976.95,
+              "y": 425.42,
+              "first": 0,
+              "batch": 24
+            },
+            "empty": {
+              "mean": 0.000833,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": null,
+              "x": 805,
+              "y": 35,
+              "first": 0.1,
+              "batch": 24
+            },
+            "near": {
+              "mean": 0.836667,
+              "med": 0.80625,
+              "p95": 1.008333,
+              "p99": 1.0375,
+              "peak": 1.0375,
+              "selected": "jarfrog",
+              "x": 1111,
+              "y": 400,
+              "first": 1.3,
+              "batch": 24
+            },
+            "person": {
+              "mean": 1.183333,
+              "med": 1.133333,
+              "p95": 1.466667,
+              "p99": 1.466667,
+              "peak": 1.466667,
+              "selected": "fin",
+              "x": 425,
+              "y": 428.413,
+              "first": 2.4,
+              "batch": 3
+            }
+          },
+          "cache": {
+            "retained": 34560000,
+            "bank": 1252664,
+            "legacy": 0,
+            "mask": {
+              "bytes": 106648,
+              "limit": 3145728,
+              "count": 3,
+              "hits": 969,
+              "builds": 3,
+              "patches": 1023,
+              "scratch": 9604
+            },
+            "totals": {
+              "hits": 661,
+              "misses": 11,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "class",
+          "label": "蒸発",
+          "mode": "G",
+          "n": 90,
+          "start": 3.9,
+          "end": 7.5,
+          "fps": 60.0,
+          "gap": {
+            "mean": 16.666667,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "peak": 16.8
+          },
+          "js": {
+            "mean": 3.917778,
+            "med": 3.8,
+            "p95": 4.7,
+            "p99": 5.8,
+            "peak": 5.8
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 5.14,
+          "jsAtPeak": 3.9,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "cache": {
+            "retained": 34560000,
+            "bank": 1252664,
+            "legacy": 0,
+            "mask": {
+              "bytes": 106648,
+              "limit": 3145728,
+              "count": 3,
+              "hits": 971,
+              "builds": 3,
+              "patches": 1023,
+              "scratch": 9604
+            },
+            "totals": {
+              "hits": 1262,
+              "misses": 11,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "class",
+          "label": "鉢植え",
+          "mode": "G",
+          "n": 90,
+          "start": 8.1,
+          "end": 11,
+          "fps": 59.996,
+          "gap": {
+            "mean": 16.667778,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.9,
+            "peak": 16.9
+          },
+          "js": {
+            "mean": 3.937778,
+            "med": 3.8,
+            "p95": 4.7,
+            "p99": 6.6,
+            "peak": 6.6
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 10.613333,
+          "jsAtPeak": 4,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "state": {
+            "delta": 2,
+            "lift": 77.943685
+          },
+          "scale": 0.965,
+          "pick": {
+            "center": {
+              "mean": 0.006875,
+              "med": 0.004167,
+              "p95": 0.0125,
+              "p99": 0.045833,
+              "peak": 0.045833,
+              "selected": "teacup",
+              "x": 1001,
+              "y": 414.5,
+              "first": 0,
+              "batch": 24
+            },
+            "edge": {
+              "mean": 0.004375,
+              "med": 0.004167,
+              "p95": 0.008333,
+              "p99": 0.008333,
+              "peak": 0.008333,
+              "selected": "teacup",
+              "x": 976.95,
+              "y": 425.42,
+              "first": 0,
+              "batch": 24
+            },
+            "empty": {
+              "mean": 0.000417,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": null,
+              "x": 805,
+              "y": 35,
+              "first": 0,
+              "batch": 24
+            },
+            "near": {
+              "mean": 0.83375,
+              "med": 0.777083,
+              "p95": 1.1625,
+              "p99": 1.1625,
+              "peak": 1.1625,
+              "selected": "jarfrog",
+              "x": 1111,
+              "y": 400,
+              "first": 1.2,
+              "batch": 24
+            },
+            "person": {
+              "mean": 1.141667,
+              "med": 1.15,
+              "p95": 1.2,
+              "p99": 1.233333,
+              "peak": 1.233333,
+              "selected": "fin",
+              "x": 425,
+              "y": 428.413,
+              "first": 1.6,
+              "batch": 3
+            }
+          },
+          "cache": {
+            "retained": 34560000,
+            "bank": 1674800,
+            "legacy": 0,
+            "mask": {
+              "bytes": 307352,
+              "limit": 3145728,
+              "count": 4,
+              "hits": 3378,
+              "builds": 4,
+              "patches": 2046,
+              "scratch": 9604
+            },
+            "totals": {
+              "hits": 1874,
+              "misses": 12,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "library",
+          "label": "探索",
+          "mode": "D",
+          "n": 90,
+          "start": 0,
+          "end": 4,
+          "fps": 60.008001,
+          "gap": {
+            "mean": 16.664444,
+            "med": 16.7,
+            "p95": 16.9,
+            "p99": 16.9,
+            "peak": 16.9
+          },
+          "js": {
+            "mean": 3.873333,
+            "med": 3.8,
+            "p95": 4.5,
+            "p99": 6,
+            "peak": 6
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 0.222222,
+          "jsAtPeak": 3.9,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "scale": 0.965,
+          "pick": {
+            "center": {
+              "mean": 0.000625,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "bowl",
+              "x": 974,
+              "y": 588.6,
+              "first": 0,
+              "batch": 24
+            },
+            "edge": {
+              "mean": 0.000625,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "bowl",
+              "x": 933.4776,
+              "y": 613.464,
+              "first": 0,
+              "batch": 24
+            },
+            "empty": {
+              "mean": 0.001875,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.025,
+              "peak": 0.025,
+              "selected": null,
+              "x": 805,
+              "y": 35,
+              "first": 0,
+              "batch": 24
+            },
+            "near": {
+              "mean": 1.451458,
+              "med": 1.43125,
+              "p95": 1.654167,
+              "p99": 1.679167,
+              "peak": 1.679167,
+              "selected": "chainbook",
+              "x": 1165,
+              "y": 536,
+              "first": 1.5,
+              "batch": 24
+            },
+            "person": {
+              "mean": 1.185,
+              "med": 1.15,
+              "p95": 1.366667,
+              "p99": 1.733333,
+              "peak": 1.733333,
+              "selected": "fin",
+              "x": 425,
+              "y": 428.413,
+              "first": 1.7,
+              "batch": 3
+            }
+          },
+          "cache": {
+            "retained": 34560000,
+            "bank": 1674800,
+            "legacy": 0,
+            "mask": {
+              "bytes": 307352,
+              "limit": 3145728,
+              "count": 4,
+              "hits": 4341,
+              "builds": 4,
+              "patches": 3069,
+              "scratch": 9604
+            },
+            "totals": {
+              "hits": 2480,
+              "misses": 12,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "library",
+          "label": "融解",
+          "mode": "G",
+          "n": 90,
+          "start": 3.9,
+          "end": 7.5,
+          "fps": 60.004,
+          "gap": {
+            "mean": 16.665556,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.9,
+            "peak": 16.9
+          },
+          "js": {
+            "mean": 4.116667,
+            "med": 4.0,
+            "p95": 4.8,
+            "p99": 6.5,
+            "peak": 6.5
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 6.54,
+          "jsAtPeak": 3.9,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "cache": {
+            "retained": 34560000,
+            "bank": 1773296,
+            "legacy": 0,
+            "mask": {
+              "bytes": 346112,
+              "limit": 3145728,
+              "count": 5,
+              "hits": 4342,
+              "builds": 5,
+              "patches": 3069,
+              "scratch": 9604
+            },
+            "totals": {
+              "hits": 3080,
+              "misses": 13,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "library",
+          "label": "水鉢",
+          "mode": "G",
+          "n": 90,
+          "start": 8.1,
+          "end": 11,
+          "fps": 60.008001,
+          "gap": {
+            "mean": 16.664444,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.9,
+            "peak": 16.9
+          },
+          "js": {
+            "mean": 4.045556,
+            "med": 3.9,
+            "p95": 4.7,
+            "p99": 7.6,
+            "peak": 7.6
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 10.613333,
+          "jsAtPeak": 4.1,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "state": {
+            "delta": 2,
+            "lift": 83.041034
+          },
+          "scale": 0.965,
+          "pick": {
+            "center": {
+              "mean": 0.000833,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "bowl",
+              "x": 974,
+              "y": 455.315926,
+              "first": 0,
+              "batch": 24
+            },
+            "edge": {
+              "mean": 0.000833,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "bowl",
+              "x": 887.622452,
+              "y": 508.316028,
+              "first": 0,
+              "batch": 24
+            },
+            "empty": {
+              "mean": 0.0,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0,
+              "peak": 0,
+              "selected": null,
+              "x": 805,
+              "y": 35,
+              "first": 0,
+              "batch": 24
+            },
+            "near": {
+              "mean": 1.44375,
+              "med": 1.414583,
+              "p95": 1.554167,
+              "p99": 1.795833,
+              "peak": 1.795833,
+              "selected": "chainbook",
+              "x": 1165,
+              "y": 536,
+              "first": 1.6,
+              "batch": 24
+            },
+            "person": {
+              "mean": 1.215,
+              "med": 1.15,
+              "p95": 1.433333,
+              "p99": 1.533333,
+              "peak": 1.533333,
+              "selected": "fin",
+              "x": 425,
+              "y": 428.413,
+              "first": 1.4,
+              "batch": 3
+            }
+          },
+          "cache": {
+            "retained": 34560000,
+            "bank": 2235212,
+            "legacy": 0,
+            "mask": {
+              "bytes": 384872,
+              "limit": 3145728,
+              "count": 6,
+              "hits": 5786,
+              "builds": 6,
+              "patches": 4092,
+              "scratch": 9604
+            },
+            "totals": {
+              "hits": 3692,
+              "misses": 14,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "library",
+          "label": "紙魚",
+          "mode": "I",
+          "n": 90,
+          "start": 10.8,
+          "end": 15.3,
+          "fps": 60.0,
+          "gap": {
+            "mean": 16.666667,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "peak": 16.8
+          },
+          "js": {
+            "mean": 4.791111,
+            "med": 4.9,
+            "p95": 5.6,
+            "p99": 5.9,
+            "peak": 5.9
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 11.3,
+          "jsAtPeak": 4,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "cache": {
+            "retained": 34560000,
+            "bank": 2235212,
+            "legacy": 0,
+            "mask": {
+              "bytes": 384872,
+              "limit": 3145728,
+              "count": 6,
+              "hits": 5786,
+              "builds": 6,
+              "patches": 4092,
+              "scratch": 9604
+            },
+            "totals": {
+              "hits": 4292,
+              "misses": 14,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "library",
+          "label": "紙魚再演",
+          "mode": "I",
+          "n": 90,
+          "start": 10.8,
+          "end": 15.3,
+          "fps": 60.004,
+          "gap": {
+            "mean": 16.665556,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "peak": 16.8
+          },
+          "js": {
+            "mean": 4.515556,
+            "med": 4.5,
+            "p95": 5.2,
+            "p99": 7,
+            "peak": 7
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 11.2,
+          "jsAtPeak": 3.8,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "cache": {
+            "retained": 34560000,
+            "bank": 2235212,
+            "legacy": 0,
+            "mask": {
+              "bytes": 384872,
+              "limit": 3145728,
+              "count": 6,
+              "hits": 5786,
+              "builds": 6,
+              "patches": 4092,
+              "scratch": 9604
+            },
+            "totals": {
+              "hits": 4892,
+              "misses": 14,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        }
+      ],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1660 SUPER (0x000021C4) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "size": [
+        844,
+        390,
+        2,
+        1280
+      ],
+      "edition": "3.2.1",
+      "start": {
+        "elapsed": 327.1,
+        "wall": 91.8,
+        "make": 21.3,
+        "first": 34.9,
+        "total": 189.9,
+        "hit": false,
+        "canvas": 1280,
+        "css": 532
+      },
+      "switches": [
+        {
+          "room": "library",
+          "elapsed": 134.7,
+          "wall": 85.2,
+          "make": 12.7,
+          "first": 10.8,
+          "total": 134.5,
+          "hit": false,
+          "canvas": 1280,
+          "css": 532
+        },
+        {
+          "room": "class",
+          "elapsed": 29.7,
+          "wall": 0,
+          "make": 0.3,
+          "first": 4.9,
+          "total": 29.6,
+          "hit": true,
+          "canvas": 1280,
+          "css": 532
+        },
+        {
+          "room": "library",
+          "elapsed": 28.6,
+          "wall": 0,
+          "make": 0.3,
+          "first": 4.9,
+          "total": 28.5,
+          "hit": true,
+          "canvas": 1280,
+          "css": 532
+        },
+        {
+          "room": "class",
+          "elapsed": 28.9,
+          "wall": 0,
+          "make": 0.2,
+          "first": 4.9,
+          "total": 28.8,
+          "hit": true,
+          "canvas": 1280,
+          "css": 532
+        }
+      ],
+      "samples": [
+        {
+          "room": "class",
+          "label": "探索",
+          "mode": "D",
+          "n": 90,
+          "start": 0,
+          "end": 4,
+          "fps": 59.996,
+          "gap": {
+            "mean": 16.667778,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.9,
+            "peak": 16.9
+          },
+          "js": {
+            "mean": 3.778889,
+            "med": 3.7,
+            "p95": 4.4,
+            "p99": 5.5,
+            "peak": 5.5
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 1.022222,
+          "jsAtPeak": 3.8,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "scale": 0.3325,
+          "pick": {
+            "center": {
+              "mean": 0.594792,
+              "med": 0.589583,
+              "p95": 0.666667,
+              "p99": 0.7125,
+              "peak": 0.7125,
+              "selected": "teacup",
+              "x": 1001,
+              "y": 414.5,
+              "first": 1.1,
+              "batch": 24
+            },
+            "edge": {
+              "mean": 0.000833,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "teacup",
+              "x": 976.95,
+              "y": 425.42,
+              "first": 0,
+              "batch": 24
+            },
+            "empty": {
+              "mean": 0.000833,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": null,
+              "x": 805,
+              "y": 35,
+              "first": 0,
+              "batch": 24
+            },
+            "near": {
+              "mean": 0.735208,
+              "med": 0.725,
+              "p95": 0.795833,
+              "p99": 0.866667,
+              "peak": 0.866667,
+              "selected": "jarfrog",
+              "x": 1111,
+              "y": 400,
+              "first": 1.1,
+              "batch": 24
+            },
+            "person": {
+              "mean": 1.378333,
+              "med": 1.333333,
+              "p95": 1.6,
+              "p99": 1.633333,
+              "peak": 1.633333,
+              "selected": "fin",
+              "x": 425,
+              "y": 428.413,
+              "first": 1.8,
+              "batch": 3
+            }
+          },
+          "cache": {
+            "retained": 22118400,
+            "bank": 804580,
+            "legacy": 0,
+            "mask": {
+              "bytes": 106648,
+              "limit": 3145728,
+              "count": 3,
+              "hits": 1931,
+              "builds": 3,
+              "patches": 1504,
+              "scratch": 9604
+            },
+            "totals": {
+              "hits": 655,
+              "misses": 11,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "class",
+          "label": "蒸発",
+          "mode": "G",
+          "n": 90,
+          "start": 3.9,
+          "end": 7.5,
+          "fps": 60.004,
+          "gap": {
+            "mean": 16.665556,
+            "med": 16.7,
+            "p95": 16.9,
+            "p99": 16.9,
+            "peak": 16.9
+          },
+          "js": {
+            "mean": 4.006667,
+            "med": 3.8,
+            "p95": 4.9,
+            "p99": 6.5,
+            "peak": 6.5
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 6.02,
+          "jsAtPeak": 3.6,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "cache": {
+            "retained": 22118400,
+            "bank": 804580,
+            "legacy": 0,
+            "mask": {
+              "bytes": 106648,
+              "limit": 3145728,
+              "count": 3,
+              "hits": 1933,
+              "builds": 3,
+              "patches": 1504,
+              "scratch": 9604
+            },
+            "totals": {
+              "hits": 1256,
+              "misses": 11,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "class",
+          "label": "鉢植え",
+          "mode": "G",
+          "n": 90,
+          "start": 8.1,
+          "end": 11,
+          "fps": 59.996,
+          "gap": {
+            "mean": 16.667778,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.9,
+            "peak": 16.9
+          },
+          "js": {
+            "mean": 3.702222,
+            "med": 3.7,
+            "p95": 4.2,
+            "p99": 4.8,
+            "peak": 4.8
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 10.967778,
+          "jsAtPeak": 3.4,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "state": {
+            "delta": 2,
+            "lift": 77.943685
+          },
+          "scale": 0.3325,
+          "pick": {
+            "center": {
+              "mean": 0.576042,
+              "med": 0.554167,
+              "p95": 0.666667,
+              "p99": 0.766667,
+              "peak": 0.766667,
+              "selected": "teacup",
+              "x": 1001,
+              "y": 414.5,
+              "first": 1,
+              "batch": 24
+            },
+            "edge": {
+              "mean": 0.042917,
+              "med": 0.041667,
+              "p95": 0.045833,
+              "p99": 0.045833,
+              "peak": 0.045833,
+              "selected": "teacup",
+              "x": 976.95,
+              "y": 425.42,
+              "first": 0,
+              "batch": 24
+            },
+            "empty": {
+              "mean": 0.000833,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": null,
+              "x": 805,
+              "y": 35,
+              "first": 0.1,
+              "batch": 24
+            },
+            "near": {
+              "mean": 0.767917,
+              "med": 0.766667,
+              "p95": 0.820833,
+              "p99": 0.833333,
+              "peak": 0.833333,
+              "selected": "jarfrog",
+              "x": 1111,
+              "y": 400,
+              "first": 1.1,
+              "batch": 24
+            },
+            "person": {
+              "mean": 1.325,
+              "med": 1.3,
+              "p95": 1.4,
+              "p99": 1.633333,
+              "peak": 1.633333,
+              "selected": "fin",
+              "x": 425,
+              "y": 428.413,
+              "first": 1.8,
+              "batch": 3
+            }
+          },
+          "cache": {
+            "retained": 22118400,
+            "bank": 1087252,
+            "legacy": 0,
+            "mask": {
+              "bytes": 307352,
+              "limit": 3145728,
+              "count": 4,
+              "hits": 4340,
+              "builds": 4,
+              "patches": 3008,
+              "scratch": 9604
+            },
+            "totals": {
+              "hits": 1868,
+              "misses": 12,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "library",
+          "label": "探索",
+          "mode": "D",
+          "n": 90,
+          "start": 0,
+          "end": 4,
+          "fps": 59.996,
+          "gap": {
+            "mean": 16.667778,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.9,
+            "peak": 16.9
+          },
+          "js": {
+            "mean": 3.935556,
+            "med": 3.9,
+            "p95": 4.4,
+            "p99": 6.2,
+            "peak": 6.2
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 3.111111,
+          "jsAtPeak": 4.1,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "scale": 0.3325,
+          "pick": {
+            "center": {
+              "mean": 0.000833,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "bowl",
+              "x": 974,
+              "y": 588.6,
+              "first": 0,
+              "batch": 24
+            },
+            "edge": {
+              "mean": 0.000625,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "bowl",
+              "x": 933.4776,
+              "y": 613.464,
+              "first": 0,
+              "batch": 24
+            },
+            "empty": {
+              "mean": 0.000833,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": null,
+              "x": 805,
+              "y": 35,
+              "first": 0,
+              "batch": 24
+            },
+            "near": {
+              "mean": 1.949375,
+              "med": 1.925,
+              "p95": 2.241667,
+              "p99": 2.3,
+              "peak": 2.3,
+              "selected": "chainbook",
+              "x": 1165,
+              "y": 536,
+              "first": 2,
+              "batch": 24
+            },
+            "person": {
+              "mean": 1.345,
+              "med": 1.333333,
+              "p95": 1.533333,
+              "p99": 1.533333,
+              "peak": 1.533333,
+              "selected": "fin",
+              "x": 425,
+              "y": 428.413,
+              "first": 1.8,
+              "batch": 3
+            }
+          },
+          "cache": {
+            "retained": 22118400,
+            "bank": 1087252,
+            "legacy": 0,
+            "mask": {
+              "bytes": 307352,
+              "limit": 3145728,
+              "count": 4,
+              "hits": 5303,
+              "builds": 4,
+              "patches": 4031,
+              "scratch": 9604
+            },
+            "totals": {
+              "hits": 2474,
+              "misses": 12,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "library",
+          "label": "融解",
+          "mode": "G",
+          "n": 90,
+          "start": 3.9,
+          "end": 7.5,
+          "fps": 60.004,
+          "gap": {
+            "mean": 16.665556,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "peak": 16.8
+          },
+          "js": {
+            "mean": 4.165556,
+            "med": 4.1,
+            "p95": 4.7,
+            "p99": 6.9,
+            "peak": 6.9
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 4.18,
+          "jsAtPeak": 4.4,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "cache": {
+            "retained": 22118400,
+            "bank": 1155832,
+            "legacy": 0,
+            "mask": {
+              "bytes": 346112,
+              "limit": 3145728,
+              "count": 5,
+              "hits": 5304,
+              "builds": 5,
+              "patches": 4031,
+              "scratch": 9604
+            },
+            "totals": {
+              "hits": 3074,
+              "misses": 13,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "library",
+          "label": "水鉢",
+          "mode": "G",
+          "n": 90,
+          "start": 8.1,
+          "end": 11,
+          "fps": 60.0,
+          "gap": {
+            "mean": 16.666667,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.9,
+            "peak": 16.9
+          },
+          "js": {
+            "mean": 4.053333,
+            "med": 4.0,
+            "p95": 4.8,
+            "p99": 5.2,
+            "peak": 5.2
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 10.581111,
+          "jsAtPeak": 4.1,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "state": {
+            "delta": 2,
+            "lift": 83.041034
+          },
+          "scale": 0.3325,
+          "pick": {
+            "center": {
+              "mean": 0.000625,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "bowl",
+              "x": 974,
+              "y": 455.315926,
+              "first": 0,
+              "batch": 24
+            },
+            "edge": {
+              "mean": 0.000625,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "bowl",
+              "x": 887.622452,
+              "y": 508.316028,
+              "first": 0,
+              "batch": 24
+            },
+            "empty": {
+              "mean": 0.001875,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.029167,
+              "peak": 0.029167,
+              "selected": null,
+              "x": 805,
+              "y": 35,
+              "first": 0,
+              "batch": 24
+            },
+            "near": {
+              "mean": 1.904583,
+              "med": 1.885417,
+              "p95": 2.070833,
+              "p99": 2.258333,
+              "peak": 2.258333,
+              "selected": "chainbook",
+              "x": 1165,
+              "y": 536,
+              "first": 2.1,
+              "batch": 24
+            },
+            "person": {
+              "mean": 1.321667,
+              "med": 1.333333,
+              "p95": 1.366667,
+              "p99": 1.366667,
+              "peak": 1.366667,
+              "selected": "fin",
+              "x": 425,
+              "y": 428.413,
+              "first": 1.8,
+              "batch": 3
+            }
+          },
+          "cache": {
+            "retained": 22118400,
+            "bank": 1486096,
+            "legacy": 0,
+            "mask": {
+              "bytes": 384872,
+              "limit": 3145728,
+              "count": 6,
+              "hits": 6748,
+              "builds": 6,
+              "patches": 5054,
+              "scratch": 9604
+            },
+            "totals": {
+              "hits": 3686,
+              "misses": 14,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "library",
+          "label": "紙魚",
+          "mode": "I",
+          "n": 90,
+          "start": 10.8,
+          "end": 15.3,
+          "fps": 59.996,
+          "gap": {
+            "mean": 16.667778,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.9,
+            "peak": 16.9
+          },
+          "js": {
+            "mean": 4.534444,
+            "med": 4.6,
+            "p95": 5.1,
+            "p99": 5.8,
+            "peak": 5.8
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 11.7,
+          "jsAtPeak": 4.6,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "cache": {
+            "retained": 22118400,
+            "bank": 1486096,
+            "legacy": 0,
+            "mask": {
+              "bytes": 384872,
+              "limit": 3145728,
+              "count": 6,
+              "hits": 6748,
+              "builds": 6,
+              "patches": 5054,
+              "scratch": 9604
+            },
+            "totals": {
+              "hits": 4286,
+              "misses": 14,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "library",
+          "label": "紙魚再演",
+          "mode": "I",
+          "n": 90,
+          "start": 10.8,
+          "end": 15.3,
+          "fps": 60.004,
+          "gap": {
+            "mean": 16.665556,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.9,
+            "peak": 16.9
+          },
+          "js": {
+            "mean": 4.414444,
+            "med": 4.45,
+            "p95": 5.1,
+            "p99": 6,
+            "peak": 6
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 15.2,
+          "jsAtPeak": 4.3,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "cache": {
+            "retained": 22118400,
+            "bank": 1486096,
+            "legacy": 0,
+            "mask": {
+              "bytes": 384872,
+              "limit": 3145728,
+              "count": 6,
+              "hits": 6748,
+              "builds": 6,
+              "patches": 5054,
+              "scratch": 9604
+            },
+            "totals": {
+              "hits": 4886,
+              "misses": 14,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        }
+      ],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1660 SUPER (0x000021C4) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "size": [
+        844,
+        390,
+        2,
+        1280
+      ],
+      "edition": "3.2",
+      "start": {
+        "elapsed": 268.6,
+        "wall": 84.4,
+        "make": 6.4,
+        "first": 32.2,
+        "total": 150.4,
+        "hit": false,
+        "canvas": 1280,
+        "css": 827
+      },
+      "switches": [
+        {
+          "room": "library",
+          "elapsed": 147.8,
+          "wall": 114.8,
+          "make": 3.1,
+          "first": 11.6,
+          "total": 147.4,
+          "hit": false,
+          "canvas": 1280,
+          "css": 827
+        },
+        {
+          "room": "class",
+          "elapsed": 29.3,
+          "wall": 0,
+          "make": 0.2,
+          "first": 4.9,
+          "total": 29.2,
+          "hit": true,
+          "canvas": 1280,
+          "css": 827
+        },
+        {
+          "room": "library",
+          "elapsed": 29.5,
+          "wall": 0,
+          "make": 0.1,
+          "first": 5.1,
+          "total": 29.5,
+          "hit": true,
+          "canvas": 1280,
+          "css": 827
+        },
+        {
+          "room": "class",
+          "elapsed": 28.9,
+          "wall": 0,
+          "make": 0.1,
+          "first": 4.5,
+          "total": 28.8,
+          "hit": true,
+          "canvas": 1280,
+          "css": 827
+        }
+      ],
+      "samples": [
+        {
+          "room": "class",
+          "label": "探索",
+          "mode": "D",
+          "n": 90,
+          "start": 0,
+          "end": 4,
+          "fps": 60.004,
+          "gap": {
+            "mean": 16.665556,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "peak": 16.8
+          },
+          "js": {
+            "mean": 3.744444,
+            "med": 3.7,
+            "p95": 4.4,
+            "p99": 4.7,
+            "peak": 4.7
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 1.733333,
+          "jsAtPeak": 3.3,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "scale": 0.516875,
+          "pick": {
+            "center": {
+              "mean": 0.00125,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "teacup",
+              "x": 1001,
+              "y": 414.5,
+              "first": 0,
+              "batch": 24
+            },
+            "edge": {
+              "mean": 0.000208,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "teacup",
+              "x": 976.95,
+              "y": 425.42,
+              "first": 0,
+              "batch": 24
+            },
+            "empty": {
+              "mean": 0.00125,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.016667,
+              "peak": 0.016667,
+              "selected": null,
+              "x": 805,
+              "y": 35,
+              "first": 0.1,
+              "batch": 24
+            },
+            "near": {
+              "mean": 0.000208,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "jarfrog",
+              "x": 1098,
+              "y": 400,
+              "first": 0,
+              "batch": 24
+            },
+            "person": {
+              "mean": 0.001667,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0.033333,
+              "peak": 0.033333,
+              "selected": "fin",
+              "x": 425,
+              "y": 428.413,
+              "first": 0,
+              "batch": 3
+            }
+          },
+          "cache": {
+            "retained": 22118400,
+            "bank": 0,
+            "legacy": 168520,
+            "mask": {
+              "bytes": 0,
+              "count": 0,
+              "hits": 0,
+              "builds": 0,
+              "patches": 0,
+              "scratch": 0
+            },
+            "totals": {
+              "hits": 321,
+              "misses": 4,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "class",
+          "label": "蒸発",
+          "mode": "G",
+          "n": 90,
+          "start": 3.9,
+          "end": 7.5,
+          "fps": 60.0,
+          "gap": {
+            "mean": 16.666667,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "peak": 16.8
+          },
+          "js": {
+            "mean": 4.305556,
+            "med": 4.1,
+            "p95": 5.6,
+            "p99": 7,
+            "peak": 7
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 4.1,
+          "jsAtPeak": 3.9,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "cache": {
+            "retained": 22118400,
+            "bank": 0,
+            "legacy": 168520,
+            "mask": {
+              "bytes": 0,
+              "count": 0,
+              "hits": 0,
+              "builds": 0,
+              "patches": 0,
+              "scratch": 0
+            },
+            "totals": {
+              "hits": 622,
+              "misses": 4,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "class",
+          "label": "鉢植え",
+          "mode": "G",
+          "n": 90,
+          "start": 8.1,
+          "end": 11,
+          "fps": 60.0,
+          "gap": {
+            "mean": 16.666667,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.9,
+            "peak": 16.9
+          },
+          "js": {
+            "mean": 3.776667,
+            "med": 3.7,
+            "p95": 4.6,
+            "p99": 5.5,
+            "peak": 5.5
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 10.742222,
+          "jsAtPeak": 3.9,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "state": {
+            "delta": 2,
+            "lift": 77.943685
+          },
+          "scale": 0.516875,
+          "pick": {
+            "center": {
+              "mean": 0.0,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0,
+              "peak": 0,
+              "selected": "pot",
+              "x": 1001,
+              "y": 414.5,
+              "first": 0,
+              "batch": 24
+            },
+            "edge": {
+              "mean": 0.000417,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "teacup",
+              "x": 976.95,
+              "y": 425.42,
+              "first": 0,
+              "batch": 24
+            },
+            "empty": {
+              "mean": 0.000417,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": null,
+              "x": 805,
+              "y": 35,
+              "first": 0,
+              "batch": 24
+            },
+            "near": {
+              "mean": 0.0,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0,
+              "peak": 0,
+              "selected": "pot",
+              "x": 1098,
+              "y": 400,
+              "first": 0,
+              "batch": 24
+            },
+            "person": {
+              "mean": 0.0,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0,
+              "peak": 0,
+              "selected": "fin",
+              "x": 425,
+              "y": 428.413,
+              "first": 0,
+              "batch": 3
+            }
+          },
+          "cache": {
+            "retained": 22118400,
+            "bank": 0,
+            "legacy": 451192,
+            "mask": {
+              "bytes": 0,
+              "count": 0,
+              "hits": 0,
+              "builds": 0,
+              "patches": 0,
+              "scratch": 0
+            },
+            "totals": {
+              "hits": 927,
+              "misses": 5,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "library",
+          "label": "探索",
+          "mode": "D",
+          "n": 90,
+          "start": 0,
+          "end": 4,
+          "fps": 60.004,
+          "gap": {
+            "mean": 16.665556,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.9,
+            "peak": 16.9
+          },
+          "js": {
+            "mean": 4.241111,
+            "med": 4.2,
+            "p95": 4.8,
+            "p99": 5.2,
+            "peak": 5.2
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 1.022222,
+          "jsAtPeak": 4.1,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "scale": 0.516875,
+          "pick": {
+            "center": {
+              "mean": 0.000417,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "bowl",
+              "x": 1015,
+              "y": 586,
+              "first": 0,
+              "batch": 24
+            },
+            "edge": {
+              "mean": 0.000417,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "bowl",
+              "x": 964.68,
+              "y": 612.32,
+              "first": 0,
+              "batch": 24
+            },
+            "empty": {
+              "mean": 0.000417,
+              "med": 0.0,
+              "p95": 0.004167,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": null,
+              "x": 805,
+              "y": 35,
+              "first": 0,
+              "batch": 24
+            },
+            "near": {
+              "mean": 0.001042,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0.020833,
+              "peak": 0.020833,
+              "selected": "chainbook",
+              "x": 1148,
+              "y": 534,
+              "first": 0,
+              "batch": 24
+            },
+            "person": {
+              "mean": 0.0,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0,
+              "peak": 0,
+              "selected": "fin",
+              "x": 425,
+              "y": 428.413,
+              "first": 0,
+              "batch": 3
+            }
+          },
+          "cache": {
+            "retained": 22118400,
+            "bank": 0,
+            "legacy": 451192,
+            "mask": {
+              "bytes": 0,
+              "count": 0,
+              "hits": 0,
+              "builds": 0,
+              "patches": 0,
+              "scratch": 0
+            },
+            "totals": {
+              "hits": 1028,
+              "misses": 5,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "library",
+          "label": "融解",
+          "mode": "G",
+          "n": 90,
+          "start": 3.9,
+          "end": 7.5,
+          "fps": 60.0,
+          "gap": {
+            "mean": 16.666667,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.9,
+            "peak": 16.9
+          },
+          "js": {
+            "mean": 4.388889,
+            "med": 4.3,
+            "p95": 5.1,
+            "p99": 7.5,
+            "peak": 7.5
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 6.22,
+          "jsAtPeak": 4,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "cache": {
+            "retained": 22118400,
+            "bank": 0,
+            "legacy": 451192,
+            "mask": {
+              "bytes": 0,
+              "count": 0,
+              "hits": 0,
+              "builds": 0,
+              "patches": 0,
+              "scratch": 0
+            },
+            "totals": {
+              "hits": 1128,
+              "misses": 5,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "library",
+          "label": "水鉢",
+          "mode": "G",
+          "n": 90,
+          "start": 8.1,
+          "end": 11,
+          "fps": 60.0,
+          "gap": {
+            "mean": 16.666667,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "peak": 16.8
+          },
+          "js": {
+            "mean": 4.187778,
+            "med": 4.1,
+            "p95": 4.8,
+            "p99": 6.5,
+            "peak": 6.5
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 8.132222,
+          "jsAtPeak": 5,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "state": {
+            "delta": 2,
+            "lift": 80.343106
+          },
+          "scale": 0.516875,
+          "pick": {
+            "center": {
+              "mean": 0.000208,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "bowl",
+              "x": 1015,
+              "y": 452.471694,
+              "first": 0,
+              "batch": 24
+            },
+            "edge": {
+              "mean": 0.000208,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": "bowl",
+              "x": 907.737888,
+              "y": 508.575406,
+              "first": 0,
+              "batch": 24
+            },
+            "empty": {
+              "mean": 0.000208,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0.004167,
+              "peak": 0.004167,
+              "selected": null,
+              "x": 805,
+              "y": 35,
+              "first": 0,
+              "batch": 24
+            },
+            "near": {
+              "mean": 0.0,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0,
+              "peak": 0,
+              "selected": "bowl",
+              "x": 1148,
+              "y": 534,
+              "first": 0,
+              "batch": 24
+            },
+            "person": {
+              "mean": 0.0,
+              "med": 0.0,
+              "p95": 0,
+              "p99": 0,
+              "peak": 0,
+              "selected": "fin",
+              "x": 425,
+              "y": 428.413,
+              "first": 0,
+              "batch": 3
+            }
+          },
+          "cache": {
+            "retained": 22118400,
+            "bank": 0,
+            "legacy": 451192,
+            "mask": {
+              "bytes": 0,
+              "count": 0,
+              "hits": 0,
+              "builds": 0,
+              "patches": 0,
+              "scratch": 0
+            },
+            "totals": {
+              "hits": 1230,
+              "misses": 5,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "library",
+          "label": "紙魚",
+          "mode": "I",
+          "n": 90,
+          "start": 10.8,
+          "end": 15.3,
+          "fps": 60.004,
+          "gap": {
+            "mean": 16.665556,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "peak": 16.8
+          },
+          "js": {
+            "mean": 4.638889,
+            "med": 4.55,
+            "p95": 5.7,
+            "p99": 6.8,
+            "peak": 6.8
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 10.85,
+          "jsAtPeak": 4,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "cache": {
+            "retained": 22118400,
+            "bank": 0,
+            "legacy": 451192,
+            "mask": {
+              "bytes": 0,
+              "count": 0,
+              "hits": 0,
+              "builds": 0,
+              "patches": 0,
+              "scratch": 0
+            },
+            "totals": {
+              "hits": 1330,
+              "misses": 5,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        },
+        {
+          "room": "library",
+          "label": "紙魚再演",
+          "mode": "I",
+          "n": 90,
+          "start": 10.8,
+          "end": 15.3,
+          "fps": 60.004,
+          "gap": {
+            "mean": 16.665556,
+            "med": 16.7,
+            "p95": 16.8,
+            "p99": 16.9,
+            "peak": 16.9
+          },
+          "js": {
+            "mean": 4.437778,
+            "med": 4.4,
+            "p95": 5,
+            "p99": 5.6,
+            "peak": 5.6
+          },
+          "late": [
+            0,
+            0,
+            0
+          ],
+          "peakTime": 13.05,
+          "jsAtPeak": 4.3,
+          "maskBuilds": 0,
+          "maskPatches": 0,
+          "cache": {
+            "retained": 22118400,
+            "bank": 0,
+            "legacy": 451192,
+            "mask": {
+              "bytes": 0,
+              "count": 0,
+              "hits": 0,
+              "builds": 0,
+              "patches": 0,
+              "scratch": 0
+            },
+            "totals": {
+              "hits": 1430,
+              "misses": 5,
+              "direct": 0,
+              "evicted": 0
+            }
+          }
+        }
+      ],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1660 SUPER (0x000021C4) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  ],
+  "edge": "159.0.4402.78"
+}
