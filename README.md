@@ -104,12 +104,13 @@ python -m http.server 8000 --bind 127.0.0.1
 | [動作ギャラリー](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-motion-phase2-10/) | [2.10　動作基盤と代表9体](lab/character-motion-phase2-10/README.md) | [動作設計](lab/character-motion-phase2-10/MOTION_DESIGN.md) | [検証](lab/character-motion-phase2-10/VERIFICATION.md) |
 | [環境オブジェクト](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/object-art/) | [3.0-A・B　調査と自然物5点の試作](lab/object-art/README.md) | [調査](lab/object-art/ENVIRONMENT_ART_RESEARCH.md)・[技術設計](lab/object-art/TECHNICAL_DESIGN.md) | [検証](lab/object-art/VERIFICATION.md) |
 | [描画方式の比較室](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/object-render-bench/) | [3.0-C　描画方式の比較](lab/object-render-bench/README.md) | [量産と背景制作](lab/object-render-bench/PRODUCTION_GUIDE.md) | [検証](lab/object-render-bench/VERIFICATION.md)・[性能](lab/object-render-bench/PERFORMANCE.md) |
+| [魔法学院・中庭](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/background-courtyard-phase3-1/) | [3.1　背景、人物、環境物と魔法の総合展示](lab/background-courtyard-phase3-1/README.md) | [参考画との比較](lab/background-courtyard-phase3-1/VISUAL_COMPARISON.md)・[制作ガイド](lab/background-courtyard-phase3-1/PRODUCTION_GUIDE.md) | [検証](lab/background-courtyard-phase3-1/VERIFICATION.md)・[性能](lab/background-courtyard-phase3-1/PERFORMANCE.md) |
 
 ## 今後の制作候補
 
 第一章の量産では、コードから描いて場面単位でキャッシュする方式を基本とし、生成に時間のかかる背景層だけを事前画像化する方針が決まっています。量産と本編統合はこれからです。
 
-- 背景デザインと、背景・人物・オブジェクトを一緒に置いたときの見え方を検証する
+- 中庭の試作をもとに、背景と人物・オブジェクトを一緒に置いたときの品質基準を決める
 - 環境オブジェクトや動作の制作、魔法演出や UI の改善を進める
 - 本編統合に必要な構造を検討し、PC や iPad 実機で性能を確かめる
 - 第一章のビジュアル刷新を本編に反映し、第二章以降の制作を検討する
