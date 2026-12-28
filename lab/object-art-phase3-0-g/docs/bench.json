@@ -1,0 +1,273 @@
+{
+ "env": {
+  "edge": "159.0.4402.78",
+  "os": "Windows-11-10.0.26300-SP0",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1660 SUPER (0x000021C4) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ },
+ "real": {
+  "make": [
+   {
+    "kind": "roofkite",
+    "normal": 1.8,
+    "ice": 4.2,
+    "hurt": 2.7,
+    "light": 3,
+    "stone": 3,
+    "small": 2.8,
+    "dark": 2.9,
+    "reach": 0.02
+   },
+   {
+    "kind": "oldlamp",
+    "normal": 2,
+    "ice": 4.7,
+    "hurt": 2.2,
+    "stone": 3.2,
+    "small": 3.4,
+    "dark": 2,
+    "reach": 0.185
+   },
+   {
+    "kind": "pumpkin",
+    "normal": 3.4,
+    "ice": 4.6,
+    "hurt": 3.6,
+    "light": 2.8,
+    "stone": 2.4,
+    "small": 2.6,
+    "dark": 2.3,
+    "reach": 0
+   },
+   {
+    "kind": "kite",
+    "normal": 1.1,
+    "ice": 2.5,
+    "hurt": 1.5,
+    "light": 1.9,
+    "stone": 1.9,
+    "small": 1.7,
+    "dark": 1.5,
+    "reach": 0.195
+   },
+   {
+    "kind": "rlamp",
+    "normal": 1.3,
+    "ice": 2.8,
+    "hurt": 1.4,
+    "stone": 1.8,
+    "small": 1.9,
+    "dark": 1.3,
+    "reach": 0.12
+   },
+   {
+    "kind": "cart",
+    "normal": 7.5,
+    "ice": 7.8,
+    "hurt": 4.7,
+    "light": 4.9,
+    "stone": 4.6,
+    "small": 4.5,
+    "dark": 4.4,
+    "reach": 0.45
+   }
+  ],
+  "scene": {
+   "kite now": {
+    "js": [
+     0.3,
+     0.4
+    ],
+    "gap": [
+     33.3,
+     33.4
+    ]
+   },
+   "kite f": {
+    "js": [
+     0.4,
+     0.5
+    ],
+    "gap": [
+     33.3,
+     33.4
+    ]
+   },
+   "pumpkin now": {
+    "js": [
+     0.2,
+     0.3
+    ],
+    "gap": [
+     33.3,
+     33.4
+    ]
+   },
+   "pumpkin f": {
+    "js": [
+     0.2,
+     0.4
+    ],
+    "gap": [
+     33.3,
+     33.5
+    ]
+   },
+   "lamp now": {
+    "js": [
+     0.3,
+     0.5
+    ],
+    "gap": [
+     49.8,
+     50.1
+    ]
+   },
+   "lamp f": {
+    "js": [
+     0.4,
+     0.6
+    ],
+    "gap": [
+     49.9,
+     50.1
+    ]
+   }
+  }
+ },
+ "slow": {
+  "make": [
+   {
+    "kind": "roofkite",
+    "normal": 9.6,
+    "ice": 15.2,
+    "hurt": 7.4,
+    "light": 8.7,
+    "stone": 9.2,
+    "small": 8.5,
+    "dark": 7.6,
+    "reach": 0.045
+   },
+   {
+    "kind": "oldlamp",
+    "normal": 11.7,
+    "ice": 15,
+    "hurt": 12.6,
+    "stone": 8.5,
+    "small": 7.3,
+    "dark": 12,
+    "reach": 0.015
+   },
+   {
+    "kind": "pumpkin",
+    "normal": 18.9,
+    "ice": 18.2,
+    "hurt": 11.3,
+    "light": 9.9,
+    "stone": 10.8,
+    "small": 10.1,
+    "dark": 9.5,
+    "reach": 0.01
+   },
+   {
+    "kind": "kite",
+    "normal": 7.2,
+    "ice": 10.3,
+    "hurt": 6.7,
+    "light": 5.9,
+    "stone": 7.4,
+    "small": 5.5,
+    "dark": 5.8,
+    "reach": 0.01
+   },
+   {
+    "kind": "rlamp",
+    "normal": 7.2,
+    "ice": 11.2,
+    "hurt": 9.1,
+    "stone": 7.1,
+    "small": 6.3,
+    "dark": 7.6,
+    "reach": 0.005
+   },
+   {
+    "kind": "cart",
+    "normal": 49.7,
+    "ice": 37.2,
+    "hurt": 22,
+    "light": 20.7,
+    "stone": 19.9,
+    "small": 21.8,
+    "dark": 18.5,
+    "reach": 0
+   }
+  ],
+  "scene": {
+   "kite now": {
+    "js": [
+     2.2,
+     3.1
+    ],
+    "gap": [
+     150,
+     166.7
+    ]
+   },
+   "kite f": {
+    "js": [
+     3.2,
+     4.7
+    ],
+    "gap": [
+     150,
+     166.7
+    ]
+   },
+   "pumpkin now": {
+    "js": [
+     1.3,
+     2.2
+    ],
+    "gap": [
+     150,
+     166.7
+    ]
+   },
+   "pumpkin f": {
+    "js": [
+     1.6,
+     3.4
+    ],
+    "gap": [
+     150,
+     166.6
+    ]
+   },
+   "lamp now": {
+    "js": [
+     2.1,
+     2.8
+    ],
+    "gap": [
+     150,
+     166.7
+    ]
+   },
+   "lamp f": {
+    "js": [
+     2.7,
+     4.5
+    ],
+    "gap": [
+     150,
+     166.8
+    ]
+   }
+  }
+ },
+ "code": {
+  "join.js": 6243,
+  "oldlamp.js": 7982,
+  "pumpkin.js": 11616,
+  "roofkite.js": 4920
+ }
+}
