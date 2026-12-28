@@ -50,3 +50,11 @@ python -B tools/check.py --url https://shioa2006-game.github.io/FINN_THE_WORD_MA
 - **人間の評価**　未実施。祖父の言葉の詰まりが伝わるか、校長の数え方、先生とアクセルの仕草に性格が出ているかを確認したい。
 - **Dotsの評価**　今回分は未実施。2体の木人の次の行動、図書館の注目先、スマートフォンでの小さい手と綿毛の見分けやすさを初見で観察してほしい。
 - **実機・統合**　iPad、Safari、内蔵GPUのみのPCは未確認。大図書館の初登場とCPU制限時の負荷、台詞送りに合わせた接続、道具を手放す演技、連続魔法や保存後の再開などは[統合時の課題](INTEGRATION_GUIDE.md)。本編の変更・通しプレイは今回の対象外。
+
+## 公開先での確認
+
+2026年12月29日、[実装・図版・資料の反映時点](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE/commit/33ad66bdbbf5035f884932d4e0e9a1e1ce4d4cf8)の[Pages配信](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE/actions/runs/52324076614)成功後、[公開中の動作劇場](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-motion-phase2-11/)で上記の `--url` 検査を実施した。
+
+- 専用 Edge で五演目310回、7発の位置、操作、URLからの時刻復元、PNG保存、旧研究室4ページの起動を再確認。検査中に通信失敗、HTTPエラー、コンソールエラー、描画例外なし。
+- 新規のHTML・CSS・JS 13ファイルとWebP 32点を公開先から取得してローカルと比較。合計4,423,149バイト、45件すべて一致。共有元のスクリプトはブラウザーでの起動確認に含み、このバイト照合の対象からは除外した。
+- 性能表にはローカル実測を使用。公開サーバーの速度や実機での評価は含まない。
