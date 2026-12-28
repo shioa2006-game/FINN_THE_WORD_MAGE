@@ -1,0 +1,3664 @@
+{
+  "created": "2026-12-29T05:10:46+09:00",
+  "digest": "80b8d929562fe8e1a330bd7885f8d96dd82b5f060cd41aec1bd44625d463f126",
+  "system": "Windows-11-10.0.26300-SP0",
+  "playwright": "1.55.0",
+  "profiles": [
+    {
+      "screen": [
+        1920,
+        1080
+      ],
+      "ui": "A",
+      "dpr": 1,
+      "boot": {
+        "start": 1439.2,
+        "width": 1920,
+        "height": 774,
+        "wall": 1191.1,
+        "make": 21.8,
+        "mem": {
+          "heap": 7681387,
+          "static": 24883200,
+          "canvas": 5944320,
+          "objects": 643844,
+          "mask": 67888,
+          "scratch": 9608,
+          "furniture": 386568,
+          "nodes": 361,
+          "builds": 2,
+          "evictions": 0
+        }
+      },
+      "idle": {
+        "seconds": 2,
+        "n": 120,
+        "avg": 16.667,
+        "med": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "peak": 16.8,
+        "ms": 2000.0,
+        "fps": 60.0,
+        "late": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expand": null,
+      "input": {
+        "sync": {
+          "n": 12,
+          "avg": 1.667,
+          "med": 1.2,
+          "p95": 7.1,
+          "p99": 7.1,
+          "peak": 7.1
+        },
+        "next": {
+          "n": 12,
+          "avg": 17.033,
+          "med": 16.8,
+          "p95": 20.8,
+          "p99": 20.8,
+          "peak": 20.8
+        },
+        "seen": {
+          "n": 12,
+          "avg": 33.125,
+          "med": 33.4,
+          "p95": 34.7,
+          "p99": 34.7,
+          "peak": 34.7
+        }
+      },
+      "class": {
+        "room": "class",
+        "tokens": [
+          "ak",
+          "ig"
+        ],
+        "events": [
+          "wet",
+          "steam"
+        ],
+        "n": 115,
+        "avg": 19.42,
+        "med": 16.7,
+        "p95": 16.8,
+        "p99": 116.5,
+        "peak": 216.6,
+        "ms": 2233.3,
+        "fps": 51.49,
+        "late": [
+          2,
+          2,
+          2
+        ]
+      },
+      "library": {
+        "room": "library",
+        "tokens": [
+          "non",
+          "ig",
+          "ig"
+        ],
+        "events": [
+          "freeze",
+          "melt"
+        ],
+        "n": 130,
+        "avg": 16.666,
+        "med": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "peak": 16.8,
+        "ms": 2166.6,
+        "fps": 60.0,
+        "late": [
+          0,
+          0,
+          0
+        ]
+      },
+      "end": {
+        "heap": 11394078,
+        "static": 49766400,
+        "canvas": 5944320,
+        "objects": 1893060,
+        "mask": 106648,
+        "scratch": 9608,
+        "furniture": 695968,
+        "nodes": 380,
+        "builds": 3,
+        "evictions": 0
+      }
+    },
+    {
+      "screen": [
+        1920,
+        1080
+      ],
+      "ui": "B",
+      "dpr": 1,
+      "boot": {
+        "start": 1378.5,
+        "width": 1920,
+        "height": 1080,
+        "wall": 1183.5,
+        "make": 22.4,
+        "mem": {
+          "heap": 7442250,
+          "static": 24883200,
+          "canvas": 8294400,
+          "objects": 643844,
+          "mask": 67888,
+          "scratch": 9608,
+          "furniture": 386568,
+          "nodes": 395,
+          "builds": 2,
+          "evictions": 0
+        }
+      },
+      "idle": {
+        "seconds": 2,
+        "n": 120,
+        "avg": 16.668,
+        "med": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "peak": 17,
+        "ms": 2000.2,
+        "fps": 59.99,
+        "late": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expand": {
+        "n": 97,
+        "avg": 18.899,
+        "med": 16.7,
+        "p95": 16.9,
+        "p99": 183.4,
+        "peak": 183.4,
+        "ms": 1833.2,
+        "fps": 52.91,
+        "late": [
+          2,
+          2,
+          1
+        ]
+      },
+      "input": {
+        "sync": {
+          "n": 12,
+          "avg": 1.842,
+          "med": 1.5,
+          "p95": 4.2,
+          "p99": 4.2,
+          "peak": 4.2
+        },
+        "next": {
+          "n": 12,
+          "avg": 16.9,
+          "med": 16.7,
+          "p95": 20.9,
+          "p99": 20.9,
+          "peak": 20.9
+        },
+        "seen": {
+          "n": 12,
+          "avg": 33.342,
+          "med": 33.45,
+          "p95": 34.3,
+          "p99": 34.3,
+          "peak": 34.3
+        }
+      },
+      "class": {
+        "room": "class",
+        "tokens": [
+          "ak",
+          "ig"
+        ],
+        "events": [
+          "wet",
+          "steam"
+        ],
+        "n": 124,
+        "avg": 17.473,
+        "med": 16.7,
+        "p95": 16.8,
+        "p99": 33.3,
+        "peak": 100.1,
+        "ms": 2166.6,
+        "fps": 57.23,
+        "late": [
+          1,
+          1,
+          1
+        ]
+      },
+      "library": {
+        "room": "library",
+        "tokens": [
+          "non",
+          "ig",
+          "ig"
+        ],
+        "events": [
+          "freeze",
+          "melt"
+        ],
+        "n": 130,
+        "avg": 16.666,
+        "med": 16.7,
+        "p95": 16.8,
+        "p99": 16.9,
+        "peak": 16.9,
+        "ms": 2166.6,
+        "fps": 60.0,
+        "late": [
+          0,
+          0,
+          0
+        ]
+      },
+      "end": {
+        "heap": 11049611,
+        "static": 49766400,
+        "canvas": 8294400,
+        "objects": 1893060,
+        "mask": 106648,
+        "scratch": 9608,
+        "furniture": 695968,
+        "nodes": 414,
+        "builds": 3,
+        "evictions": 0
+      }
+    },
+    {
+      "screen": [
+        1920,
+        1080
+      ],
+      "ui": "C",
+      "dpr": 1,
+      "boot": {
+        "start": 1174.2,
+        "width": 1920,
+        "height": 907,
+        "wall": 984.2,
+        "make": 22,
+        "mem": {
+          "heap": 7685753,
+          "static": 24883200,
+          "canvas": 6965760,
+          "objects": 643844,
+          "mask": 67888,
+          "scratch": 9608,
+          "furniture": 386568,
+          "nodes": 361,
+          "builds": 2,
+          "evictions": 0
+        }
+      },
+      "idle": {
+        "seconds": 2,
+        "n": 120,
+        "avg": 16.667,
+        "med": 16.7,
+        "p95": 16.8,
+        "p99": 16.9,
+        "peak": 17,
+        "ms": 2000.1,
+        "fps": 60.0,
+        "late": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expand": {
+        "n": 98,
+        "avg": 18.536,
+        "med": 16.7,
+        "p95": 16.9,
+        "p99": 133.3,
+        "peak": 133.3,
+        "ms": 1816.5,
+        "fps": 53.95,
+        "late": [
+          2,
+          2,
+          1
+        ]
+      },
+      "input": {
+        "sync": {
+          "n": 12,
+          "avg": 2.1,
+          "med": 1.3,
+          "p95": 5.6,
+          "p99": 5.6,
+          "peak": 5.6
+        },
+        "next": {
+          "n": 12,
+          "avg": 16.85,
+          "med": 16.8,
+          "p95": 19.1,
+          "p99": 19.1,
+          "peak": 19.1
+        },
+        "seen": {
+          "n": 12,
+          "avg": 32.983,
+          "med": 33.4,
+          "p95": 35.1,
+          "p99": 35.1,
+          "peak": 35.1
+        }
+      },
+      "class": {
+        "room": "class",
+        "tokens": [
+          "ak",
+          "ig"
+        ],
+        "events": [
+          "wet",
+          "steam"
+        ],
+        "n": 117,
+        "avg": 18.946,
+        "med": 16.7,
+        "p95": 16.8,
+        "p99": 83.3,
+        "peak": 200,
+        "ms": 2216.7,
+        "fps": 52.78,
+        "late": [
+          2,
+          2,
+          1
+        ]
+      },
+      "library": {
+        "room": "library",
+        "tokens": [
+          "non",
+          "ig",
+          "ig"
+        ],
+        "events": [
+          "freeze",
+          "melt"
+        ],
+        "n": 130,
+        "avg": 16.665,
+        "med": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "peak": 16.8,
+        "ms": 2166.5,
+        "fps": 60.0,
+        "late": [
+          0,
+          0,
+          0
+        ]
+      },
+      "end": {
+        "heap": 12596529,
+        "static": 49766400,
+        "canvas": 6282240,
+        "objects": 1893060,
+        "mask": 106648,
+        "scratch": 9608,
+        "furniture": 695968,
+        "nodes": 380,
+        "builds": 3,
+        "evictions": 0
+      }
+    },
+    {
+      "screen": [
+        1024,
+        768
+      ],
+      "ui": "C",
+      "dpr": 2,
+      "boot": {
+        "start": 1167.9,
+        "width": 2048,
+        "height": 1152,
+        "wall": 977.6,
+        "make": 20.5,
+        "mem": {
+          "heap": 7720611,
+          "static": 28311552,
+          "canvas": 9437184,
+          "objects": 809468,
+          "mask": 67888,
+          "scratch": 9608,
+          "furniture": 439216,
+          "nodes": 361,
+          "builds": 2,
+          "evictions": 0
+        }
+      },
+      "idle": {
+        "seconds": 2,
+        "n": 120,
+        "avg": 16.668,
+        "med": 16.7,
+        "p95": 16.8,
+        "p99": 16.9,
+        "peak": 16.9,
+        "ms": 2000.1,
+        "fps": 60.0,
+        "late": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expand": {
+        "n": 99,
+        "avg": 18.351,
+        "med": 16.7,
+        "p95": 16.9,
+        "p99": 133.2,
+        "peak": 133.2,
+        "ms": 1816.7,
+        "fps": 54.49,
+        "late": [
+          3,
+          2,
+          1
+        ]
+      },
+      "input": {
+        "sync": {
+          "n": 12,
+          "avg": 1.617,
+          "med": 1.2,
+          "p95": 5.1,
+          "p99": 5.1,
+          "peak": 5.1
+        },
+        "next": {
+          "n": 12,
+          "avg": 16.85,
+          "med": 16.7,
+          "p95": 17.7,
+          "p99": 17.7,
+          "peak": 17.7
+        },
+        "seen": {
+          "n": 12,
+          "avg": 33.783,
+          "med": 33.55,
+          "p95": 37,
+          "p99": 37,
+          "peak": 37
+        }
+      },
+      "class": {
+        "room": "class",
+        "tokens": [
+          "ak",
+          "ig"
+        ],
+        "events": [
+          "wet",
+          "steam"
+        ],
+        "n": 113,
+        "avg": 19.765,
+        "med": 16.7,
+        "p95": 16.8,
+        "p99": 99.9,
+        "peak": 216.6,
+        "ms": 2233.4,
+        "fps": 50.6,
+        "late": [
+          3,
+          3,
+          1
+        ]
+      },
+      "library": {
+        "room": "library",
+        "tokens": [
+          "non",
+          "ig",
+          "ig"
+        ],
+        "events": [
+          "freeze",
+          "melt"
+        ],
+        "n": 130,
+        "avg": 16.666,
+        "med": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "peak": 16.9,
+        "ms": 2166.6,
+        "fps": 60.0,
+        "late": [
+          0,
+          0,
+          0
+        ]
+      },
+      "end": {
+        "heap": 11222433,
+        "static": 56623104,
+        "canvas": 8568832,
+        "objects": 2185036,
+        "mask": 106648,
+        "scratch": 9608,
+        "furniture": 791520,
+        "nodes": 380,
+        "builds": 3,
+        "evictions": 0
+      }
+    },
+    {
+      "screen": [
+        1024,
+        768
+      ],
+      "ui": "B",
+      "dpr": 2,
+      "boot": {
+        "start": 1361.7,
+        "width": 2048,
+        "height": 1152,
+        "wall": 1191.5,
+        "make": 20.4,
+        "mem": {
+          "heap": 7698481,
+          "static": 28311552,
+          "canvas": 9437184,
+          "objects": 809468,
+          "mask": 67888,
+          "scratch": 9608,
+          "furniture": 439216,
+          "nodes": 395,
+          "builds": 2,
+          "evictions": 0
+        }
+      },
+      "idle": {
+        "seconds": 2,
+        "n": 120,
+        "avg": 16.668,
+        "med": 16.7,
+        "p95": 16.8,
+        "p99": 16.9,
+        "peak": 16.9,
+        "ms": 2000.1,
+        "fps": 60.0,
+        "late": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expand": {
+        "n": 97,
+        "avg": 18.557,
+        "med": 16.7,
+        "p95": 16.9,
+        "p99": 150.1,
+        "peak": 150.1,
+        "ms": 1800.0,
+        "fps": 53.89,
+        "late": [
+          2,
+          1,
+          1
+        ]
+      },
+      "input": {
+        "sync": {
+          "n": 12,
+          "avg": 1.775,
+          "med": 1.5,
+          "p95": 5.3,
+          "p99": 5.3,
+          "peak": 5.3
+        },
+        "next": {
+          "n": 12,
+          "avg": 17.583,
+          "med": 16.85,
+          "p95": 25,
+          "p99": 25,
+          "peak": 25
+        },
+        "seen": {
+          "n": 12,
+          "avg": 34.217,
+          "med": 33.6,
+          "p95": 38.3,
+          "p99": 38.3,
+          "peak": 38.3
+        }
+      },
+      "class": {
+        "room": "class",
+        "tokens": [
+          "ak",
+          "ig"
+        ],
+        "events": [
+          "wet",
+          "steam"
+        ],
+        "n": 122,
+        "avg": 17.761,
+        "med": 16.7,
+        "p95": 16.8,
+        "p99": 66.6,
+        "peak": 99.9,
+        "ms": 2166.8,
+        "fps": 56.3,
+        "late": [
+          2,
+          2,
+          0
+        ]
+      },
+      "library": {
+        "room": "library",
+        "tokens": [
+          "non",
+          "ig",
+          "ig"
+        ],
+        "events": [
+          "freeze",
+          "melt"
+        ],
+        "n": 130,
+        "avg": 16.665,
+        "med": 16.7,
+        "p95": 16.8,
+        "p99": 16.9,
+        "peak": 16.9,
+        "ms": 2166.5,
+        "fps": 60.0,
+        "late": [
+          0,
+          0,
+          0
+        ]
+      },
+      "end": {
+        "heap": 11013566,
+        "static": 56623104,
+        "canvas": 9437184,
+        "objects": 2185036,
+        "mask": 106648,
+        "scratch": 9608,
+        "furniture": 791520,
+        "nodes": 414,
+        "builds": 3,
+        "evictions": 0
+      }
+    },
+    {
+      "screen": [
+        1024,
+        768
+      ],
+      "ui": "A",
+      "dpr": 2,
+      "boot": {
+        "start": 1227.5,
+        "width": 2048,
+        "height": 1122,
+        "wall": 1033.1,
+        "make": 21.5,
+        "mem": {
+          "heap": 7752158,
+          "static": 28311552,
+          "canvas": 9191424,
+          "objects": 809468,
+          "mask": 67888,
+          "scratch": 9608,
+          "furniture": 439216,
+          "nodes": 361,
+          "builds": 2,
+          "evictions": 0
+        }
+      },
+      "idle": {
+        "seconds": 2,
+        "n": 120,
+        "avg": 16.667,
+        "med": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "peak": 16.8,
+        "ms": 2000.0,
+        "fps": 60.0,
+        "late": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expand": null,
+      "input": {
+        "sync": {
+          "n": 12,
+          "avg": 1.542,
+          "med": 1.2,
+          "p95": 5.4,
+          "p99": 5.4,
+          "peak": 5.4
+        },
+        "next": {
+          "n": 12,
+          "avg": 16.742,
+          "med": 16.75,
+          "p95": 17.4,
+          "p99": 17.4,
+          "peak": 17.4
+        },
+        "seen": {
+          "n": 12,
+          "avg": 33.142,
+          "med": 33.4,
+          "p95": 34.1,
+          "p99": 34.1,
+          "peak": 34.1
+        }
+      },
+      "class": {
+        "room": "class",
+        "tokens": [
+          "ak",
+          "ig"
+        ],
+        "events": [
+          "wet",
+          "steam"
+        ],
+        "n": 109,
+        "avg": 20.335,
+        "med": 16.7,
+        "p95": 16.9,
+        "p99": 133,
+        "peak": 199.8,
+        "ms": 2216.5,
+        "fps": 49.18,
+        "late": [
+          3,
+          3,
+          3
+        ]
+      },
+      "library": {
+        "room": "library",
+        "tokens": [
+          "non",
+          "ig",
+          "ig"
+        ],
+        "events": [
+          "freeze",
+          "melt"
+        ],
+        "n": 130,
+        "avg": 16.666,
+        "med": 16.7,
+        "p95": 16.8,
+        "p99": 16.9,
+        "peak": 16.9,
+        "ms": 2166.6,
+        "fps": 60.0,
+        "late": [
+          0,
+          0,
+          0
+        ]
+      },
+      "end": {
+        "heap": 10020940,
+        "static": 56623104,
+        "canvas": 9191424,
+        "objects": 2185036,
+        "mask": 106648,
+        "scratch": 9608,
+        "furniture": 791520,
+        "nodes": 380,
+        "builds": 3,
+        "evictions": 0
+      },
+      "resize": [
+        [
+          1024,
+          768,
+          2048,
+          1122,
+          false
+        ],
+        [
+          1280,
+          720,
+          2560,
+          998,
+          false
+        ],
+        [
+          1366,
+          1024,
+          2560,
+          1440,
+          false
+        ],
+        [
+          1024,
+          768,
+          2048,
+          1122,
+          false
+        ]
+      ],
+      "full": [
+        {
+          "fullscreen": true,
+          "w": 1024,
+          "h": 768,
+          "cw": 2048,
+          "ch": 1122
+        },
+        {
+          "fullscreen": false,
+          "w": 1024,
+          "h": 768,
+          "cw": 2048,
+          "ch": 1026
+        }
+      ],
+      "soak": {
+        "actions": 27,
+        "snapshots": [
+          {
+            "s": 0,
+            "heap": 13238187,
+            "static": 56623104,
+            "canvas": 9191424,
+            "objects": 2010508,
+            "mask": 106648,
+            "scratch": 9608,
+            "furniture": 791520,
+            "nodes": 365,
+            "builds": 3,
+            "evictions": 0
+          },
+          {
+            "s": 15.98,
+            "heap": 13983169,
+            "static": 56623104,
+            "canvas": 9437184,
+            "objects": 2241508,
+            "mask": 106648,
+            "scratch": 9608,
+            "furniture": 791520,
+            "nodes": 409,
+            "builds": 3,
+            "evictions": 0
+          },
+          {
+            "s": 31.97,
+            "heap": 15597487,
+            "static": 56623104,
+            "canvas": 8568832,
+            "objects": 2241508,
+            "mask": 106648,
+            "scratch": 9608,
+            "furniture": 791520,
+            "nodes": 375,
+            "builds": 3,
+            "evictions": 0
+          },
+          {
+            "s": 45.67,
+            "heap": 18832043,
+            "static": 56623104,
+            "canvas": 8568832,
+            "objects": 2241508,
+            "mask": 106648,
+            "scratch": 9608,
+            "furniture": 791520,
+            "nodes": 375,
+            "builds": 3,
+            "evictions": 0
+          },
+          {
+            "s": 61.65,
+            "heap": 14950157,
+            "static": 56623104,
+            "canvas": 9191424,
+            "objects": 2241508,
+            "mask": 106648,
+            "scratch": 9608,
+            "furniture": 791520,
+            "nodes": 375,
+            "builds": 3,
+            "evictions": 0
+          }
+        ],
+        "switches": {
+          "n": 27,
+          "avg": 32.078,
+          "med": 32.5,
+          "p95": 32.9,
+          "p99": 33.1,
+          "peak": 33.1
+        },
+        "n": 3690,
+        "avg": 16.703,
+        "med": 16.7,
+        "p95": 16.8,
+        "p99": 16.9,
+        "peak": 149.9,
+        "ms": 61632.4,
+        "fps": 59.87,
+        "late": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "layouts": [
+    {
+      "screen": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "rows": [
+        {
+          "ui": "A",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 14,
+          "smallTile": [
+            390.31,
+            122
+          ],
+          "area": 2073600,
+          "uiPct": 30.4,
+          "world": 1442692.99,
+          "worldPct": 69.57,
+          "fin": 318.42,
+          "floor": 42,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            390.31,
+            122
+          ],
+          "kana": 22.8,
+          "gloss": 18.47,
+          "cast": [
+            316.16,
+            141
+          ],
+          "book": null,
+          "translation": 20.33
+        },
+        {
+          "ui": "A",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 26,
+          "smallTile": [
+            113.61,
+            122
+          ],
+          "area": 2073600,
+          "uiPct": 30.4,
+          "world": 1442692.99,
+          "worldPct": 69.57,
+          "fin": 318.42,
+          "floor": 42,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            113.61,
+            122
+          ],
+          "kana": 19,
+          "gloss": 15.39,
+          "cast": [
+            316.16,
+            141
+          ],
+          "book": null,
+          "translation": 20.33
+        },
+        {
+          "ui": "B",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 5,
+          "smallTile": null,
+          "area": 2073600,
+          "uiPct": 3.46,
+          "world": 2001777.52,
+          "worldPct": 96.54,
+          "fin": 318.42,
+          "floor": 304.8,
+          "below": [],
+          "cards": 0,
+          "tile": null,
+          "kana": null,
+          "gloss": null,
+          "cast": null,
+          "book": [
+            318.44,
+            89.3
+          ],
+          "translation": null
+        },
+        {
+          "ui": "B",
+          "level": "early",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 16,
+          "smallTile": [
+            287.39,
+            185.44
+          ],
+          "area": 2073600,
+          "uiPct": 27.18,
+          "world": 1488529.76,
+          "worldPct": 71.78,
+          "fin": 318.42,
+          "floor": 42,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            287.41,
+            185.44
+          ],
+          "kana": 23.56,
+          "gloss": 19.08,
+          "cast": [
+            407.95,
+            53.72
+          ],
+          "book": [
+            120.56,
+            43.14
+          ],
+          "translation": 20.33
+        },
+        {
+          "ui": "B",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 5,
+          "smallTile": null,
+          "area": 2073600,
+          "uiPct": 3.46,
+          "world": 2001777.52,
+          "worldPct": 96.54,
+          "fin": 318.42,
+          "floor": 304.8,
+          "below": [],
+          "cards": 0,
+          "tile": null,
+          "kana": null,
+          "gloss": null,
+          "cast": null,
+          "book": [
+            318.44,
+            89.3
+          ],
+          "translation": null
+        },
+        {
+          "ui": "B",
+          "level": "all",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 28,
+          "smallTile": [
+            213.8,
+            54.2
+          ],
+          "area": 2073600,
+          "uiPct": 27.18,
+          "world": 1488529.76,
+          "worldPct": 71.78,
+          "fin": 318.42,
+          "floor": 42,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            213.8,
+            54.2
+          ],
+          "kana": 18.81,
+          "gloss": 15.24,
+          "cast": [
+            407.95,
+            53.72
+          ],
+          "book": [
+            120.56,
+            43.14
+          ],
+          "translation": 20.33
+        },
+        {
+          "ui": "C",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 14,
+          "smallTile": [
+            218,
+            141
+          ],
+          "area": 2073600,
+          "uiPct": 18.11,
+          "world": 1698052.99,
+          "worldPct": 81.89,
+          "fin": 318.42,
+          "floor": 131.8,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            218,
+            141
+          ],
+          "kana": 19,
+          "gloss": 15.39,
+          "cast": [
+            240.86,
+            141
+          ],
+          "book": null,
+          "translation": 19
+        },
+        {
+          "ui": "C",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 16,
+          "smallTile": [
+            138.02,
+            141
+          ],
+          "area": 2073600,
+          "uiPct": 18.11,
+          "world": 1698052.99,
+          "worldPct": 81.89,
+          "fin": 318.42,
+          "floor": 131.8,
+          "below": [],
+          "cards": 4,
+          "tile": [
+            138.02,
+            141
+          ],
+          "kana": 19,
+          "gloss": 15.39,
+          "cast": [
+            240.86,
+            141
+          ],
+          "book": [
+            81.69,
+            141
+          ],
+          "translation": 19
+        },
+        {
+          "ui": "C",
+          "level": "all",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 27,
+          "smallTile": [
+            138.02,
+            67.7
+          ],
+          "area": 2073600,
+          "uiPct": 26.39,
+          "world": 1526422.99,
+          "worldPct": 73.61,
+          "fin": 318.42,
+          "floor": 42.41,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            138.02,
+            141
+          ],
+          "kana": 19,
+          "gloss": 15.39,
+          "cast": [
+            240.86,
+            141
+          ],
+          "book": [
+            81.69,
+            141
+          ],
+          "translation": 19
+        }
+      ]
+    },
+    {
+      "screen": [
+        1536,
+        864
+      ],
+      "dpr": 1,
+      "rows": [
+        {
+          "ui": "A",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 14,
+          "smallTile": [
+            309.94,
+            101.94
+          ],
+          "area": 1327104,
+          "uiPct": 32.78,
+          "world": 891838.62,
+          "worldPct": 67.2,
+          "fin": 254.74,
+          "floor": 33.6,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            309.95,
+            101.94
+          ],
+          "kana": 21.2,
+          "gloss": 17.17,
+          "cast": [
+            252.92,
+            116.3
+          ],
+          "book": null,
+          "translation": 18.9
+        },
+        {
+          "ui": "A",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 26,
+          "smallTile": [
+            90.89,
+            101.94
+          ],
+          "area": 1327104,
+          "uiPct": 32.78,
+          "world": 891838.62,
+          "worldPct": 67.2,
+          "fin": 254.74,
+          "floor": 33.6,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            90.89,
+            101.94
+          ],
+          "kana": 17.66,
+          "gloss": 14.31,
+          "cast": [
+            252.92,
+            116.3
+          ],
+          "book": null,
+          "translation": 18.9
+        },
+        {
+          "ui": "B",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 5,
+          "smallTile": null,
+          "area": 1327104,
+          "uiPct": 4.67,
+          "world": 1265078.32,
+          "worldPct": 95.33,
+          "fin": 254.74,
+          "floor": 243.84,
+          "below": [],
+          "cards": 0,
+          "tile": null,
+          "kana": null,
+          "gloss": null,
+          "cast": null,
+          "book": [
+            296.14,
+            83.02
+          ],
+          "translation": null
+        },
+        {
+          "ui": "B",
+          "level": "early",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 16,
+          "smallTile": [
+            228.66,
+            158.56
+          ],
+          "area": 1327104,
+          "uiPct": 30.51,
+          "world": 907391.76,
+          "worldPct": 68.37,
+          "fin": 254.74,
+          "floor": 33.38,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            228.66,
+            158.56
+          ],
+          "kana": 21.9,
+          "gloss": 17.74,
+          "cast": [
+            325.5,
+            51.2
+          ],
+          "book": [
+            112.59,
+            40.22
+          ],
+          "translation": 18.9
+        },
+        {
+          "ui": "B",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 5,
+          "smallTile": null,
+          "area": 1327104,
+          "uiPct": 4.67,
+          "world": 1265078.32,
+          "worldPct": 95.33,
+          "fin": 254.74,
+          "floor": 243.84,
+          "below": [],
+          "cards": 0,
+          "tile": null,
+          "kana": null,
+          "gloss": null,
+          "cast": null,
+          "book": [
+            296.14,
+            83.02
+          ],
+          "translation": null
+        },
+        {
+          "ui": "B",
+          "level": "all",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 28,
+          "smallTile": [
+            169.73,
+            46.56
+          ],
+          "area": 1327104,
+          "uiPct": 30.84,
+          "world": 902737.68,
+          "worldPct": 68.02,
+          "fin": 254.74,
+          "floor": 33.35,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            169.75,
+            46.56
+          ],
+          "kana": 17.49,
+          "gloss": 14.16,
+          "cast": [
+            325.5,
+            51.97
+          ],
+          "book": [
+            112.59,
+            40.22
+          ],
+          "translation": 18.9
+        },
+        {
+          "ui": "C",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 14,
+          "smallTile": [
+            174.41,
+            116.3
+          ],
+          "area": 1327104,
+          "uiPct": 19.99,
+          "world": 1061878.62,
+          "worldPct": 80.01,
+          "fin": 254.74,
+          "floor": 95.54,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            174.41,
+            116.3
+          ],
+          "kana": 17.66,
+          "gloss": 14.31,
+          "cast": [
+            192.7,
+            116.3
+          ],
+          "book": null,
+          "translation": 17.66
+        },
+        {
+          "ui": "C",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 16,
+          "smallTile": [
+            107.45,
+            116.3
+          ],
+          "area": 1327104,
+          "uiPct": 19.99,
+          "world": 1061878.62,
+          "worldPct": 80.01,
+          "fin": 254.74,
+          "floor": 95.54,
+          "below": [],
+          "cards": 4,
+          "tile": [
+            107.47,
+            116.3
+          ],
+          "kana": 17.66,
+          "gloss": 14.31,
+          "cast": [
+            192.7,
+            116.3
+          ],
+          "book": [
+            75.95,
+            116.31
+          ],
+          "translation": 17.66
+        },
+        {
+          "ui": "C",
+          "level": "all",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 27,
+          "smallTile": [
+            107.45,
+            62.95
+          ],
+          "area": 1327104,
+          "uiPct": 29.77,
+          "world": 931774.62,
+          "worldPct": 70.21,
+          "fin": 254.74,
+          "floor": 33.6,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            107.47,
+            116.3
+          ],
+          "kana": 17.66,
+          "gloss": 14.31,
+          "cast": [
+            192.7,
+            116.3
+          ],
+          "book": [
+            75.95,
+            116.31
+          ],
+          "translation": 17.66
+        }
+      ]
+    },
+    {
+      "screen": [
+        1366,
+        768
+      ],
+      "dpr": 1,
+      "rows": [
+        {
+          "ui": "A",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 14,
+          "smallTile": [
+            275.64,
+            90.61
+          ],
+          "area": 1049088,
+          "uiPct": 33.34,
+          "world": 699154.4,
+          "worldPct": 66.64,
+          "fin": 226.54,
+          "floor": 29.88,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            275.64,
+            90.61
+          ],
+          "kana": 18.85,
+          "gloss": 15.27,
+          "cast": [
+            224.94,
+            103.61
+          ],
+          "book": null,
+          "translation": 16.81
+        },
+        {
+          "ui": "A",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 26,
+          "smallTile": [
+            80.83,
+            90.61
+          ],
+          "area": 1049088,
+          "uiPct": 33.34,
+          "world": 699154.4,
+          "worldPct": 66.64,
+          "fin": 226.54,
+          "floor": 29.88,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            80.84,
+            90.61
+          ],
+          "kana": 15.71,
+          "gloss": 12.72,
+          "cast": [
+            224.94,
+            103.61
+          ],
+          "book": null,
+          "translation": 16.81
+        },
+        {
+          "ui": "B",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 5,
+          "smallTile": null,
+          "area": 1049088,
+          "uiPct": 4.74,
+          "world": 999336.61,
+          "worldPct": 95.26,
+          "fin": 226.54,
+          "floor": 216.48,
+          "below": [],
+          "cards": 0,
+          "tile": null,
+          "kana": null,
+          "gloss": null,
+          "cast": null,
+          "book": [
+            263.61,
+            73.83
+          ],
+          "translation": null
+        },
+        {
+          "ui": "B",
+          "level": "early",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 16,
+          "smallTile": [
+            202.64,
+            144.02
+          ],
+          "area": 1049088,
+          "uiPct": 31.67,
+          "world": 704568.79,
+          "worldPct": 67.16,
+          "fin": 226.54,
+          "floor": 29.85,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            202.66,
+            144.02
+          ],
+          "kana": 19.48,
+          "gloss": 15.78,
+          "cast": [
+            289,
+            48
+          ],
+          "book": [
+            100.91,
+            36
+          ],
+          "translation": 16.81
+        },
+        {
+          "ui": "B",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 5,
+          "smallTile": null,
+          "area": 1049088,
+          "uiPct": 4.74,
+          "world": 999336.61,
+          "worldPct": 95.26,
+          "fin": 226.54,
+          "floor": 216.48,
+          "below": [],
+          "cards": 0,
+          "tile": null,
+          "kana": null,
+          "gloss": null,
+          "cast": null,
+          "book": [
+            263.61,
+            73.83
+          ],
+          "translation": null
+        },
+        {
+          "ui": "B",
+          "level": "all",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 28,
+          "smallTile": [
+            150.23,
+            42.06
+          ],
+          "area": 1049088,
+          "uiPct": 32.08,
+          "world": 700183.93,
+          "worldPct": 66.74,
+          "fin": 226.54,
+          "floor": 29.63,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            150.23,
+            42.06
+          ],
+          "kana": 15.55,
+          "gloss": 12.6,
+          "cast": [
+            289,
+            48.81
+          ],
+          "book": [
+            100.91,
+            36
+          ],
+          "translation": 16.81
+        },
+        {
+          "ui": "C",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 14,
+          "smallTile": [
+            155.11,
+            103.61
+          ],
+          "area": 1049088,
+          "uiPct": 20.54,
+          "world": 833022.4,
+          "worldPct": 79.4,
+          "fin": 226.54,
+          "floor": 80.48,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            155.11,
+            103.61
+          ],
+          "kana": 15.71,
+          "gloss": 12.72,
+          "cast": [
+            171.38,
+            103.61
+          ],
+          "book": null,
+          "translation": 15.71
+        },
+        {
+          "ui": "C",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 16,
+          "smallTile": [
+            95.56,
+            103.61
+          ],
+          "area": 1049088,
+          "uiPct": 20.54,
+          "world": 833022.4,
+          "worldPct": 79.4,
+          "fin": 226.54,
+          "floor": 80.48,
+          "below": [],
+          "cards": 4,
+          "tile": [
+            95.58,
+            103.61
+          ],
+          "kana": 15.71,
+          "gloss": 12.72,
+          "cast": [
+            171.38,
+            103.61
+          ],
+          "book": [
+            67.55,
+            103.63
+          ],
+          "translation": 15.71
+        },
+        {
+          "ui": "C",
+          "level": "all",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 27,
+          "smallTile": [
+            95.56,
+            55.98
+          ],
+          "area": 1049088,
+          "uiPct": 30.64,
+          "world": 727626.96,
+          "worldPct": 69.36,
+          "fin": 226.54,
+          "floor": 29.73,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            95.58,
+            103.61
+          ],
+          "kana": 15.71,
+          "gloss": 12.72,
+          "cast": [
+            171.38,
+            103.61
+          ],
+          "book": [
+            67.55,
+            103.63
+          ],
+          "translation": 15.71
+        }
+      ]
+    },
+    {
+      "screen": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "rows": [
+        {
+          "ui": "A",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 14,
+          "smallTile": [
+            258.3,
+            84.95
+          ],
+          "area": 921600,
+          "uiPct": 33.75,
+          "world": 610557.79,
+          "worldPct": 66.25,
+          "fin": 212.28,
+          "floor": 27.64,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            258.3,
+            84.95
+          ],
+          "kana": 17.66,
+          "gloss": 14.31,
+          "cast": [
+            210.77,
+            97.25
+          ],
+          "book": null,
+          "translation": 15.75
+        },
+        {
+          "ui": "A",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 26,
+          "smallTile": [
+            75.75,
+            84.95
+          ],
+          "area": 921600,
+          "uiPct": 33.75,
+          "world": 610557.79,
+          "worldPct": 66.25,
+          "fin": 212.28,
+          "floor": 27.64,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            75.75,
+            84.95
+          ],
+          "kana": 14.72,
+          "gloss": 11.92,
+          "cast": [
+            210.77,
+            97.25
+          ],
+          "book": null,
+          "translation": 15.75
+        },
+        {
+          "ui": "B",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 5,
+          "smallTile": null,
+          "area": 921600,
+          "uiPct": 4.86,
+          "world": 876804.78,
+          "worldPct": 95.14,
+          "fin": 212.28,
+          "floor": 203.2,
+          "below": [],
+          "cards": 0,
+          "tile": null,
+          "kana": null,
+          "gloss": null,
+          "cast": null,
+          "book": [
+            247.11,
+            69.17
+          ],
+          "translation": null
+        },
+        {
+          "ui": "B",
+          "level": "early",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 16,
+          "smallTile": [
+            189.48,
+            138
+          ],
+          "area": 921600,
+          "uiPct": 32.71,
+          "world": 608420.29,
+          "worldPct": 66.02,
+          "fin": 212.28,
+          "floor": 28,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            189.5,
+            138
+          ],
+          "kana": 18.25,
+          "gloss": 14.78,
+          "cast": [
+            270.53,
+            48
+          ],
+          "book": [
+            94.97,
+            36
+          ],
+          "translation": 15.75
+        },
+        {
+          "ui": "B",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 5,
+          "smallTile": null,
+          "area": 921600,
+          "uiPct": 4.86,
+          "world": 876804.78,
+          "worldPct": 95.14,
+          "fin": 212.28,
+          "floor": 203.2,
+          "below": [],
+          "cards": 0,
+          "tile": null,
+          "kana": null,
+          "gloss": null,
+          "cast": null,
+          "book": [
+            247.11,
+            69.17
+          ],
+          "translation": null
+        },
+        {
+          "ui": "B",
+          "level": "all",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 28,
+          "smallTile": [
+            140.36,
+            39.81
+          ],
+          "area": 921600,
+          "uiPct": 32.94,
+          "world": 606833.1,
+          "worldPct": 65.85,
+          "fin": 212.28,
+          "floor": 27.75,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            140.38,
+            39.81
+          ],
+          "kana": 14.57,
+          "gloss": 11.8,
+          "cast": [
+            270.53,
+            48.44
+          ],
+          "book": [
+            94.97,
+            36
+          ],
+          "translation": 15.75
+        },
+        {
+          "ui": "C",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 14,
+          "smallTile": [
+            145.34,
+            97.25
+          ],
+          "area": 921600,
+          "uiPct": 20.96,
+          "world": 728457.79,
+          "worldPct": 79.04,
+          "fin": 212.28,
+          "floor": 73.95,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            145.34,
+            97.25
+          ],
+          "kana": 14.72,
+          "gloss": 11.92,
+          "cast": [
+            160.59,
+            97.25
+          ],
+          "book": null,
+          "translation": 14.72
+        },
+        {
+          "ui": "C",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 16,
+          "smallTile": [
+            89.56,
+            97.25
+          ],
+          "area": 921600,
+          "uiPct": 20.96,
+          "world": 728457.79,
+          "worldPct": 79.04,
+          "fin": 212.28,
+          "floor": 73.95,
+          "below": [],
+          "cards": 4,
+          "tile": [
+            89.56,
+            97.25
+          ],
+          "kana": 14.72,
+          "gloss": 11.92,
+          "cast": [
+            160.59,
+            97.25
+          ],
+          "book": [
+            63.28,
+            97.25
+          ],
+          "translation": 14.72
+        },
+        {
+          "ui": "C",
+          "level": "all",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 27,
+          "smallTile": [
+            89.56,
+            52.45
+          ],
+          "area": 921600,
+          "uiPct": 31.23,
+          "world": 633757.79,
+          "worldPct": 68.77,
+          "fin": 212.28,
+          "floor": 27.77,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            89.56,
+            97.25
+          ],
+          "kana": 14.72,
+          "gloss": 11.92,
+          "cast": [
+            160.59,
+            97.25
+          ],
+          "book": [
+            63.28,
+            97.25
+          ],
+          "translation": 14.72
+        }
+      ]
+    },
+    {
+      "screen": [
+        1366,
+        1024
+      ],
+      "dpr": 2,
+      "rows": [
+        {
+          "ui": "A",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 14,
+          "smallTile": [
+            275.64,
+            99.7
+          ],
+          "area": 1398784,
+          "uiPct": 26.28,
+          "world": 1019310.65,
+          "worldPct": 72.87,
+          "fin": 226.54,
+          "floor": 216.85,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            275.64,
+            99.7
+          ],
+          "kana": 18.85,
+          "gloss": 15.27,
+          "cast": [
+            224.94,
+            107.58
+          ],
+          "book": null,
+          "translation": 16.81
+        },
+        {
+          "ui": "A",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 26,
+          "smallTile": [
+            80.83,
+            99.7
+          ],
+          "area": 1398784,
+          "uiPct": 26.28,
+          "world": 1019310.65,
+          "worldPct": 72.87,
+          "fin": 226.54,
+          "floor": 216.85,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            80.84,
+            99.7
+          ],
+          "kana": 15.71,
+          "gloss": 12.72,
+          "cast": [
+            224.94,
+            107.58
+          ],
+          "book": null,
+          "translation": 16.81
+        },
+        {
+          "ui": "B",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 5,
+          "smallTile": null,
+          "area": 1398784,
+          "uiPct": 3.56,
+          "world": 1049600.25,
+          "worldPct": 75.04,
+          "fin": 226.54,
+          "floor": 216.85,
+          "below": [],
+          "cards": 0,
+          "tile": null,
+          "kana": null,
+          "gloss": null,
+          "cast": null,
+          "book": [
+            263.61,
+            73.83
+          ],
+          "translation": null
+        },
+        {
+          "ui": "B",
+          "level": "early",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 16,
+          "smallTile": [
+            202.64,
+            167.38
+          ],
+          "area": 1398784,
+          "uiPct": 26.49,
+          "world": 1011106.02,
+          "worldPct": 72.28,
+          "fin": 226.54,
+          "floor": 216.85,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            202.66,
+            167.38
+          ],
+          "kana": 19.48,
+          "gloss": 15.78,
+          "cast": [
+            289,
+            48
+          ],
+          "book": [
+            100.91,
+            36
+          ],
+          "translation": 16.81
+        },
+        {
+          "ui": "B",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 5,
+          "smallTile": null,
+          "area": 1398784,
+          "uiPct": 3.56,
+          "world": 1049600.25,
+          "worldPct": 75.04,
+          "fin": 226.54,
+          "floor": 216.85,
+          "below": [],
+          "cards": 0,
+          "tile": null,
+          "kana": null,
+          "gloss": null,
+          "cast": null,
+          "book": [
+            263.61,
+            73.83
+          ],
+          "translation": null
+        },
+        {
+          "ui": "B",
+          "level": "all",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 28,
+          "smallTile": [
+            150.23,
+            48.55
+          ],
+          "area": 1398784,
+          "uiPct": 26.49,
+          "world": 1011106.02,
+          "worldPct": 72.28,
+          "fin": 226.54,
+          "floor": 216.85,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            150.23,
+            48.55
+          ],
+          "kana": 15.55,
+          "gloss": 12.6,
+          "cast": [
+            289,
+            48
+          ],
+          "book": [
+            100.91,
+            36
+          ],
+          "translation": 16.81
+        },
+        {
+          "ui": "C",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 14,
+          "smallTile": [
+            155.11,
+            107.58
+          ],
+          "area": 1398784,
+          "uiPct": 15.8,
+          "world": 1041887.27,
+          "worldPct": 74.49,
+          "fin": 226.54,
+          "floor": 216.85,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            155.11,
+            107.58
+          ],
+          "kana": 15.71,
+          "gloss": 12.72,
+          "cast": [
+            171.38,
+            107.58
+          ],
+          "book": null,
+          "translation": 15.71
+        },
+        {
+          "ui": "C",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 16,
+          "smallTile": [
+            95.56,
+            107.58
+          ],
+          "area": 1398784,
+          "uiPct": 15.8,
+          "world": 1041887.27,
+          "worldPct": 74.49,
+          "fin": 226.54,
+          "floor": 216.85,
+          "below": [],
+          "cards": 4,
+          "tile": [
+            95.58,
+            107.58
+          ],
+          "kana": 15.71,
+          "gloss": 12.72,
+          "cast": [
+            171.38,
+            107.58
+          ],
+          "book": [
+            67.55,
+            107.58
+          ],
+          "translation": 15.71
+        },
+        {
+          "ui": "C",
+          "level": "all",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 27,
+          "smallTile": [
+            95.56,
+            55.98
+          ],
+          "area": 1398784,
+          "uiPct": 23.37,
+          "world": 1020173.33,
+          "worldPct": 72.93,
+          "fin": 226.54,
+          "floor": 216.85,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            95.58,
+            107.58
+          ],
+          "kana": 15.71,
+          "gloss": 12.72,
+          "cast": [
+            171.38,
+            107.58
+          ],
+          "book": [
+            67.55,
+            107.58
+          ],
+          "translation": 15.71
+        }
+      ]
+    },
+    {
+      "screen": [
+        1180,
+        820
+      ],
+      "dpr": 2,
+      "rows": [
+        {
+          "ui": "A",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 14,
+          "smallTile": [
+            241.22,
+            86.13
+          ],
+          "area": 967600,
+          "uiPct": 29.06,
+          "world": 686426.23,
+          "worldPct": 70.94,
+          "fin": 195.7,
+          "floor": 126.32,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            241.22,
+            86.13
+          ],
+          "kana": 16.28,
+          "gloss": 13.19,
+          "cast": [
+            197.59,
+            94.13
+          ],
+          "book": null,
+          "translation": 14.52
+        },
+        {
+          "ui": "A",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 26,
+          "smallTile": [
+            72.27,
+            86.13
+          ],
+          "area": 967600,
+          "uiPct": 29.06,
+          "world": 686426.23,
+          "worldPct": 70.94,
+          "fin": 195.7,
+          "floor": 126.32,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            72.27,
+            86.13
+          ],
+          "kana": 13.57,
+          "gloss": 11,
+          "cast": [
+            197.59,
+            94.13
+          ],
+          "book": null,
+          "translation": 14.52
+        },
+        {
+          "ui": "B",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 5,
+          "smallTile": null,
+          "area": 967600,
+          "uiPct": 4.07,
+          "world": 782023.47,
+          "worldPct": 80.82,
+          "fin": 195.7,
+          "floor": 187.33,
+          "below": [],
+          "cards": 0,
+          "tile": null,
+          "kana": null,
+          "gloss": null,
+          "cast": null,
+          "book": [
+            227.98,
+            63.77
+          ],
+          "translation": null
+        },
+        {
+          "ui": "B",
+          "level": "early",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 16,
+          "smallTile": [
+            174.19,
+            145.97
+          ],
+          "area": 967600,
+          "uiPct": 29.82,
+          "world": 668412.98,
+          "worldPct": 69.08,
+          "fin": 195.7,
+          "floor": 117.11,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            174.2,
+            145.97
+          ],
+          "kana": 16.83,
+          "gloss": 13.63,
+          "cast": [
+            249.06,
+            48
+          ],
+          "book": [
+            88.14,
+            36
+          ],
+          "translation": 14.52
+        },
+        {
+          "ui": "B",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 5,
+          "smallTile": null,
+          "area": 967600,
+          "uiPct": 4.07,
+          "world": 782023.47,
+          "worldPct": 80.82,
+          "fin": 195.7,
+          "floor": 187.33,
+          "below": [],
+          "cards": 0,
+          "tile": null,
+          "kana": null,
+          "gloss": null,
+          "cast": null,
+          "book": [
+            227.98,
+            63.77
+          ],
+          "translation": null
+        },
+        {
+          "ui": "B",
+          "level": "all",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 28,
+          "smallTile": [
+            128.89,
+            41.86
+          ],
+          "area": 967600,
+          "uiPct": 29.82,
+          "world": 668412.98,
+          "worldPct": 69.08,
+          "fin": 195.7,
+          "floor": 117.11,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            128.91,
+            41.86
+          ],
+          "kana": 13.43,
+          "gloss": 11,
+          "cast": [
+            249.06,
+            48
+          ],
+          "book": [
+            88.14,
+            36
+          ],
+          "translation": 14.52
+        },
+        {
+          "ui": "C",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 14,
+          "smallTile": [
+            137.33,
+            94.13
+          ],
+          "area": 967600,
+          "uiPct": 17.95,
+          "world": 758406.23,
+          "worldPct": 78.38,
+          "fin": 195.7,
+          "floor": 187.33,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            137.33,
+            94.13
+          ],
+          "kana": 13.57,
+          "gloss": 11,
+          "cast": [
+            143.41,
+            94.13
+          ],
+          "book": null,
+          "translation": 13.57
+        },
+        {
+          "ui": "C",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 16,
+          "smallTile": [
+            85.45,
+            94.13
+          ],
+          "area": 967600,
+          "uiPct": 17.95,
+          "world": 758406.23,
+          "worldPct": 78.38,
+          "fin": 195.7,
+          "floor": 187.33,
+          "below": [],
+          "cards": 4,
+          "tile": [
+            85.47,
+            94.13
+          ],
+          "kana": 13.57,
+          "gloss": 11,
+          "cast": [
+            143.41,
+            94.13
+          ],
+          "book": [
+            58.34,
+            94.13
+          ],
+          "translation": 13.57
+        },
+        {
+          "ui": "C",
+          "level": "all",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 27,
+          "smallTile": [
+            85.45,
+            48.36
+          ],
+          "area": 967600,
+          "uiPct": 33.15,
+          "world": 646601.23,
+          "worldPct": 66.83,
+          "fin": 195.7,
+          "floor": 92.57,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            85.47,
+            94.13
+          ],
+          "kana": 13.57,
+          "gloss": 11,
+          "cast": [
+            143.41,
+            94.13
+          ],
+          "book": [
+            58.34,
+            94.13
+          ],
+          "translation": 13.57
+        }
+      ]
+    },
+    {
+      "screen": [
+        1024,
+        768
+      ],
+      "dpr": 2,
+      "rows": [
+        {
+          "ui": "A",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 14,
+          "smallTile": [
+            207.42,
+            78
+          ],
+          "area": 786432,
+          "uiPct": 29.95,
+          "world": 550863.06,
+          "worldPct": 70.05,
+          "fin": 169.82,
+          "floor": 147.56,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            207.44,
+            78
+          ],
+          "kana": 15.6,
+          "gloss": 12.64,
+          "cast": [
+            170.52,
+            92
+          ],
+          "book": null,
+          "translation": 13.91
+        },
+        {
+          "ui": "A",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 26,
+          "smallTile": [
+            61.86,
+            78
+          ],
+          "area": 786432,
+          "uiPct": 29.95,
+          "world": 550863.06,
+          "worldPct": 70.05,
+          "fin": 169.82,
+          "floor": 147.56,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            61.86,
+            78
+          ],
+          "kana": 13,
+          "gloss": 11,
+          "cast": [
+            170.52,
+            92
+          ],
+          "book": null,
+          "translation": 13.91
+        },
+        {
+          "ui": "B",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 5,
+          "smallTile": null,
+          "area": 786432,
+          "uiPct": 4.7,
+          "world": 589824,
+          "worldPct": 75,
+          "fin": 169.82,
+          "floor": 162.56,
+          "below": [],
+          "cards": 0,
+          "tile": null,
+          "kana": null,
+          "gloss": null,
+          "cast": null,
+          "book": [
+            218.52,
+            61.09
+          ],
+          "translation": null
+        },
+        {
+          "ui": "B",
+          "level": "early",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 16,
+          "smallTile": [
+            150.33,
+            141.22
+          ],
+          "area": 786432,
+          "uiPct": 31.44,
+          "world": 529651.06,
+          "worldPct": 67.35,
+          "fin": 169.82,
+          "floor": 133.56,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            150.33,
+            141.22
+          ],
+          "kana": 16.12,
+          "gloss": 13.06,
+          "cast": [
+            215.56,
+            48
+          ],
+          "book": [
+            84.7,
+            36
+          ],
+          "translation": 13.91
+        },
+        {
+          "ui": "B",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 5,
+          "smallTile": null,
+          "area": 786432,
+          "uiPct": 4.7,
+          "world": 589824,
+          "worldPct": 75,
+          "fin": 169.82,
+          "floor": 162.56,
+          "below": [],
+          "cards": 0,
+          "tile": null,
+          "kana": null,
+          "gloss": null,
+          "cast": null,
+          "book": [
+            218.52,
+            61.09
+          ],
+          "translation": null
+        },
+        {
+          "ui": "B",
+          "level": "all",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 28,
+          "smallTile": [
+            110.98,
+            40.38
+          ],
+          "area": 786432,
+          "uiPct": 31.44,
+          "world": 529651.06,
+          "worldPct": 67.35,
+          "fin": 169.82,
+          "floor": 133.56,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            111,
+            40.38
+          ],
+          "kana": 12.87,
+          "gloss": 11,
+          "cast": [
+            215.56,
+            48
+          ],
+          "book": [
+            84.7,
+            36
+          ],
+          "translation": 13.91
+        },
+        {
+          "ui": "C",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 14,
+          "smallTile": [
+            118.08,
+            92
+          ],
+          "area": 786432,
+          "uiPct": 19.15,
+          "world": 576020.33,
+          "worldPct": 73.24,
+          "fin": 169.82,
+          "floor": 162.56,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            118.09,
+            92
+          ],
+          "kana": 13,
+          "gloss": 11,
+          "cast": [
+            123.73,
+            92
+          ],
+          "book": null,
+          "translation": 13
+        },
+        {
+          "ui": "C",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 16,
+          "smallTile": [
+            71.72,
+            92
+          ],
+          "area": 786432,
+          "uiPct": 19.15,
+          "world": 576020.33,
+          "worldPct": 73.24,
+          "fin": 169.82,
+          "floor": 162.56,
+          "below": [],
+          "cards": 4,
+          "tile": [
+            71.72,
+            92
+          ],
+          "kana": 13,
+          "gloss": 11,
+          "cast": [
+            123.73,
+            92
+          ],
+          "book": [
+            55.89,
+            92
+          ],
+          "translation": 13
+        },
+        {
+          "ui": "C",
+          "level": "all",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 27,
+          "smallTile": [
+            71.72,
+            46.33
+          ],
+          "area": 786432,
+          "uiPct": 34.85,
+          "world": 511951.06,
+          "worldPct": 65.1,
+          "fin": 169.82,
+          "floor": 109.56,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            71.72,
+            92
+          ],
+          "kana": 13,
+          "gloss": 11,
+          "cast": [
+            123.73,
+            92
+          ],
+          "book": [
+            55.89,
+            92
+          ],
+          "translation": 13
+        }
+      ]
+    },
+    {
+      "screen": [
+        844,
+        390
+      ],
+      "dpr": 2,
+      "rows": [
+        {
+          "ui": "A",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 14,
+          "smallTile": [
+            169.64,
+            35.03
+          ],
+          "area": 329160,
+          "uiPct": 36.68,
+          "world": 208439.23,
+          "worldPct": 63.32,
+          "fin": 132.17,
+          "floor": 17.4,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            169.64,
+            35.03
+          ],
+          "kana": 14.4,
+          "gloss": 11.66,
+          "cast": [
+            140.52,
+            69
+          ],
+          "book": null,
+          "translation": 12.84
+        },
+        {
+          "ui": "A",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 26,
+          "smallTile": [
+            98.38,
+            35
+          ],
+          "area": 329160,
+          "uiPct": 47.18,
+          "world": 173861.61,
+          "worldPct": 52.82,
+          "fin": 111.49,
+          "floor": 14.71,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            98.38,
+            35
+          ],
+          "kana": 12,
+          "gloss": 11,
+          "cast": [
+            140.52,
+            69
+          ],
+          "book": null,
+          "translation": 12.84
+        },
+        {
+          "ui": "B",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 5,
+          "smallTile": null,
+          "area": 329160,
+          "uiPct": 7.3,
+          "world": 261956.6,
+          "worldPct": 79.58,
+          "fin": 139.97,
+          "floor": 18.46,
+          "below": [],
+          "cards": 0,
+          "tile": null,
+          "kana": null,
+          "gloss": null,
+          "cast": null,
+          "book": [
+            201.84,
+            56.39
+          ],
+          "translation": null
+        },
+        {
+          "ui": "B",
+          "level": "early",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 16,
+          "smallTile": [
+            138.08,
+            137
+          ],
+          "area": 329160,
+          "uiPct": 45.04,
+          "world": 175463.92,
+          "worldPct": 53.31,
+          "fin": 115.52,
+          "floor": 15.24,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            138.08,
+            137
+          ],
+          "kana": 14.88,
+          "gloss": 12.05,
+          "cast": [
+            169.22,
+            35
+          ],
+          "book": [
+            76.22,
+            30
+          ],
+          "translation": 12.84
+        },
+        {
+          "ui": "B",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 5,
+          "smallTile": null,
+          "area": 329160,
+          "uiPct": 7.3,
+          "world": 261956.6,
+          "worldPct": 79.58,
+          "fin": 139.97,
+          "floor": 18.46,
+          "below": [],
+          "cards": 0,
+          "tile": null,
+          "kana": null,
+          "gloss": null,
+          "cast": null,
+          "book": [
+            201.84,
+            56.39
+          ],
+          "translation": null
+        },
+        {
+          "ui": "B",
+          "level": "all",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 28,
+          "smallTile": [
+            102.8,
+            35
+          ],
+          "area": 329160,
+          "uiPct": 48,
+          "world": 165335.92,
+          "worldPct": 50.23,
+          "fin": 109.47,
+          "floor": 14.44,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            102.81,
+            35
+          ],
+          "kana": 11.88,
+          "gloss": 11,
+          "cast": [
+            169.22,
+            38
+          ],
+          "book": [
+            76.22,
+            30
+          ],
+          "translation": 12.84
+        },
+        {
+          "ui": "C",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 14,
+          "smallTile": [
+            97.38,
+            69
+          ],
+          "area": 329160,
+          "uiPct": 27.18,
+          "world": 239693.61,
+          "worldPct": 72.82,
+          "fin": 139.97,
+          "floor": 18.46,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            97.38,
+            69
+          ],
+          "kana": 12,
+          "gloss": 11,
+          "cast": [
+            101.98,
+            69
+          ],
+          "book": null,
+          "translation": 12
+        },
+        {
+          "ui": "C",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 16,
+          "smallTile": [
+            57.63,
+            69
+          ],
+          "area": 329160,
+          "uiPct": 27.18,
+          "world": 239693.61,
+          "worldPct": 72.82,
+          "fin": 139.97,
+          "floor": 18.46,
+          "below": [],
+          "cards": 4,
+          "tile": [
+            57.64,
+            69
+          ],
+          "kana": 12,
+          "gloss": 11,
+          "cast": [
+            101.98,
+            69
+          ],
+          "book": [
+            51.59,
+            69
+          ],
+          "translation": 12
+        },
+        {
+          "ui": "C",
+          "level": "all",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 27,
+          "smallTile": [
+            57.63,
+            42.77
+          ],
+          "area": 329160,
+          "uiPct": 56.25,
+          "world": 143991.92,
+          "worldPct": 43.75,
+          "fin": 93.83,
+          "floor": 11.99,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            57.64,
+            69
+          ],
+          "kana": 12,
+          "gloss": 11,
+          "cast": [
+            101.98,
+            69
+          ],
+          "book": [
+            51.59,
+            69
+          ],
+          "translation": 12
+        }
+      ]
+    },
+    {
+      "screen": [
+        390,
+        844
+      ],
+      "dpr": 2,
+      "rows": [
+        {
+          "ui": "A",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 14,
+          "smallTile": [
+            120.66,
+            62
+          ],
+          "area": 329160,
+          "uiPct": 29.98,
+          "world": 85556.25,
+          "worldPct": 25.99,
+          "fin": 64.68,
+          "floor": 61.91,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            120.67,
+            62
+          ],
+          "kana": 12,
+          "gloss": 10,
+          "cast": [
+            184.5,
+            42
+          ],
+          "book": null,
+          "translation": 13.91
+        },
+        {
+          "ui": "A",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 26,
+          "smallTile": [
+            70.39,
+            62
+          ],
+          "area": 329160,
+          "uiPct": 45.85,
+          "world": 85556.25,
+          "worldPct": 25.99,
+          "fin": 64.68,
+          "floor": 61.91,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            70.41,
+            62
+          ],
+          "kana": 12,
+          "gloss": 10,
+          "cast": [
+            184.5,
+            42
+          ],
+          "book": null,
+          "translation": 13.91
+        },
+        {
+          "ui": "B",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 5,
+          "smallTile": null,
+          "area": 329160,
+          "uiPct": 6.7,
+          "world": 85556.25,
+          "worldPct": 25.99,
+          "fin": 64.68,
+          "floor": 61.91,
+          "below": [],
+          "cards": 0,
+          "tile": null,
+          "kana": null,
+          "gloss": null,
+          "cast": null,
+          "book": [
+            185.19,
+            51.69
+          ],
+          "translation": null
+        },
+        {
+          "ui": "B",
+          "level": "early",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 16,
+          "smallTile": [
+            112.13,
+            62
+          ],
+          "area": 329160,
+          "uiPct": 32.28,
+          "world": 85556.25,
+          "worldPct": 25.99,
+          "fin": 64.68,
+          "floor": 61.91,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            112.13,
+            62
+          ],
+          "kana": 12,
+          "gloss": 10,
+          "cast": [
+            171.7,
+            48
+          ],
+          "book": [
+            76.22,
+            36
+          ],
+          "translation": 13.91
+        },
+        {
+          "ui": "B",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 5,
+          "smallTile": null,
+          "area": 329160,
+          "uiPct": 6.7,
+          "world": 85556.25,
+          "worldPct": 25.99,
+          "fin": 64.68,
+          "floor": 61.91,
+          "below": [],
+          "cards": 0,
+          "tile": null,
+          "kana": null,
+          "gloss": null,
+          "cast": null,
+          "book": [
+            185.19,
+            51.69
+          ],
+          "translation": null
+        },
+        {
+          "ui": "B",
+          "level": "all",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 28,
+          "smallTile": [
+            65.27,
+            62
+          ],
+          "area": 329160,
+          "uiPct": 47.53,
+          "world": 85556.25,
+          "worldPct": 25.99,
+          "fin": 64.68,
+          "floor": 61.91,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            65.28,
+            62
+          ],
+          "kana": 12,
+          "gloss": 10,
+          "cast": [
+            171.7,
+            48
+          ],
+          "book": [
+            76.22,
+            36
+          ],
+          "translation": 13.91
+        },
+        {
+          "ui": "C",
+          "level": "early",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 14,
+          "smallTile": [
+            120.66,
+            62
+          ],
+          "area": 329160,
+          "uiPct": 29.98,
+          "world": 85556.25,
+          "worldPct": 25.99,
+          "fin": 64.68,
+          "floor": 61.91,
+          "below": [],
+          "cards": 3,
+          "tile": [
+            120.67,
+            62
+          ],
+          "kana": 12,
+          "gloss": 10,
+          "cast": [
+            184.5,
+            42
+          ],
+          "book": null,
+          "translation": 13
+        },
+        {
+          "ui": "C",
+          "level": "all",
+          "open": false,
+          "hidden": [],
+          "blocked": [],
+          "controls": 16,
+          "smallTile": [
+            71.58,
+            62
+          ],
+          "area": 329160,
+          "uiPct": 29.98,
+          "world": 85556.25,
+          "worldPct": 25.99,
+          "fin": 64.68,
+          "floor": 61.91,
+          "below": [],
+          "cards": 4,
+          "tile": [
+            71.58,
+            62
+          ],
+          "kana": 12,
+          "gloss": 10,
+          "cast": [
+            184.5,
+            42
+          ],
+          "book": [
+            55.89,
+            62
+          ],
+          "translation": 13
+        },
+        {
+          "ui": "C",
+          "level": "all",
+          "open": true,
+          "hidden": [],
+          "blocked": [],
+          "controls": 27,
+          "smallTile": [
+            57.83,
+            62
+          ],
+          "area": 329160,
+          "uiPct": 45.85,
+          "world": 85556.25,
+          "worldPct": 25.99,
+          "fin": 64.68,
+          "floor": 61.91,
+          "below": [],
+          "cards": 15,
+          "tile": [
+            71.58,
+            62
+          ],
+          "kana": 12,
+          "gloss": 10,
+          "cast": [
+            184.5,
+            42
+          ],
+          "book": [
+            55.89,
+            62
+          ],
+          "translation": 13
+        }
+      ]
+    }
+  ],
+  "browser": "159.0.4402.78",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1660 SUPER (0x000021C4) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

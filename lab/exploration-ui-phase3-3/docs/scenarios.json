@@ -1,0 +1,1435 @@
+{
+  "edge": "159.0.4402.78",
+  "screen": [
+    1366,
+    768
+  ],
+  "rate": 4,
+  "controls": "mouse",
+  "results": {
+    "A": [
+      {
+        "n": 1,
+        "room": "class",
+        "level": "early",
+        "steps": [
+          "#marks",
+          "#inspect",
+          "舞台 lotta",
+          "閉じる",
+          "#inspect",
+          "舞台 cstone",
+          "閉じる",
+          "#marks",
+          "舞台 cstone",
+          "舞台 余白"
+        ],
+        "opens": 0,
+        "closes": 0,
+        "panels": 2,
+        "parts": {
+          "inspect": 7,
+          "selectClear": 3
+        },
+        "casts": [],
+        "count": 10
+      },
+      {
+        "n": 2,
+        "room": "class",
+        "level": "early",
+        "steps": [
+          "舞台 cstone",
+          "ig",
+          "#cast",
+          "#cast"
+        ],
+        "opens": 0,
+        "closes": 0,
+        "panels": 0,
+        "parts": {
+          "first": 3,
+          "repeat": 1
+        },
+        "casts": [
+          {
+            "translation": "石を、燃やす",
+            "hits": [
+              [
+                "cstone",
+                "hotstone",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "石を、燃やす",
+            "hits": [
+              [
+                "cstone",
+                "bigfire",
+                "success"
+              ]
+            ]
+          }
+        ],
+        "count": 4
+      },
+      {
+        "n": 3,
+        "room": "class",
+        "level": "all",
+        "steps": [
+          "舞台 cstone",
+          "ig",
+          "ak",
+          "#cast",
+          "舞台 cstone",
+          "ak",
+          "ig",
+          "#cast",
+          "舞台 cstone",
+          "ak",
+          "non",
+          "ig",
+          "#cast",
+          "#clear",
+          "ig",
+          "#cast"
+        ],
+        "opens": 0,
+        "closes": 0,
+        "panels": 0,
+        "parts": {
+          "crack": 4,
+          "steam": 4,
+          "freeze": 5,
+          "melt": 3
+        },
+        "casts": [
+          {
+            "translation": "石を、燃やして、ぬらす",
+            "hits": [
+              [
+                "cstone",
+                "hotstone",
+                "success"
+              ],
+              [
+                "cstone",
+                "crack",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "石を、ぬらして、燃やす",
+            "hits": [
+              [
+                "cstone",
+                "wet",
+                "success"
+              ],
+              [
+                "cstone",
+                "steam",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "石を、ぬらして、熱をうばう",
+            "hits": [
+              [
+                "cstone",
+                "wet",
+                "success"
+              ],
+              [
+                "cstone",
+                "freeze",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "石を、燃やす",
+            "hits": [
+              [
+                "cstone",
+                "melt",
+                "success"
+              ]
+            ]
+          }
+        ],
+        "count": 16
+      },
+      {
+        "n": 4,
+        "room": "class",
+        "level": "all",
+        "steps": [
+          "舞台 cstone",
+          "ruf",
+          "#cast",
+          "舞台 teacup",
+          "#cast",
+          "#clear",
+          "non",
+          "ak",
+          "#undo",
+          "ig",
+          "命令1",
+          "右",
+          "命令2",
+          "削除",
+          "#cast"
+        ],
+        "opens": 0,
+        "closes": 0,
+        "panels": 2,
+        "parts": {
+          "first": 3,
+          "another": 2,
+          "correct": 10
+        },
+        "casts": [
+          {
+            "translation": "石を、うかべる",
+            "hits": [
+              [
+                "cstone",
+                "float",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "茶わんを、うかべる",
+            "hits": [
+              [
+                "teacup",
+                "float",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "茶わんを、燃やす",
+            "hits": [
+              [
+                "teacup",
+                "skyfire",
+                "success"
+              ]
+            ]
+          }
+        ],
+        "count": 15
+      },
+      {
+        "n": 5,
+        "room": "class",
+        "level": "all",
+        "steps": [
+          "舞台 pot",
+          "gran",
+          "#cast",
+          "#cast",
+          "舞台 teacup",
+          "舞台 jarfrog",
+          "舞台 pot",
+          "#clear",
+          "ruf",
+          "#cast",
+          "長押し 鉢と茶わん",
+          "候補 茶わん"
+        ],
+        "opens": 0,
+        "closes": 0,
+        "panels": 1,
+        "parts": {
+          "growTwice": 4,
+          "behind": 3,
+          "float": 3,
+          "hold": 2
+        },
+        "casts": [
+          {
+            "translation": "鉢植えを、大きくする",
+            "hits": [
+              [
+                "pot",
+                "grow",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "鉢植えを、大きくする",
+            "hits": [
+              [
+                "pot",
+                "grow",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "鉢植えを、うかべる",
+            "hits": [
+              [
+                "pot",
+                "float",
+                "success"
+              ]
+            ]
+          }
+        ],
+        "count": 12
+      },
+      {
+        "n": 6,
+        "room": "library",
+        "level": "all",
+        "steps": [
+          "舞台 bowl",
+          "non",
+          "ig",
+          "#cast",
+          "命令1",
+          "削除",
+          "#cast",
+          "#clear",
+          "gran",
+          "gran",
+          "#cast",
+          "舞台 chainbook",
+          "#multi",
+          "舞台 bowl",
+          "舞台 chainbook",
+          "舞台 chainbook",
+          "#clear",
+          "ak",
+          "#cast"
+        ],
+        "opens": 0,
+        "closes": 0,
+        "panels": 1,
+        "parts": {
+          "freeze": 4,
+          "melt": 3,
+          "grow": 4,
+          "multi": 5,
+          "mixed": 3
+        },
+        "casts": [
+          {
+            "translation": "硝子の水鉢を、熱をうばう",
+            "hits": [
+              [
+                "bowl",
+                "freeze",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "硝子の水鉢を、燃やす",
+            "hits": [
+              [
+                "bowl",
+                "melt",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "硝子の水鉢を、大きくして、もっと大きくする",
+            "hits": [
+              [
+                "bowl",
+                "grow",
+                "success"
+              ],
+              [
+                "bowl",
+                "grow",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "硝子の水鉢、眠る禁書を、ぬらす",
+            "hits": [
+              [
+                "bowl",
+                "splash",
+                "same"
+              ],
+              [
+                "chainbook",
+                "wetwake",
+                "success"
+              ]
+            ]
+          }
+        ],
+        "count": 19
+      },
+      {
+        "n": 7,
+        "room": "class",
+        "level": "all",
+        "steps": [
+          "#switch",
+          "vita",
+          "#write",
+          "som",
+          "#cast",
+          "舞台 cstone",
+          "vel",
+          "舞台 teacup",
+          "#cast"
+        ],
+        "opens": 0,
+        "closes": 0,
+        "panels": 0,
+        "parts": {
+          "condition": 5,
+          "travel": 4
+        },
+        "casts": [
+          {
+            "translation": "いきものすべてを、眠らせる",
+            "hits": [
+              [
+                "jarfrog",
+                "deeper",
+                "same"
+              ],
+              [
+                "lotta",
+                "sleep",
+                "success"
+              ],
+              [
+                "fin",
+                "sleep",
+                "success"
+              ],
+              [
+                "nils",
+                "sleep",
+                "success"
+              ],
+              [
+                "morten",
+                "sleep",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "石を、茶わんへ飛ばす",
+            "hits": [
+              [
+                "cstone",
+                "crash",
+                "success"
+              ]
+            ]
+          }
+        ],
+        "count": 9
+      }
+    ],
+    "B": [
+      {
+        "n": 1,
+        "room": "class",
+        "level": "early",
+        "steps": [
+          "#marks",
+          "#inspect",
+          "舞台 lotta",
+          "閉じる",
+          "#inspect",
+          "舞台 cstone",
+          "閉じる",
+          "#marks",
+          "舞台 cstone",
+          "舞台 余白"
+        ],
+        "opens": 0,
+        "closes": 0,
+        "panels": 2,
+        "parts": {
+          "inspect": 7,
+          "selectClear": 3
+        },
+        "casts": [],
+        "count": 10
+      },
+      {
+        "n": 2,
+        "room": "class",
+        "level": "early",
+        "steps": [
+          "舞台 cstone",
+          "#book",
+          "ig",
+          "#cast",
+          "#quick"
+        ],
+        "opens": 1,
+        "closes": 1,
+        "panels": 0,
+        "parts": {
+          "first": 4,
+          "repeat": 1
+        },
+        "casts": [
+          {
+            "translation": "石を、燃やす",
+            "hits": [
+              [
+                "cstone",
+                "hotstone",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "石を、燃やす",
+            "hits": [
+              [
+                "cstone",
+                "bigfire",
+                "success"
+              ]
+            ]
+          }
+        ],
+        "count": 5
+      },
+      {
+        "n": 3,
+        "room": "class",
+        "level": "all",
+        "steps": [
+          "舞台 cstone",
+          "#book",
+          "ig",
+          "ak",
+          "#cast",
+          "舞台 cstone",
+          "#book",
+          "ak",
+          "ig",
+          "#cast",
+          "舞台 cstone",
+          "#book",
+          "ak",
+          "non",
+          "ig",
+          "#cast",
+          "#book",
+          "#clear",
+          "ig",
+          "#cast"
+        ],
+        "opens": 4,
+        "closes": 4,
+        "panels": 0,
+        "parts": {
+          "crack": 5,
+          "steam": 5,
+          "freeze": 6,
+          "melt": 4
+        },
+        "casts": [
+          {
+            "translation": "石を、燃やして、ぬらす",
+            "hits": [
+              [
+                "cstone",
+                "hotstone",
+                "success"
+              ],
+              [
+                "cstone",
+                "crack",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "石を、ぬらして、燃やす",
+            "hits": [
+              [
+                "cstone",
+                "wet",
+                "success"
+              ],
+              [
+                "cstone",
+                "steam",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "石を、ぬらして、熱をうばう",
+            "hits": [
+              [
+                "cstone",
+                "wet",
+                "success"
+              ],
+              [
+                "cstone",
+                "freeze",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "石を、燃やす",
+            "hits": [
+              [
+                "cstone",
+                "melt",
+                "success"
+              ]
+            ]
+          }
+        ],
+        "count": 20
+      },
+      {
+        "n": 4,
+        "room": "class",
+        "level": "all",
+        "steps": [
+          "舞台 cstone",
+          "#book",
+          "ruf",
+          "#cast",
+          "舞台 teacup",
+          "#quick",
+          "#book",
+          "#clear",
+          "non",
+          "ak",
+          "#undo",
+          "ig",
+          "命令1",
+          "右",
+          "命令2",
+          "削除",
+          "#cast"
+        ],
+        "opens": 2,
+        "closes": 2,
+        "panels": 2,
+        "parts": {
+          "first": 4,
+          "another": 2,
+          "correct": 11
+        },
+        "casts": [
+          {
+            "translation": "石を、うかべる",
+            "hits": [
+              [
+                "cstone",
+                "float",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "茶わんを、うかべる",
+            "hits": [
+              [
+                "teacup",
+                "float",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "茶わんを、燃やす",
+            "hits": [
+              [
+                "teacup",
+                "skyfire",
+                "success"
+              ]
+            ]
+          }
+        ],
+        "count": 17
+      },
+      {
+        "n": 5,
+        "room": "class",
+        "level": "all",
+        "steps": [
+          "舞台 pot",
+          "#book",
+          "gran",
+          "#cast",
+          "#quick",
+          "舞台 teacup",
+          "舞台 jarfrog",
+          "舞台 pot",
+          "#book",
+          "#clear",
+          "ruf",
+          "#cast",
+          "長押し 鉢と茶わん",
+          "候補 茶わん"
+        ],
+        "opens": 2,
+        "closes": 2,
+        "panels": 1,
+        "parts": {
+          "growTwice": 5,
+          "behind": 3,
+          "float": 4,
+          "hold": 2
+        },
+        "casts": [
+          {
+            "translation": "鉢植えを、大きくする",
+            "hits": [
+              [
+                "pot",
+                "grow",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "鉢植えを、大きくする",
+            "hits": [
+              [
+                "pot",
+                "grow",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "鉢植えを、うかべる",
+            "hits": [
+              [
+                "pot",
+                "float",
+                "success"
+              ]
+            ]
+          }
+        ],
+        "count": 14
+      },
+      {
+        "n": 6,
+        "room": "library",
+        "level": "all",
+        "steps": [
+          "舞台 bowl",
+          "#book",
+          "non",
+          "ig",
+          "#cast",
+          "#book",
+          "命令1",
+          "削除",
+          "#cast",
+          "#book",
+          "#clear",
+          "gran",
+          "gran",
+          "#cast",
+          "舞台 chainbook",
+          "#multi",
+          "舞台 bowl",
+          "舞台 chainbook",
+          "舞台 chainbook",
+          "#book",
+          "#clear",
+          "ak",
+          "#cast"
+        ],
+        "opens": 4,
+        "closes": 4,
+        "panels": 1,
+        "parts": {
+          "freeze": 5,
+          "melt": 4,
+          "grow": 5,
+          "multi": 5,
+          "mixed": 4
+        },
+        "casts": [
+          {
+            "translation": "硝子の水鉢を、熱をうばう",
+            "hits": [
+              [
+                "bowl",
+                "freeze",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "硝子の水鉢を、燃やす",
+            "hits": [
+              [
+                "bowl",
+                "melt",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "硝子の水鉢を、大きくして、もっと大きくする",
+            "hits": [
+              [
+                "bowl",
+                "grow",
+                "success"
+              ],
+              [
+                "bowl",
+                "grow",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "硝子の水鉢、眠る禁書を、ぬらす",
+            "hits": [
+              [
+                "bowl",
+                "splash",
+                "same"
+              ],
+              [
+                "chainbook",
+                "wetwake",
+                "success"
+              ]
+            ]
+          }
+        ],
+        "count": 23
+      },
+      {
+        "n": 7,
+        "room": "class",
+        "level": "all",
+        "steps": [
+          "#book",
+          "#switch",
+          "vita",
+          "#write",
+          "som",
+          "#cast",
+          "舞台 cstone",
+          "#book",
+          "vel",
+          "舞台 teacup",
+          "#cast"
+        ],
+        "opens": 2,
+        "closes": 2,
+        "panels": 0,
+        "parts": {
+          "condition": 6,
+          "travel": 5
+        },
+        "casts": [
+          {
+            "translation": "いきものすべてを、眠らせる",
+            "hits": [
+              [
+                "jarfrog",
+                "deeper",
+                "same"
+              ],
+              [
+                "lotta",
+                "sleep",
+                "success"
+              ],
+              [
+                "fin",
+                "sleep",
+                "success"
+              ],
+              [
+                "nils",
+                "sleep",
+                "success"
+              ],
+              [
+                "morten",
+                "sleep",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "石を、茶わんへ飛ばす",
+            "hits": [
+              [
+                "cstone",
+                "crash",
+                "success"
+              ]
+            ]
+          }
+        ],
+        "count": 11
+      }
+    ],
+    "C": [
+      {
+        "n": 1,
+        "room": "class",
+        "level": "early",
+        "steps": [
+          "#marks",
+          "#inspect",
+          "舞台 lotta",
+          "閉じる",
+          "#inspect",
+          "舞台 cstone",
+          "閉じる",
+          "#marks",
+          "舞台 cstone",
+          "舞台 余白"
+        ],
+        "opens": 0,
+        "closes": 0,
+        "panels": 2,
+        "parts": {
+          "inspect": 7,
+          "selectClear": 3
+        },
+        "casts": [],
+        "count": 10
+      },
+      {
+        "n": 2,
+        "room": "class",
+        "level": "early",
+        "steps": [
+          "舞台 cstone",
+          "ig",
+          "#cast",
+          "#cast"
+        ],
+        "opens": 0,
+        "closes": 0,
+        "panels": 0,
+        "parts": {
+          "first": 3,
+          "repeat": 1
+        },
+        "casts": [
+          {
+            "translation": "石を、燃やす",
+            "hits": [
+              [
+                "cstone",
+                "hotstone",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "石を、燃やす",
+            "hits": [
+              [
+                "cstone",
+                "bigfire",
+                "success"
+              ]
+            ]
+          }
+        ],
+        "count": 4
+      },
+      {
+        "n": 3,
+        "room": "class",
+        "level": "all",
+        "steps": [
+          "舞台 cstone",
+          "ig",
+          "ak",
+          "#cast",
+          "舞台 cstone",
+          "ak",
+          "ig",
+          "#cast",
+          "舞台 cstone",
+          "ak",
+          "non",
+          "ig",
+          "#cast",
+          "#clear",
+          "ig",
+          "#cast"
+        ],
+        "opens": 0,
+        "closes": 0,
+        "panels": 0,
+        "parts": {
+          "crack": 4,
+          "steam": 4,
+          "freeze": 5,
+          "melt": 3
+        },
+        "casts": [
+          {
+            "translation": "石を、燃やして、ぬらす",
+            "hits": [
+              [
+                "cstone",
+                "hotstone",
+                "success"
+              ],
+              [
+                "cstone",
+                "crack",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "石を、ぬらして、燃やす",
+            "hits": [
+              [
+                "cstone",
+                "wet",
+                "success"
+              ],
+              [
+                "cstone",
+                "steam",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "石を、ぬらして、熱をうばう",
+            "hits": [
+              [
+                "cstone",
+                "wet",
+                "success"
+              ],
+              [
+                "cstone",
+                "freeze",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "石を、燃やす",
+            "hits": [
+              [
+                "cstone",
+                "melt",
+                "success"
+              ]
+            ]
+          }
+        ],
+        "count": 16
+      },
+      {
+        "n": 4,
+        "room": "class",
+        "level": "all",
+        "steps": [
+          "舞台 cstone",
+          "ruf",
+          "#cast",
+          "舞台 teacup",
+          "#cast",
+          "#clear",
+          "non",
+          "ak",
+          "#undo",
+          "ig",
+          "命令1",
+          "右",
+          "命令2",
+          "削除",
+          "#cast"
+        ],
+        "opens": 0,
+        "closes": 0,
+        "panels": 2,
+        "parts": {
+          "first": 3,
+          "another": 2,
+          "correct": 10
+        },
+        "casts": [
+          {
+            "translation": "石を、うかべる",
+            "hits": [
+              [
+                "cstone",
+                "float",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "茶わんを、うかべる",
+            "hits": [
+              [
+                "teacup",
+                "float",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "茶わんを、燃やす",
+            "hits": [
+              [
+                "teacup",
+                "skyfire",
+                "success"
+              ]
+            ]
+          }
+        ],
+        "count": 15
+      },
+      {
+        "n": 5,
+        "room": "class",
+        "level": "all",
+        "steps": [
+          "舞台 pot",
+          "#book",
+          "gran",
+          "#cast",
+          "#cast",
+          "舞台 teacup",
+          "舞台 jarfrog",
+          "舞台 pot",
+          "#clear",
+          "ruf",
+          "#cast",
+          "長押し 鉢と茶わん",
+          "候補 茶わん"
+        ],
+        "opens": 1,
+        "closes": 0,
+        "panels": 1,
+        "parts": {
+          "growTwice": 5,
+          "behind": 3,
+          "float": 3,
+          "hold": 2
+        },
+        "casts": [
+          {
+            "translation": "鉢植えを、大きくする",
+            "hits": [
+              [
+                "pot",
+                "grow",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "鉢植えを、大きくする",
+            "hits": [
+              [
+                "pot",
+                "grow",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "鉢植えを、うかべる",
+            "hits": [
+              [
+                "pot",
+                "float",
+                "success"
+              ]
+            ]
+          }
+        ],
+        "count": 13
+      },
+      {
+        "n": 6,
+        "room": "library",
+        "level": "all",
+        "steps": [
+          "舞台 bowl",
+          "non",
+          "ig",
+          "#cast",
+          "命令1",
+          "削除",
+          "#cast",
+          "#clear",
+          "#book",
+          "gran",
+          "gran",
+          "#cast",
+          "舞台 chainbook",
+          "#multi",
+          "舞台 bowl",
+          "舞台 chainbook",
+          "舞台 chainbook",
+          "#clear",
+          "ak",
+          "#cast"
+        ],
+        "opens": 1,
+        "closes": 0,
+        "panels": 1,
+        "parts": {
+          "freeze": 4,
+          "melt": 3,
+          "grow": 5,
+          "multi": 5,
+          "mixed": 3
+        },
+        "casts": [
+          {
+            "translation": "硝子の水鉢を、熱をうばう",
+            "hits": [
+              [
+                "bowl",
+                "freeze",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "硝子の水鉢を、燃やす",
+            "hits": [
+              [
+                "bowl",
+                "melt",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "硝子の水鉢を、大きくして、もっと大きくする",
+            "hits": [
+              [
+                "bowl",
+                "grow",
+                "success"
+              ],
+              [
+                "bowl",
+                "grow",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "硝子の水鉢、眠る禁書を、ぬらす",
+            "hits": [
+              [
+                "bowl",
+                "splash",
+                "same"
+              ],
+              [
+                "chainbook",
+                "wetwake",
+                "success"
+              ]
+            ]
+          }
+        ],
+        "count": 20
+      },
+      {
+        "n": 7,
+        "room": "class",
+        "level": "all",
+        "steps": [
+          "#switch",
+          "#book",
+          "vita",
+          "#write",
+          "som",
+          "#cast",
+          "舞台 cstone",
+          "#book",
+          "vel",
+          "舞台 teacup",
+          "#cast"
+        ],
+        "opens": 2,
+        "closes": 0,
+        "panels": 0,
+        "parts": {
+          "condition": 6,
+          "travel": 5
+        },
+        "casts": [
+          {
+            "translation": "いきものすべてを、眠らせる",
+            "hits": [
+              [
+                "jarfrog",
+                "deeper",
+                "same"
+              ],
+              [
+                "lotta",
+                "sleep",
+                "success"
+              ],
+              [
+                "fin",
+                "sleep",
+                "success"
+              ],
+              [
+                "nils",
+                "sleep",
+                "success"
+              ],
+              [
+                "morten",
+                "sleep",
+                "success"
+              ]
+            ]
+          },
+          {
+            "translation": "石を、茶わんへ飛ばす",
+            "hits": [
+              [
+                "cstone",
+                "crash",
+                "success"
+              ]
+            ]
+          }
+        ],
+        "count": 11
+      }
+    ]
+  },
+  "pinnedB": {
+    "n": 6,
+    "room": "library",
+    "level": "all",
+    "steps": [
+      "舞台 bowl",
+      "#book",
+      "#pin",
+      "non",
+      "ig",
+      "#cast",
+      "命令1",
+      "削除",
+      "#cast",
+      "#clear",
+      "gran",
+      "gran",
+      "#cast",
+      "舞台 chainbook",
+      "#multi",
+      "舞台 bowl",
+      "舞台 chainbook",
+      "舞台 chainbook",
+      "#clear",
+      "ak",
+      "#cast"
+    ],
+    "opens": 1,
+    "closes": 0,
+    "panels": 1,
+    "parts": {
+      "freeze": 6,
+      "melt": 3,
+      "grow": 4,
+      "multi": 5,
+      "mixed": 3
+    },
+    "casts": [
+      {
+        "translation": "硝子の水鉢を、熱をうばう",
+        "hits": [
+          [
+            "bowl",
+            "freeze",
+            "success"
+          ]
+        ]
+      },
+      {
+        "translation": "硝子の水鉢を、燃やす",
+        "hits": [
+          [
+            "bowl",
+            "melt",
+            "success"
+          ]
+        ]
+      },
+      {
+        "translation": "硝子の水鉢を、大きくして、もっと大きくする",
+        "hits": [
+          [
+            "bowl",
+            "grow",
+            "success"
+          ],
+          [
+            "bowl",
+            "grow",
+            "success"
+          ]
+        ]
+      },
+      {
+        "translation": "硝子の水鉢、眠る禁書を、ぬらす",
+        "hits": [
+          [
+            "bowl",
+            "splash",
+            "same"
+          ],
+          [
+            "chainbook",
+            "wetwake",
+            "success"
+          ]
+        ]
+      }
+    ],
+    "count": 21
+  }
+}
