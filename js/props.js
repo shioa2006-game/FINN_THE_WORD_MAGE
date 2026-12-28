@@ -291,7 +291,7 @@
     p(c,'M-17-172L0-184L17-172L10-152H-10Z',gold(c,-181,-152),1,2); P.star(c,0,-168,10,'#fffde7');
     if (op) { P.glow(c, 0, -60, 60, '#8a9aff', .35); return; } p(c, 'M0-152V0', null, 'rgba(30,24,60,.7)', 3); p(c,'M-48-44H48M-48-14H48',null,'#acadce',3.4); for(const x of [-32,32]) P.e(c,x,-29,6,6,'#f8cd87',INK,2.1);
     for(const x of [-30,30]) P.e(c,x,-77,10,4,'#e6799154');
-    HV.beastArt.eyes(c, 0, -96, 22, 11, { t: e.t, mood: z ? 'sleep' : 'open' }, '#3a3a7a'); p(c, z ? 'M-14-62Q0-54 14-62' : 'M-16-64Q0-48 16-64', null, INK, 3.4); P.glyph(c, 'som', 0, -132, 24, z ? '#cfd6ff' : 'rgba(207,214,255,.3)', 2.4); if (z) { const k = (e.t * .35) % 1; c.fillStyle = `rgba(230,235,255,${(1 - k).toFixed(2)})`; c.font = 'bold 22px serif'; c.fillText('z', 58 + k * 20, -150 - k * 40); } };
+    HV.beastArt.eyes(c, 0, -96, 22, 11, { t: e.t, mood: z ? 'sleep' : 'open' }, '#3a3a7a'); p(c, z ? 'M-14-62Q0-54 14-62' : 'M-16-64Q0-48 16-64', null, INK, 3.4); P.glyph(c, 'som', 0, -132, 24, z ? '#cfd6ff' : 'rgba(207,214,255,.3)', 2.4); if (z) { const k = (e.t * .35) % 1; c.fillStyle = `rgba(230,235,255,${(1 - k).toFixed(2)})`; c.font = P.font(22); c.fillText('z', 58 + k * 20, -150 - k * 40); } };
   A.bookpile = (c, e) => { [['#8c3a52', 0], ['#3f6a8a', 6], ['#5a7a4a', -5], ['#a5703a', 3], ['#5a4a86', -2]].forEach((q, i) => { P.rr(c, -34 + q[1], -14 - i * 14, 68, 14, 3,P.lg(c,0,-14-i*14,0,-i*14,P.mix(q[0],'#fff',.21),q[0],P.mix(q[0],INK,.32)),1,2.8); P.at(c,q[1],-7-i*14,1,0,()=>{p(c,'M-28-4V4M-23-4V4M10-4V4',null,'#f1b964',1.8); P.star(c,-5,0,4,'#fada8a');}); P.rr(c, 20 + q[1], -11 - i * 14, 15, 8, 1, '#fff6e2'); }); };
   A.scroll = (c, e) => {
     if (e.d && e.d.kind === 'nameplate') return A.nameplate(c, e);

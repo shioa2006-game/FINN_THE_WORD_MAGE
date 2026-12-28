@@ -424,12 +424,12 @@
       if(e.gone || !e.mark)return;
       const {x,y,r}=U.questSign(e);
       P.e(c,x,y,r,r,e.mark==='!'?'#ffcf3e':'#fffaf0',INK,3);
-      c.fillStyle=INK; c.font=`800 ${r*1.3}px sans-serif`; c.textAlign='center';
+      c.fillStyle=INK; c.font=P.font(r*1.3,800); c.textAlign='center';
       c.fillText(e.mark==='!'?'!':'…',x,y+r*(e.mark==='!'?.47:.3));
     });
     if (W.fighting && HV.fight.over) HV.fight.over(c, t, fs);
   };
-  const label = (c, s, x, y, r, bg, fg) => { c.font = `700 ${r}px "Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif`; c.textAlign = 'center'; const w = c.measureText(s).width + r * .9; P.rr(c, x - w / 2, y - r * .98, w, r * 1.42, r * .5, bg || 'rgba(40,28,62,.82)'); c.fillStyle = fg || '#fffaf0'; c.fillText(s, x, y + r * .08); }; U.label = label;
+  const label = (c, s, x, y, r, bg, fg) => { c.font = P.font(r); c.textAlign = 'center'; const w = c.measureText(s).width + r * .9; P.rr(c, x - w / 2, y - r * .98, w, r * 1.42, r * .5, bg || 'rgba(40,28,62,.82)'); c.fillStyle = fg || '#fffaf0'; c.fillText(s, x, y + r * .08); }; U.label = label;
   U.badge = (k, on) => {
     // 移動先がないとき、地図に新着の印は出さない。
     if (k === 'map' && on) on = Object.keys(HV.places).some(id => id !== W.place && HV.places[id].open());

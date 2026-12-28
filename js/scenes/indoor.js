@@ -324,12 +324,12 @@
         if(i<2) P.star(c,x+44,172,7,'#fffacd');
       });
       p(c,'M570 222Q686 218 830 222M833 224L857 229 M948 192V207L940 199M948 207L956 199',null,'#ffe8b5a3',2);
-      c.fillStyle='#fffce6'; c.font='bold 22px serif';
+      c.fillStyle='#fffce6'; c.font=P.font(22);
       ['どれを','どうする'].forEach((q,i)=>{
         P.rr(c,862,142+i*66,176,46,8,null,'#ffe895bf',2.5);
         c.fillText(q,884,173+i*66);
       });
-      c.fillText('言葉は、ならべた順に効く',566,262); c.font='18px serif';
+      c.fillText('言葉は、ならべた順に効く',566,262); c.font=P.font(18,400);
       c.fillStyle='#ffdcc0'; c.fillText('※ 人にむかって イグ は いけません',566,300);
       P.at(c,473,214,.8,.12,()=> {
         p(c,'M-35-58H35V58H-35Z','#ffe5b6','#794450',3);

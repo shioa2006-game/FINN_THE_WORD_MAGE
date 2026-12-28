@@ -51,6 +51,12 @@ LAYOUT = """
  H.sp.who={sel:['non']};H.sp.fx=[];H.sp.focus='who';U.refresh();inspect('条件');
  U.clearSpell();U.line('lotta','smile','授業で ならった、ふしぎな【ことば】。'.repeat(5));
  U._next();
+ const name=getComputedStyle($('.nm')), line=getComputedStyle($('.lines p'));
+ if(name.fontFamily!==line.fontFamily || name.fontWeight!==line.fontWeight)err.push(['会話','書体']);
+ const sample=document.createElement('span');
+ sample.style.font=H.pen.font(22);document.body.append(sample);
+ if(getComputedStyle(sample).fontFamily!==line.fontFamily)err.push(['Canvas','書体']);
+ sample.remove();
  if($('.tb').offsetTop!==base)err.push(['会話','境界']);
  if($('.lines').scrollHeight > $('.lines').clientHeight+1)err.push(['会話','長文']);
  U._next();U.talkClose();

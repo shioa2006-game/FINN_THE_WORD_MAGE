@@ -438,7 +438,7 @@ window.Classroom=((P)=>{
         at(.85,.9,()=>p(d,null,col+'6b',w*.62));
       }
       c.textAlign='center';c.textBaseline='middle';
-      c.font='bold 22px "Yu Mincho","Hiragino Mincho ProN",serif';
+      c.font=P.font(22,700,'"Yu Mincho","Hiragino Mincho ProN",serif');
       c.fillStyle=pale;c.fillText('言葉は、ならべた順に 聞かれる',807,180,391);
       scratch('M629 198Q814 194 983 198',lemon,1.6);
       scratch('M770 201L887 202',lemon,1.1);

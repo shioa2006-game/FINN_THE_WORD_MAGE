@@ -108,7 +108,7 @@
     for(const k of Object.keys(flash)){flash[k]-=.016;if(flash[k]<=0)delete flash[k];}
     const r=fs(19), top=G.pt({offsetX:0,offsetY:0}).y+r*.5, used=[];
     const foes=B.foes(b), units=b.ents.filter(e=>!e.gone&&e.max).map(e=>({e,h:G.head(e)}));
-    const font=' "Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif';
+
     c.save();
     c.textAlign='center';c.textBaseline='middle';
     for(const {e,h} of units.sort((a,b)=>a.h.y-b.h.y)){
@@ -117,7 +117,7 @@
       const [note,ink]=foe?INT(b,e):e.t.guard?['まもられている','#35668e']:threat?['ねらわれている','#a0373c']:[''];
       const hp=!foe||!e.d.boss||e.hp<e.max;
       const w=HV.clamp(G.box(e).w*.88,94,136), size=r*(foe ? .89 : .82);
-      c.font='700 '+size+'px'+font;
+      c.font=P.font(size);
       const text=note?c.measureText(note).width+r:0;
       const half=Math.max(text,w)*.5+r*.55, tall=r*(note?2.72:1.08);
       let x=h.x,y=h.y-r*.43,best=Infinity;
@@ -149,7 +149,7 @@
         if(k>0)P.rr(c,x-w/2+2,a+2,Math.max(8,(w-4)*k),dh-4,dh/2-2,
           P.lg(c,0,a,0,y,k<.35?'#ffdf80':foe?'#ffac7d':'#91f1cb',k<.35?'#d67a30':foe?'#d4444d':'#278b76'));
         if(flash[e.id])P.rr(c,x-w/2+2,a+2,(w-4)*k,dh-4,dh/2-2,'rgba(255,255,255,.7)');
-        c.font='800 '+r*.8+'px'+font;
+        c.font=P.font(r*.8,800);
         c.lineWidth=4;c.strokeStyle=INK;c.strokeText(e.hp,x,y-dh*.41);
         c.fillStyle='#fff';c.fillText(e.hp,x,y-dh*.41);
       }

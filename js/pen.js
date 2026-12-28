@@ -2,6 +2,9 @@
 (function () {
   'use strict';
   const HV = window.HV, P = HV.pen = {}; const TAU = Math.PI * 2, H = HV.hash;
+  // 本編は台詞の書体を共有する。独立した研究室では各原画の指定を保つ。
+  const family = typeof getComputedStyle === 'function' ? getComputedStyle(document.documentElement).getPropertyValue('--maru').trim() : '';
+  P.font = (px, weight = 700, fallback = 'serif') => `${weight} ${px}px ${family || fallback}`;
   P.INK = '#38223f'; P.TAU = TAU;
   // パスには揺れ・表情から毎フレーム作られるものもある。二世代だけ保持する。
   let cache = new Map(), prev = new Map();

@@ -94,7 +94,7 @@ window.Motion=(()=>{
    }else if(o.state==='sleep'){
      for(let j=0;j<3;j++){
        const f=(o.u*3+j/3)%1;
-       c.fillStyle='#565288';c.font='bold '+h*(.03+.05*f)+'px Georgia';
+       c.fillStyle='#565288';c.font=HV.pen.font(h*(.03+.05*f),700,'Georgia');
        c.fillText('z',eye.x+h*(.13+f*.13),eye.y-h*(.03+.21*f));
      }
    }else if(o.state==='wet'){

@@ -57,7 +57,7 @@
         P.p(c,'M0-60L8-11L0-2Z','#ffe1a0');
       });
       P.e(c,0,0,9,9,'#fbcb74',ink,3);
-      c.fillStyle=ink;c.textAlign='center'; c.font='bold 23px Georgia'; c.fillText('N',0,-70);
+      c.fillStyle=ink;c.textAlign='center'; c.font=P.font(23); c.fillText('N',0,-70);
     });
     for(const x of [18,982]) for(const y of [18,502])P.at(c,x,y,[x<500?1:-1,y<250?1:-1],0,()=>{
       P.p(c,'M0 58V0H58C34 14 16-2 12 26Q9 44 0 58','#805238',ink,2);

@@ -270,7 +270,7 @@
         P.lg(c,0,-22,0,20,'#a85d33','#60303a','#472235'),ash,3);
       p(c,'M-113-16H113L122-10V10L113 16H-113L-122 10V-10Z',null,'#e8b361',1.6);
       P.star(c,-111,0,7,'#ffdb76');P.star(c,111,0,7,'#ffdb76');
-      c.fillStyle='#fff3bd';c.textAlign='center';c.font='bold 21px serif';
+      c.fillStyle='#fff3bd';c.textAlign='center';c.font=P.font(21);
       c.fillText(text,0,7,199);
     });
   };
