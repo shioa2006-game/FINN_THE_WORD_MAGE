@@ -1,0 +1,496 @@
+[
+  {
+    "id": "fin",
+    "name": "フィン",
+    "actions": 15,
+    "moods": 0,
+    "duplicates": [],
+    "talk": 0,
+    "n": 705,
+    "scans": 465,
+    "turn": 0,
+    "checks": 0,
+    "ends": [
+      [
+        "look",
+        0.39
+      ],
+      [
+        "talk",
+        0.39
+      ],
+      [
+        "think",
+        0.39
+      ],
+      [
+        "wow",
+        0.39
+      ],
+      [
+        "joy",
+        0.39
+      ],
+      [
+        "worry",
+        0.39
+      ],
+      [
+        "ready",
+        0.39
+      ],
+      [
+        "chant",
+        0.39
+      ],
+      [
+        "cast",
+        0.39
+      ],
+      [
+        "fail",
+        0.39
+      ],
+      [
+        "float",
+        0.39
+      ],
+      [
+        "hit",
+        0.39
+      ]
+    ],
+    "lock": 0,
+    "maxLoop": 0.3868576577788658,
+    "maxCut": 0
+  },
+  {
+    "id": "lotta",
+    "name": "ロッタ",
+    "actions": 14,
+    "moods": 0,
+    "duplicates": [],
+    "talk": 0,
+    "n": 658,
+    "scans": 434,
+    "turn": 0,
+    "checks": 0,
+    "ends": [
+      [
+        "talk",
+        0.07
+      ],
+      [
+        "joy",
+        0.07
+      ],
+      [
+        "laugh",
+        0.07
+      ],
+      [
+        "think",
+        0.07
+      ],
+      [
+        "angry",
+        0.07
+      ],
+      [
+        "wow",
+        0.07
+      ],
+      [
+        "ready",
+        0.07
+      ],
+      [
+        "raise",
+        0.07
+      ],
+      [
+        "cast",
+        0.07
+      ],
+      [
+        "float",
+        0.07
+      ],
+      [
+        "land",
+        73
+      ],
+      [
+        "hit",
+        0.07
+      ]
+    ],
+    "lock": 0,
+    "maxLoop": 73.00104341782345,
+    "maxCut": 0
+  },
+  {
+    "id": "nils",
+    "name": "ニルス",
+    "actions": 16,
+    "moods": 0,
+    "duplicates": [],
+    "talk": 0,
+    "n": 752,
+    "scans": 496,
+    "turn": 0,
+    "checks": 0,
+    "ends": [
+      [
+        "talk",
+        0.23
+      ],
+      [
+        "think",
+        0.23
+      ],
+      [
+        "tired",
+        0.23
+      ],
+      [
+        "wow",
+        0.23
+      ],
+      [
+        "smile",
+        0.23
+      ],
+      [
+        "hug",
+        0.23
+      ],
+      [
+        "open",
+        22.26
+      ],
+      [
+        "read",
+        0.23
+      ],
+      [
+        "page",
+        0.23
+      ],
+      [
+        "close",
+        22.26
+      ],
+      [
+        "cast",
+        0.23
+      ],
+      [
+        "float",
+        0.23
+      ],
+      [
+        "hit",
+        0.23
+      ]
+    ],
+    "lock": 0,
+    "maxLoop": 22.260407406507564,
+    "maxCut": 0
+  },
+  {
+    "id": "uncle",
+    "name": "バルドル",
+    "actions": 11,
+    "moods": 0,
+    "duplicates": [],
+    "talk": 0,
+    "n": 517,
+    "scans": 341,
+    "turn": 0,
+    "checks": 0,
+    "ends": [],
+    "lock": 0,
+    "maxLoop": 0,
+    "maxCut": 0
+  },
+  {
+    "id": "borg",
+    "name": "ボルグ",
+    "actions": 12,
+    "moods": 0,
+    "duplicates": [],
+    "talk": 0,
+    "n": 564,
+    "scans": 372,
+    "turn": 0,
+    "checks": 0,
+    "ends": [],
+    "lock": 0,
+    "maxLoop": 0,
+    "maxCut": 0
+  },
+  {
+    "id": "hegel",
+    "name": "ヘーゲル司書",
+    "actions": 9,
+    "moods": 0,
+    "duplicates": [],
+    "talk": 0,
+    "n": 423,
+    "scans": 279,
+    "turn": 0,
+    "checks": 0,
+    "ends": [
+      [
+        "talk",
+        1.28
+      ]
+    ],
+    "lock": 0,
+    "maxLoop": 1.2814485070997355,
+    "maxCut": 0
+  },
+  {
+    "id": "shimi",
+    "name": "紙魚",
+    "actions": 9,
+    "moods": 0,
+    "duplicates": [],
+    "talk": 0,
+    "n": 423,
+    "scans": 279,
+    "turn": 0,
+    "checks": 0,
+    "ends": [],
+    "lock": 0,
+    "maxLoop": 0,
+    "maxCut": 0
+  },
+  {
+    "id": "shika",
+    "name": "カミナリジカ",
+    "actions": 13,
+    "moods": 0,
+    "duplicates": [],
+    "talk": 0,
+    "n": 611,
+    "scans": 403,
+    "turn": 0,
+    "checks": 0,
+    "ends": [
+      [
+        "calm",
+        19.55
+      ],
+      [
+        "leave",
+        25.33
+      ]
+    ],
+    "lock": 0,
+    "maxLoop": 25.333334823449476,
+    "maxCut": 0
+  },
+  {
+    "id": "yoroi",
+    "name": "さまようよろい",
+    "actions": 12,
+    "moods": 0,
+    "duplicates": [],
+    "talk": 0,
+    "n": 564,
+    "scans": 372,
+    "turn": 0,
+    "checks": 0,
+    "ends": [
+      [
+        "stop",
+        22.9
+      ]
+    ],
+    "lock": 0,
+    "maxLoop": 22.89749239867748,
+    "maxCut": 0
+  },
+  {
+    "id": "yorn",
+    "name": "ヨルンじいちゃん",
+    "actions": 10,
+    "moods": 8,
+    "duplicates": [],
+    "talk": 8,
+    "n": 624,
+    "scans": 310,
+    "turn": 8,
+    "checks": 0,
+    "ends": [],
+    "lock": 0,
+    "maxLoop": 2.842170943040401e-14,
+    "maxCut": 0
+  },
+  {
+    "id": "tilda",
+    "name": "ティルダ",
+    "actions": 10,
+    "moods": 7,
+    "duplicates": [],
+    "talk": 7,
+    "n": 621,
+    "scans": 310,
+    "turn": 8,
+    "checks": 0,
+    "ends": [
+      [
+        "land",
+        42.93
+      ]
+    ],
+    "lock": 0,
+    "maxLoop": 42.92764637891646,
+    "maxCut": 0
+  },
+  {
+    "id": "morten",
+    "name": "モルテン先生",
+    "actions": 14,
+    "moods": 16,
+    "duplicates": [],
+    "talk": 16,
+    "n": 874,
+    "scans": 434,
+    "turn": 8,
+    "checks": 2,
+    "ends": [],
+    "lock": 0,
+    "maxLoop": 0,
+    "maxCut": 0
+  },
+  {
+    "id": "brun",
+    "name": "ブリュン先生",
+    "actions": 12,
+    "moods": 16,
+    "duplicates": [],
+    "talk": 16,
+    "n": 760,
+    "scans": 372,
+    "turn": 8,
+    "checks": 372,
+    "ends": [],
+    "lock": 0,
+    "maxLoop": 0,
+    "maxCut": 0
+  },
+  {
+    "id": "odile",
+    "name": "オーディル校長",
+    "actions": 13,
+    "moods": 8,
+    "duplicates": [],
+    "talk": 8,
+    "n": 792,
+    "scans": 403,
+    "turn": 8,
+    "checks": 0,
+    "ends": [],
+    "lock": 0,
+    "maxLoop": 0,
+    "maxCut": 0
+  },
+  {
+    "id": "axel",
+    "name": "アクセル",
+    "actions": 15,
+    "moods": 18,
+    "duplicates": [],
+    "talk": 18,
+    "n": 936,
+    "scans": 465,
+    "turn": 8,
+    "checks": 2,
+    "ends": [],
+    "lock": 0,
+    "maxLoop": 0,
+    "maxCut": 0
+  },
+  {
+    "id": "mogo",
+    "name": "モグ翁",
+    "actions": 12,
+    "moods": 12,
+    "duplicates": [],
+    "talk": 12,
+    "n": 748,
+    "scans": 372,
+    "turn": 8,
+    "checks": 0,
+    "ends": [
+      [
+        "talk",
+        0.15
+      ]
+    ],
+    "lock": 0,
+    "maxLoop": 0.15000000596046348,
+    "maxCut": 0
+  },
+  {
+    "id": "cow",
+    "name": "牛",
+    "actions": 9,
+    "moods": 7,
+    "duplicates": [],
+    "talk": 7,
+    "n": 565,
+    "scans": 279,
+    "turn": 8,
+    "checks": 864,
+    "ends": [
+      [
+        "land",
+        41.17
+      ]
+    ],
+    "lock": 0,
+    "maxLoop": 41.17031932284547,
+    "maxCut": 0
+  },
+  {
+    "id": "mokujin",
+    "name": "木人くん",
+    "actions": 8,
+    "moods": 5,
+    "duplicates": [],
+    "talk": 2,
+    "n": 503,
+    "scans": 248,
+    "turn": 8,
+    "checks": 248,
+    "ends": [],
+    "lock": 0,
+    "maxLoop": 3.1776437161565096e-14,
+    "maxCut": 0
+  },
+  {
+    "id": "hokori",
+    "name": "ホコリン",
+    "actions": 8,
+    "moods": 6,
+    "duplicates": [],
+    "talk": 0,
+    "n": 506,
+    "scans": 248,
+    "turn": 8,
+    "checks": 0,
+    "ends": [
+      [
+        "calm",
+        138.25
+      ]
+    ],
+    "lock": 0,
+    "maxLoop": 138.24796919277696,
+    "maxCut": 0
+  }
+]

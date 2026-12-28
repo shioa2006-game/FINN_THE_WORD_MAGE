@@ -1,0 +1,1133 @@
+{
+  "time": "2026-12-29T00:11:25+09:00",
+  "sha256": "1e1cc4dd60193209d8075901f50e6a28e2d46e84c6c240475d752054b1e44af3",
+  "system": "Windows-11-10.0.26300-SP0",
+  "edge": "159.0.4402.78",
+  "playwright": "1.55.0",
+  "frames": 120,
+  "profiles": [
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "cpu": 1,
+      "boot": 271.7,
+      "enter": {
+        "A": {
+          "first": {
+            "elapsed": 20,
+            "prep": 12.7,
+            "paint": 6.5
+          },
+          "again": {
+            "elapsed": 4.5,
+            "prep": 0,
+            "paint": 3.9
+          }
+        },
+        "B": {
+          "first": {
+            "elapsed": 15.9,
+            "prep": 6.2,
+            "paint": 9.1
+          },
+          "again": {
+            "elapsed": 5.8,
+            "prep": 0.1,
+            "paint": 5.1
+          }
+        },
+        "C": {
+          "first": {
+            "elapsed": 112.2,
+            "prep": 105.8,
+            "paint": 5.6
+          },
+          "again": {
+            "elapsed": 4.7,
+            "prep": 0.1,
+            "paint": 3.9
+          }
+        },
+        "D": {
+          "first": {
+            "elapsed": 249.7,
+            "prep": 245.8,
+            "paint": 3.4
+          },
+          "again": {
+            "elapsed": 3.6,
+            "prep": 0.1,
+            "paint": 3.1
+          }
+        },
+        "E": {
+          "first": {
+            "elapsed": 124.3,
+            "prep": 114.7,
+            "paint": 8.9
+          },
+          "again": {
+            "elapsed": 5.3,
+            "prep": 0.2,
+            "paint": 4.6
+          }
+        }
+      },
+      "samples": [
+        {
+          "label": "A",
+          "duration": 24,
+          "mode": "A",
+          "action": "idle",
+          "level": 2,
+          "lod": 2,
+          "real": false,
+          "frames": 120,
+          "actors": [
+            4,
+            5
+          ],
+          "seen": [
+            "yorn",
+            "fin",
+            "tilda",
+            "cow",
+            "morten"
+          ],
+          "canvas": [
+            1306,
+            735
+          ],
+          "gapAt": 18.8,
+          "jsAt": 18,
+          "fps": 59.994,
+          "gap": {
+            "mean": 16.668,
+            "median": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 16.9
+          },
+          "js": {
+            "mean": 3.685,
+            "median": 3.3,
+            "p95": 5.8,
+            "p99": 15.8,
+            "max": 16.4
+          },
+          "late": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B",
+          "duration": 19,
+          "mode": "B",
+          "action": "idle",
+          "level": 2,
+          "lod": 2,
+          "real": false,
+          "frames": 120,
+          "actors": [
+            5
+          ],
+          "seen": [
+            "lotta",
+            "nils",
+            "odile",
+            "morten",
+            "fin"
+          ],
+          "canvas": [
+            1306,
+            735
+          ],
+          "gapAt": 6.333,
+          "jsAt": 9.342,
+          "fps": 59.997,
+          "gap": {
+            "mean": 16.668,
+            "median": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 16.9
+          },
+          "js": {
+            "mean": 5.098,
+            "median": 4.2,
+            "p95": 9.8,
+            "p99": 19.6,
+            "max": 23.3
+          },
+          "late": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "C",
+          "duration": 16,
+          "mode": "C",
+          "action": "idle",
+          "level": 2,
+          "lod": 2,
+          "real": false,
+          "frames": 120,
+          "actors": [
+            4
+          ],
+          "seen": [
+            "lotta",
+            "nils",
+            "fin",
+            "morten"
+          ],
+          "canvas": [
+            1306,
+            735
+          ],
+          "gapAt": 3.067,
+          "jsAt": 2.267,
+          "fps": 60.006,
+          "gap": {
+            "mean": 16.665,
+            "median": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 16.8
+          },
+          "js": {
+            "mean": 4.532,
+            "median": 3.6,
+            "p95": 9.8,
+            "p99": 10.7,
+            "max": 10.8
+          },
+          "late": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D",
+          "duration": 17,
+          "mode": "D",
+          "action": "idle",
+          "level": 2,
+          "lod": 2,
+          "real": false,
+          "frames": 120,
+          "actors": [
+            4
+          ],
+          "seen": [
+            "brun",
+            "fin",
+            "mokujin"
+          ],
+          "canvas": [
+            1306,
+            735
+          ],
+          "gapAt": 1.417,
+          "jsAt": 16.15,
+          "fps": 60.0,
+          "gap": {
+            "mean": 16.667,
+            "median": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 16.8
+          },
+          "js": {
+            "mean": 4.661,
+            "median": 4.2,
+            "p95": 9.2,
+            "p99": 12.8,
+            "max": 13.2
+          },
+          "late": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "E",
+          "duration": 15,
+          "mode": "E",
+          "action": "idle",
+          "level": 2,
+          "lod": 2,
+          "real": false,
+          "frames": 120,
+          "actors": [
+            4,
+            7
+          ],
+          "seen": [
+            "hegel",
+            "lotta",
+            "nils",
+            "fin",
+            "shimi",
+            "hokori"
+          ],
+          "canvas": [
+            1306,
+            735
+          ],
+          "gapAt": 3,
+          "jsAt": 3.5,
+          "fps": 55.814,
+          "gap": {
+            "mean": 17.917,
+            "median": 16.7,
+            "p95": 16.8,
+            "p99": 66.6,
+            "max": 116.7
+          },
+          "js": {
+            "mean": 4.808,
+            "median": 4.6,
+            "p95": 5.8,
+            "p99": 11.7,
+            "max": 16.9
+          },
+          "late": [
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "label": "校長と帽子の炎",
+          "duration": 6,
+          "mode": "solo",
+          "action": "flame",
+          "level": 2,
+          "lod": 2,
+          "real": false,
+          "frames": 120,
+          "actors": [
+            1
+          ],
+          "seen": [
+            "odile"
+          ],
+          "canvas": [
+            1306,
+            735
+          ],
+          "gapAt": 1.55,
+          "jsAt": 1.75,
+          "fps": 59.997,
+          "gap": {
+            "mean": 16.667,
+            "median": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 16.9
+          },
+          "js": {
+            "mean": 1.652,
+            "median": 1.1,
+            "p95": 2.9,
+            "p99": 3.3,
+            "max": 3.6
+          },
+          "late": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "モグ翁と芽",
+          "duration": 6,
+          "mode": "solo",
+          "action": "guard",
+          "level": 2,
+          "lod": 2,
+          "real": false,
+          "frames": 120,
+          "actors": [
+            1
+          ],
+          "seen": [
+            "mogo"
+          ],
+          "canvas": [
+            1306,
+            735
+          ],
+          "gapAt": 2.95,
+          "jsAt": 5.15,
+          "fps": 60.0,
+          "gap": {
+            "mean": 16.667,
+            "median": 16.7,
+            "p95": 16.8,
+            "p99": 17,
+            "max": 17.1
+          },
+          "js": {
+            "mean": 0.725,
+            "median": 0.7,
+            "p95": 1,
+            "p99": 1.1,
+            "max": 1.2
+          },
+          "late": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "三人の見せ場",
+          "duration": 6,
+          "mode": "group",
+          "action": "special",
+          "level": 2,
+          "lod": 2,
+          "real": false,
+          "frames": 120,
+          "actors": [
+            3
+          ],
+          "seen": [
+            "morten",
+            "brun",
+            "axel"
+          ],
+          "canvas": [
+            1306,
+            735
+          ],
+          "gapAt": 0,
+          "jsAt": 1.95,
+          "fps": 59.997,
+          "gap": {
+            "mean": 16.668,
+            "median": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 16.8
+          },
+          "js": {
+            "mean": 2.822,
+            "median": 2.4,
+            "p95": 5.4,
+            "p99": 6.5,
+            "max": 8.7
+          },
+          "late": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "画質三段階",
+          "duration": 6,
+          "mode": "quality",
+          "action": "strike",
+          "level": 2,
+          "lod": 2,
+          "real": false,
+          "frames": 120,
+          "actors": [
+            3
+          ],
+          "seen": [
+            "brun"
+          ],
+          "canvas": [
+            1306,
+            735
+          ],
+          "gapAt": 5.95,
+          "jsAt": 4.4,
+          "fps": 59.997,
+          "gap": {
+            "mean": 16.668,
+            "median": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 16.8
+          },
+          "js": {
+            "mean": 2.736,
+            "median": 2.0,
+            "p95": 6.5,
+            "p99": 7.3,
+            "max": 8.2
+          },
+          "late": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "浮遊三人",
+          "duration": 6,
+          "mode": "magic",
+          "action": "idle",
+          "level": 2,
+          "lod": 2,
+          "real": false,
+          "frames": 120,
+          "actors": [
+            3
+          ],
+          "seen": [
+            "brun",
+            "morten",
+            "odile"
+          ],
+          "canvas": [
+            1306,
+            735
+          ],
+          "gapAt": 0.25,
+          "jsAt": 5.15,
+          "fps": 60.0,
+          "gap": {
+            "mean": 16.667,
+            "median": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 16.8
+          },
+          "js": {
+            "mean": 2.548,
+            "median": 2.5,
+            "p95": 2.8,
+            "p99": 3.1,
+            "max": 3.1
+          },
+          "late": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "旧九体",
+          "duration": 6,
+          "mode": "prior",
+          "action": "special",
+          "level": 2,
+          "lod": 2,
+          "real": false,
+          "frames": 120,
+          "actors": [
+            9
+          ],
+          "seen": [
+            "fin",
+            "lotta",
+            "nils",
+            "uncle",
+            "borg",
+            "hegel",
+            "shimi",
+            "shika",
+            "yoroi"
+          ],
+          "canvas": [
+            1306,
+            735
+          ],
+          "gapAt": 2,
+          "jsAt": 2.4,
+          "fps": 60.0,
+          "gap": {
+            "mean": 16.667,
+            "median": 16.7,
+            "p95": 16.8,
+            "p99": 16.9,
+            "max": 16.9
+          },
+          "js": {
+            "mean": 6.525,
+            "median": 5.6,
+            "p95": 13.2,
+            "p99": 22.2,
+            "max": 27.2
+          },
+          "late": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "新十体",
+          "duration": 6,
+          "mode": "all",
+          "action": "special",
+          "level": 2,
+          "lod": 2,
+          "real": false,
+          "frames": 120,
+          "actors": [
+            10
+          ],
+          "seen": [
+            "yorn",
+            "tilda",
+            "morten",
+            "brun",
+            "odile",
+            "axel",
+            "mogo",
+            "cow",
+            "mokujin",
+            "hokori"
+          ],
+          "canvas": [
+            1306,
+            735
+          ],
+          "gapAt": 0,
+          "jsAt": 2.6,
+          "fps": 59.997,
+          "gap": {
+            "mean": 16.667,
+            "median": 16.7,
+            "p95": 16.8,
+            "p99": 16.9,
+            "max": 16.9
+          },
+          "js": {
+            "mean": 5.929,
+            "median": 5.9,
+            "p95": 6.3,
+            "p99": 6.7,
+            "max": 7.1
+          },
+          "late": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "新十体・軽量",
+          "duration": 6,
+          "mode": "all",
+          "action": "special",
+          "level": 2,
+          "lod": 0,
+          "real": false,
+          "frames": 120,
+          "actors": [
+            10
+          ],
+          "seen": [
+            "yorn",
+            "tilda",
+            "morten",
+            "brun",
+            "odile",
+            "axel",
+            "mogo",
+            "cow",
+            "mokujin",
+            "hokori"
+          ],
+          "canvas": [
+            1306,
+            735
+          ],
+          "gapAt": 4.45,
+          "jsAt": 4.5,
+          "fps": 60.003,
+          "gap": {
+            "mean": 16.666,
+            "median": 16.7,
+            "p95": 16.8,
+            "p99": 16.8,
+            "max": 16.9
+          },
+          "js": {
+            "mean": 5.746,
+            "median": 4.9,
+            "p95": 11,
+            "p99": 15.1,
+            "max": 23.1
+          },
+          "late": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "E 等速",
+          "duration": 15,
+          "mode": "E",
+          "action": "idle",
+          "level": 2,
+          "lod": 2,
+          "real": true,
+          "frames": 901,
+          "actors": [
+            4,
+            7
+          ],
+          "seen": [
+            "hegel",
+            "lotta",
+            "nils",
+            "fin",
+            "shimi",
+            "hokori"
+          ],
+          "canvas": [
+            1306,
+            735
+          ],
+          "gapAt": 1.63,
+          "jsAt": 2.83,
+          "fps": 60.001,
+          "gap": {
+            "mean": 16.666,
+            "median": 16.7,
+            "p95": 16.8,
+            "p99": 16.9,
+            "max": 17
+          },
+          "js": {
+            "mean": 5.218,
+            "median": 4.5,
+            "p95": 10.6,
+            "p99": 18.6,
+            "max": 21.3
+          },
+          "late": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1660 SUPER (0x000021C4) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "dpr": 2,
+      "cpu": 1,
+      "boot": 197.5,
+      "enter": {
+        "D": {
+          "first": {
+            "elapsed": 279,
+            "prep": 273.8,
+            "paint": 4.5
+          },
+          "again": {
+            "elapsed": 4.2,
+            "prep": 0,
+            "paint": 3.6
+          }
+        },
+        "E": {
+          "first": {
+            "elapsed": 143.8,
+            "prep": 131.1,
+            "paint": 12.2
+          },
+          "again": {
+            "elapsed": 5.5,
+            "prep": 0.1,
+            "paint": 4.8
+          }
+        }
+      },
+      "samples": [
+        {
+          "label": "D",
+          "duration": 17,
+          "mode": "D",
+          "action": "idle",
+          "level": 2,
+          "lod": 2,
+          "real": false,
+          "frames": 120,
+          "actors": [
+            4
+          ],
+          "seen": [
+            "brun",
+            "fin",
+            "mokujin"
+          ],
+          "canvas": [
+            980,
+            551
+          ],
+          "gapAt": 10.058,
+          "jsAt": 0.142,
+          "fps": 60.003,
+          "gap": {
+            "mean": 16.666,
+            "median": 16.7,
+            "p95": 16.8,
+            "p99": 16.9,
+            "max": 16.9
+          },
+          "js": {
+            "mean": 5.143,
+            "median": 4.2,
+            "p95": 7.8,
+            "p99": 13.3,
+            "max": 14.1
+          },
+          "late": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "E",
+          "duration": 15,
+          "mode": "E",
+          "action": "idle",
+          "level": 2,
+          "lod": 2,
+          "real": false,
+          "frames": 120,
+          "actors": [
+            4,
+            7
+          ],
+          "seen": [
+            "hegel",
+            "lotta",
+            "nils",
+            "fin",
+            "shimi",
+            "hokori"
+          ],
+          "canvas": [
+            980,
+            551
+          ],
+          "gapAt": 9.625,
+          "jsAt": 10.75,
+          "fps": 60.0,
+          "gap": {
+            "mean": 16.667,
+            "median": 16.7,
+            "p95": 16.8,
+            "p99": 16.9,
+            "max": 16.9
+          },
+          "js": {
+            "mean": 5.04,
+            "median": 4.6,
+            "p95": 6,
+            "p99": 20,
+            "max": 22.3
+          },
+          "late": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "新十体",
+          "duration": 6,
+          "mode": "all",
+          "action": "special",
+          "level": 2,
+          "lod": 2,
+          "real": false,
+          "frames": 120,
+          "actors": [
+            10
+          ],
+          "seen": [
+            "yorn",
+            "tilda",
+            "morten",
+            "brun",
+            "odile",
+            "axel",
+            "mogo",
+            "cow",
+            "mokujin",
+            "hokori"
+          ],
+          "canvas": [
+            980,
+            551
+          ],
+          "gapAt": 4.2,
+          "jsAt": 4.2,
+          "fps": 59.5,
+          "gap": {
+            "mean": 16.807,
+            "median": 16.7,
+            "p95": 16.8,
+            "p99": 16.9,
+            "max": 33.3
+          },
+          "js": {
+            "mean": 7.279,
+            "median": 6.1,
+            "p95": 13.8,
+            "p99": 27.3,
+            "max": 30.7
+          },
+          "late": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1660 SUPER (0x000021C4) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "cpu": 4,
+      "boot": 831.7,
+      "enter": {
+        "E": {
+          "first": {
+            "elapsed": 448.1,
+            "prep": 364,
+            "paint": 80.1
+          },
+          "again": {
+            "elapsed": 36.5,
+            "prep": 0.5,
+            "paint": 32.9
+          }
+        }
+      },
+      "samples": [
+        {
+          "label": "E",
+          "duration": 15,
+          "mode": "E",
+          "action": "idle",
+          "level": 2,
+          "lod": 2,
+          "real": false,
+          "frames": 120,
+          "actors": [
+            4,
+            7
+          ],
+          "seen": [
+            "hegel",
+            "lotta",
+            "nils",
+            "fin",
+            "shimi",
+            "hokori"
+          ],
+          "canvas": [
+            1306,
+            735
+          ],
+          "gapAt": 10.25,
+          "jsAt": 11.875,
+          "fps": 28.686,
+          "gap": {
+            "mean": 34.86,
+            "median": 33.3,
+            "p95": 50,
+            "p99": 50.1,
+            "max": 50.1
+          },
+          "js": {
+            "mean": 29.464,
+            "median": 29.0,
+            "p95": 35.1,
+            "p99": 45.8,
+            "max": 49.4
+          },
+          "late": [
+            56,
+            4,
+            0
+          ]
+        },
+        {
+          "label": "E 軽量",
+          "duration": 15,
+          "mode": "E",
+          "action": "idle",
+          "level": 2,
+          "lod": 0,
+          "real": false,
+          "frames": 120,
+          "actors": [
+            4,
+            7
+          ],
+          "seen": [
+            "hegel",
+            "lotta",
+            "nils",
+            "fin",
+            "shimi",
+            "hokori"
+          ],
+          "canvas": [
+            1306,
+            735
+          ],
+          "gapAt": 0.875,
+          "jsAt": 6.5,
+          "fps": 41.142,
+          "gap": {
+            "mean": 24.306,
+            "median": 16.7,
+            "p95": 33.5,
+            "p99": 33.5,
+            "max": 33.5
+          },
+          "js": {
+            "mean": 19.571,
+            "median": 19.3,
+            "p95": 24.3,
+            "p99": 34.1,
+            "max": 36.7
+          },
+          "late": [
+            37,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "新十体",
+          "duration": 6,
+          "mode": "all",
+          "action": "special",
+          "level": 2,
+          "lod": 2,
+          "real": false,
+          "frames": 120,
+          "actors": [
+            10
+          ],
+          "seen": [
+            "yorn",
+            "tilda",
+            "morten",
+            "brun",
+            "odile",
+            "axel",
+            "mogo",
+            "cow",
+            "mokujin",
+            "hokori"
+          ],
+          "canvas": [
+            1306,
+            735
+          ],
+          "gapAt": 1.15,
+          "jsAt": 1.15,
+          "fps": 23.377,
+          "gap": {
+            "mean": 42.777,
+            "median": 49.9,
+            "p95": 50.1,
+            "p99": 66.6,
+            "max": 66.6
+          },
+          "js": {
+            "mean": 35.986,
+            "median": 34.7,
+            "p95": 43.3,
+            "p99": 52.1,
+            "max": 54.2
+          },
+          "late": [
+            93,
+            15,
+            0
+          ]
+        },
+        {
+          "label": "新十体・軽量",
+          "duration": 6,
+          "mode": "all",
+          "action": "special",
+          "level": 2,
+          "lod": 0,
+          "real": false,
+          "frames": 120,
+          "actors": [
+            10
+          ],
+          "seen": [
+            "yorn",
+            "tilda",
+            "morten",
+            "brun",
+            "odile",
+            "axel",
+            "mogo",
+            "cow",
+            "mokujin",
+            "hokori"
+          ],
+          "canvas": [
+            1306,
+            735
+          ],
+          "gapAt": 0.9,
+          "jsAt": 4,
+          "fps": 28.685,
+          "gap": {
+            "mean": 34.862,
+            "median": 33.3,
+            "p95": 50,
+            "p99": 50.1,
+            "max": 50.1
+          },
+          "js": {
+            "mean": 28.808,
+            "median": 28.2,
+            "p95": 34.9,
+            "p99": 38.2,
+            "max": 41.3
+          },
+          "late": [
+            56,
+            3,
+            0
+          ]
+        }
+      ],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1660 SUPER (0x000021C4) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  ]
+}
