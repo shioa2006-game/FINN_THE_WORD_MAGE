@@ -1,6 +1,6 @@
 """素材と画面の自動検査。
   python -B tools/check.py            すべて
-  python -B tools/check.py desk rest  一部だけ（sweep / bank / form / desk / rest / hand は互いに独立）
+  python -B tools/check.py desk rest  一部だけ（sweep / bank / form / desk / look / rest / hand は互いに独立）
 1項目でも通らなければ終了コード1で終わる。"""
 import sys
 from lab import lab, ROOT
@@ -115,6 +115,17 @@ def desk():
         item('壊れた URL でも開ける', not page.errors and page.evaluate("lab.s.tab === 'set' && lab.s.z === 6 && lab.s.lod === 2 && lab.s.no.rock === 1"), page.errors[:2])
 
 
+def look():
+    """ボタンの文字の読みやすさ"""
+    with lab(clean=False) as page:
+        # 文字と地の明るさの差（WCAG の計算）。地が画像や段調のボタンは除く
+        r = page.evaluate(r'''async () => { const lum = v => { const q = v.map(x => (x /= 255) <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return q[0] * .2126 + q[1] * .7152 + q[2] * .0722; }, rgb = t => t.match(/[\d.]+/g).map(Number), bad = new Set(); let n = 0;
+          for (const t of [...document.querySelectorAll('#tabs button')].map(b => b.dataset.value)) { document.querySelector(`#tabs button[data-value="${t}"]`).click(); await new Promise(r => setTimeout(r, 350));
+            for (const b of document.querySelectorAll('button')) { const s = getComputedStyle(b); if (!b.offsetParent || b.disabled || !b.textContent.trim() || s.backgroundImage !== 'none') continue; const g = rgb(s.backgroundColor); if (g.length > 3 && g[3] < 1) continue; const p = lum(rgb(s.color)), q = lum(g), v = (Math.max(p, q) + .05) / (Math.min(p, q) + .05); n++; if (v < 4.5) bad.add(t + ' ' + b.textContent.trim() + ' ' + v.toFixed(1)); } }
+          return { n, bad: [...bad] }; }''')
+        item('ボタンの文字が地の色から読み取れる', r['n'] > 40 and not r['bad'] and not page.errors, f"{r} {page.errors[:2]}")
+
+
 def rest():
     """見分け・本編の関数・画面の幅"""
     with lab(clean=False) as page:
@@ -163,7 +174,7 @@ def hand():
         item('操作の間にエラーが出ない', not page.errors, page.errors[:3])
 
 
-PARTS = {'sweep': sweep, 'bank': bank, 'form': form, 'desk': desk, 'rest': rest, 'hand': hand}
+PARTS = {'sweep': sweep, 'bank': bank, 'form': form, 'desk': desk, 'look': look, 'rest': rest, 'hand': hand}
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
