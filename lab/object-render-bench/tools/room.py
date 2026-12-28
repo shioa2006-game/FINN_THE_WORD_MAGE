@@ -1,5 +1,5 @@
 """書き出し・検査・計測・撮影で共通に使う部品。Playwright と Microsoft Edge を使う。
-beyond9 フォルダーを手元の http で配って開く。file:// で開くと、画像を貼った面の画素をブラウザーが読ませないため。"""
+リポジトリのルートを手元の HTTP で配って開く。file:// で開くと、画像を貼った面の画素をブラウザーが読ませないため。"""
 import functools
 import hashlib
 import http.server

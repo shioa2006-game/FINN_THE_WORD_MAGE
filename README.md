@@ -88,6 +88,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | [docs/](docs/) | 本編の比較画像。後半は spoilers に分離 |
 | [lab/](lab/) | 個別に起動する研究室。共通の描画コードを相対参照 |
 | [AGENTS.md](AGENTS.md) | 開発と検証の共通手順。Claude 用の入口は [CLAUDE.md](CLAUDE.md) |
+| [MIGRATION_REPORT.md](MIGRATION_REPORT.md) | 独立時の照合、公開、動作確認、容量と今後の管理案 |
 
 ## 技術検証デモ
 
