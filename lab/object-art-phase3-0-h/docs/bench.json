@@ -1,0 +1,978 @@
+{
+ "env": {
+  "edge": "159.0.4402.78",
+  "os": "Windows-11-10.0.26300-SP0",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1660 SUPER (0x000021C4) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ },
+ "real": {
+  "make": [
+   {
+    "kind": "box",
+    "normal": 2.7,
+    "ice": 11.5,
+    "hurt": 3,
+    "light": 9.2,
+    "stone": 9.4,
+    "burnt": 2.6,
+    "big": 3.4,
+    "lite": 1.1,
+    "small": 9.1,
+    "outline": 5.9,
+    "mask": 4.4,
+    "maskKB": 48
+   },
+   {
+    "kind": "easel",
+    "normal": 2.5,
+    "ice": 10.3,
+    "hurt": 4.8,
+    "light": 8.6,
+    "stone": 9.1,
+    "burnt": 2.7,
+    "big": 3.2,
+    "lite": 1.3,
+    "small": 8.4,
+    "outline": 4.4,
+    "mask": 3.3,
+    "maskKB": 56
+   },
+   {
+    "kind": "nameplate",
+    "normal": 2.1,
+    "ice": 11.6,
+    "hurt": 9.2,
+    "light": 9.2,
+    "stone": 9.1,
+    "burnt": 2,
+    "big": 2.5,
+    "lite": 0.9,
+    "small": 8.9,
+    "outline": 3.1,
+    "mask": 3,
+    "maskKB": 26
+   },
+   {
+    "kind": "scroll",
+    "normal": 0.9,
+    "ice": 9.3,
+    "hurt": 1.9,
+    "light": 2,
+    "stone": 1.7,
+    "burnt": 0.9,
+    "big": 1.1,
+    "lite": 0.5,
+    "small": 1.9,
+    "outline": 2.1,
+    "mask": 1.4,
+    "maskKB": 27
+   },
+   {
+    "kind": "feather",
+    "normal": 0.7,
+    "ice": 3.1,
+    "hurt": 2,
+    "light": 2.1,
+    "stone": 1.6,
+    "burnt": 0.8,
+    "big": 1,
+    "lite": 0.4,
+    "small": 2.1,
+    "outline": 2.6,
+    "mask": 1.5,
+    "maskKB": 37
+   },
+   {
+    "kind": "torch",
+    "normal": 1,
+    "ice": 3.1,
+    "hurt": 2,
+    "light": 2.4,
+    "stone": 1.8,
+    "big": 1.2,
+    "lite": 0.6,
+    "small": 2.2,
+    "outline": 2.3,
+    "mask": 1.5,
+    "maskKB": 30
+   },
+   {
+    "kind": "soup",
+    "normal": 1.2,
+    "ice": 3,
+    "hurt": 1.3,
+    "light": 2.3,
+    "stone": 2,
+    "big": 1.5,
+    "lite": 0.8,
+    "small": 2.1,
+    "outline": 3.1,
+    "mask": 2.1,
+    "maskKB": 40
+   },
+   {
+    "kind": "roast",
+    "normal": 1.6,
+    "ice": 3.9,
+    "hurt": 4.1,
+    "light": 2.6,
+    "stone": 2.3,
+    "burnt": 1.6,
+    "big": 1.9,
+    "lite": 1.1,
+    "small": 2.7,
+    "outline": 3.5,
+    "mask": 2.6,
+    "maskKB": 37
+   },
+   {
+    "kind": "dough",
+    "normal": 0.6,
+    "ice": 2.8,
+    "hurt": 0.8,
+    "light": 2.2,
+    "stone": 1.8,
+    "burnt": 0.7,
+    "lite": 0.4,
+    "small": 1.9,
+    "outline": 2.1,
+    "mask": 1.2,
+    "maskKB": 36
+   },
+   {
+    "kind": "sunflower",
+    "normal": 2.3,
+    "ice": 12,
+    "hurt": 3.3,
+    "light": 5.7,
+    "stone": 2.9,
+    "burnt": 1.7,
+    "big": 4.1,
+    "lite": 1.6,
+    "small": 2.8,
+    "outline": 5.7,
+    "mask": 4.6,
+    "maskKB": 89
+   },
+   {
+    "kind": "tulip",
+    "normal": 1.8,
+    "ice": 11,
+    "hurt": 2.7,
+    "light": 4.6,
+    "stone": 2.4,
+    "burnt": 1.8,
+    "big": 3.6,
+    "lite": 1.3,
+    "small": 2.6,
+    "outline": 4.8,
+    "mask": 3.7,
+    "maskKB": 71
+   },
+   {
+    "kind": "fern",
+    "normal": 3.5,
+    "ice": 16,
+    "hurt": 4.4,
+    "light": 7,
+    "stone": 4.4,
+    "burnt": 2.5,
+    "big": 6.8,
+    "lite": 2.2,
+    "small": 3,
+    "outline": 12.4,
+    "mask": 7.4,
+    "maskKB": 91
+   },
+   {
+    "kind": "cactus",
+    "normal": 1.5,
+    "ice": 5.8,
+    "hurt": 2.2,
+    "light": 4.1,
+    "stone": 2.2,
+    "burnt": 1.3,
+    "big": 2.1,
+    "lite": 0.9,
+    "small": 2.5,
+    "outline": 3.8,
+    "mask": 2.6,
+    "maskKB": 53
+   },
+   {
+    "kind": "anvil",
+    "normal": 1.3,
+    "ice": 6.2,
+    "hurt": 1.4,
+    "light": 4.7,
+    "stone": 2.1,
+    "burnt": 1.3,
+    "big": 1.6,
+    "lite": 0.7,
+    "small": 2.5,
+    "outline": 2.9,
+    "mask": 2,
+    "maskKB": 41
+   },
+   {
+    "kind": "can",
+    "normal": 1.2,
+    "ice": 4.9,
+    "hurt": 2,
+    "light": 3.6,
+    "stone": 1.7,
+    "burnt": 1.1,
+    "big": 1.3,
+    "lite": 0.7,
+    "small": 2,
+    "outline": 2.9,
+    "mask": 2,
+    "maskKB": 45
+   },
+   {
+    "kind": "sack",
+    "normal": 0.9,
+    "hurt": 1.5,
+    "light": 3.9,
+    "stone": 1.6,
+    "burnt": 0.9,
+    "big": 1.3,
+    "lite": 0.4,
+    "small": 2.1,
+    "outline": 2.3,
+    "mask": 1.7,
+    "maskKB": 47
+   },
+   {
+    "kind": "musicbox",
+    "normal": 0.9,
+    "ice": 4.5,
+    "hurt": 1.1,
+    "light": 3.2,
+    "stone": 1.7,
+    "burnt": 0.9,
+    "big": 1,
+    "lite": 0.6,
+    "small": 1.9,
+    "outline": 2.9,
+    "mask": 1.8,
+    "maskKB": 34
+   },
+   {
+    "kind": "brooch",
+    "normal": 0.6,
+    "ice": 3.4,
+    "hurt": 0.7,
+    "light": 2.7,
+    "stone": 1.2,
+    "burnt": 0.6,
+    "big": 0.8,
+    "lite": 0.5,
+    "small": 1.6,
+    "outline": 1.9,
+    "mask": 1.2,
+    "maskKB": 28
+   },
+   {
+    "kind": "duck",
+    "normal": 0.8,
+    "ice": 4.2,
+    "hurt": 1.7,
+    "light": 3,
+    "stone": 1.3,
+    "burnt": 0.8,
+    "big": 1,
+    "lite": 0.6,
+    "small": 1.9,
+    "outline": 2,
+    "mask": 1.4,
+    "maskKB": 32
+   },
+   {
+    "kind": "gravestone",
+    "normal": 1.7,
+    "ice": 5.9,
+    "hurt": 3.6,
+    "light": 5.4,
+    "big": 1.9,
+    "lite": 0.6,
+    "small": 2.6,
+    "outline": 3.5,
+    "mask": 2.6,
+    "maskKB": 53
+   },
+   {
+    "kind": "pillar",
+    "normal": 3.8,
+    "ice": 12.8,
+    "hurt": 5.5,
+    "light": 12.6,
+    "big": 5.2,
+    "lite": 2.2,
+    "small": 5.2,
+    "outline": 6.6,
+    "mask": 5.2,
+    "maskKB": 107
+   },
+   {
+    "kind": "bigkabu",
+    "normal": 3.5,
+    "ice": 21.1,
+    "hurt": 5.4,
+    "light": 14,
+    "stone": 5.2,
+    "burnt": 2.7,
+    "big": 4.7,
+    "lite": 1.5,
+    "small": 6.7,
+    "outline": 9.4,
+    "mask": 6.3,
+    "maskKB": 172
+   },
+   {
+    "kind": "mushroom",
+    "normal": 1.1,
+    "ice": 6.6,
+    "hurt": 2.8,
+    "stone": 2.2,
+    "burnt": 0.9,
+    "big": 2,
+    "lite": 0.8,
+    "small": 3.8,
+    "outline": 4.3,
+    "mask": 2.3,
+    "maskKB": 55
+   },
+   {
+    "kind": "mushring",
+    "normal": 3,
+    "ice": 11.6,
+    "hurt": 4.3,
+    "stone": 4.3,
+    "burnt": 2.5,
+    "big": 4.5,
+    "lite": 1.6,
+    "small": 5.9,
+    "outline": 6.3,
+    "mask": 4.4,
+    "maskKB": 102
+   },
+   {
+    "kind": "hedge",
+    "normal": 24.2,
+    "ice": 57.2,
+    "hurt": 35.2,
+    "light": 38.1,
+    "stone": 26.2,
+    "burnt": 7.7,
+    "big": 32.8,
+    "lite": 14.8,
+    "small": 20.9,
+    "outline": 39.9,
+    "mask": 36.7,
+    "maskKB": 290
+   },
+   {
+    "kind": "bigtree",
+    "normal": 14.3,
+    "ice": 33,
+    "hurt": 15.9,
+    "light": 31.1,
+    "stone": 15.9,
+    "burnt": 5.5,
+    "lite": 8.6,
+    "small": 14.3,
+    "outline": 40,
+    "mask": 27.9,
+    "maskKB": 621
+   }
+  ],
+  "bank": {
+   "first": 84.4,
+   "again": 3.5,
+   "MB": 3.7,
+   "change": {
+    "median": 3.6,
+    "max": 282.4,
+    "MB": 29.3
+   },
+   "meter": {
+    "hits": 2517,
+    "misses": 213,
+    "direct": 0,
+    "evicted": 0,
+    "ms": 771
+   },
+   "limitMB": 45.8,
+   "warm": {
+    "ms": [
+     40.2,
+     36.3,
+     7.9,
+     1.7
+    ],
+    "extra": 0
+   },
+   "left": 22.5,
+   "clear": 0,
+   "studio": 768
+  },
+  "scene": {
+   "greenhouse now": {
+    "js": [
+     3.8,
+     4.6
+    ],
+    "gap": [
+     16.7,
+     16.8
+    ]
+   },
+   "greenhouse f": {
+    "js": [
+     0.4,
+     0.6
+    ],
+    "gap": [
+     16.7,
+     16.8
+    ]
+   },
+   "forest now": {
+    "js": [
+     0.8,
+     1.8
+    ],
+    "gap": [
+     16.7,
+     16.8
+    ]
+   },
+   "forest f": {
+    "js": [
+     0.7,
+     1.4
+    ],
+    "gap": [
+     16.7,
+     16.8
+    ]
+   },
+   "ruin1 now": {
+    "js": [
+     0.6,
+     1
+    ],
+    "gap": [
+     16.7,
+     16.8
+    ]
+   },
+   "ruin1 f": {
+    "js": [
+     0.6,
+     1
+    ],
+    "gap": [
+     16.7,
+     16.7
+    ]
+   },
+   "town now": {
+    "js": [
+     0.5,
+     0.6
+    ],
+    "gap": [
+     16.7,
+     16.8
+    ]
+   },
+   "town f": {
+    "js": [
+     0.5,
+     1.2
+    ],
+    "gap": [
+     16.7,
+     16.8
+    ]
+   }
+  }
+ },
+ "slow": {
+  "make": [
+   {
+    "kind": "box",
+    "normal": 17.6,
+    "ice": 63.8,
+    "hurt": 17.3,
+    "light": 42.3,
+    "stone": 22.3,
+    "burnt": 14.3,
+    "big": 18.8,
+    "lite": 7.5,
+    "small": 24.7,
+    "outline": 27,
+    "mask": 20.5,
+    "maskKB": 48
+   },
+   {
+    "kind": "easel",
+    "normal": 12.7,
+    "ice": 61.5,
+    "hurt": 25,
+    "light": 46.8,
+    "stone": 20.6,
+    "burnt": 14.5,
+    "big": 19.5,
+    "lite": 8.4,
+    "small": 28.6,
+    "outline": 20.2,
+    "mask": 16.5,
+    "maskKB": 56
+   },
+   {
+    "kind": "nameplate",
+    "normal": 13.7,
+    "ice": 54.8,
+    "hurt": 18.9,
+    "light": 34.9,
+    "stone": 17.8,
+    "burnt": 11.3,
+    "big": 14.3,
+    "lite": 5.3,
+    "small": 21.1,
+    "outline": 19.8,
+    "mask": 18.1,
+    "maskKB": 26
+   },
+   {
+    "kind": "scroll",
+    "normal": 5,
+    "ice": 31.3,
+    "hurt": 10.7,
+    "light": 26.3,
+    "stone": 9.7,
+    "burnt": 4.8,
+    "big": 6,
+    "lite": 2.9,
+    "small": 16.5,
+    "outline": 10.7,
+    "mask": 6.9,
+    "maskKB": 27
+   },
+   {
+    "kind": "feather",
+    "normal": 3.7,
+    "ice": 28.8,
+    "hurt": 9.9,
+    "light": 25.8,
+    "stone": 9.9,
+    "burnt": 4.4,
+    "big": 4.6,
+    "lite": 2.2,
+    "small": 18.3,
+    "outline": 12.7,
+    "mask": 9.7,
+    "maskKB": 37
+   },
+   {
+    "kind": "torch",
+    "normal": 5.3,
+    "ice": 32.8,
+    "hurt": 12.3,
+    "light": 29.9,
+    "stone": 11.3,
+    "big": 6.4,
+    "lite": 3,
+    "small": 19.4,
+    "outline": 11,
+    "mask": 7.3,
+    "maskKB": 30
+   },
+   {
+    "kind": "soup",
+    "normal": 6.2,
+    "ice": 34.3,
+    "hurt": 6.3,
+    "light": 29.8,
+    "stone": 12.1,
+    "big": 7.9,
+    "lite": 4.1,
+    "small": 17.7,
+    "outline": 18,
+    "mask": 12.5,
+    "maskKB": 40
+   },
+   {
+    "kind": "roast",
+    "normal": 8.8,
+    "ice": 39.1,
+    "hurt": 22.2,
+    "light": 30.9,
+    "stone": 15.5,
+    "burnt": 8.2,
+    "big": 11.4,
+    "lite": 5.3,
+    "small": 20.2,
+    "outline": 16.8,
+    "mask": 14,
+    "maskKB": 37
+   },
+   {
+    "kind": "dough",
+    "normal": 3.5,
+    "ice": 29.8,
+    "hurt": 5,
+    "light": 26.4,
+    "stone": 9,
+    "burnt": 4.7,
+    "lite": 2.8,
+    "small": 17,
+    "outline": 10.3,
+    "mask": 7.3,
+    "maskKB": 36
+   },
+   {
+    "kind": "sunflower",
+    "normal": 13.7,
+    "ice": 79.3,
+    "hurt": 21.7,
+    "light": 43,
+    "stone": 21.5,
+    "burnt": 9.3,
+    "big": 24.5,
+    "lite": 9.4,
+    "small": 27.3,
+    "outline": 34.7,
+    "mask": 27.3,
+    "maskKB": 89
+   },
+   {
+    "kind": "tulip",
+    "normal": 9.5,
+    "ice": 72.7,
+    "hurt": 22.7,
+    "light": 36.1,
+    "stone": 17.6,
+    "burnt": 10.7,
+    "big": 22,
+    "lite": 7.9,
+    "small": 21.9,
+    "outline": 25.3,
+    "mask": 20.6,
+    "maskKB": 71
+   },
+   {
+    "kind": "fern",
+    "normal": 20,
+    "ice": 86.4,
+    "hurt": 27.5,
+    "light": 45.2,
+    "stone": 26.2,
+    "burnt": 13.1,
+    "big": 34.9,
+    "lite": 11.9,
+    "small": 23,
+    "outline": 32.4,
+    "mask": 29.4,
+    "maskKB": 91
+   },
+   {
+    "kind": "cactus",
+    "normal": 7.3,
+    "ice": 39.4,
+    "hurt": 16.6,
+    "light": 31.1,
+    "stone": 14.8,
+    "burnt": 7.9,
+    "big": 11.1,
+    "lite": 5.1,
+    "small": 20.5,
+    "outline": 17.1,
+    "mask": 13.3,
+    "maskKB": 53
+   },
+   {
+    "kind": "anvil",
+    "normal": 6.9,
+    "ice": 42.4,
+    "hurt": 7.1,
+    "light": 36.5,
+    "stone": 13.1,
+    "burnt": 7.7,
+    "big": 8.3,
+    "lite": 3.8,
+    "small": 21.7,
+    "outline": 13.9,
+    "mask": 9.5,
+    "maskKB": 41
+   },
+   {
+    "kind": "can",
+    "normal": 9.9,
+    "ice": 39,
+    "hurt": 10.7,
+    "light": 28.3,
+    "stone": 11.5,
+    "burnt": 5.6,
+    "big": 8.1,
+    "lite": 4,
+    "small": 19.1,
+    "outline": 16.2,
+    "mask": 10.6,
+    "maskKB": 45
+   },
+   {
+    "kind": "sack",
+    "normal": 4.8,
+    "hurt": 8.5,
+    "light": 28.3,
+    "stone": 11.1,
+    "burnt": 6.9,
+    "big": 6.4,
+    "lite": 2.9,
+    "small": 18.1,
+    "outline": 12.1,
+    "mask": 9.1,
+    "maskKB": 47
+   },
+   {
+    "kind": "musicbox",
+    "normal": 5.5,
+    "ice": 32.7,
+    "hurt": 5.7,
+    "light": 25.4,
+    "stone": 11.4,
+    "burnt": 5,
+    "big": 6.1,
+    "lite": 2.7,
+    "small": 19.1,
+    "outline": 12.9,
+    "mask": 10,
+    "maskKB": 34
+   },
+   {
+    "kind": "brooch",
+    "normal": 3.1,
+    "ice": 27.1,
+    "hurt": 4.1,
+    "light": 22.6,
+    "stone": 8.6,
+    "burnt": 3,
+    "big": 4,
+    "lite": 2.8,
+    "small": 16.7,
+    "outline": 9.3,
+    "mask": 7,
+    "maskKB": 28
+   },
+   {
+    "kind": "duck",
+    "normal": 3.9,
+    "ice": 32.2,
+    "hurt": 8.3,
+    "light": 27.4,
+    "stone": 9.9,
+    "burnt": 4.1,
+    "big": 4.6,
+    "lite": 3.2,
+    "small": 16.2,
+    "outline": 10.8,
+    "mask": 7.5,
+    "maskKB": 32
+   },
+   {
+    "kind": "gravestone",
+    "normal": 8.3,
+    "ice": 40.5,
+    "hurt": 18.8,
+    "light": 37.3,
+    "big": 12.4,
+    "lite": 3.7,
+    "small": 21,
+    "outline": 16.8,
+    "mask": 12.6,
+    "maskKB": 53
+   },
+   {
+    "kind": "pillar",
+    "normal": 22.2,
+    "ice": 73.4,
+    "hurt": 34.9,
+    "light": 77.3,
+    "big": 28,
+    "lite": 12.5,
+    "small": 32.8,
+    "outline": 43.4,
+    "mask": 31.1,
+    "maskKB": 107
+   },
+   {
+    "kind": "bigkabu",
+    "normal": 19.6,
+    "ice": 108.1,
+    "hurt": 31.5,
+    "light": 67.7,
+    "stone": 29.3,
+    "burnt": 15.4,
+    "big": 23.9,
+    "lite": 8.6,
+    "small": 32.2,
+    "outline": 47.7,
+    "mask": 31.9,
+    "maskKB": 172
+   },
+   {
+    "kind": "mushroom",
+    "normal": 5.9,
+    "ice": 30.6,
+    "hurt": 15,
+    "stone": 12.1,
+    "burnt": 4.8,
+    "big": 10.5,
+    "lite": 3.8,
+    "small": 18.7,
+    "outline": 16.1,
+    "mask": 12.3,
+    "maskKB": 55
+   },
+   {
+    "kind": "mushring",
+    "normal": 16.6,
+    "ice": 55.2,
+    "hurt": 25.5,
+    "stone": 24.8,
+    "burnt": 14.3,
+    "big": 25.2,
+    "lite": 10.5,
+    "small": 31.9,
+    "outline": 37.1,
+    "mask": 24.6,
+    "maskKB": 102
+   },
+   {
+    "kind": "hedge",
+    "normal": 127,
+    "ice": 288.8,
+    "hurt": 197.1,
+    "light": 201.2,
+    "stone": 147.8,
+    "burnt": 41.5,
+    "big": 178.9,
+    "lite": 85.2,
+    "small": 111.6,
+    "outline": 190.4,
+    "mask": 201.2,
+    "maskKB": 290
+   },
+   {
+    "kind": "bigtree",
+    "normal": 71.8,
+    "ice": 162.4,
+    "hurt": 88.2,
+    "light": 159.4,
+    "stone": 82.4,
+    "burnt": 29.6,
+    "lite": 45.6,
+    "small": 73.8,
+    "outline": 185,
+    "mask": 138.3,
+    "maskKB": 621
+   }
+  ],
+  "bank": {
+   "first": 442.6,
+   "again": 17.9,
+   "MB": 3.7,
+   "change": {
+    "median": 18.8,
+    "max": 1435.6,
+    "MB": 29.3
+   },
+   "meter": {
+    "hits": 2517,
+    "misses": 213,
+    "direct": 0,
+    "evicted": 0,
+    "ms": 4097
+   },
+   "limitMB": 45.8,
+   "warm": {
+    "ms": [
+     218.5,
+     199.9,
+     45.5,
+     7.2
+    ],
+    "extra": 0
+   },
+   "left": 22.5,
+   "clear": 0,
+   "studio": 768
+  },
+  "scene": {
+   "greenhouse now": {
+    "js": [
+     20.3,
+     23
+    ],
+    "gap": [
+     50,
+     66.6
+    ]
+   },
+   "greenhouse f": {
+    "js": [
+     2.8,
+     3.5
+    ],
+    "gap": [
+     33.3,
+     33.5
+    ]
+   },
+   "forest now": {
+    "js": [
+     4.4,
+     5.6
+    ],
+    "gap": [
+     33.4,
+     50.1
+    ]
+   },
+   "forest f": {
+    "js": [
+     3.9,
+     4.7
+    ],
+    "gap": [
+     33.4,
+     50
+    ]
+   }
+  }
+ },
+ "code": {
+  "box.js": 11754,
+  "briar.js": 15895,
+  "brush.js": 8840,
+  "easel.js": 8408,
+  "food.js": 22749,
+  "glowshroom.js": 12999,
+  "greenhouse.js": 25423,
+  "keepsake.js": 19394,
+  "link.js": 10010,
+  "oldtree.js": 14385,
+  "plates.js": 4934,
+  "quill.js": 6077,
+  "relics.js": 25360,
+  "scenery.js": 16889,
+  "scroll.js": 6038,
+  "tables.js": 10657,
+  "tools.js": 20309,
+  "torch.js": 8463
+ },
+ "kit": 877140
+}
