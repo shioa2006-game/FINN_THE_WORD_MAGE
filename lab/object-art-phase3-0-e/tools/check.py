@@ -189,8 +189,8 @@ def old():
     return [('3.0-E を足しても、3.0-D の15種類は同じ画素・同じ状態の対応になる', a == b and len(a) == 150, f'{len(a)}通り 違い{[k for k in a if a[k] != b.get(k)][:5]}')]
 
 
-def desk():
-    """操作・URL・新旧の倍率"""
+def look():
+    """画面の切り替えと URL"""
     out = []
     with lab(clean=False, args=SOFT) as page:
         tabs = page.evaluate('Object.keys(lab.TABS)')
@@ -198,6 +198,12 @@ def desk():
             page.evaluate('t => lab.change("tab", t)', t)
             page.wait_for_timeout(60)
         out.append(('9つの画面がエラーなく開く', len(tabs) == 9 and not page.errors, page.errors[:3]))
+        # 文字と地の明るさの差（WCAG の計算）。地が画像や段調のボタンは除く
+        r = page.evaluate(r'''async () => { const lum = v => { const q = v.map(x => (x /= 255) <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return q[0] * .2126 + q[1] * .7152 + q[2] * .0722; }, rgb = t => t.match(/[\d.]+/g).map(Number), bad = new Set(); let n = 0;
+          for (const t of Object.keys(lab.TABS)) { lab.change('tab', t); await new Promise(r => setTimeout(r, 350));
+            for (const b of document.querySelectorAll('button')) { const s = getComputedStyle(b); if (!b.offsetParent || b.disabled || !b.textContent.trim() || s.backgroundImage !== 'none') continue; const g = rgb(s.backgroundColor); if (g.length > 3 && g[3] < 1) continue; const p = lum(rgb(s.color)), q = lum(g), v = (Math.max(p, q) + .05) / (Math.min(p, q) + .05); n++; if (v < 4.5) bad.add(t + ' ' + b.textContent.trim() + ' ' + v.toFixed(1)); } }
+          return { n, bad: [...bad] }; }''')
+        out.append(('ボタンの文字が地の色から読み取れる', r['n'] > 40 and not r['bad'], r))
         page.evaluate("lab.render({tab:'magic'})")
         r = page.evaluate(r'''() => { const bad = []; for (const kind of ObjectArt.SCHOOL) for (const tab of ['one', 'versus', 'kin', 'magic', 'touch']) { try { lab.render({ tab, kind }); } catch (e) { bad.push(tab + kind + e.message); } } return bad; }''')
         out.append(('全素材の個別・新旧・個体差・魔法・選択が開く', not r and not page.errors, r[:3]))
@@ -213,6 +219,17 @@ def desk():
         out.append(('コピーしたURLから同じ画面を再現できる', not miss, miss))
         page.goto((ROOT / 'index.html').as_uri() + '?tab=%3Cscript%3E&kind=__proto__&st=x&no=trunk.-3,zz.4&at=q.1.2&mg=bowl1.nope&trial=x&duo=99&z=NaN&lod=99'); page.wait_for_function('() => window.lab'); page.wait_for_timeout(100)
         out.append(('壊れたURLでも既定の画面で開く', not page.errors and page.evaluate("lab.s.tab") == 'all', page.errors[:2]))
+    return out
+
+
+def desk():
+    """操作と保存、登録寸法"""
+    out = []
+    with lab(clean=False, args=SOFT) as page:
+        # 使い回す人物の絵が、先に描いた大きさに左右されないか。同じ絵を使う近い大きさを先に描いてから比べる
+        r = page.evaluate(r'''() => { const W = ObjectArt.stage, cv = document.createElement('canvas'); cv.width = 260; cv.height = 420; const g = cv.getContext('2d', { willReadFrequently: true }), at = h => { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 260, 420); g.setTransform(1.3, 0, 0, 1.3, 130, 400); W.who(g, 'fin', 0, 0, h, false, 2); return g.getImageData(0, 0, 260, 420).data; };
+          let n = 0, bad = 0; for (let h = 120; h < 270; h += 11.7) for (const d of [.31, -.47]) { W.clearCast(); const a = at(h); W.clearCast(); at(h + d); const b = at(h); n++; if (a.some((v, i) => v !== b[i])) bad++; } W.clearCast(); lab.paint(); return { n, bad }; }''')
+        out.append(('人物の見本が、先に描いた大きさに左右されない', r['n'] >= 20 and not r['bad'], r))
         r = page.evaluate(r'''() => { const A = ObjectArt, bad = []; for (const kind of A.SCHOOL) { const d = HV.things[kind], s = A.size(kind); if (d.w !== s[0] || d.h !== s[1]) bad.push([kind, d.w, d.h, s]); if (!A.FIT[kind] || !A.FIT[kind].why) bad.push(kind + ' 倍率'); } return bad; }''')
         out.append(('登録寸法が本編と同じで、推奨倍率と理由がある', not r, r))
         r = page.evaluate(r'''async () => { lab.render({ tab: 'scene', place: 'court' }); await new Promise(r => setTimeout(r, 60)); const shot = () => { lab.paint(); return document.getElementById('picture').toDataURL(); }, a = shot(); let R = 11; const next = n => (R = (R * 48271) % 2147483647) % n, W = ObjectArt.stage, bs = ['time', 'place', 'plan', 'ver', 'pct', 'grow', 'lod']; const V = { time: ['day', 'dusk', 'night'], place: ['village', 'court', 'class', 'library'], plan: ['main', 'more'], ver: ['e', 'temp', 'now'], grow: ['who', 'all'], pct: [100, 130], lod: [0, 1, 2] };
@@ -296,7 +313,7 @@ def guide():
 
 
 OUTSHOT = None
-JOBS = {'desk': [desk], 'swap': [lambda: swap('3.2'), lambda: swap('3.1')], 'guide': [guide], 'bank': [bank], 'same': [same], 'story': [story], 'touch': [touch], 'live': [live], 'old': [old], 'sweep': [lambda i=i: sweep(i) for i in range(3)], 'laws': [lambda i=i: laws(i) for i in range(2)], 'back': [lambda i=i: back(i) for i in range(2)], 'form': [lambda i=i: form(i) for i in range(3)],
+JOBS = {'desk': [look, desk], 'swap': [lambda: swap('3.2'), lambda: swap('3.1')], 'guide': [guide], 'bank': [bank], 'same': [same], 'story': [story], 'touch': [touch], 'live': [live], 'old': [old], 'sweep': [lambda i=i: sweep(i) for i in range(3)], 'laws': [lambda i=i: laws(i) for i in range(2)], 'back': [lambda i=i: back(i) for i in range(2)], 'form': [lambda i=i: form(i) for i in range(3)],
         'size': [lambda a=a: size(*a) for a in ((1920, 1080, 1, False), (1280, 720, 1, False), (390, 844, 3, True), (844, 390, 2, True))]}
 
 if __name__ == '__main__':

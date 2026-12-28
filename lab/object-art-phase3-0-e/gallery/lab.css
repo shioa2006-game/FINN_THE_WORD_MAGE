@@ -1,2 +1,4 @@
 /* 3.0-B と 3.0-D の研究室の見た目に、この展示で足りない分だけを足す */
 .keys{line-height:2}
+/* 引き継いだ配色では、主ボタンの地が白に戻って文字が読めなかった */
+.panel button.primary,.controls button.primary,button.primary.primary.primary{background:var(--blue);color:#fff4d7;border-color:#282544}

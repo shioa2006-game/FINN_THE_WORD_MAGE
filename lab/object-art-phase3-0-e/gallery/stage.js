@@ -54,6 +54,10 @@
   // 机の上の物。床の影は落とさず、浮いたときだけ天板に小さな影を残す
   W.shadow = (c, it, t) => { if (it.extra) { if (it.extra === 'bench' || it.extra === 'stand') P.e(c, it.x, it.y + 2, W.TOP[it.extra][3] * .98, 17, 'rgba(36,21,52,.3)'); return; } if (!it.on) return base.shadow(c, it, t); const v = W.view(it, t); if (v.h < 8) return; const r = W.rect(it, t), k = max(.4, 1 - v.h / 300); P.e(c, it.x, it.y, r.w * .34 * k, 5 * k, P.a('#1b1026', .34 * k)); };
 
+  // ---- 人物の見本 ---- 使い回す絵は40画素きざみ。高さをその値にそろえてから渡し、小数の誤差で絵の幅が変わらないようにする
+  const who0 = W.who;
+  W.who = (c, id, x, y, h, flip, lod = 2) => { const m = c.getTransform(), px = max(40, Math.min(1600, round(Math.hypot(m.a, m.b) * h / 40) * 40)), k = h / px; c.save(); c.translate(x, y); c.scale(k, k); who0(c, id, 0, 0, px, flip, lod); c.restore(); };
+
   // ---- 3.1・3.2 の背景 ---- 三層の描画命令をそのまま実行し、1場面分だけ保持する
   const plates = new Map(), ART = { court: () => Garden, class: () => Classroom, library: () => Library };
   W.PLATES = Object.keys(ART);
