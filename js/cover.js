@@ -43,10 +43,44 @@
       <path d="M70 92Q73 118 91 121Q73 124 70 149Q67 124 49 121Q67 118 70 92M485 11l5 16 15 5-15 5-5 16-5-16-15-5 15-5ZM525 119l4 11 11 4-11 4-4 11-4-11-11-4 11-4Z" fill="#ffffd9"/>
     </svg>
   </h1><div class="chapter">第一章　塔は六つ、影は七つ</div>`;
+  // 見開きの左を夜の紺、右を朝の学院にする。箔の星図は人物の後ろに置く。
+  H.coverFrame=c=>{
+    c.save();
+    c.fillStyle=P.lg(c,80,510,1040,370,'#0c1939','#192657ed','#31457873','#14243d00');
+    c.fillRect(0,0,1600,900);
+    const s=H.hash;
+    for(let i=0;i<224;i++){
+      const x=810*s(i+3),y=900*s(2*i+6);
+      P.star(c,x,y,i%8===1?6:2.2,'#ffebb0',i);
+    }
+    c.translate(380,440); c.rotate(-.24);
+    for(const r of [365,374,390,447,452]){
+      c.strokeStyle='#fcd48572';c.lineWidth=r===390?3:1;
+      c.beginPath();c.arc(0,0,r,0,7);c.stroke();
+    }
+    for(let i=0;i<72;i++){
+      c.rotate(Math.PI/36);c.fillStyle='#fce4a4ac';
+      c.fillRect(-1,377,2,i%6?7:22);
+      if(!(i%6))P.star(c,0,412,10,'#ffe6a4',0);
+    }
+    c.restore();
+    for(let j=0;j<2;j++){
+      c.save();c.translate(j?1600:0,0);if(j)c.scale(-1,1);
+      const gold=P.lg(c,0,0,0,900,'#9f6437','#ffe2a0','#b58353','#ffe19d');
+      for(let i=0;i<2;i++){
+        c.save();if(i){c.translate(0,900);c.scale(1,-1);}
+        P.p(c,'M0 167V0H241C143 22 88 34 69 70Q47 107 0 167Z','#1c2144',gold,5);
+        P.p(c,'M0 125Q32 53 73 46C117 39 84 90 66 59Q55 18 199 11 M8 313V9H690',null,gold,3);
+        P.star(c,32,31,22,'#ffdf84');P.star(c,32,31,14,'#48cbc7');c.restore();
+      }
+      c.restore();
+    }
+  };
+  const company=new Map();
   const friends = [
-    ['lotta', 883, 772, 1.62, 'laugh', -.3, -1],
-    ['nils', 1360, 780, 1.65, 'smile', -.45, 1],
-    ['fin', 1138, 839, 1.78, 'smile', .1, 1]
+    ['lotta', 897, 771, 1.72, 'laugh', -.3, -1],
+    ['nils', 1370, 773, 1.71, 'smile', -.45, 1],
+    ['fin', 1129, 840, 1.98, 'smile', .1, 1]
   ];
   H.paintCover = (c, time, aspect) => {
     const t = H.opts.calm ? 1.2 : time;
@@ -59,7 +93,12 @@
     }
     for (const [id, x, y, s, mood, look, flip] of friends) {
       P.at(c, x, y, [s * k * flip, s * k / aspect], 0, () => {
-        H.chars[id](c, { t:t+x*.017, mood, look, robe:'cape', staff:'plain', cover:true, s:{} });
+        if(!company.has(id)){
+          const actor=H.laws.make(H.thing(id,id,x,y),id);
+          Object.assign(actor,{x,y,mood,look,robe:'cape',staff:'plain',cover:true});
+          company.set(id,actor);
+        }
+        H.castArt.draw(c,company.get(id),t+x*.017);
       });
     }
     for (let i = 0; i < 17; ++i) {

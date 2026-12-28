@@ -6,7 +6,7 @@
 
   // ---- さわる ----
   HV.onStage = e => {
-    HV.audio.start(); if (HV.busy()) return; if (!e) { U.closeCard(); if (Q.pop) { Q.pop = null; U.refresh(); } return; }
+    HV.audio.start(); if (HV.busy() || U.point(e)) return; if (!e) { U.closeCard(); if (Q.pop) { Q.pop = null; U.refresh(); } return; }
     if (Q.focus === 'to' || (U.needTo() && !Q.to)) { if (Q.who && Q.who.id === e.id && !W.fighting) { se('ng'); return; } Q.to = e.id; Q.focus = 'fx'; se('tap'); U.refresh(); Y.preview(); return; }
     if (!W.fighting && e.mark === '!' && !e.d.plan && (!Q.who || !Q.fx.length)) { se('tap'); HV.story.talk(e); return; }
     se('tap'); if (HV.S.words.length) { if (Q.who && Q.who.sel) { if (Q.who.sel.length || Q.fx.length) { Y.showCard(e); return; } } Q.who = { id: e.id }; if (Q.focus === 'who') Q.focus = 'fx'; U.refresh(); Y.preview(); } Y.showCard(e);
@@ -14,12 +14,12 @@
   let warn = ''; const WARN = { lotta: ['ちょっと！ それ、わたしも 入ってる！', 'ねえねえ、わたしまで まきこまれちゃう！'], nils: ['あの……ぼくも 入ってるよ。たぶん。', '……それ、ぼくにも かかるね。'], brun: ['ほう。わたしに かけるつもりかい。'], morten: ['おや、先生も 当てはまっているね？'], hegel: ['……しーっ。わたくしを ふくめないで いただきたい。'], tilda: ['おにいちゃん、わたしも？'], odile: ['ひとり、ふたり……わたしも 数に入っているのかね？'], mogo: ['わしも 入っとるぞ。'], uncle: ['お、おい、おれも 入ってねえか？'], yorn: ['わしもかい。それは たのしみじゃ。'] };
   const ROUGH = new Set(['ig', 'ak', 'tera', 'tor', 'som', 'vel', 'nil', 'ig-', 'tera-', 'sana-', 'ruf-', 'gran-', 'gran', 'ruf']);
   Y.preview = () => {
-    const T = Q.who ? U.targets() : []; Q.marks = T; if (!Q.who || !Q.who.sel || !Q.fx.length || !(HV.lang.read(Q.fx).list.some(k => ROUGH.has(k.w + (k.neg ? '-' : ''))))) return; const p = T.filter(e => e.d.person && e.id !== 'fin' && (!W.fighting || e.side === 'a')); if (!p.length) { warn = ''; return; } const e = p[HV.S.casts % p.length], key = Q.who.sel.join() + e.id; if (warn === key) return; warn = key; const l = WARN[e.id] || ['あ、わたしも 入ってる！']; U.say(e, l[HV.S.casts % l.length], 2600);
+    const T = Q.who ? U.targets() : []; Q.marks = T; if (!Q.who || !(Q.who.sel||Q.who.ids) || !Q.fx.length || !(HV.lang.read(Q.fx).list.some(k => ROUGH.has(k.w + (k.neg ? '-' : ''))))) return; const p = T.filter(e => e.d.person && e.id !== 'fin' && (!W.fighting || e.side === 'a')); if (!p.length) { warn = ''; return; } const e = p[HV.S.casts % p.length], key = (Q.who.sel||Q.who.ids).join() + e.id; if (warn === key) return; warn = key; const l = WARN[e.id] || ['あ、わたしも 入ってる！']; U.say(e, l[HV.S.casts % l.length], 2600);
   };
 
   // 味方まで まきこむ 痛い呪文か（ボタンに 出し、戦いでは もう一度たしかめる）
   const HARM = new Set(['ig', 'tor', 'som', 'vel', 'sana-', 'ig-']);
-  Y.harm = () => { if (!Q.who || !Q.who.sel || !HV.lang.read(Q.fx).list.some(k => HARM.has(k.w + (k.neg ? '-' : '')))) return []; return U.targets().filter(e => W.fighting ? e.side === 'a' && !e.summoned : e.d.person && e.id !== 'fin'); };
+  Y.harm = () => { if (!Q.who || !(Q.who.sel||Q.who.ids) || !HV.lang.read(Q.fx).list.some(k => HARM.has(k.w + (k.neg ? '-' : '')))) return []; return U.targets().filter(e => W.fighting ? e.side === 'a' && !e.summoned : e.d.person && e.id !== 'fin'); };
 
   // ---- しらべる ----
   const GATE = { ruf: () => 1, vita: () => HV.F('vitaOpen'), nil: () => HV.ph('dusk') || HV.F('nil'), ami: () => HV.at('lounge'), vel: () => HV.at('town'), sana: () => 0, tor: () => HV.at('gorge'), non: () => 0 }; Y.readable = w => (GATE[w] ? !!GATE[w]() : HV.at('class1'));
@@ -74,7 +74,15 @@
     o.querySelectorAll('canvas').forEach(cv => pic(cv, cv.dataset.k, w)); o.querySelectorAll('[data-i]').forEach(b => { b.onclick = async ev => { ev.stopPropagation(); if (+b.dataset.i === 0) { o.close = null; o.classList.remove('on'); o.hidden = true; o.innerHTML = ''; HV.S.reads = (HV.S.reads || 0) + 1; await Y.learn(w, 1); if (!W.fighting) HV.gain(6); done(true); } else { se('ng'); b.disabled = true; miss++; const x = kinds.filter(k => !has(c[+b.dataset.i], k)); o.querySelector('.hintx').textContent = `……ちがう。「${defOf(x[0]).name}」には 当てはまらない。${miss > 1 ? 'なら、のこりは……。' : ''}`; } }; });
   })).then(async ok => { if (ok) await HV.story.check('read'); });
   // ちいさな絵
-  const pic = Y.pic = (cv, kind, w) => { const g = cv.getContext('2d'), d = HV.things[kind] || HV.beasts[kind]; if (!d) return; const def = HV.thing(kind, kind, 0, 0), e = L.make(def, kind); if (w && L.TAG[w]) e.s[L.TAG[w]] = 1; const b = G.dim(e), pr = d.person, hd = HV.chars.HEAD[kind], W1 = cv.width, H1 = cv.height; g.clearRect(0, 0, W1, H1); let k = Math.min((W1 - 30) / b[0], (H1 - 34) / b[1], 2.2); if (kind === 'mushring') k *= .78; g.save(); if (pr) { k = 1.5; g.translate(W1 / 2, H1 * .54 + hd * k); } else g.translate(W1 / 2, H1 - 14); g.scale(k, k); const A = HV.chars[d.art || kind] || HV.beastArt[d.art || kind] || HV.propArt[d.art || kind]; const o = { t: 1.2, s: e.s, d: def, mood: pr ? 'smile' : e.s.sleep ? 'sleep' : 'calm', size: 1, seed: 1 }; try { if (d.art === 'none') throw 0; A(g, o); } catch (x) { g.restore(); g.save(); P.glyph(g, w || 'ruf', W1 / 2, H1 / 2, 90, '#8d86a0', 2.2); if (kind === 'river') { g.fillStyle = '#6ab4e0'; for (let i = 0; i < 4; i++) g.fillRect(30, 40 + i * 40, W1 - 60, 12); } } g.restore(); };
+  const pic = Y.pic = (cv, kind, w) => { const g = cv.getContext('2d'), d = HV.things[kind] || HV.beasts[kind]; if (!d) return; const def = HV.thing(kind, kind, 0, 0), e = L.make(def, kind); if (w && L.TAG[w]) e.s[L.TAG[w]] = 1; const b = G.dim(e), pr = d.person, hd = HV.chars.HEAD[kind], W1 = cv.width, H1 = cv.height; g.clearRect(0, 0, W1, H1);
+    if(HV.castArt.has(e)||HV.objects.owns(e)){
+      const k=Math.min((W1-26)/(b[0]*1.16),(H1-26)/(b[1]*1.12),2.2);
+      g.save();g.translate(W1/2,H1*.5+b[1]*k*.49);g.scale(k,k);
+      e.mood=pr?'smile':'calm';e.x=e.y=0;
+      if(HV.castArt.has(e))HV.castArt.draw(g,e,1.2);else HV.objects.draw(g,e,1.2);
+      g.restore();return;
+    }
+    let k = Math.min((W1 - 30) / b[0], (H1 - 34) / b[1], 2.2); if (kind === 'mushring') k *= .78; g.save(); if (pr) { k = 1.5; g.translate(W1 / 2, H1 * .54 + hd * k); } else g.translate(W1 / 2, H1 - 14); g.scale(k, k); const A = HV.chars[d.art || kind] || HV.beastArt[d.art || kind] || HV.propArt[d.art || kind]; const o = { t: 1.2, s: e.s, d: def, mood: pr ? 'smile' : e.s.sleep ? 'sleep' : 'calm', size: 1, seed: 1 }; try { if (d.art === 'none') throw 0; A(g, o); } catch (x) { g.restore(); g.save(); P.glyph(g, w || 'ruf', W1 / 2, H1 / 2, 90, '#8d86a0', 2.2); if (kind === 'river') { g.fillStyle = '#6ab4e0'; for (let i = 0; i < 4; i++) g.fillRect(30, 40 + i * 40, W1 - 60, 12); } } g.restore(); };
   Y.learn = (w, self) => new Promise(done => {
     const S = HV.S; if (S.words.includes(w)) { done(); return; } S.words.push(w); const o = WD[w]; se('learn'); const m = U.modal(`<div class="learn" style="--h:${o.hue}"><p>${self ? '自分で よみといた！' : 'あたらしい 言葉'}</p><div class="g">${P.svg(w)}</div><h2>${o.kana}</h2><div class="faces">${w === 'non' ? `<div style="grid-column:1/-1"><small>直後の 一語を、裏がえす</small><b>〜で ない</b></div>` : `<div><small>「どれを」に おくと</small><b>${o.adj}もの</b></div><div><small>「どうする」に おくと</small><b>${o.do}</b></div>`}</div><p>${o.gloss}</p><button type="button" class="btn gold" data-x>おぼえた！</button></div>`, '', '', () => { U.refresh(); done(); }); if (HV.auto) setTimeout(() => m.close && m.close(), 0);
   });
@@ -93,7 +101,7 @@
       if (e.gone) continue; const wasLost = e.lost.slice(); let ev, r;
       if (tok.w === 'vel' && !tok.neg && !e.d.wheel && !(wasLost.includes('vel'))) {
         ev = L.apply(e, tok, { dest: to, hit: !!D && D !== e }); r = { e, tok, ev, to: D }; out.push(r);
-        if ((ev === 'crash' || ev === 'fly') && D && D !== e) { se('whoosh'); const s = e.x < D.x ? -1 : 1, hit = D.d.fixed || !D.d.person, x = HV.clamp(D.x + s * (G.box(D).w * .4 + G.box(e).w * .4) + (i % 3) * 16, 150, 1450), y = HV.clamp(D.y + 8 + (i % 2) * 14, 446, 630); mv.push(G.move(e, x, y, 460, 130).then(() => { X.ev(hit ? 'crash' : 'land', G.body(e)); G.poke(D, .14, 8); L.touch(e, D).forEach(k => { if (D.gone) return; const ev2 = L.apply(D, k, {}); out.push({ e: D, tok: k, ev: ev2, by: e }); X.ev(ev2, G.body(D)); }); })); } else X.ev(ev, G.body(e)); i++; continue;
+        if ((ev === 'crash' || ev === 'fly') && D && D !== e) { se('whoosh'); const dest=HV.objects.pos(D), s = HV.objects.pos(e).x < dest.x ? -1 : 1, hit = D.d.fixed || !D.d.person, x = HV.clamp(dest.x + s * (G.box(D).w * .4 + G.box(e).w * .4) + (i % 3) * 16, 150, 1450), y = HV.clamp(dest.y + 8 + (i % 2) * 14, 446, 630); mv.push(G.move(e, x, y, 460, 130).then(() => { X.ev(hit ? 'crash' : 'land', G.body(e)); G.poke(D, .14, 8); L.touch(e, D).forEach(k => { if (D.gone) return; const ev2 = L.apply(D, k, {}); out.push({ e: D, tok: k, ev: ev2, by: e }); X.ev(ev2, G.body(D)); }); })); } else X.ev(ev, G.body(e)); i++; continue;
       }
       ev = L.apply(e, tok, {}); r = { e, tok: ev === 'regain' && tok.neg ? { w: 'non', neg: false } : tok, ev, lost: wasLost }; out.push(r); const b = G.body(e); X.ev(ev, b, i > 3 && i % 3); G.poke(e, ['grow', 'shrink', 'float', 'land', 'slam', 'wet', 'splash', 'heavy', 'bounce'].includes(ev) ? .2 : .06, L.EV[ev] && L.EV[ev].bad ? 7 : 0); i++;
       if (ev === 'bigzap') W.ents.filter(q => q !== e && !q.gone && !q.s.hid && q.s.wet && !q.s.ice && !T.includes(q)).forEach(q => { q.s.shock = 1; X.ev('zap', G.body(q), 1); out.push({ e: q, tok, ev: 'zap', by: e }); });
@@ -107,7 +115,7 @@
   Y.cast = async () => {
     if (HV.busy()) return; const sp = U.spell(), T = U.targets(), toks = HV.lang.read(sp.fx).list; if (!sp.who || !toks.length) return; if (!T.length) { U.tip('当てはまるものが、ここには ない。'); return; } if (U.needTo() && !sp.to) return;
     if (W.fighting && !HV.auto) { const h = Y.harm(), key = h.length ? JSON.stringify(sp) : ''; if (key && Q.sure !== key) { Q.sure = key; se('ng'); U.tip(`${kan(h.map(e => e.name))}も 入っている。それでも よければ、もう一度 「となえる」。`); return; } } Q.sure = '';
-    U.closeCard(); Y.remember(sp); HV.S.casts++; if (W.fighting) { HV.fight.cast(sp); return; }
+    U.closeCard(); U.remember(sp); Y.remember(sp); HV.S.casts++; if (W.fighting) { HV.fight.cast(sp); return; }
     await HV.hold(async () => {
       Y.undo.push(W.snap()); if (Y.undo.length > 20) Y.undo.shift(); const f = W.get('fin'); if (f) { f.cast = 1; f.temp = 'brave'; f.tempT = G.t + 1.2; } if (!HV.F('read1')) U.say('fin', HV.lang.kana(sp.fx) + '！', 1300); const R = []; const hos = [];
       for (const k of toks) { await Y.fly(k.w, T, k.neg); const r = await Y.applyWord(T, k, sp.to); R.push(...r); Y.record(r); if (toks.length > 1 && k !== toks[toks.length - 1]) { Y.tell(r); await HV.wait(430); } else Y.tell(r); }
@@ -119,7 +127,7 @@
     Q.fx = []; Q.to = null; Q.focus = 'fx'; if (Q.who && Q.who.id && !W.get(Q.who.id)) Q.who = null; Q.marks = Q.who && Q.who.id ? U.targets() : []; if (Q.who && Q.who.sel) { Q.who = null; Q.marks = []; } U.refresh(); HV.save();
   };
   const safeCalm = e => { try { return e.d.calm({ s: e.s, size: e.size, size0: e.size0, m: e.m || {}, hp: 99, max: 99, t: {} }, {}); } catch (x) { return false; } };
-  Y.calm = async (e, name) => { e.calmed = 1; e.mood = 'calm'; HV.magic.accent('calm', G.body(e)); X.burst('spark', e.x, G.body(e).cy, 14, { col: ['#ffcf8a', '#ff9ab4', '#fff'], v: 180, r: 11 }); se('pal'); if (name) U.log((e.d.calmText || '{n}は おとなしくなった。').replace('{n}', name)); HV.S.calms++; const b = HV.S.beasts[e.kind] || (HV.S.beasts[e.kind] = { w: 0, c: 0 }); b.c++; HV.gain(Math.round(e.d.exp * 1.3), 1); HV.S.coin += e.d.coin || 0; await HV.wait(name ? 900 : 60); };
+  Y.calm = async (e, name) => { e.calmed = 1; e.mood = 'calm'; HV.magic.accent('calm', G.body(e)); X.burst('spark', G.body(e).cx, G.body(e).cy, 14, { col: ['#ffcf8a', '#ff9ab4', '#fff'], v: 180, r: 11 }); se('pal'); if (name) U.log((e.d.calmText || '{n}は おとなしくなった。').replace('{n}', name)); HV.S.calms++; const b = HV.S.beasts[e.kind] || (HV.S.beasts[e.kind] = { w: 0, c: 0 }); b.c++; HV.gain(Math.round(e.d.exp * 1.3), 1); HV.S.coin += e.d.coin || 0; await HV.wait(name ? 900 : 60); };
   // 群れが かたづいたら、旗を立てる
   const clearGroup = g => {
     HV.setF('g_' + g);

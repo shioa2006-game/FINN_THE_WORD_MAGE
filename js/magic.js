@@ -11,11 +11,11 @@
     sil:'#b9ed74', tera:'#f0cb9a', sana:'#ff9fbe', vel:'#83e8ff', lumi:'#fff9a8',
     ami:'#ffb76d', tor:'#ffea51', vita:'#ffa6d4', nil:'#b6baff', non:'#e1d5ff'
   };
-  // 杖先で結んだ文字を対象へ。原作の11コマ（間隔26ms）内でためと放出を分ける。
+  // 杖先で結んだ文字を対象へ。原作の10区間（新版42ms、従来26ms）内でためと放出を分ける。
   M.launch = async (who, w, targets, neg) => {
     const line = stroke = {who, w, targets, neg, u:0};
     for (let i = 1; i <= 10; i++) {
-      await new Promise(resolve => setTimeout(resolve, 26 / H.speed));
+      await new Promise(resolve => setTimeout(resolve, (H.castArt?42:26) / H.speed));
       if (stroke !== line) return;
       line.u = i / 10;
     }
@@ -33,14 +33,14 @@
   // 舞台側の傾き・押しつぶしを含んだ実際の杖先を、飛んでいる間だけ保持する。
   M.anchor = (c, actor) => {
     if (stroke && stroke.who === actor && H.chars.tip) {
-      stroke.tip = c.getTransform().transformPoint(H.chars.tip(actor));
+      stroke.tip = c.getTransform().transformPoint(actor._tip||H.chars.tip(actor));
     }
   };
   M.trail = c => {
     if (!stroke) return;
     const {who, w, targets, neg, u} = stroke, G = H.stage;
     const b = who && G.box(who), k = who && who._k || 1;
-    const tip = who && H.chars.tip ? H.chars.tip(who) : { x:45,y:-175 };
+    const tip = who && H.chars.tip ? who._tip||H.chars.tip(who) : { x:45,y:-175 };
     const {x,y} = stroke.tip ? c.getTransform().inverse().transformPoint(stroke.tip) :
       b ? {x:b.x + tip.x*k*(who.flip ? -1 : 1), y:b.y + tip.y*k} : {x:400,y:300};
     const col = pigment[w], pulse = Math.min(1, u*5), a = H.opts.calm ? .35 : 1;

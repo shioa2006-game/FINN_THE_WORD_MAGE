@@ -93,17 +93,72 @@
   }
   // ---- 勝ち・負け ----
   async function reward(cfg) {
-    const S = HV.S; let xp = 0, co = 0, calm = 0; (F.last || []).forEach(q => { const d = HV.beasts[q.k]; if (q.g === 'calm' || q.g === 'flee') { xp += Math.round(d.exp * 1.3); calm++; S.beasts[q.k].c++; S.calms++; } else { xp += d.exp; S.beasts[q.k].w++; } co += d.coin; }); S.wins++; S.coin += co; se('win'); if (W.get('fin')) HV.magic.accent('victory', G.body(W.get('fin'))); U.toast(`<b>${calm === (F.last || []).length ? 'だれも きずつけずに おさめた！' : 'きりぬけた！'}</b>${calm && calm < F.last.length ? `<br>おだやかに ${calm}・目をまわした ${F.last.length - calm}` : ''}<br>経験 +${xp}${co ? `　${co} コイン` : ''}`, 'gold', 3000); HV.gain(xp, 1); if (!calm && HV.S.f.koTip !== 2 && (F.last || []).some(q => HV.beasts[q.k].calm && can(HV.beasts[q.k]))) { HV.S.f.koTip = (HV.S.f.koTip || 0) + 1; U.tip('相手の「わけ」を なんとかできれば、たたかわずに おさまることも ある。（経験も 多い）'); } HV.save(); await HV.wait(500); }
+    const S = HV.S; let xp = 0, co = 0, calm = 0; (F.last || []).forEach(q => { const d = HV.beasts[q.k]; if (q.g === 'calm' || q.g === 'flee') { xp += Math.round(d.exp * 1.3); calm++; S.beasts[q.k].c++; S.calms++; } else { xp += d.exp; S.beasts[q.k].w++; } co += d.coin; }); S.wins++; S.coin += co; se('win'); if (W.get('fin')) HV.magic.accent('victory', G.body(W.get('fin'))); U.toast(`<b>${calm === (F.last || []).length ? 'だれも きずつけずに おさめた！' : 'きりぬけた！'}</b>${calm && calm < F.last.length ? `<br>おだやかに ${calm}・目をまわした ${F.last.length - calm}` : ''}<br>経験 +${xp}${co ? `　${co} コイン` : ''}`, 'gold victory', 3000); HV.gain(xp, 1); if (!calm && HV.S.f.koTip !== 2 && (F.last || []).some(q => HV.beasts[q.k].calm && can(HV.beasts[q.k]))) { HV.S.f.koTip = (HV.S.f.koTip || 0) + 1; U.tip('相手の「わけ」を なんとかできれば、たたかわずに おさまることも ある。（経験も 多い）'); } HV.save(); await HV.wait(500); }
   const lost = async cfg => { se('lose'); HV.audio.stop(); await HV.wait(500); const b = HV.bt, h = why(b, cfg); return new Promise(r => { const o = U.modal(`<h2>……まけてしまった。</h2><p>フィンは ひざをついた。まだ、できることは あるはずだ。</p><p class="nt" style="background:#fff;border:2px dashed #cdb48c;border-radius:12px;padding:9px 14px"><b>ふりかえり</b>　${h}</p><div class="opts"><button type="button" class="btn gold" data-r="0">はじめから もう一度</button><button type="button" class="btn" data-r="1">装備を かえて もう一度</button>${cfg.noFlee ? '' : '<button type="button" class="btn" data-r="2">いったん 引きかえす</button>'}</div>`); o.querySelector('.x').remove(); o.onclick = null; o.querySelectorAll('[data-r]').forEach(q => { q.onclick = e => { e.stopPropagation(); o.classList.remove('on'); o.hidden = true; o.innerHTML = ''; if (HV.auto) HV.lostN = (HV.lostN || 0) + 1; r(+q.dataset.r); }; }); }); };
   const why = (b, cfg) => { const l = B.foes(b), d = l[0] && l[0].d; if (cfg.lose) return cfg.lose; if (b.voice < 3) return '声を つかいきっていた。「息をつく」と、声がもどり、痛みも半分になる。'; if (l.length > 2) return '数に おされた。「言葉で えらぶ」で、まとめて ねらえないだろうか。'; if (l.some(u => u.intent && u.intent.k === 'charge')) return '相手が「ためている」ときは、大きな攻撃の まえぶれ。眠らせる、凍らせる、うかべる……動けなくする手がある。'; return d ? d.name + '：' + d.tip : 'まわりのものも、魔法の相手になる。'; };
 
   // ---- 頭の上の しるし ----
   const INT = (b, u) => { const it = u.intent, w = B.blocked(b, u); if (w && w !== 'idle') return [{ sleep: 'ねむっている', ice: '凍っている', stun: 'くらくら', bind: 'うごけない', air: '空中で じたばた', fizzle: '火が でない', high: 'とどかない', lostsight: '見うしなった', blind: '目がくらんでいる' }[w] || '', '#8d86a0']; if (!it) return ['', '']; const g = it.t && id(it.t), n = it.n !== undefined ? it.n : ''; return { hit: [`${it.big ? '強い ' : ''}こうげき ${n} → ${g ? g.name : ''}`, it.big ? '#d8382e' : '#c8553a'], breath: [`ぜんいんに ${n}`, '#d8382e'], charge: ['力を ためている', '#c07a1e'], eat: ['言葉を 食べる', '#7a4ab0'], spore: ['眠りの 胞子', '#4a8a7a'], idle: ['ようすを 見ている', '#6a8a5a'] }[it.k] || ['', '']; };
+  // 行動予告とHPを一組として積む。狭い時は左右へ少し離し、それでも重なる組だけ一段上げる。
+  // 選択中はHPの左に星を置き、矢印が予告の文字を横切らないようにする。
   F.over = (c, t, fs) => {
-    const b = HV.bt; if (!b) return; F.last = b.ents.filter(e => e.side === 'e').map(e => ({ k: e.kind, g: e.gone })); const r = fs(19); Object.keys(flash).forEach(k => { flash[k] -= .016; if (flash[k] <= 0) delete flash[k]; });
-    b.ents.forEach(e => { if (e.gone || !e.max) return; const h = G.head(e), foe = e.side === 'e', w = HV.clamp(G.box(e).w * .9, 92, 190), y = Math.max(h.y - 10, G.view.oy + (foe ? r * 2.7 : 20)); if (!foe || !e.d.boss || e.hp < e.max) { P.rr(c, h.x - w / 2, y - 12, w, 14, 7, 'rgba(30,18,50,.85)', '#fff6e2', 2); const k = e.hp / e.max; if (k > 0) P.rr(c, h.x - w / 2 + 2, y - 10, Math.max(8, (w - 4) * k), 10, 5, P.lg(c,0,y-10,0,y,k<.35?'#ffdf80':foe?'#ffac7d':'#91f1cb',k<.35?'#d67a30':foe?'#d4444d':'#278b76')); if (flash[e.id]) P.rr(c, h.x - w / 2 + 2, y - 10, (w - 4) * k, 10, 5, 'rgba(255,255,255,.7)');
-      c.font = `800 ${r * .8}px sans-serif`; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = INK; c.strokeText(e.hp, h.x, y + 1); c.fillStyle = '#fff'; c.fillText(e.hp, h.x, y + 1); }
-      if (foe) { const q = INT(b, e); if (q[0]) { const lx = HV.clamp(h.x, 850, 1470); U.label(c, q[0], lx, y - r * 1.15, r * .92, q[1], '#fff'); } } else { const tg = B.foes(b).filter(u => u.intent && u.intent.t === e.id && !B.blocked(b, u)).length; if (e.t.guard) U.label(c, 'まもられている', h.x, y - r, r * .85, '#4a7ab0'); else if (tg) U.label(c, 'ねらわれている', h.x, y - r, r * .85, '#a83a3a'); }
-    });
+    const b=HV.bt;
+    if(!b)return;
+    F.last=b.ents.filter(e=>e.side==='e').map(e=>({k:e.kind,g:e.gone}));
+    for(const k of Object.keys(flash)){flash[k]-=.016;if(flash[k]<=0)delete flash[k];}
+    const r=fs(19), top=G.pt({offsetX:0,offsetY:0}).y+r*.5, used=[];
+    const foes=B.foes(b), units=b.ents.filter(e=>!e.gone&&e.max).map(e=>({e,h:G.head(e)}));
+    const font=' "Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif';
+    c.save();
+    c.textAlign='center';c.textBaseline='middle';
+    for(const {e,h} of units.sort((a,b)=>a.h.y-b.h.y)){
+      const foe=e.side==='e', selected=Q.marks?.includes(e)&&!U.cine&&HV.$('#talk').hidden;
+      const threat=foes.some(u=>u.intent?.t===e.id&&!B.blocked(b,u));
+      const [note,ink]=foe?INT(b,e):e.t.guard?['まもられている','#35668e']:threat?['ねらわれている','#a0373c']:[''];
+      const hp=!foe||!e.d.boss||e.hp<e.max;
+      const w=HV.clamp(G.box(e).w*.88,94,136), size=r*(foe ? .89 : .82);
+      c.font='700 '+size+'px'+font;
+      const text=note?c.measureText(note).width+r:0;
+      const half=Math.max(text,w)*.5+r*.55, tall=r*(note?2.72:1.08);
+      let x=h.x,y=h.y-r*.43,best=Infinity;
+      for(const offset of [0,-.9,.9,-1.8,1.8]){
+        const dx=HV.clamp(h.x+r*offset,half,1600-half);
+        let dy=h.y-r*.43;
+        for(const q of used){
+          if(Math.abs(q.x-dx)<q.half+half&&dy>q.y-q.tall&&dy-tall<q.y)dy=q.y-q.tall-4;
+        }
+        const penalty=Math.max(0,top+tall-dy)*4+Math.abs(dx-h.x)*.9+h.y-dy;
+        if(penalty<best){best=penalty;x=dx;y=Math.max(top+tall,dy);}
+      }
+      used.push({x,y,half,tall});
+      used.sort((a,b)=>b.y-a.y);
+      if(Math.abs(h.x-x)>r||h.y-y>r){
+        c.beginPath();c.moveTo(h.x,h.y);c.lineTo(x,y-r*.22);
+        c.strokeStyle='#292342';c.lineWidth=4;c.stroke();
+        c.strokeStyle='#ffe3a1';c.lineWidth=2;c.stroke();
+      }
+      const edge=selected?'#ffe47e':'#fff2ca';
+      if(note){
+        const ty=y-r*1.95;
+        P.rr(c,x-text*.5,ty-r*.68,text,r*1.36,r*.49,ink,edge,selected?2.5:1.45);
+        c.fillStyle='#fff';c.fillText(note,x,ty+r*.045);
+      }
+      if(hp){
+        const k=e.hp/e.max, dh=r*.83, a=y-dh;
+        P.rr(c,x-w/2,a,w,dh,dh/2,'#1a2037',edge,selected?3:1.8);
+        if(k>0)P.rr(c,x-w/2+2,a+2,Math.max(8,(w-4)*k),dh-4,dh/2-2,
+          P.lg(c,0,a,0,y,k<.35?'#ffdf80':foe?'#ffac7d':'#91f1cb',k<.35?'#d67a30':foe?'#d4444d':'#278b76'));
+        if(flash[e.id])P.rr(c,x-w/2+2,a+2,(w-4)*k,dh-4,dh/2-2,'rgba(255,255,255,.7)');
+        c.font='800 '+r*.8+'px'+font;
+        c.lineWidth=4;c.strokeStyle=INK;c.strokeText(e.hp,x,y-dh*.41);
+        c.fillStyle='#fff';c.fillText(e.hp,x,y-dh*.41);
+      }
+      if(selected){
+        const xx=x-(hp?w/2:0),yy=y-r*.37;
+        P.e(c,xx,yy,r*.61,r*.61,'#1c2b4b','#ffe47e',2);
+        P.star(c,xx,yy,r*(.39+Math.sin(t*5)*.07),'#ffe986');
+      }
+    }
+    c.restore();
   };
 })();

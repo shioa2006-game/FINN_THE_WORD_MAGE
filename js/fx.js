@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const HV = window.HV, P = HV.pen, F = HV.fx = {}, R = Math.random, MAX = 420; let L = [];
-  F.list = () => L; F.clear = () => { L = []; F.rainbow = null; HV.magic.reset(); };
+  F.list = () => L; F.clear = () => { L = []; F.rainbow = null; HV.magic.reset(); HV.plates?.clearEffects(); };
   const add = o => { if (L.length >= MAX) L.shift(); o.a = 0; L.push(o); };
   // 種類ごとの 動きと絵
   const D = {
@@ -47,5 +47,5 @@
     hit: ['hit', e => { star(e, 10, ['#fff', '#ffd45e']); shake(5); }], smash: ['smash', e => { star(e, 14, ['#fff', '#ffd45e']); dust(e, 8); shake(8); }], sneak: ['hit', e => star(e, 10, ['#d8e4ff', '#fff'])], burning: ['fire', e => fire(e, 8)], guard: ['guard', e => ring(e, '#9ad0ff')],
   };
   const bolt = e => { F.add('bolt', e.cx, e.f, { y0: e.f - 520, life: .42 }); F.burst('spark', e.cx, e.cy, 12, { col: ['#fff6b0', '#ffe04a'], v: 300, r: 11, life: .5 }); };
-  F.ev = (ev, e, quiet) => { const x = X[ev]; if (!x) return; if (x[0] && !quiet) HV.audio.se(x[0]); if (x[1]) x[1](e); HV.magic.accent(ev,e); }; F.has = ev => !!X[ev];
+  F.ev = (ev, e, quiet) => { const x = X[ev]; if (!x) return; if (x[0] && !quiet) HV.audio.se(x[0]); if(HV.plates?.impact(ev,e))return; if (x[1]) x[1](e); HV.magic.accent(ev,e); }; F.has = ev => !!X[ev];
 })();
