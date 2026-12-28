@@ -1,5 +1,5 @@
 """3.0-H の自動検査。
-  python -B tools/check.py              すべて（組ごとに分けて同時に実行。1分ほど）
+  python -B tools/check.py              すべて（組ごとに分けて同時に実行。描画時間を測る game だけは最後に動かす。1分半ほど）
   python -B tools/check.py desk place   一部だけ
 組：keep（これまでの31種が変わらない） book（台帳・登録・置き場所の突き合わせ） same form laws state（3.0-F と同じ検査を、今回の26種に行う）
     unit（今回だけの決めごと） reach（選ぶ形） parts（背景用の部品） scale（縮尺） desk size（画面） kit（まとめた一式） game（本編への差し込みの試運転）
@@ -170,7 +170,7 @@ def desk(part):
 
 def size(w, h, s, touch):
     with lab(w, h, clean=False, scale=s, touch=touch) as page:
-        page.wait_for_timeout(900); wide = "document.getElementById('picture').width"; over = page.evaluate("[document.documentElement.scrollWidth - innerWidth, ...[...document.querySelectorAll('nav button')].map(b => Math.round(b.getBoundingClientRect().right - innerWidth))]"); a = page.evaluate(wide); page.set_viewport_size({'width': max(360, w - 200) if w > 400 else 360, 'height': h})
+        page.wait_for_timeout(900); wide = "document.getElementById('picture').width"; over = page.evaluate("[document.documentElement.scrollWidth - innerWidth, ...[...document.querySelectorAll('nav button')].map(b => Math.round(b.getBoundingClientRect().right - Math.min(innerWidth, b.parentElement.getBoundingClientRect().right)))]"); a = page.evaluate(wide); page.set_viewport_size({'width': max(360, w - 200) if w > 400 else 360, 'height': h})
         try:
             page.wait_for_function(f'a => {wide} !== a', arg=a, timeout=5000)
         except Exception:
@@ -196,7 +196,7 @@ def kit():
 
 
 JOBS = {'game': [lambda: rehearse.check('files'), lambda: rehearse.check('kit')], 'keep': [lambda: keep(0), lambda: keep(1)], 'unit': [unit], 'form': [lambda i=i: form(i) for i in range(N)], 'same': [lambda i=i: same(i) for i in range(N)], 'laws': [lambda i=i: laws(i) for i in range(N)], 'state': [lambda i=i: state(i) for i in range(N)], 'reach': [lambda i=i: reach(i) for i in range(N)], 'desk': [lambda i=i: desk(i) for i in range(4)], 'book': [book], 'parts': [parts], 'scale': [scale], 'kit': [kit],
-        'size': [lambda a=a: size(*a) for a in ((1920, 1080, 1, False), (1280, 720, 1, False), (390, 844, 3, True), (844, 390, 2, True))]}
+        'size': [lambda a=a: size(*a) for a in ((1920, 1080, 1, False), (1280, 720, 1, False), (390, 844, 3, True), (844, 390, 2, True), (740, 360, 2, True))]}
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8'); args = [a for a in sys.argv[1:] if not a.startswith('--')]; t0 = time.time(); ok = True; n = 0; F.lab = lab
@@ -208,7 +208,10 @@ if __name__ == '__main__':
         except Exception as e:  # 検査そのものの失敗も、不合格として出す
             return q[0], [(q[0] + ' の検査が途中で止まった', False, str(e)[:600])], time.time() - t1
     with ThreadPoolExecutor(max(2, min(8, (os.cpu_count() or 4) // 2))) as pool:  # 計算機を使い切らない数に抑える
-        done = list(pool.map(go, [(k, j) for k in (args or JOBS) for j in JOBS[k]])); times = {}
+        done = list(pool.map(go, [(k, j) for k in (args or JOBS) for j in JOBS[k] if k != 'game']))
+    with ThreadPoolExecutor(2) as pool:  # 試運転は描画時間も測るので、ほかの組が終わってから、二つの読み込み方だけで動かす
+        done += pool.map(go, [('game', j) for j in JOBS['game'] if 'game' in (args or JOBS)])
+    times = {}
     for k in dict.fromkeys(q[0] for q in done):
         for name, good, note in merge([r for q in done if q[0] == k for r in q[1]]):
             ok &= bool(good); n += 1; print('○' if good else '×', name, note, flush=True)
