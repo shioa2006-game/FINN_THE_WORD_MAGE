@@ -1,5 +1,6 @@
 """制作の進捗一覧と、縮尺・接触点・分類・選ぶ形の表を、素材のコードから書き出す。数値を手で写さないための道具。
-  python -B tools/tables.py        PROGRESS.md と SCALE_AND_CLASS.md を作り直す（10秒ほど）"""
+  python -B tools/tables.py        PROGRESS.md と SCALE_AND_CLASS.md を作り直す（10秒ほど）
+台帳は art/catalog.js が元で、あとの工程で作った物は、その工程の join.js が「制作済み」に書き換える。いちばん新しい工程の画面を開いて読む。"""
 import sys
 from lab import lab, ROOT
 
@@ -16,7 +17,7 @@ BACK = [('広葉樹', '済み（3.0-B の `tree`）', 'C'), ('低木', '済み�
 
 
 def main():
-    with lab(query='?tab=bench') as page:
+    with lab(url=(ROOT.parent / 'object-art-phase3-0-g' / 'index.html').as_uri()) as page:
         d = page.evaluate(READ)
         if page.errors:
             raise SystemExit(page.errors[:3])
@@ -26,17 +27,19 @@ def main():
     # 基本形状・個体差・状態差分は、別々に数える。同じ形を使う登録は1つと数える
     shapes = sorted({q['base'] for q in done}); seeds = sum(1 if by[b]['unique'] else max(1, by[b]['seeds']) for b in shapes); looks = sum(by[b]['looks'] for b in shapes)
     n_new = len(new); v_rest = sum(q['variety'] for q in derive + new); s_rest = sum(len(look(q)) for q in derive + new)
-    t = ['# 第一章のオブジェクト制作進捗', '', '`python -B tools/tables.py` が [art/catalog.js](art/catalog.js) の `A.LEDGER` から書き出した表です。進み具合を変えるときは `catalog.js` を直し、この道具で作り直してください。', '',
+    t = ['# 第一章のオブジェクト制作進捗', '', '`python -B tools/tables.py` が [art/catalog.js](art/catalog.js) の `A.LEDGER` から書き出した表です。あとの工程で作った物は、その工程の `join.js`（今は [3.0-G](../object-art-phase3-0-g/art/join.js)）が「制作済み」へ書き換えます。手で直さず、この道具で作り直してください。', '',
          '元の台帳は [3.0-A の一覧](../object-art/OBJECT_LIST.md) です。本編の登録85件のうち、58件がこの担当の候補です。', '', '## 1. まとめ', '',
          '| 区分 | 登録の件数 |', '|---|---:|', f'| 制作済み・3.0-F の基準の適用まで完了 | **{len(done)}** |', f'| 今ある素材の部品から派生して作れる | {len(derive)} |', f'| 専用の形を新しく作る | {n_new} |', f'| **残り** | **{len(derive) + n_new}** |', f'| 担当候補の合計 | {len(L)} |', '',
          '「作る量」は、次の3つを別々に数えます。足し合わせた数に意味はありません。', '', '| | 基本形状 | 個体差（番号） | 状態差分 |', '|---|---:|---:|---:|', f'| 制作済み | {len(shapes)} | {seeds} | {looks} |', f'| 残り | {n_new}＋派生{len(derive)} | {v_rest} | {s_rest} |', '',
-         f'- **基本形状**：別々に描いた形。登録{len(done)}件に対して{len(shapes)}なのは、`lamp` が街灯、`barrels` が樽の部品と同じ形を使うため', '- **個体差**：素材に見本として登録した番号（`seeds`）の数。物語の品は1つ。残りの分は、本編の1つの場面に同時に並ぶ数から決めた', '- **状態差分**：通常と違う絵の数。浮遊・巨大化・縮小・影だけの姿は、同じ絵の変形なので数えない。残りの分は見込み', '',
+         f'- **基本形状**：別々に描いた形。登録{len(done)}件に対して{len(shapes)}なのは、`lamp` が街灯、`barrels` が樽、`roofkite` が凧、`oldlamp` が読書ランプの部品と同じ形を使うため', '- **個体差**：素材に見本として登録した番号（`seeds`）の数。物語の品は1つ。残りの分は、本編の1つの場面に同時に並ぶ数から決めた', '- **状態差分**：通常と違う絵の数。浮遊・巨大化・縮小・影だけの姿は、同じ絵の変形なので数えない。残りの分は見込み', '',
          '## 2. 制作済み', '', '| 登録 | 名前 | 基本形状 | 分類 | 材質（凍結） | 個体差 | 状態差分 |', '|---|---|---|---|---|---:|---:|']
     for q in done:
         b = by[q['base']]; own = q['id'] == q['base']; t.append(f"| `{q['id']}` | {q['name']} | {'専用' if own else '`' + q['base'] + '` と共用'} | {cls(q['cls'])} | {b['mat']} | {('1（物語の品）' if b['unique'] else b['seeds']) if own else '—'} | {b['looks'] if own else '—'} |")
     t += ['', '共用の行の「—」は、もとの形の行で数えています。', '', '## 3. 残り', '', '制作単位の番号は、[推奨制作順序](ROADMAP.md) の順番です。', '']
     for u, title in d['units'].items():
         rows = [q for q in L if q['unit'] == int(u) and q['work'] != 'done']
+        if not rows:
+            t += [f'### 単位{u}　{title}', '', 'すべて制作済みです。', '']; continue
         t += [f'### 単位{u}　{title}（{len(rows)}件）', '', '| 登録 | 名前 | 作り方 | 分類 | 個体差 | 状態差分（見込み） | 使う部品・注意 |', '|---|---|---|---|---:|---|---|']
         t += [f"| `{q['id']}` | {q['name']} | {'派生（`' + q['base'] + '`）' if q['work'] == 'derive' else '新規'} | {cls(q['cls'])} | {q['variety']} | {'・'.join(STATE[s] for s in look(q)) or '—'} | {q['note'] or '—'} |" for q in rows] + ['']
     t += ['## 4. この担当で作らないもの（27件）', '', '| 区分 | 担当 | 登録 | 件数 |', '|---|---|---|---:|'] + [f'| {a} | {b} | {c} | {n} |' for a, b, c, n in OTHER]
@@ -51,7 +54,7 @@ def main():
     s += [f"| `{q['k']}` | {c['part']} | {c['use']} | {round(c['body'][0] * 100)}〜{round(c['body'][1] * 100)} | {c['v'] * 100:.1f} | {'動作' if c['by'] == 'motion' else '仮'} |" for q in K for c in q['touch']]
     s += ['', '## 3. 分類', '', '| 分類 | 役割 | 推奨画質 | 個体差 | 作り方 |', '|---|---|---:|---|---|'] + [f"| {k} | {v['name']} | {v['lod']} | {v['seeds']} | {v['note']} |" for k, v in d['cls'].items()]
     s += ['', '| ID | 既定 | 場所での例外 | 背景として使うとき |', '|---|---|---|---|'] + [f"| `{q['k']}` | {q['cls']['base']} | {'、'.join(f'{PLACE[p]}では{c}' for p, c in q['cls']['at'].items()) or '—'} | {q['cls'].get('scenery') or '—'} |" for q in K]
-    s += ['', '残り29件の分類は [PROGRESS.md](PROGRESS.md) にあります。', '', '## 4. 選ぶ形', '', '`ObjectArt.reach(種類, 1, { state: \'normal\' })` の値です。「充てん」は、外接する四角のうち実際に絵がある割合です。0.6より小さい物は、四角で選ぶと誤りやすくなります。', '', '| ID | 命中点 | 充てん | 輪郭の点 | 簡略の点 | すき間 | 離れた部分 | 硝子ごし | 細い物の補助 |', '|---|---|---:|---:|---:|---:|---:|---|---:|']
+    s += ['', f'残り{len(derive) + n_new}件の分類は [PROGRESS.md](PROGRESS.md) にあります。', '', '## 4. 選ぶ形', '', '`ObjectArt.reach(種類, 1, { state: \'normal\' })` の値です。「充てん」は、外接する四角のうち実際に絵がある割合です。0.6より小さい物は、四角で選ぶと誤りやすくなります。', '', '| ID | 命中点 | 充てん | 輪郭の点 | 簡略の点 | すき間 | 離れた部分 | 硝子ごし | 細い物の補助 |', '|---|---|---:|---:|---:|---:|---:|---|---:|']
     s += [f"| `{q['k']}` | ({int(q['reach']['hit'][0])}, {int(q['reach']['hit'][1])}) | {f(q['reach']['fill'])} | {q['reach']['pts']} | {q['reach']['simple']} | {q['reach']['holes'] or '—'} | {q['reach']['parts'] or '—'} | {'あり' if q['reach']['clear'] else '—'} | {q['reach']['slim'] or '—'} |" for q in K]
     (ROOT / 'SCALE_AND_CLASS.md').write_text('\n'.join(s) + '\n', encoding='utf-8', newline='\n')
     print(f'制作済み{len(done)} 派生{len(derive)} 新規{n_new}　形{len(shapes)} 個体{seeds} 状態{looks}　残りの個体{v_rest} 状態{s_rest}')
