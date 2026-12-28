@@ -1,0 +1,6 @@
+/* 3.0-B と 3.0-D の研究室の見た目に、この展示で足りない分だけを足す */
+.keys{line-height:2}
+/* 引き継いだ配色では、主ボタンの地が白に戻って文字が読めなかった */
+.panel button.primary,.controls button.primary,button.primary.primary.primary{background:var(--blue);color:#fff4d7;border-color:#282544}
+/* 画面が12あるので、幅が足りないときは表題を縮め、見出しの列だけを横に送れるようにする */
+@media(max-width:1100px) and (min-width:701px){header{min-width:0}header .brand small{display:none}nav{min-width:0;flex:1 1 auto;overflow-x:auto;scrollbar-width:none}nav button,nav button[aria-pressed=true]{padding-inline:.45vw;font-size:13px}#hide{flex:none}}
