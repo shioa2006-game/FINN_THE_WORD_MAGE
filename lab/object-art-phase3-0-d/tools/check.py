@@ -179,6 +179,24 @@ def desk():
     return out
 
 
+def look():
+    """画面の見やすさと、見本の人物"""
+    out = []
+    with lab(clean=False, args=SOFT) as page:
+        # 文字と地の明るさの差（WCAG の計算）。地が画像や段調のボタンは除く
+        r = page.evaluate(r'''async () => { const lum = v => { const q = v.map(x => (x /= 255) <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return q[0] * .2126 + q[1] * .7152 + q[2] * .0722; }, rgb = t => t.match(/[\d.]+/g).map(Number), bad = new Set(); let n = 0;
+          for (const t of Object.keys(lab.TABS)) { lab.change('tab', t); await new Promise(r => setTimeout(r, 350));
+            for (const b of document.querySelectorAll('button')) { const s = getComputedStyle(b); if (!b.offsetParent || b.disabled || !b.textContent.trim() || s.backgroundImage !== 'none') continue; const g = rgb(s.backgroundColor); if (g.length > 3 && g[3] < 1) continue; const p = lum(rgb(s.color)), q = lum(g), v = (Math.max(p, q) + .05) / (Math.min(p, q) + .05); n++; if (v < 4.5) bad.add(t + ' ' + b.textContent.trim() + ' ' + v.toFixed(1)); } }
+          return { n, bad: [...bad] }; }''')
+        out.append(('ボタンの文字が地の色から読み取れる', r['n'] > 40 and not r['bad'], r))
+        # 使い回す人物の絵が、先に描いた大きさに左右されないか。同じ絵を使う近い大きさを先に描いてから比べる
+        r = page.evaluate(r'''() => { const W = ObjectArt.stage, cv = document.createElement('canvas'); cv.width = 260; cv.height = 420; const g = cv.getContext('2d', { willReadFrequently: true }), at = h => { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 260, 420); g.setTransform(1.3, 0, 0, 1.3, 130, 400); W.who(g, 'fin', 0, 0, h, false, 2); return g.getImageData(0, 0, 260, 420).data; };
+          let n = 0, bad = 0; for (let h = 120; h < 270; h += 11.7) for (const d of [.31, -.47]) { W.clearCast(); const a = at(h); W.clearCast(); at(h + d); const b = at(h); n++; if (a.some((v, i) => v !== b[i])) bad++; } W.clearCast(); lab.paint(); return { n, bad }; }''')
+        out.append(('人物の見本が、先に描いた大きさに左右されない', r['n'] >= 20 and not r['bad'], r))
+        out.append(('見やすさの検査を通してエラーなし', not page.errors, page.errors[:3]))
+    return out
+
+
 def size(w, h, s, touch):
     """画面の寸法"""
     out, wide = [], "document.getElementById('picture').width"
@@ -235,7 +253,7 @@ def guide():
 
 
 OUTSHOT = None
-JOBS = {'desk': [desk], 'court': [court], 'guide': [guide], 'bank': [bank], 'same': [same], 'sweep': [lambda i=i: sweep(i) for i in range(3)], 'laws': [lambda i=i: laws(i) for i in range(2)], 'back': [lambda i=i: back(i) for i in range(2)], 'form': [lambda i=i: form(i) for i in range(3)], 'tree': [tree],
+JOBS = {'desk': [desk, look], 'court': [court], 'guide': [guide], 'bank': [bank], 'same': [same], 'sweep': [lambda i=i: sweep(i) for i in range(3)], 'laws': [lambda i=i: laws(i) for i in range(2)], 'back': [lambda i=i: back(i) for i in range(2)], 'form': [lambda i=i: form(i) for i in range(3)], 'tree': [tree],
         'size': [lambda a=a: size(*a) for a in ((1920, 1080, 1, False), (1280, 720, 1, False), (390, 844, 3, True), (844, 390, 2, True))]}
 
 if __name__ == '__main__':

@@ -86,13 +86,14 @@
     if (s.light && !/lumi/.test(tags)) P.glow(c, 0, -h * .5, max(w, h) * .8 + sin(T * 4) * 5, '#ffe890', .5);
   }
 
-  // ---- 人物 ---- 刷新版の図録（Phase 2.7）をそのまま読む。止まった姿なので、同じ大きさの絵は使い回す
+  // ---- 人物 ---- 刷新版の図録（Phase 2.7）をそのまま読む。止まった姿なので、同じ大きさの絵は使い回す。
+  // 絵は40画素きざみの高さ px だけで決め、先に描いた大きさに左右されないようにする
   const cast = new Map(); let castPx = 0; W.castStat = () => ({ images: cast.size, bytes: castPx * 4 });
   W.clearCast = () => { cast.forEach(p => { p.cv.width = 0; }); cast.clear(); castPx = 0; };
   W.who = (c, id, x, y, h, flip, lod = 2) => {
-    const m = c.getTransform(), q = clamp(round(hypot(m.a, m.b) * h / 40) * 40 / h, 40 / h, 1600 / h), key = [id, round(h * q), lod].join('|'); let p = cast.get(key);
-    if (!p) { const w = ceil(h * 1.1 * q), hh = ceil(h * 1.16 * q); while (cast.size && (cast.size >= 28 || castPx + w * hh > 24e6)) { const [k, o] = cast.entries().next().value; castPx -= o.cv.width * o.cv.height; o.cv.width = 0; cast.delete(k); } const cv = P.canvas(w, hh), g = cv.getContext('2d'); g.imageSmoothingQuality = 'high'; g.scale(q, q); Folio.actor(g, id, h * .55, h * 1.1, h, { lod }); p = { cv }; castPx += w * hh; } else cast.delete(key); cast.set(key, p);
-    c.save(); c.translate(x, y); if (flip) c.scale(-1, 1); c.drawImage(p.cv, -h * .55, -h * 1.1, h * 1.1, h * 1.16); c.restore();
+    const m = c.getTransform(), px = clamp(round(hypot(m.a, m.b) * h / 40) * 40, 40, 1600), key = [id, px, lod].join('|'); let p = cast.get(key);
+    if (!p) { const w = ceil(px * 1.1), hh = ceil(px * 1.16); while (cast.size && (cast.size >= 28 || castPx + w * hh > 24e6)) { const [k, o] = cast.entries().next().value; castPx -= o.cv.width * o.cv.height; o.cv.width = 0; cast.delete(k); } const cv = P.canvas(w, hh), g = cv.getContext('2d'); g.imageSmoothingQuality = 'high'; Folio.actor(g, id, px * .55, px * 1.1, px, { lod }); p = { cv }; castPx += w * hh; } else cast.delete(key); cast.set(key, p);
+    c.save(); c.translate(x, y); if (flip) c.scale(-1, 1); c.drawImage(p.cv, -h * .55, -h * 1.1, p.cv.width * h / px, p.cv.height * h / px); c.restore();
   };
 
   const op = (it, v, r, o) => ({ state: r.state, up: !!v.s.up && v.h > 4 && r.up, role: it.role || (it.kind === 'tree' ? 'scenery' : 'target'), lod: o.lod ?? 2, cache: o.cache, mag: v.mag, season: v.season, haze: it.role === 'scenery' || it.kind === 'tree' ? o.air : undefined, was: it.ver === 'b', grow: it.grow, form: it.form });
