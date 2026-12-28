@@ -28,6 +28,7 @@ def main():
     shapes = sorted({q['base'] for q in done}); seeds = sum(1 if by[b]['unique'] else max(1, by[b]['seeds']) for b in shapes); looks = sum(by[b]['looks'] for b in shapes)
     n_new = len(new); v_rest = sum(q['variety'] for q in derive + new); s_rest = sum(len(look(q)) for q in derive + new)
     t = ['# 第一章のオブジェクト制作進捗', '', '`python -B tools/tables.py` が [art/catalog.js](art/catalog.js) の `A.LEDGER` から書き出した表です。あとの工程で作った物は、その工程の `join.js`（今は [3.0-G](../object-art-phase3-0-g/art/join.js)）が「制作済み」へ書き換えます。手で直さず、この道具で作り直してください。', '',
+         '**これは 3.0-G までの記録です。** 残りの26件は [3.0-H](../object-art-phase3-0-h/README.md) で作り、58件すべてが制作済みになりました。今の一覧は [3.0-H の最終一覧](../object-art-phase3-0-h/CATALOG.md) です。', '',
          '元の台帳は [3.0-A の一覧](../object-art/OBJECT_LIST.md) です。本編の登録85件のうち、58件がこの担当の候補です。', '', '## 1. まとめ', '',
          '| 区分 | 登録の件数 |', '|---|---:|', f'| 制作済み・3.0-F の基準の適用まで完了 | **{len(done)}** |', f'| 今ある素材の部品から派生して作れる | {len(derive)} |', f'| 専用の形を新しく作る | {n_new} |', f'| **残り** | **{len(derive) + n_new}** |', f'| 担当候補の合計 | {len(L)} |', '',
          '「作る量」は、次の3つを別々に数えます。足し合わせた数に意味はありません。', '', '| | 基本形状 | 個体差（番号） | 状態差分 |', '|---|---:|---:|---:|', f'| 制作済み | {len(shapes)} | {seeds} | {looks} |', f'| 残り | {n_new}＋派生{len(derive)} | {v_rest} | {s_rest} |', '',

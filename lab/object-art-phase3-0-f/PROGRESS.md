@@ -2,6 +2,8 @@
 
 `python -B tools/tables.py` が [art/catalog.js](art/catalog.js) の `A.LEDGER` から書き出した表です。あとの工程で作った物は、その工程の `join.js`（今は [3.0-G](../object-art-phase3-0-g/art/join.js)）が「制作済み」へ書き換えます。手で直さず、この道具で作り直してください。
 
+**これは 3.0-G までの記録です。** 残りの26件は [3.0-H](../object-art-phase3-0-h/README.md) で作り、58件すべてが制作済みになりました。今の一覧は [3.0-H の最終一覧](../object-art-phase3-0-h/CATALOG.md) です。
+
 元の台帳は [3.0-A の一覧](../object-art/OBJECT_LIST.md) です。本編の登録85件のうち、58件がこの担当の候補です。
 
 ## 1. まとめ
