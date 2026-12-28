@@ -1,0 +1,24 @@
+/* 中庭の操作欄と余白を共通にし、二室を行き来する見出しを追加。 */
+:root{--bar:#252641;--sea:#166b70;--paper:#fffdf8;--sub:#61586a}
+body{background:linear-gradient(#efe7d7,#f7f3ea 60%);min-height:100vh}
+header{background:linear-gradient(110deg,#211d39,#263959 52%,#164751)}
+.brand{gap:12px;min-height:82px}
+h1{font-size:clamp(20px,1.8vw,30px)}
+#rooms{display:flex;padding:4px;border-radius:10px;gap:3px;margin-left:2%;border:1px solid #ffe8b452;background:#1313273d}
+#rooms button{background:transparent;border:none;color:#efece6;font:700 clamp(14px,1.15vw,20px) var(--serif);padding:8px clamp(8px,1.2vw,18px);white-space:nowrap}
+#rooms .active,#rooms button:hover{color:#31223e;background:#ffe9ad}
+nav{gap:2px}nav button{font-size:14px;padding:9px 4px}
+aside,#stage{box-shadow:0 4px 12px #301f3410}
+#transport{padding-top:9px}
+#local p{margin:0 0 6px}
+#stats{display:block;margin:12px 0 0}
+.study{display:block;margin:13px 0 0;font-size:12px}
+#hint{margin:7px 3px}
+#local .row button{white-space:normal}
+#local #choices{max-height:124px}
+#local #choices button{font-size:13px}
+#cast[hidden]+fieldset{margin-top:8px}
+@media(max-width:1150px){.tools a{display:none}.brand small{font-size:10px}.brand{gap:7px}.tools button{padding:6px 8px}#rooms{margin:0}}
+@media(max-width:972px){.brand{flex-wrap:wrap}.brand small{display:none}.brand img{width:30px;height:36px}.tools button{font-size:12px;padding:4px 6px}nav button{font-size:12px}#rooms button{padding:5px 9px}}
+@media(max-width:750px){#rooms{order:3;width:100%}#rooms button{flex:1}.brand h1{font-size:16px}.tools{width:auto}nav button{flex:1 0 18.5%}nav i{display:inline-block;font-size:11px}.brand img{display:none}}
+@media(max-width:545px){.brand h1{font-size:13px}.tools{gap:3px}.tools button{font-size:11px;padding:4px 5px}nav button{font-size:11px}}
