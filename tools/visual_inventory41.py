@@ -1,11 +1,11 @@
-"""第一章 v0.2.1 の環境物を調べ、資料用の現行画面を tmp/visual-inventory41 に出力する。"""
+"""第一章の環境物を調べ、統合前の資料と同じ画角で tmp/visual-inventory42 に出力する。"""
 from base64 import b64decode
 
 from playwright.sync_api import sync_playwright
 
 from objects41 import FIXTURE, ROOMS, ROOT
 
-OUT = ROOT / 'tmp' / 'visual-inventory41'
+OUT = ROOT / 'tmp' / 'visual-inventory42'
 
 # 登録名と一致する個別の絵を数える。鉤の内部部品 peg や空の描画 none は含めない。
 TRACE = r"""({H,scene},rooms)=>{
@@ -43,7 +43,7 @@ SHEET = r"""({H,W,G,get,scene,apply,frame},second)=>{
   }
   rect(0,0,out.width,out.height,'#f6f1e6');rect(0,0,out.width,67,'#182f48');
   rect(0,66,out.width,3,'#d7ae66');
-  label(margin,43,second?'凍結と石橋の谷　状態別の見え方':'移植時の絵が残る環境物 11 種と共通の氷',27,'#fff6de');
+  label(margin,43,second?'凍結と石橋の谷　統合後の姿':'第一章の環境物 11 種と噴水の凍結',27,'#fff6de');
   label(out.width-margin,41,'言葉の魔法使いフィン　｜　第一章　v0.2.1　　'+(second?'2 / 2':'1 / 2'),17,'#f9d798','right');
   let i=0;
   function tile(room,id,name,what,cx,cy,b,words='',clear=[]){
@@ -51,6 +51,8 @@ SHEET = r"""({H,W,G,get,scene,apply,frame},second)=>{
     // 重なる人物・生き物だけを撮影用の場面から外す。
     for(const key of clear) W.drop(key);
     if(words)apply(id,words);
+    // 各枠は独立した状態の完成図。切り替え中の前の姿は残さない。
+    ObjectArt.vivid.shift.reset();
     G.t=1.85;frame(8);
     const e=get(id),pt=G.screen(cx,cy),v=b*h/w;
     if(words.endsWith('-ig')&&!e.s.ice)throw Error(id+' 未凍結');
@@ -76,7 +78,7 @@ SHEET = r"""({H,W,G,get,scene,apply,frame},second)=>{
     tile('village','fluff','わたげ','ミルデ村',535,360,146);
     tile('village','bubble','シャボン玉','ミルデ村',250,399,146);
     tile('ruin2','nest','紙の巣','名のない間',1289,554,258,'',['libra']);
-    tile('court','fountain','共通の氷','噴水の凍結',797,434,362,'-ig');
+    tile('court','fountain','噴水','凍結',797,434,362,'-ig');
   }else{
     tile('court','cpd','水たまり','凍結',1125,604,266,'-ig');
     tile('hill','pond','池','凍結',640,573,488,'ak -ig',hill);
@@ -114,6 +116,7 @@ def main():
         places = trace['places']
         kinds = {k for row in places.values() for k in row}
         print(f"{len(ROOMS)}か所・{trace['count']}通りで確認。旧描画は{len(places)}か所・{len(kinds)}種", places)
+        assert not kinds, places
         for i, name in enumerate(['objects', 'states']):
             data = fixture.evaluate(SHEET, bool(i))
             (OUT / f'{name}.webp').write_bytes(b64decode(data))

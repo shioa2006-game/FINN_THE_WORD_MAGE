@@ -8,7 +8,7 @@
 
 - 原作・ゲームデザイン・物語　Claude Opus 5.6
 - Beyond版移植・ビジュアル強化　GPT-6.3 Astra
-- 環境オブジェクト研究　Claude Opus 5.6
+- 環境オブジェクトの作画・動き　Claude Opus 5.6
 
 **v0.2.1 で第一章の環境オブジェクトを統合しました。** 森の古木や温室の草花、食卓の料理にも、魔法をかけたときの変化が絵に表れます。v0.1.0・v0.2.0 の記録を「つづきから」で使えます。独立した研究室も引き続き公開しています。
 
@@ -118,6 +118,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | [ウル語教室と大図書館](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/background-interior-phase3-2/) | [3.2　参考画を使わずに設計した学院の二室](lab/background-interior-phase3-2/README.md) | [美術設計](lab/background-interior-phase3-2/BACKGROUND_DESIGN.md)・[新旧比較](lab/background-interior-phase3-2/VISUAL_COMPARISON.md)・[制作ガイド](lab/background-interior-phase3-2/PRODUCTION_GUIDE.md) | [検証](lab/background-interior-phase3-2/VERIFICATION.md)・[性能](lab/background-interior-phase3-2/PERFORMANCE.md) |
 | [学院の魔法実験室](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/background-interaction-phase3-2-1/) | [3.2.1　背景・魔法演出と対象選択](lab/background-interaction-phase3-2-1/README.md) | [修正前後](lab/background-interaction-phase3-2-1/VISUAL_COMPARISON.md)・[背景制作ガイド](lab/background-interaction-phase3-2-1/BACKGROUND_GUIDE.md) | [検証](lab/background-interaction-phase3-2-1/VERIFICATION.md)・[性能](lab/background-interaction-phase3-2-1/PERFORMANCE.md) |
 | [ウル語の魔法卓](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/exploration-ui-phase3-3/) | [3.3　探索と魔法のUI比較](lab/exploration-ui-phase3-3/README.md) | [3案の比較](lab/exploration-ui-phase3-3/UI_COMPARISON.md)・[画面集](lab/exploration-ui-phase3-3/VISUAL_COMPARISON.md)・[統合案](lab/exploration-ui-phase3-3/INTEGRATION_GUIDE.md) | [検証](lab/exploration-ui-phase3-3/VERIFICATION.md)・[性能](lab/exploration-ui-phase3-3/PERFORMANCE.md) |
+| [第一章の作画比較](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-polish-phase4-2/) | [4.2　噴水・谷川・石橋・凍結などの新旧比較](lab/visual-polish-phase4-2/README.md) | [状態と演出](lab/visual-polish-phase4-2/STATES.md) | [本編での検証](docs/phase4-1/VERIFICATION.md#phase-42-の本編統合) |
 
 ## 今後の制作候補
 
