@@ -25,7 +25,7 @@
     return [p ? [p.x, p.y, f[2] * h] : [f[0] * h, f[1] * h, f[2] * h]];
   }
   K.wear = (g, e, { view, t, w, h, k = 1, lift = 0, paint }) => {
-    K.stats.wear++; const m = K.mind(e, t), s = view ? view.r.rest : e.s, veil = view ? view.r.veil : e.s, calm = K.calm(), gap = t - m.at, live = [];
+    K.stats.wear++; K.behind?.(g, e); const m = K.mind(e, t), s = view ? view.r.rest : e.s, veil = view ? view.r.veil : e.s, calm = K.calm(), gap = t - m.at, live = [];
     for (const q of order) {
       const want = q.when(s, e, view, w, h) || 0, now = m.amt[q.name] || 0; if (!want && !now) continue;
       // はじめて見る体と、しばらく描いていなかった体は、変化の途中を見せない

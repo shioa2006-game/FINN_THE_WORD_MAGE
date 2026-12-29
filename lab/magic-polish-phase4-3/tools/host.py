@@ -21,7 +21,7 @@ EDITS = [
      "      K.wear(g,e,{view,t,w:b[0],h:b[1],k,lift:(e._h||0)/k,paint:q=>art(q,e,t,false,view)});\n"
      "      HV.magic.anchor(g,e);\n"
      "      g.restore();\n"
-     "      if (s.sleep && ((t * 60 | 0) % 70) === (e.x | 0) % 70) HV.fx.add('zzz', G.box(e).x + b[0] * k * .3, G.box(e).y - b[1] * k, { vy: -34, life: 1.8, col: '#f0f2ff' });\n"
+     "      if (s.sleep && !e.down && ((t * 60 | 0) % 70) === (e.x | 0) % 70) HV.fx.add('zzz', G.box(e).x + b[0] * k * .3, G.box(e).y - b[1] * k, { vy: -34, life: 1.8, col: '#f0f2ff' });\n"
      "      return;\n"
      "    }\n"
      "    const tn = tintOf(e,view); if (!tn) art(g, e, t,false,view); else {"),

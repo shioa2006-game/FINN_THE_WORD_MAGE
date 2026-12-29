@@ -33,10 +33,10 @@ window.Sheet = (cols, rows, w, h, {left = 0, top = 0, cap = 22, title = ''} = {}
 
 
 @contextmanager
-def lab(view='1600x900', dpr=1.5, size=(1500, 1000), touch=False, query='', kit=False):
+def lab(view='1600x900', dpr=1.5, size=(1500, 1000), touch=False, query='', kit=False, args=()):
     """研究室を開いて (page, errors) を渡す。kit=True … art/ の代わりに、まとめた kit/magic.js を読む"""
     errors = []
-    with sync_playwright() as pw, pw.chromium.launch(channel='msedge') as browser:
+    with sync_playwright() as pw, pw.chromium.launch(channel='msedge', args=list(args)) as browser:
         page = browser.new_page(viewport=dict(width=size[0], height=size[1]), device_scale_factor=1, has_touch=touch)
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)

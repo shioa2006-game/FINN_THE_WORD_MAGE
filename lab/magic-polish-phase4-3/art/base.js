@@ -43,18 +43,30 @@
     if (!p) { p = document.createElement('canvas'); p.width = p.height = 96; const g = p.getContext('2d'), q = g.createRadialGradient(48, 48, 0, 48, 48, 48); q.addColorStop(0, alpha(col, 1)); q.addColorStop(.35, alpha(col, .55)); q.addColorStop(.7, alpha(col, .16)); q.addColorStop(1, alpha(col, 0)); g.fillStyle = q; g.fillRect(0, 0, 96, 96); if (glows.size > 40) glows.delete(glows.keys().next().value); glows.set(col, p); }
     const o = c.globalAlpha; c.globalAlpha = o * min(1, a); c.drawImage(p, x - r, y - r, r * 2, r * 2); c.globalAlpha = o;
   };
+  /* 小さな絵の作り置き。葉・しずく・結晶・ハートのように、同じ形を何十個も置くものは1度だけ描き、あとは画像を置く。
+     paint(g) は半径1の大きさで描く。大きく見せるとき（r が 28 をこえる）は、呼び出し側が元の形を直に描く */
+  const stamps = new Map(), CELL = 176, UNIT = 42;
+  K.stamp = (c, key, paint, x, y, r, rot = 0, sy = 1) => {
+    let p = stamps.get(key); if (!p) { p = document.createElement('canvas'); p.width = p.height = CELL; const g = p.getContext('2d'); g.translate(CELL / 2, CELL / 2); g.scale(UNIT, UNIT); g.lineCap = g.lineJoin = 'round'; paint(g); stamps.set(key, p); }
+    const d = CELL / UNIT * r; c.save(); c.translate(x, y); if (rot) c.rotate(rot); c.drawImage(p, -d / 2, -d / 2 * sy, d, d * sy); c.restore();
+  };
+  K.stamps = () => stamps.size;
   // しずく。上がとがり、下が重い。a は傾き
   const DROP = A.pathOf(p => { p.moveTo(0, -1.5); p.bezierCurveTo(.25, -.8, .92, -.3, .86, .3); p.bezierCurveTo(.8, .95, -.8, .95, -.86, .3); p.bezierCurveTo(-.92, -.3, -.25, -.8, 0, -1.5); p.closePath(); });
   K.drop = (c, x, y, r, a = 1, tilt = 0, sy = 1) => {
-    if (r <= .1 || a <= .01) return; c.save(); c.translate(x, y); c.rotate(tilt); c.scale(r, r * sy); const o = c.globalAlpha; c.globalAlpha = o * a;
-    c.fillStyle = '#2f7fc0'; c.fill(DROP); c.scale(.8, .8); c.fillStyle = '#a5e2fa'; c.fill(DROP); c.fillStyle = '#ffffff'; c.beginPath(); c.ellipse(-.28, .02, .22, .42, .3, 0, TAU); c.fill(); c.restore();
+    if (r <= .1 || a <= .01) return; const o = c.globalAlpha; c.globalAlpha = o * a; if (r <= 28) { K.stamp(c, 'drop', wet, x, y, r, tilt, sy); c.globalAlpha = o; return; } c.save(); c.translate(x, y); c.rotate(tilt); c.scale(r, r * sy); wet(c); c.restore(); c.globalAlpha = o;
   };
-  K.heart = (c, x, y, r, col, rot = 0, edge) => { c.save(); c.translate(x, y); c.rotate(rot); c.scale(r / 10, r / 10); c.beginPath(); c.moveTo(0, 9); c.bezierCurveTo(-22, -6, -7, -15, 0, -5); c.bezierCurveTo(7, -15, 22, -6, 0, 9); c.closePath(); if (edge) { c.strokeStyle = edge; c.lineWidth = 2.6; c.stroke(); } c.fillStyle = col; c.fill(); c.fillStyle = 'rgba(255,255,255,.7)'; c.beginPath(); c.ellipse(-5.4, -5.4, 2.4, 1.6, -.6, 0, TAU); c.fill(); c.restore(); };
+  const wet = c => {
+    c.fillStyle = '#2f7fc0'; c.fill(DROP); c.scale(.8, .8); c.fillStyle = '#a5e2fa'; c.fill(DROP); c.fillStyle = '#ffffff'; c.beginPath(); c.ellipse(-.28, .02, .22, .42, .3, 0, TAU); c.fill();
+  };
+  K.heart = (c, x, y, r, col, rot = 0, edge) => { if (r <= .1) return; if (r <= 28) K.stamp(c, 'heart' + col + edge, g => love(g, col, edge), x, y, r, rot); else { c.save(); c.translate(x, y); c.rotate(rot); c.scale(r, r); love(c, col, edge); c.restore(); } };
+  const love = (c, col, edge) => { c.save(); c.scale(.1, .1); c.beginPath(); c.moveTo(0, 9); c.bezierCurveTo(-22, -6, -7, -15, 0, -5); c.bezierCurveTo(7, -15, 22, -6, 0, 9); c.closePath(); if (edge) { c.strokeStyle = edge; c.lineWidth = 2.6; c.stroke(); } c.fillStyle = col; c.fill(); c.fillStyle = 'rgba(255,255,255,.7)'; c.beginPath(); c.ellipse(-5.4, -5.4, 2.4, 1.6, -.6, 0, TAU); c.fill(); c.restore(); };
   // ひし形の結晶（雪の粒）
   K.flake = (c, x, y, r, a, col = '#ffffff', edge = '#5aa6da') => {
-    if (a <= .02) return; const o = c.globalAlpha; c.save(); c.globalAlpha = o * a; c.translate(x, y); c.lineCap = 'round';
-    for (const [w, k] of [[r * .34, edge], [r * .17, col]]) { c.strokeStyle = k; c.lineWidth = w; c.beginPath(); for (let i = 0; i < 6; i++) { const t = i * PI / 3 + .26, X = cos(t), Y = sin(t); c.moveTo(0, 0); c.lineTo(X * r, Y * r); for (const s of [-1, 1]) { c.moveTo(X * r * .55, Y * r * .55); c.lineTo(X * r * .55 + cos(t + s * .9) * r * .34, Y * r * .55 + sin(t + s * .9) * r * .34); } } c.stroke(); }
-    c.restore();
+    if (a <= .02) return; const o = c.globalAlpha; c.globalAlpha = o * a; if (r <= 28) K.stamp(c, 'flake' + col + edge, g => snow(g, 1, col, edge), x, y, r); else { c.save(); c.translate(x, y); snow(c, r, col, edge); c.restore(); } c.globalAlpha = o;
+  };
+  const snow = (c, r, col, edge) => {
+    c.lineCap = 'round'; for (const [w, k] of [[r * .34, edge], [r * .17, col]]) { c.strokeStyle = k; c.lineWidth = w; c.beginPath(); for (let i = 0; i < 6; i++) { const t = i * PI / 3 + .26, X = cos(t), Y = sin(t); c.moveTo(0, 0); c.lineTo(X * r, Y * r); for (const s of [-1, 1]) { c.moveTo(X * r * .55, Y * r * .55); c.lineTo(X * r * .55 + cos(t + s * .9) * r * .34, Y * r * .55 + sin(t + s * .9) * r * .34); } } c.stroke(); }
   };
 
   // ---- 質感の版 ---- つなぎ目のない模様を1度だけ作り、繰り返して使う
