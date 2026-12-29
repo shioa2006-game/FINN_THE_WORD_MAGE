@@ -101,7 +101,8 @@
     // 自然物の濡れ色は原画の内側。足元の水滴を拾わず、濡れる前の同じ輪郭を使う。
     const shape=['stone','rock','log','tree','bush'].includes(k)&&o.state.includes('wet')
       ? {...o,state:o.state.split('+').filter(s=>s!=='wet').join('+')||'normal'}:o;
-    const key=A.reach.key(k,seed,shape)+'/'+glass;
+    // 原画の線幅も魔法の倍率に応じて変わる。拡大前に押した面を使い回さない。
+    const key=A.reach.key(k,seed,shape)+'/'+shape.mag+'/'+glass;
     if(masks.has(key))return masks.get(key);
     const m=A.body(k,seed,shape,{scale:2,glass});
     while(masks.size&&bytes+m.alpha.byteLength>6*1048576){

@@ -90,12 +90,55 @@ def check(browser, args, touch):
     p.context.close()
 
 
+def cast_from_panel(browser):
+    # 通常時の面を先に使う。法則を直接適用する試験と、実際に札を並べる詠唱とで
+    # 判定用の絵を初めて作る時点が異なっても、拡大後の輪郭が同じになること。
+    p = browser.new_page(viewport=dict(width=1363, height=936), has_touch=True)
+    p.goto((ROOT/'index.html').as_uri())
+    p.add_script_tag(path=str(ROOT/'tools/bot.js'))
+    p.evaluate("""async ()=>{
+      const H=HV;
+      H.noSave=true; H.auto=1; H.speed=35; H.opts.calm=1;
+      await H.begin(Object.assign(H.newState(),{step:'zz',phase:'free',place:'class',
+        words:H.WORD_ORDER.slice(),exp:920,f:{in_zz:1,sel:1,nil:1}}));
+      H.ui.marks=false;
+    }""")
+    p.wait_for_function("()=>!HV.busy() && HV.stage.t>.4 && !!HV.world.get('pot')._inverse")
+    xy = p.evaluate("""()=>{
+      const {cx,cy}=HV.objects.impact(HV.world.get('pot'));
+      const {x,y}=HV.stage.screen(cx,cy);
+      return [x,y];
+    }""")
+    p.mouse.click(*xy)
+    assert p.evaluate("HV.ui.targets().map(e=>e.id)") == ['pot']
+    assert p.evaluate("BOT.cast('pot',['gran','gran'])")
+    p.wait_for_function("""()=>{
+      const e=HV.world.get('pot');
+      return e.size-e.size0===2 && Math.abs(e._k-HV.stage.scaleOf(e))<.0001 && e._sq<.0001;
+    }""")
+    for press in (p.mouse.click, p.touchscreen.tap):
+        p.evaluate("()=>{HV.ui.closeCard();HV.ui.clearSpell()}")
+        press(928, 355)
+        assert p.evaluate("HV.ui.targets().map(e=>e.id)") == ['jarfrog']
+    assert p.evaluate("""()=>{
+      const O=HV.objects,e=HV.world.get('pot'),{k,seed,o}=O.info(e);
+      const actual=O.mask(e,true),expected=ObjectArt.body(k,seed,o);
+      return actual.w===expected.w && actual.h===expected.h &&
+        actual.alpha.every((v,i)=>v===expected.alpha[i]);
+    }""")
+    assert p.evaluate("localStorage.getItem(HV.SAVE_KEY)===null")
+    p.context.close()
+    print('通常時の選択面を作成後に札から詠唱、クリック・タップと拡大後の輪郭を確認')
+
+
 if __name__ == '__main__':
     parser = ArgumentParser()
     parser.add_argument('--before', type=Path)
     parser.add_argument('--shots', type=Path)
     args = parser.parse_args()
     with sync_playwright() as pw, pw.chromium.launch(channel='msedge') as browser:
+        if not args.before:
+            cast_from_panel(browser)
         for touch in (False, True):
             check(browser, args, touch)
         print(browser.version, '修正前の現象を再現' if args.before else 'OK')
