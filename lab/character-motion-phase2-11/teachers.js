@@ -285,10 +285,12 @@
   });
  }
  // 教師の靴は編み上げの乗馬靴と厚底の通学靴。靴の上端から踵まで170。
- function footwear(c,o,b){
+ function footwear(c,o,b,pin){
   const q=o.lod;
   pair(c,s=>{
-   at(c,b?77:69,834,[b?.94:1.16,1],0,()=>{
+   const kick=b?0:o.float*(.53+.31*s*sin(o.beat*3));
+   at(c,b?77:69+37*kick,834-57*kick,[b?.94:1.16,1],-.36*kick,()=>{
+    pin(s===-1?'footL':'footR',0,170,!o.air);
     const suede=lg(c,-41,0,59,20,...(b?['#2f2136','#704148','#583541','#37253a','#2a2036']:['#331e24','#874528','#713b2c','#442627','#361c25']));
     p(c,'M-29-41L30-38L23 56Q32 66 27 83L46 112Q65 117 67 145L63 161L-28 161L-35 124Q-32 97-30 85L-35 69L-29 44Z',suede,ink,2.4);
     p(c,'M-30 41L16 54L-10 60L17 70L-25 75L-20 82L14 88L-25 111Q-37 106-29 84L-33 68Z','#27182c77');
@@ -317,15 +319,19 @@
    });
   });
  }
- function legs(c,o,b){
+ function legs(c,o,b,pin){
   const q=o.lod;
   p(c,'M-62 453H63L100 626H-101Z','#251927');
-  pair(c,()=>{
+  pair(c,s=>{
+   if(!b&&o.float){
+    const kick=o.float*(.53+.31*s*sin(o.beat*3));
+    c.translate(0,545);c.transform(1,0,.135*kick,1-.2*kick,0,0);c.translate(0,-545);
+   }
    p(c,'M0 586L34 818Q66 830 104 817L101 814Q119 775 114 739L118 708L102 545L0 512Z',
     lg(c,29,690,115,710,'#281f30','#423246','#473445','#2c2133'),ink,2.4);
    if(q)p(c,'M18 665L83 712L63 741L54 834L39 781L45 728L33 755Z M117 711L85 692L96 715L85 728L115 712Z','#22162a8a');
   });
-  footwear(c,o,b);
+  footwear(c,o,b,pin);
  }
  function band(c,o,b){
   const q=o.lod,w=b?78:135;
@@ -633,6 +639,12 @@
      358-38*cast-99*think-59*joy+8*fun-36*wow+4*breath-62*explain+25*listen-28*serious-
         26*wonder+29*worry+24*water+47*doze-27*fire-14*flower,
      465-102*cast-91*think-44*joy-11*wow-49*explain-25*wonder-16*fire+12*listen-15*serious];
+  // パンを胸元へ寄せたまま、反対の手を伸ばして釣り合いを取る。
+  if(!b&&float){
+   const reach=float*(.91+.09*sin(o.beat*3));
+   right[0]=mix(right[0],318,reach);right[1]=mix(right[1],223,reach);
+   right[3]=mix(right[3],305,reach);right[4]=mix(right[4],344,reach);
+  }
   const wrist=-.06+.13*X,contact=o.gear&&!b?wave(o.t,.80,1.005,1.175,1.39)*X:0;
   if(contact){
    // パン表面の切れ目と口を、眼鏡の下の局所座標で一致させる。
@@ -645,8 +657,7 @@
    p(c,'M-116 530H115L166 874Q93 862 54 851Q-45 828-151 869Z',lg(c,0,622,0,873,'#172128','#14222e','#28423b'),ink,2.5);
    line(c,'M-143 856Q-22 820 86 851','#957048',2.35);
   }
-  legs(c,o,b);
-  pin('footL',b?-77:-69,1004,!o.air);pin('footR',b?77:69,1004,!o.air);
+  legs(c,o,b,pin);
   at(c,0,437,1,o.lean,()=>{
    c.translate(0,-437+o.lift);
    for(const [,ex,sx,,ey] of [left,right])sleeve(c,o,b,sx,289,ex,ey,false);

@@ -225,7 +225,11 @@
   // 獅子は石のままでも起きられる。彫刻と生身で同じ面の流れを残す。
   A.add('lion',{width:614,height:325,sizes:{awake:[618,335],living:[618,335]},variants:{awake:'石のまま目覚める',living:'石が解けた姿'},draw(c,o,pin){
     const {p,l,e,g,r,at,pair,fine,detail,gold,eye,star}=workshop(c,o);
-    const stone=o.state!=='living',sleep=o.state==='base';
+    const stone=o.state!=='living',sleep=o.state==='base' || o.acting?.sleeping;
+    // 石のまま目覚めた姿は据えたまま。生身になると爪を繰り、尾の房が遅れて返る。
+    const {t=0,talk=0,hit=0}=stone || sleep?{}:o.acting || {};
+    const reach=A.pulse(t%4.85,.43,1.17,2.44)+.21*talk;
+    const swish=A.pulse(t%4.85,.89,1.62,3.38)+.26*hit;
     const light=stone?'#fff6e6':'#fff4c1',lo=stone?'#6f6987':'#90412b',mid=stone?'#aca9c0':'#f1aa50';
     const edge=stone?'#534660':'#6c2a23',notch=stone?'#4b445f80':'#80262975';
     const hide=(x,y,k)=>r(x,y,k,light,mid,lo,mid);
@@ -240,10 +244,13 @@
       });
     }
     // 長い尾と房
+    c.save();A.joint(c,218,-52,.18*swish);
     const tail='M211-50C290-31 315-171 269-196Q244-208 228-187';
     l(tail,line,28);l(tail,g(246,-182,277,-47,mid,light,mid,lo),21);l('M252-65Q291-88 291-126',light,3);
+    A.joint(c,235,-191,.61*swish);
     p('M245-203C206-232 212-198 174-202Q182-189 197-189L190-180C214-174 238-170 245-203Z',mane(209,-198,38),line,3.3);
     l('M199-192Q215-191 222-199',shine,2);
+    c.restore();
     // 体幹、奥の脚、手前の折り畳んだ後脚
     p('M-99-64C-107-236 39-157 121-174C193-190 248-158 252-76L239-24Q210-9 183-13L-103-14Z',hide(111,-183,218),line,4);
     p('M-6-144Q11-89 160-69L151-19-40-16Z',notch);
@@ -263,12 +270,16 @@
         if(detail)l('M-70-25L-67-28M-55-25L-52-29M-36-24L-34-26',light,3);
       });
     }
-    paw(-216,-9,.98);paw(-3,-2,1);
+    c.save();A.joint(c,-157,-74,.065*reach,1+.2*reach,1);
+    paw(-216,-9,.98);c.restore();
+    c.save();A.joint(c,50,-65,.085*reach,1+.14*reach,1);
+    paw(-3,-2,1);
     p('M8-92Q29-140 54-124Q83-106 73-54Q63-39 43-30L52-51Q40-30 10-32Z',r(47,-93,74,light,mid,stone?'#bdb5d014':'#ffd78015'));
     l('M68-100Q80-78 77-57M66-68Q65-47 43-33M20-56Q39-56 40-72',lo,2);
     chip(50,-78,.7,.6);
+    c.restore();
     // たてがみは縞を放射せず、下方へ流れる房を彫る
-    const cy=sleep?-171:-181;
+    const cy=sleep?-171:-181-10*reach;
     at(-116,cy,1,sleep?-.048:.018,()=>{
       p('M-134 23Q-168-99-48-134C75-183 163-97 145 8L150 74 97 101Q77 135-9 138L-102 118-144 67Z',mane(-68,-124,276),line,3.6);
       function lock(x,y,z,a){
@@ -288,7 +299,7 @@
         p('M73-66C74-94 107-94 107-74Q103-57 85-51Z',mane(122,-40,57),edge,2);
         lock(92,29,.81,.07);
       });
-      lock(-4,83,.69,.43);
+      lock(-4,83,.69,.43+.18*reach);
       // 鼻梁、目、眉の彫り。寝顔では両まぶたを落とす
       p('M0-94C-75-105-89-39-83-7L-99 14-86 13Q-87 39-42 56Q-31 90 0 92Q36 91 48 57Q88 44 88 11L98 13 84-11Q91-96 0-94Z',hide(-31,-69,173),line,3.4);
       p('M-82-22Q-49-73-12-26L0-12 8-29Q44-73 82-22Q64-6 41 6L0 0-48 9Z',notch);

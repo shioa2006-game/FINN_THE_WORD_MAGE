@@ -15,7 +15,31 @@
   e(c,x,y,r,r,q?rg(c,x-2,y-4,0,r*1.39,'#fff2b1','#ffbf5d','#ce7634','#ffce77'):'#f6ba60','#51252a',1.45);
   if(q===2){e(c,x-1.4,y-r*.51,r*.54,r*.23,'#fff4c6',null,0,-.26);e(c,x+r*.5,y-r*.35,1.1,1.2,'#ffe4a0');}
  }
- function clasp(c,q){
+ // 挿絵でも舞台でも胸元に同じ留め具を置く。服のIDで生地と組にする。
+ function clasp(c,q,robe){
+  if(robe==='tabi'){
+   rr(c,-31,-12,62,24,5,lg(c,0,-11,0,12,'#ba7845','#693628','#8e512e'),ink,2.7);
+   rr(c,-14,-16,29,32,4,'#542629',gold(c,-14,-15,31,28),7);
+   p(c,'M-15 0H2',null,'#ffdb81',5);
+   stud(c,23,0,5,q);
+   return;
+  }
+  if(robe==='koke'){
+   p(c,'M-24 11Q-19-27 29-22Q30 22-13 17Z',lg(c,6,-22,13,19,'#faffaf','#a5cd54','#39744b'),ink,2.9);
+   p(c,'M-27 21L21-14M-2 3L-2-9M7-4L21-3',null,'#f5db8c',3.8);
+   stud(c,-16,11,7,q);
+   return;
+  }
+  if(robe==='seven'){
+   p(c,'M-32-24Q0-13 32-24L29 7Q23 22 0 32Q-23 22-29 7Z',gold(c,-20,-23,49,48),ink,2.6);
+   p(c,'M-26-17Q0-9 26-17L24 6Q18 18 0 26Q-18 18-24 6Z','#332154','#6e3950',1.5);
+   for(let j=-3;j<=3;j++){
+    const h=[20,10,15,8][Math.abs(j)];
+    p(c,'M'+(j*6-2.3)+' 9v-'+h+'l2.3-5 2.3 5v'+h+'Z','#ffe693');
+   }
+   P.star(c,0,16,5,'#fffede');
+   return;
+  }
   p(c,'M-31 19L-29-12Q-21-19-2-12L1-10Q15-20 28-13L32 18Q11 14 5 20Q1 24-5 21Q-13 14-31 19Z','#4a2630',ink,2.3);
   for(const s of [-1,1])at(c,0,0,[s,1],0,()=>{
    p(c,'M0-10Q11-20 27-15L30 14Q15 11 0 18Z',lg(c,0,0,29,0,'#b36c35','#ffdc83','#c17d38'),'#522b21',1.4);
@@ -23,6 +47,16 @@
    if(q)for(let j=-7;j<=6;j+=5)p(c,'M5 '+j+' q6 -4 13 -3',null,'#fff1b5',q===2?1.65:1.2);
   });
   p(c,'M0-9V17',null,'#603025',1.5);
+ }
+ // 肩口に一つずつ置く紋様。金糸を通す方向も札と合わせる。
+ function embroidery(c,k){
+  if(k==='tabi'){
+   p(c,'M-23-6L-13 4L-3-6L7 4L17-6L27 4',null,'#ffcb8a',4);
+  }else if(k==='koke'){
+   p(c,'M-25-8L-14 4L-3-8M-4-8L7 4L18-8M-15 4L-4 16L7 4',null,'#c1da9c',5.6);
+  }else if(k==='seven'){
+   P.star(c,-21,0,7,'#d0b1fa');P.star(c,0,-7,19,'#ffe5a0');P.star(c,22,-1,8,'#d0b1fa');
+  }
  }
  function shoe(c,o){
   const q=o.lod;
@@ -160,11 +194,33 @@
    if(o.lod)p(c,'M-34 100V106Q-14 108 13 105L15 69M-38 57L10 60L17 24Q19 16 22 15L-28 18L-34 28M31 18L30 98',null,'#fba56887',1.6);
   });
  }
+ // 長い外套の裾。旅装は重くまっすぐ、手編みは丸く、星の外套は燕尾に仕立てる。
+ const tails={
+  tabi:['M-96 405Q-132 541-162 695Q-110 736 0 704Q98 733 163 692Q130 605 96 406L2 299Z',
+        'M-160 690Q-95 725 0 698Q88 723 160 685',717],
+  koke:['M-96 405Q-132 541-162 674Q-169 705-138 699Q-126 728-99 709Q-86 730-53 712L0 707L53 712Q86 730 99 709Q126 728 138 699Q169 705 162 674Q132 541 96 405L2 299Z',
+        'M-157 670Q-165 704-135 692Q-122 724-98 701Q-80 722-53 704H53Q80 722 98 701Q122 724 135 692Q165 704 157 670',719],
+  seven:['M-96 405Q-132 541-175 659L-151 666L-117 731L-82 688L0 715L82 688L117 731L151 666L175 659Q132 541 96 405L2 299Z',
+         'M-168 654L-148 660L-115 719L-82 681L0 707L82 681L115 719L148 660L168 654',731]
+ };
  function lining(c,o){
-  const col=(robes[o.robe]||robes.seifuku)[4];
-  const long=o.robe!=='seifuku';
-  p(c,long?'M-145 405Q-132 541-162 695Q-110 736 0 704Q98 733 163 692Q130 605 148 406L2 299Z':'M-151 414Q-143 445-73 457L0 467Q120 463 148 414L68 329H-90Z',lg(c,-146,390,130,418,col,'#341421',col,'#321327',col),ink,2.4);
-  if(long)p(c,'M-160 690Q-95 725 0 698Q88 723 160 685',null,gold(c,-159,692,312,0),6);
+  const col=(robes[o.robe]||robes.seifuku)[4],tail=tails[o.robe];
+  // 膝をつくときは肩の下から垂らし、床に触れた分だけ裾を横へ広げる。
+  if(tail&&o.fall){
+   const floor=1004-o.dy-474-(425-474+o.lift)*Math.cos(o.lean);
+   const h=Math.min(1,(floor-3)/(tail[2]-425));
+   c.save();c.translate(0,425);c.rotate(-o.lean);
+   c.scale(1+.6*(1-h),h);c.translate(0,-425);
+  }
+  p(c,tail?tail[0]:'M-151 414Q-143 445-73 457L0 467Q120 463 148 414L68 329H-90Z',lg(c,-146,390,130,418,col,'#341421',col,'#321327',col),ink,2.4);
+  if(tail){
+   p(c,tail[1],null,gold(c,-159,692,312,0),6);
+   for(const s of [-1,1])at(c,0,0,[s,1],0,()=>{
+    p(c,'M98 429Q126 578 97 691L118 682L141 617Z','#200e254a');
+    at(c,129,650,.91,-.21,()=>embroidery(c,o.robe));
+   });
+   if(o.fall)c.restore();
+  }
  }
  function cape(c,o){
   const col=robes[o.robe]||robes.seifuku,q=o.lod;
@@ -182,9 +238,20 @@
      if(q===2)p(c,'M26-42Q49-48 58-34L90-22M102-4L119 34',null,'#dac5eb48',1.6);
     }
     c.restore();
+    if(o.robe==='tabi'){
+     p(c,'M11-10L39-39L92-20L42 2L28 19Z',lg(c,20,-31,48,6,'#be804b','#613025','#af7140'),line,2.8);
+     p(c,'M35 5L76-16',null,'#f2c67f',3);
+    }else if(o.robe==='koke'){
+     p(c,'M9-2L41-33Q70-23 97-17Q82 4 39 10L24 18Z',lg(c,12,4,83,-29,'#346248','#92a25b','#719448'),line,2.5);
+     p(c,'M37 1L81-16M44-18L53-6L68-17',null,'#ebf0b8',3.4);
+    }else if(o.robe==='seven'){
+     p(c,'M13 0L40-44L102-56L71-7L20 15Z',lg(c,26,-43,66,0,'#503280','#925bb3','#311a51'),line,2.5);
+     p(c,'M32-22L44-40L96-51',null,'#ffdf95',4.7);
+    }
     const rim='M14 16L51 94Q136 67 146 94';
     p(c,rim,null,'#24172c',11);p(c,rim,null,gold(c,21,15,132,90),7.7);
     if(q===2)p(c,'M19 24L52 90Q123 68 140 82',null,'#fff1a7bc',1.4);
+    if(o.robe!=='seifuku')at(c,79,58,1,-.18,()=>embroidery(c,o.robe));
    });
   }
   // 立ち襟は首を包み込む二枚。背後の影は顎を動かしても襟内に残す。
@@ -195,7 +262,7 @@
    p(c,'M5 297L12 270L28 265L16 272Z','#bd8669');
    if(q)p(c,'M28 267L26 275L7 298',null,'#fff3db',1.7);
   });
-  at(c,2,318,1,0,()=>clasp(c,q));c.restore();
+  at(c,2,318,1,0,()=>clasp(c,q,o.robe));c.restore();
  }
- Object.assign(U,{walkCycle,legs,torso,cape,lining,stud,gold});
+ Object.assign(U,{walkCycle,legs,torso,cape,lining,stud,gold,robes,clasp,embroidery});
 })(Uniform,HV.pen);

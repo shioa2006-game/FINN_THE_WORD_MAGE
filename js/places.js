@@ -7,12 +7,16 @@
   const at = p => HV.at(p), ph = (...p) => HV.ph(...p), F = k => !!HV.S.f[k], T = HV.thing;
   const FREE = () => at('free'), eve = () => (HV.S.f.time || '');
   // いつも三人いっしょ。立つ場所だけ かえる
-  const party = (x, y, o) => { o = o || {}; const e = HV.S.eq || {}, G = HV.gear.EQ, out = [T('fin', 'fin', x, y, { staff: (G[e.staff] || {}).look, robe: (G[e.robe] || {}).look })]; if (at('ceremony')) { out.push(T('lotta', 'lotta', x - 128, y - 38, {})); out.push(T('nils', 'nils', x - 250, y + 12, {})); } out.forEach(d => { if (o[d.id]) Object.assign(d, o[d.id]); if (at('depart') && F('ami') ) d.tags = 'vita ami'; if (F('ami')) d.trueFriend = 1; }); return out; };
+  const outfit = () => {
+    const e = HV.S.eq || {}, G = HV.gear.EQ;
+    return { staff: G[e.staff]?.look, robe: G[e.robe]?.look };
+  };
+  const party = (x, y, o) => { o = o || {}; const out = [T('fin', 'fin', x, y, outfit())]; if (at('ceremony')) { out.push(T('lotta', 'lotta', x - 128, y - 38, {})); out.push(T('nils', 'nils', x - 250, y + 12, {})); } out.forEach(d => { if (o[d.id]) Object.assign(d, o[d.id]); if (at('depart') && F('ami') ) d.tags = 'vita ami'; if (F('ami')) d.trueFriend = 1; }); return out; };
   const foe = (kind, id, x, y, grp, o) => F('g_' + grp) ? null : T(kind, id, x, y, Object.assign({ grp, flip: false }, o || {}));
   const shade = (kind, x, y, o) => HV.S.shade[kind] ? T(kind, kind, x, y, Object.assign({ tags: (HV.things[kind].tags || '').replace('nil', '').trim() }, o || {})) : T(kind, kind, x, y, o || {});
   // 絵地図上の札の中心 [x,y] と、絵を押せる範囲 [中心x,中心y,幅,高さ]。単位は 1000 × 520。
   HV.places = {
-    village: { map: [108, 432], landmark: [108, 350, 153, 103], open: () => ph('village') || FREE(), ents: () => [T('fin', 'fin', 400, 580, { staff: ph('village') ? 'none' : undefined, robe: ph('village') ? 'none' : undefined }), ...(FREE() ? party(400, 580).slice(1) : []),
+    village: { map: [108, 432], landmark: [108, 350, 153, 103], open: () => ph('village') || FREE(), ents: () => [T('fin', 'fin', 400, 580, ph('village') ? { staff: 'none', robe: 'none' } : outfit()), ...(FREE() ? party(400, 580).slice(1) : []),
       T('kite', 'kite', 1040, 470), T('fluff', 'fluff', 575, 480, { seed: 1 }), T('bubble', 'bubble', FREE() ? 693 : 250, FREE() ? 383 : 500), T('yorn', 'yorn', 850, 580, { mood: 'smile' }), T('tilda', 'tilda', 700, 565, { mood: 'happy' }), F('ruf0') ? T('barrels', 'barrels', 1330, 530, {}) : T('barrels', 'barrels', 770, 500, {}), T('basket', 'basket', 960, 600), T('cart', 'cart', F('ruf0') ? 1133 : 1300, 480), T('cow', 'cow', 1220, 610), T('cat', 'vcat', 1400, 610)] },
     court: { map: [455, 294], landmark: [455, 227, 146, 92], open: () => at('arrive'), time: () => ph('dusk') ? 'dusk' : ph('depart') && !F('vel') ? 'dusk' : ph('arrive') || at('drill') ? 'day' : 'day', ents: () => [...party(430, 580), T('fountain', 'fountain', 800, 500, { lost: at('depart') ? ['ak'] : [], lostText: '色のない しぶきだけが、音もなく まわっている。……ぬれた においが、しない。' }), T('flowerbed', 'bed1', at('ceremony') ? 575 : 330, at('ceremony') ? 536 : 470), T('flowerbed', 'bed2', 1010, 460), T('lion', 'lion', 1220, 500, { tags: 'tera som' }),
       T('stone', 'cst', ph('arrive') ? 905 : 640, 610), T('puddle', 'cpd', 1060, 610),

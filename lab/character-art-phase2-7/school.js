@@ -167,11 +167,13 @@
   }
  }
  // リヴ。耳の後ろから左右の胸へ編み下ろす。結び目の下には短いはね。
- function plait(c,q,s){
+ function plait(c,q,s,pose){
   const h=liv.hair;
-  at(c,81,26,1,-.115+.034*s,()=>{
+  // 視線が止まった後、おさげと毛先が少し遅れて往復する。
+  const drift=pose?s*(pose.beat*.37*Math.sin(8*pose.t)+.17*pose.sway)-.24*pose.air:0;
+  at(c,81,26,1,-.115+.034*s+drift,()=>{
    p(c,'M-15-13Q0-23 18-7C26 10-7 96-5 110Q-14 117-22 107L-19 31Z',h[1],h[0],2.1);
-   at(c,-13,108,1,.15,()=>{
+   at(c,-13,108,1,.15+.45*drift,()=>{
     silk(c,liv,'M-8 0Q-8 15-22 25Q-14 24-11 20Q-18 35-32 40Q-11 43 0 33L-2 39Q18 25 7 0Z',0,16,28,q);
     p(c,'M-7 15L-5 18L2 10Q-6 33-21 35L-14 29Z',h[4]+'70');
    });
@@ -194,7 +196,7 @@
   const q=o.lod,d=liv,h=d.hair;
   const back='M-90-22Q-94-73-52-106Q0-143 50-110Q100-72 91-14Q82 8 99 33Q83 50 62 49Q60 58 26 51L-38 56Q-73 57-97 34Q-83 1-90-22Z';
   silk(c,d,back,-38,-43,104,q,true);
-  pair(c,s=>plait(c,q,s));
+  pair(c,s=>plait(c,q,s,o.pose43));
   const cap='M-72 15C-92-4-98-47-81-81Q-92-78-92-85Q-86-82-78-91C-47-134 6-142 28-129C82-121 112-69 87-1Q84 8 73 17L61-34Q53-31 44-31L39-52L35-31L8-30Q4-37 4-43L-3-30L-36-30L-37-44L-44-31Q-54-32-61-35Z';
   face(c,d,cap,q,pin);
   silk(c,d,cap,-32,-104,107,q);
@@ -290,14 +292,45 @@
    ring(c,0,0,4);
   });
  }
+ // 肩、肘、手を順に回す。制服の袖の長さとカフスの向きは原画と共有。
+ function gesture(a,pose,d){
+  const {t,beat,air,sway,settle}=pose,side=a.s;
+  let shoulder=-.59*air+.1*side*sway-.15*settle, elbow=-.31*air,roll=0;
+  if(d===liv&&side<0){
+   shoulder-=.12*beat;elbow+=2.37*beat;roll=2.21*beat;
+  }else if(d===ake&&side>0){
+   shoulder-=.45*beat;elbow+=3.01*beat;roll=2.41*beat;
+  }else if(d===signe&&side<0){
+   shoulder-=.93*beat;elbow-=1.61*beat;roll=(-2.71+.47*Math.sin(13*t))*beat;
+   if(beat>.43)a.hand='open';
+  }
+  const dx=a.x-a.ex,dy=a.y-a.ey,x=a.ex-a.sx,y=a.ey-a.sy;
+  a.ex=a.sx+x*Math.cos(shoulder)-y*Math.sin(shoulder);
+  a.ey=a.sy+y*Math.cos(shoulder)+x*Math.sin(shoulder);
+  const lower=shoulder+elbow;
+  a.x=a.ex+dx*Math.cos(lower)-dy*Math.sin(lower);
+  a.y=a.ey+dy*Math.cos(lower)+dx*Math.sin(lower);
+  a.roll+=roll-.81*air+.08*side*sway;
+  a.front=a.front||a.y<480;
+ }
  function student(c,o,pin,d,head,eye,sx,sy,oy,tilt){
   const girl=d!==ake, u=U.frame(girl?1:0,{still:true,lod:o.lod,
    gear:{staff:'none',hammer:false,bag:false,book:'none',hat:false}});
-  const arms=U.arms(u),up=fn=>at(c,0,oy,[sx,sy],0,fn);
+  const pose=o.pose43;
+  const {beat=0,air=0,settle=0,sway=0,t=0}=pose||{};
+  const arms=U.arms(u),up=fn=>at(c,0,oy+12*settle,[sx,sy],0,fn);
+  if(air){
+   u.dy=0;
+   u.strides=[-1,1].map(s=>{
+    const lift=.55*air+.32*s*sway,offset=48*lift+12*air;
+    return {ax:(girl?81:65)+offset,ay:850-64*lift,lift,offset,pitch:-.19*air+.18*s*sway};
+   });
+  }
   for(const a of arms){
    if(d===signe){a.x+=a.s<0?7:1;a.y-=7;a.roll=a.s<0?-.05:.085;}
    if(d===liv){a.x+=a.s>0?10:4;a.roll=-.27;}
    if(d===ake){a.x-=8;a.ex+=6;a.y+=7;a.roll=.08;}
+   if(pose)gesture(a,pose,d);
   }
   // 頭の後ろから制服の襟まで続く髪の影。
   if(d===signe)at(c,0,eye,1,tilt,()=>p(c,'M-64 40H66L50 117Q8 93-57 116Z',lg(c,-50,77,58,77,'#8d3152','#511f36','#8d3152'),d.hair[0],1.6));
@@ -308,9 +341,9 @@
    U.torso(c,u);
    U.armLayer(c,u,arms,1,()=>{});
    at(c,0,d===signe?15:0,[1,d===signe?.95:1],0,()=>U.cape(c,u));
-   U.armLayer(c,u,arms,2,()=>{});
+   if(d!==ake||!beat)U.armLayer(c,u,arms,2,()=>{});
    for(const a of arms){
-    pin(a.s<0?'grip':'hand',a.s*a.x*sx,a.y*sy+oy);pin(a.s<0?'elbow':'elbow2',a.s*a.ex*sx,a.ey*sy+oy);
+    pin(a.s<0?'grip':'hand',a.s*a.x*sx,a.y*sy+oy+12*settle);pin(a.s<0?'elbow':'elbow2',a.s*a.ex*sx,a.ey*sy+oy+12*settle);
    }
    if(d===ake&&o.gear)at(c,51,478,1,-.11,()=>{
     p(c,'M-19-14H-9V7H3V-13H12V9Q39 45 21 64Q0 73-26 64Q-42 44-19 6Z',lg(c,-30,6,27,57,'#885175','#59293d','#8f5462','#422039'),navy,2.55);
@@ -319,7 +352,14 @@
     p(c,'M3 17Q-6 30 11 29C6 40-8 37-10 28Q-11 17 3 17Z',gold(c,-7,17,19,16),goldEdge,1.5);
    });
   });
-  at(c,0,eye,1,tilt,()=>head(c,o,(k,x,y)=>pin(k,x,y+eye)));
+  const turn=beat*(d===liv?-.132:d===ake?.126:-.087)-.061*sway;
+  const shift=beat*(d===liv?-16:d===ake?15:-5);
+  const nod=beat*(d===ake?10+4*Math.sin(t*5):4*Math.cos(t*8))+12*settle;
+  at(c,shift,eye+nod,1,tilt+turn,()=>{
+   head(c,o,(k,x,y)=>pin(k,x+shift,y+eye+nod));
+   o.paintFace?.();
+  });
+  if(d===ake&&beat)up(()=>U.armLayer(c,u,arms,2,()=>{}));
  }
  F.add('pupilA',{scale:.985,eye:211,face:145,width:364,top:75,draw:(c,o,pin)=>student(c,o,pin,liv,livHead,211,.93,.97,19,-.055)});
  F.add('pupilB',{scale:1.01,eye:178,face:139,width:332,top:20,draw:(c,o,pin)=>student(c,o,pin,ake,akeHead,178,1.035,1.02,-10,.057)});

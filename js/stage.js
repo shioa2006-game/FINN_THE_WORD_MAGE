@@ -108,7 +108,7 @@
     // 谷の湯気・水草・橋の花は川と橋の輪郭に沿って描く。
     const gorge=(e.kind==='river'||e.kind==='bridge') && window.ObjectArt?.vivid?.gorge;
     const s=view ? view.r.rest : gorge && (e.s.flower||e.s.fire) ? {...e.s,flower:0,fire:0} : e.s;
-    g.save(); g.translate(O.pos(e).x + (e._dx || 0), O.pos(e).y - (e._h || 0) + (e._dy || 0)); if (e._sh > 0) g.translate(sin(t * 70) * e._sh, 0); if (e._r) { g.translate(0, -b[1] * k * .5); g.rotate(e._r); g.translate(0, b[1] * k * .5); } const sq = e._sq || 0; g.scale(k * (1 + sq * .5) * (e.flip ? -1 : 1), k * (1 - sq)); if (s.soft) g.scale(1 + sin(t * 7) * .05, 1 - sin(t * 7) * .05); if (e.alpha !== undefined) g.globalAlpha = e.alpha;
+    g.save(); g.translate(O.pos(e).x + (e._dx || 0), O.pos(e).y - (e._h || 0) + (e._dy || 0)); if (e._sh > 0) g.translate(sin(t * 70) * e._sh, 0); if (e._r) { g.translate(0, -b[1] * k * .5); g.rotate(e._r); g.translate(0, b[1] * k * .5); } const sq = e._sq || 0; g.scale(k * (1 + sq * .5) * (e.flip ? -1 : 1), k * (1 - sq)); if (s.soft && !e.down) g.scale(1 + sin(t * 7) * .05, 1 - sin(t * 7) * .05); if (e.alpha !== undefined) g.globalAlpha = e.alpha;
     e._inverse=g.getTransform().inverse().multiply(G.matrix);
     // 光源は炎や灯芯の座標で受け取り、周囲の照明に一度だけ合成する。
     if(view&&(e.s.fire||e.s.light)){
@@ -139,14 +139,14 @@
     if (s.shock) { for (let i = 0; i < 3; i++) if (HV.hash(Math.floor(t * 14) + i * 9) > .4) { const x = (HV.hash(Math.floor(t * 14) + i) - .5) * w, y = -HV.hash(Math.floor(t * 14) + i * 3) * h; p(g, `M${x | 0} ${y | 0}l9-14l3 10l10-13`, null, '#ffe24a', 4); } }
     g.restore();
     if (s.wet && !s.ice && !e.d.water && !/\bak\b/.test(e.d.tags || '') && ((t * 60 | 0) % 26) === 0 && Math.random() < .5) HV.fx.add('drop', G.box(e).x + (Math.random() - .5) * b[0] * k, G.box(e).y - Math.random() * b[1] * k * .6, { r: 5, col: '#8ad0f4', life: .6 });
-    if (s.sleep && ((t * 60 | 0) % 70) === (e.x | 0) % 70) HV.fx.add('zzz', G.box(e).x + b[0] * k * .3, G.box(e).y - b[1] * k, { vy: -34, life: 1.8, col: '#f0f2ff' });
+    if (s.sleep && !e.down && ((t * 60 | 0) % 70) === (e.x | 0) % 70) HV.fx.add('zzz', G.box(e).x + b[0] * k * .3, G.box(e).y - b[1] * k, { vy: -34, life: 1.8, col: '#f0f2ff' });
     if (s.fire && Math.random() < .12) HV.fx.add('ember', G.box(e).x + (Math.random() - .5) * b[0] * k * .7, G.box(e).y - b[1] * k * .6, { r: 5, vy: -80, col: '#ff9a4a', life: .9 });
   }
   function ease(e, dt) {
     const response = 1 - Math.exp(-dt*28);
     e._cast = (e._cast || 0) + ((e.cast || 0) - (e._cast || 0))*response;
     e._act = (e._act || 0) + ((e.act || 0) - (e._act || 0))*response;
-    const s = e.s, up = s.up && !e.d.flyer ? (s.up > 1 ? 150 : 74) + (e.kind==='hedge'?76:e.size > 2 ? -20 : 0) + (e.lift || 0) : e.d.flyer && !s.heavy && !e.down ? 56 : e.hang || 0, w = up && !e.hang ? sin(G.t * 1.7 + (e.x || 0) * .01) * 9 : 0, kk = 1 - Math.exp(-dt * 7); if (e._h === undefined) e._h = up; if (!Number.isFinite(e._k)) e._k = G.scaleOf(e); e._h += (up + w - e._h) * (up ? kk * .7 : Math.min(1, kk * 2.6)); e._k += (G.scaleOf(e) - e._k) * kk * 1.4; e._r = up && !e.d.flyer ? sin(G.t * 1.2 + e.x) * .07 : e.tilt !== undefined && !(up && !e.tilt) ? (e._r || 0) + (e.tilt - (e._r || 0)) * .3 : (e._r || 0) * .85; if (e.tilt && up) e._r = e.tilt; if (e.down) { e._r = -1.35; } e._sq = (e._sq || 0) * Math.pow(.0025, dt); if (s.heavy) e._sq = Math.max(e._sq, .09); e._sh = Math.max(0, (e._sh || 0) - dt * 26); if (e._tw) { const q = e._tw; q.a += dt * HV.speed; const u = clamp(q.a / q.d, 0, 1), m = HV.ease(u); e.x = HV.lerp(q.x0, q.x1, m); e.y = HV.lerp(q.y0, q.y1, m); e._dy = -sin(u * Math.PI) * (q.arc || 0); e._walk = q.walk ? 1 : 0; if (u >= 1) { e._tw = null; e._dy = 0; e._walk = 0; q.r(); } } }
+    const s = e.s, up = s.up && !e.down && !e.d.flyer ? (s.up > 1 ? 150 : 74) + (e.kind==='hedge'?76:e.size > 2 ? -20 : 0) + (e.lift || 0) : e.d.flyer && !s.heavy && !e.down ? 56 : e.hang || 0, w = up && !e.hang ? sin(G.t * 1.7 + (e.x || 0) * .01) * 9 : 0, kk = 1 - Math.exp(-dt * 7); if (e._h === undefined) e._h = up; if (!Number.isFinite(e._k)) e._k = G.scaleOf(e); e._h += (up + w - e._h) * (up ? kk * .7 : Math.min(1, kk * 2.6)); e._k += (G.scaleOf(e) - e._k) * kk * 1.4; e._r = up && !e.d.flyer ? sin(G.t * 1.2 + e.x) * .07 : e.tilt !== undefined && !(up && !e.tilt) ? (e._r || 0) + (e.tilt - (e._r || 0)) * .3 : (e._r || 0) * .85; if (e.tilt && up) e._r = e.tilt; if (e.down) e._r=0; e._sq = (e._sq || 0) * Math.pow(.0025, dt); if (s.heavy) e._sq = Math.max(e._sq, .09); e._sh = Math.max(0, (e._sh || 0) - dt * 26); if (e._tw) { const q = e._tw; q.a += dt * HV.speed; const u = clamp(q.a / q.d, 0, 1), m = HV.ease(u); e.x = HV.lerp(q.x0, q.x1, m); e.y = HV.lerp(q.y0, q.y1, m); e._dy = -sin(u * Math.PI) * (q.arc || 0); e._walk = q.walk ? 1 : 0; if (u >= 1) { e._tw = null; e._dy = 0; e._walk = 0; q.r(); } } }
   // 動かす（終わるまで待てる）
   G.move = (e, x, y, ms, arc, walk) => new Promise(r => { if (!e) return r(); e._tw = { x0: e.x, y0: e.y, x1: x, y1: y, a: 0, d: Math.max(.01, ms / 1000 * (HV.opts.fast ? .5 : 1)), arc, walk, r }; });
   G.poke = (e, sq, sh) => { e._sq = sq || 0; e._sh = sh || 0; };

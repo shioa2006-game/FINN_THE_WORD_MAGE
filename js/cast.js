@@ -14,6 +14,8 @@ HV.castArt = (() => {
   const {sin,cos,PI,abs,min,max} = Math;
   const {smooth,clamp} = Uniform;
   const memory = new WeakMap();
+  // 2.11 劇場の演目と件数は当時のまま。本編だけに駆け寄りを登録。
+  for (const id of ['yorn','axel']) Motion.actions[id]=[...Motion.actions[id],'walk'];
 
   // 状態の判定は既にゲーム側が行っている。同じ絵を使う二個体も同一視しない。
   function variant(id,e) {
@@ -50,17 +52,17 @@ HV.castArt = (() => {
   const direction = {
     fin: [[/なぜ|もしか|たぶん|考|だろう|……？/,'think'], [/どうし|平気|ごめん/,'worry'], [/やった|できた/,'joy']],
     lotta: [[/はは|あは|笑/,'laugh'], [/ハンマー|たた|まかせ/,'raise'], [/うれし|やった|すごい/,'joy']],
-    nils: [[/辞典|本に|書いて|読む|文字/,'page'], [/つまり|おそらく|法則|そうか/,'think'], [/ぼくの|この本/,'hug']],
+    nils: [[/さっきも言い|ひとつだけじゃ/,'tired'], [/ならべた順|ノン・アク|本なら/,'study'], [/辞典|本に|書いて|読む|文字/,'page'], [/つまり|おそらく|法則|そうか/,'think'], [/ぼくの|この本/,'hug']],
     yorn: [[/なんじゃった|思い出せ|ひらひら/,'lost'], [/行って|行っといで|元気で|気をつけ/,'farewell'], [/空|凧/,'point'], [/ほう|そうじゃ/,'nod']],
     tilda: [[/牛|ういて|浮い/,'point'], [/おにい|兄ちゃん/,'call'], [/やった|わあ/,'jump']],
     morten: [[/もぐ|むぐ|パンを食/,'eat'], [/よろしい|みごと|正解|そのとおり/,'admire'], [/見て|この石|黒板|目の前|そこ/,'point'], [/ことば|言葉|魔法|ウル語|文字/,'explain']],
-    odile: [[/数え|もう一度|おや|はて/,'recount'], [/一、|二百|ひとつ|六つ|六本/,'count'], [/行きなさい|帰りなさい|頼みます/,'farewell'], [/入学|みなさん|諸君|ようこそ/,'speech'], [/帽子|火が|あたたか/,'flame']],
-    brun: [[/はじめ|かまえ|構え|勝負/,'order'], [/よろし|よくや|合格/,'assess'], [/相手|あれ|木人/,'point']],
-    axel: [[/このぼく|当然|ふん|前髪/,'comb'], [/勝負|負け|君なんか/,'taunt'], [/ごめん|すまな/,'duel']],
-    mogo: [[/土|根っこ/,'soil'], [/芽|苗|この子/,'guard'], [/花が|よかった/,'joy']],
-    uncle: [[/鍛|ハンマー/,'strike'], [/まかせ|おれ/,'chest']],
-    borg: [[/ネコ|ミケ/,'bend'], [/ありがとう|いらっしゃ/,'bow'], [/道具|これを/,'point']],
-    hegel: [[/しー|静か|しずか|だめ|禁/,'warn'], [/大辞典|大切/,'hug']]
+    odile: [[/ようこそ|三人だ/,'spread'], [/この学院で|全員、中庭/,'survey'], [/新入生の数|教師全員/,'speech'], [/ぽた|……なぜか/,'tilt'], [/数え|もう一度|おや|はて/,'recount'], [/一、|二百|ひとつ|六つ|六本/,'count'], [/行きなさい|帰りなさい|頼みます/,'farewell'], [/入学|みなさん|諸君/,'speech'], [/帽子|火が|あたたか/,'flame']],
+    brun: [[/実技だ|身がまえ/,'ready'], [/おさらい/,'windup'], [/さあ、はじめ/,'strike'], [/いつからいた/,'tired'], [/はじめ|かまえ|構え|勝負/,'order'], [/よろし|よくや|合格/,'assess'], [/相手|あれ|木人|行き先/,'point']],
+    axel: [[/ぼくの……前髪/,'duel'], [/一対一|湿度/,'cross'], [/光栄|またいつでも/,'smug'], [/このぼく|当然|ふん|前髪/,'comb'], [/勝負|負け|君なんか/,'taunt'], [/ごめん|すまな/,'duel']],
+    mogo: [[/腰を/,'bend'], [/つやつや|三本ぴったり|にぎやかな夕方/,'relief'], [/……む？/,'tilt'], [/大カブさま/,'gaze'], [/土|根っこ/,'soil'], [/芽|苗|この子/,'guard'], [/花が|よかった/,'joy']],
+    uncle: [[/言える、言える/,'raise'], [/鍛|ハンマー/,'strike'], [/まかせ|おれ/,'chest']],
+    borg: [[/ローブ|おまけ/,'pocket'], [/ネコ|ミケ/,'bend'], [/ありがとう|いらっしゃ/,'bow'], [/道具|これを/,'point']],
+    hegel: [[/よい質問|あの本ですか/,'tilt'], [/しー|静か|しずか|だめ|禁/,'warn'], [/大辞典|大切/,'hug']]
   };
   function gesture(id,line,mood) {
     const a = direction[id]?.find(([re])=>re.test(line))?.[1];
@@ -71,10 +73,81 @@ HV.castArt = (() => {
     if (m === 'joy' && list.includes('laugh')) return 'laugh';
     return id === 'cow' ? 'moo' : 'talk';
   }
-  function cue(e,action,seconds=1.25) {
+  // 行の途中で早送りしても予約を残さない。背景の聞き手には短く、一度だけ反応させる。
+  function cue(e,action,seconds=1.25,mood,delay=0) {
+    if (!e || e.gone || e.down) return;
     const m = memory.get(e) || {};
-    m.cue = {action,seconds,start:HV.stage.t};
+    m.cue = {action,seconds,mood,start:HV.stage.t+delay};
     memory.set(e,m);
+  }
+  function line(speaker,words) {
+    const get=HV.world.get, text=words.replace(/\s/g,'');
+    const listen=(id,action,seconds,mood)=>cue(get(id),action,seconds,mood);
+    // 直前の聞き手が話し始めたら、反応の続きを打ち切って話者の仕草へ。
+    const m=memory.get(get(speaker));
+    if (m) m.cue=null;
+    if (speaker==='yorn' && text.includes('ひらひら')) {
+      listen('tilda','sky',1.9); listen('fin','look',1.7);
+    } else if (speaker==='fin' && text.includes('凧だよ')) {
+      listen('yorn','sky',1.25); listen('tilda','tiptoe',1.2);
+    } else if (speaker==='lotta' && text.includes('もえろ』？')) {
+      listen('morten','listen',1.55); listen('nils','study',2.6);
+    } else if (speaker==='nils' && text.includes('ならべた順')) {
+      listen('lotta','wow',1,'wow');
+    } else if (speaker==='fin' && text.includes('もどせるんだ')) {
+      listen('lotta','joy',1.4,'happy');
+    } else if (speaker==='nils' && text.includes('棚のおく')) {
+      listen('hegel','look',1.5);
+    } else if (speaker==='brun' && text.includes('実技だ')) {
+      listen('lotta','ready',1.55,'brave');
+    } else if (speaker==='odile' && text.includes('ようこそ')) {
+      listen('morten','serious',1.6);
+    } else if (speaker==='fin' && text.includes('ぼくが、魔法学院に')) {
+      listen('morten','listen',1.3);
+    } else if (!speaker && text.includes('三代ぶんの炎')) {
+      listen('uncle','ready',1.35); listen('lotta','wow',1.25,'wow');
+    }
+  }
+  // 戦闘開始と同時に構える。行動を入力したら詠唱・被弾を優先する。
+  function opening(ents) {
+    for (const e of ents) {
+      switch(e.kind) {
+        case 'fin': cue(e,'ready',1.25,'brave'); break;
+        case 'lotta': cue(e,'ready',1.48,'brave',.08); break;
+        case 'axel': cue(e,'comb',1.55,'smug'); break;
+        case 'yoroi': case 'shika': cue(e,'alert',1.25); break;
+      }
+    }
+  }
+  // 受け手の反応は、実際に起きた出来事から選ぶ。状態の付け外し・成否には触れない。
+  function react(e,event) {
+    if (!e || !has(e) || e.gone || e.down) return;
+    const id=key(e), m=memory.get(e)||{};
+    memory.set(e,m);
+    switch (event) {
+      case 'wet': case 'splash': case 'wetwake': case 'sizzle':
+      case 'scorch': case 'blaze': case 'zap': case 'bigzap':
+        m.hit=HV.stage.t;
+        if (id==='axel') cue(e,'panic',1.1,'worry');
+        else if (id==='hokori') cue(e,'shrink',.78);
+        else if (id==='odile') cue(e,'tilt',1.1,'calm');
+        else if (id==='lotta' && event==='scorch') cue(e,'laugh',.92,'laugh');
+        else if (heroes.has(id)) {
+          const zap=event==='zap'||event==='bigzap';
+          cue(e,zap || !Motion.actions[id]?.includes('wow') ? 'hit':'wow',zap?.48:.67,zap?'pain':'wow');
+        }
+        break;
+      case 'heal': case 'refresh': case 'wake': case 'unstone': case 'melt': case 'dry':
+        if (heroes.has(id)) cue(e,({fin:'joy',lotta:'joy',nils:'smile',mogo:'relief',morten:'admire'})[id]||'talk',.94,'smile');
+        break;
+      case 'shrink': if(id==='hokori') cue(e,'shrink',.76); break;
+      case 'pal': if (id==='cow') cue(e,'pal',1.2); break;
+    }
+  }
+  function result(fin,events) {
+    if(!events.length || fin?.down) return;
+    if(events.every(r=>HV.laws.EV[r.ev]?.bad)) cue(fin,'fail',.62,'worry',.02);
+    else if(events.some(r=>r.ev==='regain')) cue(fin,'joy',1.15,'happy',.25);
   }
   const attacks = {mokujin:'thrust', hokori:'ram', shimi:'eat', shika:'bolt', yoroi:'strike',
     lotta:'raise', nils:'cast', fin:'cast', brun:'strike', uncle:'strike', axel:'cast'};
@@ -85,7 +158,7 @@ HV.castArt = (() => {
     memory.set(e,m);
     // 同種の群れも個体ごとに呼吸とまばたきの位相をずらす。
     const n=m.seed??=(e.no || e.seed || [...(e.id || id)].reduce((q,ch)=>(q*7+ch.charCodeAt(0))%43,0));
-    const mood=e.temp && e.tempT>t ? e.temp : s.sleep ? 'sleepy' : e.down ? 'pain' :
+    let mood=e.down ? 'pain' : s.sleep ? 'sleepy' : e.temp && e.tempT>t ? e.temp :
       s.shock || frozen ? 'wow' : s.fire && id!=='odile' && heroes.has(id) ? 'pain' :
       e.talk && e.mood ? e.mood :
       s.up && heroes.has(id) ? id==='lotta' ? 'laugh' : id==='nils' ? 'worry' : 'wow' :
@@ -101,7 +174,11 @@ HV.castArt = (() => {
       m.gesture=gesture(id,text,mood);
       m.muttering=remark ? min(1.27,text.length*.071) : 0;
     }
-    const speaking=t-m.lineTime;
+    const speaking=t-(m.lineTime??-Infinity);
+    if (e.down && m.fell===undefined) m.fell=t;
+    if (!e.down) m.fell=undefined;
+    const fall=e.down ? smooth((t-m.fell)/(HV.opts?.calm?.16:.34)) : 0;
+    if (s.up && !m.air) m.rise=t;
     if (m.air && !s.up) m.land=t;
     if (e.act && !m.act) m.attack=t;
     if (e._sh>0 && e._sh>(m.sh || 0)) m.hit=t;
@@ -109,36 +186,74 @@ HV.castArt = (() => {
     if (!e.cast && m.cast) m.release=t;
     m.air=!!s.up; m.act=e.act; m.cast=e.cast; m.sh=e._sh || 0;
     m.speaking=!!e.talk; m.calm=calm;
-    const clock=frozen ? 0 : t+n*.493;
-    const talking = !s.sleep && !frozen && (e.talk || speaking<m.muttering) && (m.gesture!=='lost' || speaking<1.1);
+    const clock=frozen || e.down ? 0 : t+n*.493;
+    const talking = !e.down && !s.sleep && !frozen && (e.talk || speaking<m.muttering) && (m.gesture!=='lost' || speaking<1.1);
     const talk = talking ? (.16+.82*abs(sin(speaking*17)))*(.78+.22*sin(speaking*11)) : 0;
-    const state = s.sleep || e.down ? 'sleep' : s.wet ? 'wet' : s.fire ? 'fire' :
+    const state = e.down ? 'none' : s.sleep ? 'sleep' : s.wet ? 'wet' : s.fire ? 'fire' :
       s.flower ? 'flower' : s.light ? 'light' : s.up ? 'float' : 'none';
     let action='idle', a=clock%6;
     const set=(name,u)=>{ if(Motion.actions[id]?.includes(name)){action=name;a=6*clamp(u);} };
     const attack=clamp((t-m.attack)/.48) || 0;
+    const landing=t-m.land;
+    const air=e.down||frozen ? 0 : s.up ? smooth((t-m.rise)/.24) : landing<.18 ? 1-smooth(landing/.18) : 0;
+    const land=!e.down && !frozen && !s.up && landing<.46 ? Uniform.wave(landing,.05,.16,.18,.46) : 0;
+    const progress=e._tw ? clamp(e._tw.a/e._tw.d) : 0;
+    const move=e._walk && e._tw;
+    const study=u=>{
+      // 本が開ききった区間で読む。閉じ始めも見開きのまま受け渡す。
+      if (u<.31) set('open',u/.31);
+      else if (u<.71) set('read',.4+.62*(u-.31));
+      else set('close',(u-.71)/.29);
+    };
+    const perform=(key,u)=>key==='study' ? study(u) : set(key,u);
+    const beat=m.cue, age=t-beat?.start;
+    // シカの治療前は、地の文を読み終えるまで膝をついたまま待つ。
+    if (beat && ((age>=beat.seconds && beat.action!=='kneel') || e.cast || e.act || e.down || frozen || s.sleep)) m.cue=null;
     const chest=HV.world?.place==='court' && !HV.world.fighting && HV.world.get('trunk');
     const reach=chest && id==='nils' && e._tw?.x1===850 ? clamp(e._tw.a/e._tw.d) : 0;
     const pull=id==='nils' && chest && chest.s.up && (reach || e.x===850) ? (reach ? smooth((reach-.37)/.61) : 1) : 0;
     const lunge=HV.world?.fighting && e._tw?.arc===40 && e._tw.x1>e._tw.x0;
     if (lunge && m.dash!==e._tw) {m.dash=e._tw;m.lunge=t;}
     if (frozen || s.sleep || e.down) set('stop',.55);
-    else if (m.cue && t<m.cue.start+m.cue.seconds) set(m.cue.action,(t-m.cue.start)/m.cue.seconds);
-    else if (e.cast || t-m.release<.29) set('cast',e.cast ? .545*min(1,(e._cast || 0)*1.3) : .545+.455*smooth((t-m.release)/.29));
-    else if (attack>0 && attack<1) set(attacks[id],attack);
+    else if (e.cast) set('cast',.545*min(1,(e._cast || 0)*1.3));
+    else if (attack<1 && m.attack!==undefined) set(attacks[id],attack);
+    else if (e._walk) set(id==='shika'?'leave':id==='fin' && abs(move?.x1-move?.x0)>390 ? 'run' : 'walk',move?progress:(clock*.37)%1);
+    else if (id==='shimi' && e.id==='bug' && e._tw) set(e._tw.x1<0?'escape':'approach',progress);
+    else if (m.cue && age>=0) {
+      const u=age/beat.seconds;
+      perform(beat.action,beat.action==='kneel' ? min(.56,u) : beat.action==='fail' ? .5+.5*u : u);
+      if (beat.mood) mood=beat.mood;
+    }
+    else if (t-m.release<.29) set('cast',.545+.455*smooth((t-m.release)/.29));
+    else if (id==='hokori' && t-m.hit<.48) set('shrink',(t-m.hit)/.48);
     else if (t-m.hit<.43) set('hit',(t-m.hit)/.43);
     else if (t-m.lunge<.48) set(id==='lotta'?'raise':'hug',(t-m.lunge)/.48);
-    else if (e._walk) set(id==='fin' && abs(e._tw?.x1-e._tw?.x0)>390 ? 'run' : 'walk',(clock*.37)%1);
+    else if (id==='hokori' && s.up && t-m.rise<.64) set('drift',(t-m.rise)/.64);
     else if (calm) set(id==='mokujin'?'finish':'calm',min(.78,(t-m.end)*.72));
     else if (s.up && Motion.actions[id]?.includes('float')) set('float',.47+.13*sin(clock*3));
-    else if (t-m.land<.48) set('land',.37+.63*(t-m.land)/.48);
-    else if (speaking<2.25 || e.talk) set(m.gesture,min(.99,speaking/2.25));
+    else if (landing<.48 && Motion.actions[id]?.includes('land')) set('land',.23+.77*landing/.48);
+    else if (speaking<2.25 || e.talk) perform(m.gesture,min(1,speaking/2.25));
+    else if (id==='mokujin' && t-m.hit<1) set('sway',(t-m.hit-.43)/.57);
     else if (id==='mokujin' && e.intent?.k==='idle') set('bow',clock%4/4);
     else if (id==='mokujin' && e.intent?.k==='hit') set('windup',.42+.035*sin(clock*4));
-    else if (id==='shika' && e.s.hurt) set('limp',clock%6/6);
+    else if (id==='yoroi') {
+      const stance=e.t?.bind||e.t?.blind ? 'guard' : e.intent?.big ? 'raise' :
+        e.intent?.k==='charge' ? 'windup' : e.intent ? 'ready' : 'alert';
+      set(stance,.43+.04*sin(clock*3));
+    }
+    else if (id==='axel' && e.side==='e') {
+      const fin=HV.world.get('fin');
+      if (e.intent?.k==='idle') set('comb',clock%4/4);
+      else if (e.hp<e.max*.35) {set('ready',.5);mood='worry';}
+      else if (fin && fin.hp/fin.max < e.hp/e.max) {set('smug',.5);mood='smug';}
+      else set('chant',.4+.07*sin(clock*2));
+    }
+    else if (id==='shika' && e.intent?.k==='hit') set('threat',.42+.06*sin(clock*3));
     else if (e.m?.charge || e.intent?.k==='charge') set(id==='shika'?'charge':'windup',.43+.06*sin(t*4));
-    else if (id==='cow') set('chew',clock%6/6);
+    else if (id==='shika' && e.s.hurt) set('limp',clock%6/6);
+    else if (id==='cow') set(clock%18>14?'look':'chew',clock%18>14?(clock%18-14)/4:clock%7/7);
     else if (id==='shimi') set('search',clock%6/6);
+    else if (id==='hokori' && e.intent?.k==='idle') set('roll',clock%3/3);
     else if (id==='hokori') set('look',clock%6/6);
     else if (id==='morten' && e.tilt && !e.noBun) set('eat',clock%3/3);
     const face=id==='fin' || (id==='nils' && chest) || (id==='lotta' && HV.world?.fighting) ? 1 : 0;
@@ -152,11 +267,14 @@ HV.castArt = (() => {
       if (Object.hasOwn(Uniform.moods,native)) expression={from:native,to:native,weight:1};
     }
     return {action,t:a,clock,level:HV.opts?.calm?1:2,lod:HV.stage?.quality<1?1:2,
+      mirrored:!!e.flip,bodyScale:e._k||1,walk:move||null,speaking,land,fall,words:m.line?.[1]||'',
+      rising:id==='shika' && m.cue?.action==='calm',
+      travel:move && id==='shika' ? (move.x1-move.x0)*Atlas.data.shika.height/(height.shika*(e._k||1)) : 0,
       look:e.look ? e.look*(face?-1:1) : undefined, talk,mood,face,gear,
       expression, trunk:!!chest && id==='lotta', tether:pull, approach:reach,
       fluster:chest && id==='fin' && chest.s.up===2 && !e.cast ? .74 : 0,
       state,amount:state==='none'?0:1,raw:true,directed:true,shadow:false,altitude:0,
-      float:s.up?1:0, flame:!!s.fire, calm, attack:sin(attack*PI), hit:max(0,1-(t-m.hit)/.43)||0,
+      float:air, flame:!!s.fire, calm, phase:attack%1, attack:attack<1?sin(attack*PI):0, hit:max(0,1-(t-m.hit)/.43)||0,
       frozen, index:n};
   }
 
@@ -167,16 +285,15 @@ HV.castArt = (() => {
     inga:[35,21,17,43,17,0,'#ffc28e'], hanne:[36,22,15,39,24,0,'#ffdfb8'], lamper:[29,18,11,36,16,0,'#ffdbab']
   };
   function supporting(c,id,h,o) {
-    const [x,w,r,dy,lip,roll,skin]=expressions[id], d=Folio.data[id];
+    const [x,w,r,dy,lip,,skin]=expressions[id];
     const {e,p,at}=HV.pen, t=o.clock, blink=clamp(1-abs(t%3.49-1.67)*9);
     const f=FamilyAct.face({...o,manual:true,blink,look:o.look||0},o.mood,1);
-    const k=h/1000, nod=sin(t*2+o.index)*.004, happy=/happy|laugh|smile/.test(o.mood);
+    const nod=sin(t*2+o.index)*.004, happy=/happy|laugh|smile/.test(o.mood);
     const lean=(o.look||0)*(.012+.016*o.talk)+nod-.035*o.hit;
     c.save();
     c.transform(1,0,-lean,1+nod-o.talk*.008-.03*o.hit,0,0);
-    const points=Folio.actor(c,id,0,0,h,{lod:o.lod});
-    c.scale(k,k);
-    at(c,0,d.eye-1004,1,roll,()=>{
+    // 原画が頭を回した直後の局所座標で描く。表情だけが元の位置に残らないようにする。
+    const points=Folio.actor(c,id,0,0,h,{lod:o.lod,acting:o,paintFace:()=>{
       for (const s of [-1,1]) at(c,s*x,0,[s,1],0,()=>{
         if (f.eye<.44) {
           e(c,0,0,w+3,r+4,skin);
@@ -190,7 +307,7 @@ HV.castArt = (() => {
         e(c,0,0,lip+7,13,skin);
         FamilyAct.lips(c,f,lip,15);
       });
-    });
+    }});
     c.restore();
     return points;
   }
@@ -252,7 +369,6 @@ HV.castArt = (() => {
         case 'kaeru': if (y===-218) y-=2*wave+8*strike; break;
         case 'kabu': if (y<=-185 && y>=-194) angle+=.13*wave-.41*strike; break;
         case 'hino':
-          if (y===0 && (x===68 || x===-93)) y-=strike*(x>0?15:7);
           if (x===200 && y===-150) angle+=.12*wave-.23*a.charge;
           break;
         case 'mogu': if (x===-137 || x===65) angle+=.04*wave-.22*strike; break;
@@ -321,11 +437,13 @@ HV.castArt = (() => {
     const spring=['usagi','kaeru','kabu'].includes(id);
     c.save();
     if (!mounted) {
-      if (spring) c.translate(0,-h*.23*strike);
+      if (spring && o.phase>.13 && o.phase<.9) c.translate(0,-h*.26*sin(PI*(o.phase-.13)/.77));
       const crouch=charge*(id==='kage'?.2:id==='mogu'?.29:.08);
       c.transform(1-breath*.6+crouch*.17,0,strike*.14-.08*o.hit,1+breath-.08*strike-.04*o.hit-crouch,0,0);
     }
     const acting=still?null:{id,t,strike,rest,blink,sleeping,charge,talk:o.talk,restored:state==='calm',
+      phase:id==='kaeru' && state==='wet' && e._tw?.arc===90 ? clamp(e._tw.a/e._tw.d) : o.phase,
+      float:o.float,land:o.land,hit:o.hit,intent:e.intent?.k,
       sad:o.mood==='sad' || o.mood==='pain' || e.s?.hurt || o.mood==='daze', eating:e.act&&!rest};
     let points;
     // 図鑑の筆を借りるのは当該個体を描き終わるまで。
@@ -419,5 +537,5 @@ HV.castArt = (() => {
     if (!caught) HV.pen.e(c,end.x,end.y-3,4,5,null,'#62311e',2.3);
     c.restore();
   }
-  return {has,dim,draw,portrait,cue,links};
+  return {has,dim,draw,portrait,cue,links,line,opening,react,result};
 })();
