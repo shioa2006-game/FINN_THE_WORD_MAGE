@@ -1,0 +1,6 @@
+/* 案の一部だけを変えて ためす： node tools/try.cjs '{"名前":{"foes":{"libra":{"hp":260}}}}' 戦闘,戦闘 [育ち,…] [もとの案=V4] [回数=100]
+ * 例） node tools/try.cjs '{"そのまま":{},"体力260":{"foes":{"libra":{"hp":260}}},"かばう半分":{"tune":{"guard":0.5}}}' libra min,std */
+const { run } = require('../src/pool.cjs'), { level } = require('../src/level.cjs'), P = ['P1', 'P2-ig', 'P2-tor', 'P3-slam', 'P4-attack', 'P4-curious', 'P4-careful', 'P5', 'P6', 'P8-steady'];
+const V = JSON.parse(process.argv[2]), ids = process.argv[3].split(','), G = (process.argv[4] || 'std').split(','), from = process.argv[5] || 'V4', n = +process.argv[6] || 100, J = [];
+Object.keys(V).forEach(k => G.forEach(g => ids.forEach(id => P.forEach(p => J.push({ v: from === 'V0' && !Object.keys(V[k]).length ? 'V0' : JSON.stringify(Object.assign({ from: from === 'V0' ? 'base' : from, name: k }, V[k])), id, g, p, n, quick: 1 })))));
+run(J).then(R => { let i = 0; Object.keys(V).forEach(k => G.forEach(g => ids.forEach(id => { const o = {}; P.forEach(p => (o[p] = R[i++])); console.log(`${k}｜${g}｜${id}｜推定${level(p => o[p].minFin).toFixed(1)}｜` + P.map(p => `${p} ${Math.round(o[p].win * 100)}%${Math.round(o[p].turns)}T${Math.round(o[p].minFin * 100)}`).join('｜')); }))); });

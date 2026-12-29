@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>戦闘バランスの研究室 Phase 4.5-A</title>
+<link rel="stylesheet" href="view/style.css">
+</head>
+<body>
+<header>
+  <h1>戦闘バランスの研究室</h1>
+  <p>本編と同じ戦闘処理で、決めた遊びかたを最後まで戦わせた記録です。V0 が現行版、V1〜V4 は調整案で、本編にはまだ入っていません。勝率は<b>計算上の遊びかた</b>のもので、人の勝率ではありません。攻略と結末にふれます。</p>
+</header>
+<form id="filters" aria-label="条件">
+  <fieldset><legend>くらべる案</legend><span id="f-v" class="seg"></span></fieldset>
+  <fieldset><legend>育ち</legend><span id="f-g" class="seg"></span></fieldset>
+  <label>戦闘<select id="f-id"></select></label>
+  <label>遊びかた<select id="f-p"></select></label>
+</form>
+<main>
+  <section id="s-tiles"><h2 id="t-tiles"></h2><div id="tiles"></div></section>
+  <section><h2>難易度の流れ</h2><p class="sub">物語の順に、推定難易度（1＝安心、5＝育成と習熟が必要）を結んだもの。灰色の帯は、決められた目標です。</p>
+    <div class="legend" id="lg-curve"></div><div class="scroll"><div id="curve"></div></div><details><summary>表で見る</summary><div class="scroll" id="curve-t"></div></details></section>
+  <section><h2>遊びかた × 戦闘</h2><p class="sub">横が戦闘、縦が遊びかた。マスを選ぶと、下の「選んだ戦闘」が切りかわります。</p>
+    <div class="row"><span id="f-m" class="seg" role="group" aria-label="数字"></span><span id="f-mv" class="seg" role="group" aria-label="案"></span></div><div class="scroll" id="map"></div><p class="sub" id="map-note"></p></section>
+  <section><h2 id="t-battle"></h2><p class="sub" id="about"></p><div class="scroll" id="battle"></div></section>
+  <section><h2 id="t-hp"></h2><p class="sub">同じ条件でいちばん多い結果のうち、長さが中くらいの一戦です。育ちは「ふつうの寄り道」。巡をたどると、下の記録が動きます。</p><div class="legend" id="lg-hp"></div><div class="pair" id="hp"></div></section>
+  <section><h2>一巡ずつの記録</h2><p class="sub">予告 → フィン → 仲間 → 相手 → ときが進む、の順。</p><div class="pair" id="log"></div></section>
+  <section><h2 id="t-share"></h2><p class="sub">相手にあたえた痛みを、だれのものかに分けました。「連携」は、フィンの魔法で仲間の痛みがその巡だけでどれだけ増えたか。「防いだ」は、フィンの行動でその巡に受けるはずの痛みがどれだけ減ったか。</p><div class="legend" id="lg-share"></div><div id="share"></div></section>
+  <section><h2 id="t-lv"></h2><p class="sub">Lv と装備だけを変えたとき。言葉と道具は「ふつうの寄り道」のまま。V0 と V4 だけ計算しています。</p><div class="row"><span id="f-lp" class="seg" role="group" aria-label="遊びかた"></span></div><div class="pair" id="lv"></div></section>
+</main>
+<footer><p>この研究室は本編の記録に触れません。　資料：<a href="README.md">README</a>　<a href="RECOMMENDATION.md">推奨案</a>　<a href="RESULTS.md">結果</a>　<a href="CURRENT_ANALYSIS.md">現状分析</a>　<a href="ENCOUNTERS.md">全戦闘</a>　<a href="BALANCE_VARIANTS.md">案の比較</a>　<a href="STRATEGIES.md">遊びかた</a>　<a href="SIMULATION_DESIGN.md">計算のしくみ</a>　<a href="IMPLEMENTATION_GUIDE.md">実装手順</a>　<a href="VERIFICATION.md">検証</a></p></footer>
+<div id="tip" role="status" hidden></div>
+<script src="view/app.js"></script>
+</body>
+</html>

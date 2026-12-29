@@ -1,0 +1,19 @@
+{
+ "drill": {"foes":["mokujin","mokujin"],"env":["stone","puddle"],"solo":0,"scale":1,"noFlee":1,"noReward":0,"events":[]},
+ "kaeru": {"foes":["kaeru","kaeru","kaeru"],"env":["stone","bush"],"solo":0,"scale":1,"noFlee":0,"noReward":0,"events":[]},
+ "usagi": {"foes":["usagi"],"env":["stone","bush"],"solo":0,"scale":1,"noFlee":0,"noReward":0,"events":[]},
+ "library": {"foes":["hokori","shimi","hokori"],"env":["rlamp","bookpile","puddle"],"solo":0,"scale":1,"noFlee":1,"noReward":0,"events":["intro"]},
+ "kabu": {"foes":["kabu","kabu","kabu","kabu","kabu","kabu"],"env":["puddle","bush"],"solo":0,"scale":1,"noFlee":1,"noReward":0,"events":["intro"]},
+ "axel0": {"foes":["axel"],"env":["stone","puddle"],"solo":1,"scale":1,"noFlee":0,"noReward":0,"events":[]},
+ "usagi2": {"foes":["usagi","usagi"],"env":["rock","puddle"],"solo":0,"scale":1,"noFlee":0,"noReward":0,"events":[]},
+ "dake": {"foes":["dake","dake","usagi"],"env":["log","rock"],"solo":0,"scale":1,"noFlee":0,"noReward":0,"events":[]},
+ "hino": {"foes":["hino","mogu","hino"],"env":["rock","puddle","stone"],"solo":0,"scale":1,"noFlee":0,"noReward":0,"events":[]},
+ "shika": {"foes":["shika"],"env":["puddle","rock","stone"],"solo":0,"scale":1,"noFlee":0,"noReward":0,"events":["intro"]},
+ "yoroi": {"foes":["yoroi","shimi","shimi"],"env":["candle","stone","bookpile"],"solo":0,"scale":1,"noFlee":0,"noReward":0,"events":[]},
+ "libra": {"foes":["libra"],"env":["bookpile","stone","candle","puddle"],"solo":0,"scale":1,"noFlee":0,"noReward":1,"events":["intro","onTurn","after1"]},
+ "axel1": {"foes":["axel"],"env":["stone","puddle"],"solo":1,"scale":1.3,"noFlee":0,"noReward":0,"events":[]},
+ "axel2": {"foes":["axel"],"env":["stone","puddle"],"solo":1,"scale":1.6,"noFlee":0,"noReward":0,"events":[]},
+ "axel3": {"foes":["axel"],"env":["stone","puddle"],"solo":1,"scale":1.9,"noFlee":0,"noReward":0,"events":[]},
+ "axel4": {"foes":["axel"],"env":["stone","puddle"],"solo":1,"scale":2.2,"noFlee":0,"noReward":0,"events":[]},
+ "kage": {"foes":["kage"],"env":["rock","log","mushroom"],"solo":0,"scale":1,"noFlee":0,"noReward":0,"events":[]}
+}

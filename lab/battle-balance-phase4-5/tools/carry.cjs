@@ -1,0 +1,20 @@
+/* 探索画面で 相手に魔法を かけてから 戦闘に入ったとき（状態の引き継ぎ）を、通常の開始とは分けて たしかめる。
+ *   node tools/carry.cjs [案=V0] … 1) 本物の play.js → fight.js の引き継ぎと、速い台の引き継ぎが 同じか  2) 先制すると どれだけ楽になるか */
+const { open } = require('../src/native.cjs'), { loadGame } = require('../src/game.cjs'), R = require('../src/round.cjs'), digest = require('../src/digest.cjs'), rngOf = require('../src/rng.cjs'), policy = require('../src/random-policy.cjs'), S = require('../src/stages.cjs'), { run } = require('../src/pool.cjs'), fs = require('fs'), path = require('path');
+const vid = process.argv[2] || 'V0', V = vid === 'V0' ? null : require('../src/variants.cjs').get(vid), PL = { kaeru: 'hill', usagi: 'hill', usagi2: 'hill', dake: 'forest', hino: 'gorge', shika: 'gorge', yoroi: 'ruin1', kage: 'forest' }, PH = { kaeru: 'hill', usagi: 'hill', usagi2: 'forest', dake: 'forest', hino: 'gorge', shika: 'gorge', yoroi: 'ruin1', kage: 'free' };
+const FIRST = { イグ: ['ig'], アク: ['ak'], 'アク・ノン・イグ': ['ak', 'non', 'ig'], ソム: ['som'], 'ルフ': ['ruf'], 'ノン・グラン': ['non', 'gran'], トール: ['tor'], ルミ: ['lumi'], 'ノン・ルミ': ['non', 'lumi'] };
+const ATT = ['fire', 'wet', 'hurt', 'ice', 'shock', 'cold'], toks = (HV, fx) => HV.lang.read(fx).list;
+const mark = (HV, e, fx) => { toks(HV, fx).forEach(t => HV.laws.apply(e, t, {})); }, carryOf = e => ({ s: Object.assign({}, e.s), size: e.size - e.size0, dmg: Object.keys(e.s).some(k => ATT.includes(k) && e.s[k]) ? 4 : 0 });
+(async () => {
+  const HV2 = loadGame(V); let fights = 0, turns = 0, bad = 0; const carries = {};
+  for (const id of Object.keys(PL)) for (const name of Object.keys(FIRST)) {
+    const fx = FIRST[name], c = S.condition(HV2, id, 'std'), a = open({ variant: V, state: HV => { HV.S.exp = c.exp; HV.S.words = c.words.slice(); HV.S.eq = Object.assign({}, c.eq); HV.S.items = Object.assign({ pan: 0, drop: 0, kona: 0 }, c.items); HV.S.phase = PH[id]; Object.assign(HV.S.f, { crossed: 1, ruinlit: 1 }, c.ami ? { ami: 1 } : {}); } }), rng = rngOf(rngOf.hash('carry' + id + name)), pol = policy(rng, c.words), acts = [], seen = []; let k = 0;
+    const r = await a.fight(async HV => { HV.world.build(PL[id]); const E = HV.world.ents.filter(e => e.grp === id && HV.beasts[e.kind] && !e.gone); mark(HV, E[0], fx); carries[id + '/' + name] = E.map(carryOf); return HV.play.battle(id, 1); }, b => { seen.push(digest(b)); if (k++ > 40) { acts.push({ k: 'flee' }); return { k: 'flee' }; } const act = pol(a.HV, b, a.HV.S.items); acts.push(JSON.parse(JSON.stringify(act))); return act; });
+    const f = R.start(HV2, Object.assign({}, S.ENC[id], { S: c, carry: carries[id + '/' + name] })); let i = 0, res = null, why = ''; while (!res) { if (f.b.turn >= 80) { res = 'stuck'; break; } const fin = HV2.battle.get(f.b, 'fin'); if (fin.s.sleep || fin.s.ice) { res = R.round(f, { k: 'none' }); continue; } const d = digest(f.b); if (d !== seen[i]) { why = `${i + 1}手目\n 本物 ${seen[i]}\n 速い ${d}`; break; } res = R.round(f, acts[i++]); turns++; }
+    fights++; if (why || res !== r.res) { bad++; if (bad < 4) console.log('✗', id, name, r.res, res, why); }
+  }
+  console.log(`${bad ? '✗' : '✓'} 引き継ぎの突きあわせ ${vid}：${fights}戦・${turns}巡、ちがい ${bad}件`);
+  const P = ['P1', 'P4-attack', 'P5'], J = []; Object.keys(PL).forEach(id => [''].concat(Object.keys(FIRST)).forEach(name => P.forEach(p => J.push({ v: vid, id, g: 'std', p, n: 60, tag: name, spec: name ? { carry: carries[id + '/' + name] } : {}, quick: 1 })))); const out = (await run(J)).map(r => ({ id: r.id, first: r.tag || 'なし', p: r.p, win: r.win, turns: r.turns, minFin: r.minFin }));
+  Object.keys(PL).forEach(id => console.log(id.padEnd(7) + [''].concat(Object.keys(FIRST)).map(nm => (nm || 'なし') + ' ' + P.map(p => { const r = out.find(q => q.id === id && q.first === (nm || 'なし') && q.p === p); return `${Math.round(r.win * 100)}/${r.turns}/${Math.round(r.minFin * 100)}`; }).join(' ')).join(' | ')));
+  const file = path.join(__dirname, '../data/carry.json'), all = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {}; all[vid] = { parity: { fights, turns, bad }, rows: out }; fs.writeFileSync(file, JSON.stringify(all) + '\n'); process.exit(bad ? 1 : 0);
+})();

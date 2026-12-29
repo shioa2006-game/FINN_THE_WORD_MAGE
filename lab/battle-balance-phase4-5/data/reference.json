@@ -1,0 +1,208 @@
+{
+ "table": [
+  {
+   "id": "library",
+   "lv": 2,
+   "ref": {
+    "T": 4,
+    "hp": 27,
+    "max": 32
+   },
+   "got": {
+    "r": "win",
+    "rounds": 4,
+    "turnShown": 4,
+    "hp": 27,
+    "max": 32
+   },
+   "same": "同じ"
+  },
+  {
+   "id": "kabu",
+   "lv": 3,
+   "ref": {
+    "T": 7,
+    "hp": 26,
+    "max": 38
+   },
+   "got": {
+    "r": "win",
+    "rounds": 7,
+    "turnShown": 7,
+    "hp": 26,
+    "max": 38
+   },
+   "same": "同じ"
+  },
+  {
+   "id": "dake",
+   "lv": 4,
+   "ref": {
+    "T": 4,
+    "hp": 40,
+    "max": 44
+   },
+   "got": {
+    "r": "win",
+    "rounds": 4,
+    "turnShown": 4,
+    "hp": 40,
+    "max": 44
+   },
+   "same": "同じ"
+  },
+  {
+   "id": "hino",
+   "lv": 4,
+   "ref": {
+    "T": 4,
+    "hp": 30,
+    "max": 44
+   },
+   "got": {
+    "r": "win",
+    "rounds": 4,
+    "turnShown": 4,
+    "hp": 30,
+    "max": 44
+   },
+   "same": "同じ"
+  },
+  {
+   "id": "shika",
+   "lv": 5,
+   "ref": {
+    "T": 6,
+    "hp": 42,
+    "max": 50
+   },
+   "got": {
+    "r": "win",
+    "rounds": 5,
+    "turnShown": 6,
+    "hp": 42,
+    "max": 50
+   },
+   "same": "同じ"
+  },
+  {
+   "id": "yoroi",
+   "lv": 5,
+   "ref": {
+    "T": 6,
+    "hp": 45,
+    "max": 50
+   },
+   "got": {
+    "r": "win",
+    "rounds": 6,
+    "turnShown": 6,
+    "hp": 45,
+    "max": 50
+   },
+   "same": "同じ"
+  },
+  {
+   "id": "libra",
+   "lv": 5,
+   "ref": {
+    "T": 21,
+    "hp": 21,
+    "max": 50
+   },
+   "got": {
+    "r": "win",
+    "rounds": 20,
+    "turnShown": 21,
+    "hp": 21,
+    "max": 50
+   },
+   "same": "同じ"
+  },
+  {
+   "id": "kage",
+   "lv": 6,
+   "ref": {
+    "T": 10,
+    "hp": 39,
+    "max": 56
+   },
+   "got": {
+    "r": "win",
+    "rounds": 10,
+    "turnShown": 10,
+    "hp": 39,
+    "max": 56
+   },
+   "same": "同じ"
+  },
+  {
+   "id": "libra",
+   "lv": 4,
+   "ref": {
+    "T": 26
+   },
+   "got": {
+    "r": "win",
+    "rounds": 25,
+    "turnShown": 26,
+    "hp": 27,
+    "max": 44
+   },
+   "same": "同じ"
+  },
+  {
+   "id": "libra",
+   "lv": 6,
+   "ref": {
+    "T": 19
+   },
+   "got": {
+    "r": "win",
+    "rounds": 18,
+    "turnShown": 19,
+    "hp": 20,
+    "max": 56
+   },
+   "same": "同じ"
+  },
+  {
+   "id": "libra",
+   "lv": 7,
+   "ref": {
+    "T": 17
+   },
+   "got": {
+    "r": "win",
+    "rounds": 16,
+    "turnShown": 17,
+    "hp": 35,
+    "max": 62
+   },
+   "same": "同じ"
+  },
+  {
+   "id": "libra",
+   "lv": 3,
+   "ref": {
+    "T": "36以内は決着せず"
+   },
+   "got": {
+    "r": "決着せず",
+    "rounds": 36,
+    "hp": 26,
+    "max": 38
+   },
+   "same": "同じ"
+  }
+ ],
+ "notes": [
+  "巡数の差（1だけ多い表記）は、燃えつきなどで「ときが進んだあと」に決着したとき、本編の b.turn が すでに 1 進んでいるため。勝敗と のこり体力は 同じ。"
+ ],
+ "kage9": {
+  "ref": "120→87→64→41、7Tで勝利",
+  "got": "120→87→64→41→23→17→11→0",
+  "rounds": 7,
+  "r": "win"
+ }
+}

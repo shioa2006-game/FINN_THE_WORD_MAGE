@@ -1,0 +1,2 @@
+{ "name": "敵の強化型", "about": "相手の体力・攻撃・大技だけを強める。仲間と魔法の規則は現行のまま。",
+  "foes": { "dake": { "hp": 40, "atk": 7, "big": 1.6 }, "hino": { "hp": 44, "atk": 8, "fire": 11 }, "mogu": { "hp": 42, "atk": 10, "big": 1.6 }, "shika": { "hp": 126, "atk": 13, "storm": 20, "kick": 1.2 }, "yoroi": { "hp": 84, "atk": 13, "big": 2.2 }, "axel": { "hp": 56, "atk": 6 }, "libra": { "hp": 270, "atk": 15, "storm": 12, "storm2": 17, "hit": 1.4, "hit2": 1.8 }, "kage": { "hp": 220, "atk": 18, "big": 2 } } }
