@@ -115,6 +115,7 @@ CHECK = """
   const packed=sample('trunk',1600,960);
   const ents=[{kind:'fin',x:431},{kind:'lotta',x:577},{kind:'trunk',x:760},{kind:'nils',x:1030}];
   HV.world={place:'court',get:id=>ents.find(q=>q.kind===id)};
+  HV.stage.scaleOf=e=>e._k;
   HV.stage.box=e=>({x:e.x,y:e.y,w:e.kind==='trunk'?149:120,h:e.kind==='trunk'?92:art.dim(e)[1]});
   for(const j of [0,1]){
     packed.save();packed.translate(0,480*j);
@@ -123,7 +124,15 @@ CHECK = """
       if(j&&e.kind==='nils')e.x=850;
       e.y=452-e.s.up*73;e._k=1;
       packed.save();packed.translate(e.x,e.y);
-      if(e.kind==='trunk'){packed.scale(1.56,1.56);HV.propArt.trunk(packed,{});}
+      if(e.kind==='trunk'){
+        e._k=1.56;e.size=e.size0=1;
+        packed.scale(e._k,e._k);HV.objects.draw(packed,e,2+j);
+        const a=HV.objects.anchors(e);
+        for(const p of [a.rope,a.grip]){
+          const q=HV.objects.point(e,p);
+          assert(q.x===e.x+p[0]*e._k&&q.y===e.y+p[1]*e._k,'ひもの留め具');
+        }
+      }
       else art.draw(packed,e,2+j);
       packed.restore();
     }
@@ -197,7 +206,7 @@ def scenes(browser,ids):
 
 def main():
     OUT.mkdir(exist_ok=True, parents=True)
-    sources = re.findall(r'<script src="([^"]+)"', (ROOT / 'index.html').read_text(encoding='utf8'))
+    sources = re.findall(r'<script(?: defer)? src="([^"?]+)(?:\?[^"]*)?"', (ROOT / 'index.html').read_text(encoding='utf8'))
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="msedge",headless=True)
         if len(sys.argv)>1 and sys.argv[1]!='--figures':
@@ -207,8 +216,8 @@ def main():
         page = browser.new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
-        for path in sources[:sources.index('js/cast.js')+1]:
-            if path.startswith(('lab/object','lab/background','js/scenes/')):
+        for path in sources[:sources.index('js/objects.js')+1]:
+            if path.startswith(('lab/background','js/scenes/')):
                 continue
             page.add_script_tag(path=ROOT / path)
         if errors:

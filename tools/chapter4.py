@@ -24,7 +24,20 @@ def page(link, size=(1366,768), touch=False, dpr=1):
     p.on("pageerror", lambda ex: issues.append(ex.stack[:360]))
     p.on("requestfailed", lambda req: issues.append(req.url+' '+str(req.failure)))
     p.on("response",lambda resp: issues.append((resp.status,resp.url)) if resp.status>=400 else None)
+    sources = []
+    if args.public:
+        p.on('response', lambda resp: sources.append(resp) if resp.request.resource_type in ('document','script','stylesheet') else None)
     p.goto(link,wait_until="load",timeout=90000)
+    if args.public:
+        from urllib.parse import urlsplit
+        base = urlsplit(link).path
+        for resp in sources:
+            path = urlsplit(resp.url).path
+            assert path.startswith(base), path
+            file = root/(path[len(base):] or 'index.html')
+            assert file.read_text(encoding='utf8') == resp.text().replace('\r\n','\n'), path
+        assert len(sources)==p.locator('script[src],link[rel=stylesheet]').count()+1
+        print('公開ファイル一致', len(sources))
     p.wait_for_selector("[data-g=new]")
     return p
 
@@ -32,7 +45,7 @@ def shot(p, name):
     p.wait_for_timeout(100)
     p.screenshot(path=out/(name+'.jpg'), quality=94)
     if args.export:
-        folder = root/'docs/phase4'/('story' if name in spoilers else 'images')
+        folder = root/('docs/phase4-1' if args.ending else 'docs/phase4')/('story' if name in spoilers else 'images')
         folder.mkdir(parents=True,exist_ok=True)
         Image.open(io.BytesIO(p.screenshot())).save(folder/(name+'.webp'),quality=83,method=5)
 
@@ -206,7 +219,10 @@ def inspect(p):
 def smoke(link):
     p=page(link)
     print('起動',link,p.evaluate("[document.querySelector('.version')?.innerText,document.scripts.length]"))
-    assert '0.2.0' in p.locator('.version').inner_text()
+    assert '0.2.1' in p.locator('.version').inner_text()
+    assert p.evaluate("ObjectArt.releaseH==='3.0-H'")
+    assert p.locator("script[src*='object-art']").count()==1
+    assert p.locator("script[src*='/kit/objects.js?v=3.0-H']").count()==1
     p.locator('[data-g=new]').click()
     p.wait_for_selector('#talk:not([hidden])')
     p.locator('#talk p').click()
@@ -219,6 +235,13 @@ def smoke(link):
     p.wait_for_timeout(300)
     print('対象',p.evaluate("HV.sp.who?.id"),p.locator('#card').inner_text()[:64],flush=True)
     assert p.evaluate("HV.sp.who?.id==='bubble' || !document.querySelector('#card').hidden")
+    if args.public:
+        load(p,'forest')
+        assert p.evaluate("""()=>{
+          const H=HV,e=H.world.get('bigtree'),v=H.objects.info(e),b=H.objects.impact(e);
+          return v.k==='bigtree'&&H.objects.owns(e)&&H.stage.hitList(b.cx,b.cy,6).includes(e)
+        }""")
+        print("森の古木の描画と選択を確認")
     p.close()
 
 def compatibility():
@@ -304,7 +327,8 @@ def sustain():
       G.draw=dt=>{let t=performance.now();start(dt);cost.push(performance.now()-t)};
       G.stop=false;
       for(let i=0;i<45;i++)await clock();
-      const begin=await clock();let prev=begin,due=begin+400,n=0;
+      const mem=()=>[ObjectArt.bank.bytes,H.objects.bytes(),H.plates.stats().used,performance.memory?.usedJSHeapSize];
+      const first=mem(),begin=await clock();let prev=begin,due=begin+400,n=0;
       while(prev-begin<60000){
         if(prev>=due){
           const w=n%2?'ig':'ak';
@@ -316,7 +340,7 @@ def sustain():
         prev=t;
       }
       const avg=1000*ms.length/(prev-begin);ms.sort((a,b)=>a-b);cost.sort((a,b)=>a-b);
-      return [avg,ms.length,n,ms[ms.length>>1],ms[ms.length*.95|0],ms[ms.length*.99|0],ms.at(-1),parts.length,parts.slice(0,5),cost.at(-1),ObjectArt.bank.meter,H.plates.stats()];
+      return [avg,ms.length,n,ms[ms.length>>1],ms[ms.length*.95|0],ms[ms.length*.99|0],ms.at(-1),parts.length,parts.slice(0,5),cost.at(-1),ObjectArt.bank.meter,H.plates.stats(),first,mem()];
     }"""),flush=True)
     p.close()
 
