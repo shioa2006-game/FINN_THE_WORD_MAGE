@@ -28,7 +28,7 @@
   G.ITEMS = {
     pan:   { name: '焼きたてパン', t: 'みんなのHPを 18 回復', price: 8 },
     drop:  { name: '声の ドロップ', t: '声を 12 回復', price: 10 },
-    kona:  { name: 'めくらまし粉', t: '相手すべての目を くらませる', price: 12 },
+    kona:  { name: 'めくらまし粉', t: '相手すべての目を くらませ、ねらいを はずさせる（ぜんいんへの 大技には きかない）', price: 12 },
   };
   // 実際に戦うときの数字
   G.hero = S => { const lv = G.lvOf(S.exp), b = G.base(lv), g = {}; ['staff', 'robe', 'charm'].forEach(k => { const e = G.EQ[S.eq[k]]; if (!e) return; ['hp', 'voice', 'breath', 'power'].forEach(q => { b[q] += e[q] || 0; }); Object.keys(e).forEach(q => { if (q[0] === '+') g[q] = (g[q] || 0) + e[q]; }); if (e.regen) g.regen = (g.regen || 0) + e.regen; }); return Object.assign({ lv, gear: g }, b); };

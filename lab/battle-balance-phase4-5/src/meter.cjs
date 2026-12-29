@@ -44,7 +44,7 @@ function play(HV, spec, policy, opt) {
     }
     mins();
   };
-  f.cut = Object.assign({ guard: .4, brace: .5 }, HV.CUT); f.known = policy.words; let r = null;
+  f.cut = Object.assign({ guard: .4, brace: .5 }, HV.battle.TUNE && { guard: HV.battle.TUNE.guard, brace: HV.battle.TUNE.brace }, HV.CUT); f.known = policy.words; let r = null;
   while (!r && b.turn <= cap) {
     const fin = B.get(b, 'fin'), asleep = fin.s.sleep || fin.s.ice; let act = asleep ? { k: 'none' } : policy(f, rng, mem);
     if (log) row = { turn: b.turn, voice: b.voice, stance: act.stance || b.stance, phase2: E.some(e => e.m && e.m.phase2) ? 1 : 0, plan: B.foes(b).map(u => { const w = B.blocked(b, u), it = u.intent || {}; return { by: u.name, k: it.k, n: it.n, to: it.t ? (B.get(b, it.t) || {}).name : it.k === 'breath' ? '全員' : '', stop: w && w !== 'idle' ? w : '' }; }), pals: [], foes: [], time: [] };

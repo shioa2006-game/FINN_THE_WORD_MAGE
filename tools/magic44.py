@@ -94,7 +94,7 @@ def check(browser, public):
             assert not bad and not errors,(bad,errors[:4])
         return p
     p=open_page('',LIVE,True)
-    assert p.evaluate("document.querySelector('meta[name=version]').content==='0.3.0' && !!window.MagicArt?.on")
+    assert p.evaluate("document.querySelector('meta[name=version]').content==='0.3.1' && !!window.MagicArt?.on")
     p.locator('[data-g=new]').click()
     p.wait_for_function("HV.world.place==='village' && HV.ui.history.some(r=>r[1].includes('火にも、風にも'))")
     print('新規開始',p.evaluate('[HV.S.step,HV.world.place]'))

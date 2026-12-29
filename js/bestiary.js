@@ -38,15 +38,17 @@
       init: u => { u.m = { charge: 0, n: 0, pal: 0 }; },
       resist: (e, tok) => tok.w === 'som' && !tok.neg && !e.m.sleepy, resistText: '{n}は 頭をふった。……まだ、眠るわけには いかない、というように。',
       plan: (u, b) => { if (u.m.fed) return { k: 'idle' }; const p = u.m.phase2 ? ['storm', 'eat', 'hit'] : ['eat', 'hit', 'storm', 'hit'], k = p[u.m.n % p.length]; return k === 'eat' ? { k: 'eat', n: 0 } : k === 'storm' ? { k: 'breath', n: B.atkOf(u, (u.m.phase2 ? 20 : 16) * (1 + (u.m.rage || 0))), paper: 1 } : hit(b, u, (u.m.phase2 ? 1.5 : 1.2) * (1 + (u.m.rage || 0)), { reach: 1, big: 1 }); },
+      // 食べそこねるたびに おなかが すいて、つぎからの痛みが 25%ずつ（75%まで）つよくなる。食べれば もとに もどる
+      starve: (u, st) => { const r = u.m.rage || 0; u.m.rage = Math.min(.75, r + .25); st.hungry = r >= .75 ? '{n}の おなかが、ずっと 鳴っている。……もう これ以上ないほど、あばれている！' : r ? '{n}の おなかが、ますます 大きく 鳴った。……もっと はげしく あばれだした！（痛みが さらに つよくなる）' : '{n}の おなかが、ぐうう と 鳴った。……からっぽの おなかを かかえて、あばれだした！（痛みが つよくなる）'; },
       act: (u, b, st) => {
         u.m.n++; const it = u.intent; if (it.k !== 'eat') return false;
         // 最後に 聞いた言葉を 食べて、その言葉のとおりに なる
         const w = b.last && !b.eaten[b.last] ? b.last : null;
-        if (!w) { u.m.rage = Math.min(0.75, (u.m.rage || 0) + 0.25); st.note = '{n}は 口をあけた。……食べる言葉が、見つからない。　おなかを すかせて、あばれだした！'; return true; }
-        if (b.gold.includes(w) && w !== 'ami') { st.k = 'eatfail'; st.word = w; st.note = '{n}は「' + HV.WORDS[w].kana + '」に かみついた。……かみきれない！ 声の言葉は、紙には のっていない！'; u.m.rage = Math.min(0.75, (u.m.rage || 0) + 0.25); return true; }
-        b.eaten[w] = 3; b.used[w] = 0; u.m.ate = w; st.word = w; u.m.rage = 0; st.note = '{n}は「' + HV.WORDS[w].kana + '」の字を 食べた！　その体が、言葉のとおりに かわっていく……！';
+        if (!w) { u.d.starve(u, st); st.note = '{n}は 口をあけた。……食べる言葉が、見つからない。'; return true; }
+        if (b.gold.includes(w) && w !== 'ami') { st.k = 'eatfail'; st.word = w; st.note = '{n}は「' + HV.WORDS[w].kana + '」に かみついた。……かみきれない！ 声の言葉は、紙には のっていない！'; u.d.starve(u, st); return true; }
+        b.eaten[w] = 3; b.used[w] = 0; u.m.ate = w; st.word = w; if (u.m.rage) st.hungry = '{n}の おなかが、すこし ふくれた。……あばれかたが おさまった。（痛みが もとに もどる）'; u.m.rage = 0; st.note = '{n}は「' + HV.WORDS[w].kana + '」の字を 食べた！　その体が、言葉のとおりに かわっていく……！';
         st.became = w; const s = u.s, h = { id: u.id, ev: 'became' };
-        if (w === 'ig') { s.fire = 1; s.wet = 0; s.ice = 0; } else if (w === 'ak') { s.wet = 1; s.fire = 0; } else if (w === 'som') { u.m.sleepy = 1; s.sleep = 1; u.t.sleep = B.TUNE.sleepFix ? 3 : 2; } else if (w === 'gran') { u.size = Math.min(4, u.size + 1); }
+        if (w === 'ig') { s.fire = 1; s.wet = 0; s.ice = 0; } else if (w === 'ak') { s.wet = 1; s.fire = 0; } else if (w === 'som') { u.m.sleepy = 1; s.sleep = 1; u.t.sleep = 3; } else if (w === 'gran') { u.size = Math.min(4, u.size + 1); }
         else if (w === 'sana') { u.hp = Math.min(u.max, u.hp + 24); h.heal = 24; } else if (w === 'tera') { s.stone = 1; } else if (w === 'tor') { s.shock = 1; u.t.stun = 1; h.dmg = B.strike(b, u, 12, {}); } else if (w === 'lumi') { s.light = 1; u.t.blind = 2; } else if (w === 'sil') { s.vine = 1; s.plant = 1; u.t.bind = 1; } else if (w === 'vel') { s.move = 1; } else if (w === 'vita') { u.hp = Math.min(u.max, u.hp + 12); h.heal = 12; } else if (w === 'ruf') { s.up = 2; }
         else if (w === 'ami') { if (u.m.phase2) { u.m.fed = 1; s.pal = 1; st.fed = 1; st.note = '{n}は、声の「アミ」を そっと のみこんだ。　……長いしっぽが、ぴたりと 止まった。'; } else { u.m.tasted = 1; u.t.bind = 1; st.note = '{n}は「アミ」の字を 食べた。　……かみくだくのを やめて、首を かしげている。'; } }
         st.hits.push(h); return true;

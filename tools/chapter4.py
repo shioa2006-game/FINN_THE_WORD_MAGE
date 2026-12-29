@@ -219,7 +219,7 @@ def inspect(p):
 def smoke(link):
     p=page(link)
     print('起動',link,p.evaluate("[document.querySelector('.version')?.innerText,document.scripts.length]"))
-    assert '0.3.0' in p.locator('.version').inner_text()
+    assert '0.3.1' in p.locator('.version').inner_text()
     assert p.evaluate("ObjectArt.releaseH==='3.0-H'")
     assert p.locator("script[src*='object-art']").count()==1
     assert p.locator("script[src*='/kit/objects.js?v=3.0-H']").count()==1
