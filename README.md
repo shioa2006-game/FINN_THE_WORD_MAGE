@@ -1,6 +1,6 @@
 # 言葉の魔法使いフィン　第一章　塔は六つ、影は七つ
 
-**ONE PROMPT WORLDS Beyond9　v0.2.1**　魔法言語アドベンチャーRPG
+**ONE PROMPT WORLDS Beyond9　v0.3.0**　魔法言語アドベンチャーRPG
 
 [本編を遊ぶ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/) ・ [GitHub](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE) ・ [このフォルダで遊ぶ](index.html)
 
@@ -8,9 +8,11 @@
 
 - 原作・ゲームデザイン・物語　Claude Opus 5.6
 - Beyond版移植・ビジュアル強化　GPT-6.3 Astra
-- 環境オブジェクトの作画・動き　Claude Opus 5.6
+- 環境オブジェクトの作画・動き、魔法の状態変化と発動・飛翔・着弾　Claude Opus 5.6
 
-**v0.2.1 で第一章の環境オブジェクトを統合しました。** 森の古木や温室の草花、食卓の料理にも、魔法をかけたときの変化が絵に表れます。v0.1.0・v0.2.0 の記録を「つづきから」で使えます。独立した研究室も引き続き公開しています。
+**v0.3.0 で第一章の魔法演出を刷新しました。** 杖の先で結んだ字が飛び、相手によって、しみこんだり、はじかれたりします。水をかけたあとに雷を呼ぶとどうなるか、いろいろな組み合わせを試してみてください。v0.1.0・v0.2.0・v0.2.1 の記録を引き続き使えます。
+
+[魔法演出の比較デモ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/magic-polish-phase4-3/) ・ [本編統合と総合検証](docs/phase4-4/README.md) ・ [比較画像](docs/phase4-4/VISUAL_COMPARISON.md)（第一章後半の内容を含みます）
 
 [人物と生き物の動作・検証](docs/phase4-3/astra/README.md) ・ [装備と持ち物17点の比較](docs/phase4-3/astra/items.md)（いずれも第一章後半の内容を含みます）
 
@@ -121,6 +123,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | [学院の魔法実験室](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/background-interaction-phase3-2-1/) | [3.2.1　背景・魔法演出と対象選択](lab/background-interaction-phase3-2-1/README.md) | [修正前後](lab/background-interaction-phase3-2-1/VISUAL_COMPARISON.md)・[背景制作ガイド](lab/background-interaction-phase3-2-1/BACKGROUND_GUIDE.md) | [検証](lab/background-interaction-phase3-2-1/VERIFICATION.md)・[性能](lab/background-interaction-phase3-2-1/PERFORMANCE.md) |
 | [ウル語の魔法卓](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/exploration-ui-phase3-3/) | [3.3　探索と魔法のUI比較](lab/exploration-ui-phase3-3/README.md) | [3案の比較](lab/exploration-ui-phase3-3/UI_COMPARISON.md)・[画面集](lab/exploration-ui-phase3-3/VISUAL_COMPARISON.md)・[統合案](lab/exploration-ui-phase3-3/INTEGRATION_GUIDE.md) | [検証](lab/exploration-ui-phase3-3/VERIFICATION.md)・[性能](lab/exploration-ui-phase3-3/PERFORMANCE.md) |
 | [第一章の作画比較](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-polish-phase4-2/) | [4.2　噴水・谷川・石橋・凍結などの新旧比較](lab/visual-polish-phase4-2/README.md) | [状態と演出](lab/visual-polish-phase4-2/STATES.md) | [本編での検証](docs/phase4-1/VERIFICATION.md#phase-42-の本編統合) |
+| [第一章の魔法演出](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/magic-polish-phase4-3/) | [4.3-B・D　状態と着弾](lab/magic-polish-phase4-3/README.md) | [4.4　統合と新旧比較](docs/phase4-4/README.md) | [検証](docs/phase4-4/VERIFICATION.md)・[性能](docs/phase4-4/PERFORMANCE.md) |
 
 ## 今後の制作候補
 

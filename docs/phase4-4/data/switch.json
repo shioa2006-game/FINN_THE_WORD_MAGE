@@ -1,0 +1,14 @@
+{
+ "old": {
+  "switch": 198.8,
+  "casts": 616,
+  "before": 15.1,
+  "after": 17.4
+ },
+ "new": {
+  "switch": 283,
+  "casts": 616,
+  "before": 17.1,
+  "after": 18.5
+ }
+}

@@ -40,7 +40,9 @@ const stage4=HV.stage, view4=document.querySelector('#view');
 // 本編の click リスナと同じ時刻、同じ位置、同じ指幅で選択結果を再照合する。
 view4.addEventListener('click',ev=>{
   const p=stage4.pt(ev), e=stage4.pick(p.x,p.y,ev.pointerType==='mouse'?6:14);
-  record4.actual={id:e?.id,trusted:ev.isTrusted,type:ev.pointerType};
+  const target=HV.world.get(record4.request?.id);
+  record4.actual={id:e?.id,trusted:ev.isTrusted,type:ev.pointerType,
+    at:stage4.t,b:target&&stage4.box(target),p};
 },true);
 async function clickWorld(e){
  const s=record4, G=stage4;
@@ -58,7 +60,9 @@ async function clickWorld(e){
     if(Math.abs(b.x-x)<Math.max(240,2*b.w)&&Math.abs(b.y-y)<Math.max(280,2*b.h))points.push([x,y]);
   }
   const reason={};
-  for(let i=0;i<points.length;i++){
+  // 40倍速の戦闘では座標取得から押下までにカメラが動く。
+  // 透明部の判定余白だけに掛かる点は、実体を押せる点がない場合に使う。
+  for(const padded of [false,true])for(let i=0;i<points.length;i++){
     const pos=G.screen(...points[i]),x=Math.round(pos.x),y=Math.round(pos.y);
     const p=G.pt({offsetX:x,offsetY:y}), node=document.elementFromPoint(x,y);
     const a=node===view4 ? G.pick(p.x,p.y,s.touch?14:6) : null;
@@ -67,8 +71,10 @@ async function clickWorld(e){
       reason[why]=(reason[why]||0)+1;
       continue;
     }
+    if(!padded&&G.pick(p.x,p.y,0)!==e)continue;
     s.actual=null;
-    s.request={step:HV.S.step,id:e.id,room:HV.world.place,x,y,i,pass,mark:e.mark,reason};
+    s.request={step:HV.S.step,id:e.id,room:HV.world.place,x,y,i,pass,mark:e.mark,reason,
+      at:G.t,b,p,padded};
     await new Promise(r=>{s.done=r});
     if (!s.actual?.trusted || s.actual.id!==e.id || s.actual.type!==(s.touch?'touch':'mouse')){
       throw Error('押下先の相違 '+JSON.stringify([e.id,s.actual]));
@@ -102,7 +108,7 @@ def run_step(page, code, press, clicks):
             press(req['x'], req['y'])
             req['actual'] = page.evaluate('()=>{const s=result4;s.request=null;s.done();return s.actual}')
             clicks.append(req)
-            if req['i'] or req['pass']:
+            if req['i'] or req['pass'] or req['actual'].get('id') != req['id']:
                 print('位置調整', req, flush=True)
             continue
         error = page.evaluate('()=>result4.error')

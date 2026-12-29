@@ -1,4 +1,4 @@
-"""v0.2.1 本編を直接開き、素材・命中点・ポインター入力を照合する。
+"""本編を直接開き、素材・命中点・ポインター入力を照合する。
 python -B tools/objects41.py
 場面と魔法の状態は試験用に作る。通しプレイの記録とは区別する。
 """
@@ -197,13 +197,19 @@ STATES = r"""async ({H,W,G,O,A,get,scene,frame,apply,shape,at},pad)=>{
   frame(8); const result=await flight;
   if(result[0].ev!=='crash'||O.pos(can).x===x||can._tw)bad.push(['ヴェル']);
   verify('can');
-  // 変形した複数対象に本編で使う軌道を通し、描画キュー内の着弾印を照合する。
+  // 変形した複数対象に本編で使う軌道を通し、着弾印の描画位置を照合する。
   scene('forest'); apply('hedge','-sana'); apply('mr1','gran ruf'); frame(8);
   const objects=['hedge','mr1','bigtree'].map(get);
   await H.play.fly('ak',objects,false);
   const seals=H.fx.list().filter(q=>q.type==='seal');
+  if(window.MagicArt?.on) {
+    // 4.4 では本体に追従するので、実際に字を描いた座標を採取する。旧キューとの重複も検出する。
+    const K=MagicArt,write=K.write,c=document.createElement('canvas').getContext('2d');
+    K.write=(ctx,w,x,y,...rest)=>{seals.push({x,y});return write(ctx,w,x,y,...rest)};
+    try{K.seals(c,G.t)}finally{K.write=write}
+  }
   if(seals.length!==objects.length||objects.some((e,i)=>{
-    const b=O.impact(e);return seals[i].x!==b.cx||seals[i].y!==b.cy;
+    const b=O.impact(e);return Math.hypot(seals[i].x-b.cx,seals[i].y-b.cy)>1e-6;
   }))bad.push(['着弾印',seals]);
   return {tested,bad,traces};
 }"""
