@@ -1,0 +1,414 @@
+{
+ "date": "2026-12-29",
+ "os": "Windows-11-10.0.26300-SP0",
+ "screen": "1920x1080",
+ "scenes": {
+  "court": {
+   "old": {
+    "first": 20,
+    "js": 5.1,
+    "js95": 10.7,
+    "gap": 16.7,
+    "gap95": 16.8
+   },
+   "new": {
+    "first": 17,
+    "js": 4.9,
+    "js95": 22.4,
+    "gap": 16.7,
+    "gap95": 16.8
+   }
+  },
+  "court fountain:ak -ig fin:ak -ig lion:ak -ig": {
+   "old": {
+    "first": 18,
+    "js": 5.3,
+    "js95": 5.9,
+    "gap": 16.7,
+    "gap95": 16.8
+   },
+   "new": {
+    "first": 24,
+    "js": 5.1,
+    "js95": 14,
+    "gap": 16.7,
+    "gap95": 16.9
+   }
+  },
+  "hill pond:ak windmill:vel": {
+   "old": {
+    "first": 102,
+    "js": 5,
+    "js95": 13.9,
+    "gap": 16.7,
+    "gap95": 16.8
+   },
+   "new": {
+    "first": 44,
+    "js": 4.7,
+    "js95": 5.3,
+    "gap": 16.7,
+    "gap95": 16.8
+   }
+  },
+  "gorge": {
+   "old": {
+    "first": 103,
+    "js": 3.8,
+    "js95": 7.8,
+    "gap": 16.7,
+    "gap95": 16.8
+   },
+   "new": {
+    "first": 98,
+    "js": 4,
+    "js95": 5.4,
+    "gap": 16.7,
+    "gap95": 16.8
+   }
+  },
+  "gorge river:-ig bridge:gran": {
+   "old": {
+    "first": 19,
+    "js": 4.2,
+    "js95": 13.4,
+    "gap": 16.7,
+    "gap95": 16.8
+   },
+   "new": {
+    "first": 23,
+    "js": 4,
+    "js95": 18.1,
+    "gap": 16.7,
+    "gap95": 16.8
+   }
+  },
+  "gorge bridge:sil sil": {
+   "old": {
+    "first": 13,
+    "js": 3.4,
+    "js95": 3.7,
+    "gap": 16.7,
+    "gap95": 16.8
+   },
+   "new": {
+    "first": 31,
+    "js": 3.9,
+    "js95": 12.3,
+    "gap": 16.7,
+    "gap95": 16.8
+   }
+  },
+  "village": {
+   "old": {
+    "first": 110,
+    "js": 4.5,
+    "js95": 12.3,
+    "gap": 16.7,
+    "gap95": 16.8
+   },
+   "new": {
+    "first": 23,
+    "js": 5.1,
+    "js95": 12.6,
+    "gap": 16.7,
+    "gap95": 16.8
+   }
+  },
+  "town forge:ig": {
+   "old": {
+    "first": 106,
+    "js": 5.9,
+    "js95": 14.5,
+    "gap": 16.7,
+    "gap95": 16.9
+   },
+   "new": {
+    "first": 26,
+    "js": 5.8,
+    "js95": 11.9,
+    "gap": 16.7,
+    "gap95": 16.8
+   }
+  },
+  "lounge": {
+   "old": {
+    "first": 27,
+    "js": 2.9,
+    "js95": 3.3,
+    "gap": 16.7,
+    "gap95": 16.9
+   },
+   "new": {
+    "first": 12,
+    "js": 2.6,
+    "js95": 2.8,
+    "gap": 16.7,
+    "gap95": 16.8
+   }
+  },
+  "hall": {
+   "old": {
+    "first": 26,
+    "js": 4.5,
+    "js95": 5.2,
+    "gap": 16.7,
+    "gap95": 16.8
+   },
+   "new": {
+    "first": 14,
+    "js": 4.4,
+    "js95": 14.3,
+    "gap": 16.7,
+    "gap95": 16.8
+   }
+  },
+  "ruin2": {
+   "old": {
+    "first": 20,
+    "js": 3.1,
+    "js95": 14.4,
+    "gap": 16.7,
+    "gap95": 16.8
+   },
+   "new": {
+    "first": 12,
+    "js": 3.5,
+    "js95": 11.3,
+    "gap": 16.7,
+    "gap95": 16.8
+   }
+  }
+ },
+ "slow": {
+  "court": {
+   "old": {
+    "first": 940,
+    "js": 30.2,
+    "js95": 36.8,
+    "gap": 33.3,
+    "gap95": 50.1
+   },
+   "new": {
+    "first": 90,
+    "js": 28.7,
+    "js95": 34.3,
+    "gap": 33.3,
+    "gap95": 33.4
+   }
+  },
+  "court fountain:ak -ig fin:ak -ig lion:ak -ig": {
+   "old": {
+    "first": 88,
+    "js": 30.3,
+    "js95": 54.7,
+    "gap": 33.3,
+    "gap95": 50.1
+   },
+   "new": {
+    "first": 148,
+    "js": 34.3,
+    "js95": 46.1,
+    "gap": 33.4,
+    "gap95": 66.7
+   }
+  },
+  "hill pond:ak windmill:vel": {
+   "old": {
+    "first": 517,
+    "js": 30,
+    "js95": 61.2,
+    "gap": 33.4,
+    "gap95": 66.7
+   },
+   "new": {
+    "first": 198,
+    "js": 28.7,
+    "js95": 44.3,
+    "gap": 33.4,
+    "gap95": 50
+   }
+  },
+  "gorge": {
+   "old": {
+    "first": 448,
+    "js": 20.8,
+    "js95": 25.2,
+    "gap": 33.3,
+    "gap95": 33.5
+   },
+   "new": {
+    "first": 407,
+    "js": 22.6,
+    "js95": 28.7,
+    "gap": 33.3,
+    "gap95": 33.6
+   }
+  },
+  "gorge river:-ig bridge:gran": {
+   "old": {
+    "first": 81,
+    "js": 23.5,
+    "js95": 28.7,
+    "gap": 16.8,
+    "gap95": 33.4
+   },
+   "new": {
+    "first": 89,
+    "js": 26.2,
+    "js95": 32.2,
+    "gap": 33.3,
+    "gap95": 33.5
+   }
+  },
+  "gorge bridge:sil sil": {
+   "old": {
+    "first": 76,
+    "js": 23.4,
+    "js95": 41.9,
+    "gap": 33.3,
+    "gap95": 50
+   },
+   "new": {
+    "first": 88,
+    "js": 19.5,
+    "js95": 24.9,
+    "gap": 33.3,
+    "gap95": 50
+   }
+  },
+  "village": {
+   "old": {
+    "first": 499,
+    "js": 25.2,
+    "js95": 29.2,
+    "gap": 33.3,
+    "gap95": 49.9
+   },
+   "new": {
+    "first": 118,
+    "js": 27.2,
+    "js95": 33.3,
+    "gap": 33.3,
+    "gap95": 33.4
+   }
+  },
+  "town forge:ig": {
+   "old": {
+    "first": 503,
+    "js": 32,
+    "js95": 39.7,
+    "gap": 33.5,
+    "gap95": 100.1
+   },
+   "new": {
+    "first": 128,
+    "js": 32.6,
+    "js95": 36.6,
+    "gap": 33.4,
+    "gap95": 83.3
+   }
+  },
+  "lounge": {
+   "old": {
+    "first": 121,
+    "js": 15.9,
+    "js95": 19,
+    "gap": 16.7,
+    "gap95": 33.3
+   },
+   "new": {
+    "first": 62,
+    "js": 14.4,
+    "js95": 23.8,
+    "gap": 16.7,
+    "gap95": 33.4
+   }
+  },
+  "hall": {
+   "old": {
+    "first": 118,
+    "js": 22.6,
+    "js95": 25.8,
+    "gap": 33.3,
+    "gap95": 33.5
+   },
+   "new": {
+    "first": 69,
+    "js": 21.7,
+    "js95": 25.4,
+    "gap": 33.3,
+    "gap95": 33.6
+   }
+  },
+  "ruin2": {
+   "old": {
+    "first": 81,
+    "js": 18.5,
+    "js95": 33.6,
+    "gap": 16.8,
+    "gap95": 33.4
+   },
+   "new": {
+    "first": 64,
+    "js": 17.6,
+    "js95": 19.8,
+    "gap": 16.7,
+    "gap95": 33.5
+   }
+  }
+ },
+ "browser": "159.0.4402.78",
+ "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1660 SUPER (0x000021C4) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "turns": {
+  "fountain ak": {
+   "worst": 23,
+   "mean": 6.9
+  },
+  "fountain ak -ig": {
+   "worst": 13.7,
+   "mean": 5.6
+  },
+  "cpd -ig": {
+   "worst": 17,
+   "mean": 5.3
+  },
+  "pond ak": {
+   "worst": 7.8,
+   "mean": 4.8
+  },
+  "windmill vel": {
+   "worst": 11.2,
+   "mean": 4.8
+  },
+  "river -ig": {
+   "worst": 13.1,
+   "mean": 4.8
+  },
+  "river -ak": {
+   "worst": 14.4,
+   "mean": 5.2
+  },
+  "river tera": {
+   "worst": 28.4,
+   "mean": 6.3
+  },
+  "bridge gran": {
+   "worst": 17.6,
+   "mean": 4.9
+  },
+  "bridge sil sil": {
+   "worst": 18.8,
+   "mean": 4.4
+  },
+  "slab gran": {
+   "worst": 19.3,
+   "mean": 4.7
+  },
+  "forge ig": {
+   "worst": 16.6,
+   "mean": 6.5
+  }
+ },
+ "kitKB": 248
+}
