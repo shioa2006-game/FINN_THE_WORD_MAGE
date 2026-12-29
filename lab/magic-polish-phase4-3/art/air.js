@@ -13,7 +13,7 @@
     }
   }
   K.state('up', {
-    order: 70, rate: [.5, .34], when: (s, e) => s.up && !e.d.flyer ? s.up : 0,
+    order: 70, rate: [.5, .34], when: (s, e) => s.up && !e.down && !e.d.flyer ? s.up : 0,
     under(c, job, a) {
       if (a < .02) return; const f = job.form, x = (f.x0 + f.x1) / 2, ground = f.bottom + job.lift, r = clamp(f.w * .52, 20, 150) * (.7 + .3 * a);
       K.glow(c, x, f.bottom + 4, clamp(f.w * .5, 18, 110), '#d8fff4', .42 * a);

@@ -1,27 +1,22 @@
 # 本編への統合手順（Phase 4.3-B・4.3-D）
 
-GPT-6.3 Astra 向けの手順書です。魔法の状態変化と、発動・飛翔・着弾の絵を本編へつなぐときに使います。
-
-渡すものは [kit/magic.js](kit/magic.js) の1ファイルです。本編側で変えるのは `index.html` の1行と、`js/` の4ファイル、合わせて11か所です。物語・法則・戦闘・保存・音・UI は変えません。
+[Phase 4.4](../../docs/phase4-4/INTEGRATION.md) で本編への接続を完了しました。以下は保守用の手順です。開発時点の資料と数値は [検査](VERIFICATION.md) と [測定](PERFORMANCE.md) に残しています。
 
 ## 1. 手順
 
-1. `index.html` に1行足す（2節）
-2. `js/stage.js`・`js/fx.js`・`js/plates.js`・`js/magic.js` に接続を差し込む（3節）。いまの本編との差分は、次のコマンドで表示できます
+この研究室のフォルダで実行します。本編は [kit/magic.js](kit/magic.js) だけを読み込みます。
 
-   ```powershell
-   python -B tools/host.py --diff
-   ```
+1. 魔法を直すときは `art/` を編集し、`python -B tools/bundle.py` で配布版を作ります。
+2. 本編と比較舞台の差分を `python -B tools/host.py --diff` で見ます。本編側を変更した場合は `python -B tools/host.py` で写しを同期します。
+3. 読み込み順やスクリプトの版を変更したら `python -B tools/page.py` で研究室の舞台を更新し、7節の検査をします。
 
-3. 7節の検査をする
-
-手もとで先に試すときは `python -B tools/trial.py` を実行します。`tmp/magic43/trial/` に、組み込み済みの本編の写しができます（git の対象外）。
+検査用の本編の写しが必要なら `python -B tools/trial.py` を実行します。出力先はリポジトリ直下の `tmp/magic-lab/trial/` です。
 
 ## 2. 読み込むファイルと順番
 
 ```html
 <script defer src="lab/visual-polish-phase4-2/kit/vivid.js?v=4.2"></script>
-<script defer src="lab/magic-polish-phase4-3/kit/magic.js?v=4.3"></script>
+<script defer src="lab/magic-polish-phase4-3/kit/magic.js?v=0.3.0"></script>
 ```
 
 | 先に要るもの | 使うもの |
@@ -34,7 +29,7 @@ GPT-6.3 Astra 向けの手順書です。魔法の状態変化と、発動・飛
 
 ## 3. 変更するところ
 
-[tools/host.py](tools/host.py) の `EDITS` が、差し込む行の正本です。差し込む場所が見つからない、または2か所以上あるときは止まります。
+本編の `js/` が接続の正本です。[tools/host.py](tools/host.py) は統合済みなら接続の重複や欠落を調べます。初回の仮統合用 `EDITS` は旧版を調べるために残しています。
 
 | ファイル | 場所 | 足すもの |
 |---|---|---|
@@ -44,8 +39,8 @@ GPT-6.3 Astra 向けの手順書です。魔法の状態変化と、発動・飛
 | 同 | `F.ev` の、音のあと | `MagicArt.impact(ev,e)` が真なら終わる |
 | `js/plates.js` | `finish` の先頭 | `MagicArt.finish(c,G.t)` |
 | `js/magic.js` | `M.launch`（3か所） | 詠唱の時刻を `line` に控える。終わりに `K.arrive` |
-| 同 | `M.draw`（2か所） | `K.trail(...)` を呼び、`return` する |
-| 同 | `M.accent` の先頭 | `MagicArt.impact(ev,b)` が真なら終わる |
+| 同 | `M.trail` | `K.trail(...)` を呼び、`return` する |
+| 同 | `M.accent` の直接呼び出し時 | `MagicArt.impact(ev,b)` が真なら終わる |
 
 どれも `MagicArt.on` が偽のときは元の処理へ進みます。問題が出たときは `MagicArt.on = false` の1行で、旧い絵へ戻せます。
 
@@ -78,9 +73,9 @@ GPT-6.3 Astra 向けの手順書です。魔法の状態変化と、発動・飛
 | `w` `h` | `G.dim(e)` の幅と高さ（拡大前） |
 | `k` | 表示の倍率 `e._k` |
 | `lift` | 浮いている高さを `k` で割った値 |
-| `paint(q)` | 渡された画布 `q` に、状態なしの体を描く関数 |
+| `paint(q, pose)` | 画布 `q` に体を描き、動作側で得た目の位置を描画用の `pose` に渡す |
 
-対象からは `e.kind`・`e.d`・`e.s`・`e.lost`・`e.id`・`e.seed`・`e._pts` を読みます。書き込みません。
+対象からは `e.kind`・`e.d`・`e.s`・`e.lost`・`e.id`・`e.seed` を読みます。書き込みません。
 
 ### 座標
 
@@ -164,13 +159,11 @@ GPT-6.3 Astra 向けの手順書です。魔法の状態変化と、発動・飛
 | 第一章 | リポジトリ直下で `python -B tools/play.py main`、`python -B tools/free.py`、`python -B tools/lose.py` |
 | 法則と台本 | リポジトリ直下で `node tools/rules_test.cjs`、`node tools/script_check.cjs` |
 
-統合後は、本編の4ファイルに接続が入るため、`tools/host.py` は「差し込む場所が見つからない」と止まります。そのあとも新旧を比べたいときは、統合前の4ファイルを `gallery/host/` に残したまま使ってください。
+比較舞台では `MagicArt.on` を切り替えます。戦闘の数字との重なり、全員への詠唱、小さい画面での顔を確認してください。過去の版そのものとの比較には [本編比較ツール](../../tools/compare44.py) を使えます。
 
-目で見るところ：戦闘画面での文字との重なり、全員への詠唱、小さい画面での火と顔。
+## 8. 動作との接続
 
-## 8. Astra への申し送り
-
-- **頭の位置（任意）**：`e._pts.head`（体の座標、`{x, y}`）があれば、顔をよける計算に使います。いまは [art/matter.js](art/matter.js) の割合で求めています。大きくかがむ動作や、倒れた姿勢で顔の位置がずれるなら、渡してもらうと正確になります
+- **顔の位置**　頭の支点と両目の高さは異なります。本編の `cast.js` から受けた体座標の `pose.eyes` を使います。取得できない場合や複数の顔がある場合は [art/matter.js](art/matter.js) に従います。
 - **動作の合図**：着弾の瞬間は `F.ev` です。当たった人物の反応（`HV.castArt.react`）とは、互いに何も渡していません
 - **影と灯り**：炎や光が足もとに落とす色は、本編の `shadow` と灯りの計算のままです
 
@@ -192,7 +185,7 @@ GPT-6.3 Astra 向けの手順書です。魔法の状態変化と、発動・飛
 - 着弾が 15 件以上重なると、1件につき主な部品3つまでに減らします
 - `balloon` は、第一章に気球になる対象がいないため、実際の場面では確かめていません
 - スマートフォンの実機では確かめていません
-- 場面を替えた最初の1コマは、全員が変化した姿で現れるとき、現行より 58 ミリ秒ほど長くなります
+- 研究室制作時の計測では全員が変化した場面の最初の1コマに約58ミリ秒の増加がありました。[統合後の再測定](../../docs/phase4-4/PERFORMANCE.md) も参照してください
 
 ## 11. 残課題と見送り
 

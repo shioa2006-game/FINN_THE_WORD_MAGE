@@ -1,5 +1,5 @@
 /* 魔法の法則（js/laws.js）で実際に成立する状態の組み合わせを、全対象・全部の言葉について数え上げる。
-   node tools/reach.mjs        数と、同時に成立しない状態の対を表示し、一覧を tmp/magic43/reach.json に書く（検査で使う）
+   node tools/reach.mjs        数と、同時に成立しない状態の対を表示し、一覧を tmp/magic-lab/reach.json に書く（検査で使う）
    なかま（アミ）とかくす（ニル）は、ほかの性質を変えず、ほかからも変えられないので外してある */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
@@ -39,5 +39,5 @@ if (!isMainThread) { for (const k of workerData) parentPort.postMessage([k, walk
   const names = F.slice(0, 17), never = names.flatMap((a, i) => names.slice(i + 1).filter(b => !pairs.has(a + '×' + b)).map(b => a + '×' + b));
   const half = Object.entries(out).filter(([, v]) => v.full === false).map(([k]) => k);
   console.log(Object.keys(out).length, '対象', jobs.length, '通りの性質', kinds.size, '種類の組み合わせ', half.length ? `全部たどれた性質 ${jobs.length - half.length}、残りも ${Math.min(...half.map(k => out[k].depth))} 語の魔法までは全部` : '全部たどれた'); console.log('同時に成立しない対：' + never.join('、'));
-  const dir = new URL('tmp/magic43/', ROOT); mkdirSync(dir, { recursive: true }); writeFileSync(new URL('reach.json', dir), JSON.stringify(out));
+  const dir = new URL('tmp/magic-lab/', ROOT); mkdirSync(dir, { recursive: true }); writeFileSync(new URL('reach.json', dir), JSON.stringify(out));
 }

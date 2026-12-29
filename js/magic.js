@@ -13,15 +13,17 @@
   };
   // 杖先で結んだ文字を対象へ。原作の10区間（新版42ms、従来26ms）内でためと放出を分ける。
   M.launch = async (who, w, targets, neg) => {
-    const line = stroke = {who, w, targets, neg, u:0};
+    const K = window.MagicArt?.on && window.MagicArt.trail && window.MagicArt;
+    const line = stroke = {who, w, targets, neg, u:0, t0:H.stage.t, at:H.stage.t};
     const large = targets.filter(e=>e.kind==='bigtree'||e.kind==='hedge');
     for (let i = 1; i <= 10; i++) {
       await new Promise(resolve => setTimeout(resolve, (H.castArt?42:26) / H.speed));
       if (stroke !== line) return;
-      line.u = i / 10;
+      line.u = i / 10; line.step = H.stage.t - line.at; line.at = H.stage.t;
       if(large.length)H.objects?.warm(large.shift(),w,neg);
     }
     stroke = null;
+    if (K) { K.arrive(line, H.stage.t); return; }
     targets.forEach(target => {
       const b = H.objects?.impact(target) || H.stage.body(target);
       H.fx.add('seal', b.cx, b.cy, { w, neg, r: H.clamp(b.w*.47,28,54), col:pigment[w], life:.46 });
@@ -41,10 +43,12 @@
   M.trail = c => {
     if (!stroke) return;
     const {who, w, targets, neg, u} = stroke, G = H.stage;
+    const K = window.MagicArt?.on && window.MagicArt.trail && window.MagicArt;
     const b = who && G.box(who), k = who && who._k || 1;
     const tip = who && H.chars.tip ? who._tip||H.chars.tip(who) : { x:45,y:-175 };
     const {x,y} = stroke.tip ? c.getTransform().inverse().transformPoint(stroke.tip) :
       b ? {x:b.x + tip.x*k*(who.flip ? -1 : 1), y:b.y + tip.y*k} : {x:400,y:300};
+    if (K) { K.trail(c, stroke, x, y, G.t); return; }
     const col = pigment[w], pulse = Math.min(1, u*5), a = H.opts.calm ? .35 : 1;
     c.save();
     const d = 22+19*pulse;
@@ -104,7 +108,8 @@
   };
   const paint = {};
   for(const [kind, names] of Object.entries(brush)) for(const n of names.split(' ')) paint[n]=kind;
-  M.accent = (ev,b) => {
+  M.accent = (ev,b,fromFx=false) => {
+    if(!fromFx && window.MagicArt?.on && MagicArt.impact(ev,b)) return;
     const kind=paint[ev]; if(!kind || !b) return;
     H.fx.add('accent',b.cx,b.f,{kind, r:H.clamp(b.w*.6,34,128),h:H.clamp(b.h,48,260),
       life:kind==='strike' ? .26 : kind==='dust' ? 1.05 : .73});

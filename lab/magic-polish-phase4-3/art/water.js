@@ -5,9 +5,9 @@
   const { A, hash: H } = K, { lerp, clamp } = A, { sin, cos, PI, max, min, round, floor } = Math;
   // しずくが落ちる所。下の縁のうち、地面から離れている所（そで・耳・すそ・鼻先）
   function eaves(job) {
-    const f = job.form, m = job.m; if (m.wetKey === f.t && m.eaves) return m.eaves; const out = [], n = clamp(round(f.w / 26), 3, 6);
+    const f = job.form, m = job.m; if (m.wetKey === f && m.eaves) return m.eaves; const out = [], n = clamp(round(f.w / 26), 3, 6);
     for (let i = 0; i < 40 && out.length < n; i++) { const u = .05 + .9 * H(i * 3.3 + job.seed), x = lerp(f.x0, f.x1, u), side = i % 3 === 0; let y = f.floor(x); if (side) { const v = lerp(f.bottom, f.top, .25 + .5 * H(i + job.seed)), [a, b] = f.span(v); out.push([i % 2 ? a + 1 : b - 1, v]); continue; } if (f.bottom - y > f.h * .07 || i > 24) { if (!out.some(q => Math.abs(q[0] - x) < f.w * .1)) out.push([x, y - 1]); } }
-    m.wetKey = f.t; return m.eaves = out;
+    m.wetKey = f; return m.eaves = out;
   }
   K.state('wet', {
     order: 20, rate: [.35, .7], when: (s, e) => s.wet && !s.ice && !e.d.water && !/\bak\b/.test(e.d.tags || '') && e.kind !== 'bridge',

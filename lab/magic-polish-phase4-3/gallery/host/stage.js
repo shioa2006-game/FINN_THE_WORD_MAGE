@@ -66,9 +66,9 @@
   G.pick=(x,y,pad)=>G.hitList(x,y,pad)[0]||null;
 
   // ---- 絵をえらぶ ----
-  function art(g, e, t,probe=false,view) {
+  function art(g, e, t,probe=false,view,pose) {
     if(HV.castArt?.has(e)){
-      const tip=HV.castArt.draw(g,e,t); if(!probe)e._tip=tip;
+      const tip=HV.castArt.draw(g,e,t,pose); if(!probe)e._tip=tip;
       return;
     }
     if(view||O.owns(e)){O.draw(g,e,t,view);return;}
@@ -128,7 +128,7 @@
     // Phase 4.3：状態の見た目は MagicArt が、体の奥・体の面・体の手前に分けて一度に描く。
     const K=window.MagicArt, kit=!!K?.on&&K.takes(e);
     if(kit){
-      K.wear(g,e,{view,t,w:b[0],h:b[1],k,lift:(e._h||0)/k,paint:q=>art(q,e,t,false,view)});
+      K.wear(g,e,{view,t,w:b[0],h:b[1],k,lift:(e._h||0)/k,paint:(q,pose)=>art(q,e,t,false,view,pose)});
       HV.magic.anchor(g,e);
       g.restore();
       if (s.sleep && !e.down && ((t * 60 | 0) % 70) === (e.x | 0) % 70) HV.fx.add('zzz', G.box(e).x + b[0] * k * .3, G.box(e).y - b[1] * k, { vy: -34, life: 1.8, col: '#f0f2ff' });

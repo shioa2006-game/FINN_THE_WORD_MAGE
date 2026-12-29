@@ -254,6 +254,11 @@
 
 #log .ln{line-height:1.4;font-size:var(--size);padding:.26em 1.2em}
 .fight #log{bottom:auto;top:calc(9 * var(--u))}
+/* 小画面の戦闘では右半分を敵の予告に空け、二行の下にも仲間のHPが入る余白を取る。 */
+.small.fight #log{left:var(--pad);width:calc(50% - var(--pad));transform:none;top:3px;gap:2px}
+.small.fight #log .ln{font-size:clamp(10px,1.7vmax,12.5px);line-height:1.2;padding:.18em .75em;text-wrap:balance}
+/* 上端までHPが来るときは、足元と操作欄の間に置く。 */
+@media(max-height:359px),(max-width:359px){.small.fight #log{top:auto;bottom:calc(var(--ph) + 3px)}}
 #app .logs:empty:after{content:"まだ、なにも書かれていない。"}
 .tabs button{min-height:2.68em}
 #app .stat{justify-content:space-between}

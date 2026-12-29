@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 LAB = Path(__file__).resolve().parents[1]
 ROOT = LAB.parents[1]
-OUT = ROOT / 'tmp' / 'magic43'
+OUT = ROOT / 'tmp' / 'magic-lab'
 sys.dont_write_bytecode = True
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -43,7 +43,7 @@ def lab(view='1600x900', dpr=1.5, size=(1500, 1000), touch=False, query='', kit=
         page.on('requestfailed', lambda r: errors.append('読込失敗 ' + r.url))
         if kit:
             text = (LAB / 'kit' / 'magic.js').read_text(encoding='utf-8')
-            page.route('**/magic-polish-phase4-3/art/*.js', lambda r: r.fulfill(body=text if r.request.url.endswith('/base.js') else '', content_type='text/javascript'))
+            page.route('**/magic-polish-phase4-3/art/*.js*', lambda r: r.fulfill(body=text if r.request.url.split('?')[0].endswith('/base.js') else '', content_type='text/javascript'))
         page.goto((LAB / 'stage.html').as_uri() + f'?tool&view={view}&dpr={dpr}{query}')
         page.wait_for_function('typeof Lab!=="undefined"')
         page.evaluate(PAPER)

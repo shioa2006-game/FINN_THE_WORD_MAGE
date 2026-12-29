@@ -9,10 +9,18 @@
   const sheet = i => sheets[i] ||= Object.assign(document.createElement('canvas'), { width: SIZE, height: SIZE }).getContext('2d');
   K.sheets = () => sheets.length;
   K.skin = (g, job, layers) => {
-    const mx = g.getTransform(), dev = hypot(mx.a, mx.b), x0 = -job.w * .8 - 26, x1 = -x0, y0 = -job.h * 1.24 - 26, y1 = 30, q = min(max(.5, dev), 2.4, (SIZE - 6) / (x1 - x0), (SIZE - 6) / (y1 - y0)), W = ceil((x1 - x0) * q) + 4, H = ceil((y1 - y0) * q) + 4;
-    const a = sheet(0), b = sheet(1), d = sheet(2), wipe = c => { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, W, H); }, aim = c => c.setTransform(q, 0, 0, q, 2 - x0 * q, 2 - y0 * q);
+    const mx = g.getTransform(), dev = hypot(mx.a, mx.b), x0 = -job.w * .8 - 26, x1 = -x0, y0 = -job.h * 1.24 - 26, y1 = 30;
+    // 人物を同じ解像度で貼り直す場合は作業用画布の原点を実画素に合わせる。
+    // 足もとや杖先は丸めず、余白を変えて顔の細線の二重補間を防ぐ。
+    const cap = min(2.4, (SIZE - 6) / (x1 - x0), (SIZE - 6) / (y1 - y0));
+    const exact = !mx.b && !mx.c && dev > 0 && mx.d > 0 && max(dev, mx.d) <= cap;
+    const q = exact ? dev : min(max(.5, job.e.d.person ? dev * 1.4 : dev), cap), qy = exact ? mx.d : q;
+    const align = (x, a, b, z) => exact ? (Math.round(b + a*x) - b)/a - 2/z : x - 2/z;
+    const left = align(x0, mx.a, mx.e, q), top = align(y0, mx.d, mx.f, qy);
+    const W = ceil((x1 - x0) * q) + 4, H = ceil((y1 - y0) * qy) + 4;
+    const a = sheet(0), b = sheet(1), d = sheet(2), wipe = c => { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, W, H); }, aim = c => c.setTransform(q, 0, 0, qy, -left * q, -top * qy);
     K.stats.skin++; wipe(a); a.save(); aim(a); a.lineCap = a.lineJoin = 'round'; job.paint(a); a.restore(); a.setTransform(1, 0, 0, 1, 0, 0); a.globalAlpha = 1; a.globalCompositeOperation = 'source-over';
-    const lay = src => g.drawImage(src.canvas, 0, 0, W, H, x0 - 2 / q, y0 - 2 / q, W / q, H / q);
+    const lay = src => g.drawImage(src.canvas, 0, 0, W, H, left, top, W / q, H / qy);
     lay(a); let rims = 0;
     const S = {
       q, x0, y0, x1, y1, job,
@@ -22,7 +30,7 @@
       },
       rim(c, dx, dy, col, k = 1) {
         if (job.busy && rims++) return; // 混んでいるときは、重ねごとに1本だけ
-        wipe(d); d.drawImage(a.canvas, 0, 0, W, H, 0, 0, W, H); d.globalCompositeOperation = 'destination-out'; d.drawImage(a.canvas, 0, 0, W, H, dx * q, dy * q, W, H); d.globalCompositeOperation = 'source-in'; if (typeof col === 'function') { aim(d); col(d); d.setTransform(1, 0, 0, 1, 0, 0); } else { d.fillStyle = col; d.fillRect(0, 0, W, H); }
+        wipe(d); d.drawImage(a.canvas, 0, 0, W, H, 0, 0, W, H); d.globalCompositeOperation = 'destination-out'; d.drawImage(a.canvas, 0, 0, W, H, dx * q, dy * qy, W, H); d.globalCompositeOperation = 'source-in'; if (typeof col === 'function') { aim(d); col(d); d.setTransform(1, 0, 0, 1, 0, 0); } else { d.fillStyle = col; d.fillRect(0, 0, W, H); }
         c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha *= min(1, k); c.drawImage(d.canvas, 0, 0, W, H, 0, 0, W, H); c.restore();
       },
       all(c, col) { c.fillStyle = col; c.fillRect(x0, y0, x1 - x0, y1 - y0); },

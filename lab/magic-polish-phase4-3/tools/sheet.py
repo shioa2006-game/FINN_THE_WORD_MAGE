@@ -1,5 +1,5 @@
 """状態と演出の比較画像を作る。
-  python -B tools/sheet.py state fire,burnt mokujin,cow   手もとの確認用。tmp/magic43/ に出る（git の対象外）
+  python -B tools/sheet.py state fire,burnt mokujin,cow   手もとの確認用。tmp/magic-lab/ に出る（git の対象外）
   python -B tools/sheet.py ev burn,blaze 名前                   着弾を並べる（手もとの確認用）
   python -B tools/sheet.py release                        images/ の比較画像を全部作り直す（4つ並列、1分弱）
   python -B tools/sheet.py release states-1               1枚だけ

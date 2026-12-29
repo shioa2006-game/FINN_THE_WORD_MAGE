@@ -4,9 +4,9 @@
   'use strict';
   const { A, hash: H } = K, { lerp, clamp } = A, { sin, cos, PI, max, min, round } = Math;
   function cracks(job) {
-    const f = job.form, m = job.m; if (m.crackKey === f.t && m.cracks) return m.cracks; const out = [];
+    const f = job.form, m = job.m; if (m.crackKey === f && m.cracks) return m.cracks; const out = [];
     for (let i = 0; i < 9 && out.length < 5; i++) { const y = lerp(f.bottom, f.top, .08 + .84 * H(i * 5 + job.seed)), [a, b] = f.span(y), left = i % 2, q = [[left ? a : b, y]]; let an = (left ? 0 : PI) + (H(i + 3) - .5) * 1.2, l = f.h * (.05 + .05 * H(i + 8)), [x, Y] = q[0]; for (let j = 0; j < 4; j++) { an += (H(i * 9 + j * 3) - .5) * 1.7; x += cos(an) * l; Y += sin(an) * l * .9 + l * .12; q.push([x, Y]); } if (q.some(([u, v]) => K.onFace(job, u, v, -4))) continue; out.push(q); }
-    m.crackKey = f.t; return m.cracks = out;
+    m.crackKey = f; return m.cracks = out;
   }
   const born = e => / tera /.test(` ${e.d.tags || ''} `);
   K.state('stone', {

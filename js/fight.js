@@ -52,7 +52,7 @@
     let T0 = []; const fin = id('fin'), done = async () => { if (cfg.after1) { const r = await cfg.after1(b); if (r) return r; } fell(); const o = B.outcome(b); if (o) { await HV.wait(500); return o; } return null; }; let r;
     const fell = why => { const K = b.ko || []; b.ko = []; if (!K.length) return; const own = K[0].d.koText, N = K.map(e => e.name), n = N.length > 3 ? N[0] + 'たち' : N.join('と '); U.log(own ? own.replace('{n}', n) : `${n}は、${why || '目をまわして'} 逃げていった。`); };
     if (act.k === 'flee') { se('whoosh'); U.log('うまく にげきった！'); await HV.wait(600); return 'flee'; }
-    if (act.k === 'breath') { const q = B.breathe(b); HV.magic.accent('guard',G.body(fin)); X.text(fin.x, G.head(fin).y, `声 +${q.n}`, '#a8dcff'); se('heal'); U.log('フィンは 大きく 息をすった。声が もどってくる。（身がまえて、痛みも 半分）'); await HV.wait(650); }
+    if (act.k === 'breath') { const q = B.breathe(b); HV.magic.accent('guard',G.body(fin)); amount(fin, `声 +${q.n}`, '#a8dcff'); se('heal'); U.log('フィンは 大きく 息をすった。声が もどってくる。（身がまえて、痛みも 半分）'); await HV.wait(650); }
     else if (act.k === 'item') await item(b, act.i);
     else if (act.k === 'cast') {
       fin.cast = 1; const it = B.castG(b, act.sp), effects=[]; let T = []; U.say(fin, HV.lang.kana((act.sp.who.sel || []).concat(act.sp.fx)) + '！', 1200);
@@ -65,14 +65,40 @@
     for (const u of B.foes(b)) { if (u.gone) continue; const st = B.enemyAct(b, u); if (st) await showFoe(b, u, st); if (cfg.onFoe) await cfg.onFoe(b, u, st); U.refresh(); if ((r = await done())) return r; }
     const tm = B.endRound(b); if (tm.hits.length) { for (const h of tm.hits) hit(b, h, null, 1); tm.hits.filter(h => h.calm && h.note).forEach(h => U.log(h.note.replace(/\{n\}/g, id(h.id).name))); const w = tm.hits.filter(h => h.ko); if (w.length) fell(w.every(h => h.ev === 'burning') ? '火の 熱さに 目をまわして' : w.every(h => h.ev === 'land') ? 'どすんと 落ちて、目をまわして' : ''); await HV.wait(420); } tm.notes.forEach(w => U.log(`「${WD[w].kana}」の字が もどってきた。`)); if ((r = await done())) return r; return null;
   }
-  async function item(b, k) { HV.S.items[k]--; se('item'); if (k === 'pan') { B.party(b).forEach(u => { const n = Math.min(18, u.max - u.hp); u.hp += n; X.text(u.x, G.head(u).y, '+' + n, '#a8f0a0'); X.ev('heal', G.body(u), 1); }); U.log('みんなで 焼きたてパンを ほおばった！'); } else if (k === 'drop') { const n = Math.min(12, b.maxVoice - b.voice); b.voice += n; const u = id('fin'); X.text(u.x, G.head(u).y, `声 +${n}`, '#a8dcff'); U.log('のどが すうっとした。声が もどった！'); } else { B.foes(b).forEach(u => { u.t.blind = 1; X.ev('dazzle', G.body(u), 1); }); se('flash'); U.log('ぱっと 粉が ひろがった！ 相手は 目が くらんでいる。'); } await HV.wait(750); }
+  async function item(b, k) { HV.S.items[k]--; se('item'); if (k === 'pan') { B.party(b).forEach(u => { const n = Math.min(18, u.max - u.hp); u.hp += n; amount(u, '+' + n, '#a8f0a0'); X.ev('heal', G.body(u), 1); }); U.log('みんなで 焼きたてパンを ほおばった！'); } else if (k === 'drop') { const n = Math.min(12, b.maxVoice - b.voice); b.voice += n; const u = id('fin'); amount(u, `声 +${n}`, '#a8dcff'); U.log('のどが すうっとした。声が もどった！'); } else { B.foes(b).forEach(u => { u.t.blind = 1; X.ev('dazzle', G.body(u), 1); }); se('flash'); U.log('ぱっと 粉が ひろがった！ 相手は 目が くらんでいる。'); } await HV.wait(750); }
 
   // できごとを ひとつ 見せる
   const note = (e, h) => { const t = h.note || (L.EV[h.ev] ? L.text(h.ev, e, h.tok || { w: 'ruf' }) : ''); return t ? t.replace(/\{n\}/g, e.name) : ''; };
+  // 直前の描画で決まったHPと予告の上に数字を出す。画面上端や隣の札に
+  // ぶつかるときだけ、両肩のうち隣の人物まで余裕のある方へ移す。
+  const labels = new WeakMap();
+  function amount(e, value, col, r=34) {
+    const h=G.head(e), label=labels.get(e), width=String(value).length*r*.33+9;
+    let x=h.x, y=Math.min(h.y-36,label?.top??Infinity)-9;
+    const others=W.ents.filter(u=>u!==e && u.max && !u.gone);
+    const crowded=others.some(u=>{
+      const q=labels.get(u);
+      return q && Math.abs(q.x-x)<q.half+width && y>q.top && y-r-34<q.y;
+    });
+    if (crowded || y-r-34 < G.pt({offsetX:0,offsetY:0}).y+100) {
+      const b=G.box(e), offset=HV.clamp(b.w*.45,40,100)+width;
+      y=h.y+Math.min(115,Math.max(r+45,b.h*.39));
+      let space=-Infinity;
+      for(const sign of [e.side==='a'?1:-1,e.side==='a'?-1:1]){
+        const dx=h.x+offset*sign;
+        let gap=Math.min(dx,1600-dx);
+        for(const u of others){
+          const box=G.box(u);
+          if(y>=box.y-box.h-70 && y-r-34<box.y) gap=Math.min(gap,Math.abs(dx-box.x)-box.w*.36);
+        }
+        if(gap>space){space=gap;x=dx;}
+      }
+    }
+    X.text(HV.clamp(x,width,1600-width),y,value,col,r);
+  }
   function hit(b, h, lines, quiet) {
     const e = id(h.id); if (!e) return; HV.castArt.react(e,h.carry || h.ev);
-    const bd = HV.objects.impact(e), big = h.dmg >= 20; if (h.ev && X.has(h.ev)) X.ev(h.ev, bd, quiet); if (h.boom) { X.ev('crack', bd); X.ev('blaze', bd); } if (h.dmg) { if (!quiet || h.dmg > 3) se('hit'); X.text(e.x + (Math.random() - .5) * 26, G.head(e).y + 14, h.dmg, e.side === 'a' ? '#ff9a8a' : '#fff6c8', big ? 58 : h.dmg >= 10 ? 46 : 36); G.poke(e, .1, big ? 14 : 8); flash[e.id] = .25; } if (h.heal) X.text(e.x, G.head(e).y + 6, '+' + h.heal, '#a8f0a0', 34);
-    if (h.ev === 'guard') se('guard');
+    const bd = HV.objects.impact(e), big = h.dmg >= 20; const sound = h.ev && X.has(h.ev) && X.ev(h.ev, bd, quiet); if (h.boom) { X.ev('crack', bd); X.ev('blaze', bd); } if (h.dmg) { if (sound !== 'hit' && (!quiet || h.dmg > 3)) se('hit'); amount(e, h.dmg, e.side === 'a' ? '#ff9a8a' : '#fff6c8', big ? 58 : h.dmg >= 10 ? 46 : 36); G.poke(e, .1, big ? 14 : 8); flash[e.id] = .25; } if (h.heal) amount(e, '+' + h.heal, '#a8f0a0', 34);
     if (h.chain) h.chain.forEach(q => { if (q.id !== h.id || q.dmg) hit(b, q, null, 1); }); if (e.gone) { e.fade = h.calm ? 1.9 : 1; if (h.calm || e.gone === 'calm') { HV.magic.accent('calm',bd); X.burst('spark', bd.cx, bd.cy, 16, { col: ['#ffcf8a', '#ff9ab4', '#fff'], v: 190, r: 12 }); se('pal'); X.text(e.x, G.head(e).y - 10, 'おだやかに なった', '#ffd8a0', 28, 1.7); } else if (e.gone === 'ko' && !e._ko) { e._ko = 1; (b.ko = b.ko || []).push(e); se('ko'); X.burst('smoke', bd.cx, bd.cy, 9, { col: ['#fff', '#e0d8f0'], v: 120, r: 20 }); } }
     if (h.down || e.down) { if (!e._dn) { e._dn = 1; se('ko'); U.log(`${e.name}は、もう 立てない……！`); } }
     if (lines) { const t = note(e, h); if (t) lines.push({ t, k: h.ev + (h.note ? h.id : ''), n: e.name, h }); }
@@ -81,8 +107,8 @@
     const g = {}; L1.forEach(q => { const k = q.k; (g[k] = g[k] || []).push(q); }); const out = Object.values(g).map(a => a.length > 1 && !a[0].h.note && L.EV[a[0].h.ev] ? L.text(a[0].h.ev, { name: a.length > 3 ? a[0].n + 'たち' : a.map(z => z.n).join('と ') }, st.tok) : a[0].t); U.log([...new Set(out)].slice(0, 3)); HV.play.record(st.hits.filter(h => h.ev).map(h => ({ ev: h.ev }))); U.refresh(); await HV.wait(640); }
   const LN = { look: ['「まずは、よーく 見よう！」ロッタは 身がまえた。'], fire: ['「イグ！」ロッタの炎が とぶ！', '「燃えろーっ、イグ！」'], smash: ['「ハンマーの 時間だよ！」', '「どっせーい！」'], cheer: ['「声、出てるよ！ がんばれ！」'], guard: ['ニルスが、そっと 前に出た。'], heal: ['「……じっとして。すぐ すむから」'], sneak: ['いつのまにか、ニルスが 後ろにいた。'], bump: ['{n}の たいあたり！'] };
   async function showAct(b, st) {
-    const u = id(st.by), h = st.hits[0], t = h && id(h.id); if (st.act === 'skip') { U.log(st.note.replace('{n}', u.name)); await HV.wait(500); return; } const ln = LN[st.act]; const soft = st.act === 'cheer' || st.act === 'guard'; b.did = b.did || {}; if (!soft || !b.did[st.act]) U.log(ln[b.turn % ln.length].replace('{n}', u.name)); b.did[st.act] = 1; const x = u.x, y = u.y; if (st.act === 'fire' && t) { u.mood = 'brave'; u.cast = 1; await HV.play.fly('ig', [t], false, u); u.cast = 0; } else if (t && ['smash', 'sneak', 'bump'].includes(st.act)) { if (st.act === 'sneak') u.alpha = .35; await G.move(u, t.x - 95, t.y + 6, 190, 40); u.alpha = undefined; X.ev(h.ev === 'smash' ? 'smash' : 'sneak', G.body(t)); } if (st.voice !== undefined) { const f = id('fin'); if (st.voice) HV.castArt.cue(u,u.kind==='lotta'?'joy':'smile',.78,'happy'); if (st.voice) X.text(f.x, G.head(f).y, `声 +${st.voice}`, '#a8dcff'); u.mood = 'laugh'; se('pal'); }
-    const L1 = []; st.hits.forEach(q => hit(b, q, q.note ? L1 : null)); L1.forEach(q => U.log(q.t)); await HV.wait(st.act === 'cheer' || st.act === 'guard' ? 300 : 340); if (u.x !== x) await G.move(u, x, y, 190, 20); u.mood = 'normal'; if (st.steal) { const c = 2 + b.lv; HV.S.coin += c; U.log(`「……これ、落ちてた」ニルスが ${c}コイン ひろってきた。`); se('item'); } U.refresh();
+    const u = id(st.by), h = st.hits[0], t = h && id(h.id); if (st.act === 'skip') { U.log(st.note.replace('{n}', u.name)); await HV.wait(500); return; } const ln = LN[st.act]; const soft = st.act === 'cheer' || st.act === 'guard'; b.did = b.did || {}; if (!soft || !b.did[st.act]) U.log(ln[b.turn % ln.length].replace('{n}', u.name)); b.did[st.act] = 1; const x = u.x, y = u.y; if (st.act === 'fire' && t) { u.mood = 'brave'; u.cast = 1; await HV.play.fly('ig', [t], false, u); u.cast = 0; } else if (t && ['smash', 'sneak', 'bump'].includes(st.act)) { if (st.act === 'sneak') u.alpha = .35; await G.move(u, t.x - 95, t.y + 6, 190, 40); u.alpha = undefined; } if (st.voice !== undefined) { const f = id('fin'); if (st.voice) HV.castArt.cue(u,u.kind==='lotta'?'joy':'smile',.78,'happy'); if (st.voice) amount(f, `声 +${st.voice}`, '#a8dcff'); u.mood = 'laugh'; se('pal'); }
+    const L1 = []; st.hits.forEach(q => hit(b, q, q.note ? L1 : null)); L1.forEach(q => U.log(q.t)); U.refresh(); await HV.wait(st.act === 'cheer' || st.act === 'guard' ? 300 : 340); if (u.x !== x) await G.move(u, x, y, 190, 20); u.mood = 'normal'; if (st.steal) { const c = 2 + b.lv; HV.S.coin += c; U.log(`「……これ、落ちてた」ニルスが ${c}コイン ひろってきた。`); se('item'); }
   }
   async function showFoe(b, u, st) {
     if (st.k==='skip' && u.kind==='yoroi' && st.why==='blind') HV.castArt.cue(u,'guard',.64);
@@ -134,6 +160,7 @@
         const penalty=Math.max(0,top+tall-dy)*4+Math.abs(dx-h.x)*.9+h.y-dy;
         if(penalty<best){best=penalty;x=dx;y=Math.max(top+tall,dy);}
       }
+      labels.set(e,{x,y,half,top:y-tall});
       used.push({x,y,half,tall});
       used.sort((a,b)=>b.y-a.y);
       if(Math.abs(h.x-x)>r||h.y-y>r){

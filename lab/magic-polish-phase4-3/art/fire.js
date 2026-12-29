@@ -36,13 +36,13 @@
 
   // 奥の炎の根。上の縁を等間隔にたどり、少しだけばらす
   function roots(job) {
-    const f = job.form, m = job.m, key = f.t + (job.busy ? .5 : 0); if (m.fireKey === key && m.fire) return m.fire; const [many, big, style] = job.mat.burn, unit = clamp(min(f.w, f.h * 1.1) * .34, 13, 62) * big, n = clamp(round(f.w / (unit * .62) * many), 3, job.busy ? 5 : 11), back = [], front = [], s0 = job.seed * 3.1;
+    const f = job.form, m = job.m, key = f; if (m.fireKey === key && m.fireBusy === job.busy && m.fire) return m.fire; const [many, big, style] = job.mat.burn, unit = clamp(min(f.w, f.h * 1.1) * .34, 13, 62) * big, n = clamp(round(f.w / (unit * .62) * many), 3, job.busy ? 5 : 11), back = [], front = [], s0 = job.seed * 3.1;
     for (let i = 0; i < n; i++) { const u = clamp((i + .5) / n + (H(i + s0) - .5) * .5 / n, .05, .95), x = lerp(f.x0, f.x1, u), y = f.roof(x), side = u * 2 - 1, up = (f.bottom - y) / f.h, k = (.62 + .55 * H(i * 3 + s0)) * (.68 + .5 * up); back.push({ x: x - side * unit * .1, y: y + unit * .42, w: unit * (.72 + .3 * H(i + 9)), h: unit * 1.72 * k, lean: side * .13, s: i * 2.17 + s0 }); }
     // 横に張り出した所からも立てる。背の高い体では、肩・ひじ・すその順に小さく
     const tall = f.h > f.w * 1.25; if (tall) for (const [v, k] of job.busy ? [[.5, .8]] : [[.62, .8], [.34, .7], [.14, .55]]) for (const d of [-1, 1]) { const y = lerp(f.bottom, f.top, v), [a, b] = f.span(y), x = d < 0 ? a : b; back.push({ x: x - d * unit * .16, y: y + unit * .3, w: unit * .7 * k, h: unit * 1.5 * k, lean: d * .16, s: v * 21 + d + s0 }); }
     // 手前。低い所だけ。顔と重なる候補は使わない
     const fn = style === 'leap' ? 3 : 2; for (let i = 0; i < fn; i++) { const u = fn === 2 ? [.2, .82][i] : [.16, .52, .86][i], y = lerp(f.bottom, f.top, tall ? .07 + .05 * H(i + s0) : .1 + .1 * H(i + s0)), [a, b] = f.span(y), x = lerp(a, b, u), z = unit * (style === 'leap' ? .62 : .46) * (.8 + .4 * H(i + s0 + 5)); if (!K.onFace(job, x, y - z * .9, z * .7)) front.push({ x, y, w: z * .8, h: z * 1.5, lean: (u - .5) * .22, s: i * 3.3 + s0 + 1 }); }
-    m.fireKey = key; return m.fire = { back, front, unit, style };
+    m.fireBusy = job.busy; m.fireKey = key; return m.fire = { back, front, unit, style };
   }
   const own = e => e.kind === 'odile' || e.kind === 'forge' || e.d.fireBody || e.kind === 'river' || e.kind === 'bridge';
   K.state('fire', {

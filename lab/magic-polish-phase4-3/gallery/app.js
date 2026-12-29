@@ -64,7 +64,7 @@
   }
   function mark() { for (const b of $$('.seg')) b.mark?.(); $('#play').textContent = S.play ? '止める' : '再生'; $('#screens').dataset.show = S.show; [...$('#tabs').children].forEach((b, i) => b.setAttribute('aria-selected', TABS()[i][0] === S.tab)); $('#who').hidden = false; $('#room').value = S.room; show(); }
   function build() {
-    seg('#rate', [[.1, '1/10'], [.25, '1/4'], [.5, '1/2'], [1, '等速']], 'rate', () => {}); seg('#show', [['old', '現行'], ['new', '改善'], ['both', '左右']], 'show', () => reload(S.T)); seg('#zoom', [['near', '拡大'], ['far', '本編の大きさ']], 'zoom', () => reload(S.T)); seg('#size', SIZES, 'size');
+    seg('#rate', [[.1, '1/10'], [.25, '1/4'], [.5, '1/2'], [1, '等速']], 'rate', () => {}); seg('#show', [['old', '統合前'], ['new', '統合後'], ['both', '左右']], 'show', () => reload(S.T)); seg('#zoom', [['near', '拡大'], ['far', '本編の大きさ']], 'zoom', () => reload(S.T)); seg('#size', SIZES, 'size');
     $('#room').replaceChildren(...Object.entries(ROOMS).map(([k, n]) => el('option', { value: k, textContent: n }))); $('#room').onchange = e => { S.room = e.target.value; reload(); };
     $('#tabs').replaceChildren(...TABS().map(([k, n]) => { const b = el('button', { type: 'button', textContent: n, onclick: () => { S.tab = k; if (k === 'combo') S.kind = COMBOS[S.combo][2]; if (k === 'mix') S.kind = MIXES[S.mix][2]; draw(); reload(); } }); b.setAttribute('role', 'tab'); return b; }));
     $('#play').onclick = () => { S.play = !S.play; if (S.play && S.T >= S.len - .01) reload(); mark(); }; $('#again').onclick = () => { S.play = true; reload(); }; const step = d => { S.play = false; go(S.T + d); mark(); }; $('#back').onclick = () => step(-1 / 30); $('#fore').onclick = () => step(1 / 30);
@@ -73,5 +73,5 @@
     draw(); window.LabApp = { S, reload, go, draw, get info() { return info; }, get idle() { return wait <= 0; } };
   }
   const dpr = innerWidth < 760 ? .6 : Math.min(1, (innerWidth / 2) * devicePixelRatio / 1600 * 1.15).toFixed(2);
-  for (const f of $$('figure')) { const n = f.dataset.pane, i = f.querySelector('iframe'); i.src = `stage.html?pane=${n}&dpr=${dpr}`; panes[n] = i.contentWindow; }
+  for (const f of $$('figure')) { const n = f.dataset.pane, i = f.querySelector('iframe'); i.src = `stage.html?v=0.3.0&pane=${n}&dpr=${dpr}`; panes[n] = i.contentWindow; }
 })();

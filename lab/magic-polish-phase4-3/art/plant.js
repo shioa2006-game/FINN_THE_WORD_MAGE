@@ -5,13 +5,13 @@
   const { A, hash: H } = K, { lerp, clamp } = A, { sin, cos, PI, max, min, round, hypot, atan2 } = Math;
   /* つるの道。2本が反対向きに回る。戻り値の front は手前を通る区間 */
   function paths(job) {
-    const f = job.form, m = job.m; if (m.vineKey === f.t && m.vine) return m.vine; const face = job.faces, limit = face.length ? min(...face.map(([, y, r]) => y > f.top + f.h * .5 ? y + r * 1.1 : y + r * 1.25)) : lerp(f.bottom, f.top, .86), low = face.some(([x, y]) => y > lerp(f.bottom, f.top, .4) || Math.abs(x - (f.x0 + f.x1) / 2) > f.w * .16), list = [], turns = clamp(f.h / max(40, f.w) * .8, .8, 1.7);
+    const f = job.form, m = job.m; if (m.vineKey === f && m.vine) return m.vine; const face = job.faces, limit = face.length ? min(...face.map(([, y, r]) => y > f.top + f.h * .5 ? y + r * 1.1 : y + r * 1.25)) : lerp(f.bottom, f.top, .86), low = face.some(([x, y]) => y > lerp(f.bottom, f.top, .4) || Math.abs(x - (f.x0 + f.x1) / 2) > f.w * .16), list = [], turns = clamp(f.h / max(40, f.w) * .8, .8, 1.7);
     for (let j = 0; j < 2; j++) {
       const q = [], n = 40, dir = j ? -1 : 1, top = low ? lerp(f.bottom, f.top, .8 - j * .16) : lerp(f.bottom, max(limit, f.top + f.h * .12), j ? .74 : 1);
       for (let i = 0; i <= n; i++) { const u = i / n, y = lerp(f.bottom - 2, top, u), [a, b] = f.span(y), g = PI * (.05 + (j ? .1 : 0)) + u * turns * PI * 2, cx = (a + b) / 2, half = (b - a) / 2 + 2, z = sin(g); let x = cx - dir * cos(g) * half; const hid = K.onFace(job, x, y, 5); const sag = max(0, z) * clamp(half * .3, 3, 20) + sin(u * 19 + j * 2) * 1.3; q.push({ x, y: y + sag, front: z > 0 && !hid, side: x < cx ? -1 : 1 }); }
       list.push(q);
     }
-    m.vineKey = f.t; return m.vine = list;
+    m.vineKey = f; return m.vine = list;
   }
   const runs = (q, front, grow) => { const out = [], last = (q.length - 1) * grow; let cur = null; for (let i = 0; i < q.length; i++) { if (i > last + 1) break; const e = i > last ? last - i + 1 : 1, p = e < 1 && i ? [lerp(q[i - 1].x, q[i].x, e), lerp(q[i - 1].y, q[i].y, e)] : [q[i].x, q[i].y]; if (q[i].front === front) { if (!cur) { cur = { i0: i, p: i ? [[q[i - 1].x, q[i - 1].y]] : [] }; out.push(cur); } cur.p.push(p); } else if (cur) { cur.p.push(p); cur = null; } } if (cur) cur.end = 1; return out.filter(r => r.p.length > 1); };
   // 葉。丸みのある若葉。u は開き具合
@@ -40,11 +40,11 @@
   K.state('vine', { order: 90, rate: [1.25, .45], when: (s, e) => s.vine && e.kind !== 'bridge' && e.kind !== 'river', under(c, job, a) { climb(c, job, a, false); }, over(c, job, a) { climb(c, job, a, true); } });
   // 花のつく所。頭の横にひとかたまり、つるがあれば茎の上にも
   function spots(job) {
-    const f = job.form, m = job.m; if (m.bloomKey === f.t && m.bloomAt) return m.bloomAt; const [x, y, r] = job.faces[0] || [lerp(f.x0, f.x1, .62), f.top + f.h * .2, min(f.w, f.h) * .3], z = clamp(min(f.w, f.h) * .105, 6, 15) * (job.faces.length ? 1 : .85), out = [], side = x < -f.w * .12 ? 1 : job.seed % 2 ? 1 : -1;
+    const f = job.form, m = job.m; if (m.bloomKey === f && m.bloomAt) return m.bloomAt; const [x, y, r] = job.faces[0] || [lerp(f.x0, f.x1, .62), f.top + f.h * .2, min(f.w, f.h) * .3], z = clamp(min(f.w, f.h) * .105, 6, 15) * (job.faces.length ? 1 : .85), out = [], side = x < -f.w * .12 ? 1 : job.seed % 2 ? 1 : -1;
     // 頭の上の縁に沿って、横へ流れるように3輪
     for (const [d, k, i] of [[.5, 1.15, 0], [.95, .82, 1], [.08, .66, 2]]) { const X = clamp(x + side * r * d, f.x0 + 3, f.x1 - 3), Y = max(f.roof(X) + z * .42, y - r * 1.9); out.push([X, Y, z * k, i]); }
     if (!job.s.vine) { const Y = lerp(f.bottom, f.top, .42), [a, b] = f.span(Y), X = side > 0 ? [b - z * .5, a + z * .5] : [a + z * .5, b - z * .5]; for (const q of X) if (!K.onFace(job, q, Y, z * .5)) { out.push([q, Y, z * .62, 3]); break; } }
-    m.bloomKey = f.t; return m.bloomAt = out;
+    m.bloomKey = f; return m.bloomAt = out;
   }
   K.state('flower', {
     order: 95, rate: [.7, .4], when: (s, e) => s.flower && !/\bsil\b/.test(e.d.tags || '') && e.kind !== 'bridge' && e.kind !== 'river',

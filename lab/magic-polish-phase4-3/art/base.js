@@ -71,7 +71,30 @@
 
   // ---- 質感の版 ---- つなぎ目のない模様を1度だけ作り、繰り返して使う
   const N = 160, tiles = {};
-  const noise = (seed, oct) => { const f = new Float32Array(N * N); let amp = 1, sum = 0; for (const s of oct) { const g = N / s, v = i => H(i + seed * 17.3 + s * 1.7); for (let y = 0; y < N; y++) { const gy = y / g, y0 = floor(gy), fy = K.smooth(gy - y0); for (let x = 0; x < N; x++) { const gx = x / g, x0 = floor(gx), fx = K.smooth(gx - x0), a = (p, q) => v((p % s) + (q % s) * 57); f[y * N + x] += amp * lerp(lerp(a(x0, y0), a(x0 + 1, y0), fx), lerp(a(x0, y0 + 1), a(x0 + 1, y0 + 1), fx), fy); } } sum += amp; amp *= .55; } for (let i = 0; i < f.length; i++) f[i] /= sum; return f; };
+  // 同じ格子点の値を画素ごとに計算し直さない。元と同じ精度で補間する。
+  const noise = (seed, oct) => {
+    const f = new Float32Array(N * N);
+    let amp = 1, sum = 0;
+    for (const s of oct) {
+      const g = N / s, values = new Float64Array((s - 1) * 58 + 1);
+      for (let i = 0; i < values.length; i++) values[i] = H(i + seed * 17.3 + s * 1.7);
+      const phase = new Float64Array(N), first = new Uint16Array(N), next = new Uint16Array(N);
+      for (let i = 0; i < N; i++) {
+        const u = i / g, p = floor(u);
+        first[i] = p % s; next[i] = (p + 1) % s; phase[i] = K.smooth(u - p);
+      }
+      for (let y = 0; y < N; y++) {
+        const a = first[y] * 57, b = next[y] * 57;
+        for (let x = 0; x < N; x++) {
+          const i = first[x], j = next[x], u = phase[x];
+          f[y * N + x] += amp * lerp(lerp(values[a+i], values[a+j], u), lerp(values[b+i], values[b+j], u), phase[y]);
+        }
+      }
+      sum += amp; amp *= .55;
+    }
+    for (let i = 0; i < f.length; i++) f[i] /= sum;
+    return f;
+  };
   const plate = paint => { const cv = document.createElement('canvas'); cv.width = cv.height = N; const g = cv.getContext('2d'), im = g.createImageData(N, N); paint(im.data); g.putImageData(im, 0, 0); return cv; };
   const MAKE = {
     // すす：濃い所と薄い所がある、かすれた黒茶
@@ -85,5 +108,8 @@
   // 模様を塗りとして使う。scale は1マスの大きさ（絵の座標での長さ）
   K.pattern = (c, name, size = 150, ox = 0, oy = 0) => { const p = c.createPattern(K.tile(name), 'repeat'); p.setTransform?.(new DOMMatrix([size / N, 0, 0, size / N, ox, oy])); return p; };
   K.warm = () => { Object.keys(MAKE).forEach(K.tile); };
+  // 多数の背景を描いたあとで初めて版を作ると、縁取り画布への転送が遅くなる。
+  // 小さな3面（計300 KiB）は舞台の初期化前にそろえて、以後は再利用する。
+  K.warm();
   K.V = V; K.A = A;
 })();

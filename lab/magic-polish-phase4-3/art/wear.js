@@ -15,12 +15,12 @@
   K.mind = (e, t) => { let m = minds.get(e); if (!m) minds.set(e, m = { amt: {}, at: -9, born: t, seed: (e.no || e.seed || [...(e.id || e.kind || 'x')].reduce((q, c) => (q * 7 + c.charCodeAt(0)) % 97, 0)) + 1 }); return m; };
   /* 混み具合。変化している体が10を超えたら busy。縁の光の2本めから先や、火の粉の数を省く。7より減ったら戻す */
   K.busy = false;
-  K.begin = (W, t) => { K.busy = count > (K.busy ? 7 : 10); count = 0; K.form.frame(); if (t < clock - .01) minds = new WeakMap(); clock = t; };
-  K.reset = () => { minds = new WeakMap(); K.clearHits?.(); };
+  K.begin = (W, t) => { K.busy = count > (K.busy ? 7 : 10); count = 0; K.form.frame(); if (t < clock - .01) K.reset(); clock = t; };
+  K.reset = () => { minds = new WeakMap(); K.busy = false; count = clock = 0; K.clearHits?.(); };
 
-  /* 顔のある所。o.points … 骨格から受け取った点（head など）。無ければ台帳の割合を使う */
-  function facesOf(e, k, w, h) {
-    const f = k.face, p = e._pts?.head; if (!f) return [];
+  /* 顔のある所。複数の顔や専用の姿を持つ体には台帳の割合を使う。 */
+  function facesOf(e, k, h, p) {
+    const f = k.face; if (!f) return [];
     if (typeof f === 'function') return f(e).map(q => q.map(v => v * h));
     return [p ? [p.x, p.y, f[2] * h] : [f[0] * h, f[1] * h, f[2] * h]];
   }
@@ -33,13 +33,24 @@
       m.amt[q.name] = a; if (want) { if (!m['on' + q.name]) m['on' + q.name] = gap < .5 ? t : t - 9; m['lv' + q.name] = want; } else if (!a) m['on' + q.name] = 0;
       if (a > 0) live.push([q, a]);
     }
-    m.at = t; if (!live.length) return paint(g); count++;
+    m.at = t; if (!live.length) return paint(g,m); count++;
     // 大勢が同時に変わったコマは、形の測定を数コマに分ける。順番を待つ間（長くて .1 秒）は元の姿のまま描く
-    if (!m.form && gap < .5 && K.form.full()) { for (const [q] of live) { m.amt[q.name] = 0; m['on' + q.name] = 0; } return paint(g); }
-    const mat = K.matter.of(e), job = { e, view, w, h, k, t, m, s, mat, calm, busy: K.busy, seed: m.seed, paint, lift, faces: facesOf(e, mat, w, h), level: n => m['lv' + n] || 1, age: n => t - (m['on' + n] || t), get form() { return K.form(job); } };
+    if (!m.form && gap < .5 && K.form.full()) { for (const [q] of live) { m.amt[q.name] = 0; m['on' + q.name] = 0; } return paint(g,m); }
+    // 同じコマの奥・面・手前で輪郭の測定と補間を共有する。
+    let shape;
+    const mat = K.matter.of(e), job = { e, view, w, h, k, t, m, s, mat, calm, busy: K.busy, seed: m.seed, lift, faces: facesOf(e, mat, h, m.eyes), level: n => m['lv' + n] || 1, age: n => t - (m['on' + n] || t), get form() { return shape ||= K.form(job); },
+      paint(q) {
+        paint(q, m);
+        // 面を塗る直前に更新する。大きく屈んだコマでも目と口をよける。
+        if (m.eyes && job.faces.length === 1 && typeof mat.face !== 'function') {
+          const f = job.faces[0];
+          f[0] = m.eyes.x; f[1] = m.eyes.y;
+        }
+      }
+    };
     if (K.debug?.under !== 0) for (const [q, a] of live) q.under?.(g, job, a);
     const skins = live.filter(([q]) => q.skin && (!view || veil[q.flag || q.name] || q.always));
-    if (skins.length) K.skin(g, job, skins.map(([q, a]) => S => q.skin(S, a, job))); else paint(g);
+    if (skins.length) K.skin(g, job, skins.map(([q, a]) => S => q.skin(S, a, job))); else job.paint(g);
     if (K.debug?.over !== 0) for (const [q, a] of live) q.over?.(g, job, a);
   };
   // 顔に重なるか。余白 r を足して調べる

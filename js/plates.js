@@ -88,6 +88,7 @@
   }
   function finish(c){
     const G=H.stage;
+    window.MagicArt?.finish(c,G.t);
     hits=hits.filter(a=>G.t-a.t<Impact321.lengths[a.ev]&&H.world.ents.includes(a.e));
     for(const {e,ev,t} of hits){
       const b=G.box(e);

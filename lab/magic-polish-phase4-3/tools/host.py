@@ -1,5 +1,4 @@
-"""本編の4ファイルに、Phase 4.3 の接続だけを差し込んだ写しを gallery/host/ に作る。研究室はこの写しで動く（本編は書き換えない）。
-差し込む行がそのまま、本編へ統合するときの変更点になる。
+"""本編4ファイルの接続を調べて gallery/host/ に写す。統合前の版に限って接続を差し込む。
   python -B tools/host.py           写しを作り直す
   python -B tools/host.py --check   いまの本編と写しが合っているか調べる
   python -B tools/host.py --diff    本編との差分を表示する"""
@@ -45,6 +44,18 @@ FILES = sorted({f for f, *_ in EDITS})
 
 def build(name):
     text = (MAIN / name).read_text(encoding='utf-8')
+    # 4.4以降は接続済みの本編が正本。再挿入せずに接続点と写しを照合する。
+    if 'magic-polish-phase4-3/kit/magic.js' in (MAIN.parent / 'index.html').read_text(encoding='utf-8'):
+        marks = {
+            'stage.js': ['K.wear(', 'MagicArt?.begin('],
+            'fx.js': ['MagicArt.impact(', 'MagicArt?.clearHits('],
+            'plates.js': ['MagicArt?.finish('],
+            'magic.js': ['K.trail(', 'K.arrive(', 'MagicArt.impact('],
+        }
+        for key in marks[name]:
+            if text.count(key) != 1:
+                sys.exit(f'{name} の接続を確認してください。{key} が {text.count(key)} か所')
+        return text
     for f, old, new in EDITS:
         if f != name:
             continue
@@ -61,7 +72,7 @@ if __name__ == '__main__':
     for name in FILES:
         text = build(name)
         if '--diff' in sys.argv:
-            a = (MAIN / name).read_text(encoding='utf-8').splitlines()
+            a = (OUT / name if 'MagicArt' in (MAIN / name).read_text(encoding='utf-8') else MAIN / name).read_text(encoding='utf-8').splitlines()
             print('\n'.join(difflib.unified_diff(a, text.splitlines(), 'js/' + name, 'js/' + name + '（4.3 接続後）', lineterm='', n=1)))
         elif '--check' in sys.argv:
             f = OUT / name

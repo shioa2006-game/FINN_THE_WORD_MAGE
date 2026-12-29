@@ -8,11 +8,11 @@
 <link rel="stylesheet" href="gallery/lab.css">
 </head>
 <body>
-<header><h1>魔法の研究室</h1><p>第一章の魔法を、いまの本編と新しい絵で見くらべます。左右は同じ場面、同じ時刻です。</p></header>
+<header><h1>魔法の研究室</h1><p>第一章の魔法を、統合前と統合後の絵で見くらべます。左右は同じ場面、同じ時刻です。</p></header>
 <main>
 <section id="screens" data-show="both">
-  <figure data-pane="old"><iframe title="現行の本編" tabindex="-1"></iframe><figcaption>現行</figcaption></figure>
-  <figure data-pane="new"><iframe title="改善した絵" tabindex="-1"></iframe><figcaption>改善</figcaption></figure>
+  <figure data-pane="old"><iframe title="統合前の魔法" tabindex="-1"></iframe><figcaption>統合前</figcaption></figure>
+  <figure data-pane="new"><iframe title="統合後の魔法" tabindex="-1"></iframe><figcaption>統合後</figcaption></figure>
   <p id="wait" role="status">舞台を用意しています…</p>
 </section>
 <section id="deck" aria-label="再生">
@@ -31,6 +31,6 @@
 <p id="note"></p>
 </main>
 <footer><p>このページは研究用です。本編の記録には触れません。資料：<a href="README.md">README</a>　<a href="STATES.md">状態変化</a>　<a href="IMPACTS.md">着弾</a>　<a href="INTEGRATION_GUIDE.md">統合手順</a>　<a href="VERIFICATION.md">検証記録</a>　<a href="PERFORMANCE.md">性能</a></p></footer>
-<script src="gallery/app.js"></script>
+<script src="gallery/app.js?v=0.3.0"></script>
 </body>
 </html>

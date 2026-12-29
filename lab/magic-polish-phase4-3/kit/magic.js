@@ -77,7 +77,30 @@
 
   // ---- 質感の版 ---- つなぎ目のない模様を1度だけ作り、繰り返して使う
   const N = 160, tiles = {};
-  const noise = (seed, oct) => { const f = new Float32Array(N * N); let amp = 1, sum = 0; for (const s of oct) { const g = N / s, v = i => H(i + seed * 17.3 + s * 1.7); for (let y = 0; y < N; y++) { const gy = y / g, y0 = floor(gy), fy = K.smooth(gy - y0); for (let x = 0; x < N; x++) { const gx = x / g, x0 = floor(gx), fx = K.smooth(gx - x0), a = (p, q) => v((p % s) + (q % s) * 57); f[y * N + x] += amp * lerp(lerp(a(x0, y0), a(x0 + 1, y0), fx), lerp(a(x0, y0 + 1), a(x0 + 1, y0 + 1), fx), fy); } } sum += amp; amp *= .55; } for (let i = 0; i < f.length; i++) f[i] /= sum; return f; };
+  // 同じ格子点の値を画素ごとに計算し直さない。元と同じ精度で補間する。
+  const noise = (seed, oct) => {
+    const f = new Float32Array(N * N);
+    let amp = 1, sum = 0;
+    for (const s of oct) {
+      const g = N / s, values = new Float64Array((s - 1) * 58 + 1);
+      for (let i = 0; i < values.length; i++) values[i] = H(i + seed * 17.3 + s * 1.7);
+      const phase = new Float64Array(N), first = new Uint16Array(N), next = new Uint16Array(N);
+      for (let i = 0; i < N; i++) {
+        const u = i / g, p = floor(u);
+        first[i] = p % s; next[i] = (p + 1) % s; phase[i] = K.smooth(u - p);
+      }
+      for (let y = 0; y < N; y++) {
+        const a = first[y] * 57, b = next[y] * 57;
+        for (let x = 0; x < N; x++) {
+          const i = first[x], j = next[x], u = phase[x];
+          f[y * N + x] += amp * lerp(lerp(values[a+i], values[a+j], u), lerp(values[b+i], values[b+j], u), phase[y]);
+        }
+      }
+      sum += amp; amp *= .55;
+    }
+    for (let i = 0; i < f.length; i++) f[i] /= sum;
+    return f;
+  };
   const plate = paint => { const cv = document.createElement('canvas'); cv.width = cv.height = N; const g = cv.getContext('2d'), im = g.createImageData(N, N); paint(im.data); g.putImageData(im, 0, 0); return cv; };
   const MAKE = {
     // すす：濃い所と薄い所がある、かすれた黒茶
@@ -91,6 +114,9 @@
   // 模様を塗りとして使う。scale は1マスの大きさ（絵の座標での長さ）
   K.pattern = (c, name, size = 150, ox = 0, oy = 0) => { const p = c.createPattern(K.tile(name), 'repeat'); p.setTransform?.(new DOMMatrix([size / N, 0, 0, size / N, ox, oy])); return p; };
   K.warm = () => { Object.keys(MAKE).forEach(K.tile); };
+  // 多数の背景を描いたあとで初めて版を作ると、縁取り画布への転送が遅くなる。
+  // 小さな3面（計300 KiB）は舞台の初期化前にそろえて、以後は再利用する。
+  K.warm();
   K.V = V; K.A = A;
 })();
 
@@ -157,16 +183,21 @@
   const NX = 24, NY = 20, NR = 48, S = 76, AGE = .5; let probe, budget = 1, fresh = 4;
   K.form = job => {
     const m = job.m, f = m.form, sig = job.view ? job.view.o.state + '|' + job.view.o.up + '|' + (job.view.o.form || '') + '|' + job.view.o.mag : '';
-    if (f && (f.sig === sig && (job.view || job.t - f.t < AGE && job.t >= f.t) || budget <= 0)) return blend(m, job.t);
+    // 戦闘不能では膝を折る間だけ短い間隔で測り、立ち姿の輪郭を引きずらない。
+    const down = !!job.e.down;
+    if (m.down !== down) { m.down = down; m.fallAt = job.t; }
+    const falling = down && job.t - m.fallAt < .46;
+    const age = falling ? .08 : AGE;
+    if (f && (f.down === down && f.sig === sig && (job.view || job.t - f.t < age && job.t >= f.t) || budget <= 0)) return blend(m, job.t);
     if (f) budget--; else fresh--; K.stats.form++;
-    const raw = job.view ? fromMask(job) : fromPaint(job); raw.t = job.t; raw.sig = sig; m.past = f && !job.view ? blend(m, job.t) : null; m.form = raw; m.pastT = job.t; return blend(m, job.t);
+    const raw = job.view ? fromMask(job) : fromPaint(job); raw.t = job.t; raw.sig = sig; raw.down = down; m.past = f && !job.view && f.down === down && !falling ? blend(m, job.t) : null; m.form = raw; m.pastT = job.t; return blend(m, job.t);
   };
   // 1コマに測り直すのは1体、はじめて測るのは4体まで
   K.form.frame = () => { budget = 1; fresh = 4; };
   K.form.full = () => fresh <= 0;
   // 前に測った形から、いまの形へ .25 秒で移る
   function blend(m, t) {
-    const f = m.form, p = m.past, u = (t - m.pastT) / .25; if (!p || u >= 1 || u < 0 || p.empty || f.empty) return f;
+    const f = m.form, p = m.past, u = (t - m.pastT) / .25; if (!p || u >= 1 || u < 0 || p.empty || f.empty) { m.past = null; return f; }
     const mixA = (a, b) => a.map((v, i) => Array.isArray(v) ? v.map((q, j) => lerp(q, b[i][j], u)) : lerp(v, b[i], u));
     return Object.assign(kit({ x0: lerp(p.x0, f.x0, u), x1: lerp(p.x1, f.x1, u), top: lerp(p.top, f.top, u), bottom: lerp(p.bottom, f.bottom, u), tops: mixA(p.tops, f.tops), lows: mixA(p.lows, f.lows), sides: mixA(p.sides, f.sides), ring: mixA(p.ring, f.ring), core: mixA(p.core, f.core) }), { t: f.t, sig: f.sig });
   }
@@ -216,10 +247,18 @@
   const sheet = i => sheets[i] ||= Object.assign(document.createElement('canvas'), { width: SIZE, height: SIZE }).getContext('2d');
   K.sheets = () => sheets.length;
   K.skin = (g, job, layers) => {
-    const mx = g.getTransform(), dev = hypot(mx.a, mx.b), x0 = -job.w * .8 - 26, x1 = -x0, y0 = -job.h * 1.24 - 26, y1 = 30, q = min(max(.5, dev), 2.4, (SIZE - 6) / (x1 - x0), (SIZE - 6) / (y1 - y0)), W = ceil((x1 - x0) * q) + 4, H = ceil((y1 - y0) * q) + 4;
-    const a = sheet(0), b = sheet(1), d = sheet(2), wipe = c => { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, W, H); }, aim = c => c.setTransform(q, 0, 0, q, 2 - x0 * q, 2 - y0 * q);
+    const mx = g.getTransform(), dev = hypot(mx.a, mx.b), x0 = -job.w * .8 - 26, x1 = -x0, y0 = -job.h * 1.24 - 26, y1 = 30;
+    // 人物を同じ解像度で貼り直す場合は作業用画布の原点を実画素に合わせる。
+    // 足もとや杖先は丸めず、余白を変えて顔の細線の二重補間を防ぐ。
+    const cap = min(2.4, (SIZE - 6) / (x1 - x0), (SIZE - 6) / (y1 - y0));
+    const exact = !mx.b && !mx.c && dev > 0 && mx.d > 0 && max(dev, mx.d) <= cap;
+    const q = exact ? dev : min(max(.5, job.e.d.person ? dev * 1.4 : dev), cap), qy = exact ? mx.d : q;
+    const align = (x, a, b, z) => exact ? (Math.round(b + a*x) - b)/a - 2/z : x - 2/z;
+    const left = align(x0, mx.a, mx.e, q), top = align(y0, mx.d, mx.f, qy);
+    const W = ceil((x1 - x0) * q) + 4, H = ceil((y1 - y0) * qy) + 4;
+    const a = sheet(0), b = sheet(1), d = sheet(2), wipe = c => { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, W, H); }, aim = c => c.setTransform(q, 0, 0, qy, -left * q, -top * qy);
     K.stats.skin++; wipe(a); a.save(); aim(a); a.lineCap = a.lineJoin = 'round'; job.paint(a); a.restore(); a.setTransform(1, 0, 0, 1, 0, 0); a.globalAlpha = 1; a.globalCompositeOperation = 'source-over';
-    const lay = src => g.drawImage(src.canvas, 0, 0, W, H, x0 - 2 / q, y0 - 2 / q, W / q, H / q);
+    const lay = src => g.drawImage(src.canvas, 0, 0, W, H, left, top, W / q, H / qy);
     lay(a); let rims = 0;
     const S = {
       q, x0, y0, x1, y1, job,
@@ -229,7 +268,7 @@
       },
       rim(c, dx, dy, col, k = 1) {
         if (job.busy && rims++) return; // 混んでいるときは、重ねごとに1本だけ
-        wipe(d); d.drawImage(a.canvas, 0, 0, W, H, 0, 0, W, H); d.globalCompositeOperation = 'destination-out'; d.drawImage(a.canvas, 0, 0, W, H, dx * q, dy * q, W, H); d.globalCompositeOperation = 'source-in'; if (typeof col === 'function') { aim(d); col(d); d.setTransform(1, 0, 0, 1, 0, 0); } else { d.fillStyle = col; d.fillRect(0, 0, W, H); }
+        wipe(d); d.drawImage(a.canvas, 0, 0, W, H, 0, 0, W, H); d.globalCompositeOperation = 'destination-out'; d.drawImage(a.canvas, 0, 0, W, H, dx * q, dy * qy, W, H); d.globalCompositeOperation = 'source-in'; if (typeof col === 'function') { aim(d); col(d); d.setTransform(1, 0, 0, 1, 0, 0); } else { d.fillStyle = col; d.fillRect(0, 0, W, H); }
         c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha *= min(1, k); c.drawImage(d.canvas, 0, 0, W, H, 0, 0, W, H); c.restore();
       },
       all(c, col) { c.fillStyle = col; c.fillRect(x0, y0, x1 - x0, y1 - y0); },
@@ -259,12 +298,12 @@
   K.mind = (e, t) => { let m = minds.get(e); if (!m) minds.set(e, m = { amt: {}, at: -9, born: t, seed: (e.no || e.seed || [...(e.id || e.kind || 'x')].reduce((q, c) => (q * 7 + c.charCodeAt(0)) % 97, 0)) + 1 }); return m; };
   /* 混み具合。変化している体が10を超えたら busy。縁の光の2本めから先や、火の粉の数を省く。7より減ったら戻す */
   K.busy = false;
-  K.begin = (W, t) => { K.busy = count > (K.busy ? 7 : 10); count = 0; K.form.frame(); if (t < clock - .01) minds = new WeakMap(); clock = t; };
-  K.reset = () => { minds = new WeakMap(); K.clearHits?.(); };
+  K.begin = (W, t) => { K.busy = count > (K.busy ? 7 : 10); count = 0; K.form.frame(); if (t < clock - .01) K.reset(); clock = t; };
+  K.reset = () => { minds = new WeakMap(); K.busy = false; count = clock = 0; K.clearHits?.(); };
 
-  /* 顔のある所。o.points … 骨格から受け取った点（head など）。無ければ台帳の割合を使う */
-  function facesOf(e, k, w, h) {
-    const f = k.face, p = e._pts?.head; if (!f) return [];
+  /* 顔のある所。複数の顔や専用の姿を持つ体には台帳の割合を使う。 */
+  function facesOf(e, k, h, p) {
+    const f = k.face; if (!f) return [];
     if (typeof f === 'function') return f(e).map(q => q.map(v => v * h));
     return [p ? [p.x, p.y, f[2] * h] : [f[0] * h, f[1] * h, f[2] * h]];
   }
@@ -277,13 +316,24 @@
       m.amt[q.name] = a; if (want) { if (!m['on' + q.name]) m['on' + q.name] = gap < .5 ? t : t - 9; m['lv' + q.name] = want; } else if (!a) m['on' + q.name] = 0;
       if (a > 0) live.push([q, a]);
     }
-    m.at = t; if (!live.length) return paint(g); count++;
+    m.at = t; if (!live.length) return paint(g,m); count++;
     // 大勢が同時に変わったコマは、形の測定を数コマに分ける。順番を待つ間（長くて .1 秒）は元の姿のまま描く
-    if (!m.form && gap < .5 && K.form.full()) { for (const [q] of live) { m.amt[q.name] = 0; m['on' + q.name] = 0; } return paint(g); }
-    const mat = K.matter.of(e), job = { e, view, w, h, k, t, m, s, mat, calm, busy: K.busy, seed: m.seed, paint, lift, faces: facesOf(e, mat, w, h), level: n => m['lv' + n] || 1, age: n => t - (m['on' + n] || t), get form() { return K.form(job); } };
+    if (!m.form && gap < .5 && K.form.full()) { for (const [q] of live) { m.amt[q.name] = 0; m['on' + q.name] = 0; } return paint(g,m); }
+    // 同じコマの奥・面・手前で輪郭の測定と補間を共有する。
+    let shape;
+    const mat = K.matter.of(e), job = { e, view, w, h, k, t, m, s, mat, calm, busy: K.busy, seed: m.seed, lift, faces: facesOf(e, mat, h, m.eyes), level: n => m['lv' + n] || 1, age: n => t - (m['on' + n] || t), get form() { return shape ||= K.form(job); },
+      paint(q) {
+        paint(q, m);
+        // 面を塗る直前に更新する。大きく屈んだコマでも目と口をよける。
+        if (m.eyes && job.faces.length === 1 && typeof mat.face !== 'function') {
+          const f = job.faces[0];
+          f[0] = m.eyes.x; f[1] = m.eyes.y;
+        }
+      }
+    };
     if (K.debug?.under !== 0) for (const [q, a] of live) q.under?.(g, job, a);
     const skins = live.filter(([q]) => q.skin && (!view || veil[q.flag || q.name] || q.always));
-    if (skins.length) K.skin(g, job, skins.map(([q, a]) => S => q.skin(S, a, job))); else paint(g);
+    if (skins.length) K.skin(g, job, skins.map(([q, a]) => S => q.skin(S, a, job))); else job.paint(g);
     if (K.debug?.over !== 0) for (const [q, a] of live) q.over?.(g, job, a);
   };
   // 顔に重なるか。余白 r を足して調べる
@@ -329,13 +379,13 @@
 
   // 奥の炎の根。上の縁を等間隔にたどり、少しだけばらす
   function roots(job) {
-    const f = job.form, m = job.m, key = f.t + (job.busy ? .5 : 0); if (m.fireKey === key && m.fire) return m.fire; const [many, big, style] = job.mat.burn, unit = clamp(min(f.w, f.h * 1.1) * .34, 13, 62) * big, n = clamp(round(f.w / (unit * .62) * many), 3, job.busy ? 5 : 11), back = [], front = [], s0 = job.seed * 3.1;
+    const f = job.form, m = job.m, key = f; if (m.fireKey === key && m.fireBusy === job.busy && m.fire) return m.fire; const [many, big, style] = job.mat.burn, unit = clamp(min(f.w, f.h * 1.1) * .34, 13, 62) * big, n = clamp(round(f.w / (unit * .62) * many), 3, job.busy ? 5 : 11), back = [], front = [], s0 = job.seed * 3.1;
     for (let i = 0; i < n; i++) { const u = clamp((i + .5) / n + (H(i + s0) - .5) * .5 / n, .05, .95), x = lerp(f.x0, f.x1, u), y = f.roof(x), side = u * 2 - 1, up = (f.bottom - y) / f.h, k = (.62 + .55 * H(i * 3 + s0)) * (.68 + .5 * up); back.push({ x: x - side * unit * .1, y: y + unit * .42, w: unit * (.72 + .3 * H(i + 9)), h: unit * 1.72 * k, lean: side * .13, s: i * 2.17 + s0 }); }
     // 横に張り出した所からも立てる。背の高い体では、肩・ひじ・すその順に小さく
     const tall = f.h > f.w * 1.25; if (tall) for (const [v, k] of job.busy ? [[.5, .8]] : [[.62, .8], [.34, .7], [.14, .55]]) for (const d of [-1, 1]) { const y = lerp(f.bottom, f.top, v), [a, b] = f.span(y), x = d < 0 ? a : b; back.push({ x: x - d * unit * .16, y: y + unit * .3, w: unit * .7 * k, h: unit * 1.5 * k, lean: d * .16, s: v * 21 + d + s0 }); }
     // 手前。低い所だけ。顔と重なる候補は使わない
     const fn = style === 'leap' ? 3 : 2; for (let i = 0; i < fn; i++) { const u = fn === 2 ? [.2, .82][i] : [.16, .52, .86][i], y = lerp(f.bottom, f.top, tall ? .07 + .05 * H(i + s0) : .1 + .1 * H(i + s0)), [a, b] = f.span(y), x = lerp(a, b, u), z = unit * (style === 'leap' ? .62 : .46) * (.8 + .4 * H(i + s0 + 5)); if (!K.onFace(job, x, y - z * .9, z * .7)) front.push({ x, y, w: z * .8, h: z * 1.5, lean: (u - .5) * .22, s: i * 3.3 + s0 + 1 }); }
-    m.fireKey = key; return m.fire = { back, front, unit, style };
+    m.fireBusy = job.busy; m.fireKey = key; return m.fire = { back, front, unit, style };
   }
   const own = e => e.kind === 'odile' || e.kind === 'forge' || e.d.fireBody || e.kind === 'river' || e.kind === 'bridge';
   K.state('fire', {
@@ -441,9 +491,9 @@
   const { A, hash: H } = K, { lerp, clamp } = A, { sin, cos, PI, max, min, round, floor } = Math;
   // しずくが落ちる所。下の縁のうち、地面から離れている所（そで・耳・すそ・鼻先）
   function eaves(job) {
-    const f = job.form, m = job.m; if (m.wetKey === f.t && m.eaves) return m.eaves; const out = [], n = clamp(round(f.w / 26), 3, 6);
+    const f = job.form, m = job.m; if (m.wetKey === f && m.eaves) return m.eaves; const out = [], n = clamp(round(f.w / 26), 3, 6);
     for (let i = 0; i < 40 && out.length < n; i++) { const u = .05 + .9 * H(i * 3.3 + job.seed), x = lerp(f.x0, f.x1, u), side = i % 3 === 0; let y = f.floor(x); if (side) { const v = lerp(f.bottom, f.top, .25 + .5 * H(i + job.seed)), [a, b] = f.span(v); out.push([i % 2 ? a + 1 : b - 1, v]); continue; } if (f.bottom - y > f.h * .07 || i > 24) { if (!out.some(q => Math.abs(q[0] - x) < f.w * .1)) out.push([x, y - 1]); } }
-    m.wetKey = f.t; return m.eaves = out;
+    m.wetKey = f; return m.eaves = out;
   }
   K.state('wet', {
     order: 20, rate: [.35, .7], when: (s, e) => s.wet && !s.ice && !e.d.water && !/\bak\b/.test(e.d.tags || '') && e.kind !== 'bridge',
@@ -519,7 +569,7 @@
     }
   }
   K.state('up', {
-    order: 70, rate: [.5, .34], when: (s, e) => s.up && !e.d.flyer ? s.up : 0,
+    order: 70, rate: [.5, .34], when: (s, e) => s.up && !e.down && !e.d.flyer ? s.up : 0,
     under(c, job, a) {
       if (a < .02) return; const f = job.form, x = (f.x0 + f.x1) / 2, ground = f.bottom + job.lift, r = clamp(f.w * .52, 20, 150) * (.7 + .3 * a);
       K.glow(c, x, f.bottom + 4, clamp(f.w * .5, 18, 110), '#d8fff4', .42 * a);
@@ -542,13 +592,13 @@
   const { A, hash: H } = K, { lerp, clamp } = A, { sin, cos, PI, max, min, round, hypot, atan2 } = Math;
   /* つるの道。2本が反対向きに回る。戻り値の front は手前を通る区間 */
   function paths(job) {
-    const f = job.form, m = job.m; if (m.vineKey === f.t && m.vine) return m.vine; const face = job.faces, limit = face.length ? min(...face.map(([, y, r]) => y > f.top + f.h * .5 ? y + r * 1.1 : y + r * 1.25)) : lerp(f.bottom, f.top, .86), low = face.some(([x, y]) => y > lerp(f.bottom, f.top, .4) || Math.abs(x - (f.x0 + f.x1) / 2) > f.w * .16), list = [], turns = clamp(f.h / max(40, f.w) * .8, .8, 1.7);
+    const f = job.form, m = job.m; if (m.vineKey === f && m.vine) return m.vine; const face = job.faces, limit = face.length ? min(...face.map(([, y, r]) => y > f.top + f.h * .5 ? y + r * 1.1 : y + r * 1.25)) : lerp(f.bottom, f.top, .86), low = face.some(([x, y]) => y > lerp(f.bottom, f.top, .4) || Math.abs(x - (f.x0 + f.x1) / 2) > f.w * .16), list = [], turns = clamp(f.h / max(40, f.w) * .8, .8, 1.7);
     for (let j = 0; j < 2; j++) {
       const q = [], n = 40, dir = j ? -1 : 1, top = low ? lerp(f.bottom, f.top, .8 - j * .16) : lerp(f.bottom, max(limit, f.top + f.h * .12), j ? .74 : 1);
       for (let i = 0; i <= n; i++) { const u = i / n, y = lerp(f.bottom - 2, top, u), [a, b] = f.span(y), g = PI * (.05 + (j ? .1 : 0)) + u * turns * PI * 2, cx = (a + b) / 2, half = (b - a) / 2 + 2, z = sin(g); let x = cx - dir * cos(g) * half; const hid = K.onFace(job, x, y, 5); const sag = max(0, z) * clamp(half * .3, 3, 20) + sin(u * 19 + j * 2) * 1.3; q.push({ x, y: y + sag, front: z > 0 && !hid, side: x < cx ? -1 : 1 }); }
       list.push(q);
     }
-    m.vineKey = f.t; return m.vine = list;
+    m.vineKey = f; return m.vine = list;
   }
   const runs = (q, front, grow) => { const out = [], last = (q.length - 1) * grow; let cur = null; for (let i = 0; i < q.length; i++) { if (i > last + 1) break; const e = i > last ? last - i + 1 : 1, p = e < 1 && i ? [lerp(q[i - 1].x, q[i].x, e), lerp(q[i - 1].y, q[i].y, e)] : [q[i].x, q[i].y]; if (q[i].front === front) { if (!cur) { cur = { i0: i, p: i ? [[q[i - 1].x, q[i - 1].y]] : [] }; out.push(cur); } cur.p.push(p); } else if (cur) { cur.p.push(p); cur = null; } } if (cur) cur.end = 1; return out.filter(r => r.p.length > 1); };
   // 葉。丸みのある若葉。u は開き具合
@@ -577,11 +627,11 @@
   K.state('vine', { order: 90, rate: [1.25, .45], when: (s, e) => s.vine && e.kind !== 'bridge' && e.kind !== 'river', under(c, job, a) { climb(c, job, a, false); }, over(c, job, a) { climb(c, job, a, true); } });
   // 花のつく所。頭の横にひとかたまり、つるがあれば茎の上にも
   function spots(job) {
-    const f = job.form, m = job.m; if (m.bloomKey === f.t && m.bloomAt) return m.bloomAt; const [x, y, r] = job.faces[0] || [lerp(f.x0, f.x1, .62), f.top + f.h * .2, min(f.w, f.h) * .3], z = clamp(min(f.w, f.h) * .105, 6, 15) * (job.faces.length ? 1 : .85), out = [], side = x < -f.w * .12 ? 1 : job.seed % 2 ? 1 : -1;
+    const f = job.form, m = job.m; if (m.bloomKey === f && m.bloomAt) return m.bloomAt; const [x, y, r] = job.faces[0] || [lerp(f.x0, f.x1, .62), f.top + f.h * .2, min(f.w, f.h) * .3], z = clamp(min(f.w, f.h) * .105, 6, 15) * (job.faces.length ? 1 : .85), out = [], side = x < -f.w * .12 ? 1 : job.seed % 2 ? 1 : -1;
     // 頭の上の縁に沿って、横へ流れるように3輪
     for (const [d, k, i] of [[.5, 1.15, 0], [.95, .82, 1], [.08, .66, 2]]) { const X = clamp(x + side * r * d, f.x0 + 3, f.x1 - 3), Y = max(f.roof(X) + z * .42, y - r * 1.9); out.push([X, Y, z * k, i]); }
     if (!job.s.vine) { const Y = lerp(f.bottom, f.top, .42), [a, b] = f.span(Y), X = side > 0 ? [b - z * .5, a + z * .5] : [a + z * .5, b - z * .5]; for (const q of X) if (!K.onFace(job, q, Y, z * .5)) { out.push([q, Y, z * .62, 3]); break; } }
-    m.bloomKey = f.t; return m.bloomAt = out;
+    m.bloomKey = f; return m.bloomAt = out;
   }
   K.state('flower', {
     order: 95, rate: [.7, .4], when: (s, e) => s.flower && !/\bsil\b/.test(e.d.tags || '') && e.kind !== 'bridge' && e.kind !== 'river',
@@ -600,9 +650,9 @@
   'use strict';
   const { A, hash: H } = K, { lerp, clamp } = A, { sin, cos, PI, max, min, round } = Math;
   function cracks(job) {
-    const f = job.form, m = job.m; if (m.crackKey === f.t && m.cracks) return m.cracks; const out = [];
+    const f = job.form, m = job.m; if (m.crackKey === f && m.cracks) return m.cracks; const out = [];
     for (let i = 0; i < 9 && out.length < 5; i++) { const y = lerp(f.bottom, f.top, .08 + .84 * H(i * 5 + job.seed)), [a, b] = f.span(y), left = i % 2, q = [[left ? a : b, y]]; let an = (left ? 0 : PI) + (H(i + 3) - .5) * 1.2, l = f.h * (.05 + .05 * H(i + 8)), [x, Y] = q[0]; for (let j = 0; j < 4; j++) { an += (H(i * 9 + j * 3) - .5) * 1.7; x += cos(an) * l; Y += sin(an) * l * .9 + l * .12; q.push([x, Y]); } if (q.some(([u, v]) => K.onFace(job, u, v, -4))) continue; out.push(q); }
-    m.crackKey = f.t; return m.cracks = out;
+    m.crackKey = f; return m.cracks = out;
   }
   const born = e => / tera /.test(` ${e.d.tags || ''} `);
   K.state('stone', {
@@ -778,11 +828,41 @@
   function route(line, x, y) { // 杖の先から体のまんなかまで。人数が多いときは、途中まで1本にまとめる
     const many = line.targets.length > 3, all = line.targets.map(e => { const b = HV.objects?.impact(e) || body(e); return [b.cx, b.cy]; }); if (!all.length) return [];
     const mx = all.reduce((a, q) => a + q[0], 0) / all.length, my = all.reduce((a, q) => a + q[1], 0) / all.length, hub = many ? [lerp(x, mx, .34), lerp(y, my, .34) - 74] : null;
-    return all.map(([X, Y], j) => { const arc = min(150, 56 + abs(X - x) * .1 + j % 3 * 14), one = m => [lerp(x, X, m), lerp(y, Y, m) - sin(m * PI) * arc]; return hub ? m => { const k = K.smooth(clamp((m - .12) / .5, 0, 1)), a = one(m), b = [lerp(x, hub[0], min(1, m / .34)), lerp(y, hub[1], min(1, m / .34))]; return [lerp(b[0], a[0], k), lerp(b[1], a[1], k)]; } : one; });
+    // 飛び始めに一度だけ測る。途中に人がいれば、顔と重ならない方へ弧を曲げる。
+    const faces = [];
+    for (const e of HV.world.ents) {
+      if (e.gone || e.s.hid || !e._inverse || !e.d.person) continue;
+      const eye = K.mind(e, HV.stage.t).eyes;
+      if (eye) faces.push(e._inverse.inverse().transformPoint(eye));
+    }
+    // 全体魔法は束から分かれたあとの枝も、実際の軌道で比べる。
+    const path = (X, Y, arc) => m => {
+      const a = lerp(x, X, m), b = lerp(y, Y, m) - sin(m * PI) * arc;
+      if (!hub || m >= .62) return [a, b];
+      const u = min(1, m / .34), k = K.smooth(clamp((m - .12) / .5, 0, 1));
+      return [lerp(lerp(x, hub[0], u), a, k), lerp(lerp(y, hub[1], u), b, k)];
+    };
+    return all.map(([X, Y], j) => {
+      const arc = min(150, 56 + abs(X - x) * .1 + j % 3 * 14);
+      if (!faces.length) return path(X, Y, arc);
+      let best, score = Infinity;
+      for (const height of [arc, 0, -arc * .74, arc * 1.5]) {
+        const candidate = path(X, Y, height);
+        let cost = 0;
+        for (let i = 1; i < 20; i++) {
+          const [a, b] = candidate(i / 20);
+          for (const f of faces) cost += max(0, 46 ** 2 - (a-f.x)**2 - (b-f.y)**2);
+          cost += max(0, b - 630, 50 - b) ** 2;
+        }
+        if (cost < score) { score = cost; best = candidate; }
+        if (!score) break;
+      }
+      return best;
+    });
   }
   function comet(c, line, path, j, m0, m, t, a, head) { // 光の尾と粒。m0〜m がいま見えている区間
     const [hi, mid, , edge] = INK[line.w], crowd = line.targets.length > 6, q = [], n = crowd ? 6 : 12; for (let i = 0; i <= n; i++) q.push(path(lerp(m0, m, i / n)));
-    const o = c.globalAlpha; c.globalAlpha = o * a; K.ribbon(c, q, crowd ? 13 : 22, K.A.alpha(edge, .34), 0, .7); K.ribbon(c, q, crowd ? 9 : 15, mid, 0, .8); K.ribbon(c, q, crowd ? 4 : 6.4, hi, 0, .9);
+    const o = c.globalAlpha; c.globalAlpha = o * a * (crowd ? .54 : 1); K.ribbon(c, q, crowd ? 9 : 22, K.A.alpha(edge, .34), 0, .7); K.ribbon(c, q, crowd ? 6 : 15, mid, 0, .8); K.ribbon(c, q, crowd ? 2.7 : 6.4, hi, 0, .9);
     const grain = K.GRAIN[line.w], N = crowd ? 5 : 11; if (grain) for (let i = 1; i < N; i++) { const k = i / N, age = (m - k) / .55; if (age <= 0 || age >= 1 || K.calm() && i % 2) continue; const [x, y] = path(k), [x1, y1] = path(k + .02), d = hypot(x1 - x, y1 - y) || 1, side = (H(i * 3 + j) - .5) * (crowd ? 14 : 30); c.globalAlpha = o * a * min(1, (1 - age) * 1.8); grain(c, x - (y1 - y) / d * side, y + (x1 - x) / d * side, (crowd ? 4.4 : 7.4) * (.7 + .6 * H(i + 2)), i + j * 7, age, (x1 - x) / d, (y1 - y) / d); }
     c.globalAlpha = o; if (head) { const [x, y] = path(m), s = crowd ? 24 : lerp(48, 40, m); K.glow(c, x, y, s * 1.35, mid, .85 * a); K.glow(c, x, y, s * .8, hi, .8 * a); K.write(c, line.w, x, y, s, 1, { col: mid, edge, a, rot: line.neg ? PI : sin(t * 9) * .1 }); }
   }
@@ -790,7 +870,7 @@
   K.trail = (c, line, x, y, t) => {
     const calm = K.calm(), step = line.step || .042, u = clamp(line.u + clamp((t - line.at) / step, 0, 1) * .1, 0, 1), [hi, mid, low, edge] = INK[line.w], s = HV.speed || 1; line.x = x; line.y = y; c.save(); c.lineCap = c.lineJoin = 'round';
     // ためる：まわりの光が杖の先へ集まり、字が画の順に現れる
-    const gather = clamp(u / WRITE, 0, 1), go = K.smooth(clamp((u - FLY) / (1 - FLY), 0, 1)), stay = 1 - clamp((u - WRITE) / .16, 0, 1), X = x + 6, Y = y - 10, r = 30 + 8 * gather;
+    const gather = clamp(u / WRITE, 0, 1), go = K.smooth(clamp((u - FLY) / (1 - FLY), 0, 1)), stay = 1 - clamp((u - WRITE) / .16, 0, 1), X = x, Y = y, r = 30 + 8 * gather;
     if (stay > 0) {
       K.glow(c, X, Y, 78, mid, .62 * gather * stay); K.glow(c, X, Y, 34, hi, .7 * gather * stay);
       if (!calm) for (let i = 0; i < 10; i++) { const v = clamp((u * 3.1 - H(i) * .55) / .62, 0, 1); if (v <= 0 || v >= 1) continue; const g = i * 2.4 + v * 2.6 * (line.neg ? -1 : 1), d = (1 - v) * (62 + 26 * H(i + 4)); const q = []; for (let k = 0; k < 5; k++) { const e = max(0, v - k * .05), G = i * 2.4 + e * 2.6 * (line.neg ? -1 : 1), D = (1 - e) * (62 + 26 * H(i + 4)); q.push([X + cos(G) * D, Y + sin(G) * D * .8]); } K.ribbon(c, q, 5 * v + 1.4, hi, .5, 0); }
@@ -804,7 +884,7 @@
   };
 
   // ---- しみこむ ----
-  let seals = [], ghosts = []; const LIFE = .5, touched = new WeakMap();
+  let seals = [], ghosts = [], touched = new WeakMap(); const LIFE = .5;
   K.arrive = (line, t) => {
     if (line.route) ghosts.push({ line, t }); if (ghosts.length > 4) ghosts.shift();
     for (const e of line.targets) { const b = HV.objects?.impact(e) || body(e), c0 = body(e); seals = seals.filter(q => q.e !== e); seals.push({ e, w: line.w, neg: line.neg, t, dx: b.cx - c0.cx, dy: b.cy - c0.cy, r: clamp(min(b.w, b.h) * .5, 26, 58), from: line.x ?? b.cx - 100, crowd: line.targets.length > 6, fate: 'sink' }); touched.set(e, { w: line.w, t }); }
@@ -843,7 +923,7 @@
   };
   // 言葉が入った体は、縁がその色にひと息だけ光る
   K.state('touched', { order: 120, rate: [.05, .3], always: 1, when: (s, e) => { const q = touched.get(e), t = HV.stage.t; return q && t >= q.t && t - q.t < .16 ? 1 : 0; }, skin(S, a, job) { const q = touched.get(job.e); if (!q) return; const [hi, mid] = INK[q.w], z = clamp(job.form.h / 100, .8, 2); S.layer('screen', a * .8, c => { S.rim(c, 1.3 * z, 1.6 * z, hi, .9); S.rim(c, -1.3 * z, -1.2 * z, mid, .8); S.spare(c, .5); }); } });
-  K.dropSeals = () => { seals = []; ghosts = []; flights = []; };
+  K.dropSeals = () => { seals = []; ghosts = []; flights = []; touched = new WeakMap(); };
 })(MagicArt);
 
 // ==== burst.js ====

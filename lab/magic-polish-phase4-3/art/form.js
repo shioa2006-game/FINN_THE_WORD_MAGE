@@ -8,16 +8,21 @@
   const NX = 24, NY = 20, NR = 48, S = 76, AGE = .5; let probe, budget = 1, fresh = 4;
   K.form = job => {
     const m = job.m, f = m.form, sig = job.view ? job.view.o.state + '|' + job.view.o.up + '|' + (job.view.o.form || '') + '|' + job.view.o.mag : '';
-    if (f && (f.sig === sig && (job.view || job.t - f.t < AGE && job.t >= f.t) || budget <= 0)) return blend(m, job.t);
+    // 戦闘不能では膝を折る間だけ短い間隔で測り、立ち姿の輪郭を引きずらない。
+    const down = !!job.e.down;
+    if (m.down !== down) { m.down = down; m.fallAt = job.t; }
+    const falling = down && job.t - m.fallAt < .46;
+    const age = falling ? .08 : AGE;
+    if (f && (f.down === down && f.sig === sig && (job.view || job.t - f.t < age && job.t >= f.t) || budget <= 0)) return blend(m, job.t);
     if (f) budget--; else fresh--; K.stats.form++;
-    const raw = job.view ? fromMask(job) : fromPaint(job); raw.t = job.t; raw.sig = sig; m.past = f && !job.view ? blend(m, job.t) : null; m.form = raw; m.pastT = job.t; return blend(m, job.t);
+    const raw = job.view ? fromMask(job) : fromPaint(job); raw.t = job.t; raw.sig = sig; raw.down = down; m.past = f && !job.view && f.down === down && !falling ? blend(m, job.t) : null; m.form = raw; m.pastT = job.t; return blend(m, job.t);
   };
   // 1コマに測り直すのは1体、はじめて測るのは4体まで
   K.form.frame = () => { budget = 1; fresh = 4; };
   K.form.full = () => fresh <= 0;
   // 前に測った形から、いまの形へ .25 秒で移る
   function blend(m, t) {
-    const f = m.form, p = m.past, u = (t - m.pastT) / .25; if (!p || u >= 1 || u < 0 || p.empty || f.empty) return f;
+    const f = m.form, p = m.past, u = (t - m.pastT) / .25; if (!p || u >= 1 || u < 0 || p.empty || f.empty) { m.past = null; return f; }
     const mixA = (a, b) => a.map((v, i) => Array.isArray(v) ? v.map((q, j) => lerp(q, b[i][j], u)) : lerp(v, b[i], u));
     return Object.assign(kit({ x0: lerp(p.x0, f.x0, u), x1: lerp(p.x1, f.x1, u), top: lerp(p.top, f.top, u), bottom: lerp(p.bottom, f.bottom, u), tops: mixA(p.tops, f.tops), lows: mixA(p.lows, f.lows), sides: mixA(p.sides, f.sides), ring: mixA(p.ring, f.ring), core: mixA(p.core, f.core) }), { t: f.t, sig: f.sig });
   }

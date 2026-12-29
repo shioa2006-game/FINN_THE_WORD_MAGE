@@ -44,11 +44,41 @@
   function route(line, x, y) { // 杖の先から体のまんなかまで。人数が多いときは、途中まで1本にまとめる
     const many = line.targets.length > 3, all = line.targets.map(e => { const b = HV.objects?.impact(e) || body(e); return [b.cx, b.cy]; }); if (!all.length) return [];
     const mx = all.reduce((a, q) => a + q[0], 0) / all.length, my = all.reduce((a, q) => a + q[1], 0) / all.length, hub = many ? [lerp(x, mx, .34), lerp(y, my, .34) - 74] : null;
-    return all.map(([X, Y], j) => { const arc = min(150, 56 + abs(X - x) * .1 + j % 3 * 14), one = m => [lerp(x, X, m), lerp(y, Y, m) - sin(m * PI) * arc]; return hub ? m => { const k = K.smooth(clamp((m - .12) / .5, 0, 1)), a = one(m), b = [lerp(x, hub[0], min(1, m / .34)), lerp(y, hub[1], min(1, m / .34))]; return [lerp(b[0], a[0], k), lerp(b[1], a[1], k)]; } : one; });
+    // 飛び始めに一度だけ測る。途中に人がいれば、顔と重ならない方へ弧を曲げる。
+    const faces = [];
+    for (const e of HV.world.ents) {
+      if (e.gone || e.s.hid || !e._inverse || !e.d.person) continue;
+      const eye = K.mind(e, HV.stage.t).eyes;
+      if (eye) faces.push(e._inverse.inverse().transformPoint(eye));
+    }
+    // 全体魔法は束から分かれたあとの枝も、実際の軌道で比べる。
+    const path = (X, Y, arc) => m => {
+      const a = lerp(x, X, m), b = lerp(y, Y, m) - sin(m * PI) * arc;
+      if (!hub || m >= .62) return [a, b];
+      const u = min(1, m / .34), k = K.smooth(clamp((m - .12) / .5, 0, 1));
+      return [lerp(lerp(x, hub[0], u), a, k), lerp(lerp(y, hub[1], u), b, k)];
+    };
+    return all.map(([X, Y], j) => {
+      const arc = min(150, 56 + abs(X - x) * .1 + j % 3 * 14);
+      if (!faces.length) return path(X, Y, arc);
+      let best, score = Infinity;
+      for (const height of [arc, 0, -arc * .74, arc * 1.5]) {
+        const candidate = path(X, Y, height);
+        let cost = 0;
+        for (let i = 1; i < 20; i++) {
+          const [a, b] = candidate(i / 20);
+          for (const f of faces) cost += max(0, 46 ** 2 - (a-f.x)**2 - (b-f.y)**2);
+          cost += max(0, b - 630, 50 - b) ** 2;
+        }
+        if (cost < score) { score = cost; best = candidate; }
+        if (!score) break;
+      }
+      return best;
+    });
   }
   function comet(c, line, path, j, m0, m, t, a, head) { // 光の尾と粒。m0〜m がいま見えている区間
     const [hi, mid, , edge] = INK[line.w], crowd = line.targets.length > 6, q = [], n = crowd ? 6 : 12; for (let i = 0; i <= n; i++) q.push(path(lerp(m0, m, i / n)));
-    const o = c.globalAlpha; c.globalAlpha = o * a; K.ribbon(c, q, crowd ? 13 : 22, K.A.alpha(edge, .34), 0, .7); K.ribbon(c, q, crowd ? 9 : 15, mid, 0, .8); K.ribbon(c, q, crowd ? 4 : 6.4, hi, 0, .9);
+    const o = c.globalAlpha; c.globalAlpha = o * a * (crowd ? .54 : 1); K.ribbon(c, q, crowd ? 9 : 22, K.A.alpha(edge, .34), 0, .7); K.ribbon(c, q, crowd ? 6 : 15, mid, 0, .8); K.ribbon(c, q, crowd ? 2.7 : 6.4, hi, 0, .9);
     const grain = K.GRAIN[line.w], N = crowd ? 5 : 11; if (grain) for (let i = 1; i < N; i++) { const k = i / N, age = (m - k) / .55; if (age <= 0 || age >= 1 || K.calm() && i % 2) continue; const [x, y] = path(k), [x1, y1] = path(k + .02), d = hypot(x1 - x, y1 - y) || 1, side = (H(i * 3 + j) - .5) * (crowd ? 14 : 30); c.globalAlpha = o * a * min(1, (1 - age) * 1.8); grain(c, x - (y1 - y) / d * side, y + (x1 - x) / d * side, (crowd ? 4.4 : 7.4) * (.7 + .6 * H(i + 2)), i + j * 7, age, (x1 - x) / d, (y1 - y) / d); }
     c.globalAlpha = o; if (head) { const [x, y] = path(m), s = crowd ? 24 : lerp(48, 40, m); K.glow(c, x, y, s * 1.35, mid, .85 * a); K.glow(c, x, y, s * .8, hi, .8 * a); K.write(c, line.w, x, y, s, 1, { col: mid, edge, a, rot: line.neg ? PI : sin(t * 9) * .1 }); }
   }
@@ -56,7 +86,7 @@
   K.trail = (c, line, x, y, t) => {
     const calm = K.calm(), step = line.step || .042, u = clamp(line.u + clamp((t - line.at) / step, 0, 1) * .1, 0, 1), [hi, mid, low, edge] = INK[line.w], s = HV.speed || 1; line.x = x; line.y = y; c.save(); c.lineCap = c.lineJoin = 'round';
     // ためる：まわりの光が杖の先へ集まり、字が画の順に現れる
-    const gather = clamp(u / WRITE, 0, 1), go = K.smooth(clamp((u - FLY) / (1 - FLY), 0, 1)), stay = 1 - clamp((u - WRITE) / .16, 0, 1), X = x + 6, Y = y - 10, r = 30 + 8 * gather;
+    const gather = clamp(u / WRITE, 0, 1), go = K.smooth(clamp((u - FLY) / (1 - FLY), 0, 1)), stay = 1 - clamp((u - WRITE) / .16, 0, 1), X = x, Y = y, r = 30 + 8 * gather;
     if (stay > 0) {
       K.glow(c, X, Y, 78, mid, .62 * gather * stay); K.glow(c, X, Y, 34, hi, .7 * gather * stay);
       if (!calm) for (let i = 0; i < 10; i++) { const v = clamp((u * 3.1 - H(i) * .55) / .62, 0, 1); if (v <= 0 || v >= 1) continue; const g = i * 2.4 + v * 2.6 * (line.neg ? -1 : 1), d = (1 - v) * (62 + 26 * H(i + 4)); const q = []; for (let k = 0; k < 5; k++) { const e = max(0, v - k * .05), G = i * 2.4 + e * 2.6 * (line.neg ? -1 : 1), D = (1 - e) * (62 + 26 * H(i + 4)); q.push([X + cos(G) * D, Y + sin(G) * D * .8]); } K.ribbon(c, q, 5 * v + 1.4, hi, .5, 0); }
@@ -70,7 +100,7 @@
   };
 
   // ---- しみこむ ----
-  let seals = [], ghosts = []; const LIFE = .5, touched = new WeakMap();
+  let seals = [], ghosts = [], touched = new WeakMap(); const LIFE = .5;
   K.arrive = (line, t) => {
     if (line.route) ghosts.push({ line, t }); if (ghosts.length > 4) ghosts.shift();
     for (const e of line.targets) { const b = HV.objects?.impact(e) || body(e), c0 = body(e); seals = seals.filter(q => q.e !== e); seals.push({ e, w: line.w, neg: line.neg, t, dx: b.cx - c0.cx, dy: b.cy - c0.cy, r: clamp(min(b.w, b.h) * .5, 26, 58), from: line.x ?? b.cx - 100, crowd: line.targets.length > 6, fate: 'sink' }); touched.set(e, { w: line.w, t }); }
@@ -109,5 +139,5 @@
   };
   // 言葉が入った体は、縁がその色にひと息だけ光る
   K.state('touched', { order: 120, rate: [.05, .3], always: 1, when: (s, e) => { const q = touched.get(e), t = HV.stage.t; return q && t >= q.t && t - q.t < .16 ? 1 : 0; }, skin(S, a, job) { const q = touched.get(job.e); if (!q) return; const [hi, mid] = INK[q.w], z = clamp(job.form.h / 100, .8, 2); S.layer('screen', a * .8, c => { S.rim(c, 1.3 * z, 1.6 * z, hi, .9); S.rim(c, -1.3 * z, -1.2 * z, mid, .8); S.spare(c, .5); }); } });
-  K.dropSeals = () => { seals = []; ghosts = []; flights = []; };
+  K.dropSeals = () => { seals = []; ghosts = []; flights = []; touched = new WeakMap(); };
 })(MagicArt);

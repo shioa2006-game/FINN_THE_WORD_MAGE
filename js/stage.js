@@ -66,9 +66,9 @@
   G.pick=(x,y,pad)=>G.hitList(x,y,pad)[0]||null;
 
   // ---- 絵をえらぶ ----
-  function art(g, e, t,probe=false,view) {
+  function art(g, e, t,probe=false,view,pose) {
     if(HV.castArt?.has(e)){
-      const tip=HV.castArt.draw(g,e,t); if(!probe)e._tip=tip;
+      const tip=HV.castArt.draw(g,e,t,pose); if(!probe)e._tip=tip;
       return;
     }
     if(view||O.owns(e)){O.draw(g,e,t,view);return;}
@@ -125,6 +125,15 @@
         lights.set(e,projected);
       }
     }
+    // Phase 4.3：状態の見た目は MagicArt が、体の奥・体の面・体の手前に分けて一度に描く。
+    const K=window.MagicArt, kit=!!K?.on&&K.takes(e);
+    if(kit){
+      K.wear(g,e,{view,t,w:b[0],h:b[1],k,lift:(e._h||0)/k,paint:(q,pose)=>art(q,e,t,false,view,pose)});
+      HV.magic.anchor(g,e);
+      g.restore();
+      if (s.sleep && !e.down && ((t * 60 | 0) % 70) === (e.x | 0) % 70) HV.fx.add('zzz', G.box(e).x + b[0] * k * .3, G.box(e).y - b[1] * k, { vy: -34, life: 1.8, col: '#f0f2ff' });
+      return;
+    }
     const tn = tintOf(e,view); if (!tn) art(g, e, t,false,view); else {
       const q = clamp(520 / Math.max(b[0] * 1.5, b[1] * 1.25, 120), .8, 2.4) ; sg.setTransform(1, 0, 0, 1, 0, 0); sg.clearRect(0, 0, 760, 760); sg.setTransform(q, 0, 0, q, 380, 640); sg.globalAlpha = 1; art(sg, e, t,false,view); sg.setTransform(1, 0, 0, 1, 0, 0); sg.globalCompositeOperation = 'source-atop'; sg.fillStyle = tn[0]; sg.fillRect(0, 0, 760, 760); if (tn[1]) { sg.fillStyle = `rgba(200,206,240,${(.2 + sin(t * 2) * .1).toFixed(2)})`; sg.fillRect(0, (t * 120) % 900 - 100, 760, 40); } sg.globalCompositeOperation = 'source-over'; g.drawImage(sc, -380 / q, -640 / q, 760 / q, 760 / q);
     }
@@ -178,7 +187,7 @@
   G.draw = dt => {
     const t = G.t, q = G.cam, kk = 1 - Math.exp(-dt * 4); q.x += (q.tx - q.x) * kk; q.y += (q.ty - q.y) * kk; q.z += (q.tz - q.z) * kk; G.shake = Math.max(0, G.shake - dt * 34); const sh = HV.opts.calm ? 0 : G.shake; G.sx = sin(t * 61) * sh; G.sy = sin(t * 73 + 1) * sh * .7;
     W.ents.forEach(e => ease(e, dt)); HV.fx.step(dt);
-    O.begin();lights.clear();
+    O.begin();lights.clear();window.MagicArt?.begin(W,t);
     const m=cam(),z=S*R,sc2=W.scene;
     c.setTransform(1,0,0,1,0,0);c.fillStyle='#17223c';c.fillRect(0,0,cv.width,cv.height);
     c.lineCap=c.lineJoin='round';

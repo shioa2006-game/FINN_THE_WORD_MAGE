@@ -462,7 +462,7 @@ HV.castArt = (() => {
   }
   const staves={none:'none',plain:'mebae',oak:'kashi',fire:'hiuchi',wind:'kazakiri',bolt:'inazuma',shade:'kage'};
   const robes={cape:'seifuku',tabi:'tabi',moss:'koke',seven:'seven'};
-  function draw(c,e,t) {
+  function draw(c,e,t,pose) {
     const id=key(e), h=dim(e)[1], o=performanceOf(e,id,t), previous=Uniform.gear;
     // 入学前の村でだけ、杖とローブの両方が明示的に「なし」になる。
     if (id==='fin' && e.robe==='none' && e.staff==='none') o.outfit=Uniform.villageFin;
@@ -470,6 +470,8 @@ HV.castArt = (() => {
     try {
       const pts=Motion.rigs[id] ? Motion.draw(c,id,0,0,h,o).pts :
         heroes.has(id) ? supporting(c,id,h,o) : companion(c,e,id,h,o);
+      // 魔法が避ける位置は帽子の先ではなく、姿勢を反映した両目の中心。
+      if (pose) pose.eyes=pts.eyes;
       if (id==='fin' && e.staff==='shade' && pts.tip) {
         const {x,y}=pts.tip;
         HV.pen.glow(c,x,y,11,'#8363ff',.62);

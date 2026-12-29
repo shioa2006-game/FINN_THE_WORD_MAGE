@@ -108,8 +108,8 @@
   };
   const paint = {};
   for(const [kind, names] of Object.entries(brush)) for(const n of names.split(' ')) paint[n]=kind;
-  M.accent = (ev,b) => {
-    if(window.MagicArt?.on && MagicArt.impact(ev,b)) return;
+  M.accent = (ev,b,fromFx=false) => {
+    if(!fromFx && window.MagicArt?.on && MagicArt.impact(ev,b)) return;
     const kind=paint[ev]; if(!kind || !b) return;
     H.fx.add('accent',b.cx,b.f,{kind, r:H.clamp(b.w*.6,34,128),h:H.clamp(b.h,48,260),
       life:kind==='strike' ? .26 : kind==='dust' ? 1.05 : .73});
