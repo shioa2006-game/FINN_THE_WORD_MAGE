@@ -2,7 +2,7 @@
   python -B tools/check.py              すべて（組ごとに分けて同時に実行。描画時間を測る game だけは最後に動かす。1分半ほど）
   python -B tools/check.py desk place   一部だけ
 組：keep（これまでの31種が変わらない） book（台帳・登録・置き場所の突き合わせ） same form laws state（3.0-F と同じ検査を、今回の26種に行う）
-    unit（今回だけの決めごと） reach（選ぶ形） parts（背景用の部品） scale（縮尺） desk size（画面） kit（まとめた一式） game（本編への差し込みの試運転）
+    unit（今回だけの決めごと） reach（選ぶ形） parts（背景用の部品） scale（縮尺） desk size（画面） kit（まとめた一式） game（本編への差し込みの試運転。統合したあとは、本編そのもの）
 1項目でも通らなければ終了コード1で終わる。模擬の検証であり、見た目の良し悪しは判定しない。"""
 import os
 import re
@@ -67,7 +67,8 @@ def book():
             q = re.search(rf"\b{i}:\[(\d+),(\d+)", chart[chart.index(f'    {room}:{{'):][:900].split('},')[0]) if f'    {room}:{{' in chart else None; at = [int(q[1]), int(q[2])] if q else [x, y]
             if at not in spots.get(f'{room} {kind}', []):
                 off.append([room, i, at, spots.get(f'{room} {kind}')])
-    return [('台帳58件がすべて制作済みで、重複・登録もれ・名前の違いが無い', r['n'] == 58 and not r['bad'] and r['units'] == 26, {k: r[k] for k in ('n', 'bases', 'units', 'states', 'all', 'vary', 'bad')}), ('26種の置き場所と個体の名前が、本編の places.js と過不足なく一致する', mine == want and len(mine) == 30, [len(mine), sorted(mine ^ want)[:4]]), ('置き場所の画面が、本編 v0.2.0 の座標表と同じ所に置いている', not off, off[:4])]
+    done = rehearse.merged(); cut = (lambda s: {q[:3] for q in s}) if done else set  # 統合したあとは、置き場所の微調整が本編の側で進むので、有無と名前だけを比べ、座標の違いは知らせるだけにする
+    return [('台帳58件がすべて制作済みで、重複・登録もれ・名前の違いが無い', r['n'] == 58 and not r['bad'] and r['units'] == 26, {k: r[k] for k in ('n', 'bases', 'units', 'states', 'all', 'vary', 'bad')}), ('26種の置き場所と個体の名前が、本編の places.js と過不足なく一致する', cut(mine) == cut(want) and len(mine) == 30, [len(mine), sorted(mine ^ want)[:4]]), ('置き場所の画面が、本編 v0.2.0 の座標表と同じ所に置いている', done or not off, off[:4])]
 
 
 def same(i):
@@ -195,7 +196,7 @@ def kit():
     import tables; old = tables.stale(); return [('数値の資料が、コードと同じ', not old, old), ('まとめた一式が、元のファイルと同じ中身', fresh, len(bundle.files())), ('本編の core.js と pen.js だけがあれば、一式でも個別でも、第一章の全素材を描ける', not errors and all(not g['bad'] and g['kinds'] >= 54 and not g['need'] for g in got), [got, errors[:2]]), ('いちばん小さい組み込み例が動く', lit > 40, lit), ('統合ガイドの読み込み欄と、接続の数行が、試運転に使ったものと同じ', [t for t in tags if not t.endswith('kit/objects.js')] == order and any(t.endswith('kit/objects.js') for t in tags) and all(q[1] in text for q in rehearse.OBJECTS), [len(tags), len(order), [q[1][:40] for q in rehearse.OBJECTS if q[1] not in text]])]
 
 
-JOBS = {'game': [lambda: rehearse.check('files'), lambda: rehearse.check('kit')], 'keep': [lambda: keep(0), lambda: keep(1)], 'unit': [unit], 'form': [lambda i=i: form(i) for i in range(N)], 'same': [lambda i=i: same(i) for i in range(N)], 'laws': [lambda i=i: laws(i) for i in range(N)], 'state': [lambda i=i: state(i) for i in range(N)], 'reach': [lambda i=i: reach(i) for i in range(N)], 'desk': [lambda i=i: desk(i) for i in range(4)], 'book': [book], 'parts': [parts], 'scale': [scale], 'kit': [kit],
+JOBS = {'game': [lambda h=h: rehearse.check(h) for h in rehearse.ways()], 'keep': [lambda: keep(0), lambda: keep(1)], 'unit': [unit], 'form': [lambda i=i: form(i) for i in range(N)], 'same': [lambda i=i: same(i) for i in range(N)], 'laws': [lambda i=i: laws(i) for i in range(N)], 'state': [lambda i=i: state(i) for i in range(N)], 'reach': [lambda i=i: reach(i) for i in range(N)], 'desk': [lambda i=i: desk(i) for i in range(4)], 'book': [book], 'parts': [parts], 'scale': [scale], 'kit': [kit],
         'size': [lambda a=a: size(*a) for a in ((1920, 1080, 1, False), (1280, 720, 1, False), (390, 844, 3, True), (844, 390, 2, True), (740, 360, 2, True))]}
 
 if __name__ == '__main__':

@@ -1,4 +1,5 @@
-"""本編 v0.2.0 への差し込みの試運転。本編のファイルは書き換えない。通信の途中で、読み込みと接続の数行だけを差し替える。
+"""本編への差し込みの試運転。本編のファイルは書き換えない。通信の途中で、読み込みと接続の数行だけを差し替える。
+本編がもう 3.0-H を読み込んでいるとき（統合したあと）は、何も差し替えず、本編をそのまま調べる。
   python -B tools/rehearse.py                 検査（個別ファイルと、まとめた一式の両方）
   python -B tools/rehearse.py --shot 出力先    差し込む前と後の画面を保存する
 保存データに触れないよう、毎回まっさらなブラウザーで開き、本編の保存も止める（HV.noSave）。"""
@@ -20,6 +21,15 @@ OBJECTS = [["const type=e=>e.kind==='bigtree'?'tree':e.kind;", "const type=e=>e.
 ROOMS = {'greenhouse': 'g1', 'forest': 'f1', 'gorge': 'r1', 'ruin1': 'i1', 'hall': 'c1', 'lounge': 'n1', 'town': 't1'}
 
 
+def merged():
+    """本編が、もう 3.0-H を読み込んでいるか。一式を本編のフォルダーに写して、研究室を読まなくなった場合も含む"""
+    html = (TOP / 'index.html').read_text(encoding='utf-8'); return f'lab/{NAME}/' in html or 'lab/object-art' not in html
+
+
+def ways():
+    return ('now',) if merged() else ('files', 'kit')
+
+
 def index(how):
     """本編の index.html に、3.0-H を足した読み込み欄。how: files … 足りないファイルだけ足す / kit … 素材の読み込みを1ファイルに置きかえる"""
     html = (TOP / 'index.html').read_text(encoding='utf-8')
@@ -34,6 +44,8 @@ def index(how):
 def objects():
     s = (TOP / 'js' / 'objects.js').read_text(encoding='utf-8')
     for a, b in OBJECTS:
+        if a not in s and b in s:
+            continue  # もう入っている
         assert s.count(a) == 1, ('js/objects.js が変わった', a); s = s.replace(a, b)
     return s
 
@@ -76,16 +88,21 @@ def check(how):
                 pick += page.evaluate(r'''ids => { const H = HV, G = H.stage, W = H.world, A = ObjectArt, bad = []; for (const id of ids) { const e = W.get(id), v = H.objects.info(e); if (e.s.hid) { const p = H.objects.pos(e), q = G.pick(p.x, p.y, 6); if (q !== e) bad.push(W.place + ' 影の ' + id + ' → ' + (q && q.id)); continue; } const q = A.reach(v.k, v.seed, v.o), m = e._inverse.inverse(), p = m.transformPoint({ x: q.hit[0], y: q.hit[1] }), list = G.hitList(p.x, p.y, 6); if (!list.includes(e)) bad.push(W.place + ' ' + id + ' ' + list.map(z => z.id)); } return bad; }''', [e[0] for e in mine])
                 # 本編の法則で言葉をかけ、1コマずつ描く。起きた姿の数も数える
                 r = page.evaluate(r'''ids => { const H = HV, G = H.stage, W = H.world, A = ObjectArt, bad = [], set = new Set(), seqs = [['ig'], ['ak'], ['ak', '-ig'], ['tera'], ['lumi'], ['-sana'], ['sil'], ['-sil'], ['gran'], ['ruf'], ['vita'], ['nil'], ['-nil'], ['tera', 'ig', 'ak']]; for (const id of ids) for (const q of seqs) { const e = W.get(id), z = W.snap(); try { for (const w of q) H.laws.apply(e, { w: w.replace('-', ''), neg: w[0] === '-' }, {}); G.step(.05); G.step(.05); const v = H.objects.info(e); set.add(v.k + v.o.state + v.o.up); } catch (x) { bad.push(id + ' ' + q + ' ' + x.message); } W.back(z); } G.step(.05); return [bad, [...set]]; }''', [e[0] for e in mine]); bad += r[0]; changed += len(r[1])
+        # 接続の行が、種類・個体の番号・ふた・大きさの段まで渡しているか
+        link = page.evaluate(r'''([load, rooms]) => { const f = eval(load), H = HV, W = H.world, bad = [], see = id => { const v = H.objects.info(W.get(id)); return { k: v.k, seed: v.seed, st: v.o.state + v.o.up }; }, turn = (kind, name, fn) => { for (const room in rooms) { f([room, rooms[room], true]); const e = W.ents.find(z => z.kind === kind && !z.s.hid); if (!e) continue; const a = see(e.id).st; fn(e); if (see(e.id).st === a) bad.push(name); return; } bad.push(name + '（本編に見つからない）'); };
+          f(['forest', rooms.forest, true]); if (see('bigtree').k !== 'bigtree') bad.push('古木が、普通の木のまま'); if (see('mr1').seed === see('mr2').seed) bad.push('ヒカリダケが同じ番号'); f(['ruin1', rooms.ruin1, true]); if (new Set(['tor1', 'tor2', 'tor3', 'tor4'].map(i => see(i).seed)).size !== 4) bad.push('松明が同じ番号'); turn('box', '宝箱のふた', e => { e.open = 1; }); turn('dough', '生地の大きさの段', e => { e.size = e.size0 + 1; }); return bad; }''', [LOAD, ROOMS])
         speed = {}
         for room in ('greenhouse', 'forest', 'ruin1'):
             page.evaluate(LOAD, [room, ROOMS[room], False]); speed[room] = page.evaluate(r'''async () => { const G = HV.stage, js = [], gap = []; let last = 0; for (let i = 0; i < 100; i++) { const now = await new Promise(requestAnimationFrame), t = performance.now(); G.step(1 / 60); if (i > 9) { js.push(performance.now() - t); gap.push(now - last); } last = now; } const s = v => { v.sort((a, b) => a - b); return [v[v.length >> 1], v[Math.floor(v.length * .95)]].map(x => +x.toFixed(1)); }; return { js: s(js), gap: s(gap) }; }''')
-        store = page.evaluate('Object.keys(localStorage)'); word = {'files': 'ファイルを足す方法', 'kit': '1ファイルに置きかえる方法'}[how]
-        return [(f'本編に差し込んで、素材が自動で切り替わる（{word}）', len(new) == 26 and not bad and not page.errors and len(seen) == 25 and set(new) - seen == {'feather'}, [f'{len(seen)}種', f'{changed}通りの姿', '本編に無い物', sorted(set(new) - seen), bad[:4], page.errors[:3]]),
-                (f'本編の選び方で、命中点と影を押して選べる（{word}）', not pick, pick[:6]), (f'本編の保存に触れない（{word}）', not [k for k in store if k.startswith('opw.beyond9.finn.v1')], store), (f'本編で動かしたときの描画時間（{word}）', all(v['js'][1] < 16 for v in speed.values()), speed)]
+        store = page.evaluate('Object.keys(localStorage)'); word = {'files': 'ファイルを足す方法', 'kit': '1ファイルに置きかえる方法', 'now': '統合したあとの本編'}[how]
+        return [(f'本編に差し込んで、素材が自動で切り替わる（{word}）', len(new) == 26 and not bad and not page.errors and len(seen) >= 25 and set(new) - seen <= {'feather'}, [f'{len(seen)}種', f'{changed}通りの姿', '本編に無い物', sorted(set(new) - seen), bad[:4], page.errors[:3]]),
+                (f'接続の行が、種類・個体の番号・ふた・大きさの段を渡している（{word}）', not link, link), (f'本編の選び方で、命中点と影を押して選べる（{word}）', not pick, pick[:6]), (f'本編の保存に触れない（{word}）', not [k for k in store if k.startswith('opw.beyond9.finn.v1')], store), (f'本編で動かしたときの描画時間（{word}）', all(v['js'][1] < 16 for v in speed.values()), speed)]
 
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8'); a = sys.argv[1:]
+    if '--shot' in a and merged():
+        sys.exit('本編がもう 3.0-H を読み込んでいるので、差し込む前後の比較は撮れません')
     if '--shot' in a:
         out = Path(a[a.index('--shot') + 1]); out.mkdir(parents=True, exist_ok=True)
         for how in ('now', 'files'):
@@ -96,7 +113,7 @@ if __name__ == '__main__':
                 print(how, page.errors[:3] or 'エラーなし')
     else:
         ok = True
-        for how in ('files', 'kit'):
+        for how in ways():
             for name, good, note in check(how):
                 ok &= bool(good); print('○' if good else '×', name, note, flush=True)
         sys.exit(0 if ok else 1)

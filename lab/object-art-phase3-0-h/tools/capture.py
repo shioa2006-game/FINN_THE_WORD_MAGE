@@ -7,7 +7,7 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
 from lab import lab, ROOT
-import rehearse
+import rehearse  # 統合したあとは、差し込む前後の比較を撮れない。game の画像は撮り直さずに残す
 
 OUT = ROOT / 'docs' / 'images'
 P = lambda spot, **o: {'tab': 'place', 'spot': spot, **o}
@@ -37,6 +37,8 @@ def sheets(names):
 
 
 def game(_):
+    if rehearse.merged():
+        return ['game.webp は残しました（統合したあとは、前後の比較を撮れません）']
     shots = {}
     for how in ('now', 'files'):
         with rehearse.game(how, 1600, 1000) as page:

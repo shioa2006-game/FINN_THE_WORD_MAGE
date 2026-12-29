@@ -70,7 +70,7 @@ python -B tools/check.py
 | `tools/tables.py` | 数値の表が中心の四つの資料を、コードから書き出す |
 | `tools/capture.py` | 資料の画像を撮り直す |
 | `tools/bench.py` | 描画の時間とメモリーを測る。ほかの作業と同時に動かさない |
-| `tools/rehearse.py` | 本編に差し込んだ試運転 |
+| `tools/rehearse.py` | 本編に差し込んだ試運転。本編が 3.0-H を読み込んだあとは、本編そのものを調べる |
 
 ## まだ確かめていないこと
 
