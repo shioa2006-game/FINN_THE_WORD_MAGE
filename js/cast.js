@@ -407,10 +407,11 @@ HV.castArt = (() => {
     const box=g.box(chest), left=memory.get(l)?.hand, right=memory.get(n)?.hand;
     if (!left) return;
     c.save();c.lineCap='round';
-    tie(pin(l,left),{x:box.x-box.w*.18,y:box.y-box.h*.87},l.s.up?10:25);
+    const {grip,rope}=HV.objects.anchors(chest);
+    tie(pin(l,left),HV.objects.point(chest,grip),l.s.up?10:25);
     const caught=chest.s.up && (n.x<=850 || n._tw && n._tw.a/n._tw.d>.75);
     const end=caught && right ? pin(n,right) : {x:box.x+box.w*.72,y:box.y-box.h*.36};
-    tie({x:box.x+box.w*.31,y:box.y-box.h*.43},end,caught?8:24);
+    tie(HV.objects.point(chest,rope),end,caught?8:24);
     if (!caught) HV.pen.e(c,end.x,end.y-3,4,5,null,'#62311e',2.3);
     c.restore();
   }

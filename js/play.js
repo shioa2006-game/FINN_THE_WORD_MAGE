@@ -101,10 +101,11 @@
       if (e.gone) continue; const wasLost = e.lost.slice(); let ev, r;
       if (tok.w === 'vel' && !tok.neg && !e.d.wheel && !(wasLost.includes('vel'))) {
         ev = L.apply(e, tok, { dest: to, hit: !!D && D !== e }); r = { e, tok, ev, to: D }; out.push(r);
-        if ((ev === 'crash' || ev === 'fly') && D && D !== e) { se('whoosh'); const dest=HV.objects.pos(D), s = HV.objects.pos(e).x < dest.x ? -1 : 1, hit = D.d.fixed || !D.d.person, x = HV.clamp(dest.x + s * (G.box(D).w * .4 + G.box(e).w * .4) + (i % 3) * 16, 150, 1450), y = HV.clamp(dest.y + 8 + (i % 2) * 14, 446, 630); mv.push(G.move(e, x, y, 460, 130).then(() => { X.ev(hit ? 'crash' : 'land', G.body(e)); G.poke(D, .14, 8); L.touch(e, D).forEach(k => { if (D.gone) return; const ev2 = L.apply(D, k, {}); out.push({ e: D, tok: k, ev: ev2, by: e }); X.ev(ev2, G.body(D)); }); })); } else X.ev(ev, G.body(e)); i++; continue;
+        if ((ev === 'crash' || ev === 'fly') && D && D !== e) { se('whoosh'); const dest=HV.objects.pos(D), s = HV.objects.pos(e).x < dest.x ? -1 : 1, hit = D.d.fixed || !D.d.person, x = HV.clamp(dest.x + s * (G.box(D).w * .4 + G.box(e).w * .4) + (i % 3) * 16, 150, 1450), y = HV.clamp(dest.y + 8 + (i % 2) * 14, 446, 630); mv.push(G.move(e, x, y, 460, 130).then(() => { X.ev(hit ? 'crash' : 'land', G.body(e)); G.poke(D, .14, 8); L.touch(e, D).forEach(k => { if (D.gone) return; const ev2 = L.apply(D, k, {}); out.push({ e: D, tok: k, ev: ev2, by: e }); X.ev(ev2, HV.objects.impact(D)); }); })); } else X.ev(ev, HV.objects.impact(e)); i++; continue;
       }
-      ev = L.apply(e, tok, {}); r = { e, tok: ev === 'regain' && tok.neg ? { w: 'non', neg: false } : tok, ev, lost: wasLost }; out.push(r); const b = G.body(e); X.ev(ev, b, i > 3 && i % 3); G.poke(e, ['grow', 'shrink', 'float', 'land', 'slam', 'wet', 'splash', 'heavy', 'bounce'].includes(ev) ? .2 : .06, L.EV[ev] && L.EV[ev].bad ? 7 : 0); i++;
-      if (ev === 'bigzap') W.ents.filter(q => q !== e && !q.gone && !q.s.hid && q.s.wet && !q.s.ice && !T.includes(q)).forEach(q => { q.s.shock = 1; X.ev('zap', G.body(q), 1); out.push({ e: q, tok, ev: 'zap', by: e }); });
+      const b = HV.objects.impact(e);
+      ev = L.apply(e, tok, {}); r = { e, tok: ev === 'regain' && tok.neg ? { w: 'non', neg: false } : tok, ev, lost: wasLost }; out.push(r); X.ev(ev, b, i > 3 && i % 3); G.poke(e, ['grow', 'shrink', 'float', 'land', 'slam', 'wet', 'splash', 'heavy', 'bounce'].includes(ev) ? .2 : .06, L.EV[ev] && L.EV[ev].bad ? 7 : 0); i++;
+      if (ev === 'bigzap') W.ents.filter(q => q !== e && !q.gone && !q.s.hid && q.s.wet && !q.s.ice && !T.includes(q)).forEach(q => { q.s.shock = 1; X.ev('zap', HV.objects.impact(q), 1); out.push({ e: q, tok, ev: 'zap', by: e }); });
     }
     await Promise.all(mv); return out;
   };

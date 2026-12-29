@@ -14,14 +14,16 @@
   // 杖先で結んだ文字を対象へ。原作の10区間（新版42ms、従来26ms）内でためと放出を分ける。
   M.launch = async (who, w, targets, neg) => {
     const line = stroke = {who, w, targets, neg, u:0};
+    const large = targets.filter(e=>e.kind==='bigtree'||e.kind==='hedge');
     for (let i = 1; i <= 10; i++) {
       await new Promise(resolve => setTimeout(resolve, (H.castArt?42:26) / H.speed));
       if (stroke !== line) return;
       line.u = i / 10;
+      if(large.length)H.objects?.warm(large.shift(),w,neg);
     }
     stroke = null;
     targets.forEach(target => {
-      const b = H.stage.body(target);
+      const b = H.objects?.impact(target) || H.stage.body(target);
       H.fx.add('seal', b.cx, b.cy, { w, neg, r: H.clamp(b.w*.47,28,54), col:pigment[w], life:.46 });
     });
   };
@@ -59,7 +61,7 @@
     if (u > .2) {
       const end = (u-.2)*1.25, count=targets.length;
       targets.forEach((target,j) => {
-        const dst = G.body(target), arc = Math.min(150,60+Math.abs(dst.cx-x)*.09+j%3*12);
+        const dst = H.objects?.impact(target) || G.body(target), arc = Math.min(150,60+Math.abs(dst.cx-x)*.09+j%3*12);
         const point = m => [H.lerp(x,dst.cx,m),H.lerp(y,dst.cy,m)-sin(m*PI)*arc];
         const head = point(end), tail=[];
         for(let i=0;i<=8;i++) tail.push(point(Math.max(0,end-(8-i)*.077)));
