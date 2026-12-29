@@ -25,8 +25,8 @@ def lab(view='1600x900', dpr=2, size=(1500, 1000), touch=False, query='', plain=
             page.add_init_script('{let s=7;window.LabSeed=()=>{s=7};Math.random=()=>{s=Math.imul(s,1664525)+1013904223>>>0;return s/4294967296;}}')
         if plain:
             page.route('**/visual-polish-phase4-2/art/*.js', lambda r: r.fulfill(body='', content_type='text/javascript'))
-            page.route('**/gallery/view.js', lambda r: r.fulfill(body='', content_type='text/javascript'))
-            page.route('**/gallery/swap.js', lambda r: r.fulfill(body='', content_type='text/javascript'))
+            page.route('**/gallery/view.js*', lambda r: r.fulfill(body='', content_type='text/javascript'))
+            page.route('**/gallery/swap.js*', lambda r: r.fulfill(body='', content_type='text/javascript'))
         page.goto((ROOT / 'index.html').as_uri() + f'?tool&view={view}&dpr={dpr}{query}')
         page.wait_for_function('window.LabReady||typeof Lab!=="undefined"')
         page.evaluate('()=>{window.LabTool=1}')

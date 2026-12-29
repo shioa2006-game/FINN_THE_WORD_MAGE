@@ -33,9 +33,12 @@
   }
   function get(id,w,battle){
     const q=Math.max(.65,Math.min(1.4,Math.ceil(w/160)*.1));
-    const hidden=id==='gorge'&&!battle&&!!H.world.get('bridge')?.s.hid;
+    // 橋頭を別に描く本編では、橋が影になっても同じ背景を使う。
+    const bridgeLayer=id==='gorge'&&!battle
+      ? window.ObjectArt?.vivid?.gorge ? 'live' : !!H.world.get('bridge')?.s.hid
+      : false;
     const angle=['town','hill','village'].includes(id)?H.stage.time:'';
-    const k=[id,q,angle,hidden,battle&&['gorge','library','class'].includes(id)].join('/');
+    const k=[id,q,angle,bridgeLayer,battle&&['gorge','library','class'].includes(id)].join('/');
     if(current?.key===k)return current;
     if(!cache.has(k)){
       while(cache.size&&(cache.size>=3||used+1600*900*q*q*4*(id==='court'?2:1)>limit))drop(cache.keys().next().value);

@@ -104,7 +104,10 @@
   function drawEnt(g, e, t) {
     if(e.kind==='shadow7')return;
     const view=O.owns(e)?O.info(e):null;
-    const s = view?view.r.rest:e.s, b = G.dim(e), k = e._k; if (e.s.hid) { ghost(g, e, t); return; }
+    const b = G.dim(e), k = e._k; if (e.s.hid) { ghost(g, e, t); return; }
+    // 谷の湯気・水草・橋の花は川と橋の輪郭に沿って描く。
+    const gorge=(e.kind==='river'||e.kind==='bridge') && window.ObjectArt?.vivid?.gorge;
+    const s=view ? view.r.rest : gorge && (e.s.flower||e.s.fire) ? {...e.s,flower:0,fire:0} : e.s;
     g.save(); g.translate(O.pos(e).x + (e._dx || 0), O.pos(e).y - (e._h || 0) + (e._dy || 0)); if (e._sh > 0) g.translate(sin(t * 70) * e._sh, 0); if (e._r) { g.translate(0, -b[1] * k * .5); g.rotate(e._r); g.translate(0, b[1] * k * .5); } const sq = e._sq || 0; g.scale(k * (1 + sq * .5) * (e.flip ? -1 : 1), k * (1 - sq)); if (s.soft) g.scale(1 + sin(t * 7) * .05, 1 - sin(t * 7) * .05); if (e.alpha !== undefined) g.globalAlpha = e.alpha;
     e._inverse=g.getTransform().inverse().multiply(G.matrix);
     // 光源は炎や灯芯の座標で受け取り、周囲の照明に一度だけ合成する。

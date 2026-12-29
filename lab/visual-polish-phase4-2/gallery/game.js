@@ -1,8 +1,8 @@
-/* 本編 v0.2.1 を、手を加えずに研究室の中で動かす（Phase 4.2）。
-   場面を作り、時刻を1コマずつ進め、「現行版」と「制作版」を同じ時刻で描く。画面の部品（index.html の操作盤）は view.js にある */
+/* 本編の舞台を研究室の中で動かす（Phase 4.2）。
+   場面を作り、時刻を1コマずつ進め、「統合前」と「統合後」を同じ時刻で描く。画面の部品（index.html の操作盤）は view.js にある */
 const Lab = (() => {
   'use strict';
-  const H = window.HV, A = window.ObjectArt, W = H.world, G = H.stage, L = H.laws, X = H.fx;
+  const H = window.HV, A = window.ObjectArt, V = A.vivid, W = H.world, G = H.stage, L = H.laws, X = H.fx;
   const ROOMS = { village: 'v1', court: 'a1', hall: 'c1', class: 'k1', hill: 'h1', town: 't1', library: 'l2', greenhouse: 'g1', lounge: 'n1', forest: 'f1', gorge: 'r1', ruin1: 'i1', ruin2: 'b1' };
   H.noSave = 1; G.stop = true; H.opts.calm = 0;
   document.querySelector('.ttl')?.remove();
@@ -17,7 +17,7 @@ const Lab = (() => {
     if (free) Object.assign(s.f, { nil: 1, sel: 1 });
     H.lock = 0; X.clear(); W.build(room); if (!free) H.story.dress(); drop.forEach(W.drop);
     if (time) G.time = time;
-    G.t = t; G.look(); G.resize(); G.snap(); H.swap?.reset(); draw(.05); return W.ents.map(e => e.id);
+    G.t = t; G.look(); G.resize(); G.snap(); V?.shift.reset(); draw(.05); return W.ents.map(e => e.id);
   }
   const words = list => (list || '').split(' ').filter(Boolean).map(w => ({ w: w.replace('-', ''), neg: w[0] === '-' }));
   // 演出なしで、すぐに状態だけを変える
@@ -25,7 +25,7 @@ const Lab = (() => {
   // 本編と同じ着弾の演出つき。戻り値は起きたできごとの名前
   async function cast(id, list) { const out = []; for (const k of words(list)) { const e = W.get(id); if (!e) continue; const r = await H.play.applyWord([e], k, null); out.push(...r.map(q => q.ev)); if (r[0]?.ev === 'regain') G.flash = .35; } return out; }
 
-  /* 1コマ。dt だけ時刻を進めて、いまの組（現行版か制作版）で描く */
+  /* 1コマ。dt だけ時刻を進めて、いまの組（統合前か統合後）で描く */
   const draw = dt => { G.t += dt; G.draw(dt); };
   const frames = (n = 1, dt = .05) => { for (let i = 0; i < n; i++) draw(dt); };
   /* 同じ時刻のまま、両方を描いて受け取る。進めるのは1度だけなので、2枚の時計はずれない */

@@ -158,7 +158,10 @@
         P.fs(c,null,i?'#a4f3ff':'#fcffe0',2.4);
       }
     }
-    if(s.ice && obj.kind !== 'river' && obj.kind !== 'bridge') {
+    if(s.ice && window.ObjectArt?.vivid) {
+      // 川と橋は谷の絵そのものを凍らせる。旧作画の研究室には従来の氷を残す。
+      if(obj.kind !== 'river' && obj.kind !== 'bridge') ObjectArt.vivid.block4(c,obj,w,h,t);
+    } else if(s.ice && obj.kind !== 'river' && obj.kind !== 'bridge') {
       const x=w*.62, y=h+10;
       const pts=[[-x,4],[-x*.9,-y*.68],[-x*.54,-y],[x*.5,-y*.96],[x,-y*.64],[x*.94,4]];
       P.poly(c,pts,lg(c,0,-y,0,5,'#e4ffff9c','#9ddef226','#63a6e78f'),'#eaffff',3);

@@ -1,4 +1,4 @@
-/* 比較画面。見えない所で動いている本編の舞台（#view）を、「現行版」と「制作版」で同じ時刻に描き、同じ範囲を切り出して並べる */
+/* 比較画面。見えない所で動いている本編の舞台（#view）を、「統合前」と「統合後」で同じ時刻に描き、同じ範囲を切り出して並べる */
 (() => {
   'use strict';
   const { G, W, H, scene, apply, cast, rect, view } = Lab, $ = (s, r = document) => r.querySelector(s), root = $('#lab');
@@ -27,13 +27,13 @@
   function innerWidthReal() { return LabGuard.real.w; }
 
   root.innerHTML = `
-    <header><h1>第一章のビジュアル強化 <small>作画研究室 Phase 4.2</small></h1><p>いまの本編と新しい絵を、同じ場面・同じ時刻で見比べます。遊びの記録には触れません。</p></header>
+    <header><h1>第一章のビジュアル強化 <small>作画研究室 Phase 4.2</small></h1><p>本編の統合前と統合後を、同じ場面・同じ時刻で見比べます。遊びの記録には触れません。</p></header>
     <nav id="who" aria-label="見る物"></nav>
-    <section id="show"><figure data-m="old"><canvas></canvas><figcaption>現行版</figcaption></figure><figure data-m="new"><canvas></canvas><figcaption>制作版</figcaption></figure></section>
+    <section id="show"><figure data-m="old"><canvas></canvas><figcaption>統合前</figcaption></figure><figure data-m="new"><canvas></canvas><figcaption>統合後</figcaption></figure></section>
     <p id="say" role="status"></p>
     <section id="state" aria-label="魔法による変化"></section>
     <section id="ctl">
-      <div role="group" aria-label="並べ方"><button data-mode="pair">並べる</button><button data-mode="wipe">重ねて境目を動かす</button><button data-mode="old">現行版だけ</button><button data-mode="new">制作版だけ</button></div>
+      <div role="group" aria-label="並べ方"><button data-mode="pair">並べる</button><button data-mode="wipe">重ねて境目を動かす</button><button data-mode="old">統合前だけ</button><button data-mode="new">統合後だけ</button></div>
       <div role="group" aria-label="範囲"><button data-near="1">近くで</button><button data-near="0">場面全体</button></div>
       <div role="group" aria-label="動き"><button data-run>止める</button><button data-slow>ゆっくり</button><button data-calm>動きをおさえる</button></div>
       <div role="group" aria-label="場面"><button data-all>人物・生き物も出す</button><button data-night>夜にする</button></div>
@@ -53,7 +53,7 @@
     root.querySelectorAll('#who button').forEach((b, i) => b.setAttribute('aria-pressed', LIST[i] === now.s)); $('#state').innerHTML = now.s.st.map((s, i) => `<button data-st="${i}" aria-pressed="${i === now.st}">${s[0]}</button>`).join('');
     root.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === now.mode)); root.querySelectorAll('[data-near]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.near === '1') === now.near));
     const on = (q, v) => $(q).setAttribute('aria-pressed', !!v); on('[data-run]', !now.run); on('[data-slow]', now.speed < 1); on('[data-calm]', H.opts.calm); on('[data-all]', now.all); on('[data-night]', now.night); $('[data-all]').disabled = !now.near;
-    $('#show').dataset.mode = now.mode; figs[1].querySelector('figcaption').textContent = now.mode === 'wipe' ? '左：現行版　右：制作版（境目を動かせます）' : '制作版'; size();
+    $('#show').dataset.mode = now.mode; figs[1].querySelector('figcaption').textContent = now.mode === 'wipe' ? '左が統合前、右が統合後（境目を動かせます）' : '統合後'; size();
   }
   root.addEventListener('click', ev => {
     const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
@@ -67,7 +67,7 @@
     const c = cvs[m]; let drag = false, from = 0;
     c.addEventListener('pointerdown', ev => { const p = where(c, ev); from = ev.clientX; if (now.mode === 'wipe') { drag = true; c.setPointerCapture(ev.pointerId); if (Math.abs(p.u - now.wipe) > .06) drag = 'far'; } });
     c.addEventListener('pointermove', ev => { if (!drag) return; if (drag === 'far' && Math.abs(ev.clientX - from) < 6) return; now.wipe = Math.min(1, Math.max(0, where(c, ev).u)); });
-    c.addEventListener('pointerup', ev => { drag = false; if (Math.abs(ev.clientX - from) > 5) return; const p = where(c, ev), side = now.mode === 'wipe' ? (p.u < now.wipe ? 'old' : 'new') : m; Swap42.set(side); G.draw(0); const e = G.pick(p.x, p.y, ev.pointerType === 'touch' ? 22 : 6), q = e && H.objects.impact(e); say(`${side === 'old' ? '現行版' : '制作版'}で選ばれる物：${e ? e.name || e.d.n || e.d.name || e.id : 'なし'}`); if (q) Object.assign(mark, { x: q.cx, y: q.cy, left: 2.2 }); });
+    c.addEventListener('pointerup', ev => { drag = false; if (Math.abs(ev.clientX - from) > 5) return; const p = where(c, ev), side = now.mode === 'wipe' ? (p.u < now.wipe ? 'old' : 'new') : m; Swap42.set(side); G.draw(0); const e = G.pick(p.x, p.y, ev.pointerType === 'mouse' ? 6 : 14), q = e && H.objects.impact(e); say(`${side === 'old' ? '統合前' : '統合後'}で選ばれる物：${e ? e.name || e.d.n || e.d.name || e.id : 'なし'}`); if (q) Object.assign(mark, { x: q.cx, y: q.cy, left: 2.2 }); });
     c.addEventListener('pointercancel', () => { drag = false; });
   }
   addEventListener('resize', size);

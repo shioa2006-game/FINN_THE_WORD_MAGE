@@ -53,6 +53,7 @@ def states(page):
                 bridge:{s:bridge,size:k||2,size0:2}
             };
             HV.world.get=id=>f[id];
+            ObjectArt.vivid.gorge.reset();
             const before=JSON.stringify(f);
             c.drawImage(buffer,0,0);
             HV.lands.live(c,'gorge',1.4);
@@ -82,7 +83,9 @@ def bridge_targets(page):
                     seen.push([state,x,y,pad,want,hit?.id||null]);
                 }
             };
-            check('bank',700,406,'bridge');
+            // 新しい左の柱は先が欠けている。以前の頂点は空中、少し下に実物がある。
+            check('broken-top',700,406,null);
+            check('bank',690,416,'bridge');
             check('bank',1114,410,'bridge');
             check('bank',1199,385,'bridge');
             check('water',907,464,'river');
@@ -111,7 +114,8 @@ def hidden_bridge(page):
             const p=G.screen(1199,385);
             const color=cv.getContext('2d').getImageData(Math.round(p.x),Math.round(p.y),1,1).data;
             const hit=[[720,510],[1100,510],[750,470],[1199,385]].map(([x,y])=>G.pick(x,y,6)?.id||null);
-            return {color:[...color],hit};
+            const ends=[6,14].flatMap(pad=>[[638,498],[1200,504]].map(([x,y])=>G.pick(x,y,pad)?.id||null));
+            return {color:[...color],hit,ends};
         };
         const before=sample();
         const hide=L.apply(b,{w:'nil',neg:false},{});
@@ -125,6 +129,7 @@ def hidden_bridge(page):
     print('bridge', data)
     assert (data['hide'], data['reveal']) == ('vanish', 'reveal')
     assert data['after']['hit'] == ['bridge', 'bridge', 'river', None]
+    assert data['after']['ends'] == ['bridge']*4
     assert data['before']['hit'][2:] == ['bridge', 'bridge']
     assert data['before']['color'] != data['after']['color']
     assert data['before'] == data['restored']
@@ -168,10 +173,18 @@ if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel='msedge')
         page = browser.new_page(viewport=dict(width=1600, height=900))
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
         page.set_content('<canvas width="1600" height="900"></canvas>')
-        page.evaluate('window.HV={opts:{},world:{get(){return null}}}')
-        for f in ['js/pen.js', 'js/scenes/lands.js']:
+        page.add_script_tag(path=str(ROOT / 'js/core.js'))
+        page.evaluate("""()=>{
+            const valley={river:{s:{wet:1,move:1}},bridge:{s:{},size:2,size0:2}};
+            HV.opts={}; HV.world={get:id=>valley[id]};
+        }""")
+        for f in ['js/pen.js', 'lab/object-art-phase3-0-h/kit/objects.js',
+                  'lab/visual-polish-phase4-2/kit/vivid.js', 'js/scenes/lands.js']:
             page.add_script_tag(path=str(ROOT / f))
+        assert not errors, errors
         for place in args.places:
             checked(page, place)
         if args.states:

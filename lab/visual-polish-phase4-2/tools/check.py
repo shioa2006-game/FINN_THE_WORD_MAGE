@@ -2,7 +2,7 @@
   python -B tools/check.py             すべて（組に分けて同時に。1分ほど）
   python -B tools/check.py pick calm   一部だけ
 組：states（全状態を描けて、見分けがつく） edge（描いた範囲が切れない） pick（選択と着弾。PCとタッチ） back（解除・再表示）
-    calm（動きをおさえる） old（現行版の側が、いまの本編と同じ画素） others（対象外の物と部屋が変わらない）
+    calm（動きをおさえる） old（統合前の側が、制作物を読まない本編と同じ画素） others（対象外の物と部屋が変わらない）
     frost（氷塊の対象と、二重に重ならないこと） small（スマートフォンの縦・横） kit（まとめた1ファイル）
 1つでも通らなければ終了コード1。模擬の検証で、見た目の良し悪しは判定しない。描画時間は tools/bench.py"""
 import base64
@@ -90,7 +90,7 @@ def calm():
 
 
 def old():
-    """切り替えの「現行版」の側が、制作物を読まない素の本編と同じ画素か。比較の土台が正しいことの確認"""
+    """切り替えの「統合前」の側が、制作物を読まない素の本編と同じ画素か。比較の土台が正しいことの確認"""
     code = r'''() => { const out = []; for (const [room, id, w] of [['court', 'fountain', ''], ['court', 'cpd', '-ig'], ['hill', 'pond', ''], ['gorge', 'river', '-ig'], ['gorge', 'bridge', 'gran'], ['gorge', 'bridge', 'nil'], ['town', 'forge', 'ig'], ['lounge', 'fireplace', ''], ['village', 'bubble', '']]) { LabSeed(); Lab.scene(room, { step: 'zz' }); if (typeof Swap42 !== 'undefined') Swap42.set('old'); Lab.apply(id, w); Lab.frames(20, .05); HV.fx.clear(); Lab.draw(0); const c = document.createElement('canvas'); c.width = 400; c.height = 225; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(Lab.view, 0, 0, 400, 225); let v = ''; for (const n of g.getImageData(0, 0, 400, 225).data) v += String.fromCharCode(n); out.push(btoa(v)); } return out; }'''
     got = []
     for plain in (False, True, True):
@@ -98,13 +98,13 @@ def old():
             got.append([base64.b64decode(v) for v in page.evaluate(code)]); assert not err, err
     gap = lambda p, q: [sum(abs(a - b) > 16 for a, b in zip(x, y)) for x, y in zip(p, q)]
     worst, noise = gap(got[0], got[1]), gap(got[1], got[2])  # noise … 素の本編どうしでも出る差（談話室の灯りの揺れ）
-    return [('比較画面の「現行版」が、制作物を読まない本編と同じ絵', all(w <= n + 20 for w, n in zip(worst, noise)), f'{len(worst)}場面 16/255をこえてちがう値の数 {worst}　素の本編どうし {noise}（36万値のうち）')]
+    return [('比較画面の「統合前」が、制作物を読まない本編と同じ絵', all(w <= n + 20 for w, n in zip(worst, noise)), f'{len(worst)}場面 16/255をこえてちがう値の数 {worst}　素の本編どうし {noise}（36万値のうち）')]
 
 
 def others():
     with lab(dpr=1) as (page, err):
         r = ask(page, r'''const bad = [], n = []; for (const room of ['library', 'greenhouse', 'forest', 'class', 'ruin1']) { const p = []; for (const m of ['old', 'new']) { Swap42.set(m); Lab.scene(room, { step: 'zz' }); Lab.frames(20, .05); H.fx.clear(); Lab.draw(0); p.push(pix(0, 0, 1600, 900)); } const d = diff(...p, 4); n.push(room); if (d.n) bad.push(`${room} ${d.n}画素 最大${d.m}`); } Swap42.set('new'); return { bad, n };''')
-        return [('対象の物がない部屋は、制作版でも変わらない（4/255までの丸めは同じと見る）', not r['bad'] and not err, [r['n'], r['bad'], err[:2]])]
+        return [('対象の物がない部屋は、統合後も変わらない（4/255までの丸めは同じと見る）', not r['bad'] and not err, [r['n'], r['bad'], err[:2]])]
 
 
 def frost():

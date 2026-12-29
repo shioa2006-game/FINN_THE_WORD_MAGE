@@ -56,7 +56,7 @@ def fresh(browser, touch, errors):
 
 # 個体の登録と実描画を別々に調べる。描画関数の呼び出し先・引数は変えない。
 INVENTORY = r"""({A,H,W,G,O,U,get,scene,frame,at,shape},[rooms,pad])=>{
-  const ids=A.LEDGER.map(q=>q.id), placed={}, bad=[], overlap=[];
+  const ids=A.LEDGER.map(q=>q.id).concat(A.vivid.kinds), placed={}, bad=[], overlap=[];
   let tested=0, shade=0, pictures=0;
   const draws=new Set(), draw=O.draw;
   O.draw=(c,e,t)=>{draws.add(e.id); return draw(c,e,t)};
@@ -90,7 +90,7 @@ INVENTORY = r"""({A,H,W,G,O,U,get,scene,frame,at,shape},[rooms,pad])=>{
         }
       }
     }
-    // 本編の小図と同じ経路で未配置を含む登録58件も1回ずつ描く。
+    // 本編の小図と同じ経路で未配置を含む登録全件も1回ずつ描く。
     const cv=document.createElement('canvas'); cv.width=296;cv.height=248;
     for(const k of ids){
       draws.clear(); H.play.pic(cv,k);
@@ -107,8 +107,8 @@ def inventory(q, touch):
     stats=q.evaluate(INVENTORY,[ROOMS,14 if touch else 6])
     print('配置',len(stats['placed']),'登録',stats['count'],'小図',stats['pictures'],
           '試験点',stats['tested'],'影',stats['shade'],'重なり',stats['overlap'],flush=True)
-    assert stats['release']=='3.0-H' and stats['count']==stats['pictures']==58
-    assert stats['extra']==['barrel','feather','lamp'] and len(stats['placed'])==55, stats['extra']
+    assert stats['release']=='3.0-H' and stats['count']==stats['pictures']==69
+    assert stats['extra']==['barrel','feather','lamp'] and len(stats['placed'])==66, stats['extra']
     assert not stats['bad'], stats['bad']
     return stats['placed']
 

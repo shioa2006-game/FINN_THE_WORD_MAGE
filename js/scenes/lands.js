@@ -21,9 +21,10 @@
   let probe;
   function target(x,y){
     if(HV.world?.place!=='gorge'||HV.world.fighting)return null;
+    const b=HV.world.get('bridge'),gorge=window.ObjectArt?.vivid?.gorge;
+    if(b&&gorge)return gorge.target(x,y,{bridge:b,river:HV.world.get('river')});
     if(!probe)probe=P.canvas(1,1).getContext('2d');
     const inside=(d,u=x,v=y)=>probe.isPointInPath(P.path(d),u,v);
-    const b=HV.world.get('bridge');
     if(b&&!b.s.hid){
       for(const [base,dir] of heads){
         const u=(x-base)*dir,v=y-452;
@@ -1340,7 +1341,13 @@
       });
       if(!battle){
         shore(705,1);shore(1118,-1);
-        if(!HV.world?.get('bridge')?.s.hid)for(const [x,dir] of heads)bridge(x,dir);
+        if(window.ObjectArt?.vivid?.gorge){
+          // 橋頭は川と一緒に動かす。草花の乱数列を保つため旧橋の筆だけを別の画布に逃がす。
+          const bank=c;
+          c=P.canvas(1,1).getContext('2d');
+          for(const [x,dir] of heads)bridge(x,dir);
+          c=bank;
+        }else if(!HV.world?.get('bridge')?.s.hid)for(const [x,dir] of heads)bridge(x,dir);
       }else{
         meadow('M0 457Q411 485 720 459T1600 479V900H0Z',vert(455,856,'#c5cd78','#9ba14d','#428268'));
         trail('M-9 510Q354 533 792 503Q1051 480 1603 515V693C850 616 567 791-10 707Z');
@@ -1391,6 +1398,11 @@
       P.e(c,793+(H(i+80)-.5)*183*(1+v*.2),422-sin(v*PI)*(7+H(i+21)*42),1.4,2.6,'#f4ffffc9');
     }
     const r=field?null:HV.world?.get('river'),b=field?null:HV.world?.get('bridge');
+    const gorge=window.ObjectArt?.vivid?.gorge;
+    if(b&&gorge){
+      c.restore();
+      return gorge.live(c,{river:r,bridge:b,slab:HV.world.get('slab')},t,{calm:!!stillLife});
+    }
     const s=r?.s||{},ice=s.ice,dry=r&&!s.wet,rock=s.stone&&!dry,still=r&&!s.move;
     if(ice||rock||dry||still){
       c.save();

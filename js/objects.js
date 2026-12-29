@@ -65,7 +65,9 @@
   function lights({k,seed,o},t){
     return A.lights(k,seed,{...o,t});
   }
-  function draw(c,e,t,{k,seed,o}=info(e)){
+  function draw(c,e,t,view=info(e)){
+    const {k,seed,o}=view;
+    if(A.vivid?.kinds.includes(k))return A.vivid.shift(c,e,view,t);
     A.paint(c,k,seed,o);
     A.live(c,k,seed,{...o,t});
   }
@@ -84,6 +86,11 @@
   function begin(){
     const key=H.world.place+':'+!!H.world.fighting;
     if(scene!==key){
+      // 川面と橋の大判の絵は、谷の探索画面にいる間だけ保持する。
+      if(scene==='gorge:false'&&A.vivid?.gorge){
+        A.vivid.gorge.clear();
+        A.vivid.gorge.reset();
+      }
       scene=key;masks.clear();bytes=0;A.reach.clear();A.bank.enter(key);
       // 移動中にだけ大物の輪郭を1コマ1個ずつ準備し、最初の押下で待たせない。
       pending=H.world.ents.filter(e=>!e.gone&&(e.kind==='bigtree'||e.kind==='hedge'));
@@ -204,7 +211,10 @@
       }
       if(e.s.hid){
         if(e.kind==='bridge'){
-          if(Math.min(Math.abs(x-720),Math.abs(x-1100))<72+r&&Math.abs(y-510)<28+r)hit.unshift(e);
+          // 中央の押しやすさを保ち、新しい橋頭の影の両端と欠けた柱も絵から拾う。
+          const center=Math.min(Math.abs(x-720),Math.abs(x-1100))<72+r&&Math.abs(y-510)<28+r;
+          const gorge=A.vivid?.gorge;
+          if(center||(gorge&&sample({x,y},0,c=>gorge.shadows(c,G.t))===0))hit.unshift(e);
           continue;
         }
         const foot=pos(e),dx=x-foot.x,dy=y-foot.y;

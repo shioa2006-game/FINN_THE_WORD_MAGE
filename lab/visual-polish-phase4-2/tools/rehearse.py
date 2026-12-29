@@ -1,6 +1,6 @@
-"""本編への統合の予行演習。本編のファイルは書き換えない。
-  python -B tools/rehearse.py                 本編の6ファイルを通信の途中でだけ置き換えて開き、研究室の「制作版」と同じ絵になるか調べる
-  python -B tools/rehearse.py --patch 写し先   別の場所に写した本編（git worktree など）へ、同じ置き換えを書きこむ。本編の tools/ の検査を、統合後の姿で走らせるため
+"""本編への統合確認。本編のファイルは書き換えない。
+  python -B tools/rehearse.py                 本編で読む kit/vivid.js と研究室の art/ の絵を、同じ条件で比べる
+  python -B tools/rehearse.py --patch 写し先   統合前の予行演習専用。統合済みの本編では不要
 置き換えの文は PATCHES にあり、INTEGRATION_GUIDE.md に載せる文と同じもの（--guide で書き出す）"""
 import http.server
 import json
@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from pathlib import Path
 
+import bundle
 from lab import ROOT, sync_playwright
 
 TOP = ROOT.parents[1]
@@ -81,7 +82,7 @@ def serve(change=True):
         s.shutdown()
 
 
-SHOTS = [('court', 'fountain', ''), ('court', 'fountain', 'ak'), ('court', 'cpd', '-ig'), ('hill', 'pond', 'ak'), ('hill', 'windmill', 'vel'), ('town', 'forge', 'ig'), ('hall', 'hooks', ''), ('village', 'bubble', ''), ('village', 'fluff', 'ak -ig'), ('ruin2', 'nest', ''), ('court', 'fin', 'ak -ig'), ('court', 'lion', 'ak -ig'),
+SHOTS = [('court', 'fountain', ''), ('court', 'fountain', 'ak'), ('court', 'cpd', '-ig'), ('hill', 'pond', 'ak'), ('hill', 'windmill', 'vel'), ('town', 'forge', 'ig'), ('lounge', 'fireplace', 'ig'), ('hall', 'hooks', ''), ('village', 'bubble', ''), ('village', 'fluff', 'ak -ig'), ('ruin2', 'nest', ''), ('court', 'fin', 'ak -ig'), ('court', 'lion', 'ak -ig'),
          ('gorge', 'slab', 'ak -ig'), ('gorge', 'river', ''), ('gorge', 'river', '-ig'), ('gorge', 'river', 'ig'), ('gorge', 'river', '-ak'), ('gorge', 'river', 'sil sil'), ('gorge', 'bridge', 'gran'), ('gorge', 'bridge', 'sil sil'), ('gorge', 'bridge', 'ak -ig'), ('gorge', 'bridge', 'nil')]
 PIX = r'''shots => shots.map(([room, id, w]) => { Lab.scene(room, { step: 'zz' }); if (w) Lab.apply(id, w); Lab.frames(12, .28); HV.fx.clear(); for (const e of HV.world.ents) if (e.id !== id && !['river', 'bridge', 'slab'].includes(e.id)) e.gone = 1; HV.stage.t = 40; Lab.draw(0); Lab.draw(0); const c = document.createElement('canvas'); c.width = 800; c.height = 450; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(Lab.view, 0, 0, 800, 450); const d = g.getImageData(0, 0, 800, 450).data; let s = ''; for (let i = 0; i < d.length; i += 4) s += String.fromCharCode(d[i], d[i + 1], d[i + 2]); return btoa(s); })'''
 
@@ -91,15 +92,19 @@ LAND = r'''() => ['', 'nil'].map(w => { Lab.scene('gorge', { step: 'zz' }); HV.w
 
 
 def look(kind):
-    """kind: lab … いまの本編に、研究室の切り替え（gallery/swap.js）で制作版をかぶせた絵。枠取りをそろえるため、研究室のページは使わない / now … いまの本編 / done … 置き換えた本編"""
+    """lab は原本と研究室の切り替え、now は旧描画、done は本編。枠取りは本編でそろえる。"""
     import base64
-    with serve(kind == 'done') as url, sync_playwright() as p, p.chromium.launch(channel='msedge') as b:
+    with serve(False) as url, sync_playwright() as p, p.chromium.launch(channel='msedge') as b:
         page = b.new_page(viewport=dict(width=1500, height=1000)); err = []; page.on('pageerror', lambda e: err.append(str(e)[:300])); page.on('response', lambda r: r.status >= 400 and err.append(f'{r.status} {r.url}'))
         page.add_init_script('{let s=7;Math.random=()=>{s=Math.imul(s,1664525)+1013904223>>>0;return s/4294967296;}}')
+        if kind != 'done':
+            page.route(f'**/{KIT}*', lambda r: r.fulfill(body='', content_type='text/javascript'))
         page.add_init_script((ROOT / 'gallery/guard.js').read_text(encoding='utf-8')); page.goto(url + '?tool&view=1600x900&dpr=1', wait_until='load')
         page.wait_for_function('typeof HV!=="undefined"&&!!HV.story&&!!HV.stage.view')
-        for f in (['kit/vivid.js', 'gallery/swap.js'] if kind == 'lab' else []) + ['gallery/game.js']:
-            page.add_script_tag(path=str(ROOT / f))
+        if kind == 'lab':
+            for path in bundle.files() + [ROOT / 'gallery/swap.js']:
+                page.add_script_tag(path=str(path))
+        page.add_script_tag(path=str(ROOT / 'gallery/game.js'))
         page.wait_for_function('typeof Lab!=="undefined"')
         got = [base64.b64decode(v) for v in page.evaluate(PIX, SHOTS)]
         owns = page.evaluate("()=>{const bad=[];for(const [r,i] of [['court','fountain'],['court','cpd'],['hill','pond'],['hill','windmill'],['town','forge'],['lounge','fireplace'],['hall','hooks'],['village','fluff'],['village','bubble'],['ruin2','nest'],['gorge','slab']]){Lab.scene(r,{step:'zz'});if(!HV.objects.owns(HV.world.get(i)))bad.push(i)}return bad}")
@@ -115,9 +120,9 @@ def differ(a, b, skip=None):
 def check():
     with ThreadPoolExecutor(3) as pool:
         lab, now, done = pool.map(look, ('lab', 'now', 'done'))
-    ok = [('置き換えた本編で、11種の描画・選択・着弾がすべて新しい素材へ切り替わる', not done[1] and len(now[1]) == 11, f'切り替わらない物 {done[1]}'), ('例外・読込失敗がない', not (lab[2] or now[2] or done[2]), [lab[2][:2], now[2][:2], done[2][:2]])]
-    rows = [(f'{r} {i} [{w}]', differ(a, b, (lambda x, y: y > 560) if r == 'gorge' else (lambda x, y: y < 190))) for (r, i, w), a, b in zip(SHOTS, lab[0], done[0])]
-    ok.append((f'置き換えた本編が、研究室の制作版と同じ絵（{len(rows)}場面。谷は手前の草花の位置が研究室だけずれるので上側で、ほかは気まぐれにまたたく灯りのある天井ぎわを除いて比べる）', all(n[0] < 12 for _, n in rows), [v for v in rows if v[1][0]]))
+    ok = [('本編で、11種の描画・選択・着弾がすべて新しい素材へ切り替わる', not done[1] and len(now[1]) == 11, f'切り替わらない物 {done[1]}'), ('例外・読込失敗がない', not (lab[2] or now[2] or done[2]), [lab[2][:2], now[2][:2], done[2][:2]])]
+    rows = [(f'{r} {i} [{w}]', differ(a, b, None if r == 'gorge' else (lambda x, y: y < 190))) for (r, i, w), a, b in zip(SHOTS, lab[0], done[0])]
+    ok.append((f'本編の素材一式が、研究室の原本と同じ絵（{len(rows)}場面。谷は画面全体、ほかは従来どおり灯りが揺れる天井付近を除く）', all(n[0] < 12 for _, n in rows), [v for v in rows if v[1][0]]))
     head = lambda x, y: (540 < x < 800 or 1010 < x < 1290) and 310 < y < 625  # もとの背景に焼かれていた橋頭
     ok.append(('谷の背景は、橋頭のほかは同じ（手前のすみの草花に、描画の丸めによる点の差が0.1%未満）。橋が消えても1画素も動かない', differ(now[3][0], done[3][0], head)[0] < 360 and differ(done[3][0], done[3][1])[0] == 0, [differ(now[3][0], done[3][0], head), differ(done[3][0], done[3][1])]))
     return ok
@@ -127,6 +132,8 @@ if __name__ == '__main__':
     if '--guide' in sys.argv:
         print(guide())
     elif '--patch' in sys.argv:
+        if KIT in (TOP / 'index.html').read_text(encoding='utf-8'):
+            sys.exit('本編はすでに統合済み。引数なしで実行して原本と比較する')
         to = Path(sys.argv[sys.argv.index('--patch') + 1]).resolve()
         if to == TOP.resolve() or not (to / 'js' / 'stage.js').exists():
             sys.exit('本編そのものには書きこまない。写した本編の場所を渡す')
