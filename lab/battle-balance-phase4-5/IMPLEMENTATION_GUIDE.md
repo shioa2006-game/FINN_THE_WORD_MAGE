@@ -1,6 +1,6 @@
 # Phase 4.5-B 実装手順
 
-> **採用が決まってから**使ってください。ここに書いた変更は、本編にはまだ入っていません。攻略と結末にふれます。
+> **v0.3.1 で適用ずみです。** 二重に当てないでください。`steady` は `used`・`hold`・`firm` に置きかわり、`row`・`again`・`wide`・`spare`・`turns`・`peek`・`sleepFix`・`growFix`・`fire`・`smash` は切り替えをやめて規則に組みこみました（[V4 から変えた点](../../docs/phase4-5/CHANGES_FROM_V4.md)）。以下は採用前の記録です。攻略と結末にふれます。
 
 推奨案 V4 を本編へ入れる手順です。同じ変更を当てた写しで、既存の検査と通しプレイが通ることを確かめてあります（[VERIFICATION.md](VERIFICATION.md)）。
 

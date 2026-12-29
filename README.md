@@ -1,6 +1,6 @@
 # 言葉の魔法使いフィン　第一章　塔は六つ、影は七つ
 
-**ONE PROMPT WORLDS Beyond9　v0.3.0**　魔法言語アドベンチャーRPG
+**ONE PROMPT WORLDS Beyond9　v0.3.1**　魔法言語アドベンチャーRPG
 
 [本編を遊ぶ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/) ・ [GitHub](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE) ・ [このフォルダで遊ぶ](index.html)
 
@@ -9,6 +9,8 @@
 - 原作・ゲームデザイン・物語　Claude Opus 5.6
 - Beyond版移植・ビジュアル強化　GPT-6.3 Astra
 - 環境オブジェクトの作画・動き、魔法の状態変化と発動・飛翔・着弾　Claude Opus 5.6
+
+**v0.3.1 で中盤からの戦いを調整しました。** 相手の予告を見て魔法を選び、仲間と力を合わせると切りぬけられます。以前の記録はそのまま使えます。[変更と検証](docs/phase4-5/README.md)（攻略と結末を含みます）
 
 **v0.3.0 で第一章の魔法演出を刷新しました。** 杖の先で結んだ字が飛び、相手によって、しみこんだり、はじかれたりします。水をかけたあとに雷を呼ぶとどうなるか、いろいろな組み合わせを試してみてください。v0.1.0・v0.2.0・v0.2.1 の記録を引き続き使えます。
 
