@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>作画研究室 Phase 4.2　第一章のビジュアル強化</title>
+<link rel="stylesheet" href="gallery/lab.css">
+<script src="gallery/guard.js"></script>
+</head>
+<body>
+<main id="lab"></main>
+<!-- 本編 v0.2.1 の画面。比べる絵を作るためだけに、見えない所で動かす。 -->
+<div id="stage42" aria-hidden="true"><div id="app"><div id="deckHeight"></div><canvas id="view"></canvas>
+<div id="hud"><button id="where" type="button"><b></b><span></span><i></i></button><div id="tools"></div></div>
+<div id="bubs"></div><div id="card" hidden></div><div id="log"></div><div id="toast"></div>
+<div id="panel" hidden></div><div id="talk" hidden></div><div id="over" hidden></div><div id="top"></div><div id="fade"></div></div></div>
+<!-- ここから本編と同じ順番。lab/ の素材も、本編が読むものと同じファイル -->
+<script src="../../js/core.js"></script>
+<script src="../../js/lexicon.js"></script>
+<script src="../../js/laws.js"></script>
+<script src="../../js/battle.js"></script>
+<script src="../../js/bestiary.js"></script>
+<script src="../../js/gear.js"></script>
+<script src="../../js/things.js?v=0.2.1-invite"></script>
+<script src="../../js/pen.js"></script>
+<script src="../../js/chars.js"></script>
+<script src="../../js/beasts.js"></script>
+<script src="../../js/props.js"></script>
+<script src="../../js/scenes/kit.js"></script>
+<script src="../../js/scenes/outdoor.js"></script>
+<script src="../../js/scenes/indoor.js"></script>
+<script src="../../js/audio.js"></script>
+<script src="../../js/magic.js?v=0.2.1"></script>
+<script src="../../js/fx.js"></script>
+<script src="../../lab/character-art-phase2/motion.js"></script>
+<script src="../../lab/character-art-phase2/uniform.js"></script>
+<script src="../../lab/character-art-phase2/arms.js?v=0.2.1-village"></script>
+<script src="../../lab/character-art-phase2/fin.js?v=0.2.1-village"></script>
+<script src="../../lab/character-art-phase2/lotta.js"></script>
+<script src="../../lab/character-art-phase2/nils.js"></script>
+<script src="../../lab/character-art-phase2-5/cast.js"></script>
+<script src="../../lab/character-art-phase2-5/pupils.js"></script>
+<script src="../../lab/character-art-phase2-5/teachers.js"></script>
+<script src="../../lab/character-art-phase2-5/town.js"></script>
+<script src="../../lab/character-art-phase2-7/folio.js"></script>
+<script src="../../lab/character-art-phase2-7/school.js"></script>
+<script src="../../lab/character-art-phase2-7/family.js"></script>
+<script src="../../lab/character-art-phase2-7/town.js"></script>
+<script src="../../lab/character-art-phase2-7/keepers.js"></script>
+<script src="../../lab/creature-art-phase2-8/atlas.js"></script>
+<script src="../../lab/creature-art-phase2-8/libra.js"></script>
+<script src="../../lab/creature-art-phase2-8/guardians.js"></script>
+<script src="../../lab/creature-art-phase2-8/animals.js"></script>
+<script src="../../lab/creature-art-phase2-8/wild.js"></script>
+<script src="../../lab/creature-art-phase2-8/relics.js"></script>
+<script src="../../lab/character-motion-phase2-10/motion.js"></script>
+<script src="../../lab/character-motion-phase2-10/students.js?v=0.2.1-village"></script>
+<script src="../../lab/character-motion-phase2-10/artisans.js"></script>
+<script src="../../lab/character-motion-phase2-10/heron.js"></script>
+<script src="../../lab/character-motion-phase2-10/fish.js"></script>
+<script src="../../lab/character-motion-phase2-10/deer.js"></script>
+<script src="../../lab/character-motion-phase2-10/armor.js"></script>
+<script src="../../lab/character-motion-phase2-11/register.js"></script>
+<script src="../../lab/character-motion-phase2-11/family.js"></script>
+<script src="../../lab/character-motion-phase2-11/elders.js"></script>
+<script src="../../lab/character-motion-phase2-11/teachers.js"></script>
+<script src="../../lab/character-motion-phase2-11/axel.js"></script>
+<script src="../../lab/character-motion-phase2-11/cow.js"></script>
+<script src="../../lab/character-motion-phase2-11/creatures.js"></script>
+<script src="../../lab/object-art-phase3-0-h/kit/objects.js?v=3.0-H"></script>
+<script src="../../lab/background-courtyard-phase3-1/academy.js"></script>
+<script src="../../lab/background-courtyard-phase3-1/garden.js"></script>
+<script src="../../lab/background-interior-phase3-2/classroom.js"></script>
+<script src="../../lab/background-interior-phase3-2/props.js"></script>
+<script src="../../lab/background-interaction-phase3-2-1/library.js"></script>
+<script src="../../lab/background-interaction-phase3-2-1/impact.js"></script>
+<script src="../../js/scenes/lands.js"></script>
+<script src="../../js/scenes/halls.js"></script>
+<script src="../../js/plates.js?v=0.2.1"></script>
+<script src="../../js/cast.js?v=0.2.1-village"></script>
+<script src="../../js/objects.js?v=0.2.1"></script>
+<script src="../../js/stage.js?v=0.2.1"></script>
+<script src="../../js/interface.js"></script>
+<script src="../../js/ui.js"></script>
+<script src="../../js/inventory.js"></script>
+<script src="../../js/book.js"></script>
+<script src="../../js/places.js"></script>
+<script src="../../js/react.js"></script>
+<script src="../../js/play.js?v=0.2.1"></script>
+<script src="../../js/fight.js?v=0.2.1"></script>
+<script src="../../js/story.js?v=0.2.1-invite"></script>
+<script src="../../js/sides.js"></script>
+<script src="../../js/cover.js"></script>
+<script src="../../js/main.js?v=0.2.1"></script>
+<!-- ここから Phase 4.2 の制作物（kit/vivid.js にまとめる順番） -->
+<script src="art/base.js"></script>
+<script src="art/fountain.js"></script>
+<script src="art/puddle.js"></script>
+<script src="art/slab.js"></script>
+<script src="art/pond.js"></script>
+<script src="art/gorge.js"></script>
+<script src="art/river.js"></script>
+<script src="art/windmill.js"></script>
+<script src="art/forge.js"></script>
+<script src="art/fireplace.js"></script>
+<script src="art/hooks.js"></script>
+<script src="art/fluff.js"></script>
+<script src="art/bubble.js"></script>
+<script src="art/nest.js"></script>
+<script src="art/frost.js"></script>
+<script src="art/shift.js"></script>
+<!-- 比較の道具 -->
+<script src="gallery/swap.js"></script>
+<script src="gallery/game.js"></script>
+<script src="gallery/view.js"></script>
+</body>
+</html>
