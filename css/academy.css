@@ -231,9 +231,6 @@
 .sheet .tabs{background:linear-gradient(#ffeec5,#fffae5);border-color:#b18345}
 .tabs .on,.btn:not(.gold){background:var(--lapis);color:#fffade;box-shadow:var(--rim)}
 .tabs .on{box-shadow:inset 0 0 0 1.5px #ce9755}
-.pin:not(.here){background:var(--satin);border-color:#8d5b37;box-shadow:var(--gild)}
-.pin.here{background:var(--lapis);box-shadow:var(--rim)}
-.mapw canvas{outline:2px solid #b6864e;outline-offset:-2px}
 .sheet .row input[type=range]{accent-color:#1a7978}
 .logs b,.wc b,.it b{color:#1b4f66}
 .credit{padding:1em 3%;overflow:auto;color:#fff5ce}

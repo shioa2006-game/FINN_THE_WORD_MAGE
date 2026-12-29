@@ -131,7 +131,15 @@
 
   // ---- 地図の しるし・そのほか ----
   const whites = p => { const w0 = HV.S; try { return HV.places[p].ents().filter(d => d && d.lost && d.lost.length && !w0.white[d.id]).length; } catch (e) { return 0; } }, shades = p => HV.at('free') ? HV.places[p].ents().filter(d => d && / nil |^nil | nil$|^nil$/.test(' ' + (d.tags || '') + ' ') && d.kind !== 'shadow7' && d.kind !== 'kage' && !HV.S.shade[d.kind]).length : 0;
-  SD.badge = p => { if (!HV.S.seen || !HV.S.seen[p]) return ''; const b = [], w = whites(p), s = shades(p), q = Object.keys(Q).filter(k => Q[k].at === p && side(k) === 1).length; if (w) b.push('白 ' + w); if (s) b.push('影 ' + s); if (q) b.push('頼 ' + q); return b.length ? `<small>${b.join('　')}</small>` : ''; };
+  SD.badge = p => {
+    if (!HV.S.seen?.[p]) return '';
+    const requests = Object.keys(Q).filter(k => Q[k].at === p && side(k) === 1).length;
+    const left = [['white', '白', '白いもの', whites(p)], ['shade', '影', '影だけの忘れもの', shades(p)],
+      ['request', '頼', 'たのまれごと', requests]];
+    const icons = left.filter(([, , , n]) => n).map(([cls, mark, name, n]) =>
+      `<span class="${cls}" title="${name} あと${n}"><i>${mark}</i>${n}</span>`);
+    return icons.length ? `<small class="counts">${icons.join('')}</small>` : '';
+  };
   // よみかけの字を もつものが、まだ 見ていない場所に あるか（場所の名だけ 教える）
   SD.nextFor = w => { if (!Y.readable(w)) return ''; const seen = HV.S.sight[w] || [], ps = Object.keys(HV.places).filter(p => HV.S.seen && HV.S.seen[p] && HV.places[p].open && HV.places[p].open()); for (const p of ps) { let E = []; try { E = HV.places[p].ents().filter(Boolean); } catch (x) { } if (E.some(d => (' ' + (d.tags || '') + ' ').includes(' ' + w + ' ') && !(d.lost || []).includes(w) && !seen.includes(d.person ? d.id : d.kind) && (!d.person || ['ami', 'gran', 'vita'].includes(w)))) return HV.scenes[p].name.split('・').pop(); } return ''; };
   const KEEP = { door: 'doorOpen', hedge: 'hedge', tor1: 'ruinlit', tor2: 'ruinlit', tor3: 'ruinlit', tor4: 'ruinlit', candle: 'hatfire', fbox: 1, sack: 0 }; SD.keep = id => { if (KEEP[id] && (KEEP[id] === 1 || F(KEEP[id]))) return true; return Object.keys(Q).some(k => side(k) === 2 && (Q[k].keep || []).includes(id)); };

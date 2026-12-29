@@ -1,0 +1,118 @@
+/* 絵地図。縦持ちでは #app の回転後も短辺で高さを決める。 */
+#app .sheet.atlas{
+  --pad:clamp(6px,1.4vmin,18px);
+  --head:clamp(32px,7.4vmin,86px);
+  width:min(calc(100% - 30px),calc(180vmin - 72px),2100px);
+  max-width:none;max-height:calc(100% - 20px);
+  padding:0 var(--pad) var(--pad);
+  border-radius:clamp(12px,2.4vmin,28px);
+}
+#app .atlas>h2{
+  display:flex;align-items:center;white-space:nowrap;
+  height:var(--head);margin:0 var(--head) 0 .3em;
+  font-size:clamp(16px,3.35vmin,38px);
+}
+#app .atlas>h2 small{
+  font-size:clamp(11px,2.05vmin,24px);line-height:1.25;white-space:normal;
+}
+#app .sheet.atlas>.x{
+  position:absolute;top:calc(var(--head)*.06);right:var(--pad);margin:0;
+  width:calc(var(--head)*.88);height:calc(var(--head)*.88);font-size:calc(var(--head)*.4);
+}
+.atlas .mapw{
+  position:relative;width:100%;aspect-ratio:1000/520;
+  container-type:inline-size;isolation:isolate;
+}
+.atlas .map-base{position:absolute;inset:0;width:100%;height:100%;border-radius:1.1cqw}
+.atlas .map-sails{
+  position:absolute;left:24%;top:calc(316% / 5.2);width:7.2%;height:auto;
+  pointer-events:none;
+}
+.map-sails.turns{animation:map-mill 14s linear infinite}
+@keyframes map-mill{to{transform:rotate(1turn)}}
+.map-smoke,.water-star{position:absolute;pointer-events:none}
+.map-smoke{
+  width:1.25cqw;height:1cqw;border-radius:50%;opacity:0;
+  background:#fffbe3;box-shadow:.3cqw -.35cqw .22cqw #fffde5;
+  animation:map-smoke 3.4s ease-out infinite;
+}
+@keyframes map-smoke{
+  from{transform:translate(-50%,-80%) scale(.35)}
+  24%{opacity:.82}
+  to{transform:translate(125%,-245%) scale(1.5);opacity:0}
+}
+.water-star{
+  width:1.35cqw;height:1.35cqw;background:#ffffef;
+  clip-path:polygon(50% 0,60% 38%,100% 50%,60% 60%,50% 100%,39% 60%,0 50%,39% 38%);
+  animation:water-star 3.8s infinite;
+}
+@keyframes water-star{
+  0%,45%,100%{opacity:0;transform:translate(-50%,-50%) scale(.16)}
+  18%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+}
+#app .atlas .pin{
+  --rim-color:#71402c;--trim:#ddb570;
+  position:absolute;transform:translate(-50%,-50%);white-space:nowrap;
+  z-index:1;min-width:8.6cqw;padding:.4cqw 1.18cqw .48cqw;
+  color:#39283a;font-size:clamp(12px,1.71cqw,36px);font-weight:800;
+  line-height:1.18;letter-spacing:.02em;
+  background:linear-gradient(#fffdf1 10%,#fff1cc 65%,#ffdfa4);
+  border:clamp(1.2px,.18cqw,3px) solid var(--rim-color);
+  border-radius:1.1cqw;
+  box-shadow:inset 0 0 0 .16cqw #fffceb,inset 0 0 0 .28cqw var(--trim),
+    0 .27cqw 0 var(--rim-color),0 .44cqw .45cqw #42222661;
+}
+.atlas .landmark{position:absolute;display:block;cursor:pointer;touch-action:manipulation}
+.atlas .landmark:has(+.here){cursor:default}
+/* 小さな三角で絵と札をつなぐ。 */
+.atlas .place-name::before{
+  content:"";position:absolute;left:50%;top:-.46cqw;
+  width:.8cqw;height:.8cqw;transform:translateX(-50%) rotate(45deg);
+  background:#fff4cd;box-shadow:-.13cqw -.13cqw var(--rim-color);
+}
+.atlas [data-p=ruin2] .place-name::before{
+  top:auto;bottom:-.42cqw;transform:translateX(-50%) rotate(225deg);background:#ffe3ab;
+}
+#app .atlas .pin.here{
+  --rim-color:#162c48;--trim:#e7b661;
+  background:var(--lapis);color:#fff4d1;cursor:default;
+}
+.atlas .pin.here .place-name::before{background:#213e5f}
+.atlas .pin.here .place-name::after{
+  content:"";display:inline-block;width:.65em;height:.65em;vertical-align:.09em;
+  margin-left:.28em;border-radius:50% 50% 0 50%;transform:rotate(45deg);
+  background:radial-gradient(circle,#183753 24%,#ffe7a3 30%,#f6a632 80%);
+}
+#app .atlas .pin.goal{
+  --rim-color:#902b1a;--trim:#ffb64d;
+  background:linear-gradient(#fff5c1,#ffce6d);color:#74250d;
+  outline:.22cqw solid #fff6a8;outline-offset:0;
+}
+#app .atlas .pin.goal::before{content:"★";color:#ba3217;margin-right:.1em}
+#app .atlas .pin small{
+  display:block;font-weight:700;
+  font-size:max(10.5px,1.24cqw);line-height:1.14;letter-spacing:.03em;
+  margin-top:.15cqw;
+}
+#app .atlas .pin small.counts,.atlas .counts span{display:flex;align-items:center;justify-content:center;gap:.2em}
+.atlas .counts span+span{margin-left:.3em}
+.atlas .counts i{
+  width:1.25em;height:1.25em;line-height:1.25;
+  font-style:normal;font-size:.94em;border-radius:50%;letter-spacing:0;
+  box-shadow:inset 0 0 0 1px #74462345;background:#fffdf9;color:#604034;
+}
+.atlas .counts .shade i{background:#54446b;color:#fff6db}
+.atlas .counts .request i{background:#19635c;color:#fff6db}
+#app .atlas .pin:focus-visible{outline:3px solid #245e91;outline-offset:3px}
+@media(hover:hover){
+  #app .atlas .landmark:hover+.pin:not(.here),
+  #app .atlas .pin:not(.here):hover{filter:brightness(1.08);outline:.24cqw solid #fff9bd;outline-offset:.1cqw}
+}
+@container (max-width:660px){
+  #app .atlas .pin{padding:2px 5px 3px;min-width:11cqw}
+  #app .atlas .pin small{margin-top:0}
+}
+@container (max-width:450px){
+  #app .atlas .pin{font-size:clamp(8px,2.7cqw,12px);padding:.35cqw .65cqw}
+  #app .atlas .pin small{font-size:clamp(7px,2.4cqw,10.5px)}
+}
