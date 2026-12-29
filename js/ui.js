@@ -234,7 +234,8 @@
     }
     // 意味は性質と命令からのみ。法則の適用は詠唱時に一度。
     const w1=!who?'':sel?HV.lang.phrase(sel):T.map(nameOf).join('、');
-    const d1=HV.lang.deed(Q.fx,Q.to&&W.get(Q.to)?nameOf(W.get(Q.to)):'');
+    const d1=HV.lang.deed(Q.fx,Q.to&&W.get(Q.to)?nameOf(W.get(Q.to)):'',
+      {fly:need,spin:T.some(e=>e.d.wheel)});
     const ln=w1||d1?'「'+esc(w1||'……')+'を、'+esc(d1||'……')+'」':'';
     const cnt=sel?'<i class="cnt">'+(T.length?T.length+'つに 当てはまる':'該当なし')+'</i>':'';
     const coach=!busy&&HV.story?.coach ? HV.story.coach():'';

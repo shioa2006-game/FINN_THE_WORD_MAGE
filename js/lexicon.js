@@ -82,16 +82,24 @@
     }).join('');
     return s + noun + 'すべて' + (dangling ? '（〜でない…）' : '');
   }
+  // ヴェルは行き先をとる物と回転する物で動詞を変える。対象が未定の履歴では広い意味を使う。
+  function velAction(toName, { fly = !!toName, spin = false } = {}) {
+    if (!fly) return spin ? { do: '回す', doTe: '回して' } : { do: '動かす', doTe: '動かして' };
+    const dest = (toName || 'どこか') + 'へ';
+    if (!spin) return { do: dest + W.vel.do, doTe: dest + W.vel.doTe };
+    const both = '回したり、' + dest + '飛ばしたり';
+    return { do: both + 'する', doTe: both + 'して' };
+  }
   // 命令の並び → 「ぬらして、眠らせる」
-  function deed(tokens, toName) {
+  function deed(tokens, toName, motion) {
     const { list, dangling } = read(tokens);
     if (!list.length) return dangling ? '〜の逆にする' : '';
     let s = '';
     list.forEach((c, i) => {
-      const L = W[c.w], last = i === list.length - 1 && !dangling, prev = list[i - 1];
+      const L = c.w === 'vel' && !c.neg ? velAction(toName, motion) : W[c.w];
+      const last = i === list.length - 1 && !dangling, prev = list[i - 1];
       const again = prev && prev.w === c.w && prev.neg === c.neg ? 'もっと' : '';
-      const t = c.w === 'vel' && !c.neg ? (toName ? toName + 'へ' : 'どこかへ') : '';
-      s += again + t + (last ? (c.neg ? L.ndo : L.do) : (c.neg ? L.ndoTe : L.doTe) + '、');
+      s += again + (last ? (c.neg ? L.ndo : L.do) : (c.neg ? L.ndoTe : L.doTe) + '、');
     });
     return s + (dangling ? '…' : '');
   }
