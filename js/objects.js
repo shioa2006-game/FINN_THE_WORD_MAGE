@@ -173,6 +173,24 @@
     for(let i=0;i<1849;i++)if(p[i*4+3]>58)d=Math.min(d,((i%43)-21)**2+((i/43|0)-21)**2);
     return Math.sqrt(d)/z;
   }
+  const solidFace=e=>!(e.kind==='bowl'&&!e.s.wet&&!e.s.ice);
+  // 拡大すると、二値化された輪郭の端が奥の小物の上に張り出す。
+  // 両方の実体に当たった場合だけ、すぐ隣で奥の面が見えているかを描画時の変換で調べる。
+  function exposedEdge(front,back,x,y,art){
+    if(!owns(front)||front.size<=front.size0||front.s.hid||back.s.hid||!back._inverse)return false;
+    const G=H.stage,face=mask(front,solidFace(front)),pt=front._inverse.transformPoint({x,y});
+    if(distance(face,pt.x,pt.y,0)!==0)return false; // 動く部品の判定はそのまま
+    // 原画の1単位以内、かつ画面で最大2px。マウス・タッチの近傍補正とは分ける。
+    const r=Math.min(1,2/(front._k*G.view.S*G.cam.z));
+    for(const [dx,dy] of [[r,0],[-r,0],[0,r],[0,-r]]){
+      const u=pt.x+dx,v=pt.y+dy;
+      if(distance(face,u,v,0)===0)continue;
+      const q=back._inverse.transformPoint(point(front,[u,v]));
+      if(owns(back) ? !distance(mask(back,solidFace(back)),q.x,q.y,0)
+                    : !sample(q,0,c=>art(c,back,G.t,true)))return true;
+    }
+    return false;
+  }
   function candidates(x,y,r,art){
     const G=H.stage,hit=[],glass=[],near=[],mark=[];
     for(const e of G.order||[]){
@@ -204,7 +222,7 @@
       if(owns(e)){
         const v=info(e);
         if(!inRange(v,pt.x,pt.y,R+3))continue;
-        const solid=!(e.kind==='bowl'&&!e.s.wet&&!e.s.ice);
+        const solid=solidFace(e);
         d=distance(mask(e,solid,v),pt.x,pt.y,R);
         // 動く実体だけを入力位置の周囲で補う。火・光・湯気までは拾わない。
         if(d&&(v.k==='musicbox'||(v.o.up&&(v.k==='kite'||v.k==='roofkite'))))
@@ -221,6 +239,7 @@
       }
       if(!d)hit.unshift(e);else if(d*k<=r)near.unshift({e,d:d*k});
     }
+    if(hit.length>1&&exposedEdge(hit[0],hit[1],x,y,art)) [hit[0],hit[1]]=[hit[1],hit[0]];
     return [...new Set([...mark,...hit,...glass,...near.sort((a,b)=>a.d-b.d).map(q=>q.e)])];
   }
   H.objects={begin,owns,draw,lights,pos,scale,info,bounds,mask,candidates,warm,impact,point,anchors,dim:e=>A.size(type(e)),bytes:()=>bytes};
