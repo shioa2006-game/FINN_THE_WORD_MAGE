@@ -50,6 +50,10 @@ LAYOUT = """
  H.sp.fx=['vel','non'];U.refresh();inspect('飛ぶ');
  H.sp.who={sel:['non']};H.sp.fx=[];H.sp.focus='who';U.refresh();inspect('条件');
  U.clearSpell();U.line('lotta','smile','授業で ならった、ふしぎな【ことば】。'.repeat(5));
+ // 下線の描画は、文字送りで不透明度が変わる一字ごとの要素に限る。
+ const mark=$('.lines mark'), glyph=mark.querySelector('s');
+ if(getComputedStyle(mark).backgroundImage!=='none' || getComputedStyle(glyph).backgroundImage==='none')
+   err.push(['会話','強調の下線']);
  U._next();
  const name=getComputedStyle($('.nm')), line=getComputedStyle($('.lines p'));
  if(name.fontFamily!==line.fontFamily || name.fontWeight!==line.fontWeight)err.push(['会話','書体']);
@@ -62,6 +66,37 @@ LAYOUT = """
  U._next();U.talkClose();
  const t=$('.tile');
  return [base,G.ph,t.offsetWidth,t.offsetHeight,err];
+}
+"""
+
+# 同じ時刻で舞台の向きだけを変える。顔の中心が原点から離れた牛も検査する。
+PORTRAITS = """
+()=>{
+ const H=HV,W=H.world,canvas=document.createElement('canvas');
+ canvas.width=canvas.height=160;
+ const c=canvas.getContext('2d',{willReadFrequently:true});
+ function difference(a,b){
+   let total=0;
+   for(let i=0;i<a.length;i++)total+=Math.abs(a[i]-b[i]);
+   return total/a.length;
+ }
+ for(const id of ['axel','cow']){
+   const e=W.add(H.thing(id,id,800,500));
+   function picture(flip,reverse){
+     e.flip=flip;
+     c.resetTransform();c.clearRect(0,0,160,160);
+     c.translate(80,80);c.scale(reverse?-1.6:1.6,1.6);
+     if(!H.castArt.portrait(c,id,'normal',2.25))throw Error('顔なし '+id);
+     return c.getImageData(0,0,160,160).data;
+   }
+   // 反転した顔を円窓の中心で反転し直すと、通常の顔に重なる。
+   const normal=picture(false,false), flipped=difference(normal,picture(true,false));
+   const aligned=difference(normal,picture(true,true)), restored=difference(normal,picture(false,false));
+   // 描画環境による縁の小さな差は許し、向きを合わせたときに差が十分小さくなるかを見る。
+   if(!(aligned<flipped*.1 && restored<flipped*.1))
+     throw Error('会話の顔の向き '+[id,flipped,aligned,restored]);
+   W.drop(id);
+ }
 }
 """
 
@@ -194,6 +229,7 @@ def check(browser, touch):
             print(w, h, results, flush=True)
             shot(str(w))
             if results[-1]: errors.append((w,h,results))
+        page.evaluate(PORTRAITS)
         assert not errors, errors
     except Exception:
         shot('error')

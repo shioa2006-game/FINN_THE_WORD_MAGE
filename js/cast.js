@@ -381,6 +381,8 @@ HV.castArt = (() => {
     c.save();
     const [cx,cy,span]=speakers[id] || [0,(d.eye-1004)/1000,d.face*.00139];
     const scale=100/span/dim(model)[1];
+    // 顔の位置をずらす前に円窓の中心で反転し、舞台の話者と向きをそろえる。
+    if (who?.flip) c.scale(-1,1);
     c.translate(-cx*100/span,-cy*100/span);
     c.scale(scale,scale);
     try { draw(c,model,t); }
