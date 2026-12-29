@@ -101,6 +101,16 @@ CHECK = """
       art.portrait(face,k,mood,10.32,false);face.restore();
     }
   }
+  // 杖の有無や顔の表情に頼らず、同じ姿勢の胸元で私服と制服を区別する。
+  const torso=robe=>{
+    const g=HV.pen.canvas(160,300).getContext('2d',{willReadFrequently:true});
+    g.translate(80,280);
+    art.draw(g,{kind:'fin',staff:'none',robe,s:{}},2.25);
+    return g.getImageData(52,98,56,58).data;
+  };
+  const uniform=torso('cape'), village=torso('none'), back=torso('cape');
+  const difference=other=>uniform.reduce((sum,v,i)=>sum+Math.abs(v-other[i]),0)/uniform.length;
+  assert(difference(village)>10 && difference(back)<1,'村の普段着と学院の制服の切り替え');
   const gear=sample('gear',1470,694);
   for(const [i,staff] of ['none','plain','oak','fire','wind','bolt','shade'].entries()){
     const e={kind:'fin',s:{},staff,robe:['none','cape','tabi','moss','seven'][i%5]};

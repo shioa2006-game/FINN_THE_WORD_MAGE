@@ -343,9 +343,11 @@ HV.castArt = (() => {
     return points;
   }
   const staves={none:'none',plain:'mebae',oak:'kashi',fire:'hiuchi',wind:'kazakiri',bolt:'inazuma',shade:'kage'};
-  const robes={none:'seifuku',cape:'seifuku',tabi:'tabi',moss:'koke',seven:'seven'};
+  const robes={cape:'seifuku',tabi:'tabi',moss:'koke',seven:'seven'};
   function draw(c,e,t) {
     const id=key(e), h=dim(e)[1], o=performanceOf(e,id,t), previous=Uniform.gear;
+    // 入学前の村でだけ、杖とローブの両方が明示的に「なし」になる。
+    if (id==='fin' && e.robe==='none' && e.staff==='none') o.outfit=Uniform.villageFin;
     if (id==='fin') Uniform.gear={...previous,staff:staves[e.staff]||previous.staff,robe:robes[e.robe]||previous.robe};
     try {
       const pts=Motion.rigs[id] ? Motion.draw(c,id,0,0,h,o).pts :

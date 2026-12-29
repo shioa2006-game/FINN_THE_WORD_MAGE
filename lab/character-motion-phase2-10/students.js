@@ -216,12 +216,15 @@
  }
  for(const [i,id] of U.ids.slice(0,3).entries())M.rigs[id]=(c,a,pin)=>{
    const {o,arms}=plan(a,i),d=o.d;
+   // 服を替えても、手ぶらのときの動きや肩・肘・手首の座標は共通。
+   const clothes=a.outfit||U;
+   o.outfit=a.outfit;
    const tip=(x,y)=>pin('tip',x,y);
    c.save();c.translate(o.dx,-1004+o.dy);
    const upper=fn=>at(c,0,d.y,[d.sx,d.sy],0,()=>{
      c.translate(0,474);c.rotate(o.lean);c.translate(0,-474+o.lift);fn();
    });
-   upper(()=>U.lining(c,o));
+   if(clothes.lining)upper(()=>clothes.lining(c,o));
    // 顔の向きは支持足へ流さない。
    U.legs(c,{...o,turn:0},pin);
    if(!o.strides)for(const s of [-1,1])pin(s<0?'rightSole':'leftSole',s*(d.skirt?100:85),1004,!a.float&&!o.dy);
@@ -235,13 +238,13 @@
          for(const m of arms)at(c,0,0,[m.s,1],0,()=>cuff(c,o,m));
        }else U.armLayer(c,o,arms,n,tip);
      };
-     layer(0);U.torso(c,o);
+     layer(0);clothes.torso(c,o);
      const [r]=arms,corner=id==='nils'&&a.gear,k=arms.book?.carry||0;
      if(corner&&k<.2)at(c,-r.x,r.y,1,0,()=>{
        c.globalAlpha*=1-smooth(k/.2);
        p(c,'M51-44L134-29L106 93Q106 98 101 97L43 86Z','#130e238c');
      });
-     layer(1);U.cape(c,o);
+     layer(1);clothes.cape?.(c,o);
      for(const m of arms){
        const suffix=m.s<0?'':'2';
        pin('shoulder'+suffix,m.s*m.sx,m.sy);pin('elbow'+suffix,m.s*m.ex,m.ey);

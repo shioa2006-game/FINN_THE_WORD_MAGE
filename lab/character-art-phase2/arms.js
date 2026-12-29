@@ -336,6 +336,7 @@
   const X=lower?ex:sx,Y=lower?ey:sy,dx=(lower?x:ex)-X,dy=(lower?y:ey)-Y;
   const len=hypot(dx,dy),theta=atan2(-dx,dy);
   at(c,X,Y,1,theta,()=>{
+   if(o.outfit)return o.outfit.sleeve(c,o,lower,len);
    const color=lg(c,-24,0,24,5,'#292136','#47405b','#39334f','#282033');
    const d=lower?`M-23 3C-20-31 22-25 23-3L21 ${len}H-22Z`:`M-26 0Q0-37 28-4L23 ${len+3}Q0 ${len+31}-23 ${len+2}Z`;
    p(c,d,color,ink,2.4);
@@ -364,6 +365,7 @@
  }
  function cuff(c,o,{x,y,ex,ey}){
   at(c,x,y,1,atan2(ex-x,y-ey),()=>{
+   if(o.outfit)return o.outfit.cuff(c,o);
    p(c,'M-30-2Q-24 10 29 1L26 11Q0 18-25 10Z','#8d573d',rim,1.9);
    p(c,'M-27-40Q0-49 26-42Q30-40 30-34L31 4Q15-6-12 0L-27 5Q-32 5-31 2L-31-34Z',lg(c,-29,-12,30,-15,'#c39177','#f2d5b7','#ffedcf','#ffe9d0'),rim,2.3);
    p(c,'M-29 6L-28-38L-18-41L-20 5Z','#8c5b4a47');
