@@ -98,7 +98,13 @@ def open_game(browser,old=False,pad=False):
     p.on('pageerror',lambda e:p.errors.append(e.stack or str(e)))
     p.on('requestfailed',lambda req:p.errors.append(req.url))
     # 仮想URLへのリクエストにはローカルファイルで応答。旧版だけ変更分をGitから読む。
-    changed=set(git('diff','--name-only',OLD,'--').decode().splitlines()) if old else set()
+    # 転送の途中で git show を待つと、旧版の初期化時間だけが長くなる。
+    changed={}
+    if old:
+        paths=git('diff','--name-only','--diff-filter=MD',OLD,'--','index.html','js','css','lab')
+        for rel in paths.decode().splitlines():
+            if rel.endswith(('.html','.css','.js')):
+                changed[rel]=git('show',OLD+':'+rel)
     def local(route):
         url=urlsplit(route.request.url)
         rel=unquote(url.path).lstrip('/') or 'index.html'
@@ -106,7 +112,7 @@ def open_game(browser,old=False,pad=False):
         if url.netloc!='scene.test' or ROOT not in path.parents:
             route.abort()
             return
-        body=git('show',OLD+':'+rel) if rel in changed else path.read_bytes()
+        body=changed[rel] if rel in changed else path.read_bytes()
         mime='text/javascript' if rel.endswith('.js') else mimetypes.guess_type(rel)[0]
         route.fulfill(content_type=mime,body=body)
     p.route('**/*',local)

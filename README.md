@@ -1,6 +1,6 @@
 # 言葉の魔法使いフィン　第一章　塔は六つ、影は七つ
 
-**ONE PROMPT WORLDS Beyond9　v0.2.0**　魔法言語アドベンチャーRPG
+**ONE PROMPT WORLDS Beyond9　v0.2.1**　魔法言語アドベンチャーRPG
 
 [本編を遊ぶ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/) ・ [GitHub](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE) ・ [このフォルダで遊ぶ](index.html)
 
@@ -10,9 +10,9 @@
 - Beyond版移植・ビジュアル強化　GPT-6.3 Astra
 - 環境オブジェクト研究　Claude Opus 5.6
 
-**v0.2.0 で第一章の絵と操作画面を刷新しました。** 探索、会話、魔法、戦闘で、上に舞台、下に魔法の札や台詞が並びます。v0.1.0 の記録を「つづきから」で使えます。独立した研究室も引き続き公開しています。
+**v0.2.1 で第一章の環境オブジェクトを統合しました。** 森の古木や温室の草花、食卓の料理にも、魔法をかけたときの変化が絵に表れます。v0.1.0・v0.2.0 の記録を「つづきから」で使えます。独立した研究室も引き続き公開しています。
 
-[新旧の画面を比べる](docs/phase4/README.md) ・ [操作と画面設計](docs/phase4/UI.md) ・ [検証記録](docs/phase4/VERIFICATION.md) ・ [描画性能](docs/phase4/PERFORMANCE.md)
+[環境オブジェクトの統合](docs/phase4-1/README.md) ・ [新旧の画面を比べる](docs/phase4-1/VISUAL.md) ・ [操作と画面設計](docs/phase4/UI.md) ・ [検証記録](docs/phase4-1/VERIFICATION.md) ・ [描画性能](docs/phase4-1/PERFORMANCE.md)
 
 ## どんなゲーム？
 
@@ -89,7 +89,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | [VERIFICATION.md](VERIFICATION.md) | 本編移植時の検証と再実行手順（ネタバレあり） |
 | `NETABARE.md` | 攻略・隠し要素（**ネタバレ**） |
 | `tools/` | 検証用のスクリプト |
-| [docs/](docs/) | 各版の比較画像。v0.2.0 の終盤は phase4/story に分離 |
+| [docs/](docs/) | 各版の技術資料と比較画像。終盤の画像は story に分離 |
 | [lab/](lab/) | 個別に起動する研究室。本編もここにある原画と動作コードを相対参照 |
 | [AGENTS.md](AGENTS.md) | 開発と検証の共通手順。Claude 用の入口は [CLAUDE.md](CLAUDE.md) |
 | [MIGRATION_REPORT.md](MIGRATION_REPORT.md) | 独立時の照合、公開、動作確認、容量と今後の管理案 |
@@ -121,4 +121,4 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ## 今後の制作候補
 
-第一章の背景・人物と常時展開型のUIを本編に採用しました。次に、環境オブジェクトの残りを新しい原画へ切り替え、配置と選びやすさを調整します。人間の通しプレイと第三者調査、PC・iPad実機での評価を経て、第二章の準備へ進みます。詳しくは[制作台帳](docs/phase4/PROGRESS.md)と[Phase 4.1への申し送り](docs/phase4/INTEGRATION.md)を参照してください。
+第一章の[背景・人物・常時展開型のUI](docs/phase4/README.md)に、[環境オブジェクトと状態変化](docs/phase4-1/README.md)を統合しました。次に人間の通しプレイと第三者調査、PC・iPad実機での評価を行い、必要な改善を経て第二章の準備へ進みます。

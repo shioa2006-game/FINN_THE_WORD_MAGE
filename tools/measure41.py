@@ -10,6 +10,9 @@ MEASURE = """async () => {
   const titleAt=performance.now();
   for(let i=0;i<3;i++)await new Promise(requestAnimationFrame);
   const titleMs=performance.now()-titleAt;
+  const boot=[titleAt,performance.getEntriesByType('navigation')[0].loadEventEnd,performance.now()];
+  // 起動直後の扉絵と、すでに遊んでいる最中の移動を分ける。
+  await new Promise(resolve=>setTimeout(resolve,1600));
   H.noSave=true;H.lock=0;H.S=H.newState();H.speed=1;
   Object.assign(H.S,{step:'zz',phase:'free',words:H.WORD_ORDER.slice(),exp:520});
   document.querySelector('.ttl').remove();
@@ -68,7 +71,7 @@ MEASURE = """async () => {
   if(B.bytes>B.limit.pixels*4||O.bytes()>6*1048576)throw Error('保持上限');
   B.clear();A.reach.clear();A.studio.clear();
   if(B.bytes||B.size)throw Error('場面の画像が残った');
-  return {titleMs,loads,before,records,fps,intervals,over:times.filter(n=>n>33.4).length,pauses,end};
+  return {boot,titleMs,loads,before,records,fps,intervals,over:times.filter(n=>n>33.4).length,pauses,end};
 }"""
 
 # 新旧それぞれでブラウザーを起動し直し、初回の水・火とその反復を比較する。
