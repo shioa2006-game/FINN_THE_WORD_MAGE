@@ -44,7 +44,13 @@
     if(!U.needTo() || ids().includes(Q.to))Q.to=null;
     U.closeCard(); U.refresh(); HV.play.preview();
   }
-  const inspect=e=>{HV.play.showCard(e);$('#card').classList.remove('peek');};
+  const expandCard=()=>{
+    const d=$('#card');
+    d.classList.remove('peek');
+    delete d.dataset.side;
+    delete d.dataset.strip;
+  };
+  const inspect=e=>{HV.play.showCard(e);expandCard();};
   U.point = e => {
     if(!e){
       if(Q.pop){Q.pop=null;U.refresh();return true;}
@@ -97,7 +103,7 @@
     else if(k==='opt')HV.book.opt();
     else if(k==='marks')U.marks=!U.marks;
     else if(k==='inspect'){
-      if(U.cardOf){if(!$('#card').classList.contains('peek'))U.closeCard();else $('#card').classList.remove('peek');return;}
+      if(U.cardOf){if(!$('#card').classList.contains('peek'))U.closeCard();else expandCard();return;}
       if(targets().length===1){inspect(targets()[0]);return;}
       U.inspect=!U.inspect;
       if(U.inspect)U.tip('調べたい人やものを さわろう。');
@@ -129,12 +135,19 @@
       const a=b.dataset.a;
       if(a==='x'||a==='back'){se('tap');U.closeCard();return;}
       if(HV.busy())return;
-      if(a==='more'){$('#card').classList.remove('peek');se('page');return;}
+      if(a==='more'){expandCard();se('page');return;}
       if(a==='aim'){se('tap');select(U.cardOf);return;}
       HV.play.cardAct(a,U.cardOf,b.dataset.w);
     };
     $('#talk').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.t === 'log') { U.showLog(); e.stopPropagation(); return; } if (b && b.dataset.t === 'ff') { U.ff = !U.ff; b.classList.toggle('on', U.ff); if (U.ff && U._next) U._next(); return; } if (b && b.dataset.c) { U._pick && U._pick(+b.dataset.c); return; } if (U._next) U._next(); };
-    if (window.ResizeObserver) new ResizeObserver(() => G.resize()).observe($('#panel'));
+    if(window.ResizeObserver){
+      const layout=new ResizeObserver(()=>{
+        G.resize();
+        if(U.cardOf)placePeek();
+      });
+      layout.observe($('#panel'));
+      layout.observe($('#app'));
+    }
   };
   const ICON = U.ICON = { del: '<svg viewBox="0 0 24 24"><path d="M9 6h11v12H9l-6-6zM12 9.500l5 5M17 9.500l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>',
     map: '<svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round"/></svg>', book: '<svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round"/></svg>', opt: '<svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="7" r="2.500" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="17" r="2.500" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
@@ -173,6 +186,8 @@
   U.del = del;
   function panelClick(e) {
     if(HV.busy())return;
+    // 対象を外す・履歴を選ぶ・状態を戻す操作でも、古い説明やボタンを残さない。
+    if(U.cardOf&&!W.fighting)U.closeCard();
     const command=e.target.closest('[data-s]')?.dataset.s;
     if(command==='translation'){U.modal('<h2>言葉の意味</h2><p>'+esc($('.tr').innerText)+'</p><p>'+targets().map(e=>esc(nameOf(e))).join('、')+'</p>');return;}
     if(command==='guide'){HV.book.guide();return;}
@@ -365,10 +380,82 @@
   U.title = async (a, b) => { const d = el('div', 'chap', `<small>${esc(a)}</small><b>${esc(b)}</b>`); $('#top').appendChild(d); await HV.wait(2300); d.classList.add('out'); await HV.wait(600); d.remove(); };
 
   // ---- 札 ----
-  // 調査は共通の筆写台に出す。未習得の意味や、影の正体は書かない。
+  // 要点と詳細は同じ紙を使う。再配置や展開では字の発見・調査イベントを繰り返さない。
+  function placePeek(){
+    const d=$('#card'),e=U.cardOf;
+    if(W.fighting || !d.classList.contains('peek'))return;
+    // #app 内の座標でそろえると、縦持ちで舞台が90度回転しても同じ計算でよい。
+    const edge=8,gap=14,deck=$('#panel').offsetTop;
+    const bars=[$('#where'),$('#tools'),$('#toast')].filter(b=>b.offsetHeight).map(b=>({
+      l:b.offsetLeft-edge,r:b.offsetLeft+b.offsetWidth+edge,y:b.offsetTop+b.offsetHeight+5
+    }));
+    const bounds=o=>{
+      const b=G.box(o),a=G.screen(b.x-b.w/2,b.y-b.h),z=G.screen(b.x+b.w/2,b.y);
+      return {l:a.x,r:z.x,t:a.y,b:z.y,person:o.d.person};
+    };
+    // 影だけのときは、消えた胴体ではなく、地面にある影の根元を指す。
+    const a=bounds(e),foot=HV.objects.pos(e);
+    const {x:cx,y:cy}=e.s.hid?G.screen(foot.x,foot.y):{x:(a.l+a.r)/2,y:(a.t+a.b)/2};
+    const others=pool().filter(o=>o!==e&&o.d.art!=='none').map(bounds);
+    let best,w,h;
+    // 上下と左右の候補を画面内に収め、対象・人の顔・上部の操作を避ける。
+    function tryAt(left,top,side){
+      const right=G.view.w-edge-w,bottom=deck-gap-h;
+      const x=Math.round(HV.clamp(left,edge,right));
+      let minY=edge;
+      for(const b of bars)if(x<b.r&&x+w>b.l)minY=Math.max(minY,b.y);
+      if(minY>bottom || right<edge)return;
+      let y=HV.clamp(top,minY,bottom);
+      // 足元の小物を選んだ場合は、隣の人の頭の上・足の下まで紙をずらせる。
+      for(const b of others){
+        if(!b.person||x>=b.r||x+w<=b.l)continue;
+        if(side==='above')y=Math.max(minY,Math.min(y,b.t-h-5));
+        if(side==='below')y=Math.min(bottom,Math.max(y,b.b+5));
+      }
+      y=Math.round(y);
+      if(side==='above'&&y+h>a.t+(a.person?(a.b-a.t)*.04:0))return;
+      if(side==='below'&&y<a.b+9)return;
+      if((side==='right'&&x<a.r+9)||(side==='left'&&x+w>a.l-9))return;
+      const vertical=side==='above'||side==='below';
+      const tip=vertical?cx-x:cy-y,span=vertical?w:h;
+      if(tip<0||tip>span)return;
+      let cost=Math.abs(tip-span/2)*.45+Math.abs(y-top)+(vertical?0:50);
+      for(const b of others){
+        const dx=Math.min(x+w,b.r)-Math.max(x,b.l),dy=Math.min(y+h,b.b)-Math.max(y,b.t);
+        if(dx<=0||dy<=0)continue;
+        if(b.person&&y<b.t+(b.b-b.t)*.38&&y+h>b.t+(b.b-b.t)*.09)return;
+        cost+=180*dx*dy/((b.r-b.l)*(b.b-b.t));
+      }
+      if(!best||cost<best.cost)best={x,y,side,cost,tip:HV.clamp(tip,23,span-23),strip:d.hasAttribute('data-strip')};
+    }
+    // 通常の紙で別の対象が大きく隠れるときは、字を見出しの横に並べた薄い紙も試す。
+    d.dataset.side='above';
+    d.style.removeProperty('--tip');
+    const words=$('.gw',d);
+    for(const strip of $('#app').matches('.small,.mid')?[true]:[false,true]){
+      d.toggleAttribute('data-strip',strip);
+      w=d.offsetWidth;h=d.offsetHeight;
+      if(d.scrollWidth>d.clientWidth+1||words.scrollWidth>words.clientWidth+1)continue;
+      for(const f of [.5,.12,.88]){
+        tryAt(cx-w*f,a.t-h-gap-64*G.view.S,'above');
+        tryAt(cx-w*f,a.b+gap+32*G.view.S,'below');
+        tryAt(a.r+gap,cy-h*f,'right');
+        tryAt(a.l-gap-w,cy-h*f,'left');
+      }
+      if(best&&best.cost<145)break;
+    }
+    // 本文や操作を収める余白がなければ、札を残す従来の下部表示に戻す。
+    d.toggleAttribute('data-strip',!!best?.strip);
+    if(!best){delete d.dataset.side;return;}
+    d.dataset.side=best.side;
+    d.style.setProperty('--peek-x',best.x+'px');
+    d.style.setProperty('--peek-y',best.y+'px');
+    d.style.setProperty('--tip',best.tip+'px');
+  }
   U.closeCard=()=>{ $('#card').hidden=true;U.cardOf=null; };
   U.card=(e,info)=>{
     const d=$('#card');U.cardOf=e;Q.pop=null;
+    delete d.dataset.side;
     d.classList.toggle('peek',!!HV.S.words.length);
     const words=info.words.map(w=>w.k?'<span class="kn">'+mark(w.w)+'<b>'+esc(WD[w.w].as || '逆にする')+'</b></span>':
       '<span class="un">'+P.svg(w.w,'#6b5d7f')+'<b>？</b><small>'+esc(w.n)+'</small></span>').join('');
@@ -383,6 +470,7 @@
       '<div class="notes"><h3>'+icon('quill')+esc(nameOf(e))+'</h3><p>'+esc(info.text)+'</p>'+
       (info.note?'<p class="nt">'+esc(info.note)+'</p>':'')+'</div><div class="inspect4"><div class="gw">'+words+'</div><div class="ac">'+actions.join('')+'</div></div>';
     d.hidden=false;
+    placePeek();
   };
   U.sign=e=>{
     if(!U.marks||!canSee(e)||e.mark||W.fighting||U.cine||HV.busy()||!$('#talk').hidden)return null;

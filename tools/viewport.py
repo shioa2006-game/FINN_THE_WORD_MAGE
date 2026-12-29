@@ -44,7 +44,8 @@ def check(page, out, touch):
     def pick(name):
         # 巻き取り・ズームを含む実際の描画位置で押す。縦画面時の CSS 回転も反映。
         x, y = page.evaluate("""name=>{
-          const G=HV.stage,b=G.body(HV.world.get(name)),p=G.screen(b.cx,b.cy);
+          // 影だけの場合、元の姿の胴体中央には別の物がある。影が見える接地点を押す。
+          const G=HV.stage,e=HV.world.get(name),b=G.body(e),p=G.screen(b.cx,e.s.hid?b.f:b.cy);
           return G.view.port?[innerWidth-p.y,p.x]:[p.x,p.y];
         }""", name)
         if touch:
@@ -82,6 +83,27 @@ def check(page, out, touch):
     assert page.locator('.tile').count() == 15
     shot('05-all-words')
     bounds('.tile,.cast,.tool')
+    # 札・命令欄を覆わず、同じ相手の詳細だけが筆写台の位置に開く。
+    pick('fountain')
+    assert page.evaluate("""()=>{
+        const d=HV.$('#card'),panel=HV.$('#panel');
+        return d.matches('.peek[data-side]') && d.offsetTop+d.offsetHeight<=panel.offsetTop;
+    }""")
+    bounds('#card .more,#card .x,.tile,.cast,.tool,.tr,.box.who,.box.fx')
+    shot('05a-peek')
+    press('#card .more')
+    assert page.evaluate("""()=>{
+        const d=HV.$('#card'),panel=HV.$('#panel');
+        return !d.matches('.peek') && d.offsetTop===panel.offsetTop && d.offsetHeight===panel.offsetHeight
+               && HV.sp.who.id==='fountain';
+    }""")
+    shot('05b-details')
+    press('#card [data-a=back]')
+    pick('lotta')
+    bounds('#card [data-a=talk]')
+    pick('fountain')
+    press('.tile[data-w=ak]')
+    assert page.evaluate("HV.$('#card').hidden && HV.sp.who.id==='fountain' && HV.sp.fx.join()==='ak'")
     wh = page.locator('.tile').first.evaluate('e=>[e.offsetWidth,e.offsetHeight]')
     press('.tool[data-k=book]')
     shot('06-book')
@@ -100,6 +122,8 @@ def check(page, out, touch):
     shot('09-battle')
     bounds('.tile,.cast')
     assert page.evaluate('()=>HV.battle.foes(HV.bt).length>1')
+    pick('fin')
+    assert page.is_visible('#card.peek:not([data-side])')
 
     load(page, ROOT, 's2', 'court', 'ぽっ、と。')
     page.wait_for_function("()=>HV.world.place==='court' && !HV.busy()")
