@@ -120,6 +120,7 @@
     }
     if (foe) { const now = { ice: e.s.ice, stun: e.t.stun, bind: e.t.bind, blind: e.t.blind, air: e.s.up && !e.d.flyer }; before.air = before.up; for (const k in now) if (now[k] && !before[k] && B.firm(e, k)) h.firm = e.t.firm ? 'firm' : 'used'; } // 効いたように見えても、すぐに ふりほどく
     if (n) h.dmg = strike(b, e, n, o); if (o.woke && h.dmg) h.woke = 1;
+    if (foe && before.sleep && !e.s.sleep && !e.t.awake) wake(e, 1); // 水や言葉で 起きたときも おなじ
     timers(e, ev); if (!e.gone && calm(b, e)) { h.calm = 1; h.note = e.d.calmText || h.note; }
     if (e.gone === 'ko') h.ko = 1; if (e.gone === 'flee') h.flee = 1; if (e.gone === 'calm') h.calm = 1; if (e.down) h.down = 1; if (size !== e.size) h.size = e.size;
     return h;

@@ -30,6 +30,7 @@ for (const k of Object.keys(STOP)) { const b = fight('kage'); foe(b).intent = { 
 
 // 三 眠りから 覚める（なにも しなくても）／大きく・小さくを くり返しても 体力は ふえつづけない
 { const b = fight('dake'), f = B.get(b, 'fin'); f.s.sleep = 1; f.t.sleep = K.sleepLen; let n = 0; while (f.s.sleep && n < 20) { B.endRound(b); n++; } is('フィンの眠り', n, K.sleepLen); }
+for (const [how, fx] of [['水', ['ak']], ['言葉', ['non', 'som']]]) { const b = fight('kage'), u = foe(b); u.s.sleep = 1; u.t.sleep = 3; cast(b, fx); const up = !u.s.sleep, R = []; turn(b); for (let i = 0; i < K.awake + 1; i++) { u.hp = 1; u.s.fire = u.s.wet = u.s.cold = 0; cast(b, ['som', 'som']); R.push(u.s.sleep ? '眠' : '×'); turn(b); } is(`${how}で 起きた相手も、つぎの ${K.awake}巡は 眠らない`, [up, R.join('')], [true, '×'.repeat(K.awake) + '眠']); }
 { const b = fight('kage'), f = B.get(b, 'fin'), m = f.max; cast(b, ['gran'], 'fin'); const one = f.max; for (let i = 0; i < 20; i++) { cast(b, ['non', 'gran', 'gran'], 'fin'); } is('大きくは 一度だけ 上限が ふえる', [one > m, f.max], [true, one]); }
 
 // 四 リブラの空腹と、息をつく

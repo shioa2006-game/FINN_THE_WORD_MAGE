@@ -1,0 +1,10 @@
+/* v0.3.0・V4・いまの本編（main）を 記録から くらべて表にする： node tools/release_table.cjs   … docs/phase4-5 の表の もと
+ * さきに node tools/build_data.cjs results:main で data/results/main.json を 作っておく */
+const S = require('../src/stages.cjs'), { level } = require('../src/level.cjs'), V = ['V0', 'V4', 'main'], NOV = ['P4-attack', 'P4-curious', 'P4-careful'], M = {};
+V.forEach(v => { const t = require(`../data/results/${v}.json`); t.rows.forEach(r => { const o = Object.fromEntries(t.cols.map((c, i) => [c, r[i]])); M[[v, o.id, o.g, o.p].join()] = o; }); });
+const pc = x => Math.round(x * 100), at = (v, id, g, p) => M[[v, id, g, p].join()], nov = (v, id, g, k) => NOV.reduce((a, p) => a + at(v, id, g, p)[k], 0) / 3;
+const tri = f => { const a = V.map(f); return a.join(' → '); }, ids = ['shika', 'yoroi', 'libra', 'axel0', 'axel1', 'axel2', 'axel3', 'axel4', 'kage'];
+for (const g of ['std', 'min']) { console.log(`\n### ${g === 'std' ? 'ふつうの寄り道をしたとき' : '物語だけを進めたとき'}\n\n| 戦闘 | はじめて遊ぶ人の勝率（v0.3.0 → V4 → v0.3.1） | 工夫して戦う人の巡数 | 同・いちばん減ったときのフィンの体力 | 推定難易度 |\n|---|---|---|---|---|`); ids.forEach(id => console.log(`| ${S.INFO[id].name} | ${tri(v => pc(nov(v, id, g, 'win')) + '%')} | ${tri(v => at(v, id, g, 'P5').turns)} | ${tri(v => pc(at(v, id, g, 'P5').minFin) + '%')} | ${tri(v => level(p => at(v, id, g, p).minFin))} |`)); }
+let n = 0, ch = 0, big = []; Object.keys(M).filter(k => k.startsWith('V4,')).forEach(k => { const a = M[k], b = M[k.replace('V4', 'main')], d = Math.abs(a.win - b.win); n++; if (a.win !== b.win || a.turns !== b.turns || a.minFin !== b.minFin) ch++; if (d >= .1) big.push(`${a.id}/${a.g}/${a.p} ${pc(a.win)}%→${pc(b.win)}%`); });
+console.log(`\n全${n}条件（戦闘 × 育ちかた × 方針）のうち、V4 と少しでも ちがうもの ${ch}、勝率が 10ポイント以上 ちがうもの ${big.length}：${big.join('、')}`);
+const calm = v => Object.keys(M).filter(k => k.startsWith(v + ',') && k.includes(',P7')).map(k => M[k]); console.log('穏やかに おさめる方針の平均（勝率・おだやかの割合）', V.map(v => { const L = calm(v); return `${v} ${pc(L.reduce((a, r) => a + r.win, 0) / L.length)}%・${pc(L.reduce((a, r) => a + r.calm, 0) / L.length)}%`; }).join('　'));
