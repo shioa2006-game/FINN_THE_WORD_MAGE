@@ -12,6 +12,8 @@
 
 **v0.2.1 で第一章の環境オブジェクトを統合しました。** 森の古木や温室の草花、食卓の料理にも、魔法をかけたときの変化が絵に表れます。v0.1.0・v0.2.0 の記録を「つづきから」で使えます。独立した研究室も引き続き公開しています。
 
+[人物と生き物の動作・検証](docs/phase4-3/astra/README.md) ・ [装備と持ち物17点の比較](docs/phase4-3/astra/items.md)（いずれも第一章後半の内容を含みます）
+
 [環境オブジェクトの統合](docs/phase4-1/README.md) ・ [新旧の画面を比べる](docs/phase4-1/VISUAL.md) ・ [操作と画面設計](docs/phase4/UI.md) ・ [検証記録](docs/phase4-1/VERIFICATION.md) ・ [描画性能](docs/phase4-1/PERFORMANCE.md)
 
 ## どんなゲーム？

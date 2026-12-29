@@ -3,37 +3,70 @@
  'use strict';
  const P=H.pen,{at,p,rr,e,lg,rg,glow,glyph,star}=P,{sin,cos,atan2,hypot,PI}=Math;
  const ink='#271929',rim='#532619', skin='#ffdbb9';
+ // ID は gear.js と同じ。手の中を原点、詠唱の起点を (0,125) に固定。
+ const length={crystal:134,mebae:135,kashi:162,hiuchi:148,kazakiri:159,inazuma:169,kage:129};
+ const wood={
+  mebae:['#693322','#eda459','#ae5224','#5c261c'],
+  kashi:['#46251f','#b96439','#793822','#461e1b'],
+  hiuchi:['#441e2c','#b75332','#84332c','#471d2f'],
+  kazakiri:['#204553','#82d7aa','#387c72','#1a3645'],
+  inazuma:['#754528','#ffe39b','#e6ac5f','#804825'],
+  kage:['#221731','#8c75aa','#473066','#191735']
+ };
+ const stones={
+  crystal:['#cfff8c','#58b82a','#0e7443'],hiuchi:['#fff493','#ff7331','#b01524'],
+  kazakiri:['#daffff','#54dbec','#09529e'],inazuma:['#ffe8ff','#b094ff','#4d228e']
+ };
  function staff(c,o,pin){
-  const {staff:s,lod:q}=o;
-  const r={crystal:134,mebae:135,kashi:162,hiuchi:148,kazakiri:159,inazuma:169}[s]||129;
-  const wood=s==='kazakiri'?['#28544e','#79b799','#2b514a']:['#45271e','#ba7442','#5e392b','#44211c'];
-  const paint={crystal:['#cfff8c','#58b82a','#0e7443'],hiuchi:['#fff793','#ff9743','#a02613'],kazakiri:['#cdfefd','#6bddd8','#025670'],inazuma:['#fff1af','#c1aeff','#523487']}[s];
-  at(c,0,0,[1,r/125],0,()=>{
-   p(c,'M-5-21Q-9-24-3-28L5-27Q9-26 6-12L5 50L8 81H-7L-5 47Z',lg(c,-6,0,7,0,...wood),ink,2);
-   if(q)p(c,'M-3 14L0 32L-2 43M3 39L1 54L4 67M2 6L2 21',null,'#e59a566e',1.4);
+  const {staff:s,lod:q,icon}=o;
+  const timber=wood[s]||wood.mebae, paint=stones[s];
+  at(c,0,0,[icon?1.32:1,icon?1:(length[s]||129)/125],0,()=>{
+   p(c,'M-5-21Q-9-24-3-28L5-27Q9-26 6-12L5 50L8 81H-7L-5 47Z',lg(c,-6,0,7,0,...timber),ink,2);
+   if(q)p(c,'M-3 14L0 32L-2 43M3 39L1 54L4 67M2 6L2 21',null,'#ffdc9185',1.4);
+   if(s!=='crystal'){
+    rr(c,-7,-27,14,7,2,U.gold(c,-7,-27,14,3),rim,1.8);
+    if(s!=='mebae')rr(c,-7,32,14,5,2,U.gold(c,-7,32,14,3),rim,1.7);
+   }
    if(s==='kashi'||s==='mebae'){
-    p(c,'M-6 72L-7 104L-3 125L4 125L7 90L6 67Z',lg(c,-7,0,7,0,...wood),rim,2);
+    p(c,'M-6 72L-7 104L-3 125L4 125L7 90L6 67Z',lg(c,-7,0,7,0,...timber),rim,2);
+    if(q)p(c,'M-2 82L-3 99L0 115L-1 120',null,'#ffda84',1.8);
     if(s==='kashi'){
-     p(c,'M1 96L-23 71L-21 84L-6 114M4 109L18 89L16 80L4 92',lg(c,-8,80,4,109,...wood),rim,2);
-     p(c,'M-12 83Q-25 63-11 55Q-1 71-12 83Z','#78ad50','#2a4227',2);
+     p(c,'M1 96L-23 71L-21 84L-6 114M4 109L18 89L16 80L4 92',lg(c,-8,80,4,109,...timber),rim,2);
+     p(c,'M-12 85Q-33 65-13 48Q4 64-12 85ZM13 87Q7 65 26 62Q35 81 13 87Z',lg(c,-5,46,5,86,'#eafb8a','#90c944','#2c7233'),'#293825',2);
+     if(q)p(c,'M-11 84L-14 60M13 86L24 69',null,'#fff7a3',1.7);
     }
+   }else if(s==='kage'){
+    // 紫黒の珠を抱く三日月。空を切り抜くため、内側の弧も描く。
+    p(c,'M-7 79Q-38 96-21 134Q-25 106 0 106Q25 106 21 134Q38 96 7 79Z',U.gold(c,-20,82,42,21),rim,2);
+    e(c,0,125,icon?14:18,18,rg(c,5,132,1,26,'#6959a7','#1c123c','#0b091c','#7040b2'),'#c5a2ff',2.8);
+    star(c,0,125,10,'#eeecff');
+    if(q)p(c,'M4 138Q11 136 11 128',null,'#ffe0fc',2.5);
    }else{
     const [a,b,d]=paint||['#d2e7b7','#5a9681','#206d4f'];
     if(s!=='crystal')for(const side of [-1,1])at(c,0,80,[side,1],0,()=>{
-      p(c,s==='inazuma'?'M3 8L16 4L28-22L26 9L19 9L16 25L5 30Z':'M3 4Q21 6 25-14Q31 17 5 25Z',U.gold(c,0,-14,22,45),rim,2);
+      const branch=s==='inazuma'?'M3 8L16 4L28-22L26 9L19 9L16 25L5 30Z':
+        s==='kazakiri'?'M3 5Q22 10 31-22Q36-10 28 0L32-2Q31 13 18 16L23 16Q18 24 5 26Z':
+        'M3 4Q19 3 14-7Q22-5 22 1Q28-5 24-17Q38 11 5 26Z';
+      p(c,branch,U.gold(c,0,-14,22,45),rim,2);
+      if(q)p(c,'M8 17Q19 12 24 3',null,'#fff9b1',2.1);
     });
     p(c,'M0 75L15 93L0 125L-15 93Z',lg(c,-12,96,12,94,d,b,a),'#24402b',2);
     p(c,'M0 76V96L-11 93Z',d);
     p(c,'M0 96L0 123L11 93Z',a);
     p(c,'M0 123L-11 93L0 96Z',d);
-    if(q)p(c,'M-10 92L0 96L10 92M0 80V120',null,'#fffdb4',1.5);
+    if(q)p(c,'M-10 92L0 96L10 92M0 80V120',null,'#fffddb',1.65);
    }
    rr(c,-9,71,18,11,4,U.gold(c,-8,70,17,5),rim,1.8);
    p(c,'M-7 77L7 77',null,'#ffe097',1.5);
-   pin(0,125);
+   if(pin)pin(0,125);
    if(o.cast+o.ready>0)glow(c,0,125,51,(paint||['#fff4ab'])[0],.67*(o.cast+o.ready));
   });
  }
+ // 小さな札では軸を太くし、全長を揃える。先端の形と材質は同じ原画。
+ U.staffIcon=(c,k)=>at(c,0,0,k==='kage'?.61:.68,-2.36,()=>{
+   c.translate(0,k==='kage'?-57:-48);
+   staff(c,{staff:k,lod:2,icon:true,cast:0,ready:0});
+ });
  const hammerTurn=o=>-2.55*o.cast+1.87*o.fire-2.17*o.ready;
  function hammer(c,o,pin){
   rr(c,-9,-26,18,115,5,lg(c,-9,0,8,0,'#472323','#ba7044','#663727'),ink,2.4);
