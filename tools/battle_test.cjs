@@ -2,7 +2,7 @@
  * v0.3.1 で なおしたこと（眠りから 覚めない・体力が 際限なく ふえる・凍ったまま 攻撃する）と、
  * 止める手への なれ・リブラの空腹・息をつく が、決めたとおりに はたらくかを 見る。画面は つかわない。 */
 const path = require('path'), { loadGame } = require(path.join(__dirname, '../lab/battle-balance-phase4-5/src/game.cjs'));
-const HV = loadGame(), B = HV.battle, K = B.TUNE, ALL = HV.WORD_ORDER; let ok = 0; const bad = [];
+const HV = loadGame({ main: 1 }), B = HV.battle, K = B.TUNE, ALL = HV.WORD_ORDER; let ok = 0; const bad = [];
 const is = (name, a, w) => { if (JSON.stringify(a) === JSON.stringify(w)) ok++; else bad.push(`${name}：${JSON.stringify(a)}（正しくは ${JSON.stringify(w)}）`); };
 const fight = (foes, o) => { const S = { exp: HV.gear.NEED[7], eq: { staff: 'mebae', robe: 'seifuku', charm: 'none' }, words: ALL }; const b = B.create(Object.assign({ hero: HV.gear.hero(S), lotta: null, nils: null, foes: [].concat(foes), env: [HV.thing('stone', 'env0', 720, 590, {})], palKnown: true, opt: {} }, o)); b.ents.forEach(e => { if (e.side === 'e') e.hp = e.max = 9999; else if (e.max) e.hp = e.max = 9999; }); b.voice = b.maxVoice = 99; B.plan(b); return b; };
 const foe = b => B.foes(b)[0], cast = (b, fx, who) => [...B.castG(b, { who: { id: who || foe(b).id }, fx })], turn = b => { const st = B.enemyAct(b, foe(b)); B.endRound(b); b.voice = 99; return st; };

@@ -419,6 +419,7 @@ def battle(browser, width, height, trial=False, write=False):
         xy=p.evaluate("""()=>{
           const H=HV, G=H.stage, e=H.world.get('yoroi2'), b=G.body(e);
           H.battle.strike(H.bt,H.world.get('fin'),Math.ceil(H.world.get('fin').max*.65));
+          window.hp0=H.world.get('fin').hp;
           const p=G.screen(b.cx,b.cy);
           return G.view.port?[innerWidth-p.y,p.x]:[p.x,p.y];
         }""")
@@ -444,7 +445,8 @@ def battle(browser, width, height, trial=False, write=False):
         if not trial:
             assert p.evaluate("""()=>{
               const fin=HV.world.get('fin');
-              return fin.hp===61 && HV.$('#panel').innerText.includes(fin.hp+'/'+fin.max);
+              const [base,per]=HV.battle.TUNE.heal; // ニルスの手当て（もと＋Lvごと）
+              return fin.hp===Math.min(fin.max,hp0+Math.round(base+HV.bt.lv*per)) && HV.$('#panel').innerText.includes(fin.hp+'/'+fin.max);
             }""")
         snap('heal')
         p.wait_for_function('HV.bt?.turn===2 && !HV.busy()')
@@ -453,7 +455,11 @@ def battle(browser, width, height, trial=False, write=False):
         assert row['hits'].count(['bigzap','yoroi2'])==1,row['hits']
         assert row['reactions'].count(['bigzap','yoroi2'])==1,row['reactions']
         assert ['heal','fin'] in row['events'],row['events']
-        assert ['lotta','ig',False,1] in row['casts'],row['casts']
+        # v0.3.1 から、ロッタは ぬれた相手には 火でなく ハンマーを ふるう
+        if trial:
+            assert ['lotta','ig',False,1] in row['casts'],row['casts']
+        else:
+            assert ['smash','yoroi2'] in row['hits'],row['hits']
         assert len(row['casts'])==len(row['arrivals'])==row['sound'].count('cast')
         assert initial==p.evaluate(LAYOUT)
         snap('next')

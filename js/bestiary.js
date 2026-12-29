@@ -39,7 +39,7 @@
       resist: (e, tok) => tok.w === 'som' && !tok.neg && !e.m.sleepy, resistText: '{n}は 頭をふった。……まだ、眠るわけには いかない、というように。',
       plan: (u, b) => { if (u.m.fed) return { k: 'idle' }; const p = u.m.phase2 ? ['storm', 'eat', 'hit'] : ['eat', 'hit', 'storm', 'hit'], k = p[u.m.n % p.length]; return k === 'eat' ? { k: 'eat', n: 0 } : k === 'storm' ? { k: 'breath', n: B.atkOf(u, (u.m.phase2 ? 20 : 16) * (1 + (u.m.rage || 0))), paper: 1 } : hit(b, u, (u.m.phase2 ? 1.5 : 1.2) * (1 + (u.m.rage || 0)), { reach: 1, big: 1 }); },
       // 食べそこねるたびに おなかが すいて、つぎからの痛みが 25%ずつ（75%まで）つよくなる。食べれば もとに もどる
-      starve: (u, st) => { const r = u.m.rage || 0; u.m.rage = Math.min(.75, r + .25); st.hungry = r >= .75 ? '{n}の おなかが、ずっと 鳴っている。……もう これ以上ないほど、あばれている！' : r ? '{n}の おなかが、ますます 大きく 鳴った。……もっと はげしく あばれだした！（痛みが さらに つよくなる）' : '{n}の おなかが、ぐうう と 鳴った。……からっぽの おなかを かかえて、あばれだした！（痛みが つよくなる）'; },
+      starve: (u, st) => { const r = u.m.rage || 0; u.m.rage = Math.min(.75, r + .25); st.hungry = r >= .75 ? '{n}の おなかが、ずっと 鳴っている。……もう これ以上ないほど、あばれている！' : r ? '{n}の おなかが、また 鳴った。……もっと あばれだした！（痛みが さらに つよくなる）' : '{n}の おなかが、ぐうう と 鳴った。……はらぺこで、あばれだした！（痛みが つよくなる）'; },
       act: (u, b, st) => {
         u.m.n++; const it = u.intent; if (it.k !== 'eat') return false;
         // 最後に 聞いた言葉を 食べて、その言葉のとおりに なる

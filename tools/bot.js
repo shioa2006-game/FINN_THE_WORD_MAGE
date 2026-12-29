@@ -20,17 +20,28 @@ window.BOT = (() => {
     const t0 = performance.now(); while (!W.fighting && performance.now() - t0 < 3000) await sl(10); if (!W.fighting) return 'none'; let n = 0;
     while (W.fighting && n++ < (max || 60)) {
       while (W.fighting && HV.busy()) { if ($('#over [data-r]')) { B.say('  負け', HV.S.step); $('#over [data-r="0"]').click(); B.lost = (B.lost || 0) + 1; } await sl(6); if (performance.now() - t0 > 20000) throw new Error('戦いが 終わらない ' + HV.S.step); } if (!W.fighting) break;
-      const b = HV.bt, f = HV.battle.foes(b); if (!f.length) { await sl(10); continue; } const a = pol(b, f); if (!a || a === 'breath' || !(await B.cast(a[0], a[1], a[2]))) { const q = $('[data-s=breath]'); if (q && W.fighting && !HV.busy()) q.click(); await sl(10); }
+      const b = HV.bt, f = HV.battle.foes(b); if (!f.length) { await sl(10); continue; } const a = pol(b, f); if (a === 'fled') { await sl(30); continue; } if (!a || a === 'breath' || !(await B.cast(a[0], a[1], a[2]))) { const q = $('[data-s=breath]'); if (q && W.fighting && !HV.busy()) q.click(); await sl(10); }
     }
-    B.say('  戦い', n - 1 + '巡'); while (HV.S && W.fighting) await sl(10); await sl(20); await B.idle(); return n;
+    B.say('  戦い', n - 1 + '巡'); if (n > (max || 60)) throw new Error('手数の上限まで 戦いが 終わらない ' + HV.S.step + ' 負け' + (B.lost || 0)); while (HV.S && W.fighting) await sl(10); await sl(20); await B.idle(); return n;
   };
   B.ig = (b, f) => { const t = f[0], w = t.d.fireBody ? 'ak' : 'ig', z = ['ig', 'ak', 'ruf'].filter(q => !b.eaten[q] && HV.knows(q)); const u = b.eaten[w] ? z[0] : w; return b.voice >= 1 && u ? [t.id, [u]] : 'breath'; };
+  // わけを しずめる手・変化をつけた手（v0.3.1 から、イグだけでは シカ・リブラ・カゲヒョウに 勝てない）。一度 負けたら、にげられる戦いは にげる
+  B.wise = (b, f) => {
+    const t = f[0], k = t.kind, can = (...w) => w.every(q => HV.knows(q) && !b.eaten[q]) && b.voice >= w.length;
+    if (b.voice < 2) return 'breath';
+    if (k === 'shika' && can('ak', 'sana')) return t.s.shock || !t.s.wet ? [t.id, ['ak']] : [t.id, ['sana']];
+    if (k === 'libra' && can('ig', 'ami')) return [t.id, ['ig', 'ami']];
+    if (k === 'yoroi' && can('som')) return [t.id, ['som']];
+    if (B.lost0 !== undefined && (B.lost || 0) > B.lost0 && !b.opt.noFlee) { $('[data-s=flee]').click(); const y = $('#over [data-y]'); if (y) { y.click(); return 'fled'; } }
+    if (b.turn % 3 === 0 && can('ak', 'non', 'ig')) return [t.id, ['ak', 'non', 'ig']];
+    return B.ig(b, f);
+  };
   // でたらめな魔法：いま知っている言葉から 1〜4語。相手も 条件も でたらめ
   B.fuzz = async (n, seed) => {
     let r = seed * 7919 + 1; const R = () => (r = (r * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff, pk = a => a[Math.min(a.length - 1, Math.floor(R() * a.length))]; const st = HV.S.step; let c = 0;
     for (let i = 0; i < n && HV.S.step === st; i++) {
-      await B.idle(); const ws = HV.S.words.slice(); if (!ws.length) return 'まだ言葉がない'; if (W.fighting) { await B.fight(B.ig); continue; } const seq = m => { const a = []; const k = 1 + Math.floor(R() * m); for (let j = 0; j < k; j++) { if (HV.knows('non') && R() < .35) a.push('non'); a.push(pk(ws.filter(w => w !== 'non'))); } return a; };
-      const E = W.ents.filter(e => !e.gone && !e.ghost && !e.s.hid); if (!E.length) { B.say('（みんな かくれた → もとに もどす ' + W.ents.length + '）'); await B.reset(); continue; } const who = HV.F('selAsk') && R() < .35 && document.querySelector('[data-sw=sel]') ? (R() < .3 ? [] : seq(2)) : pk(E).id; if (await B.cast(who, seq(3), pk(E).id)) c++; if (W.fighting) await B.fight(B.ig);
+      await B.idle(); const ws = HV.S.words.slice(); if (!ws.length) return 'まだ言葉がない'; if (W.fighting) { B.lost0 = B.lost || 0; await B.fight(B.wise); continue; } const seq = m => { const a = []; const k = 1 + Math.floor(R() * m); for (let j = 0; j < k; j++) { if (HV.knows('non') && R() < .35) a.push('non'); a.push(pk(ws.filter(w => w !== 'non'))); } return a; };
+      const E = W.ents.filter(e => !e.gone && !e.ghost && !e.s.hid); if (!E.length) { B.say('（みんな かくれた → もとに もどす ' + W.ents.length + '）'); await B.reset(); continue; } const who = HV.F('selAsk') && R() < .35 && document.querySelector('[data-sw=sel]') ? (R() < .3 ? [] : seq(2)) : pk(E).id; if (await B.cast(who, seq(3), pk(E).id)) c++; if (W.fighting) { B.lost0 = B.lost || 0; await B.fight(B.wise); }
     } await B.idle(); return c + '回 → ' + HV.S.step;
   };
   B.reset = async () => { await B.idle(); HV.book.resetPlace(); await sl(60); await B.idle(); };
