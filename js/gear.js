@@ -7,7 +7,7 @@
   G.MAXLV = 10;
   G.lvOf = exp => { let l = 1; while (l < G.MAXLV && exp >= G.NEED[l + 1]) l++; return l; };
   G.base = lv => ({ hp: 26 + 6 * (lv - 1), voice: 10 + 3 * (lv - 1), breath: [3, 4, 5, 5, 6, 7, 7, 8, 8, 9][lv - 1], power: 3 + Math.floor((lv - 1) * .75) });
-  G.lotta = lv => ({ hp: 34 + 7 * (lv - 1), atk: 5 + lv }); G.nils = lv => ({ hp: 28 + 6 * (lv - 1), atk: 3 + lv });
+  G.lotta = lv => ({ hp: 34 + 7 * (lv - 1), atk: Math.round(3.5 + 0.7 * lv) }); G.nils = lv => ({ hp: 28 + 6 * (lv - 1), atk: Math.round(2.4 + 0.75 * lv) });
   G.EQ = {
     mebae:   { slot: 'staff', name: '見習いの杖', t: 'だれもが はじめに もらう、まっすぐな枝。', look: 'plain' },
     kashi:   { slot: 'staff', name: '樫の杖', power: 1, t: '魔法の力 +1。ずっしりと たのもしい。', look: 'oak', price: 45 },
