@@ -1,0 +1,8 @@
+{
+  "name": "finn-story-tools",
+  "private": true,
+  "description": "本編を実行せず、台本と台詞の出典を抽出する開発用ツール",
+  "dependencies": {
+    "acorn": "8.15.0"
+  }
+}
