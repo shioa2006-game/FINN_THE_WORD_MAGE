@@ -1,0 +1,67 @@
+/* 鍛冶の炉（ソルベリの町）。荒い切り石の炉台、鉄の口金、びょう打ちの鉄の覆い。燃えるのは薪ではなく炭。
+   火のある時だけ、炭のすき間・口のふち・覆いの下がだいだいに照る。消えた炉は炭が黒く、言葉を失った炉は炭まで白い。 */
+(A => {
+  'use strict';
+  const V = A.vivid, M = A.matter, { rng, clamp, lerp, mix, alpha, pathOf, fill, stroke, clip, smooth, TAU } = A, { el, line, shape, at, lin } = M, { sin, cos, PI, max, min, abs, round, floor } = Math;
+  const MOUTH = pathOf(k => { k.moveTo(-41, -14); k.lineTo(-41, -46); k.bezierCurveTo(-41, -80, 41, -80, 41, -46); k.lineTo(41, -14); k.closePath(); }), archP = (t, r) => [cos(t) * (41 + r), -46 + sin(t) * (26 + r * .92)];
+  const shapeOf = A.memo(seed => { const R = rng(seed, 5201), coals = []; for (let r = 0; r < 3; r++) for (let i = 0; i < 9 - r; i++) coals.push([-34 + r * 4 + i * 8.6 + R.pm(2), -17 - r * 6 + R.pm(1.4), R.in(4.6, 6.8), R.in(3.4, 4.8), R.pm(.6), R()]); return { seed, coals, phase: R() * 7, box: { x0: -100, x1: 104, y0: -178, y1: 18 } }; });
+  const isLit = st => st.has('lit') && !st.has('ice') && !st.has('pale');
+  function draw(c, G, o = {}) {
+    const S = M.skin(o), st = V.words(o.state), { lod, lw } = S, lit = isLit(st), R = rng(G.seed, 5202), s = S('slate'), I = S('iron'), g = S('brass'), ink = S.line('stone'), mi = S.line('metal'), warm = (a, y0, y1) => lin(c, 0, y0, 0, y1, alpha('#ff9a3c', 0), alpha('#ff9a3c', a));
+    if (S.role !== 'none' && !S.up) { M.contact(c, S, 168, 2, 4, 9); if (lit) { c.save(); c.translate(0, 6); c.scale(1, .13); const q = c.createRadialGradient(0, 0, 8, 0, 0, 96); q.addColorStop(0, '#ff9a3c70'); q.addColorStop(1, '#ff9a3c00'); c.fillStyle = q; c.fillRect(-100, -100, 200, 200); c.restore(); } }
+    // ---- 煙道と覆い ----
+    { const f = shape([[-22, -174], [22, -174], [27, -146], [-27, -146]]); if (lw) stroke(c, f, mi, lw); fill(c, f, M.barrelLight(c, -24, 24, I, 'metal')); if (lod) { line(c, [[-23, -166], [23, -166]], at(I, .4), 3); line(c, [[-22, -166.6], [22, -166.6]], at(I, 3.6), 1.1); } }
+    const hood = shape([[-38, -150], [38, -150], [59, -103], [-59, -103]]); if (lw) stroke(c, hood, mi, lw * 1.1); fill(c, hood, lin(c, -56, 0, 56, 0, [0, at(I, 2.2)], [.16, at(I, 3.9)], [.34, at(I, 2.7)], [.66, at(I, 1.9)], [.9, at(I, .9)], [1, at(I, 1.7)]));
+    clip(c, hood, () => { if (lod) { V.grain(c, R, { x0: -56, x1: 56, y0: -150, y1: -104 }, 90, [alpha(at(I, 4.4), .28), alpha(at(I, .5), .3)], 1.3); for (const [a, b] of [[-14, -22], [15, 23]]) { line(c, [[a, -150], [b, -103]], alpha(at(I, .2), .9), 1.6); line(c, [[a + 1.1, -150], [b + 1.1, -103]], alpha(at(I, 4.2), .45), .8); } for (let i = 0; i < 4; i++) for (const [a, b] of [[-14, -22], [15, 23]]) for (const d of [-4, 4]) { const y = -140 + i * 10, x = lerp(a, b, (y + 150) / 47) + d; el(c, x + .5, y + .6, 1.5, 1.5, at(I, .4)); el(c, x, y, 1.3, 1.3, at(I, 3.8)); } } if (lit) { c.fillStyle = warm(.5, -128, -103); c.fillRect(-62, -130, 124, 28); } });
+    for (const [y, x, h] of [[-151, 40, 6], [-107, 60.5, 7]]) { const q = shape([[-x, y], [x, y], [x + 1.6, y + h], [-x - 1.6, y + h]]); if (lw) stroke(c, q, mi, lw * .9); fill(c, q, lin(c, -x, 0, x, 0, [0, at(g, 3)], [.2, at(g, 4.8)], [.55, at(g, 3)], [1, at(g, 1.4)])); if (lod) for (let i = 0; i < 9; i++) { const u = lerp(-x + 5, x - 5, i / 8); el(c, u, y + h * .5, 1.5, 1.5, at(g, 1.2)); el(c, u - .4, y + h * .5 - .5, 1, 1, at(g, 4.8)); } }
+    // 覆いの紋。火の字の形を打ち出した真鍮の板
+    { const d = pathOf(k => { k.moveTo(0, -147); k.lineTo(15.5, -126); k.lineTo(0, -108); k.lineTo(-15.5, -126); k.closePath(); }); c.save(); c.translate(1.4, 1.8); fill(c, d, alpha(at(I, 0), .55)); c.restore(); stroke(c, d, mi, 2); fill(c, d, lin(c, -13, -144, 13, -110, at(g, 4.7), at(g, 3.1), at(g, 1.9))); const f = pathOf(k => { k.moveTo(1.4, -141.5); k.bezierCurveTo(-1.4, -134, -8.6, -131, -7.4, -122.6); k.bezierCurveTo(-6.6, -116.4, 6.6, -115.6, 7.6, -122.8); k.bezierCurveTo(8.2, -127, 5.4, -129.6, 5.6, -132.6); k.bezierCurveTo(3.4, -131.4, 2.6, -129.8, 2.6, -128); k.bezierCurveTo(-.6, -131.6, 1, -136.6, 1.4, -141.5); k.closePath(); }); fill(c, f, lit ? '#fff0a8' : at(g, .5)); stroke(c, f, alpha(at(g, .3), .8), .8); if (lit) line(c, [[-3, -121], [-1, -119], [3, -120.6]], '#ff9a2e', 1.2, true); }
+    // ---- 炉台 ---- 切り石を積む。左上が明るい
+    const body = shape([[-68, -92], [68, -92], [70, 2], [-70, 2]]); if (lw) stroke(c, body, ink, lw * 1.15); fill(c, body, at(s, .8));
+    clip(c, body, () => { const rows = [[-92, 17], [-75, 19], [-56, 18], [-38, 20], [-18, 20]]; rows.forEach(([y, h], r) => { let x = -72 - (r % 2 ? 11 : 0); while (x < 70) { const w = R.in(19, 31); V.block(c, [[x + R.pm(.7), y + R.pm(.7)], [x + w, y + R.pm(.7)], [x + w, y + h], [x, y + h]], s, 3.3 - (x + 40) * .009 - r * .12 + R.pm(.45), R, { ink: alpha(ink, .85), lw: 1.3, k: 1 }); x += w; } }); if (!S.pale && !S.stone) { c.save(); c.translate(0, -72); c.scale(1, .6); const q = c.createRadialGradient(0, 0, 6, 0, 0, 52); q.addColorStop(0, alpha('#161020', .62)); q.addColorStop(1, alpha('#161020', 0)); c.fillStyle = q; c.fillRect(-60, -60, 120, 120); c.restore(); } });
+    // 口のまわりの輪石と、鉄の口金
+    { const n = 9; for (let i = 0; i < n; i++) { const a = PI + i * PI / n, b = a + PI / n, q = [archP(a, 15), archP(b, 15), archP(b, 3), archP(a, 3)]; V.block(c, q, S('sand'), 3.4 - i * .16 + R.pm(.2), R, { ink, lw: 1.3, n: 4 }); } for (const d of [-1, 1]) for (let i = 0; i < 2; i++) V.block(c, [[d < 0 ? -56 : 44, -46 + i * 17], [d < 0 ? -44 : 56, -46 + i * 17], [d < 0 ? -44 : 56, -29 + i * 17], [d < 0 ? -56 : 44, -29 + i * 17]], S('sand'), d < 0 ? 3.3 : 2.4, R, { ink, lw: 1.3, n: 6 }); }
+    stroke(c, MOUTH, mi, 9); stroke(c, MOUTH, at(I, 2.2), 5.6); c.save(); c.translate(-.8, -.9); stroke(c, MOUTH, alpha(at(I, 4.4), .8), 1.3); c.restore();
+    // ---- 中 ----
+    fill(c, MOUTH, lit ? lin(c, 0, -74, 0, -12, '#3a1420', '#8c2a1c', '#e8641e') : S.pale ? lin(c, 0, -74, 0, -12, '#a9a3c4', '#d5d1e4', '#efedf5') : S.stone ? at(s, .7) : lin(c, 0, -74, 0, -12, '#120c18', '#2a1d2a'));
+    clip(c, MOUTH, () => { const b = S('clay'); if (lod) for (let r = 0; r < 5; r++) for (let i = -4; i < 4; i++) { const x = i * 12 + (r & 1) * 6, y = -72 + r * 9.4; c.strokeStyle = alpha(lit ? '#5a1a18' : S.pale ? '#8d88ad' : at(b, .4), lit ? .5 : .55); c.lineWidth = 1; c.strokeRect(x, y, 12, 9.4); } if (!lit) { c.fillStyle = lin(c, 0, -76, 0, -40, alpha('#0a0610', S.pale ? .16 : .6), alpha('#0a0610', 0)); c.fillRect(-46, -78, 92, 40); } });
+    bed(c, S, G, lit);
+    // 鉄の火格子と、灰受けの口
+    { for (let i = 0; i < 7; i++) { const x = -34 + i * 11.4; line(c, [[x, -21], [x, -9]], mi, 4.6); line(c, [[x - .5, -20], [x - .5, -9]], at(I, lit ? 3.4 : 2.8), 2); } for (const [y, h] of [[-22.6, 5], [-13, 7]]) { const q = shape([[-46, y], [46, y], [46, y + h], [-46, y + h]]); if (lw) stroke(c, q, mi, lw * .8); fill(c, q, lin(c, 0, y, 0, y + h, at(I, lit ? 4.2 : 3.4), at(I, 1.4))); } if (lit) line(c, [[-43, -22.4], [43, -22.4]], '#ffb45a', 1.4); }
+    // ---- 天板 ----
+    { const q = shape([[-75, -101], [75, -101], [77, -90], [-77, -90]]); if (lw) stroke(c, q, ink, lw); fill(c, q, lin(c, -75, 0, 75, 0, at(s, 4.6), at(s, 3.5), at(s, 2.1))); if (lod) { line(c, [[-74, -100], [74, -100]], at(s, 5), 1.5); for (const x of [-34, 8, 46]) line(c, [[x, -100], [x + 1, -91]], alpha(ink, .7), 1.1); V.grain(c, R, { x0: -74, x1: 74, y0: -99, y1: -92 }, 28, [alpha(at(s, 5), .5), alpha(at(s, 1), .35)], 1); } c.fillStyle = lin(c, 0, -90, 0, -80, alpha('#130c1c', .5), alpha('#130c1c', 0)); c.fillRect(-68, -90, 136, 11); if (lit) { const z = c.createRadialGradient(0, 0, 4, 0, 0, 62); z.addColorStop(0, '#ffb45ac0'); z.addColorStop(1, '#ffb45a00'); c.save(); c.clip(q); c.translate(0, -90); c.scale(1, .12); c.fillStyle = z; c.fillRect(-70, -70, 140, 140); c.restore(); } }
+    tools(c, S, R, I, g, mi, lit); if (S.role !== 'none') scuttle(c, S, G, I, mi);
+    if (st.has('vine') || st.has('bloom')) { const b = st.has('bloom'); V.ivy(c, S, [[-68, -2], [-64, -40], [-70, -74], [-58, -98]], R, { r: 6, bloom: b, hang: 12 }); V.ivy(c, S, [[-72, -98], [-30, -96], [16, -98], [70, -95]], R, { r: 5.6, bloom: b, hang: 15 }); }
+    if (S.hurt) { M.crack(c, R, 42, -92, 58, -34, 4, s); M.crack(c, R, -20, -92, -34, -72, 2.6, s); }
+    if (S.ice) { V.rime(c, R, [[-75, -101], [75, -101]], 7); V.rime(c, R, [[-61, -107], [61, -107]], 4); V.rime(c, R, [[-40, -151], [40, -151]], 5); V.rime(c, R, V.arc(0, -46, 56, 40, PI, TAU, 12), 4.6); V.rime(c, R, [[-45, -23], [45, -23]], 3.4); V.drips(c, [[-68, -91, 20, 2.6], [-54, -91, 12, 2], [-60, -100, 0, 0], [62, -91, 22, 2.8], [50, -91, 13, 2], [-30, -66, 14, 2], [-14, -72, 20, 2.4], [4, -73, 15, 2], [20, -70, 22, 2.6], [32, -63, 12, 1.8], [-46, -101, 9, 1.6], [28, -101, 10, 1.6]].filter(q => q[2])); }
+  }
+  // 炭の山。角ばった塊に、灰と熱が乗る
+  function bed(c, S, G, lit) {
+    const k = S('coal'), a = S('ash'); clip(c, MOUTH, () => {
+      el(c, 0, -14, 44, 15, S.pale ? '#cfcbe0' : lit ? '#c2331b' : at(k, .4)); if (lit) el(c, 0, -20, 34, 11, '#ff8a2c');
+      G.coals.forEach(([x, y, w, h, r, v], i) => { c.save(); c.translate(x, y); c.rotate(r); const q = shape([[-w, h * .3], [-w * .6, -h * .8], [w * .3, -h], [w, -h * .1], [w * .6, h * .9], [-w * .4, h]]), f = shape([[-w * .6, -h * .8], [w * .3, -h], [w * .16, -h * .06], [-w * .5, h * .1]]); stroke(c, q, S.pale ? '#8580a6' : lit ? '#ff7a22' : at(k, 0), lit ? 2 : 1.7); fill(c, q, S.pale ? at(['#a5a0bf', '#cfcbe0', '#efedf6'], 1 + v) : lit ? mix('#3a1620', '#8f2a1c', v) : at(k, 1.3 + v)); fill(c, f, S.pale ? '#ffffff' : lit ? mix('#ff8a2c', '#ffd05c', v) : at(k, 2.9 + v)); if (!lit && S.lod && !S.pale) el(c, -w * .1, -h * .62, w * .5, h * .24, alpha(at(a, 4), .6)); c.restore(); void i; });
+    });
+  }
+  // 壁ぎわに掛けた火ばさみと火かき棒
+  function tools(c, S, R, I, g, ink, lit) { line(c, [[58, -98], [58, -92]], ink, 3); const rod = (x, y0, y1) => { line(c, [[x, y0], [x + 1, y1]], ink, 4.4); line(c, [[x - .4, y0], [x + .6, y1]], at(I, 3.6), 1.9); }; el(c, 60, -84, 3.6, 3.6, null, ink, 3.6); el(c, 60, -84, 3.6, 3.6, null, at(g, 3.6), 1.6); rod(60, -80, -40); line(c, [[61, -40], [61.4, -32], [55, -30]], ink, 4.4, true); line(c, [[61, -40], [61.4, -32], [55, -30]], at(I, 3), 1.9, true); void R; void lit; }
+  // 炭入れのバケツ
+  function scuttle(c, S, G, I, ink) { const x = 86, y = 6, k = S('coal'); el(c, x + 2, y, 17, 4.4, '#241c3466'); line(c, V.arc(x, y - 22, 12, 13, PI * 1.02, PI * 1.98, 10), ink, 3.6, true); line(c, V.arc(x, y - 22, 12, 13, PI * 1.02, PI * 1.98, 10), at(I, 3.4), 1.6, true); el(c, x, y - 21, 13, 4.6, at(k, .4), ink, S.lw); for (const [a, b, r] of [[-6, -24, 5], [3, -26, 5.6], [8, -22, 4], [-1, -21, 4.6]]) { el(c, x + a, y + b, r, r * .8, S.pale ? '#d9d5e6' : at(k, 1.4), S.pale ? '#8580a6' : at(k, 0), 1.2); el(c, x + a - r * .2, y + b - r * .3, r * .5, r * .3, S.pale ? '#ffffff' : at(k, 3.6)); } const p = pathOf(q => { q.moveTo(x - 13, y - 21); q.quadraticCurveTo(x, y - 14, x + 13, y - 21); q.lineTo(x + 10, y - 1); q.quadraticCurveTo(x, y + 4, x - 10, y - 1); q.closePath(); }); if (S.lw) stroke(c, p, ink, S.lw); fill(c, p, M.barrelLight(c, x - 13, x + 13, I, 'metal')); if (S.lod) line(c, V.arc(x, y - 10, 11.6, 3.4, PI * .95, PI * .05, 8), at(I, .6), 1.6, true); if (S.ice) V.rime(c, rng(3, 1), V.arc(x, y - 21, 13, 4.6, PI * .97, PI * .03, 8), 3); void G; }
+
+  function live(c, G, o = {}) {
+    const S = M.skin(o), st = V.words(o.state), lit = isLit(st), t = (o.calm ? 2 : o.t || 0) + G.phase; if (S.ice) return V.twinkle(c, [[-50, -98, 8], [36, -146, 7], [22, -58, 6]], t, o.calm);
+    if (!lit) { if (!S.pale && !S.stone && !o.calm && (o.since ?? 9) < 4) { const k = 1 - (o.since || 0) / 4; for (let i = 0; i < 3; i++) V.smoke(c, -16 + i * 15, -26, [44, 52, 40][i], 4.4, t, i, .34 * k); } return; }
+    const grow = min(1, (o.since ?? 9) / .5), e = 1 - (1 - grow) ** 3; c.save(); clip(c, MOUTH, () => {
+      G.coals.forEach(([x, y, w, h, , v], i) => { const k = .5 + .5 * sin(t * (1.3 + v) + i * 1.7); el(c, x, y - h * .3, w * .7, h * .4, alpha('#ffe08a', .55 * k)); });
+      const F = [[-25, .8, 27], [-11, 1, 38], [4, 1.12, 47], [19, .92, 35], [30, .7, 23]]; for (const i of [0, 4, 1, 3, 2]) { const [x, w, h] = F[i]; V.flame(c, x, -19, 23 * w, h * e, t * .92, i * 1.7, { calm: o.calm, ink: .4 }); }
+      c.save(); c.globalCompositeOperation = 'lighter'; const q = c.createRadialGradient(0, -24, 4, 0, -24, 54); q.addColorStop(0, alpha('#ff9a3c', .4 + .07 * sin(t * 7))); q.addColorStop(1, alpha('#ff5a1c', 0)); c.fillStyle = q; c.fillRect(-60, -84, 120, 80); c.restore();
+    }); c.restore(); if (!o.calm) V.sparks(c, 0, -40, 54, 74, t, 9, 3);
+    // 手前の格子は火の前にある
+    const I = S('iron'); for (let i = 0; i < 7; i++) line(c, [[-34 + i * 11.4, -19], [-34 + i * 11.4, -15]], at(I, .7), 3.4);
+  }
+  const lights = (G, o = {}) => { const st = V.words(o.state); if (!isLit(st)) return []; const t = o.t || 0; return [{ x: 0, y: -34, r: 118 * (1 + .04 * sin(t * 8.3) + .03 * sin(t * 13.1)), col: '#ff9340', al: .5, pool: 118 }]; };
+  const anchors = () => ({ coal: [0, -22], mouth: [0, -40], hood: [0, -126], top: [0, -100] });
+  V.add({ id: 'forge', name: '鍛冶の炉', size: [136, 152], shape: shapeOf, draw, live, lights, anchors, face: [0, -127, { k: 1.15, gap: 25 }], box: G => G.box, states: { lit: '燃えている', normal: '火が消えた', pale: '言葉を失った', ice: '凍った', stone: '石になった' } }, {
+    takes: V.skins([V.own('pale'), V.own('stone'), V.own('ice'), V.own('wet')], [['lit', s => s.fire, ['fire']], ['bloom', s => s.flower, ['flower']], ['vine', s => s.vine || s.plant, ['vine']]]),
+    hit: 'coal', why: '炉口が大人の腰の高さ。いまの登録寸法のまま'
+  });
+})(ObjectArt);
