@@ -156,6 +156,30 @@
      o.ready=o.watch=0;o.book='auto';
    }
    const arms=U.arms(o);
+   // 眠っている時は立ったまま呼吸。戦闘不能では腰を落とし、膝を外へ折って
+   // ブーツの底を地面に残す。手と道具は各腕の同じ座標系で膝の脇へ下げる。
+   if(a.fall){
+     o.fall=a.fall;
+     const k=a.fall,side=i===1?-1:1;
+     o.dy=(i===1?263:330)*k;
+     o.lean+=side*.27*k;
+     o.tilt+=side*.31*k;
+     o.nod+=1.45*k;
+     o.blink=Math.max(o.blink,k);
+     o.strides=[-1,1].map(s=>{
+       const offset=(s===side?39:12)*k;
+       const pitch=-k*(s===side?1.3:1.49);
+       return {s,planted:true,lift:.6*k,offset,ax:(i===1?81:65)+offset,
+         ay:1004-o.dy-154*cos(pitch)+23*sin(pitch),pitch};
+     });
+     for(const m of arms){
+       m.x+=k*21;m.y+=k*(m.s===side?-41:18);m.ey-=k*14;
+     }
+   }else if(a.land && action!=='land'){
+     o.lift+=a.land*(i===2?17:26);
+     o.nod+=.62*a.land;
+     o.tilt-=.09*a.land;
+   }
    if(i===0&&a.float){
      const m=arms[1];
      m.x+=72*a.float;m.ex+=46*a.float;m.y-=48*a.float;
@@ -227,6 +251,15 @@
    if(clothes.lining)upper(()=>clothes.lining(c,o));
    // 顔の向きは支持足へ流さない。
    U.legs(c,{...o,turn:0},pin);
+   if(a.fall>.52 && i!==1){
+     // 踵を外へ寝かせ、地面についた膝で脛の付け根を隠す。
+     const f=smooth((a.fall-.52)/.48);
+     for(const leg of o.strides)at(c,leg.s*leg.ax,leg.ay+(957-o.dy-leg.ay)*f,[leg.s*f,f],0,()=>{
+       p(c,'M-26-33Q6-55 29-21L33 20Q33 48 7 47L-18 47Q-41 42-35 12Z',
+         lg(c,-23,-35,30,23,'#493945','#423544','#291e31'),'#281829',2);
+       p(c,'M-26 8Q-4-2 17 5L-12 7L-23 26Z','#21132891');
+     });
+   }
    if(!o.strides)for(const s of [-1,1])pin(s<0?'rightSole':'leftSole',s*(d.skirt?100:85),1004,!a.float&&!o.dy);
    upper(()=>{
      const layer=n=>{

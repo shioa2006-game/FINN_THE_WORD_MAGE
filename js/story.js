@@ -9,6 +9,8 @@
   // ---- 台本の よみかた ----
   // 「名前:表情|せりふ」「-|地の文」「@命令 …」
   const C = {
+    bowdeer: () => HV.castArt.cue(g('shika'),'lower',2.2),
+    healdeer: () => HV.castArt.cue(g('shika'),'calm',1.85),
     wait: a => HV.wait(+a[0]), se: a => se(a[0]), shake: a => { G.shake = +a[0]; }, flash: a => { G.flash = +(a[0] || .6); }, mood: a => { const e = g(a[0]); if (e) e.mood = a[1]; }, move: a => G.move(g(a[0]), +a[1], +a[2], +a[3] || 700, +a[4] || 0, 1), go: a => { G.move(g(a[0]), +a[1], +a[2], +a[3] || 700, +a[4] || 0, 1); },
     look: a => { G.look(a[0] ? +a[0] : undefined, +a[1] || 0, +a[2] || 1); }, time: a => { G.time = a[0]; }, bgm: a => HV.audio.play(a[0]), stop: () => HV.audio.stop(), log: a => U.log(a.join(' ')), st: a => { const e = g(a[0]); if (e) e.s[a[1]] = +a[2]; }, add: a => { if (!g(a[1])) W.add(HV.thing(a[0], a[1], +a[2], +a[3], { mood: a[4], temp: 1 })); }, drop: a => W.drop(a[0]), word: a => { U.talkClose(); return Y.learn(a[0]); }, give: a => { U.talkClose(); HV.give(a[0]); return HV.wait(900); }, item: a => { HV.S.items[a[0]] = (HV.S.items[a[0]] || 0) + (+a[1] || 1); se('item'); U.toast(`<b>${HV.gear.ITEMS[a[0]].name}</b> ×${+a[1] || 1} を もらった`); },
     win7: () => { G.win7 = 1; se('light'); }, exp: a => HV.gain(+a[0]), title: a => { U.talkClose(); const q = a.join(' ').split('|'); return U.title(q[0], q[1]); }, fade: a => U.fade(+a[0], +a[1] || 500, a[2]), close: () => U.talkClose(), flip: a => { const e = g(a[0]); if (e) e.flip = +a[1]; }, poke: a => { const e = g(a[0]); if (e) G.poke(e, +a[1] || 0, +a[2] || 0); }, ev: a => { const e = g(a[1]); if (e) X.ev(a[0], G.body(e)); }, say: a => { U.say(a[0], a.slice(1).join(' ')); }, set: a => set(a[0]),
@@ -637,22 +639,25 @@
     intro: async () => { await Y.battle('shika'); }, acts: 1, test: () => F('g_shika'),
     outro: async () => {
       const kind = HV.S.beasts.shika && HV.S.beasts.shika.c; const e = g('shika') || W.add(HV.thing('shika', 'shika', 1400, 540, { plan: null, temp: 1, mood: 'calm' })); e.gone = null; e.fade = undefined; e.calmed = 1; e.mood = 'calm'; e.s.shock = 0; HV.audio.play('heart');
+      HV.castArt.cue(e,kind?'walk':'kneel',kind?1.85:2.1);
       await D(kind ? `
         -|シカは、なおった足で そっと 地面を ふんだ。……一歩。もう一歩。
         shika:calm:カミナリジカ|…………。
+        @bowdeer
         -|大きな鼻が、フィンの ひたいに ふれた。角の先で、火花が 字のかたちに ならんでいく。
         @word tor
         -|ことり。と 音がして、片ほうの 角が 落ちた。あげる、と 言うように。
         @give inazuma` : `
         -|シカは ひざをついて、あらい息を していた。足に、古い とげが ささっている。
         nils:sad|……けが、してたんだ。ずっと。
+        @healdeer
         -|ニルスが とげを ぬき、『サナ』と つぶやいた。シカは じっと ニルスを 見て……フィンの前に、折れた角を 押しやった。火花が、字のかたちに ならんでいく。
         @word tor
         @give inazuma`);
       await D(`
         lotta:wow|『トール』……雷だ！ かっこいい！！ あたしの『イグ』と 交換しない！？
         fin:smile|言葉は、交換しなくても ふえるよ。
-        nils:think|……あの とげ、紙だった。……紙魚の巣から、来たんだ。`); U.talkClose(); se('whoosh'); G.move(e, 1800, 500, 1000, 60, 1); await HV.wait(700); W.drop('shika');
+        nils:think|……あの とげ、紙だった。……紙魚の巣から、来たんだ。`); U.talkClose(); se('whoosh'); e.flip=1; await G.move(e, 1800, 500, 700, 0, 1); W.drop('shika');
     } });
 
   // ---- しずかな書庫 ----

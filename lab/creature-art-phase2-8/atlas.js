@@ -35,5 +35,19 @@ window.Atlas=(()=>{
    finally{c.restore();}
    return points;
  }
- return {data,brush,add,bounds,draw};
+ // 原画の座標を保ち、肩・足首などの支点だけで向きと伸びを変える。
+ function joint(c,x,y,angle,sx=1,sy=1){
+   if(!angle && sx===1 && sy===1)return;
+   c.translate(x,y);
+   if(angle)c.rotate(angle);
+   if(sx!==1 || sy!==1)c.scale(sx,sy);
+   c.translate(-x,-y);
+ }
+ // 関節ごとに立ち上がりと戻りをずらす。両端と最大点の速度は0。
+ function pulse(u,from,peak,to){
+   if(!(u>from && u<to))return 0;
+   const v=u<peak?(u-from)/(peak-from):(to-u)/(to-peak);
+   return v*v*(3-2*v);
+ }
+ return {data,brush,add,bounds,draw,joint,pulse};
 })();

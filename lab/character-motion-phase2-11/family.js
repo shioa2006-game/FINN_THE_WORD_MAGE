@@ -74,7 +74,60 @@ window.FamilyAct=((U,P)=>{
       e(c,-4,23,2.8,4.4,'#fff9df90');
     });
   }
-  return {pivot,tag,clock,face,lips,palm};
+  // 舞台が進めた移動量を足跡から引く。姿勢の時刻は早送り後も経路の始点と終点で一致する。
+  // ヨルンは一歩出て引き足をそろえる。アクセルは助走と制動の間だけ両足が離れる駆け足。
+  function steps(o,reverse=false){
+    const q=o.walk,old=o.id==='yorn',u=q?clamp(q.a/q.d):o.u;
+    const scale=1000/(265*Folio.data[o.id].scale);
+    const dir=(reverse?-1:1)*(o.mirrored?-1:1)*(o.face===1?-1:1);
+    const dx=q?(q.x1-q.x0)*scale*dir:old?-180:2630,dy=q?(q.y1-q.y0)*scale:0;
+    const facing=Math.sign(dx)||1, k=o.bodyScale||1;
+    const ease=v=>v<.5?2*v*v:1-2*(1-v)*(1-v);
+    const m=ease(u),intensity=wave(u,0,.18,.8,1);
+    const feet={};
+    const little=old&&Math.abs(dx)<310;
+    const count=little?2:Math.max(2,Math.round(Math.abs(dx)/(old?365:515)));
+    const phase=count*u;
+    for(const s of [-1,1]){
+      const first=s===facing;
+      let offset,shift,air,tilt,planted;
+      if(little){
+        const f=clamp(phase-(first?0:1));
+        offset=(smooth(f)-m)*dx*s/k;
+        shift=(smooth(f)-m)*dy/k;
+        air=Math.sin(PI*f)**2;
+        planted=f===0||f===1;
+        tilt=(first?.17:-.13)*air;
+      }else{
+        // 各脚がひとつおきに踏む地点。両端だけは両脚で立つ。
+        const beat=first?1:0;
+        const prev=2*Math.floor((phase-beat)/2)+beat;
+        const a=Math.max(0,prev), b=Math.min(count,prev+2);
+        const from=ease(a/count),to=ease(b/count);
+        const x=(m-from)*Math.abs(dx)/k,z=(to-m)*Math.abs(dx)/k;
+        const contact=Math.min(36,(x+z)*.16);
+        const reach=d=>Math.min(contact,d)+101*(1-Math.exp(-Math.max(0,d-contact)/101));
+        const f=clamp((phase-a)/Math.max(1,b-a));
+        const stride=smooth((x-contact)/Math.max(.001,x+z-2*contact));
+        const change=smooth((x-contact)/92)*smooth((z-contact)/92);
+        offset=(reach(z)*stride-reach(x)*(1-stride))*s*facing;
+        // 支持中は接地点を固定し、すれ違う足は奥行き方向にもずらす。
+        planted=x<=contact||z<=contact;
+        if(x<=contact)offset=-x*s*facing;
+        else if(z<=contact)offset=z*s*facing;
+        else if(offset<0)offset+=Math.max(0,-offset-contact)*.9;
+        shift=(from+(to-from)*stride-m)*dy/k;
+        air=change*Math.sin(PI*f);
+        tilt=.22*air*Math.cos(PI*f)*s*facing;
+      }
+      const lift=(old?57:104)*air-shift;
+      feet[s]={offset,lift,air,tilt,planted};
+    }
+    const swing=(feet[1].offset+feet[-1].offset)/190;
+    const bounce=(old?16:25)*Math.cos(2*PI*phase)*intensity;
+    return {feet,swing,bounce,intensity,facing};
+  }
+  return {pivot,tag,clock,face,lips,palm,steps};
 })(Uniform,HV.pen);
 ((M,P,H)=>{
   'use strict';
@@ -291,10 +344,12 @@ window.FamilyAct=((U,P)=>{
     const hide=girl?['#873131','#d26345','#803135','#402037']:['#422b2c','#88533a','#53302a','#321f2c'];
     sides(girl?65:88,1001,s=>{
       // 背伸びはつま先側、着地後は踵まで戻す。
-      const roll=B.roll+(s>0?.24:.07)*B.air;
+      const foot=B.walk?.feet[s], planted=!B.air&&!B.flying&&(!foot||foot.planted);
+      if(foot)B.c.translate(foot.offset,-foot.lift);
+      const roll=B.roll+(s>0?.24:.07)*B.air+(foot?.tilt||0);
       pivot(B.c,58,3,roll,()=>{
-        tag(pin,s,'foot',58,3,!B.air&&!B.flying);
-        tag(pin,s,'heel',-28,3,!B.air&&!B.flying&&Math.abs(roll)<.001);
+        tag(pin,s,'foot',58,3,planted);
+        tag(pin,s,'heel',-28,3,planted&&Math.abs(roll)<.001);
         at(0,0,k,0,()=>{
         p('M-42-9L-40-36L32-36Q70-35 70-9L66-2Q43 5-40-1Z',g(0,-16,1,0,'#3c2026','#5d3731','#2d202e'),ink,3.4);
         p('M-32-103L33-100L29-76Q38-70 33-59Q35-51 53-43Q72-34 68-13Q64-7 8-9Q-9-9-25-14L-42-15Q-41-50-32-60L-36-68Z',g(-35,-97,26,-25,...hide),ink,3.1);
@@ -440,6 +495,18 @@ window.FamilyAct=((U,P)=>{
     if(base){
     p('M-117 500L114 488L149 627Q-35 650-157 629Z','#46242e',ink);
     sides(0,0,s=>{
+      if(B.walk){
+        const foot=B.walk.feet[s];
+        const knee=88+.52*foot.offset+24*foot.air, ky=718-.48*foot.lift;
+        const ankle=88+foot.offset+146*Math.sin(foot.tilt), ay=858-foot.lift;
+        tag(pin,s,'knee',knee,ky);tag(pin,s,'ankle',ankle,ay);
+        const colors=['#382634','#654642','#70514b','#4d363b','#352638'];
+        p(`M4 537L129 548Q${knee+56} 673 ${knee+45} ${ky}L${ankle+41} ${ay-48}l4 10 -8 39Q${ankle} ${ay+17} ${ankle-38} ${ay}l-6 -37L${knee-48} ${ky+21}l-6 -24L25 619L-6 602Z`,
+          g(knee-54,ky,knee+46,ky-12,...colors),ink);
+        p(`M32 620L${knee-18} ${ky-5}l-9 8 30 7L${ankle-16} ${ay-61}l-15 12L${knee-46} ${ky+14}Z`,'#29182c63');
+        l(`M98 647L${knee+14} ${ky}L${ankle+6} ${ay-30}M${knee-44} ${ky}l30 12m-12 -16l15 6`,'#3b2931',1.9);
+        return;
+      }
       p('M4 537L129 548L138 663L132 714Q139 764 129 805L132 819L124 840L127 856Q110 874 51 863L50 844L43 837L47 814Q34 765 38 737L33 719L28 623L-6 602Z',
         g(30,615,132,629,'#382634','#654642','#70514b','#4d363b','#352638'),ink);
       p('M30 621Q60 649 68 689L65 651L89 636L122 618Q72 688 82 732L61 711Q59 747 94 783L65 774Q80 809 108 831L64 819L49 831L52 810L39 739L44 723L31 700Z M113 706L132 688L128 738Q103 772 101 807L91 768L101 744L81 729Z','#29182c63');
@@ -485,6 +552,7 @@ window.FamilyAct=((U,P)=>{
   }
   function rig(c,o,pin){
     const B=pen(c,o),{at,p,g}=B,old=B.old=o.id==='yorn';
+    if(old&&o.action==='walk')B.walk=H.steps(o);
     const {act,hit,rx,k,breath,phase,energy}=clock(o),{u,beat,amp}=o;
     const nod=hit('nod',.09,.4)+.65*hit('nod',.45,.79)+.42*hit('farewell',.53,.84)+.27*hit('talk',.12,.46);
     const call=act('call',.05,.18,.53,.74),waveHand=act('farewell',.08,.33,.79,.975);
@@ -500,9 +568,9 @@ window.FamilyAct=((U,P)=>{
     const squat=hit('jump',.185,.323)+hit('jump',.544,.615)+.7*hit('jump',.794,.904)+hit('land',.46,.65)+.19*hit('land',.65,.8);
     const reach=act('jump',.25,.367,.741,.898)+act('land',0,.071,.36,.52);
     const shake=sin(beat*8),bounce=sin(beat*6),laughing=laugh*(.5+.5*shake);
-    const lift=old?-2*breath+4*nod-4*rise-6*wow+8*wonder+9*drowsy:
+    const lift=old?-2*breath+4*nod-4*rise-6*wow+8*wonder+9*drowsy+(B.walk?.bounce||0):
       -2.7*breath+32*squat-29*stretch-8*call-6*wow+5*laughing+8*wet+6*drowsy;
-    const lean=old?.009*breath+.036*rise-.058*wonder+.05*pause-.032*waveHand+.036*wow:
+    const lean=old?.009*breath+.036*rise-.058*wonder+.05*pause-.032*waveHand+.036*wow+(B.walk?.facing||0)*.145*(B.walk?.intensity||0):
       .013*breath+.045*call+.038*point-.066*wow+.037*jump+.038*wet;
     const turn=energy*((old?.011:.022)*sin(phase*2)*amp+.063*nod-.084*rise-.069*search+.116*pause+.132*wonder
         +.079*wow+.062*call+.057*jump+.043*laugh*bounce+.124*drowsy-.103*flower);
@@ -547,11 +615,18 @@ window.FamilyAct=((U,P)=>{
         roll:-.09-.23*show-.45*bye+.31*bye*shake+.5*think+.35*handCall-.34*reach,
         point:show,open:clamp(bye+think+handCall+wow+.71*reach+float+.61*laugh+.85*hot)
       };
+      if(B.walk){
+        const {intensity,facing}=B.walk;
+        const counter=(s===facing?1:-1)*Math.sin(2*Math.PI*u)*intensity;
+        B.arms[s].upper-=.23*intensity-.2*counter;
+        B.arms[s].lower-=(s===facing?.49:.12)*intensity-.23*counter;
+        B.arms[s].open+=.67*intensity;
+      }
     }
     c.translate(0,-1004-130*jump*energy);
     if(old){
       coat(B,pin,true);
-      for(const s of [-1,1])tag(pin,s,'knee',88*s,718);
+      if(!B.walk)for(const s of [-1,1])tag(pin,s,'knee',88*s,718);
     }else childLegs(B,pin);
     shoes(B,o.id,pin);
     at(old?6*search-7*wonder:0,lift,1,0,()=>{

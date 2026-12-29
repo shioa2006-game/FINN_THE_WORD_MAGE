@@ -282,6 +282,14 @@
       lift:1.9*v.breath*v.amp+3*nod-5*wow+7*strike+6*recoil-5*chin-2*stance+4*chant+4*doze+3*flower,
       rodAngle:-.36+.026*sway-.3*taunt+1.53*cross-.88*stance-.97*chant-.46*fireSpell+
          .09*recoil-.21*panic+.4*pout+.36*shy-.19*strike-.31*float};
+    if(a==='walk'){
+      const gait=o.gaitPose=FamilyAct.steps(v,true);
+      o.lean+=gait.facing*.105*gait.intensity;
+      o.lift+=gait.bounce*.65;
+      o.turn+=.32*gait.facing*gait.intensity;
+      o.sway+=.72*gait.swing;
+      o.rodAngle-=.22*gait.swing+.09*gait.intensity;
+    }
     if(gesture)comb(o);
     else if(panic||strike||lost||pout){
       o.comb={brush:0,reach:0,leave:0,curl:panic*(.16*sin(31*u)+.44*fire-.53*wet)
@@ -349,6 +357,16 @@
       move(fireSpell,272-21*recoil,330-17*recoil,169,368,-1.54);
       move(hit,192,444,167,387,-.44);
       move(float,224,406,173,374,-.95);
+    }
+    if(o.gaitPose){
+      const {intensity,swing}=o.gaitPose;
+      // 杖の腕は短く引き、空いた手は肘を曲げたまま反対脚と前に出す。
+      const reach=U.clamp(.5+.5*s*swing)*2-1;
+      const upper=(left?.83:.71)+.28*reach;
+      const lower=left?-1.87+.77*reach:.18+.34*reach;
+      const arm=left?123:116, fore=left?88:101;
+      const u=76+arm*sin(upper),v=321+arm*cos(upper);
+      move(intensity,u+fore*sin(lower),v+fore*cos(lower),u,v,-lower);
     }
     y+=o.breath*2;
     return {x,y,ex,ey,s,roll:roll+.024*o.sway,left};
@@ -434,16 +452,53 @@
         star(c,0,0,5,'#fff8c8');
       });
   }
+  // 制服の原画は正面歩行用。駆け足では袖のように膝までの中心線に沿って布を取る。
+  // 半歩ずつ開く裾の下は既存のカフスとブーツをそのまま描く。
+  function runningLegs(c,u,pin){
+    for(const {s,ax,ay,offset,lift} of u.strides)at(c,0,0,[s,1],0,()=>{
+      const x=53+.53*offset, y=721-31*lift;
+      const cuff=ay-33;
+      const a=x+32,b=x-32;
+      const leg=`M-4 505L73 505 Q${a-12} ${y-92} ${a} ${y-15}
+        Q${a+5} ${y-2} ${a} ${y+12}
+        L${ax+30} ${cuff+6} H${ax-29}
+        L${b} ${y+18} Q${b-4} ${y} ${b} ${y-13} L-3 562Z`;
+      p(c,leg,lg(c,x-32,y,x+32,y-8,'#352839','#4b3d4b','#3e3342'),edge,2.4);
+      clip(c,leg,()=>{
+        p(c,`M${b-4} ${y-15}l33 21 -19 4 -7 21 -12 -4ZM${a+5} ${y-17}l-26 16 17 -4 -9 15 25 6Z`,'#291d2d96');
+        line(c,`M42 546Q${x+5} ${y-5} ${x+1} ${y+4}L${ax+2} ${cuff+5}`,'#26182a96',1.7);
+      });
+      pin(s<0?'kneeR':'kneeL',x,y);
+    });
+  }
   function pupil(c,o,pin){
-    pin('footL',84,1004,!o.float);pin('footR',-84,1004,!o.float);
+    if(!o.gaitPose){pin('footL',84,1004,!o.float);pin('footR',-84,1004,!o.float);}
     const d={skirt:false};
     const u={...o,d,robe:'seifuku',gait:0,back:0,rise:o.joy,surprise:o.wow};
+    if(o.gaitPose){
+      u.dy=0;
+      u.strides=[-1,1].map(s=>{
+        const {offset,lift,tilt,planted}=o.gaitPose.feet[s];
+        // 制服の歩行で lift=1 は踵59、膝31。駆け足では膝を先に高くたたむ。
+        return {s,offset:offset/1.02,lift:lift/45,ax:65+offset/1.02,ay:850-lift,pitch:tilt,planted};
+      });
+    }
     const a=[-1,1].map(s=>plan(o,s)), sx=1.04, sy=1, oy=-3;
     const up=fn=>at(c,0,oy+474*sy+o.lift,[sx,sy],o.lean-.01,()=>{
       c.translate(0,-474);fn();
     });
     up(()=>U.lining(c,u));
-    at(c,0,1004,[1.02,1],0,()=>{c.translate(0,-1004);U.legs(c,{...u,turn:0});});
+    at(c,0,1004,[1.02,1],0,()=>{
+      c.translate(0,-1004);
+      if(u.strides){
+        runningLegs(c,u,pin);
+        c.save();c.beginPath();
+        for(const {s,ay} of u.strides)c.rect(0,ay-32,s*350,280);
+        c.clip();
+      }
+      U.legs(c,{...u,turn:0},(side,x,y,planted)=>pin(side==='leftSole'?'footL':'footR',x,y,planted));
+      if(u.strides)c.restore();
+    });
     up(()=>{
       for(const arm of a)at(c,0,0,[arm.s,1],0,()=>sleeve(c,o,76,321,arm.ex,arm.ey,false));
       U.torso(c,u);

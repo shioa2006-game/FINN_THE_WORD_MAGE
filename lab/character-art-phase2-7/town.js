@@ -27,7 +27,7 @@
      e(x,y,k,k,r(x-.37*k,y-.6*k,k*1.8,light,metal[1],metal[0],metal[3]),ink,1.5);
      if(o.lod>0)e(x-k*.3,y-k*.45,k*.43,k*.21,'#fff9d7',null,0,-.35);
    };
-   return {p,l,e,box,g,r,clip,at,pair,stud,c,gear:o.gear,fine:o.lod===2,detail:o.lod>0};
+   return {p,l,e,box,g,r,clip,at,pair,stud,c,gear:o.gear,fine:o.lod===2,detail:o.lod>0,pose:o.pose43,paintFace:o.paintFace};
  }
  // 虹彩の外輪・反射・瞳孔を共有。目尻、目頭、まぶた、眉の曲線は人物ごとに変える。
  function iris(B,aperture,x,y,w,h,colors,s){
@@ -298,7 +298,8 @@
  }
  function bakerHead(B,pin){
    const {p,l,g,e,at,pair,stud,r,gear,fine}=B;
-   at(0,184,1,0,()=>{
+   const {beat=0,happy=false,settle=0,sway=0}=B.pose||{};
+   at(-10*beat,184+(happy?-5:11)*beat+8*settle,1,-.125*beat+.065*sway,()=>{
      pin('eyes',0,0);
      pair(()=>{ear(B,89,8,1.05);stud(98,26,5.4)});
      p('M-91-18Q-84-125 11-104Q96-99 91-9C106 33 65 69 20 73Q2 82-18 74Q-56 69-80 47Q-99 27-91-18Z',r(-9,7,104,'#fff1cc','#ffdfb8','#f4ae87','#bd6345'),ink,2.6);
@@ -322,6 +323,7 @@
      p('M-14 42Q-4 38 10 44Q-1 51-14 42Z','#ff9a74');
      p('M-19 35Q-2 41 16 34Q-1 44-19 35Z','#fff6d6');
      l('M-28 34Q-30 30-25 29M24 30Q28 30 28 34','#be6248',1.5);e(-2,54,5,1.24,'#ffedcb');
+     B.paintFace?.();
      // 帽子を脱いだ時の生え際も描いておく。
      if(gear)toque(B);
      else{
@@ -363,7 +365,16 @@
  }
  function baker(B,pin){
    const {at,p,l,g,e,pair,r,box,stud,gear,fine}=B;
-   pair(s=>at(69,0,1,0,()=>{
+   const {t=0,beat=0,air=0,settle=0,sway=0,happy=false}=B.pose||{};
+   // 麺棒を持ったまま手前の生地に目を落とす。焼き上がると手首で二度弾ませる。
+   const arm=(s,fn)=>at(135,314,1,-.36*air+.085*s*sway-.13*settle-beat*(s<0?.51:.15),()=>{
+     B.c.translate(-135,-314);fn();
+   });
+   const lower=(s,fn)=>at(162,400,1,-.29*air-beat*(s<0?.29:happy?.37+.23*Math.sin(12*t):.25),()=>{
+     B.c.translate(-162,-400);fn();
+   });
+   pair(s=>at(69+air*14,0,1,0,()=>{
+     if(air){B.c.translate(0,839);B.c.rotate(-.17*air+.09*s*sway);B.c.translate(0,-839);}
      p('M-29 819H31L27 911H-28Z',g(-30,864,29,863,...cream),ink,2.75);
      shoe(B,0,1001,.966);
      p('M-37 914Q-14 885 37 911L38 927Q6 903-37 930Z',g(-35,912,41,914,...hide),ink,2.4);
@@ -380,17 +391,17 @@
    l('M-208 843Q0 909 211 841','#933829',3);
    for(let j=-12;j<=12;j++)at(j*16,879-j*j*.19,.85,-.022*j,()=>p('M0 0L-5-9L0-7L5-9Z','#fff3c5'));
    // 両袖とも同じ幅、麺棒を持つ手首だけ少し外へ開く。
-   pair(s=>{
+   pair(s=>arm(s,()=>{
      p('M95 285Q151 256 181 316Q211 352 179 406L131 405L101 355Z',g(104,342,193,319,...peach),ink,2.8);
      l('M112 321Q134 327 148 376M159 308Q180 326 176 365M127 320L138 335','#ba6040',2.5);
      p('M117 374Q140 390 170 346L161 377L193 362L171 405L135 397Z','#9132265c');
      // 手を外へ開いた側は、前腕の終点をカフスの内側に収める。
      const forearm=s===1&&gear?'Q216 412 202 503L156 507Q133 454 142 410Z':'Q217 414 200 516L156 522Q133 456 142 410Z';
-     p('M142 410Q165 357 196 388'+forearm,g(144,395,207,396,'#ba613d','#ffdfac','#ffc996','#d07d58'),ink,2.5);
+     lower(s,()=>p('M142 410Q165 357 196 388'+forearm,g(144,395,207,396,'#ba613d','#ffdfac','#ffc996','#d07d58'),ink,2.5));
      p('M128 385Q161 371 194 375L199 387L194 397L201 411Q145 413 132 431L126 403Z',g(135,394,197,376,...cream),ink,2.65);
      l('M130 404Q149 390 164 390M151 402Q186 390 196 392','#c2906a',2);
      l('M140 425Q157 411 199 408M139 391Q158 378 190 377','#ffffe4',2.3);
-   });
+   }));
    // 白い胸当て、腰で結ぶ紅茶色のひも、四角い大口ポケット。
    p('M-46 230L-46 265L-92 283L0 338L92 283L47 265L44 232Z',g(0,235,0,326,'#ad503c','#f5a87a','#ffe0b2'),ink,2.7);
    p('M-80 281L-106 295Q-130 331-112 373L-112 453Q-172 596-164 788Q-129 826-36 823Q0 833 62 821Q126 826 163 786Q166 594 116 454L112 378Q130 331 106 295L80 281L55 305L0 327L-46 307Z',g(-162,520,163,510,...cream),ink,2.9);
@@ -417,12 +428,12 @@
      stud(0,2,5.5);
    });
    bakerHead(B,pin);
-   pair(s=>pin(s===1?'grip':'hand',181,539));
-   pair(s=>gear&&s===1?rollerGrip(B,pin):hand(B,181,524,1.11,-.077,['#ca674b','#f1a87e','#ffd8a8'],skinLine));
-   pair(()=>{
+   pair(s=>arm(s,()=>lower(s,()=>{
+     pin(s===1?'grip':'hand',181,539);
+     if(gear&&s===1)rollerGrip(B,pin);else hand(B,181,524,1.11,-.077,['#ca674b','#f1a87e','#ffd8a8'],skinLine);
      p("M154 496Q178 501 203 493L205 508Q182 505 157 512Z",g(153,489,202,489,...cream),ink,2.45);
      l("M156 502Q178 505 201 500","#d58045",1.5);
-   });
+   })));
  }
 
  // 点灯夫。遠目でも火袋の位置が読めるよう、鉤の先を体の外側へ曲げる。
@@ -461,7 +472,8 @@
  }
  function keeperHead(B,pin){
    const {p,l,e,g,at,r,pair,stud,gear,fine}=B;
-   at(0,196,1,0,()=>{
+   const {beat=0,sway=0,settle=0}=B.pose||{};
+   at(9*beat,196-4*beat+7*settle,1,-.09*beat+.04*sway,()=>{
      pin('eyes',0,0);
      pair(()=>{
        p('M65-13Q85 14 69 34L72 33Q65 48 48 47L58 2Z',g(47,5,76,33,...indigo),ink,2);
@@ -494,6 +506,7 @@
        p('M69-6Q72-22 61-35Q77-26 71-10L80-20Z M52-40L63-23L48-36Z',g(53,-41,73,-8,'#e2dad5','#8989aa','#494056'));
        if(fine)l('M77-34L75-22M58-50L68-39','#b6b7c7',1.5);
      });
+     B.paintFace?.();
      if(!gear)return;
      // 制帽の徽章は街灯の光を表す四芒。軒の陰が額で止まる。
      p('M-111-61Q-106-81-66-84L68-83Q105-80 113-61C65-49-47-48-111-61Z',g(-109,-62,104,-77,...indigo),ink,3);
@@ -514,15 +527,15 @@
    });
  }
  // 点灯夫の左手。甲を斜めに向け、竿は袖口の前、握りの奥に通す。
- function poleGrip(B,pin,cuff){
+ function poleGrip(B,pin,cuff,counter){
    const {p,l,g,at,fine,detail}=B;
-   at(164,546,.946,-.015,()=>{
+   at(164,546,.946,-.015+counter,()=>{
      pin('wrist',0,0);
      const skin=g(-14,2,19,38,'#e29c6e','#ffdaaa','#ffbc83','#d97d52');
      // 手首の付け根を袖の下に入れてから一本の竿を描く。
      p('M-28-18L1-30L4-8L4 10L16 31L-10 37Q-22 28-22 9Z',skin,skinLine,2.15);
      p('M-25-10L4-19L6-10L-23 1Z','#b45c3d77');
-     cuff();
+     at(0,0,1,-counter,cuff);
      lightHook(B,pin);
      p('M-4-3H7V51H-4Z',g(0,-3,0,51,'#48232900','#381829bb','#381829bb','#38182900'));
      // 甲の上端で竿を遮り、奥へ曲がる指は外側の節までに留める。
@@ -539,7 +552,11 @@
  function keeper(B,pin){
    const {p,l,g,at,pair,stud,gear,fine,box}=B;
    const saffron=['#a0491a','#ee9723','#fff683','#ffc444','#aa4a1f'];
-   pair(()=>{
+   const {beat=0,sway=0,air=0,settle=0}=B.pose||{};
+   pair(s=>{
+     if(air){
+       B.c.translate(52,720);B.c.rotate(-.19*air+.11*s*sway);B.c.translate(-52,-720);
+     }
      p('M11 665L88 674L73 794L89 814L82 865L87 930L19 935L22 858L15 826L20 800Z',g(8,706,79,732,...indigo),ironLine,2.6);
      l('M25 787L53 832L27 818M59 875L80 830','#29243c',4);
      shoe(B,55,1002,.78);
@@ -549,6 +566,8 @@
    p('M-126 788Q-3 831 125 787L88 647L-77 639Z',ironLine,ink,2.6);
    pair(s=>{
      // 前腕とカフス。鉤竿の長軸を傾けすぎず、指の内側を通す。
+     const raise=(s===1?.83:.18)*beat+.45*air+.13*s*sway+.12*settle;
+     B.c.translate(98,317);B.c.rotate(-raise);B.c.translate(-98,-317);
      p('M74 296Q113 284 123 338L154 428L152 446L185 521L132 538L102 464L80 403Z',g(107,431,178,399,...indigo),ink,2.65);
      p('M92 371L117 423L144 444L126 446L146 473L126 462L109 487L91 440Z','#1a132e77');
      l('M119 359L140 425M136 462L148 488','#8d8daa',2.15);
@@ -558,7 +577,7 @@
          l('M-32 13H32M-32-14H32','#f3bb66',2.25);
          stud(14,0,6);
      });
-     if(s===1&&gear)poleGrip(B,pin,cuff);
+     if(s===1&&gear)poleGrip(B,pin,cuff,.93*raise);
      else hand(B,164,546,.946,s===1?-.015:-.18,['#bd603d','#ee996a','#ffdfa9'],skinLine,cuff);
    });
    p('M-28 231H29V297H-28Z',g(0,246,0,290,'#773d37','#fbad76'),ink);

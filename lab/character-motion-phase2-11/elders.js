@@ -200,13 +200,20 @@
   }
  }
 
- function robe(c,q){
+ function robe(c,q,up,phase,pin){
   const shape='M-91 259Q-49 224 0 240Q54 225 93 257Q91 357 65 409L69 445C70 607 147 837 191 935Q127 982 0 981Q-112 985-191 935C-149 831-71 613-69 445L-65 409Q-92 351-91 259Z';
-  pair(c,()=>{
+  pair(c,s=>{
+   // 浮いている間は靴先が裾より先に揺れ、片方を引き込む。
+   const kick=up*(.5+s*.36*sin(phase*3));
+   c.translate(17*up+32*kick,-16*kick);
+   c.translate(61,956);c.rotate(.4*kick-.21*up);c.translate(-61,-956);
+   tag(pin,s,'foot',68,1004,up<.001);
    p(c,'M29 952H75L87 967Q102 973 100 1000Q68 1008 36 999L34 989L24 985Z',lg(c,50,966,70,1004,'#2a1826','#563745','#281929'),navy,2.6);
    line(c,'M35 992Q64 999 98 991','#e09b58',2.5);
    if(q)line(c,'M42 988Q64 975 85 979','#9c6961',2.42);
   });
+  c.save();
+  c.translate(0,442);c.transform(1+.086*up,0,.029*up*sin(phase*3-.6),1-.028*up,0,0);c.translate(0,-442);
   p(c,shape,lg(c,-171,560,179,532,'#392549','#604276','#2b1c40','#563979','#35234e','#4a2964','#271839'),navy,3);
   clip(c,shape,()=>{
    pair(c,s=>{
@@ -244,6 +251,7 @@
     at(c,x,932-.00114*x*x,1.36,-x*.00228,()=>tower(c,q));
    }
   });
+  c.restore();
   const collar='M-56 243L-62 193Q0 168 62 193L56 243Q32 270 0 272Q-32 270-56 243Z';
   p(c,collar,lg(c,-60,193,66,238,'#a28fbe','#684f80','#3d2d57'),navy,2.35);
   p(c,'M-25 172L-29 232L0 271L31 229L26 179Z',lg(c,-7,212,1,247,'#92504a','#d08a6d','#ffe0c4'),skinEdge,2.3);
@@ -315,7 +323,7 @@
   const hands=six+again,hello=act('speech'),wide=act('spread');
   const send=act('farewell'),scan=act('survey'),tilt=act('tilt'),hush=act('worry');
   const wet=rx('wet'),sleep=rx('sleep'),flame=act('flame')+rx('fire')*.73;
-  const flinch=act('wow',.08,.17,.4,.81),up=rx('float'),petal=rx('flower');
+  const flinch=act('wow',.08,.17,.4,.81),up=o.float,petal=rx('flower');
   const blink=hit('recount',.4,.55);
   // 最初の五つは片手、六つ目だけもう片方。数え直しではいったん指を開く。
   const step=i=>{
@@ -331,18 +339,17 @@
   const f=H.face(o,flinch?'wow':hush||blink?'worry':send?'sad':hands?'think':hello?'brave':act('smile')?'smile':'calm',
     Math.max(hello,hands,flinch,scan,tilt,send,hush,act('smile'),flame,petal,up,wet));
   f.look=Math.max(-1,Math.min(1,f.look+side));
-  f.up=.46*hands-.7*blink+.82*flame+.54*petal+.27*up-.8*wet;
+  f.up=.46*hands-.7*blink+.82*flame+.54*petal-.68*up-.8*wet;
   f.eye*=1-blink;
   if(!o.manual&&hello)f.talk=Math.max(f.talk,hello*(.4+.31*sin(beat*18)));
   c.translate(0,-1004);
   at(c,6*side,152+y,1,turn*.64,()=>silverTrain(c,o.lod));
-  robe(c,o.lod);
-  for(const s of [-1,1])tag(pin,s,'foot',68*s,1004,o.float<.001);
+  robe(c,o.lod,up,phase,pin);
   pair(c,s=>{
     const right=s>0;
     const count=right?hands:hands*(.23+.77*smooth((n-4.4)/.88));
     const lift=clamp(count+.88*flame*(right?1:0)+.48*hush+.4*petal*(right?0:1));
-    const open=Math.min(1-lift,wide+.76*hello+.78*send+.74*flinch+.46*up+.27*wet);
+    const open=Math.min(1-lift,wide+.76*hello+.78*send+.74*flinch+(.89+.09*s*sin(phase*3))*up+.27*wet);
     const ex=112+60*lift+100*open,ey=442-59*lift-48*open;
     const x=39+161*lift+269*open;
     const y=443-146*lift-118*open+8*side+4*nod+2*breath+open*sin(phase*3)*7;

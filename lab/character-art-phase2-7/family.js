@@ -15,7 +15,7 @@
     const sides=(x,y,fn,scale=1)=>pair(s=>at(x*s,y,[s*scale,scale],0,()=>fn(s)));
     const gold=(y,n)=>g(0,y-n,0,y+n,'#fff3af','#eaac51','#aa5b2d','#ffce6c');
     const skin=y=>g(-17,y,-2,y+86,'#cb7052','#ffcc9e','#ffe0bd','#e68e66');
-    return {p,l,e,g,r,at,clip,sides,gold,skin,fine:o.lod>1,gear:o.gear!==false};
+    return {c,p,l,e,g,r,at,clip,sides,gold,skin,fine:o.lod>1,gear:o.gear!==false,pose:o.pose43,paintFace:o.paintFace};
   }
 
   function stud(B,x,y,n,col){
@@ -65,7 +65,8 @@
     const path=d.top+d.bottom;
     p(path,g(0,-20,0,17,'#b36959','#fff8ef','#fffdfb'),'#9f5043',1.15);
     clip(path,()=>{
-      at(-1.1,-.5,[-s*d.u/16,d.v/23],0,()=>{
+      const look=B.pose?B.pose.beat*B.pose.point:0;
+      at(-1.1+s*look*4.5,-.5+(id==='inga'?-4.2:4.2)*look,[-s*d.u/16,d.v/23],0,()=>{
         e(0,0,16,23,g(0,-19,0,21,...a.slice(0,4)),'#461f28',1.9);
         p('M-14-11Q-9-24 4-21Q16-19 15-2Q0-10-15 1Z','#23162e80');
         e(0,8,12,11,r(0,15,15,a[3],a[2],a[1]+'00'));
@@ -281,7 +282,8 @@
       boy?['#663328','#c88042','#7a3a22','#442438']:
       elder?['#422b2c','#88533a','#53302a','#321f2c']:['#85422a','#b26a40','#753523','#452532'];
     sides(girl?65:boy?81:elder?88:65,1001,s=>{
-      at(0,0,k,0,()=>{
+      const kick=B.pose?B.pose.air*.52+.34*s*B.pose.sway:0;
+      at((boy?42:30)*kick,-(boy?67:37)*kick,k,-.29*kick,()=>{
         p('M-42-9L-40-36L32-36Q70-35 70-9L66-2Q43 5-40-1Z',g(0,-16,1,0,'#3c2026','#5d3731','#2d202e'),ink,3.4);
         p('M-32-103L33-100L29-76Q38-70 33-59Q35-51 53-43Q72-34 68-13Q64-7 8-9Q-9-9-25-14L-42-15Q-41-50-32-60L-36-68Z',g(-35,-97,26,-25,...hide),ink,3.1);
         p('M-31-90Q-7-77 26-89L3-70L22-61Q-11-57-21-37L-14-24L-29-17L-39-17L-35-53L-30-65Z','#3d1d2c55');
@@ -305,13 +307,18 @@
     });
   }
 
-  function palm(B,x,y,s,k,angle,id,pin){
+  function palm(B,x,y,s,k,angle,id,pin,point=0){
     const {at,p,l,g,e,fine}=B;
     at(x,y,[s*k,k],s*angle,()=>{
       const pale=id==='tilda',old=id==='yorn',line=old?'#74362d':'#77372b';
       const shape='M-12-11Q-10 3-15 13C-24 25-24 38-20 46Q-18 51-13 49Q-19 60-16 63Q-15 69-7 66Q-4 69 2 66Q7 66 10 62Q16 59 16 52L20 31Q21 20 14 9L13-13Z';
       const hand=id==='inga'?shape.replace('M-12-11','M-12-3').replace('L13-13','L11-3'):shape;
       p(hand,g(-16,3,6,62,...(pale?['#d47447','#ffd7a2','#ffe2ba','#eea172']:['#aa522f','#ec9c6c','#ffcc93','#df875a'])),line,2.4);
+      if(point){
+        const length=48+42*point;
+        p(`M-15 37Q-22 ${length+8} -10 ${length}Q-7 ${length} -5 ${length-9}L0 38`,
+          g(-13,39,-9,length,'#ffcc93','#f49e69'),line,1.8);
+      }
       p('M-13 49Q-10 46-9 38L-7 29L-3 42L-6 52L-13 60L-13 63Q-9 64-3 62L4 51L10 47L16 34L16 50Q15 58 7 62L-2 65L-14 66Q-19 59-13 49','#b4543a70');
       l('M-13 49Q-9 46-9 39L-7 31M-6 34Q-3 46-8 52L-15 59M-7 66L3 56L7 46M2 66L11 55L13 46',line,1.59);
       e(-17,43,2.6,4.6,'#ffdaa8',line,.77,.13);
@@ -324,6 +331,10 @@
   function childLegs(B,girl){
     const {sides,p,l,g,at}=B;
     sides(0,0,s=>{
+      if(!girl&&B.pose){
+        const kick=B.pose.air*.52+.34*s*B.pose.sway;
+        B.c.translate(0,615);B.c.transform(1,0,.14*kick,1-.21*kick,0,0);B.c.translate(0,-615);
+      }
       p('M25 630L101 635L103 732Q110 754 104 779Q109 798 99 837L94 929L40 924L31 837Q22 807 30 778L26 756Z',
         girl?g(33,800,108,808,'#dba586',cream,'#ffdfbf','#c89371'):g(28,730,101,729,'#9b776e','#edb28c','#cc8162'),ink,3.25);
       if(girl){
@@ -347,7 +358,9 @@
   function childArms(B,id,pin){
     const {sides,at,p,l,g}=B,t=id==='tilda';
     sides(0,0,s=>{
-      const a=s<0?-.055:.022;
+      const {beat=0,air=0,sway=0,settle=0}=B.pose||{};
+      const point=s===B.pose?.point?beat:0;
+      const a=(s<0?-.055:.022)-2.12*point-.83*air+.17*s*sway-.23*settle;
       at(99,373,1,a,()=>{
         if(t){
           p('M-25-6Q6-37 33-1Q59 31 57 65L74 112L66 127Q43 158-4 151L-34 65Z',g(-5,9,55,97,...rose),ink,3.4);
@@ -362,7 +375,7 @@
           l('M11 110Q17 120 56 106M7 160L36 166M32 10Q42 41 40 74','#214862',2.3);
           l('M37 0L47 53M34 126L56 114M36 180L41 192','#75c6d8',2.1);
         }
-        palm(B,57,227,1,1.13,-.12,id,(key,x,y)=>pin(s===1?'hand':'grip',x,y));
+        palm(B,57,227,1,1.13,-.12,id,(key,x,y)=>pin(s===1?'hand':'grip',x,y),point);
         p('M21 207Q52 194 79 192L90 226Q80 235 34 244Z',g(24,206,84,210,...linen),ink,2.8);
         l('M26 216Q57 203 81 200M33 235Q62 228 86 216',t?'#c8594d':'#8f5833',2.3);
         stud(B,73,215,5.4);
@@ -450,13 +463,20 @@
 
   function child(B,id,pin){
     const {p,g,at}=B, girl=id==='tilda';
+    const {beat=0,t=0,sway=0,happy=false,settle=0}=B.pose||{};
+    // 凧が空に戻ったときだけ、かかとを弾ませてもう一度見上げる。
+    const leap=happy&&B.pose.point?Math.max(0,1-((t-.57)/.21)**2)*beat:0;
+    B.c.translate(0,-65*leap);
     const cy=girl?215:208;
     childLegs(B,girl);
     shoes(B,id);
     p('M-36 261L-40 339L0 378L41 336L31 262Z',g(0,270,0,363,'#933f39','#d38462','#ffd3a4'),raw,2.3);
     if(girl)dress(B);else petterCoat(B);
     childArms(B,id,pin);
-    at(0,cy,1,0,()=>girl?tilda(B,pin):petter(B,pin));
+    at(-13*beat,cy-8*beat+13*settle,1,.135*beat+.064*sway,()=>{
+      if(girl)tilda(B,pin);else petter(B,pin);
+      B.paintFace?.();
+    });
   }
 
   // ヨルン。繕ったままのポケットと毛織りの襟巻きで、働いた年月を出す。
@@ -534,8 +554,11 @@
   function millArms(B,pin){
     const {p,g,l,sides,e,at,fine}=B;
     sides(0,0,s=>{
+      const {beat=0,air=0,sway=0,settle=0}=B.pose||{};
+      const point=s===B.pose?.point?beat:0;
+      B.c.translate(112,291);B.c.rotate((s>0?-1.79:-1.06)*point-.66*air+.13*s*sway-.12*settle);B.c.translate(-112,-291);
       // 半袖の先は素手。前腕の粉を袖の折り返しまで残す。
-      palm(B,176,531,1,.99,.04,'inga',(_,x,y)=>pin(s===1?'hand':'grip',x,y));
+      palm(B,176,531,1,.99,.04-.24*point,'inga',(_,x,y)=>pin(s===1?'hand':'grip',x,y),point);
       p('M107 349Q106 417 128 450L163 537Q175 544 189 532L181 479Q176 432 163 421L162 379Z',g(130,426,176,533,'#80372f','#ce7149','#f5ab70','#ffcc96'),raw,2.6);
       p('M115 412L131 450L163 541L166 541Q147 466 146 427Q161 429 166 434L159 400Z','#9d423349');
       p('M163 533L188 529L191 542L166 554Z',g(165,533,170,555,'#ffc58b','#e7975f','#ffb17b00'));
@@ -593,7 +616,8 @@
       for(let i=0;i<21;i++)e(-90+i*10+Math.cos(i*1.1)*27,689+i*4,2+Math.sin(i),3,'#ffffed98');
     }
     millArms(B,pin);
-    at(0,162,1,0,()=>inga(B,pin));
+    const {beat=0,sway=0,settle=0,point=0}=B.pose||{};
+    at(11*beat*point,162-8*beat*point+7*settle,1,-.118*beat*point-.06*sway,()=>{inga(B,pin);B.paintFace?.();});
   }
 
   // 登録

@@ -110,6 +110,19 @@ window.Folio=(()=>{
  // h=1000 で作画原寸。身長比を使う配置では、基準高に scale を掛けて渡す。
  function actor(c,id,x,y,h,options={}){
    const d=data[id],o={lod:2,gear:true,...options,t:0,still:true,mood:'normal',pose:'idle',shadow:false};
+   // 本編の脇役だけが受け取る身振り。図録では静止原画のまま。
+   if(o.acting){
+     const a=o.acting;
+     const t=Math.min(1.6,a.speaking??Infinity),sleep=a.frozen||a.state==='sleep';
+     const strength=sleep?0:a.level===1?.66:1;
+     const air=a.float*strength,settle=(a.land||0)*strength;
+     const beat=Uniform.wave(t,0,.35,.86,1.58)*strength*(1-air);
+     const words=a.words||'';
+     // 丘では風車が右、池は左。町の少年は街灯の話でも登場する。
+     const point=id==='inga'?(/風車|ごうん/.test(words)?1:/池|カエル/.test(words)?-1:0):
+       id==='petter'&&/凧|屋根|雲|とんだ/.test(words)?-1:0;
+     o.pose43={t,beat,air,settle,point,sway:air*Math.sin(a.clock*3.7),happy:/happy|laugh|smile/.test(a.mood)};
+   }
    if(!d)throw Error('未登録の人物 '+id);
    const draw=id==='nils'&&o.gear!==false&&!o.turn?nilsStill:d.draw;
    if(!draw)return Cast.actor(c,id,x,y,h,o);

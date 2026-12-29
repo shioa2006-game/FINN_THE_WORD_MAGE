@@ -40,14 +40,14 @@
    const is=(...names)=>names.includes(action);
    const S=(a,z,t=u)=>{const f=Math.max(0,Math.min(1,(t-a)/(z-a)));return f*f*(3-2*f)};
    const pulse=(a,b,d,e,t=u)=>S(a,b,t)*(1-S(d,e,t));
-   const healing=is('calm')?S(.222,.555):is('walk','leave')?1:0;
+   const healing=is('calm')?S(.222,.555):is('walk','leave')||o.calm&&is('lower')?1:0;
    const calm=healing>.65;
    const relief=is('calm')?pulse(.19,.44,.66,.88):0;
    const limp=is('limp'),leave=is('leave'),walking=limp||leave||is('walk');
    const surprise=is('wow')?pulse(.11,.18,.24,.48):0;
    const alert=is('alert')?pulse(.08,.22,.62,.92):surprise;
    const threat=is('threat')?pulse(.07,.24,.63,.9):0;
-   const crouch=is('kneel')?pulse(.15,.49,.68,.96):0;
+   const crouch=is('kneel')?pulse(.15,.49,.68,.96):o.rising?1-S(.24,.74):0;
    const recoil=is('hit')?pulse(.14,.22,.26,.59):0;
    const fire=is('bolt')?pulse(.5,.55,.6,.75):0;
    const charged=is('charge','bolt')?pulse(.08,.48,is('bolt') ? .55:.68,is('bolt') ? .62:.9):0;
@@ -59,10 +59,13 @@
    const beat=t*pace, push=stride*Math.cos(beat*2);
    const travel=time=>{
      const d=Math.max(0,Math.min(1,time));
+     // 本編での退場は舞台が移動を担当。接地中の蹄だけを同じ緩急で逆補正。
+     if(leave && o.travel)return -o.travel*HV.ease(d);
      if(leave)return -152*S(.11,.9,d);
      return walking?-(limp?29:48)*Math.sin(Math.PI*d)**2:0;
    };
-   const rootX=travel(u)+power*(21*recoil+14*surprise+11*charged-16*fire-5*threat+13*crouch)+2*amp*breath;
+   const shift=leave && o.travel ? travel(u) : 0;
+   const rootX=travel(u)-shift+power*(21*recoil+14*surprise+11*charged-16*fire-5*threat+13*crouch)+2*amp*breath;
    const rootY=amp*breath*3+4*push+5*lower+9*recoil-6*alert+99*crouch+8*fire+(limp?8*stride*Math.sin(beat):0);
    const tilt=-.22*crouch-.035*threat+.075*recoil+.031*alert-.03*fire+.021*stride*Math.sin(beat);
    const point=(x,y)=>[rootX+x*Math.cos(tilt)-(y+282)*Math.sin(tilt),
@@ -80,7 +83,7 @@
      const contact=i=>i+phase<=.41?0:i+phase>=pace-1?travel(1):travel((i+phase+.3)/pace);
      const swing=S(.59,1,r),lift=Math.sin(swing*Math.PI)*stride;
      const x=base+contact(n)*(1-swing)+contact(n+1)*swing-23*lift;
-     return [x,-36*lift,lift];
+     return [x-shift,-36*lift,lift];
    }
    // 大腿から足首までは一筆でつなぎ、関節を境に塗りや輪郭が途切れないようにする。
    // 毎フレーム変わる輪郭はキャッシュに載せず、現在のパスに直接引く。
@@ -124,7 +127,8 @@
      const [gx,gy,lift]=foot(near?-167:-128,near ? .73:.23);
      const pain=limp?Math.sin(beat)*14*stride:0;
      const rest=near?-205:-136;
-     const cx=(near?-165:-98)+travel(u)+(rootX-travel(u))*.57-21*lift-(near?18:0)*carry;
+     const drift=travel(u)-shift;
+     const cx=(near?-165:-98)+drift+(rootX-drift)*.57-21*lift-(near?18:0)*carry;
      const cy=(near?-156:-164)+rootY*.51-34*carry-31*lift;
      const kx=cx+(rest-cx)*crouch, ky=cy+(-19-cy)*crouch;
      const heldX=-81+rootX+pain-23*recoil, heldY=-81+pain-12*recoil;

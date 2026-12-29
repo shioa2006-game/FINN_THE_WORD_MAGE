@@ -72,7 +72,11 @@
     const kinds = HV.S.sight[w].slice(-3), c = choices(w, kinds), ord = c.map((q, i) => i).sort((a, b) => HV.hash(a * 7 + w.length * 3 + HV.S.casts) - HV.hash(b * 7 + w.length * 3 + HV.S.casts)); c.slice(1).forEach(q => { used[q] = (used[q] || 0) + 1; }); let miss = 0;
     const o = U.modal(`<h2>字を よみとく<small>三つに 共通する性質は？</small></h2><div class="learn" style="--h:${WD[w].hue}"><div class="g" style="width:84px;height:84px">${P.svg(w)}</div></div><div class="read3">${kinds.map((k, i) => `<figure><canvas width="296" height="248" data-k="${k}"></canvas>${U.esc((HV.things[k] || HV.beasts[k]).name)}</figure>`).join('')}</div><div class="opts">${ord.map(i => `<button type="button" class="btn" data-i="${i}">${TR[c[i]][0]}</button>`).join('')}</div><p class="hintx" style="text-align:center;min-height:1.6em"></p>`, 'wide', '', () => done(false));
     o.querySelectorAll('canvas').forEach(cv => pic(cv, cv.dataset.k, w)); o.querySelectorAll('[data-i]').forEach(b => { b.onclick = async ev => { ev.stopPropagation(); if (+b.dataset.i === 0) { o.close = null; o.classList.remove('on'); o.hidden = true; o.innerHTML = ''; HV.S.reads = (HV.S.reads || 0) + 1; await Y.learn(w, 1); if (!W.fighting) HV.gain(6); done(true); } else { se('ng'); b.disabled = true; miss++; const x = kinds.filter(k => !has(c[+b.dataset.i], k)); o.querySelector('.hintx').textContent = `……ちがう。「${defOf(x[0]).name}」には 当てはまらない。${miss > 1 ? 'なら、のこりは……。' : ''}`; } }; });
-  })).then(async ok => { if (ok) await HV.story.check('read'); });
+  })).then(async ok => { if (ok) {
+    HV.castArt.cue(W.get('fin'),'joy',1.05,'happy');
+    HV.castArt.cue(W.get('nils'),'study',2.6);
+    await HV.story.check('read');
+  } });
   // ちいさな絵
   const pic = Y.pic = (cv, kind, w) => { const g = cv.getContext('2d'), d = HV.things[kind] || HV.beasts[kind]; if (!d) return; const def = HV.thing(kind, kind, 0, 0), e = L.make(def, kind); if (w && L.TAG[w]) e.s[L.TAG[w]] = 1; const b = G.dim(e), pr = d.person, hd = HV.chars.HEAD[kind], W1 = cv.width, H1 = cv.height; g.clearRect(0, 0, W1, H1);
     if(HV.castArt.has(e)||HV.objects.owns(e)){
@@ -107,7 +111,9 @@
       ev = L.apply(e, tok, {}); r = { e, tok: ev === 'regain' && tok.neg ? { w: 'non', neg: false } : tok, ev, lost: wasLost }; out.push(r); X.ev(ev, b, i > 3 && i % 3); G.poke(e, ['grow', 'shrink', 'float', 'land', 'slam', 'wet', 'splash', 'heavy', 'bounce'].includes(ev) ? .2 : .06, L.EV[ev] && L.EV[ev].bad ? 7 : 0); i++;
       if (ev === 'bigzap') W.ents.filter(q => q !== e && !q.gone && !q.s.hid && q.s.wet && !q.s.ice && !T.includes(q)).forEach(q => { q.s.shock = 1; X.ev('zap', HV.objects.impact(q), 1); out.push({ e: q, tok, ev: 'zap', by: e }); });
     }
-    await Promise.all(mv); return out;
+    await Promise.all(mv);
+    for (const {e,ev} of out) HV.castArt.react(e,ev);
+    return out;
   };
   Y.tell = R => { const g = {}; R.forEach(r => { const k = r.ev + (r.ev === 'regain' ? r.e.id : ''); (g[k] = g[k] || []).push(r); }); const l = Object.values(g).map(a => { const n = [...new Set(a.map(r => r.e.name))], e = { name: kan(n) }; return { t: L.text(a[0].ev, e, a[0].tok), bad: (L.EV[a[0].ev] || {}).bad, n: a.length }; }).sort((a, b) => (a.bad || 0) - (b.bad || 0) || b.n - a.n).slice(0, 3); U.log(l.map(q => q.t)); };
   Y.record = R => { const S = HV.S; [...new Set(R.map(r => r.ev))].forEach(ev => { const c = L.REC.find(q => q[0] === ev); if (c && !S.rec[ev]) { S.rec[ev] = 1; const n = Object.keys(S.rec).length; HV.gain(2, 1); setTimeout(() => { se('find'); U.toast(`じっけん記録 ${n}<br><b>「${c[1]}」</b>`); }, 700 / HV.speed); } }); };
@@ -120,7 +126,7 @@
     await HV.hold(async () => {
       Y.undo.push(W.snap()); if (Y.undo.length > 20) Y.undo.shift(); const f = W.get('fin'); if (f) { f.cast = 1; f.temp = 'brave'; f.tempT = G.t + 1.2; } if (!HV.F('read1')) U.say('fin', HV.lang.kana(sp.fx) + '！', 1300); const R = []; const hos = [];
       for (const k of toks) { await Y.fly(k.w, T, k.neg); const r = await Y.applyWord(T, k, sp.to); R.push(...r); Y.record(r); if (toks.length > 1 && k !== toks[toks.length - 1]) { Y.tell(r); await HV.wait(430); } else Y.tell(r); }
-      if (f) f.cast = 0; await HV.wait(320); const rg = R.filter(r => r.ev === 'regain'); for (const r of rg) await Y.regain(r.e, r.tok.w); R.filter(r => r.lost && r.lost.length && r.ev !== 'regain').slice(0, 1).forEach(r => U.log(`${r.e.name}は 白いままだ。……ぬけているのは、別の言葉らしい。`));
+      if (f) { f.cast = 0; HV.castArt.result(f,R); } await HV.wait(320); const rg = R.filter(r => r.ev === 'regain'); for (const r of rg) await Y.regain(r.e, r.tok.w); R.filter(r => r.lost && r.lost.length && r.ev !== 'regain').slice(0, 1).forEach(r => U.log(`${r.e.name}は 白いままだ。……ぬけているのは、別の言葉らしい。`));
       // 野の魔物：わけが なくなれば しずまる。そうでなければ 向かってくる
       const F = T.filter(e => isFoe(e) && !e.gone); if (F.length || W.ents.some(isFoe)) { const calm = W.ents.filter(e => isFoe(e) && e.d.calm && safeCalm(e)); { const nm = {}; for (const e of calm) (nm[e.kind] = nm[e.kind] || []).push(e); for (const l of Object.values(nm)) for (let i = l.length - 1; i >= 0; i--) await Y.calm(l[i], i ? '' : l.length > 1 ? (l[0].d.name || l[0].name).replace(/（.*/, '') + 'たち' : l[0].name); } if (calm.some(e => e.kind === 'yoroi') && Y.chief()) { U.log('守り手が 休むと、紙魚たちは きょろきょろして、棚のかげへ 帰っていった。'); await HV.wait(700); } for (const gg of new Set(calm.map(e => e.grp))) { const r = W.ents.filter(e => e.grp === gg && isFoe(e) && !F.includes(e)), n = W.ents.filter(e => e.grp === gg && e.calmed).length; if (r.length && r.length < n) { U.log(`それを見て、${kan([...new Set(r.map(e => e.name))])}も 帰っていった。`); r.forEach(e => { e.calmed = 1; }); await HV.wait(500); } } const left = F.filter(e => !e.calmed); const g = left.length && left[0].grp; if (calm.length && g && !W.ents.some(e => e.grp === g && isFoe(e))) { } if (left.length && !HV.S.f['g_' + g]) { const kind = R.filter(r => left.includes(r.e)).every(r => (L.EV[r.ev] || {}).bad); if (!kind) { U.log(`${left[0].name}が、こちらに 気づいた！`); await HV.wait(700); Q.fx = []; Y.tidy(); await Y.battle(g, 1); HV.react.after(R, T, sp); await HV.sides.after(R, sp, T); await HV.story.check('cast', R, sp, T); return; } } for (const gg of [...new Set(calm.map(e => e.grp))]) await Y.settle(gg); }
       HV.react.after(R, T, sp); await HV.sides.after(R, sp, T); await HV.story.check('cast', R, sp, T);
