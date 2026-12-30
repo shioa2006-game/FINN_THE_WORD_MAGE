@@ -286,7 +286,7 @@
       brun:calm|魔物にはね、向かってくる【わけ】がある。腹がへった。寒い。こわい。……わけのほうを なんとかしてやれば、たたかいは 終わるんだ。
       brun:smile|たたかわずに おさめるのが、いちばん上等な 勝ちさ。
       nils:think|……報酬も、おなじ？
-      brun:laugh|おまえ、いつから いた。……ああ、おなじだよ。
+      brun:laugh|おまえ、いつから いた。……コインは おなじさ。おだやかに おさめたぶん、経験は ちょいと 多く もらえるよ。
       brun:normal|さっそく 使いに 行っとくれ。丘の 風車小屋の インガが、カエルに こまっている。
       @exp 4
       @item pan 1` });
@@ -463,12 +463,18 @@
         nils:think|……みんな、草木だね。
         fin:brave|（「草木」って言えば、まとめて 話しかけられる！）`); } }); if (r === 'win') set('kabu'); };
   step({ id: 'g2', ph: 'greenhouse', at: 'greenhouse', goal: 'カブっこたちを なんとかする', test: () => F('kabu'), retry: () => kabu(), hints: ['「どれを」を「草木」にすると、六つ まとめて ねらえる。', 'カブっこの わけは「深く うまりたい」。重くしてやると……「ノン・ルフ」。'],
-    outro: `
-      mogo:laugh|はっはっは、にぎやかな 夕方じゃった。
-      mogo:think|……しかし、わしの 大カブさまは 白いまんまじゃ。あんなに 大きかったのに。……なんという言葉じゃったか、あの、大きい……大き……
-      fin:think|（モグ翁も……。白いものが、ふえてる）
-      nils:calm|……もう 暗い。談話室に もどろう。
-      @exp 8` });
+    outro: async () => {
+      await D('mogo:laugh|はっはっは、にぎやかな 夕方じゃった。');
+      if (HV.S.white.bigkabu) await D(`
+        mogo:happy|大きいのう、大カブさま。……大きい。ほっほ、何べん 言うても ええもんじゃ。
+        fin:think|（じいちゃんの「スプーン」も、早く 聞きたいな）`);
+      else await D(`
+        mogo:think|……しかし、わしの 大カブさまは 白いまんまじゃ。あんなに 大きかったのに。……なんという言葉じゃったか、あの、大きい……大き……
+        fin:think|（モグ翁も……。白いものが、ふえてる）`);
+      await D(`
+        nils:calm|……もう 暗い。談話室に もどろう。
+        @exp 8`);
+    } });
 
   // ---- 談話室の夜 ----
   step({ id: 'n1', ph: 'lounge', at: 'lounge', go: '地図から「談話室」へ', goal: 'ロッタの手を なおす', hints: ['ロッタを さわって、「サナ」。', 'ロッタ → サナ → となえる。'],
@@ -735,7 +741,15 @@
       libra:sad:大紙魚リブラ|……タベテモ、タベテモ。……オナカガ、スク。
       nils:sad|……泣いてる。
       lotta:sad|ねえ フィン。この子、わるい子じゃ ないよ。`,
-    test: c => F('kind') || (c.kind === 'cast' && c.R.some(r => r.e.id === 'libra' && ['heal', 'refresh', 'warm', 'pal', 'sleep', 'dreamfloat', 'mend', 'deeper', 'notyet'].includes(r.ev) && ['sana', 'ami', 'som'].includes(r.tok.w) && !r.tok.neg) && (set('kind'), HV.S.f.kindw = c.R.find(r => r.e.id === 'libra' && ['sana', 'ami', 'som'].includes(r.tok.w)).tok.w, g('libra').mended = 1, true)),
+    test: c => {
+      if (F('kind')) return true;
+      if (c.kind !== 'cast') return false;
+      const hit = c.R.find(r => r.e.id === 'libra' && !r.tok.neg && ['sana', 'ami', 'som'].includes(r.tok.w)
+        && ['heal', 'refresh', 'warm', 'pal', 'sleep', 'dreamfloat', 'mend', 'deeper', 'notyet'].includes(r.ev));
+      if (!hit) return false;
+      set('kind'); HV.S.f.kindw = hit.tok.w; g('libra').mended = 1;
+      return true;
+    },
     near: c => c.kind !== 'cast' ? null : c.R.some(r => r.e.id === 'libra') ? ['lotta', 'worry', 'ふるえてる……。もっと、やさしい言葉。フィンなら 知ってるよ。'] : null,
     outro: async () => {
       const w = HV.S.f.kindw || 'sana';
@@ -950,7 +964,11 @@
     morten: () => HV.ph('feast') ? ['morten:happy|食べているかね！ パンは 飲みものだよ。', 'morten:think|リブラに「頼んだ」のが 六人……。ふむ。この学院で 六人といえば……いや、まさかな。'] : HV.at('free') ? ['morten:smile|塔が ひとつ ふえた朝、校長は なにも 言わなかった。……ただ、数えるのを やめたんだ。', 'morten:happy|じっけん記録は どこまで うまったかな。「言葉がない」ものほど、組み立てがいが ある。'] : ['morten:happy|もぐもぐ……質問かね？', 'morten:think|「なぜ効かないか」を 考えるのは、「どうすれば効くか」を 考えるのと おなじことだよ。', 'morten:smile|「どれを」に なにも 言わなければ、「なにもかも」だ。……先生にも かかるからね。先に 言っておくよ。'],
     brun: () => ['brun:normal|相手の 頭の上を見な。つぎに なにを するか、書いてある。', 'brun:smug|声が切れたら「息をつく」。身がまえるから、痛みも すこし へる。ただし、つづけると 身がまえる ひまが ないぞ。', 'brun:calm|まわりの石や 水たまりも、おまえの 味方だよ。飛ばしな。焼きな。凍らせな。'],
     odile: () => HV.at('free') ? ['odile:sad|……わたしの 祖父の、そのまた祖父から 言いつけられていた。「塔は六つと、毎日 数えよ」と。……なぜかは、だれも 知らんのだ。', 'odile:calm|……もう、数えるのは やめた。……かわりに、こんどは おぼえておくことにするよ。'] : HV.ph('feast') ? ['odile:smile|スープは、おかわりが ある。六杯までにしなさい。'] : ['odile:calm|一、二、三、四、五、六。よろしい。', 'odile:normal|廊下を 走るときは、曲がり角を 数えなさい。'],
-    hegel: () => HV.at('free') ? ['hegel:wow|目録の 白いページに……線が 一本、出てきたのです。まだ、読めませんが。', 'hegel:calm|……しーっ。本が、すこしずつ 目をさましています。'] : HV.at('greenhouse') ? ['hegel:calm|大辞典は 白いままです。……ひとつだけ、ぬけた言葉が あるはずなのですが。', 'hegel:think|くさりで しばられた あの本ですか。わたくしの 前任の、その前任のころから 眠っています。……起こしても、責任は もちませんよ。'] : ['hegel:calm|………………しーっ。'],
+    hegel: () => HV.at('free') ? ['hegel:wow|目録の 白いページに……線が 一本、出てきたのです。まだ、読めませんが。', 'hegel:calm|……しーっ。本が、すこしずつ 目をさましています。'] : HV.at('greenhouse') ? [
+      HV.S.white.dict ? 'hegel:smile|大辞典の「〜でない もの」、二千項目。……ひとつずつ、おかえりと 言っているところです。'
+        : 'hegel:calm|大辞典は 白いままです。……ひとつだけ、ぬけた言葉が あるはずなのですが。',
+      'hegel:think|くさりで しばられた あの本ですか。わたくしの 前任の、その前任のころから 眠っています。……起こしても、責任は もちませんよ。'
+    ] : ['hegel:calm|………………しーっ。'],
     mogo: () => HV.S.white.bigkabu ? ['mogo:laugh|大カブさまが もどって、毎晩 スープじゃ！ ……食うとらん、食うとらん。葉っぱだけじゃ。'] : ['mogo:sad|大カブさまはな、見上げるほど……ほれ、なんというか……「大き」……うう、出てこん。', 'mogo:smile|一本の世話は 手で。畑の世話は 言葉で。じゃ。'],
     axel: () => ['axel:smug|ふん。前髪に 注目したまえ。'],
     pupilA: () => ['pupilA:happy|さっきの火、見た？ 校長先生、まばたきも しなかった！'], pupilB: () => HV.at('free') ? ['pupilB:sleepy|自分の名前、わすれかけてさ……。もう、うでに書いて 寝てる。オーケ。'] : ['pupilB:sleepy|……ふぁ。おれの家の言葉？ 『ソム』。……言うと、自分が 寝ちゃうんだ。'], pupilC: () => ['pupilC:smug|あの石の獅子、三百年 あのままなんですって。……ときどき 寝息が 聞こえるって うわさよ。', 'pupilC:smile|ケープの すそは、二センチ 短くするのが 今年ふうよ。'],

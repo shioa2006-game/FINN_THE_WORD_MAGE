@@ -3,7 +3,7 @@
 [ストーリー資料の入口](../../README.md) ・ [記録の照合・要確認事項](../../reviews/CH01.md)
 
 > 制作資料。結末、別解、クリア後の情報を含む。
-> [実装基準 4850ce5](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE/tree/4850ce5240d1cd0dcafe0eb8284958621f1d5362)（Phase 4.5-B 反映後）。以下は第一章で確認できる範囲。未確定の長編原案については [FUTURE_PLAN.md](../../../FUTURE_PLAN.md) を別に参照する。
+> [初版 4850ce5](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE/tree/4850ce5240d1cd0dcafe0eb8284958621f1d5362)（Phase 4.5-B 反映後）。[Phase 5.0-A-2 の更新](VERIFICATION.md#a2)を反映。以下は第一章で確認できる範囲。未確定の長編原案については [FUTURE_PLAN.md](../../../FUTURE_PLAN.md) を別に参照する。
 
 ## 何を探すか
 

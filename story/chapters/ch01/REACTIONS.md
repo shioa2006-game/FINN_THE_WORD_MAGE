@@ -401,11 +401,11 @@
 | ID・出典 | 区分／話者 | 原文・指示 | 呼出箇所・条件 |
 |---|---|---|---|
 | <a id="ch01-00899"></a>[ch01-00899](../../../js/story.js#L15) | 案内 | &lt;b&gt;${HV.gear.ITEMS\[a\[0\]\].name}&lt;/b&gt; ×${+a\[1\] &#124;&#124; 1} を もらった | C / item |
-| <a id="ch01-00900"></a>[ch01-00900](../../../js/story.js#L897) | 案内 | 地図から「${HV.scenes\[st.at\].name.split('・').pop()}」へ | ST.goal<br>!(!HV.S.step) / st.at &amp;&amp; W.place &amp;&amp; W.place !== st.at / !(st.go) |
-| <a id="ch01-00901"></a>[ch01-00901](../../../js/story.js#L899) | 案内 | 右上の「地図」を ひらいて、★のついた 場所を おす。 | ST.hints<br>st.at &amp;&amp; W.place !== st.at |
-| <a id="ch01-00902"></a>[ch01-00902](../../../js/story.js#L899) | 案内 | まずは、あたりを よく見てみよう。 | ST.hints<br>!(st.at &amp;&amp; W.place !== st.at) / !(val(st.hints)) |
-| <a id="ch01-00903"></a>[ch01-00903](../../../js/story.js#L912) | 演出 | bgm duel | yoroi.bgm<br>grp = yoroi |
-| <a id="ch01-00904"></a>[ch01-00904](../../../js/story.js#L912) | 演出 | bgm duel | kage.bgm<br>grp = kage |
+| <a id="ch01-00900"></a>[ch01-00900](../../../js/story.js#L911) | 案内 | 地図から「${HV.scenes\[st.at\].name.split('・').pop()}」へ | ST.goal<br>!(!HV.S.step) / st.at &amp;&amp; W.place &amp;&amp; W.place !== st.at / !(st.go) |
+| <a id="ch01-00901"></a>[ch01-00901](../../../js/story.js#L913) | 案内 | 右上の「地図」を ひらいて、★のついた 場所を おす。 | ST.hints<br>st.at &amp;&amp; W.place !== st.at |
+| <a id="ch01-00902"></a>[ch01-00902](../../../js/story.js#L913) | 案内 | まずは、あたりを よく見てみよう。 | ST.hints<br>!(st.at &amp;&amp; W.place !== st.at) / !(val(st.hints)) |
+| <a id="ch01-00903"></a>[ch01-00903](../../../js/story.js#L926) | 演出 | bgm duel | yoroi.bgm<br>grp = yoroi |
+| <a id="ch01-00904"></a>[ch01-00904](../../../js/story.js#L926) | 演出 | bgm duel | kage.bgm<br>grp = kage |
 
 <a id="explore"></a>
 

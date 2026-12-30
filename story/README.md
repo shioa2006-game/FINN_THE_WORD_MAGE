@@ -4,7 +4,7 @@
 
 実装された出来事を調べる入口は [第1章](chapters/ch01/README.md)。台詞を探すときは [本筋](chapters/ch01/SCRIPT.md)・[寄り道](chapters/ch01/OPTIONAL.md)・[反応](chapters/ch01/REACTIONS.md) を使う。続きを構想する前には [章末の情報差](chapters/ch01/END_STATE.md) と [照合記録](reviews/CH01.md) を先に読む。
 
-Phase 5.0-A の基準は [4850ce5](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE/commit/4850ce5240d1cd0dcafe0eb8284958621f1d5362)（v0.3.1、Phase 4.5-B 反映後）。[検証範囲と数え方](chapters/ch01/VERIFICATION.md) も参照。第1章の手書き部分は実装を読んだ AI の整理。長編設定の正式決定には根拠が必要。
+[Phase 5.0-A-2 の修正・確認結果](chapters/ch01/VERIFICATION.md#a2)を反映。Phase 5.0-A 初版の基準は [4850ce5](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE/commit/4850ce5240d1cd0dcafe0eb8284958621f1d5362)（v0.3.1、Phase 4.5-B 反映後）。[検証範囲と数え方](chapters/ch01/VERIFICATION.md) も参照。第1章の手書き部分は実装を読んだ AI の整理。長編設定の正式決定には根拠が必要。
 
 ## 資料の使い分け
 
@@ -48,6 +48,7 @@ node tools/story.cjs --chapter ch01 --diff
 node tools/story.cjs --write
 node tools/story.cjs --check
 node tools/story/test.cjs
+node tools/story/ch01.cjs
 node tools/script_check.cjs
 git diff -- story
 ```
@@ -61,4 +62,4 @@ git diff -- story
 
 ## Phase 5.0-B への引き継ぎ
 
-原作者は既存の原案と [第1章末](chapters/ch01/END_STATE.md) を照合し、01〜07 と人物設定のひな形へ根拠のある項目から記入する。[調査記録](reviews/CH01.md) の台詞と実装の食い違いは修正方針を決めるまで保留し、核心に関わる問いには作者の意図と読者への開示時期を別々に記す。この段階で長編の結論や新章の仕様を確定していない。
+原作者は既存の原案と [第1章末](chapters/ch01/END_STATE.md) を照合し、01〜07 と人物設定のひな形へ根拠のある項目から記入する。[調査記録](reviews/CH01.md) の対応状況を確認し、影ぼうしの杖の付与案は判断を待つ。核心に関わる問いには作者の意図と読者への開示時期を別々に記す。この段階で長編の結論や新章の仕様を確定していない。
