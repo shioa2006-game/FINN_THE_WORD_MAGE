@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 738" role="img" aria-labelledby="t d" font-family="'Yu Gothic UI','Hiragino Sans','Noto Sans JP',sans-serif">
+<title id="t">名の塔の断面の略図</title>
+<desc id="d">七層を縦に並べた設計用の略図。六層は、はじめは描かれない。</desc>
+<rect width="860" height="738" fill="#fffaf0"/>
+<path d="M96 96L236 18L376 96Z" fill="#5b86b0" stroke="#3b2f36" stroke-width="2" />
+<rect x="96" y="96" width="280" height="84" rx="0" fill="#fff1b8" stroke="#3b2f36" stroke-width="2" />
+<text x="118" y="144.0" font-size="17" fill="#3b2f36" text-anchor="start" font-weight="700">七</text>
+<text x="250" y="144.0" font-size="17" fill="#3b2f36" text-anchor="middle" font-weight="700">灯りの窓</text>
+<path d="M376 138.0H408" fill="none" stroke="#8a7a62" stroke-width="1.5" />
+<text x="416" y="143.0" font-size="15" fill="#3b2f36" text-anchor="start" font-weight="500">鏡と、影だけの人。窓は南（中庭）と南西（海）</text>
+<rect x="96" y="180" width="280" height="104" rx="0" fill="#f3ecf7" stroke="#3b2f36" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="118" y="238.0" font-size="17" fill="#3b2f36" text-anchor="start" font-weight="700">六</text>
+<text x="250" y="238.0" font-size="17" fill="#3b2f36" text-anchor="middle" font-weight="700">だれも来ない部屋</text>
+<path d="M376 232.0H408" fill="none" stroke="#8a7a62" stroke-width="1.5" />
+<text x="416" y="237.0" font-size="15" fill="#3b2f36" text-anchor="start" font-weight="500">はじめは描かれていない。名前で呼ぶと、床と灯りがあらわれる</text>
+<rect x="96" y="284" width="280" height="72" rx="0" fill="#e3e2f2" stroke="#3b2f36" stroke-width="2" />
+<text x="118" y="326.0" font-size="17" fill="#3b2f36" text-anchor="start" font-weight="700">五</text>
+<text x="250" y="326.0" font-size="17" fill="#3b2f36" text-anchor="middle" font-weight="700">わすれられた約束</text>
+<path d="M376 320.0H408" fill="none" stroke="#8a7a62" stroke-width="1.5" />
+<text x="416" y="325.0" font-size="15" fill="#3b2f36" text-anchor="start" font-weight="500">七つのいす。泣いて頼んだ人の話</text>
+<rect x="96" y="356" width="280" height="72" rx="0" fill="#efe3bf" stroke="#3b2f36" stroke-width="2" />
+<text x="118" y="398.0" font-size="17" fill="#3b2f36" text-anchor="start" font-weight="700">四</text>
+<text x="250" y="398.0" font-size="17" fill="#3b2f36" text-anchor="middle" font-weight="700">消えた村</text>
+<path d="M376 392.0H408" fill="none" stroke="#8a7a62" stroke-width="1.5" />
+<text x="416" y="397.0" font-size="15" fill="#3b2f36" text-anchor="start" font-weight="500">ほこりをかぶった村の模型。麦畑の形に見おぼえがある</text>
+<rect x="96" y="428" width="280" height="72" rx="0" fill="#dcebdc" stroke="#3b2f36" stroke-width="2" />
+<text x="118" y="470.0" font-size="17" fill="#3b2f36" text-anchor="start" font-weight="700">三</text>
+<text x="250" y="470.0" font-size="17" fill="#3b2f36" text-anchor="middle" font-weight="700">歌われなくなった歌</text>
+<path d="M376 464.0H408" fill="none" stroke="#8a7a62" stroke-width="1.5" />
+<text x="416" y="469.0" font-size="15" fill="#3b2f36" text-anchor="start" font-weight="500">高さのちがう段。題名のない曲</text>
+<rect x="96" y="500" width="280" height="72" rx="0" fill="#d9e9f2" stroke="#3b2f36" stroke-width="2" />
+<text x="118" y="542.0" font-size="17" fill="#3b2f36" text-anchor="start" font-weight="700">二</text>
+<text x="250" y="542.0" font-size="17" fill="#3b2f36" text-anchor="middle" font-weight="700">言いそびれた言葉</text>
+<path d="M376 536.0H408" fill="none" stroke="#8a7a62" stroke-width="1.5" />
+<text x="416" y="541.0" font-size="15" fill="#3b2f36" text-anchor="start" font-weight="500">小びんの棚。名前を呼ぶと、ふたがひらく</text>
+<rect x="96" y="572" width="280" height="72" rx="0" fill="#f2ddcf" stroke="#3b2f36" stroke-width="2" />
+<text x="118" y="614.0" font-size="17" fill="#3b2f36" text-anchor="start" font-weight="700">一</text>
+<text x="250" y="614.0" font-size="17" fill="#3b2f36" text-anchor="middle" font-weight="700">なくしたもの</text>
+<path d="M376 608.0H408" fill="none" stroke="#8a7a62" stroke-width="1.5" />
+<text x="416" y="613.0" font-size="15" fill="#3b2f36" text-anchor="start" font-weight="500">手袋、傘、片方のくつ。持ち主は、知っている人</text>
+<path d="M96 170Q70 200 96 230T96 300T96 370T96 440T96 510T96 580" fill="none" stroke="#8a7a62" stroke-width="3" stroke-dasharray="3 5"/>
+<rect x="206" y="644" width="60" height="34" rx="6" fill="#a98b6a" stroke="#3b2f36" stroke-width="1.5" />
+<text x="284" y="668" font-size="15" fill="#3b2f36" text-anchor="start" font-weight="500">扉（取っ手がない。名前を聞いてくる）</text>
+<path d="M20 678H840" fill="none" stroke="#8a7a62" stroke-width="2" />
+<path d="M150 678H330L300 722H180Z" fill="#a5825c" stroke="#3b2f36" stroke-width="1.5" />
+<text x="348" y="708" font-size="15" fill="#3b2f36" text-anchor="start" font-weight="500">根もと。温室の土の下まで、古い根がのびている</text>
+<circle cx="376" cy="138" r="8" fill="#ffd24a" stroke="#3b2f36" stroke-width="1.5"/>
+<circle cx="96" cy="138" r="8" fill="#ffd24a" stroke="#3b2f36" stroke-width="1.5"/>
+</svg>

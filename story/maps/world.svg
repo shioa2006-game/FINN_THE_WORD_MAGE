@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 760" role="img" aria-labelledby="t d" font-family="'Yu Gothic UI','Hiragino Sans','Noto Sans JP',sans-serif">
+<title id="t">世界の位置関係の略図</title>
+<desc id="d">三百年前と、いまを左右に並べた設計用の略図。距離は正確ではない。</desc>
+<rect width="1180" height="760" fill="#fffaf0"/>
+<g transform="translate(0 0)">
+<text x="290" y="36" font-size="21" fill="#3b2f36" text-anchor="middle" font-weight="700">三百年前（かくす前）</text>
+<rect x="10" y="52" width="560" height="668" rx="10" fill="#dfe8bf" stroke="#8a7a62" stroke-width="2" />
+<path d="M10 128L60 78 104 118 156 70 214 122 268 76 330 122 392 72 452 120 508 82 570 126V62Q570 52 560 52H20Q10 52 10 62Z" fill="#cfd6de" stroke="#8d96a3" stroke-width="1.5" />
+<path d="M10 470Q70 452 112 474Q142 400 170 372Q214 338 262 352Q318 330 372 352Q420 372 410 430Q430 470 500 462Q540 458 570 474V710Q570 720 560 720H20Q10 720 10 710Z" fill="#a9d3e4" stroke="#6da4bd" stroke-width="2" />
+<path d="M392 110Q372 160 402 206Q430 250 412 300Q404 330 392 366" fill="none" stroke="#5fa9c6" stroke-width="9" stroke-linecap="round"/>
+<rect x="118" y="140" width="372" height="182" rx="10" fill="none" stroke="#8b5a3c" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="482" y="160" font-size="13" fill="#8b5a3c" text-anchor="end" font-weight="700">ハルヴェルン地方</text>
+<path d="M150 190Q176 172 204 188Q216 206 190 216Q156 218 150 190Z" fill="#a9d3e4" stroke="#6da4bd" stroke-width="1.8" />
+<text x="180" y="236" font-size="12" fill="#3b2f36" text-anchor="middle" font-weight="500">湖</text>
+<path d="M240 200V182L246 170L252 182V200Z" fill="#c0504d" stroke="#3b2f36" stroke-width="1.3" />
+<path d="M254 200V182L260 170L266 182V200Z" fill="#4f81bd" stroke="#3b2f36" stroke-width="1.3" />
+<path d="M268 200V182L274 170L280 182V200Z" fill="#8064a2" stroke="#3b2f36" stroke-width="1.3" />
+<path d="M290 200V182L296 170L302 182V200Z" fill="#4bacc6" stroke="#3b2f36" stroke-width="1.3" />
+<path d="M304 200V182L310 170L316 182V200Z" fill="#e0a030" stroke="#3b2f36" stroke-width="1.3" />
+<path d="M318 200V182L324 170L330 182V200Z" fill="#d0508a" stroke="#3b2f36" stroke-width="1.3" />
+<path d="M281 196V170L287 158L293 170V196Z" fill="#fff1b8" stroke="#3b2f36" stroke-width="1.3" />
+<text x="288" y="217" font-size="12" fill="#3b2f36" text-anchor="middle" font-weight="700">学院　塔は七つ</text>
+<rect x="292" y="262" width="28" height="16" rx="6" fill="#d98b5f" stroke="#3b2f36" stroke-width="1.5" />
+<text x="306" y="294" font-size="12" fill="#3b2f36" text-anchor="middle" font-weight="500">ソルベリ</text>
+<rect x="170" y="276" width="22" height="14" rx="6" fill="#d98b5f" stroke="#3b2f36" stroke-width="1.5" />
+<path d="M192 290V262L198 252L204 262V290Z" fill="#5b86b0" stroke="#3b2f36" stroke-width="1.3" />
+<text x="176" y="308" font-size="12" fill="#3b2f36" text-anchor="middle" font-weight="500">ミルデ　岬の灯台</text>
+<text x="352" y="282" font-size="12" fill="#3b2f36" text-anchor="middle" font-weight="500">森</text>
+<rect x="436" y="176" width="24" height="16" rx="6" fill="#a69ab5" stroke="#3b2f36" stroke-width="1.5" />
+<text x="448" y="208" font-size="12" fill="#3b2f36" text-anchor="middle" font-weight="500">書庫</text>
+<rect x="432" y="250" width="34" height="20" rx="6" fill="#e9c25a" stroke="#3b2f36" stroke-width="1.5" />
+<text x="450" y="286" font-size="12" fill="#3b2f36" text-anchor="middle" font-weight="500">村と麦畑</text>
+<text x="398" y="236" font-size="12" fill="#3b2f36" text-anchor="end" font-weight="500">橋</text>
+<circle cx="48" cy="440" r="8" fill="#d98b5f" stroke="#3b2f36" stroke-width="1.5"/>
+<text x="50" y="424" font-size="13" fill="#3b2f36" text-anchor="middle" font-weight="500">遠い港</text>
+<path d="M132 620Q154 590 210 592Q270 594 282 624Q270 656 206 656Q144 654 132 620Z" fill="#dfe8bf" stroke="#7f9a55" stroke-width="2" />
+<path d="M166 632V616L172 604L178 616V632Z" fill="#f0c8a0" stroke="#3b2f36" stroke-width="1.3" />
+<path d="M184 632V616L190 604L196 616V632Z" fill="#f0c8a0" stroke="#3b2f36" stroke-width="1.3" />
+<path d="M202 632V616L208 604L214 616V632Z" fill="#f0c8a0" stroke="#3b2f36" stroke-width="1.3" />
+<path d="M220 632V616L226 604L232 616V632Z" fill="#f0c8a0" stroke="#3b2f36" stroke-width="1.3" />
+<path d="M238 632V616L244 604L250 616V632Z" fill="#f0c8a0" stroke="#3b2f36" stroke-width="1.3" />
+<text x="208" y="650" font-size="13" fill="#3b2f36" text-anchor="middle" font-weight="700">塔だらけの港の国</text>
+<path d="M204 340Q190 410 238 456Q290 512 214 584" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/>
+<text x="318" y="474" font-size="14" fill="#2d6680" text-anchor="middle" font-weight="700">海の道</text>
+<circle cx="204" cy="336" r="5" fill="#fff" stroke="#3b2f36" stroke-width="1.5"/>
+<text x="150" y="350" font-size="12" fill="#3b2f36" text-anchor="end" font-weight="500">船着き場</text>
+<path d="M536 600V566L530 578M536 566L542 578" fill="none" stroke="#3b2f36" stroke-width="2" />
+<text x="536" y="618" font-size="11" fill="#3b2f36" text-anchor="middle" font-weight="500">北が上</text>
+</g><g transform="translate(600 0)">
+<text x="290" y="36" font-size="21" fill="#3b2f36" text-anchor="middle" font-weight="700">いま（第三章のころ）</text>
+<rect x="10" y="52" width="560" height="668" rx="10" fill="#dfe8bf" stroke="#8a7a62" stroke-width="2" />
+<path d="M10 128L60 78 104 118 156 70 214 122 268 76 330 122 392 72 452 120 508 82 570 126V62Q570 52 560 52H20Q10 52 10 62Z" fill="#cfd6de" stroke="#8d96a3" stroke-width="1.5" />
+<path d="M10 520Q90 500 170 532Q260 556 350 540Q460 516 570 534V710Q570 720 560 720H20Q10 720 10 710Z" fill="#a9d3e4" stroke="#6da4bd" stroke-width="2" />
+<path d="M112 474Q142 400 170 372Q214 338 262 352Q318 330 372 352Q420 372 410 430Q424 474 470 482Q462 520 350 540Q260 556 170 532Q128 516 112 474Z" fill="#f3dca4" stroke="#c9a35c" stroke-width="2" />
+<path d="M392 110Q372 160 402 206Q430 250 412 300Q404 330 376 344Q352 356 338 372" fill="none" stroke="#5fa9c6" stroke-width="8" stroke-linecap="round"/>
+<circle cx="326" cy="384" r="2.6" fill="#5fa9c6" stroke="none" stroke-width="0"/>
+<circle cx="316" cy="394" r="2.6" fill="#5fa9c6" stroke="none" stroke-width="0"/>
+<circle cx="307" cy="403" r="2.6" fill="#5fa9c6" stroke="none" stroke-width="0"/>
+<rect x="118" y="140" width="372" height="182" rx="10" fill="none" stroke="#8b5a3c" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="482" y="160" font-size="13" fill="#8b5a3c" text-anchor="end" font-weight="700">ハルヴェルン地方</text>
+<path d="M150 190Q176 172 204 188Q216 206 190 216Q156 218 150 190Z" fill="#a9d3e4" stroke="#6da4bd" stroke-width="1.8" />
+<text x="126" y="246" font-size="12" fill="#3b2f36" text-anchor="start" font-weight="500">湖（地図では、羅針盤の下）</text>
+<path d="M240 200V182L246 170L252 182V200Z" fill="#c0504d" stroke="#3b2f36" stroke-width="1.3" />
+<path d="M254 200V182L260 170L266 182V200Z" fill="#4f81bd" stroke="#3b2f36" stroke-width="1.3" />
+<path d="M268 200V182L274 170L280 182V200Z" fill="#8064a2" stroke="#3b2f36" stroke-width="1.3" />
+<path d="M290 200V182L296 170L302 182V200Z" fill="#4bacc6" stroke="#3b2f36" stroke-width="1.3" />
+<path d="M304 200V182L310 170L316 182V200Z" fill="#e0a030" stroke="#3b2f36" stroke-width="1.3" />
+<path d="M318 200V182L324 170L330 182V200Z" fill="#d0508a" stroke="#3b2f36" stroke-width="1.3" />
+<path d="M281 196V170L287 158L293 170V196Z" fill="none" stroke="#3b2f36" stroke-width="1.3" stroke-dasharray="3 3"/>
+<text x="288" y="217" font-size="12" fill="#3b2f36" text-anchor="middle" font-weight="700">学院　塔は六つと、ひとつ</text>
+<rect x="292" y="262" width="28" height="16" rx="6" fill="#d98b5f" stroke="#3b2f36" stroke-width="1.5" />
+<text x="306" y="294" font-size="12" fill="#3b2f36" text-anchor="middle" font-weight="500">ソルベリ</text>
+<rect x="170" y="276" width="22" height="14" rx="6" fill="#d98b5f" stroke="#3b2f36" stroke-width="1.5" />
+<path d="M192 290V262L198 252L204 262V290Z" fill="#5b86b0" stroke="#3b2f36" stroke-width="1.3" />
+<text x="176" y="308" font-size="12" fill="#3b2f36" text-anchor="middle" font-weight="500">ミルデ（時計塔）</text>
+<text x="352" y="282" font-size="12" fill="#3b2f36" text-anchor="middle" font-weight="500">森</text>
+<rect x="436" y="176" width="24" height="16" rx="6" fill="#a69ab5" stroke="#3b2f36" stroke-width="1.5" />
+<text x="448" y="208" font-size="12" fill="#3b2f36" text-anchor="middle" font-weight="500">書庫</text>
+<rect x="432" y="250" width="34" height="20" rx="6" fill="#e9c25a" stroke="#3b2f36" stroke-width="1.5" />
+<text x="450" y="286" font-size="12" fill="#3b2f36" text-anchor="middle" font-weight="500">麦畑だけ</text>
+<text x="398" y="236" font-size="12" fill="#3b2f36" text-anchor="end" font-weight="500">落ちた橋</text>
+<circle cx="48" cy="440" r="8" fill="#d98b5f" stroke="#3b2f36" stroke-width="1.5"/>
+<text x="50" y="424" font-size="13" fill="#3b2f36" text-anchor="middle" font-weight="500">遠い港</text>
+<path d="M132 620Q154 590 210 592Q270 594 282 624Q270 656 206 656Q144 654 132 620Z" fill="#ffffff" stroke="#b9c4ca" stroke-width="1.2" stroke-dasharray="2 5"/>
+<text x="208" y="630" font-size="14" fill="#8a8f95" text-anchor="middle" font-weight="700">白い空白</text>
+<path d="M312 640L318 612L322 640L330 606L335 640L344 618L348 640L356 610L361 640L368 626V650H312Z" fill="#6f93ab" stroke="none" stroke-width="0" opacity=".75"/>
+<text x="342" y="670" font-size="12" fill="#365a70" text-anchor="middle" font-weight="500">影だけが、となりの海に</text>
+<text x="262" y="436" font-size="17" fill="#8a5a1c" text-anchor="middle" font-weight="700">うたう砂丘</text>
+<path d="M306 280Q340 330 330 372Q318 408 252 402Q206 400 178 448Q150 486 62 446" fill="none" stroke="#9a6a42" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="30" y="500" font-size="12" fill="#9a6a42" text-anchor="start" font-weight="500">隊商の道（なぜか曲がる）</text>
+<circle cx="330" cy="372" r="6" fill="#fff" stroke="#3b2f36" stroke-width="1.5"/>
+<circle cx="250" cy="402" r="6" fill="#fff" stroke="#3b2f36" stroke-width="1.5"/>
+<circle cx="346" cy="462" r="6" fill="#fff" stroke="#3b2f36" stroke-width="1.5"/>
+<text x="342" y="376" font-size="12" fill="#3b2f36" text-anchor="start" font-weight="500">川のおわり</text>
+<text x="250" y="392" font-size="12" fill="#3b2f36" text-anchor="middle" font-weight="500">宿</text>
+<text x="346" y="482" font-size="12" fill="#3b2f36" text-anchor="middle" font-weight="500">砂の下の船</text>
+<circle cx="300" cy="456" r="6" fill="#fff" stroke="#3b2f36" stroke-width="1.5"/>
+<text x="290" y="460" font-size="12" fill="#3b2f36" text-anchor="end" font-weight="500">歌の岩</text>
+<path d="M340 66Q346 50 366 56Q384 44 400 58Q418 58 414 72Q380 82 346 76Q334 74 340 66Z" fill="#fff" stroke="#8d96a3" stroke-width="1.6" />
+<text x="378" y="72" font-size="12" fill="#3b2f36" text-anchor="middle" font-weight="700">空の議場</text>
+<path d="M536 600V566L530 578M536 566L542 578" fill="none" stroke="#3b2f36" stroke-width="2" />
+<text x="536" y="618" font-size="11" fill="#3b2f36" text-anchor="middle" font-weight="500">北が上</text>
+</g><text x="590" y="748" font-size="13" fill="#6b5d57" text-anchor="middle" font-weight="500">設計用の略図。ゲームの絵ではない。大きさと距離は、位置関係を示すためのもの。</text>
+</svg>
