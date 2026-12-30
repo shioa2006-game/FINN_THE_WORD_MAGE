@@ -10,6 +10,15 @@ assert.deepEqual(base.changed,[],'先に --diff で資料を確認してくだ�
 const {rows,steps}=base.doc;
 const inGroup=k=>rows.filter(r=>r.group===k);
 const dialogue=k=>inGroup(k).filter(r=>r.kind==='台詞'||r.kind==='地の文');
+// v1 の地の文とフィンの内心には出ても、見送りのヨルンにはまだ呼べない。
+assert(dialogue('v1').some(r=>r.kind==='地の文'&&r.text.includes('「スプーン」が なくなった')));
+assert(![...dialogue('v1'),...dialogue('v2')].some(r=>r.who==='yorn'&&r.text.includes('スプーン')));
+assert.deepEqual(dialogue('v2').filter(r=>r.tag==='outro').slice(-2).map(r=>[r.who,r.mood,r.text]),[
+  ['yorn','smile','では、ほれ……スープを すくう、あれから 頼む。'],
+  ['fin','happy','……うん！']
+]);
+assert(inGroup('e1').some(r=>r.tag==='letter'&&r.text.includes('「スプーン」って いいました。')));
+assert(dialogue('talk').some(r=>r.who==='yorn'&&r.text.includes('スプーンじゃ。')));
 assert.equal(new Set(rows.map(r=>r.id)).size,rows.length);
 const scenes=fs.readFileSync(path.join(dir,'SCENES.md'),'utf8');
 assert.deepEqual([...scenes.matchAll(/<a id="([a-z0-9]+)"><\/a>/g)].map(m=>m[1]),steps.map(s=>s.id));

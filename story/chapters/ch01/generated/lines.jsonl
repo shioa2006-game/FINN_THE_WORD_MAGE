@@ -1,4 +1,4 @@
-{"chapter":"ch01","next":2416}
+{"chapter":"ch01","next":2417}
 {"id":"ch01-00001","part":"SCRIPT","group":"v1","tag":"goal","kind":"操作","who":"","mood":"","alias":"","text":"空に うかんでいるものを しらべる（さわる）","when":"","file":"story","line":30}
 {"id":"ch01-00002","part":"SCRIPT","group":"v1","tag":"hints","kind":"操作","who":"","mood":"","alias":"","text":"空に うかんでいるものが、三つある。わたげ、凧、シャボン玉。","when":"","file":"story","line":31}
 {"id":"ch01-00003","part":"SCRIPT","group":"v1","tag":"hints","kind":"操作","who":"","mood":"","alias":"","text":"ひとつずつ さわると、札が ひらく。三つとも、おなじ字が 書いてあるようだ。","when":"","file":"story","line":31}
@@ -96,9 +96,10 @@
 {"id":"ch01-00078","part":"SCRIPT","group":"v2","tag":"outro","kind":"台詞","who":"fin","mood":"sad","alias":"","text":"じいちゃん。でも、ぼくが いないあいだに、また なくしたら……","when":"","file":"story","line":103}
 {"id":"ch01-00079","part":"SCRIPT","group":"v2","tag":"outro","kind":"台詞","who":"yorn","mood":"happy","alias":"","text":"なくすじゃろうな。ほっほ。じゃから、行くんじゃろ？","when":"","file":"story","line":104}
 {"id":"ch01-00080","part":"SCRIPT","group":"v2","tag":"outro","kind":"台詞","who":"fin","mood":"brave","alias":"","text":"……うん。なくした言葉、ひろってくる。ひとつずつ、ぜんぶ。","when":"","file":"story","line":105}
-{"id":"ch01-00081","part":"SCRIPT","group":"v2","tag":"outro","kind":"台詞","who":"yorn","mood":"smile","alias":"","text":"では、スプーンから 頼む。","when":"","file":"story","line":106}
-{"id":"ch01-00082","part":"SCRIPT","group":"v2","tag":"outro","kind":"演出","who":"","mood":"","alias":"","text":"U.fade(1, 900)","when":"","file":"story","line":107}
-{"id":"ch01-00083","part":"SCRIPT","group":"v2","tag":"outro","kind":"演出","who":"","mood":"","alias":"","text":"HV.gain(4, 1)","when":"","file":"story","line":107}
+{"id":"ch01-00081","part":"SCRIPT","group":"v2","tag":"outro","kind":"台詞","who":"yorn","mood":"smile","alias":"","text":"では、ほれ……スープを すくう、あれから 頼む。","when":"","file":"story","line":106}
+{"id":"ch01-02416","part":"SCRIPT","group":"v2","tag":"outro","kind":"台詞","who":"fin","mood":"happy","alias":"","text":"……うん！","when":"","file":"story","line":107}
+{"id":"ch01-00082","part":"SCRIPT","group":"v2","tag":"outro","kind":"演出","who":"","mood":"","alias":"","text":"U.fade(1, 900)","when":"","file":"story","line":108}
+{"id":"ch01-00083","part":"SCRIPT","group":"v2","tag":"outro","kind":"演出","who":"","mood":"","alias":"","text":"HV.gain(4, 1)","when":"","file":"story","line":108}
 {"id":"ch01-00084","part":"SCRIPT","group":"a1","tag":"before","kind":"演出","who":"","mood":"","alias":"","text":"go('court', { quick: 1, noTitle: 1 })","when":"","file":"story","line":113}
 {"id":"ch01-00085","part":"SCRIPT","group":"a1","tag":"goal","kind":"操作","who":"","mood":"","alias":"","text":"ロッタのトランクを なんとかする","when":"","file":"story","line":111}
 {"id":"ch01-00086","part":"SCRIPT","group":"a1","tag":"hints","kind":"操作","who":"","mood":"","alias":"","text":"重くて うごかない。……重くなければ？","when":"","file":"story","line":112}
