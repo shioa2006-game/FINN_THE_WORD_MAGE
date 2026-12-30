@@ -1,7 +1,7 @@
 # 画面の予告の数字と、じっさいに うける痛みが 同じかを 本編の画面で たしかめる（Phase 4.5-C）
 #   python -B tools/forecast.py [場面…] [--root 本編のフォルダー] [--shot 画像の置き場]
 # 舞台に かかれた「こうげき 41 → フィン」「ぜんいんに 39」を 描画の文字から ひろい、相手が動く直前の数字で 痛みを 計算しなおして くらべる。
-# 盤のボタンから 通常の速さで となえる。まもり・身がまえ・石などの へりかたも ふくむ。保存は しない。
+# 盤の札から 通常の速さで となえる。まもり・身がまえ・石などの へりかたも ふくむ。保存は しない。
 import sys, os, argparse
 from playwright.sync_api import sync_playwright
 A = argparse.ArgumentParser(); A.add_argument('scene', nargs='*'); A.add_argument('--root', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); A.add_argument('--shot'); A = A.parse_args()
@@ -29,13 +29,13 @@ with sync_playwright() as pw:
         for i, a in enumerate(acts, 1):
             if p.evaluate(END): break
             if A.shot: p.screenshot(path=f'{A.shot}/{name}_{i}.jpg', type='jpeg', quality=88)
+            turn = p.evaluate('()=>HV.bt.turn')  # 重いときに 先へ進まないよう、狙い・言葉・巡の進みを ひとつずつ たしかめる
             if a == 'breath': p.click('[data-s=breath]')
             else:
-                q = p.evaluate("()=>{const e=HV.battle.foes(HV.bt)[0],g=HV.stage.body(e),q=HV.stage.screen(g.cx,g.cy);return [q.x,q.y]}"); p.mouse.click(*q); p.wait_for_timeout(80)
-                if not p.evaluate("()=>HV.sp.who&&HV.sp.who.id===HV.battle.foes(HV.bt)[0].id"): p.evaluate("()=>HV.onStage(HV.battle.foes(HV.bt)[0])")  # 重いときは となりの物を おすことがある
+                p.evaluate("()=>{const f=HV.battle.foes(HV.bt)[0];if(!HV.sp.who||HV.sp.who.id!==f.id)HV.onStage(f)}"); p.wait_for_function("()=>HV.sp.who&&HV.sp.who.id===HV.battle.foes(HV.bt)[0].id")
                 for w in a: p.click(f'.tile[data-w={w}]')
-                p.click('.cast')
-            p.wait_for_timeout(200); p.wait_for_function(f"()=>({READY})()||({END})()")
+                p.wait_for_function("a=>HV.sp.fx.join()===a", arg=','.join(a)); p.click('.cast')
+            p.wait_for_function(f"t=>({END})()||(({READY})()&&HV.bt.turn>t)", arg=turn)
         R = p.evaluate('()=>ROWS'); n += len(R); o = sum(1 for r in R if r['size'] or r['zzz'] or r['cold']); odd += o; w = [r for r in R if r['want'] != r['dmg']] + ([] if o else ['状態の かわった一撃が ない']); bad += len(w) + len(errs)
         print('✗' if w or errs else '✓', name, f'{len(R)}撃', ' '.join(f"{r['turn']}巡{'+' if r['size'] > 0 else ''}{r['size'] or ''} 予告{r['told']}→{r['dmg']}" + ('' if r['want'] == r['dmg'] else f"（予告どおりなら {r['want']}）") for r in R), errs or ''); p.close()
     b.close()
