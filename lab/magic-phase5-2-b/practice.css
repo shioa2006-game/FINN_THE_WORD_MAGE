@@ -1,0 +1,56 @@
+/* 教室と呪文パネルの寸法・回転は academy.css のまま。 */
+#lesson{display:flex;gap:var(--gap);font-size:var(--size);pointer-events:auto;flex-wrap:wrap;justify-content:center}
+#lesson .tool{white-space:nowrap;padding-inline:.78em}
+#lesson :is(#show,#next),#stop{background:var(--bright);box-shadow:var(--gild);color:#40213a;font-weight:900}
+#lesson.done #show{background:var(--lapis);box-shadow:var(--rim);color:#fff5df}
+#lesson #more{background:var(--oath)}
+#where{flex-shrink:0}
+#hud #tools,#lesson{flex-shrink:0}
+#lesson{flex-wrap:nowrap}
+#where span{display:block}
+#hud:has(.done) #where span{color:#92ffe6}
+.showing :is(#tools,#lesson,#where){visibility:hidden}
+#demo{position:absolute;top:calc(14 * var(--u));z-index:70;left:50%;transform:translateX(-50%);display:flex;align-items:center;
+  gap:.85em;width:max-content;max-width:94%;font-size:max(15px,calc(17 * var(--u)));color:#fffbea;background:var(--lapis);
+  border-radius:.85em;box-shadow:var(--rim),0 5px 8px #110f2566;padding:.36em .5em .45em 1em;font-weight:700}
+#demo>div:before{content:"モルテン先生　";color:#ffda97}
+#stop{padding:.55em .85em;white-space:nowrap;border-radius:.65em;min-height:43px}
+#demo.end #stop{background:#9ef4d7}
+#demo.end #pause{display:none}
+#pause{white-space:nowrap;font-size:.88em}
+#pointer{z-index:71;position:absolute;pointer-events:none;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;
+  box-shadow:0 0 0 3px #49202b,0 0 0 8px #ffdd63,0 0 0 10px #522238,0 0 20px 12px #ffe264a0;animation:focusPoint 1s ease-in-out infinite}
+#pointer:after{content:"";position:absolute;left:78%;top:82%;width:26px;height:31px;clip-path:polygon(0 0,100% 55%,56% 60%,42% 100%);background:#fff5c8}
+@keyframes focusPoint{50%{transform:translate(-50%,-50%) scale(.82)}}
+@media(prefers-reduced-motion:reduce){#pointer{animation:none}}
+.box label .extra,.box .in .extra{color:#c2ffeb;border-color:#92d5bd;background:#1b525e;flex-shrink:0;font-weight:800}
+.box .in .extra{font-size:.87em;min-height:28px}
+.box:has([data-names]) label{gap:.1em;letter-spacing:0;white-space:nowrap}
+.box.to:has([data-condition]){flex:.86}
+.box.fx:has([data-select]){flex:1.06}
+.box .extra,.box:has([data-names]) .sw{padding-inline:.38em;letter-spacing:0}
+.signatures,.letters,.conditions,.units{display:grid;gap:.6em;grid-template-columns:repeat(2,minmax(0,1fr))}
+.units button{justify-content:flex-start;text-align:left}
+.confirm{display:flex;align-items:center;justify-content:center;gap:1em;margin-top:1em}
+.signatures canvas{width:7.5em;height:7.7em;display:block;margin-inline:auto}
+.sheet .signatures .btn{display:flex;flex-direction:column;gap:.25em;align-items:center;justify-content:center}
+.sheet:has(.letters) h2 small{display:block;margin:.5em 0}
+.sheet .letters .btn{min-height:56px}
+.conditions{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sheet .conditions .btn,.sheet .letters .btn{display:flex;align-items:center;justify-content:center;gap:.3em;padding:.5em .17em;flex-wrap:wrap}
+.conditions small{width:100%;font-size:.8em}
+.conditions .btn[aria-pressed=true]{background:var(--bright);color:#432632}
+.sheet .rune{width:1.65em;height:1.65em}
+.sheet .result{text-align:center;font-weight:800;color:#226a69}
+#app:not(.small) .tiles:has(.tile:nth-child(16)) small:not(.lg){letter-spacing:-.05em}
+#app:not(.small) .tiles:has(.tile:nth-child(16)) small.lg{letter-spacing:-.12em}
+@media(max-width:1200px) and (orientation:landscape),(max-height:1200px) and (orientation:portrait){
+  #lesson .tool{padding-inline:.43em}
+  #tools .tool{padding-inline:.52em}
+  #app:not(.small) .tiles:has(.tile:nth-child(16)) small.lg{letter-spacing:-.17em}
+  #app:not(.small) .tiles:has(.tile:nth-child(16)) [data-w=ami] small.lg{transform:scaleX(.89)}
+  #where b{letter-spacing:0;padding-right:5em}
+  #hud{gap:4px}
+}
+.small #lesson .tool{font-size:10px;padding-inline:.38em}
+.small .signatures canvas{width:4.5em;height:4.6em}

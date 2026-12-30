@@ -1,0 +1,30 @@
+/* js/core.js の計算・待ち時間・メモリ上の初期値だけを使う。保存面には接続しない。 */
+(function () {
+  'use strict';
+  const HV = window.HV = window.HV || {};
+  HV.clamp = (v, a, b) => Math.max(a, Math.min(b, v)); HV.lerp = (a, b, k) => a + (b - a) * k;
+  HV.ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; HV.out = k => 1 - Math.pow(1 - k, 3); HV.back = k => { const c = 1.7; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+  HV.hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  HV.$ = (s, r) => (r || document).querySelector(s);
+  HV.el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
+  HV.opts = { bgm: 0, se: .8, fast: 0, calm: 0 };
+  HV.speed = 1; // 検証用。大きくすると演出が短くなる
+  HV.wait = ms => new Promise(r => setTimeout(r, ms / HV.speed * (HV.opts.fast ? .45 : 1)));
+  // 物語や演出のあいだ、操作を止める鍵（重ねがけできる）
+  HV.lock = 0; HV.busy = () => HV.lock > 0;
+  HV.hold = async f => { HV.lock++; HV.ui && HV.ui.refresh && HV.ui.refresh(); try { return await f(); } finally { HV.lock--; HV.ui && HV.ui.refresh && HV.ui.refresh(); } };
+  HV.newState = () => ({ v: 1, ch: 1, phase: 'village', step: 'v1', place: 'village', exp: 0, coin: 10, words: [], sight: {}, sel: 0, f: {}, ents: {}, eq: { staff: 'mebae', robe: 'seifuku', charm: 'none' }, bag: ['mebae', 'seifuku'], items: { pan: 1, drop: 1, kona: 0 }, rec: {}, beasts: {}, white: {}, shade: {}, hist: [], notes: {}, casts: 0, wins: 0, calms: 0, roam: {}, side: {}, time: 0 });
+  HV.S = HV.newState();
+  HV.noSave = true;
+  HV.save = () => 'disabled';
+  HV.chars = {}; // stage.js の共通分岐用。人物の描画は cast.js だけ。
+  HV.access = { select: () => true, group: () => true, readable: () => false };
+  HV.sides = { acts: () => [], after() {} };
+  // 前の冒険で予約した知らせを、新しい舞台へ持ちこまない。
+  HV.later = (fn, ms) => {
+    const owner = HV.S;
+    return setTimeout(() => { if (HV.S === owner && HV.world.place) fn(); }, ms);
+  };
+  HV.F = k => !!HV.S.f[k]; HV.setF = (k, v) => { HV.S.f[k] = v === undefined ? 1 : v; };
+  HV.knows = w => HV.S.words.includes(w);
+})();
