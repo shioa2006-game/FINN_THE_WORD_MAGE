@@ -1,6 +1,7 @@
 """第一章の保存互換性と、再開後の環境オブジェクトを確認する。
 
-引数は旧版、前版、今回の順に、play.py が生成した beyond9_ck ディレクトリ。
+引数なしは tools/fixtures/saves の旧3版の固定資料。
+17件を調べる場合は v0.1.0、v0.2.0、v0.2.1 の順に beyond9_ck ディレクトリを指定。
 専用の新規ブラウザコンテキストで本編の localStorage だけを使う。
 """
 import argparse
@@ -11,6 +12,8 @@ from playwright.sync_api import sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
+FIXTURES = ROOT / 'tools/fixtures/saves'
+SAMPLES = {'v010':'v2', 'v020':'i3', 'v021':'free'}
 OPTIONS = dict(bgm=0, se=.2, calm=1, fast=1)
 FIELDS = ('v step phase place words eq bag items coin exp side white shade wins '
           'calms casts rec beasts f hist sight').split()
@@ -91,6 +94,8 @@ def check(browser, version, folder, stage):
             saved, options, result = page.evaluate('()=>{const r=HV.save();return [HV.load(),HV.opts,r]}')
             assert result=='ok' and saved['ch']==1, (version,stage,i,result)
             assert page.evaluate("localStorage.getItem(HV.SAVE_KEY)")==raw, (version,stage,'旧鍵の変更')
+            tiles = page.locator('#panel .tile:visible').evaluate_all('els=>els.map(e=>e.dataset.w)')
+            assert sorted(tiles)==sorted(source['words']), (version,stage,i,'習得した札',tiles)
             for playing in [False,True]:
                 snapshot = page.evaluate('p=>HV.records.parse(HV.records.file(p)).rows',playing)
                 copy = json.loads(snapshot['now'])
@@ -108,12 +113,16 @@ def check(browser, version, folder, stage):
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    for v in ('v010','v020','v021'):
-        parser.add_argument(v,type=Path)
+    parser.add_argument('folders',type=Path,nargs='*',metavar='beyond9_ck')
     args = parser.parse_args()
+    if args.folders and len(args.folders)!=len(SAMPLES):
+        parser.error('引数なし、または v0.1.0、v0.2.0、v0.2.1 の3フォルダを指定してください。')
+    checks = [(v,FIXTURES/v,stage) for v,stage in SAMPLES.items()]
+    if args.folders:
+        checks = [(v,d,stage) for v,d in zip(SAMPLES,args.folders)
+                  for stage in ['v2','k2','l2','i3','end'] + ([] if v=='v010' else ['free'])]
     with sync_playwright() as pw, pw.chromium.launch(channel='msedge') as browser:
         print('Edge', browser.version)
-        for version, folder in vars(args).items():
-            for stage in ['v2','k2','l2','i3','end'] + ([] if version=='v010' else ['free']):
-                check(browser,version,folder,stage)
-        print('保存互換 OK')
+        for case in checks:
+            check(browser,*case)
+        print('保存互換',len(checks),'件 OK')

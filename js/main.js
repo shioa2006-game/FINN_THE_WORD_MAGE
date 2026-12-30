@@ -60,11 +60,12 @@
     const recovery = r.face && r.kind === 'broken' && store.read('bak').state;
     const primary = recovery ? '<button type="button" class="btn gold" data-g="recover">前に ひらいた時から つづける</button>' :
       sv ? '<button type="button" class="btn gold" data-g="cont">つづきから</button>' : '';
-    const fresh = r.kind === 'future' || r.invalid ? '<button type="button" class="btn" data-g="reload">読みこみなおす</button>' :
+    const fresh = r.invalid ? '<button type="button" class="btn gold" data-g="choose">記録を たしかめる</button>' :
+      r.kind === 'future' ? '<button type="button" class="btn" data-g="reload">読みこみなおす</button>' :
       r.pending ? '' : `<button type="button" class="btn ${primary ? '' : 'gold'}" data-g="new">はじめから</button>`;
     $('#fade').classList.remove('on');
     const note = r.pending ? '記録を うつせません。いまは 記録を のこせません。' : sv ? `Lv${H.gear.lvOf(sv.exp)}　おぼえた言葉 ${sv.words.length}　${H.scenes[sv.place]?.name || ''}` :
-      messages[r.kind] || '音が 出ます。イヤホンも おすすめ。';
+      r.invalid ? 'どの記録を ひらくか、たしかめてください。' : messages[r.kind] || '音が 出ます。イヤホンも おすすめ。';
     ttl = H.el('div', 'ttl', `<div class="binding">${H.coverLogo}<nav>${primary}${fresh}<button type="button" class="btn" data-g="opt">設定</button></nav></div><div class="m">${note}</div><small class="version">BEYOND 09　v0.4.0</small>`);
     app.appendChild(ttl);
     ttl.onclick = e => {
@@ -75,6 +76,7 @@
       if (b.dataset.g === 'reload') return location.reload();
       const now = store.read();
       if (!store.same(now, r)) return H.title();
+      if (b.dataset.g === 'choose') return H.records.choose(now);
       if (b.dataset.g === 'recover') {
         if (!store.recover(now)) return U.modal('<p>記録を もどせませんでした。</p>');
         const saved = store.read();

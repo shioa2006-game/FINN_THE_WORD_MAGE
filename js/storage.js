@@ -10,6 +10,7 @@
   const put = (k, v) => v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v);
   const dict = x => !!x && typeof x === 'object' && !Array.isArray(x);
   const number = n => Number.isFinite(n) && n >= 0;
+  const known = (table,k) => typeof k === 'string' && Object.hasOwn(table,k);
   function decode(raw) {
     if (raw === null) return { kind: 'empty', raw };
     const bad = { kind: 'broken', raw };
@@ -19,26 +20,33 @@
     const ch = s.ch === undefined ? 1 : s.ch;
     const chapter = H.chapters?.get(ch);
     if (s.v !== 1 || (!chapter && ch !== 1))
-      return s.v > 1 || ch > 1 ? { kind: 'future', raw } : bad;
+      return (number(s.v) && s.v > 1) || (number(ch) && ch > 1) ? { kind: 'future', raw } : bad;
     const step = (chapter?.steps || H.story.steps).find(q => q.id === s.step);
     if (!step || !number(s.exp) || !number(s.coin) ||
         !Array.isArray(s.words) || !Array.isArray(s.bag) || !dict(s.f) || !dict(s.ents) ||
         (s.phase !== undefined && (s.phase !== step.ph || !(chapter?.PH || H.PH).includes(s.phase))) ||
-        (s.place !== undefined && !Object.hasOwn(chapter?.places || H.places, s.place))) return bad;
+        (s.place !== undefined && !known(chapter?.places || H.places, s.place))) return bad;
     if (Object.hasOwn(s,'__proto__')) return bad;
     const state = Object.assign(H.newState(), {phase: step.ph}, s);
     // 古い記録の省略項目は補う。利用時に読めない表で、正常だった bak を更新しない。
-    const hasWord = k => Object.hasOwn(H.WORDS,k);
+    const hasWord = k => known(H.WORDS,k);
     if (!['items','eq','sight','white','shade','beasts','rec','notes','roam','side'].every(k=>dict(state[k])) ||
         !['seen','talk','hint','heard'].every(k=>s[k] === undefined || dict(s[k])) ||
-        !state.words.every(hasWord) || !state.bag.every(k=>Object.hasOwn(H.gear.EQ,k)) ||
-        !['staff','robe','charm'].every(k=>H.gear.EQ[state.eq[k]]?.slot === k) ||
+        !state.words.every(hasWord) || !state.bag.every(k=>known(H.gear.EQ,k)) ||
+        !['staff','robe','charm'].every(k=>known(H.gear.EQ,state.eq[k]) && H.gear.EQ[state.eq[k]].slot === k) ||
         !Array.isArray(state.hist) || !state.hist.every(h=>Array.isArray(h?.fx) && h.fx.every(hasWord) &&
           (!h.sel || (Array.isArray(h.sel) && h.sel.every(hasWord)))) ||
-        !Object.values(state.white).every(hasWord) || !Object.keys(state.shade).every(k=>Object.hasOwn(H.things,k)) ||
-        !Object.values(state.sight).every(a=>Array.isArray(a) && a.every(k=>Object.hasOwn(H.things,k) || Object.hasOwn(H.beasts,k))) ||
+        !Object.values(state.white).every(hasWord) ||
+        !Object.values(state.sight).every(a=>Array.isArray(a) && a.every(k=>typeof k === 'string' && k.length)) ||
         !Object.values(state.ents).every(g=>dict(g) && Object.values(g).every(q=>dict(q) &&
           (q.s === undefined || dict(q.s)) && (q.lost === undefined || Array.isArray(q.lost))))) return bad;
+    // 目撃と影の旧名だけを手もとから外す。原文は照合・復旧用にそのまま返す。
+    // 語・装備・場所・進行IDの改名は、上の検査より前に個別に読み替える。
+    for (const [w, ids] of Object.entries(state.sight)) {
+      if (w === '__proto__') return bad;
+      state.sight[w] = ids.filter(k => Object.hasOwn(H.things,k) || Object.hasOwn(H.beasts,k));
+    }
+    for (const k of Object.keys(state.shade)) if (!Object.hasOwn(H.things,k)) delete state.shade[k];
     return { kind: 'ok', state, raw };
   }
   function snapshot(face) {
@@ -72,25 +80,42 @@
   function read(slot = 'now') {
     try {
       const face = get(SET);
-      if (face !== null && !['a','b'].includes(face)) return { kind: 'broken', invalid: true };
-      const raw = face ? get(key(face, slot)) : slot === 'now' ? get(H.SAVE_KEY) : null;
-      const r = decode(raw);
-      if (!face && slot === 'now') {
-        // 面指定だけが失われた時は再移行で上書きしない。中断した取込と同じ一件だけ再試行可能。
-        const a = snapshot('a'), b = snapshot('b');
-        const partial = r.state && Object.keys(a).length === 1 &&
-          a.now === JSON.stringify({...JSON.parse(raw),ch:1});
-        if (Object.keys(b).length || (Object.keys(a).length && !partial))
-          return { kind: 'broken', invalid: true };
+      if (face !== 'a' && face !== 'b') {
+        // 指定がない間は、復旧操作の直前まで両面・旧記録を照合する。
+        const faces = { a:snapshot('a'), b:snapshot('b') }, legacy = get(H.SAVE_KEY);
+        if (face !== null || Object.keys(faces.a).length || Object.keys(faces.b).length)
+          return { kind:'broken', invalid:true, marker:face, faces, legacy };
+        return { ...decode(slot === 'now' ? legacy : null), face, slot };
       }
-      if (face && slot === 'now' && raw === null) r.kind = 'broken';
+      const r = decode(get(key(face,slot)));
+      if (slot === 'now' && r.kind === 'empty') r.kind = 'broken';
       return { ...r, face, slot };
     } catch { return { kind: 'blocked' }; }
   }
   store.read = read;
-  store.same = (a, b) => a.face === b.face && a.slot === b.slot && a.raw === b.raw && a.kind === b.kind;
+  store.same = (a, b) => a.invalid || b.invalid ? JSON.stringify(a) === JSON.stringify(b) :
+    a.face === b.face && a.slot === b.slot && a.raw === b.raw && a.kind === b.kind;
+  // 記録本文は書かない。両面とも空の場合だけ、確認後に壊れた指定を外せる。
+  store.relink = (r, face) => {
+    if (H.noSave || !r.invalid || !store.same(r, read())) return false;
+    if (face === null) {
+      if (Object.values(r.faces).some(rows => Object.keys(rows).length)) return false;
+    } else {
+      if (face !== 'a' && face !== 'b') return false;
+      const rows = r.faces[face], now = decode(rows.now ?? null);
+      if (now.kind === 'future' || !(now.state || decode(rows.bak ?? null).state)) return false;
+    }
+    return write([[SET,face]]);
+  };
   store.title = () => {
     const r = read();
+    if (r.invalid) {
+      // 別面に控えや過去章だけ残っている時も、どちらかを勝手に選ばない。
+      for (const face of ['a','b']) {
+        if (!Object.keys(r.faces[other(face)]).length && decode(r.faces[face].now ?? null).state &&
+            store.relink(r,face)) return read();
+      }
+    }
     if (r.kind === 'ok' && !r.face && !H.noSave) {
       const raw = JSON.stringify({...JSON.parse(r.raw), ch:1});
       if (write([[key('a','now'), raw], [SET,'a']])) return read();
@@ -99,7 +124,8 @@
     return r;
   };
   store.continue = r => {
-    if (r.face && r.kind === 'ok' && store.same(r, read()))
+    const bak = read('bak');
+    if (r.face && r.kind === 'ok' && bak.face === r.face && bak.kind !== 'future' && store.same(r, read()))
       write([[key(r.face,'bak'), r.raw]]);
   };
   store.recover = r => {
@@ -109,12 +135,13 @@
   };
 
   // 「前の冒険」を消す確認中に、別タブでどちらの面が変わっても中止する。
-  store.plan = (r, restart = false) => {
-    if (r.invalid || r.kind === 'blocked' || r.kind === 'future' || (!r.face && r.state)) return null;
+  store.plan = (r, restart = false, chosen) => {
+    if (r.invalid && (restart || !['a','b'].includes(chosen))) return null;
+    if (r.kind === 'blocked' || r.kind === 'future' || (!r.face && r.state)) return null;
     const village = restart && r.state?.ch === 1 && r.state.phase === 'village';
-    const target = !r.face ? 'a' : village ? r.face : other(r.face);
+    const target = r.invalid ? chosen : !r.face ? 'a' : village ? r.face : other(r.face);
     try {
-      const before = snapshot(target);
+      const before = r.invalid ? r.faces[target] : snapshot(target);
       if (Object.entries(before).some(([k,v])=>k !== 'col' && decode(v).kind === 'future')) return null;
       return { r, target, before, village, previous: !village && Object.keys(before).length ? decode(before.now ?? null) : null };
     } catch { return null; }

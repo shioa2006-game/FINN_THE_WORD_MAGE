@@ -19,7 +19,8 @@
   function verify(raw) {
     if (typeof raw !== 'string') return false;
     const {state:s} = S.decode(raw);
-    if (!s || !safe(s)) return false;
+    // 未登録の目撃先や影を除く前の原文にも、危険な名前・文字を許さない。
+    if (!s || !safe(JSON.parse(raw))) return false;
     const allowed = new Set([...Object.keys(H.newState()),'seen','talk','heard','hint','pets','reads']);
     const word = known(H.WORDS), place = known(H.chapters?.get(s.ch)?.places || H.places), gear = known(H.gear.EQ);
     if (!keys(s,k=>allowed.has(k)) || !list(s.words,word) || !list(s.bag,gear) ||
@@ -60,7 +61,8 @@
     } catch { return null; }
   };
   R.file = playing => {
-    const date = new Date().toISOString().slice(0,10);
+    const now = new Date();
+    const date = [now.getFullYear(), now.getMonth()+1, now.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
     const text = JSON.stringify({game,version:1,date,rows:S.exportRows(playing)});
     if (!R.parse(text)) throw Error('控えの照合失敗');
     return text;
@@ -75,6 +77,41 @@
     queueMicrotask(()=>cancel.focus({preventScroll:true}));
     o.querySelector('[data-y]').onclick = e => { e.stopPropagation(); o.close(); yes(); };
   }
+  // 指定が不明な時だけ、再開する記録と、ファイルで置き換える記録を明示する。
+  function choose(r, file) {
+    const choices = [];
+    for (const face of ['a','b']) {
+      const rows = r.faces[face], now = S.decode(rows.now ?? null);
+      const s = now.state || S.decode(rows.bak ?? null).state;
+      if (file ? !S.plan(r,false,face) : now.kind === 'future' || !s) continue;
+      const what = !Object.keys(rows).length ? '空き' : !s ? '読めない記録' :
+        label(s)+'　'+H.scenes[s.place].name+'　'+s.coin+'コイン'+(now.state ? '' : '（前に ひらいた時）');
+      choices.push({ face, name:'記録 '+face.toUpperCase()+'　'+what });
+    }
+    const link = face => S.relink(r,face) ? H.title() : failed();
+    if (!file && !Object.keys(r.faces.a).length && !Object.keys(r.faces.b).length)
+      return confirm('記録','保存先の しるしだけを はずします。もとの記録は、そのままです。','はずす',()=>link(null));
+    if (!choices.length) return message(file ? 'この版で 入れかえられる記録が ありません。' :
+      'ひらける記録が ありません。設定から ひかえを もどせます。');
+    const title = file ? 'ひかえを どこに もどす？' : 'どの記録を ひらく？';
+    const text = file ? '入れかえるところを えらんでください。' : 'えらぶだけでは 記録は 消えません。';
+    const o = H.ui.modal('<h2>'+title+'</h2><p>'+text+'</p><div class="opts"><button type="button" class="btn gold" data-x>やめる</button></div>');
+    const opts = o.querySelector('.opts');
+    for (const {face,name} of choices) {
+      const b = H.el('button','btn');
+      b.type = 'button'; b.dataset.target = face; b.textContent = name;
+      b.onclick = e => {
+        e.stopPropagation(); o.close();
+        if (!file) return link(face);
+        const warning = Object.keys(r.faces[face]).length ? 'つぎの記録が 消えます。' : 'ここに もどします。';
+        const detail = 'ひかえ　'+label(S.decode(file.rows.now).state)+'　'+file.date+'<br>'+warning+'<br>'+H.ui.esc(name);
+        confirm('ひかえから もどす',detail,'もどす',()=>S.replace(S.plan(r,false,face),file.rows) ? H.title() : failed());
+      };
+      opts.appendChild(b);
+    }
+    queueMicrotask(()=>opts.querySelector('[data-x]').focus({preventScroll:true}));
+  }
+  R.choose = r => choose(r);
   function replace(plan, rows, done) {
     const run = () => S.replace(plan, rows) ? done() : failed();
     if (!plan.previous) return run();
@@ -108,6 +145,7 @@
     let f;
     try { if (file.size <= limit) f = R.parse(await file.text()); } catch { /* 読めない場合も保存しない */ }
     if (!button.isConnected) return;
+    if (f && r.invalid) return choose(r,f);
     if (!f || !plan) return message('この ファイルからは もどせません。いまの冒険は、そのままです。');
     const text = 'ひかえ　'+label(S.decode(f.rows.now).state)+'　'+f.date+'<br>いまの冒険　'+(r.kind==='empty'?'なし':label(r.state));
     confirm('ひかえから もどす',text,'もどす',()=>replace(plan,f.rows,H.title));
