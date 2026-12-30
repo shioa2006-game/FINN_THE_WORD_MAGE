@@ -83,10 +83,33 @@
 - **等速での通しプレイ。** 通しは早送り、等速は代表の戦闘だけ。
 - 音の聞こえかた。
 
+## 7　Phase 4.5-C　敵の攻撃力の二重補正の修正
+
+2026-12-30。環境は同じ。原因、直しかた、修正前後の比較は [ATTACK_FIX.md](ATTACK_FIX.md)。上の1〜6は、修正前の v0.3.1（4850ce5）の記録として残す。
+
+| 確認 | 結果 |
+|---|---|
+| 補正が1回だけか | `node tools/attack_test.cjs` 2,029項目成功、失敗0。直す前の版では1,797項目が失敗 |
+| 画面の予告と実際の痛み | `python -B tools/forecast.py` カゲヒョウ2場面、カミナリジカ、大紙魚リブラ、ヒノコトカゲ、アクセルの21撃。ちがい0。直す前の版ではカゲヒョウで2撃、リブラで5撃が不一致 |
+| 戦闘の規則 | `battle_test.cjs` 25件、`rules_test.cjs` 404,409件、`script_check.cjs`、`calm_ways.cjs` 成功 |
+| 計算用と本編の処理 | `parity.cjs` 340戦、2,801巡。`carry.cjs` 72戦、418巡。ちがい0 |
+| 計算用と実際のブラウザの本編 | `browser_parity.py` 69戦、541手。ちがい0 |
+| 旧版の計算の再現 | v0.3.0 と V4 の238条件を計算し直し、4.5-A の記録と一致。計算用の道具の変更は旧版に影響しない |
+| 第一章の通し | 標準の道、別の解きかた、保存と再開にでたらめな操作をまぜた道の3通りで完走。ブラウザの誤り0 |
+| クリア後・敗北・再挑戦・逃走・記録の互換 | `free.py`、`lose.py`、`saves41.py`（v0.1.0、v0.3.0、v0.3.1 の記録）成功 |
+| 見た目と画面寸法 | `magic44.py`、`combo44.py ui`、`ui_check.py`、`viewport.py`（6サイズ）成功 |
+| ストーリー資料 | `story.cjs --diff` で台詞・条件・進行の差分0。点検表の照合値だけを更新 |
+
+途中で `lose.py` と `viewport.py` が一度失敗した。どちらも、先に作っておく途中記録がない一時フォルダで動かしたためで、正しい記録を渡すと成功した。
+
+画面の検査は6場面で、全14種ではない。全14種は `attack_test.cjs` が計算の側で確かめている。実機と、人間・Dots による手ごたえの評価は行っていない。
+
 ## 再現
 
 ```powershell
 node tools/battle_test.cjs
+node tools/attack_test.cjs
+python -B tools/forecast.py
 node tools/rules_test.cjs
 node lab/battle-balance-phase4-5/tools/parity.cjs 20 main
 node lab/battle-balance-phase4-5/tools/carry.cjs main

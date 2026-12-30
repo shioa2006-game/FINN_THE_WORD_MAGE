@@ -11,6 +11,7 @@ Phase 4.5-A で比べた5案のうち、採用された V4「総合調整型」�
 | V4 から変えた点と、その理由・検証 | [CHANGES_FROM_V4.md](CHANGES_FROM_V4.md) |
 | 何を、どう確かめたか。確かめていないこと | [VERIFICATION.md](VERIFICATION.md) |
 | 残課題と、人間・Dots に見てほしいこと | [REMAINING_ISSUES.md](REMAINING_ISSUES.md) |
+| **Phase 4.5-C**　敵の攻撃力の二重補正を直した記録と、前後の比較 | [ATTACK_FIX.md](ATTACK_FIX.md) |
 | V4 を選んだ理由、比べた案 | [研究室の RECOMMENDATION.md](../../lab/battle-balance-phase4-5/RECOMMENDATION.md) |
 
 ![氷を砕いて動く場面の、直す前と後](images/ice.webp)
@@ -48,7 +49,7 @@ Phase 4.5-A で比べた5案のうち、採用された V4「総合調整型」�
 
 次のものは、方針どおり残しました。
 
-- 探索中に先に魔法をかけてから戦うと有利になる（計算の例：カゲヒョウを先に小さくしておくと、まちがえながら攻める人の勝率が45%から98%になる）
+- 探索中に先に魔法をかけてから戦うと有利になる（計算の例：カゲヒョウを先に小さくしておくと、まちがえながら攻める人の勝率が45%から98%になる。4.5-C の修正後は42%から97%）
 - まわりの石や水たまりを使う強い手、続けてかける強い複合魔法
 - わけを解いて穏やかに終える道
 
@@ -102,4 +103,6 @@ Phase 4.5-A で比べた5案のうち、採用された V4「総合調整型」�
 | アクセル（再戦 4 以降） | 64% → 52% → 54% | 4.8 → 5.5 → 5.5 | 74% → 59% → 68% | 4.6 → 4.9 → 4.8 |
 | カゲヒョウ | 100% → 20% → 22% | 2.5 → 9.8 → 9.1 | 98% → 54% → 58% | 1.6 → 5 → 5 |
 
-作り直すときは `node lab/battle-balance-phase4-5/tools/release_table.cjs`。全戦闘の結果は [data/results/main.csv](../../lab/battle-balance-phase4-5/data/results/main.csv) にあります。
+この表は v0.3.1 をはじめて公開したとき（4850ce5）の記録です。そのあと Phase 4.5-C で敵の攻撃力の二重補正を直し、値が少し変わりました。**いまの本編の値は [ATTACK_FIX.md](ATTACK_FIX.md) を見てください。**
+
+`node lab/battle-balance-phase4-5/tools/release_table.cjs` は、いまの値で表を作ります。全戦闘の結果は [data/results/main.csv](../../lab/battle-balance-phase4-5/data/results/main.csv) にあります。

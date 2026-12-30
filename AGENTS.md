@@ -42,7 +42,7 @@ ONE PROMPT WORLDS Beyond9。Claude Opus 5.6 が制作した `game62` を原作�
 |---|---|
 | ローカル配信 | `python -m http.server 8000 --bind 127.0.0.1` で配信し、[本編](http://127.0.0.1:8000/) や `lab/<研究室名>/` を開く。コンソールと通信失敗も確認する。 |
 | 法則・台本 | `node tools/rules_test.cjs` と `node tools/script_check.cjs` |
-| 戦闘の規則 | `node tools/battle_test.cjs`。数字を変えたら `node lab/battle-balance-phase4-5/tools/parity.cjs 20 main` |
+| 戦闘の規則 | `node tools/battle_test.cjs` と `node tools/attack_test.cjs`（敵の攻撃力の補正は1回だけ）。予告の表示に触れたら `python -B tools/forecast.py`。数字を変えたら `node lab/battle-balance-phase4-5/tools/parity.cjs 20 main` |
 | 第一章・クリア後 | Python、Playwright、Edge で `python -B tools/play.py main`、続いて `python -B tools/free.py`。一時フォルダの `beyond9_ck` を共有するので、並行実行時は一時フォルダを分ける。保存に触れたら、途中・クリア後の再開と設定の復元も試す。 |
 | 絵・動作 | 変更前後を同じ時刻・画角・画面寸法で比較する。研究室別の手順は各 README を参照。描画方式の比較室では `lab/object-render-bench/` に移り `python -B tools/check.py image` で原本と WebP の対応を調べる（Playwright、Edge、Pillow 使用）。 |
 

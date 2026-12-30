@@ -1,0 +1,13 @@
+/* 攻撃力の二重補正を 直す前と あとを くらべる（Phase 4.5-C）： node tools/fix_table.cjs [くらべる版]
+ * 直す前は git の履歴（既定 9e1c5ff、v0.3.1 の はじめの公開）から、あとは data/results/main.json から 読む。
+ * 規則を また変えて main.json を 作り直したときは、直したあとの版も 指す： node tools/fix_table.cjs 9e1c5ff <版> */
+const { execFileSync } = require('child_process'), path = require('path'), S = require('../src/stages.cjs'), { level } = require('../src/level.cjs');
+const FILE = 'lab/battle-balance-phase4-5/data/results/main.json', [from = '9e1c5ff', to] = process.argv.slice(2), ROOT = path.join(__dirname, '../../..');
+const git = v => JSON.parse(execFileSync('git', ['show', `${v}:${FILE}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 })), read = T => Object.fromEntries(T.rows.map(r => { const o = Object.fromEntries(T.cols.map((c, i) => [c, r[i]])); return [[o.id, o.g, o.p].join(), o]; }));
+const A = read(git(from)), B = read(to ? git(to) : require('../data/results/main.json')), NOV = ['P4-attack', 'P4-curious', 'P4-careful'], pc = x => Math.round(x * 100), G = { min: '物語だけ', std: 'ふつうの寄り道', side: '寄り道を多め', trained: 'よく育てた', max: '最大' };
+const nov = (M, id, g) => NOV.reduce((a, p) => a + M[[id, g, p].join()].win, 0) / 3, two = f => `${f(A)} → ${f(B)}`, ids = ['dake', 'hino', 'shika', 'yoroi', 'libra', 'axel0', 'axel1', 'axel2', 'axel3', 'axel4', 'kage'];
+for (const g of ['std', 'min']) { console.log(`\n### ${g === 'std' ? 'ふつうの寄り道をしたとき' : '物語だけを進めたとき'}\n\n| 戦闘 | はじめて遊ぶ人の勝率 | 工夫して戦う人の勝率 | 同・巡数 | 同・いちばん減ったときのフィンの体力 | 推定難易度 |\n|---|---|---|---|---|---|`); ids.forEach(id => console.log(`| ${S.INFO[id].name} | ${two(M => pc(nov(M, id, g)) + '%')} | ${two(M => pc(M[[id, g, 'P5'].join()].win) + '%')} | ${two(M => M[[id, g, 'P5'].join()].turns)} | ${two(M => pc(M[[id, g, 'P5'].join()].minFin) + '%')} | ${two(M => level(p => M[[id, g, p].join()].minFin))} |`)); }
+const K = Object.keys(A), dif = K.filter(k => JSON.stringify(A[k]) !== JSON.stringify(B[k])), d = k => B[k].win - A[k].win, big = dif.filter(k => Math.abs(d(k)) >= .1).sort((p, q) => d(p) - d(q));
+console.log(`\n全${K.length}条件のうち、少しでも ちがうもの ${dif.length}、勝率が ちがうもの ${dif.filter(k => d(k)).length}（上がった ${dif.filter(k => d(k) > 0).length}・下がった ${dif.filter(k => d(k) < 0).length}）、10ポイント以上 ちがうもの ${big.length}\n`);
+big.forEach(k => { const a = A[k]; console.log(`- ${S.INFO[a.id].name}・${G[a.g]}・${a.p}：${pc(a.win)}% → ${pc(B[k].win)}%`); });
+const by = {}; dif.forEach(k => { by[A[k].p] = (by[A[k].p] || 0) + 1; }); console.log('\n方針ごとの ちがう条件の数', JSON.stringify(by)); const all = M => K.reduce((a, k) => a + M[k].win, 0) / K.length; console.log('全条件の平均勝率', two(M => (all(M) * 100).toFixed(2) + '%'));

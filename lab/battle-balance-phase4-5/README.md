@@ -40,7 +40,10 @@ node tools/parity.cjs 20 main
 node tools/build_data.cjs results:main
 node tools/release_table.cjs
 node tools/habit.cjs
+node tools/fix_table.cjs
 ```
+
+`fix_table.cjs` は、敵の攻撃力の二重補正を直す前（履歴の 9e1c5ff）と、いまの `main` を比べます（[Phase 4.5-C の記録](../../docs/phase4-5/ATTACK_FIX.md)）。
 
 本編の数字を一時的に変えて試すときは、`'{"main":1,"name":"試し","tune":{"firm":1}}'` のように書きます。`main` の結果は `data/results/main.json` に入っています。
 
