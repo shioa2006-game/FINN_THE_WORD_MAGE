@@ -72,6 +72,9 @@ def check(browser, version, folder, stage):
     raw = (folder / f'main_{stage}.json').read_text(encoding='utf8')
     source = json.loads(raw)
     assert source['v']==1
+    # 開封済みの保存に限り、舞台再構築で新たに補われる受取印を期待する。
+    if source['ents'].get('forest',{}).get('fbox',{}).get('open'):
+        source['f']['box_fbox']=1
     errors = []
     with browser.new_context(viewport=dict(width=1280,height=720)) as context:
         page = context.new_page()
@@ -85,7 +88,13 @@ def check(browser, version, folder, stage):
         }""", [raw, OPTIONS])
         for i in range(2):
             resume(page)
-            saved, options = page.evaluate('()=>{HV.save();return [HV.load(),HV.opts]}')
+            saved, options, result = page.evaluate('()=>{const r=HV.save();return [HV.load(),HV.opts,r]}')
+            assert result=='ok' and saved['ch']==1, (version,stage,i,result)
+            assert page.evaluate("localStorage.getItem(HV.SAVE_KEY)")==raw, (version,stage,'旧鍵の変更')
+            for playing in [False,True]:
+                snapshot = page.evaluate('p=>HV.records.parse(HV.records.file(p)).rows',playing)
+                copy = json.loads(snapshot['now'])
+                assert set(snapshot)=={'now'} and copy['ch']==1 and all(copy[k]==saved[k] for k in FIELDS), (version,stage,i,'ひかえ',playing)
             for field in FIELDS:
                 assert saved[field]==source[field], (version, stage, i, field, source[field], saved[field])
             for field, value in OPTIONS.items():
@@ -93,6 +102,7 @@ def check(browser, version, folder, stage):
         print(version, stage, saved['place'], len(saved['words']), '語 再保存・再開 OK', flush=True)
         if stage=='free':
             inspect_free(page)
+            assert page.evaluate("localStorage.getItem(HV.SAVE_KEY)")==raw
         assert not errors, errors
 
 

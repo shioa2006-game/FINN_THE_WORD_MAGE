@@ -1,4 +1,5 @@
 """単独配信、冒頭4行の暗転、再開、保存先を検証。原作のパス指定時は同一オリジンでの共存も確認。"""
+import re
 from argparse import ArgumentParser
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -49,6 +50,10 @@ def run(browser, folder, base):
         copyfile(src/'index.html',sub/'index.html')
         for k in ('css','js'):
             copytree(src/k,sub/k)
+        # 本編が直接参照する研究室のJSだけを同じ相対位置へ置く。
+        for f in re.findall(r'src="(lab/[^"?]+\.js)',(src/'index.html').read_text(encoding='utf8')):
+            (sub/f).parent.mkdir(parents=True,exist_ok=True)
+            copyfile(src/f,sub/f)
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(folder)))
     th=Thread(target=server.serve_forever,daemon=True)
     th.start()
@@ -75,7 +80,7 @@ def run(browser, folder, base):
                 pg.click('[data-f]')
             pg.click('#over [data-x]')
             episode(pg,'new')
-            progress=pg.evaluate('()=>JSON.parse(localStorage[HV.SAVE_KEY])')
+            progress=pg.evaluate('()=>HV.load()')
             assert progress['v']==1 and progress['step']=='v1' and progress['coin']==10
             pg.reload()
             assert pg.evaluate('()=>[+HV.opts.calm,+HV.opts.fast]')==[1,fast]

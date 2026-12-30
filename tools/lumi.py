@@ -15,7 +15,7 @@ def start(page, step, clues):
         state['sight']['lumi'] = clues
     else:
         state['sight'].pop('lumi', None)
-    # 前のプレイが終了時に自動保存するので、タイトルを開いてから検証用の記録を置く。
+    # 旧記録は一度だけ取りこむ。事例ごとに専用の新規コンテキストを使う。
     page.goto((ROOT / 'index.html').as_uri())
     page.evaluate('s => localStorage.setItem(HV.SAVE_KEY, JSON.stringify(s))', state)
     page.reload()
@@ -40,11 +40,14 @@ def check_book(page):
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='msedge')
-    pg = browser.new_page(viewport={'width': 1280, 'height': 720})
     errors = []
-    pg.on('pageerror', lambda e: errors.append(str(e)))
-    pg.set_default_timeout(6000)
+    def fresh():
+        pg = browser.new_page(viewport={'width': 1280, 'height': 720})
+        pg.on('pageerror', lambda e: errors.append(str(e)))
+        pg.set_default_timeout(6000)
+        return pg
     for route in ('戦闘', '鎮静'):
+        pg = fresh()
         start(pg, 'f1', [])
         pg.evaluate("""async () => {
             await BOT.go('library'); await BOT.card('rl1'); await BOT.card('rl2');
@@ -67,8 +70,10 @@ with sync_playwright() as pw:
         assert pg.evaluate("() => HV.F('g_dake') && HV.S.step === 'f2' && !HV.world.fighting")
         check_book(pg)
         print(route, '→ 森を出る前に3/3、解読成功')
+        pg.close()
 
     for old in ([], ['mushroom', 'rlamp'], ['rlamp', 'dake', 'mushroom']):
+        pg = fresh()
         start(pg, 'end', old)
         expected = old if 'dake' in old else old + ['dake']
         assert pg.evaluate('() => HV.load().sight.lumi') == expected
@@ -89,7 +94,9 @@ with sync_playwright() as pw:
         assert sorted(saved['sight']['lumi']) == ['dake', 'mushroom', 'rlamp']
         assert saved['words'].count('lumi') == 1
         print(f'クリア後 {len(old)}/3 → 解読成功、きのこの輪・古いランプを回収して保存')
+        pg.close()
     # 取り逃しがほかにないか、敵と白ぬけの復元に頼らず残る手がかりを数える。
+    pg = fresh()
     start(pg, 'end', [])
     counts = pg.evaluate("""() => {
         const optional = ['gran', 'som', 'tera', 'lumi', 'vita'];

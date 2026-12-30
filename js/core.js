@@ -16,10 +16,10 @@
   // 物語や演出のあいだ、操作を止める鍵（重ねがけできる）
   HV.lock = 0; HV.busy = () => HV.lock > 0;
   HV.hold = async f => { HV.lock++; HV.ui && HV.ui.refresh && HV.ui.refresh(); try { return await f(); } finally { HV.lock--; HV.ui && HV.ui.refresh && HV.ui.refresh(); } };
-  HV.newState = () => ({ v: 1, phase: 'village', step: 'v1', place: 'village', exp: 0, coin: 10, words: [], sight: {}, sel: 0, f: {}, ents: {}, eq: { staff: 'mebae', robe: 'seifuku', charm: 'none' }, bag: ['mebae', 'seifuku'], items: { pan: 1, drop: 1, kona: 0 }, rec: {}, beasts: {}, white: {}, shade: {}, hist: [], notes: {}, casts: 0, wins: 0, calms: 0, roam: {}, side: {}, time: 0 });
+  HV.newState = () => ({ v: 1, ch: 1, phase: 'village', step: 'v1', place: 'village', exp: 0, coin: 10, words: [], sight: {}, sel: 0, f: {}, ents: {}, eq: { staff: 'mebae', robe: 'seifuku', charm: 'none' }, bag: ['mebae', 'seifuku'], items: { pan: 1, drop: 1, kona: 0 }, rec: {}, beasts: {}, white: {}, shade: {}, hist: [], notes: {}, casts: 0, wins: 0, calms: 0, roam: {}, side: {}, time: 0 });
   HV.S = HV.newState();
   HV.save = () => HV.noSave ? 'disabled' : HV.store.save();
-  HV.load = () => HV.store.read().state || null;
+  HV.load = () => HV.store.current().state || null;
   // 前の冒険で予約した知らせを、新しい舞台へ持ちこまない。
   HV.later = (fn, ms) => {
     const owner = HV.S;

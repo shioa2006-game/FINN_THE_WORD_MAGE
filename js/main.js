@@ -22,21 +22,24 @@
       timer = setTimeout(inform, 250);
       return;
     }
+    $('#where').classList.toggle('unsaved',failed);
     const kind = notice;
     notice = '';
     if (kind === 'conflict') {
       const o = U.modal('<h2>記録</h2><p>べつの画面で、この物語が さきへ すすんでいます。</p><div class="opts"><button type="button" data-x class="btn gold">あたらしいほうを ひらく</button></div>', '', '', () => H.title());
       o.querySelector('.x').remove();
     } else if (kind === 'failed') {
-      U.modal('<h2>記録</h2><p>いま、記録が のこせません。このまま あそべますが、とじると ここからが きえてしまいます。</p><div class="opts"><button type="button" data-x class="btn gold">このまま あそぶ</button></div>');
+      const o = U.modal('<h2>記録</h2><p>いま、記録が のこせません。このまま あそべますが、とじると ここからが きえてしまいます。</p><div class="opts"><button type="button" data-x class="btn gold">このまま あそぶ</button><button type="button" class="btn" data-copy>ファイルに ひかえる</button></div>');
+      o.querySelector('[data-copy]').onclick = () => H.records.download(true);
     } else U.toast('記録できるように なりました。');
   }
 
   // 古い場所を空にしてから状態を渡す。通常の場所移動では呼ばない。
   function detach() {
     clearTimeout(timer); timer = 0; notice = ''; failed = false;
+    $('#where').classList.remove('unsaved');
     H.audio.stop();
-    W.place = ''; W.ents = []; W.fighting = 0; H.bt = null;
+    W.scene = null; W.place = ''; W.ents = []; W.fighting = 0; H.bt = null;
     G.order = []; G.hot = G.amb = null; G.time = 'day'; G.tower7 = G.win7 = G.flash = G.shake = 0;
     H.fx.clear(); H.play.undo.length = 0; H.play._g = null; H.play.lvup = 0;
     U.closeCard(); U.hush(); U.history = []; H.sp.marks = []; U.clearSpell();
@@ -53,30 +56,36 @@
     $('#hud').hidden = $('#panel').hidden = true;
     detach(); W.scene = H.scenes.title;
     G.look(); G.snap(); G.resize(); H.audio.play('title');
-    const r = store.read(), sv = r.state;
+    const r = store.title(), sv = r.state;
+    const recovery = r.face && r.kind === 'broken' && store.read('bak').state;
+    const primary = recovery ? '<button type="button" class="btn gold" data-g="recover">前に ひらいた時から つづける</button>' :
+      sv ? '<button type="button" class="btn gold" data-g="cont">つづきから</button>' : '';
+    const fresh = r.kind === 'future' || r.invalid ? '<button type="button" class="btn" data-g="reload">読みこみなおす</button>' :
+      r.pending ? '' : `<button type="button" class="btn ${primary ? '' : 'gold'}" data-g="new">はじめから</button>`;
     $('#fade').classList.remove('on');
-    const note = sv ? `Lv${H.gear.lvOf(sv.exp)}　おぼえた言葉 ${sv.words.length}　${H.scenes[sv.place]?.name || ''}` :
+    const note = r.pending ? '記録を うつせません。いまは 記録を のこせません。' : sv ? `Lv${H.gear.lvOf(sv.exp)}　おぼえた言葉 ${sv.words.length}　${H.scenes[sv.place]?.name || ''}` :
       messages[r.kind] || '音が 出ます。イヤホンも おすすめ。';
-    ttl = H.el('div', 'ttl', `<div class="binding">${H.coverLogo}<nav>${sv ? '<button type="button" class="btn gold" data-g="cont">つづきから</button>' : ''}<button type="button" class="btn ${sv ? '' : 'gold'}" data-g="new">はじめから</button><button type="button" class="btn" data-g="opt">設定</button></nav></div><div class="m">${note}</div><small class="version">BEYOND 09　v0.4.0</small>`);
+    ttl = H.el('div', 'ttl', `<div class="binding">${H.coverLogo}<nav>${primary}${fresh}<button type="button" class="btn" data-g="opt">設定</button></nav></div><div class="m">${note}</div><small class="version">BEYOND 09　v0.4.0</small>`);
     app.appendChild(ttl);
     ttl.onclick = e => {
       const b = e.target.closest('[data-g]');
       if (!b || starting) return;
       H.audio.start(); H.audio.play('title'); H.audio.se('ok');
       if (b.dataset.g === 'opt') return H.book.opt(1);
+      if (b.dataset.g === 'reload') return location.reload();
       const now = store.read();
-      if (now.kind !== r.kind || now.raw !== r.raw) return H.title();
-      if (b.dataset.g === 'cont') return begin(now.state, now);
+      if (!store.same(now, r)) return H.title();
+      if (b.dataset.g === 'recover') {
+        if (!store.recover(now)) return U.modal('<p>記録を もどせませんでした。</p>');
+        const saved = store.read();
+        return begin(saved.state, saved);
+      }
+      if (b.dataset.g === 'cont') {
+        store.continue(now);
+        return begin(now.state, now);
+      }
       if (now.kind === 'empty') return begin(null, now);
-      const text = sv ? 'いまの記録は 消えて、あたらしい物語が はじまります。よろしいですか？' :
-        '記録を のこさずに、はじめから あそびますか？';
-      const o = U.modal(`<h2>はじめから</h2><p>${text}</p><div class="opts"><button type="button" class="btn gold" data-x>やめる</button><button type="button" class="btn" data-y>はじめから はじめる</button></div>`);
-      o.querySelector('[data-y]').onclick = q => {
-        q.stopPropagation(); o.close();
-        const check = store.read();
-        if (check.kind !== now.kind || check.raw !== now.raw) return H.title();
-        begin(null, check);
-      };
+      H.records.restart(now, source => begin(null, source));
     };
   };
   async function begin(sv, source = store.read()) {
@@ -88,6 +97,7 @@
       ttl?.remove(); ttl = null; detach();
       store.open(source);
       H.S = sv || H.newState();
+      H.S.ch ??= 1;
       if (fresh) H.S.step = H.story.steps[0].id;
       $('#hud').hidden = $('#panel').hidden = false; H.lock = 0;
       const place = H.S.place;

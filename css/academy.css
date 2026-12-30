@@ -368,3 +368,5 @@
 .cinema-tools [aria-pressed=true]{color:#ffdc93}
 .cinema-spoken{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
 @media (pointer:coarse){.cinema-tools button{min-height:44px}}
+#where.unsaved::after{content:"記録が のこせていません";position:absolute;top:105%;left:2em;white-space:nowrap;
+  background:#542236;color:#fff6d9;padding:.2em .6em;border-radius:.5em;font-size:.9em;pointer-events:none}

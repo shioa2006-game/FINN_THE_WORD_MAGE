@@ -530,6 +530,7 @@
 | [book 72](../../../../js/book.js#L72) | 魔法書・画面操作 / HV.give | &lt;b&gt;${e.name}&lt;/b&gt;を 手に入れた！&lt;br&gt;${e.t} |
 | [book 72](../../../../js/book.js#L72) | 魔法書・画面操作 / HV.give | さっそく 身につけた。（かえるときは 魔法書の「もちもの」） |
 | [book 77](../../../../js/book.js#L77) | 魔法書・画面操作 / K.opt | &lt;h2&gt;設定&lt;/h2&gt;&lt;div class="row"&gt;&lt;label for="musicVol"&gt;音楽&lt;/label&gt;&lt;inpu |
+| [book 84](../../../../js/book.js#L84) | 魔法書・画面操作 / K.opt | &lt;h2&gt;記録&lt;/h2&gt;&lt;p&gt;記録できていない分が きえます。タイトルに もどりますか？&lt;/p&gt;&lt;div class="opts"&gt; |
 
 ## 入力の照合
 
@@ -541,7 +542,7 @@
 - [places.js](../../../../js/places.js)　13b2273cabbef649a7ed71669ce73240e9e5aa86c39fb1097b3a7281de56a45e
 - [gear.js](../../../../js/gear.js)　57802429ea920aec96072015c275c1478021380a1230caa3dc85f09622bde938
 - [lexicon.js](../../../../js/lexicon.js)　31ed5348691a5d9628efdef55a316cf046ab341b9ae9528ea60eedde037d5536
-- [book.js](../../../../js/book.js)　c9d426ef3ab8eff2a7fbca070d835abda5d1f7e7392b38e1c943141b149fd2d0
+- [book.js](../../../../js/book.js)　05440ad1b5256914db9069bd4235030b329c99d8460f8eb4686a1cc81d781742
 - [play.js](../../../../js/play.js)　5208458e90bf5283b4d4245af2b9c5b1eadc21a61ec7819a7214184a5e29f5b3
 - [react.js](../../../../js/react.js)　6f443e384ee657eac3068848fba689afa4a1af10fdce6fb0a267709592a53200
 - [bestiary.js](../../../../js/bestiary.js)　28ae358948e0095078b0b17c1f1bdf88cd8ebffb31f5f99189b59662f80e9973
