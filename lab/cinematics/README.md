@@ -1,10 +1,22 @@
 # 言葉の魔法使いフィン　ムービー制作室
 
-**Phase 4.8-A**　[制作室を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　・　[「言葉が帰る夜」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&view=1&play=1)
+**Phase 4.8-A / B**　[制作室を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　・　[「旅立ち」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&view=1&play=1)　・　[「言葉が帰る夜」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&view=1&play=1)
 
-> 第一章の終盤に触れる。未プレイの方はご注意ください。本編への挿入は人間の確認後に検討する。
+> 「言葉が帰る夜」は第一章の終盤に触れる。どちらも制作室限定。人間による確認を経て Phase 4.8-C での本編接続を検討する。
 
 重要な場面を数枚の専用原画と短い字幕で描く独立した研究室。原画から各時刻の光・人物・文字まで Canvas 2D で描く。画像ファイルは制作室のサムネイルと検証資料にだけ使用する。本編の記録、設定、進行は読み書きしない。
+
+## 第一章「ハルヴェルン魔法学院への旅立ち」
+
+4カット、43秒、字幕5区間。初めに選ばれる演目。風や鳥の声、衣ずれ、鐘を聞くには、スピーカーを押してから「鑑賞モード」へ。上の作品名から2本を切り替えられる。
+
+| 00:00　[旅立ちの朝](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&cut=1) | 00:10　[小さくなる村](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&cut=2) |
+|---|---|
+| [![戸口の二人](images/departure-01.webp)](images/departure-01.webp) | [![街道](images/departure-02.webp)](images/departure-02.webp) |
+| 00:20　[丘のむこうに](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&cut=3) | 00:33　[はじめての制服](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&cut=4) |
+| [![魔法学院](images/departure-03.webp)](images/departure-03.webp) | [![学院を見上げるフィン](images/departure-04.webp)](images/departure-04.webp) |
+
+[旅立ちの絵コンテ・字幕・接続案と検証結果](docs/DEPARTURE.md)　・　[花の丘から学院が現れる瞬間を再生](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&cut=3&view=1&play=1)
 
 ## 第一章「言葉が帰る夜」
 

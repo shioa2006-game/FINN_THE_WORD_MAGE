@@ -105,7 +105,9 @@
   async function open(f,query){
     const n=++opening;
     player?.destroy();player=null;selected=-1;
-    $('status').hidden=false;document.querySelector('main').inert=true;
+    shut();scale=1;drag=null;move();
+    $('grid').checked=false;$('guides').hidden=true;
+    info('原画を準備しています…',0);document.querySelector('main').inert=true;
     try {
       const film=await Film.load(f);if(n!==opening)return;
       entry=f;
@@ -135,12 +137,14 @@
       if(run){player.play();wake();}
       document.querySelector('main').inert=false;
       window.studio.ready=performance.now();
-    } catch(e){info('読み込みに失敗しました　'+e.message,0);console.error(e);}
+    } catch(e){if(n===opening){info('読み込みに失敗しました　'+e.message,0);console.error(e);}}
   }
   function choose(f,query){
     $('chapter').value=f.chapter;
     $('movie').replaceChildren(...Film.catalog.filter(x=>x.chapter===f.chapter).map(x=>new Option(x.name,x.id)));
-    $('movie').value=f.id;open(f,query);
+    $('movie').value=f.id;
+    if(!query)history.replaceState(null,'','?movie='+encodeURIComponent(f.id));
+    open(f,query);
   }
   for(const [k,name] of new Map(Film.catalog.map(x=>[x.chapter,x.chapterName])))$('chapter').add(new Option(name,k));
   $('chapter').onchange=e=>choose(Film.catalog.find(x=>x.chapter===e.target.value));

@@ -1,6 +1,6 @@
 # イベント原画と短編の作り方
 
-[制作室](../README.md) ・ [第一章の絵コンテ](ART.md) ・ [再生時の契約](INTEGRATION.md)
+[制作室](../README.md) ・ [旅立ちの絵コンテ](DEPARTURE.md) ・ [夜の絵コンテ](ART.md) ・ [再生時の契約](INTEGRATION.md)
 
 ## 台本から始める
 
@@ -25,7 +25,7 @@ Film.register('home', [{
 - `d` は秒数、`poster` はカット内の代表秒。開始・終了は自動で積算する。最終カット以外の末尾1.12秒に、次の絵の冒頭を重ねる。次のカットの時計は切り替え後に動き出す。全体の冒頭と末尾には明暗の変化がある。
 - カメラは最初と最後の `[倍率, 中心X, 中心Y]`。1600×900の矩形がはみ出さないよう倍率1以上、中心は画面内。遠景や前景の差は各層で調整する。静止画を極端に寄せず、必要なアップは別の構図で描く。
 - 字幕は `[開始秒, 終了秒, 本文, 話者名]`。地の文は話者を省く。1〜2行、最大幅1430、42px・行送り61px。名前は30px。自動折り返しに頼らず、文節で改行する。重なりや時間外は登録時に検出。送り待ちは消える0.4秒前。字幕切替前後にも目を戻せる時間を作る。
-- 音は `[カット内の秒, 種類]`。風の wind、上昇の air、きらめきの spark、消え際の last を[音の実装](../kit/sound.js)から呼ぶ。追加音は終了と中断の両方で切断できるようにする。速度変更は発音時刻に効く。音自体の長さは実時間。時刻移動では古い音を止め、過去の発音は追いかけない。
+- 音は `[カット内の秒, 種類]`。風の wind、上昇の air、きらめきの spark、消え際の last、朝風の breeze、小鳥の birds、衣ずれの cloth、遠い鐘の bell を[音の実装](../kit/sound.js)から呼ぶ。追加音は終了と中断の両方で切断できるようにする。速度変更は発音時刻に効く。音自体の長さは実時間。時刻移動では古い音を止め、過去の発音は追いかけない。
 
 ## 絵筆と層
 
@@ -42,7 +42,8 @@ Film.register('home', [{
 ```powershell
 python -B lab/cinematics/tools/stills.py tmp/phase4-8a/my-review --faces
 python -B lab/cinematics/tools/check.py --out tmp/phase4-8a/my-review/ui
+python -B lab/cinematics/tools/departure.py
 python -B lab/cinematics/tools/bench.py --rounds 3
 ```
 
-新作の[静止画出力](../tools/stills.py)は `--movie 演目ID --doc` を付ける。[測定](../tools/bench.py)は `--url` に演目を指定したURLを渡す。`--faces` と[操作検査](../tools/check.py)の台本・カット数・境界は第一章用なので新作ごとに用意する。原画を先に確認し、字幕、通常速度、無音、読み待ち、しずかな演出、2〜3倍の拡大を見比べる。繰り返しで首・手・瞼・瞳の反射・画面端の余白・字の重なりを確認する。代表画像に絞って残す。第一章の採用画を再出力する場合は `python -B lab/cinematics/tools/stills.py lab/cinematics/images --doc --faces`。初稿の early.webp は上書きしない。
+新作の[静止画出力](../tools/stills.py)は `--movie 演目ID --doc` を付ける。[測定](../tools/bench.py)の既定は演目一覧の先頭（現在は旅立ち）。夜も測るときは `--url` に `?movie=home` 付きの制作室URLを渡す。`--faces` と[操作検査](../tools/check.py)の台本・カット数・境界は第一章用なので新作ごとに用意する。原画を先に確認し、字幕、通常速度、無音、読み待ち、しずかな演出、2〜3倍の拡大を見比べる。繰り返しで首・手・瞼・瞳の反射・画面端の余白・字の重なりを確認する。代表画像に絞って残す。「言葉が帰る夜」の採用画を再出力する場合は `python -B lab/cinematics/tools/stills.py lab/cinematics/images --doc --faces`。初稿の early.webp は上書きしない。

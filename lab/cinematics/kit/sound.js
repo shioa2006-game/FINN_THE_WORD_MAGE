@@ -28,7 +28,31 @@
         node.onended=()=>{this.nodes.delete(node);out.disconnect();g.disconnect();};
         node.start(s);node.stop(s+d+.01);
       };
-      if(name==='wind'||name==='air'){
+      if(name==='breeze'||name==='cloth'){
+        // 木立を渡る風。肩ひもの衣ずれだけ短く、少し上の帯域に寄せる。
+        const cloth=name==='cloth',src=a.createBufferSource(),f=a.createBiquadFilter();
+        src.buffer=this.noise;src.loop=true;src.connect(f);
+        f.type='bandpass';f.Q.value=cloth?.68:.94;
+        f.frequency.setValueAtTime(cloth?690:465,now);
+        f.frequency.exponentialRampToValueAtTime(cloth?2080:1070,now+(cloth?.11:1.9));
+        f.frequency.exponentialRampToValueAtTime(cloth?740:371,now+(cloth?.42:5));
+        layer(src,f,0,cloth?.49:8,cloth?.086:.094,cloth?.092:2.2);
+      }else if(name==='birds'){
+        for(let i=0;i<3;i++){
+          const n=a.createOscillator(),r=HV.hash(t*20+i),delay=i*.19+r*.063,s=now+delay;
+          n.frequency.setValueAtTime(2240+540*r,s);
+          n.frequency.exponentialRampToValueAtTime(3400+510*r,s+.039);
+          n.frequency.exponentialRampToValueAtTime(1900+670*r,s+.13);
+          layer(n,n,delay,.19,.017-i*.003,.031);
+        }
+      }else if(name==='bell'){
+        // 遠い鐘一打。倍音をわずかに外し、高い成分から先に消す。
+        for(const [hz,d,g] of [[202,5.6,.045],[406,4.6,.056],[483,3.9,.021],[609,3.2,.015],[818,2.4,.013],[1104,1.2,.01]]){
+          const n=a.createOscillator();
+          n.frequency.value=hz;
+          layer(n,n,0,d,g,.034);
+        }
+      }else if(name==='wind'||name==='air'){
         const src=a.createBufferSource(),f=a.createBiquadFilter(),up=name==='air';
         src.buffer=this.noise;src.loop=true;src.connect(f);
         f.type='bandpass';f.Q.value=up?1.3:.8;

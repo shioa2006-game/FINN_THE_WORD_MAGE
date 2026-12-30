@@ -1,13 +1,26 @@
-/* 本編で既に読み込んだ絵筆・字形・原画は再登録しない。 */
-Film.catalog = [{
-  id:'home', chapter:'ch01', chapterName:'第一章　塔は六つ、影は七つ', name:'言葉が帰る夜',
-  files:[
+/* 本編にある絵筆と人物は再登録しない。演目間の共有パスは Film.load が一度だけ読む。 */
+(() => {
+  const common=[
     ...(!window.HV?.pen ? ['kit/brush.js','../../js/pen.js'] : []),
-    ...(!window.HV?.WORDS ? ['../../js/lexicon.js'] : []),
-    ...(!window.Uniform?.lotta ? ['../character-art-phase2/motion.js','../character-art-phase2/uniform.js',
-      ['../character-art-phase2/lotta.js','../character-art-phase2/nils.js']] : []),
-    ['art/effects/letters.js','art/backgrounds/archive.js','art/backgrounds/valley.js',
-      'art/backgrounds/orrery.js','art/characters/trio.js'],
-    'chapters/ch01/home.js'
-  ]
-}];
+    ...(!window.Uniform?.clasp ? ['../character-art-phase2/motion.js','../character-art-phase2/uniform.js'] : [])
+  ];
+  const chapter={chapter:'ch01',chapterName:'第一章　塔は六つ、影は七つ'};
+  Film.catalog=[{
+    ...chapter,id:'departure',name:'ハルヴェルン魔法学院への旅立ち',
+    files:[...common,[
+      ...(!window.Uniform?.fin ? ['../character-art-phase2/fin.js'] : []),
+      'art/characters/trio.js?v=48b','art/characters/sendoff.js','art/characters/sight.js',
+      'art/backgrounds/porch.js','art/backgrounds/highroad.js','art/backgrounds/academy.js'
+    ],'chapters/ch01/departure.js']
+  },{
+    ...chapter,id:'home',name:'言葉が帰る夜',
+    files:[...common,
+      ...(!window.HV?.WORDS ? ['../../js/lexicon.js'] : []),
+      [
+        ...(!window.Uniform?.lotta ? ['../character-art-phase2/lotta.js'] : []),
+        ...(!window.Uniform?.nils ? ['../character-art-phase2/nils.js'] : []),
+        'art/effects/letters.js','art/backgrounds/archive.js','art/backgrounds/valley.js',
+        'art/backgrounds/orrery.js','art/characters/trio.js?v=48b'
+      ],'chapters/ch01/home.js']
+  }];
+})();

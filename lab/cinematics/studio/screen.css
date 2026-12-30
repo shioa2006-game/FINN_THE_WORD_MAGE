@@ -84,6 +84,7 @@ aside h2{color:#cbd4e5;height:30px}#count{font:14px Consolas,monospace;color:var
   aside{margin:0}#cuts{grid-template-columns:1fr;grid-template-rows:repeat(4,1fr)}.thumb{aspect-ratio:auto}#share{position:static;border:1px solid var(--line)}
   aside h2{justify-content:space-between}
 }
+@media(min-width:761px) and (max-width:900px){.sign h1{display:none}}
 @media(max-width:760px),(max-height:520px){
   header{height:auto;flex-wrap:wrap;padding-block:10px;gap:8px}.choose{order:3;width:100%;flex-basis:100%}
   .choose label{min-width:0;flex:1}.choose select{min-width:0!important;width:100%;font-size:12px}

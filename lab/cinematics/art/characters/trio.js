@@ -253,6 +253,8 @@
     }
   }
   function eGlow(c,x,y,s,color,out){P.e(c,x,y,s,s,P.rg(c,x,y,0,s,color,out));}
+  // 夜と朝で同じ横顔を使う。傾きと首の接続はカットごとに決める。
+  A.finHead=(c,o)=>{rear(c,o);skin(c,o);mane(c,o);};
   function fin(c,v,close){
     const {t,still}=v, breath=still?0:sin(t*1.44);
     const end=close?ease(t,5.8,12.4):0;
@@ -269,7 +271,7 @@
       });
       P.at(c,-27,44,1,angle+breath*.002,()=>{
         c.translate(27,-44);
-        rear(c,o);skin(c,o);mane(c,o);
+        A.finHead(c,o);
       });
     });
   }
