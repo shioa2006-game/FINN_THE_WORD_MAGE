@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102338">
+<title>冬の画室 ｜ 言葉の魔法使いフィン</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#grounds/court/lit" aria-label="冬の画室の最初へ">
+    <svg class="crest" viewBox="-32 -32 64 64" aria-hidden="true">
+      <defs>
+        <g id="branch"><path d="M0 -30V-10M-7 -23L0 -16 7 -23M-6 -11L0 -6 6 -11"/><path d="M0 -30l-2 3 2 3 2-3Z" fill="currentColor"/></g>
+      </defs>
+      <circle r="24" opacity=".35"/><use href="#branch"/><use href="#branch" transform="rotate(60)"/><use href="#branch" transform="rotate(120)"/><use href="#branch" transform="rotate(180)"/><use href="#branch" transform="rotate(240)"/><use href="#branch" transform="rotate(300)"/>
+      <path d="M-6 0L0 -6 6 0 0 6Z" fill="#85cfdf"/>
+    </svg>
+    <span><small>言葉の魔法使いフィン</small>冬の画室</span>
+  </a>
+  <nav aria-label="原画の種類"></nav>
+  <p class="chapter">第二章　名の塔<small>PHASE 5.3-A-2</small></p>
+</header>
+<main>
+  <aside aria-label="素材一覧">
+    <div class="rhead"><strong id="category"></strong><span id="count"></span>
+      <button id="all" class="mini" title="一覧を広げる" aria-label="一覧を広げる"></button>
+    </div>
+    <div id="rail"></div>
+  </aside>
+  <section id="work" aria-label="原画の確認">
+    <div class="meta">
+      <div><h1 id="title"></h1><span id="spec"></span></div>
+      <div class="bar">
+        <button id="prev" class="mini" title="前の素材" aria-label="前の素材"></button>
+        <span id="number"></span>
+        <button id="next" class="mini" title="次の素材" aria-label="次の素材"></button>
+        <button id="zoom" class="mini" title="原画を拡大" aria-label="原画を拡大"></button>
+      </div>
+    </div>
+    <div id="scene">
+      <canvas id="art" width="1600" height="900" aria-label="原画"></canvas>
+      <span id="loading" hidden>原画を準備中…</span>
+    </div>
+    <div class="player">
+      <button id="play" class="mini" title="一時停止" aria-label="一時停止"></button>
+      <input type="range" id="time" min="0" max="5999" value="0" aria-label="原画の時刻">
+      <output for="time" id="clock">0.00 s</output>
+      <div id="switches" class="bar"></div>
+    </div>
+    <div class="variants" id="actions" role="group" aria-label="動作と差分"></div>
+    <p id="note"></p>
+  </section>
+</main>
+<script src="base.js"></script>
+<script src="../../js/lexicon.js?v=0.2.1-dots"></script>
+<script src="../../js/laws.js"></script>
+<script src="../../js/gear.js?v=0.3.1"></script>
+<script src="../../js/things.js?v=0.2.1-invite"></script>
+<script src="../../js/pen.js"></script>
+<script src="../../js/scenes/kit.js"></script>
+<script src="../../js/scenes/outdoor.js"></script>
+<script src="../../js/scenes/indoor.js"></script>
+<script src="../../lab/character-art-phase2/motion.js"></script>
+<script src="../../lab/character-art-phase2/uniform.js?v=4.3-c"></script>
+<script src="../../lab/character-art-phase2/arms.js?v=4.3-c"></script>
+<script src="../../lab/character-art-phase2/fin.js?v=0.2.1-village"></script>
+<script src="../../lab/character-art-phase2/lotta.js"></script>
+<script src="../../lab/character-art-phase2/nils.js"></script>
+<script src="../../lab/character-art-phase2-5/cast.js"></script>
+<script src="../../lab/character-art-phase2-5/pupils.js"></script>
+<script src="../../lab/character-art-phase2-5/teachers.js"></script>
+<script src="../../lab/character-art-phase2-5/town.js"></script>
+<script src="../../lab/character-art-phase2-7/folio.js?v=4.3-a"></script>
+<script src="../../lab/character-art-phase2-7/school.js?v=4.3-a"></script>
+<script src="../../lab/character-art-phase2-7/family.js?v=4.3-a"></script>
+<script src="../../lab/character-art-phase2-7/town.js?v=4.3-a"></script>
+<script src="../../lab/character-art-phase2-7/keepers.js"></script>
+<script src="../../lab/creature-art-phase2-8/atlas.js?v=4.3-a"></script>
+<script src="../../lab/creature-art-phase2-8/libra.js"></script>
+<script src="../../lab/creature-art-phase2-8/guardians.js?v=4.3-a"></script>
+<script src="../../lab/creature-art-phase2-8/animals.js?v=4.3-a"></script>
+<script src="../../lab/creature-art-phase2-8/wild.js?v=4.3-a"></script>
+<script src="../../lab/creature-art-phase2-8/relics.js?v=4.3-a"></script>
+<script src="../../lab/character-motion-phase2-10/motion.js"></script>
+<script src="../../lab/character-motion-phase2-10/students.js?v=4.3-a"></script>
+<script src="../../lab/character-motion-phase2-10/artisans.js"></script>
+<script src="../../lab/character-motion-phase2-10/heron.js"></script>
+<script src="../../lab/character-motion-phase2-10/fish.js"></script>
+<script src="../../lab/character-motion-phase2-10/deer.js?v=4.3-a"></script>
+<script src="../../lab/character-motion-phase2-10/armor.js"></script>
+<script src="../../lab/character-motion-phase2-11/register.js"></script>
+<script src="../../lab/character-motion-phase2-11/family.js?v=4.3-a"></script>
+<script src="../../lab/character-motion-phase2-11/elders.js?v=4.3-a"></script>
+<script src="../../lab/character-motion-phase2-11/teachers.js?v=4.3-a"></script>
+<script src="../../lab/character-motion-phase2-11/axel.js?v=4.3-a"></script>
+<script src="../../lab/character-motion-phase2-11/cow.js"></script>
+<script src="../../lab/character-motion-phase2-11/creatures.js"></script>
+<script src="../../lab/background-courtyard-phase3-1/academy.js"></script>
+<script src="../../lab/background-courtyard-phase3-1/garden.js"></script>
+<script src="../../lab/background-interior-phase3-2/classroom.js"></script>
+<script src="../../lab/background-interior-phase3-2/props.js"></script>
+<script src="../../lab/background-interaction-phase3-2-1/library.js"></script>
+<script src="../../lab/background-interaction-phase3-2-1/impact.js"></script>
+<script src="../../js/scenes/lands.js?v=0.2.1-art42"></script>
+<script src="../../js/scenes/halls.js"></script>
+<script src="../../js/cast.js?v=0.3.0"></script>
+<script src="../../js/inventory.js?v=4.3-c"></script>
+<script src="../../js/map-art.js?v=5.1-d"></script>
+<script src="../../js/map-campus.js"></script>
+<script src="../../js/map-country.js"></script>
+<script src="../../js/map-gorge.js"></script>
+<script src="grounds/palette.js"></script>
+<script src="grounds/tower.js"></script>
+<script src="grounds/north.js"></script>
+<script src="grounds/season.js"></script>
+<script src="grounds/index.js"></script>
+<script src="people/index.js"></script>
+<script src="creatures/index.js"></script>
+<script src="atlas/terrain.js"></script>
+<script src="atlas/region.js"></script>
+<script src="atlas/tower.js"></script>
+<script src="atlas/icons.js"></script>
+<script src="atlas/index.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>
