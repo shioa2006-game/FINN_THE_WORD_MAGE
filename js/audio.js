@@ -1,12 +1,22 @@
 /* 音：すべて その場で合成する。曲は 場面ごとの ちいさな譜面、効果音は 言葉のできごとごと */
 (function () {
   'use strict';
-  const HV = window.HV, A = HV.audio = {}; let C, bus, bgm, fx, wet, cur = null, timer = 0, noise; const R = Math.random;
+  const HV = window.HV, A = HV.audio = {}; let C, bus, bgm, musicLevel, fx, wet, cur = null, timer = 0, noise; const R = Math.random;
   const hz = m => 440 * Math.pow(2, (m - 69) / 12);
   A.start = () => { if (C) { if (C.state === 'suspended') C.resume(); return; } const K = window.AudioContext || window.webkitAudioContext; if (!K) return; try { C = new K(); } catch (e) { return; }
-    bus = C.createDynamicsCompressor(); bus.threshold.value = -16; bus.ratio.value = 5; bus.connect(C.destination); bgm = C.createGain(); fx = C.createGain(); bgm.connect(bus); fx.connect(bus);
+    bus = C.createDynamicsCompressor(); bus.threshold.value = -16; bus.ratio.value = 5; bus.connect(C.destination); bgm = C.createGain(); fx = C.createGain(); musicLevel = C.createGain(); bgm.connect(musicLevel); musicLevel.connect(bus); fx.connect(bus);
     const n = C.sampleRate * 1.9, b = C.createBuffer(2, n, C.sampleRate); for (let k = 0; k < 2; k++) { const d = b.getChannelData(k); for (let i = 0; i < n; i++) d[i] = (R() * 2 - 1) * Math.pow(1 - i / n, 2.8); } const cv = C.createConvolver(); cv.buffer = b; wet = C.createGain(); wet.gain.value = .3; wet.connect(cv); cv.connect(bgm); noise = C.createBuffer(1, C.sampleRate, C.sampleRate); const q = noise.getChannelData(0); for (let i = 0; i < q.length; i++) q[i] = R() * 2 - 1; A.vol(); if (want) { const w = want; want = null; A.play(w); } };
   A.vol = () => { if (!C) return; bgm.gain.setTargetAtTime(HV.opts.bgm * .5, C.currentTime, .08); fx.gain.setTargetAtTime(HV.opts.se * .75, C.currentTime, .03); };
+  // 上映中の音楽だけを絞る。曲の切り替え用フェードや保存する音量には触れない。
+  A.movie = sound => {
+    sound.route(fx || null);
+    if (!musicLevel) return () => {};
+    musicLevel.gain.setTargetAtTime(.4, C.currentTime, .18);
+    return () => {
+      sound.route(null);
+      musicLevel.gain.setTargetAtTime(1, C.currentTime, .22);
+    };
+  };
   document.addEventListener('visibilitychange', () => { if (!C) return; if (document.hidden) C.suspend(); else C.resume(); });
   // ---- 楽器 ----
   function tone(out, t, m, d, v, o) { o = o || {}; const g = C.createGain(), a = o.a || .008, r = o.r || .12; let dst = g; if (o.lp) { const f = C.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(o.lp, t); if (o.lp2) f.frequency.exponentialRampToValueAtTime(o.lp2, t + d); f.Q.value = o.q || .6; f.connect(g); dst = f; } g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + a); if (o.pluck) g.gain.exponentialRampToValueAtTime(.0006, t + d + r); else { g.gain.setValueAtTime(v, Math.max(t + a, t + d)); g.gain.linearRampToValueAtTime(0, t + d + r); } g.connect(out); if (o.wet && wet && out === bgm) { const w = C.createGain(); w.gain.value = o.wet; g.connect(w); w.connect(wet); }

@@ -102,6 +102,9 @@ function extract(read) {
         }
       }
       if (script && part) {
+        // 字幕が複数のカットに分かれても、台帳には本編の会話ログ単位で載せる。
+        const movie=file==='story' && call('movie');
+        if (movie) cond.push('上映 '+arg(movie,0)+'・会話ログ');
         for (const {text:t,cond:c,line} of lines) {
           if (t[0]==='@') { add('指示',t,'','',c,line); continue; }
           const i=t.indexOf('|');

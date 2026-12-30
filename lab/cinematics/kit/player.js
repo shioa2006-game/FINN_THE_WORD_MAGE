@@ -2,12 +2,12 @@
 (() => {
   'use strict';
   Film.Player=class {
-    constructor(canvas,film,{onFrame,onFinish,...options}={}){
+    constructor(canvas,film,{onFrame,onFinish,onError,...options}={}){
       this.art=new Film.Render(canvas,film);
       this.sound=new Film.Sound();
       this.film=film;
       this.options={auto:true,text:true,camera:true,people:true,background:true,light:true,calm:false,sound:false,speed:1,loop:false,...options};
-      this.clock=0; this.onFrame=onFrame;this.onFinish=onFinish;
+      this.clock=0; this.onFrame=onFrame;this.onFinish=onFinish;this.onError=onError;
       this.playing=false; this.waiting=false;
       this.visibility=()=>{if(document.hidden&&this.playing)this.pause();};
       document.addEventListener('visibilitychange',this.visibility);
@@ -78,7 +78,7 @@
     destroy(){
       this.stop();this.sound.close();this.art.release();
       document.removeEventListener('visibilitychange',this.visibility);
-      this.onFrame=this.onFinish=null;
+      this.onFrame=this.onFinish=this.onError=null;
     }
     advance(){
       const stamp=performance.now();
@@ -91,6 +91,11 @@
       else this.finish('skip');
     }
     tick=now=>{
+      // 非同期の作画失敗も、呼び出し元が元の台本へ戻れるように伝える。
+      try{this.frame(now);}
+      catch(e){if(!this.onError)throw e;this.onError(e);}
+    };
+    frame(now){
       if(!this.playing)return;
       const {speed,auto,text,loop,sound}=this.options, {lines}=this.film;
       const cut=this.cut, begin=this.time;
@@ -111,6 +116,6 @@
         if(end>=this.duration)return this.finish('end');
       }
       if(this.playing)this.request=requestAnimationFrame(this.tick);
-    };
+    }
   };
 })();

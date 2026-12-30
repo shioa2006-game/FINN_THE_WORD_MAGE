@@ -55,8 +55,11 @@ def verify(p,url):
     titles=p.evaluate('studio.player.film.lines.filter(l=>l.cut===2).map(l=>l.text)')
     story=(ROOT.parent.parent/'js/story.js').read_text(encoding='utf8')
     assert titles==['そして、丘を こえると――','ハルヴェルン魔法学院']
-    # 本編では誘いから入学までの期間。街道の映像には旅の日数を出さない。
-    assert f"U.title('それから ひと月', '{titles[1]}')" in story
+    # 本編は出発前の幕間だけで時間経過を示し、校名は丘の字幕と共通の台本に置く。
+    arrival=story.split("id: 'a1'",1)[1].split("id: 'c1'",1)[0]
+    assert arrival.count('ひと月')==1 and arrival.count(titles[1])==1
+    assert arrival.index("U.title('それから ひと月', '旅立ちの朝')") < arrival.index("await movie('departure'")
+    assert '-|'+titles[1] in arrival
     assert all('ひと月' not in t for t in p.evaluate('studio.player.film.lines.map(l=>l.text)'))
     for w,h in SIZES:
         p.set_viewport_size(dict(width=w,height=h))

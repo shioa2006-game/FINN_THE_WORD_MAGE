@@ -355,3 +355,16 @@
   color:#ffe7ac; font:600 clamp(14px,1.55vw,24px) var(--maru);
   letter-spacing:.15em; pointer-events:none;
 }
+
+
+/* 上映中だけ本編の画角を覆う。縦持ちの回転は #app と共通。 */
+.cinema{position:absolute;inset:0;z-index:85;isolation:isolate;background:#080d20;color:#fff6df}
+/* 制作室の14px×.04emと揃える。Canvasの字幕にも字間が継承される。 */
+.cinema canvas{letter-spacing:.56px;display:block;width:100%;height:100%;object-fit:contain;outline-offset:-4px;touch-action:manipulation}
+.cinema-tools{position:absolute;top:max(9px,calc(var(--u)*13));right:max(12px,calc(var(--u)*16));display:flex;gap:calc(var(--u)*7)}
+.cinema-tools button{background:#0e1b34dc;border:1px solid #e6c17f;border-radius:calc(var(--u)*6);box-shadow:0 2px 6px #08142e40;
+ font:700 max(13px,calc(var(--u)*14))/1.45 var(--maru);padding:.48em .86em;min-height:36px}
+.cinema-tools button:hover,.cinema-tools button:focus-visible{background:#254872;color:#ffeaaf}
+.cinema-tools [aria-pressed=true]{color:#ffdc93}
+.cinema-spoken{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
+@media (pointer:coarse){.cinema-tools button{min-height:44px}}

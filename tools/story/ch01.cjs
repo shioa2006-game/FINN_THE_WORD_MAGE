@@ -9,6 +9,7 @@ const S = H.S, noop = () => {}, page = {querySelectorAll: () => []}, lines = [];
 const world = {ents: [], get: id => world.ents.find(e => e.id === id), stow: noop};
 Object.assign(H, {
   noSave: true, world, scenes: {}, sp: {}, wait: noop, gain: noop,
+  $: id => { assert.equal(id, '#fade'); return {classList: {contains: () => false}}; },
   audio: {se: noop, play: noop}, pen: {svg: noop}, magic: {accent: noop},
   stage: {body: () => ({}), move: noop, look: noop, snap: noop, poke: noop,
     head: () => ({x:600,y:450}), pt: () => ({y:0})},
@@ -102,6 +103,49 @@ async function libra() {
   ]}));
   assert.equal(S.f.kindw,'ami');
   console.log('R04　否定混在3通り、肯定複数・単語3種・否定のみ・別対象と無効語、記録と地の文 OK');
+}
+async function cinema() {
+  const {line, title, rememberLine} = H.ui, {movie, gain} = H;
+  const seen=[], log=[], calls=[], rewards=[];
+  H.ui.title = (...args) => calls.push(args);
+  H.ui.rememberLine = (who,text) => log.push([who,text]);
+  H.ui.line = (who,mood,text,{historyText}) => {
+    seen.push(text);
+    H.ui.rememberLine(who,historyText || text);
+  };
+  H.gain = n => rewards.push(n);
+  try {
+    for(const id of ['departure','home']) {
+      const home=id==='home', scene=step(home?'b2':'a1');
+      enter(home?'ruin2':'court');
+      const run=home?scene.outro:scene.intro;
+      let full;
+      const prefix=home?'何千という字が、窓から、天井から、\n夜空へ 飛びたっていった。':'……行ってきます、じいちゃん。';
+      for(const reason of ['error','end','skip','partial']) {
+        calls.length=log.length=seen.length=rewards.length=0;
+        delete S.f.libraDone;
+        H.movie={prepare:key=>assert.equal(key,id),show:key=>{
+          assert.equal(key,id);
+          return reason==='partial'?{reason:'error',read:[prefix]}:{reason,read:[]};
+        }};
+        await run();
+        // 頭から通常会話で代替した結果と、完走・スキップ・途中失敗のログを比較。
+        full ??= log.slice();
+        assert.deepEqual(log,full,id+' '+reason);
+        assert.deepEqual(calls,home?[]:[['それから ひと月','旅立ちの朝']]);
+        assert.deepEqual(rewards,home?[30]:[]);
+        assert.equal(!!S.f.libraDone,home);
+        if (reason==='partial') {
+          assert(!seen.some(t=>t.startsWith(prefix.replace('\n',''))));
+          assert(seen.some(t=>t.startsWith(home?'丘へ。町へ。学院へ。':'ふりむくたびに、')));
+        } else if (reason!=='error') assert.equal(seen.length,log.length-(home?4:5));
+      }
+    }
+  } finally {
+    Object.assign(H.ui,{line,title,rememberLine});
+    Object.assign(H,{movie,gain});
+  }
+  console.log('上映　完走・スキップ・読込失敗・途中失敗で両作のログ・報酬・復帰位置 OK');
 }
 async function rewards() {
   step('h1'); enter('hill');
@@ -221,7 +265,7 @@ async function book() {
   console.log('R09　リブラを含む図鑑表示、カゲヒョウ開戦で分母13→14、勝利・鎮静とも0 OK');
 }
 async function main() {
-  for (const run of [dialogue,libra,rewards,gates,collect,book]) {
+  for (const run of [dialogue,libra,cinema,rewards,gates,collect,book]) {
     Object.assign(S,H.newState(),{talk:{}});
     await run();
   }

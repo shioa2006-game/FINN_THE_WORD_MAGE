@@ -15,7 +15,47 @@
     look: a => { G.look(a[0] ? +a[0] : undefined, +a[1] || 0, +a[2] || 1); }, time: a => { G.time = a[0]; }, bgm: a => HV.audio.play(a[0]), stop: () => HV.audio.stop(), log: a => U.log(a.join(' ')), st: a => { const e = g(a[0]); if (e) e.s[a[1]] = +a[2]; }, add: a => { if (!g(a[1])) W.add(HV.thing(a[0], a[1], +a[2], +a[3], { mood: a[4], temp: 1 })); }, drop: a => W.drop(a[0]), word: a => { U.talkClose(); return Y.learn(a[0]); }, give: a => { U.talkClose(); HV.give(a[0]); return HV.wait(900); }, item: a => { HV.S.items[a[0]] = (HV.S.items[a[0]] || 0) + (+a[1] || 1); se('item'); U.toast(`<b>${HV.gear.ITEMS[a[0]].name}</b> ×${+a[1] || 1} を もらった`); },
     win7: () => { G.win7 = 1; se('light'); }, exp: a => HV.gain(+a[0]), title: a => { U.talkClose(); const q = a.join(' ').split('|'); return U.title(q[0], q[1]); }, fade: a => U.fade(+a[0], +a[1] || 500, a[2]), close: () => U.talkClose(), flip: a => { const e = g(a[0]); if (e) e.flip = +a[1]; }, poke: a => { const e = g(a[0]); if (e) G.poke(e, +a[1] || 0, +a[2] || 0); }, ev: a => { const e = g(a[1]); if (e) X.ev(a[0], G.body(e)); }, say: a => { U.say(a[0], a.slice(1).join(' ')); }, set: a => set(a[0]),
   };
-  const D = ST.play = async txt => { const L = []; txt.trim().split('\n').forEach(q => { q = q.trim(); if (!q) return; if (L.length && q[0] !== '@' && !q.includes('|')) L[L.length - 1] += '\n' + q; else L.push(q); }); for (const ln of L) { if (ln[0] === '@') { const a = ln.slice(1).split(' '), f = C[a.shift()]; if (!f) throw new Error('台本：' + ln); await f(a); continue; } const i = ln.indexOf('|'), h = ln.slice(0, i).split(':'), t = ln.slice(i + 1); await U.line(h[0] === '-' ? '' : h[0], h[1] || 'normal', t, { name: h[2] }); } };
+  const lines = txt => {
+    const list = [];
+    for (const raw of txt.trim().split('\n')) {
+      const q = raw.trim();
+      if (!q) continue;
+      if (list.length && q[0] !== '@' && !q.includes('|')) list[list.length - 1] += '\n' + q;
+      else list.push(q);
+    }
+    return list;
+  };
+  function dialogue(ln) {
+    const i = ln.indexOf('|'), [id, mood, name] = ln.slice(0, i).split(':');
+    return [id === '-' ? '' : id, mood || 'normal', ln.slice(i + 1), { name }];
+  }
+  const D = ST.play = async txt => {
+    for (const ln of lines(txt)) {
+      if (ln[0] !== '@') { await U.line(...dialogue(ln)); continue; }
+      const a = ln.slice(1).split(' '), f = C[a.shift()];
+      if (!f) throw new Error('台本：' + ln);
+      await f(a);
+    }
+  };
+  // 一つの台詞を複数の字幕に分けても、ログと通常会話は元の台本単位。
+  async function movie(id, txt, counts = []) {
+    const result = await HV.movie?.show(id);
+    const played = result?.reason === 'end' || result?.reason === 'skip';
+    if (played) X.clear();
+    if (HV.$('#fade').classList.contains('on')) await U.fade(0, 480);
+    const rows = lines(txt);
+    let offset = 0;
+    for (const [i, row] of rows.entries()) {
+      const [k,m,text,o] = dialogue(row), count = counts[i] || 1;
+      const shown = result?.read.slice(offset, offset + count) || [];
+      offset += count;
+      if (played || shown.length === count) { U.rememberLine(k,text,o); continue; }
+      // 上映中に描画が止まったら、読み終えた字幕を除いて続ける。ログには全文を残す。
+      const prefix = shown.join('').replace(/\n/g, '');
+      const rest = text.startsWith(prefix) ? text.slice(prefix.length).trimStart() : text;
+      await U.line(k,m,rest,{ ...o, historyText:text });
+    }
+  }
   const ask = (k, m, t, o) => U.ask(k, m, t, o);
   const go = (p, o) => { U.talkClose(); return Y.enter(p, Object.assign({ noStory: 1 }, o || {})); };
   const scene = f => HV.hold(async () => { U.closeCard(); await U.show(() => typeof f === 'string' ? D(f) : f()); });
@@ -108,11 +148,18 @@
       U.talkClose(); await U.fade(1, 900); HV.gain(4, 1); HV.S.bag = ['mebae', 'seifuku'];
     } });
   // ---- 学院・到着 ----
-  step({ id: 'a1', ph: 'arrive', at: 'court', goal: 'ロッタのトランクを なんとかする',
+  step({ id: 'a1', ph: 'arrive', at: 'court', dark: 1, goal: 'ロッタのトランクを なんとかする',
     hints: ['重くて うごかない。……重くなければ？', 'トランクを さわって、「ルフ」を となえてみよう。'],
-    before: () => go('court', { quick: 1, noTitle: 1 }),
+    before: () => go('court', { quick: 1, noTitle: 1, dark: 1 }),
     intro: async () => {
-      G.look(780, -60, 1.12); await U.title('それから ひと月', 'ハルヴェルン魔法学院'); G.look();
+      HV.movie?.prepare('departure');
+      await U.title('それから ひと月', '旅立ちの朝');
+      await movie('departure', `
+        fin:smile|……行ってきます、じいちゃん。
+        -|ふりむくたびに、村の 時計塔が 小さくなった。
+        -|そして、丘を こえると――
+        -|ハルヴェルン魔法学院
+        fin:wow|（じいちゃん。ぼく、着いたよ。）`);
       await D(`
         fin:wow|うわあ……。一、二、三、四、五、六。塔が、六つ！
         fin:smile|しばふの影も、一、二、三、四、五、六……
@@ -753,6 +800,9 @@
     },
     near: c => c.kind !== 'cast' ? null : c.R.some(r => r.e.id === 'libra') ? ['lotta', 'worry', 'ふるえてる……。もっと、やさしい言葉。フィンなら 知ってるよ。'] : null,
     outro: async () => {
+      // 解決した言葉までを既存の段で保存し、再読込でも報酬はこの段の末尾で一度だけ渡す。
+      HV.save();
+      HV.movie?.prepare('home');
       const w = HV.S.f.kindw || 'sana';
       await D(`
         -|${{ sana: '『サナ』。紙のからだの 破れ目が、ひとつずつ、そっと とじていく。', ami: '『アミ』。……長いしっぽが、ぴたりと 止まった。', som: '『ソム』。三百年 ねむらなかった目が、ゆっくりと 細くなった。' }[w]}
@@ -767,11 +817,12 @@
         const far = Math.min(1, i / 60); X.add('home', L.x - 60 + (Math.random() - .5) * (120 + far * 1300), 480 + Math.random() * 150 - far * 30, { w: ks[i % 13], r: 26 + Math.random() * 46, col: HV.WORDS[ks[i % 13]].hue, vx: (Math.random() - .5) * 130, vy: -40 - Math.random() * 110, life: 2.5 + Math.random() });
         if (i % 24 === 0) { se('find'); G.flash = Math.max(G.flash || 0, .22); } if (i % 6 === 0) await HV.wait(i < 36 ? 190 : 110);
       } await HV.wait(1500); G.look(); L.act = 0;
-      await D(`
+      await movie('home', `
         -|何千という字が、窓から、天井から、夜空へ 飛びたっていった。丘へ。町へ。学院へ。それぞれの、帰るところへ。
         lotta:laugh|きれーーーい！！
         fin:brave|（じいちゃんの言葉！ 「スプーン」も、うちの 家の言葉も、このなかに……！）
-        -|フィンは、最後の一文字が 見えなくなるまで さがした。\n……家の言葉らしい字だけは、どこにも なかった。
+        -|フィンは、最後の一文字が 見えなくなるまで さがした。\n……家の言葉らしい字だけは、どこにも なかった。`, [2,1,1,2]);
+      await D(`
         fin:sad|…………。
         libra:sad:大紙魚リブラ|……ソノ、イエノ コトバ。ワタシ、タベテ、イナイ。
         fin:wow|え……？

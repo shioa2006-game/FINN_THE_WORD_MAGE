@@ -3,6 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {build}=require('../story.cjs');
 const {start,end,replace}=require('./render.cjs');
+const {source,visit,get,vals}=require('./source.cjs');
 const root=path.join(__dirname,'../..'), dir=path.join(root,'story/chapters/ch01');
 const read=f=>fs.readFileSync(path.join(root,'js',f+'.js'),'utf8').replace(/\r\n?/g,'\n');
 const base=build('ch01',dir,read);
@@ -23,6 +24,40 @@ assert.equal(new Set(rows.map(r=>r.id)).size,rows.length);
 const scenes=fs.readFileSync(path.join(dir,'SCENES.md'),'utf8');
 assert.deepEqual([...scenes.matchAll(/<a id="([a-z0-9]+)"><\/a>/g)].map(m=>m[1]),steps.map(s=>s.id));
 assert(!rows.some(r=>r.kind==='要確認'));
+// 映像内の改行だけを除き、話者・空白・区切りを会話ログと突き合わせる。
+function subtitles() {
+  const story=source(read('story')), ids=[];
+  visit(story.ast,(n,pathNodes)=>{
+    if (n.type!=='CallExpression'||story.raw(n.callee)!=='movie') return;
+    const [key,,split]=n.arguments, id=key.value;
+    const {group}=story.context(n,pathNodes);
+    ids.push([group,id]);
+    const log=dialogue(group).filter(r=>r.when.includes('上映 '+id+'・会話ログ'));
+    const counts=split?vals(split):log.map(()=>1);
+    assert.deepEqual(counts,id==='home'?[2,1,1,2]:[1,1,1,1,1],id);
+    assert.equal(counts.length,log.length,id);
+    const film=source(read('../lab/cinematics/chapters/ch01/'+id));
+    const lines=[];
+    visit(film.ast,c=>{
+      if(c.type!=='CallExpression'||film.raw(c.callee)!=='Film.register')return;
+      assert.equal(c.arguments[0].value,id);
+      for(const cut of c.arguments[1].elements)
+        lines.push(...get(cut,'lines').elements.map(vals));
+    });
+    for(const [i,row] of log.entries()) {
+      const part=lines.splice(0,counts[i]);
+      assert.equal(part.length,counts[i],row.id);
+      for (const [,,text,name] of part) {
+        assert.equal(typeof text,'string',row.id);
+        assert.equal(name||'',row.alias||base.doc.names[row.who]||'',row.id);
+      }
+      assert.equal(part.map(l=>l[2]).join('').replaceAll('\n',''),row.text.replaceAll('\n',''),row.id);
+    }
+    assert.equal(lines.length,0,id);
+  });
+  assert.deepEqual(ids,[['a1','departure'],['b2','home']]);
+  console.log('ムービー　旅立ち・夜の字幕11区間と本編ログ9行の話者・原文・順序 OK');
+}
 function diffTest() {
   const change=fn=>build('ch01',dir,k=>k==='story'?fn(read(k)):read(k));
   const row=dialogue('v1').find(x=>x.who==='fin');
@@ -145,5 +180,6 @@ function links() {
   console.log('資料のリンク・明示アンカー・出典行の範囲',count,'件 OK');
 }
 diffTest();
+subtitles();
 links();
 runtime().catch(e=>{console.error(e);process.exitCode=1;});

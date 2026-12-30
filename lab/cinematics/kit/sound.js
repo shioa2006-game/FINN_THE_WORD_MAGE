@@ -2,11 +2,15 @@
 (() => {
   'use strict';
   Film.Sound=class {
+    // 制作室では自前、本編では貸し出された効果音の出力だけを使う。null は無音。
+    route(output){this.output=output;}
     enable(){
+      if(this.output===null)return false;
       const Audio=window.AudioContext || window.webkitAudioContext;
       if(!Audio)return false;
-      const a=this.ctx ||= new Audio();
-      a.resume().catch(()=>{});
+      const a=this.ctx ||= this.output?.context || new Audio();
+      if(a.state==='closed')return false;
+      if(!document.hidden&&a.state!=='running')a.resume().catch(()=>{});
       if(!this.noise){
         const buf=this.noise=a.createBuffer(1,a.sampleRate*2,a.sampleRate);
         const d=buf.getChannelData(0);
@@ -14,7 +18,7 @@
       }
       return true;
     }
-    nodes=new Set();
+    nodes=new Map();
     cue(name,t){
       const a=this.ctx;
       if(!a||a.state==='closed')return;
@@ -23,9 +27,14 @@
         const g=a.createGain(),s=now+delay;
         g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(level,s+attack);
         g.gain.exponentialRampToValueAtTime(.00001,s+d);
-        out.connect(g).connect(a.destination);
-        this.nodes.add(node);
-        node.onended=()=>{this.nodes.delete(node);out.disconnect();g.disconnect();};
+        out.connect(g).connect(this.output || a.destination);
+        const release=()=>{
+          this.nodes.delete(node);node.onended=null;
+          if(node!==out)node.disconnect();
+          out.disconnect();g.disconnect();
+        };
+        this.nodes.set(node,release);
+        node.onended=release;
         node.start(s);node.stop(s+d+.01);
       };
       if(name==='breeze'||name==='cloth'){
@@ -69,12 +78,13 @@
       }
     }
     stop(){
-      for(const n of this.nodes){n.disconnect();n.stop();}
-      this.nodes.clear();
+      // タブが隠れ、共有音源が停止中でも、終了イベントを待たずに切り離す。
+      for(const [node,release] of this.nodes){node.stop();release();}
     }
     close(){
       this.stop();
-      if(this.ctx){this.ctx.close().catch(()=>{});this.ctx=this.noise=null;}
+      if(this.ctx&&this.output===undefined)this.ctx.close().catch(()=>{});
+      this.ctx=this.noise=null;
     }
   };
 })();
