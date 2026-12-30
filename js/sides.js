@@ -59,8 +59,8 @@
         @give tategami`); }, keep: ['lion'] },
     stonecat: { name: 'よくできた石像', at: 'town', open: () => HV.at('town'), t: '町に、やけに よくできた ネコの石像が ある。……彫ったのだろうか？', self: 1,
       done: () => { const e = g('stonecat'); return e && !e.s.stone; },
-      end: async () => { const e = g('stonecat'); W.drop('stonecat'); W.add(HV.thing('cat', 'stonecat2', e.x, e.y, { tags: 'vita', temp: 1 })); X.ev('unstone', G.body(e)); await D(`
-        -|「にゃっ」\n石像は、ぶるぶるっと 石のかけらを ふりはらった。
+      end: async () => { const m = unstone(); await D(`
+        -|「にゃっ」\n石像は、ぶるぶるっと 石のかけらを ふりはらった。`); U.talkClose(); await goHome(m); await D(`
         borg:cry|……ミケ……！ ……ミケだ……！ ……谷で……岩に まねっこ してから……もどれなく なってたの……
         fin:wow|ボルグさんの ネコだったんだ！
         borg:smile|……ありがと……。……お店……ちょっと……おまけする……`); coin(25); }, keep: ['stonecat'] },
@@ -120,6 +120,7 @@
       @give seven`); } }
     const kab = R.find(q => q.e.id === 'libra' && q.e.d.noHurt); if (kab && (HV.laws.EV[kab.ev] || {}).bad !== 1) U.say(g('libra') || 'nils', 'クスグッタイ。');
     await SD.check(); await gifts();
+    if (side('stonecat') === 2 && g('stonecat') && Q.stonecat.done()) await HV.hold(() => goHome(unstone())); // 「もとに もどす」のあとで、もう一度 といた時
   };
   // じっけん記録・白ぬけの ごほうび
   const gifts = async () => { const n = Object.keys(HV.S.rec).length, w = Object.keys(HV.S.white).length; for (const [k, ok, t, f] of [['g10', n >= 10, 'じっけん記録が 10こ たまった！<br>モルテン先生から「もっと こわしたまえ」', () => { HV.S.items.drop += 2; }], ['g20', n >= 20, 'じっけん記録が 20こ たまった！<br>モルテン先生から 焼きたてパンと 40コイン', () => { HV.S.items.pan += 3; HV.S.coin += 40; }], ['g30', n >= 30, 'じっけん記録が 30こ！<br>モルテン先生から「はちみつの こびん」', () => { if (!HV.S.bag.includes('ame')) HV.give('ame'); else HV.S.coin += 60; }], ['w8', w >= 8, '言葉を 8つ もどした！<br>ソルベリの町から 60コインの お礼', () => { HV.S.coin += 60; }], ['w12', w >= 12, 'ぜんぶの言葉を、呼びもどした！<br>学院から【言葉の番人】の 名が おくられた', () => { HV.S.coin += 100; HV.gain(40, 1); }]]) if (ok && !F(k)) { set(k); f(); se('quest'); await HV.wait(600); U.toast('<b>' + t.replace(/【|】/g, '') + '</b>', 'gold', 4600); } };
@@ -145,7 +146,11 @@
   const KEEP = { door: 'doorOpen', hedge: 'hedge', tor1: 'ruinlit', tor2: 'ruinlit', tor3: 'ruinlit', tor4: 'ruinlit', candle: 'hatfire', fbox: 1, sack: 0 }; SD.keep = id => { if (KEEP[id] && (KEEP[id] === 1 || F(KEEP[id]))) return true; return Object.keys(Q).some(k => side(k) === 2 && (Q[k].keep || []).includes(id)); };
   const WN = { pond: '池', forge: '鍛冶の炉', windmill: '風車', fountain: '噴水', fireplace: '暖炉', dict: '大辞典', musicbox: 'オルゴール', mushring: 'きのこの輪', bigkabu: '大カブさま', gpillar: '谷の石柱', oldlamp: '古いランプ', scarecrow: 'かかし' }; SD.nameOf = id => WN[id] || id;
   SD.WN = WN;
-  SD.dress = () => { const sc = g('stonecat'); if (sc && side('stonecat') === 2) { W.drop('stonecat'); W.add(HV.thing('cat', 'stonecat2', 610, 500, { tags: 'vita', temp: 1, name: 'ミケ' })); } const hd = g('hedge'); if (hd && F('hedge') && hd.s.fire) hd.s.fire = 0; };
+  // ミケの居場所は、飼い主ボルグの足元。像は絵の上の位置に立っているので、とけた時も そこから動かす
+  const MIKE = [900, 548], mike = (x, y) => W.add(HV.thing('cat', 'stonecat2', x, y, { tags: 'vita', temp: 1, name: 'ミケ' }));
+  const unstone = () => { const e = g('stonecat'), p = HV.objects.pos(e), m = mike(p.x, p.y); m._k = e._k; W.drop('stonecat'); X.ev('unstone', G.body(e)); return m; };
+  const goHome = async m => { for (const [x, y] of [[685, 640], [785, 612], MIKE]) await G.move(m, x, y, 280, 44); };
+  SD.dress = () => { const sc = g('stonecat'); if (sc && side('stonecat') === 2) { W.drop('stonecat'); mike(...MIKE); } const hd = g('hedge'); if (hd && F('hedge') && hd.s.fire) hd.s.fire = 0; };
   SD.freeGoal = () => { const w = 12 - Object.keys(HV.S.white).length, s = 6 - Object.keys(HV.S.shade).length; return w > 0 || s > 0 ? `すきなところへ（白いもの あと${Math.max(0, w)}・影だけの忘れもの あと${s}）` : F('g_kage') ? 'すきなところへ、すきな言葉を' : '森に、なにか ひそんでいる……'; };
   SD.freeHints = () => ['地図の 場所の下に「白」「影」の数が 出ている。のこっている数だ。', '白いもの：もとは どんなものだったかを 読んで、ぬけた言葉を ひとつ かけ直す。', '影だけの忘れもの：地面の 青い影を さわって「ノン・ニル」。中庭と 丘をのぞく、六つの場所に ひとつずつ。'];
 })();

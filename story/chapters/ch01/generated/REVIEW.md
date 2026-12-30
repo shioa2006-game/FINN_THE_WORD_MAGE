@@ -283,17 +283,17 @@
 | 出典 | 理由・場所 | 冒頭 |
 |---|---|---|
 | [story 18](../../../../js/story.js#L18) | 内部エラー / D | 台本： |
-| [sides 129](../../../../js/sides.js#L129) | 表示部品 / SD.acts / n | 買いもの |
-| [sides 129](../../../../js/sides.js#L129) | 表示部品 / SD.acts / n | 話す |
-| [sides 129](../../../../js/sides.js#L129) | 表示部品 / SD.acts / n | あける |
-| [sides 129](../../../../js/sides.js#L129) | 表示部品 / SD.acts / n | なでる |
-| [sides 137](../../../../js/sides.js#L137) | 表示部品 / SD.badge | 白 |
-| [sides 137](../../../../js/sides.js#L137) | 表示部品 / SD.badge | 白いもの |
-| [sides 137](../../../../js/sides.js#L137) | 表示部品 / SD.badge | 影 |
-| [sides 137](../../../../js/sides.js#L137) | 表示部品 / SD.badge | 影だけの忘れもの |
-| [sides 138](../../../../js/sides.js#L138) | 表示部品 / SD.badge | 頼 |
-| [sides 138](../../../../js/sides.js#L138) | 表示部品 / SD.badge | たのまれごと |
-| [sides 140](../../../../js/sides.js#L140) | 表示部品 / SD.badge | &lt;span class="${cls}" title="${name} あと${n}"&gt;&lt;i&gt;${mark}&lt;/i&gt;${n}&lt;/s |
+| [sides 130](../../../../js/sides.js#L130) | 表示部品 / SD.acts / n | 買いもの |
+| [sides 130](../../../../js/sides.js#L130) | 表示部品 / SD.acts / n | 話す |
+| [sides 130](../../../../js/sides.js#L130) | 表示部品 / SD.acts / n | あける |
+| [sides 130](../../../../js/sides.js#L130) | 表示部品 / SD.acts / n | なでる |
+| [sides 138](../../../../js/sides.js#L138) | 表示部品 / SD.badge | 白 |
+| [sides 138](../../../../js/sides.js#L138) | 表示部品 / SD.badge | 白いもの |
+| [sides 138](../../../../js/sides.js#L138) | 表示部品 / SD.badge | 影 |
+| [sides 138](../../../../js/sides.js#L138) | 表示部品 / SD.badge | 影だけの忘れもの |
+| [sides 139](../../../../js/sides.js#L139) | 表示部品 / SD.badge | 頼 |
+| [sides 139](../../../../js/sides.js#L139) | 表示部品 / SD.badge | たのまれごと |
+| [sides 141](../../../../js/sides.js#L141) | 表示部品 / SD.badge | &lt;span class="${cls}" title="${name} あと${n}"&gt;&lt;i&gt;${mark}&lt;/i&gt;${n}&lt;/s |
 | [lexicon 12](../../../../js/lexicon.js#L12) | 語形・翻訳 / W / ruf.noun | うかぶ |
 | [lexicon 12](../../../../js/lexicon.js#L12) | 語形・翻訳 / W / ruf.adj | ういている |
 | [lexicon 12](../../../../js/lexicon.js#L12) | 語形・翻訳 / W / ruf.te | ういていて |
@@ -536,7 +536,7 @@
 改行を LF に揃えた UTF-8 の SHA-256。抽出に現れない分岐・呼び出しの変更も検査対象。
 
 - [story.js](../../../../js/story.js)　dc53b7911378f15aac989bfff8b93d84e433a2eb0237dc0c30b251b8de8adaef
-- [sides.js](../../../../js/sides.js)　f19c16b4ab5ff153b4138fb272a97f1cf8b8e0c67b9a681b01d5fac35bfff27f
+- [sides.js](../../../../js/sides.js)　141543378f0574cf89af4434d86681813fff4a83b18cc2dac303de881808f4a9
 - [things.js](../../../../js/things.js)　5724fa86ba23bf70ba1b07efa40693c6819dfe13959e74cc15a45b68ffd9b299
 - [places.js](../../../../js/places.js)　13b2273cabbef649a7ed71669ce73240e9e5aa86c39fb1097b3a7281de56a45e
 - [gear.js](../../../../js/gear.js)　57802429ea920aec96072015c275c1478021380a1230caa3dc85f09622bde938

@@ -1142,45 +1142,45 @@
 {"id":"ch01-01094","part":"OPTIONAL","group":"restore","tag":"SD.after","kind":"台詞","who":"nils","mood":"smile","alias":"","text":"これ……徽章と いっしょに、あったんだ。フィンに 似合うと 思う。","when":"Object.keys(HV.S.shade).length === 6 && !F('seven')","file":"sides","line":119}
 {"id":"ch01-01095","part":"OPTIONAL","group":"restore","tag":"SD.after","kind":"指示","who":"","mood":"","alias":"","text":"@give seven","when":"Object.keys(HV.S.shade).length === 6 && !F('seven')","file":"sides","line":120}
 {"id":"ch01-01096","part":"OPTIONAL","group":"restore","tag":"SD.after","kind":"吹き出し","who":"g('libra') || 'nils'","mood":"","alias":"","text":"クスグッタイ。","when":"kab && (HV.laws.EV[kab.ev] || {}).bad !== 1","file":"sides","line":121}
-{"id":"ch01-01097","part":"OPTIONAL","group":"gifts","tag":"gifts","kind":"贈り物","who":"","mood":"","alias":"","text":"じっけん記録が 10こ たまった！<br>モルテン先生から「もっと こわしたまえ」","when":"g10 / n >= 10","file":"sides","line":125}
-{"id":"ch01-01098","part":"OPTIONAL","group":"gifts","tag":"gifts","kind":"贈り物","who":"","mood":"","alias":"","text":"じっけん記録が 20こ たまった！<br>モルテン先生から 焼きたてパンと 40コイン","when":"g20 / n >= 20","file":"sides","line":125}
-{"id":"ch01-01099","part":"OPTIONAL","group":"gifts","tag":"gifts","kind":"贈り物","who":"","mood":"","alias":"","text":"じっけん記録が 30こ！<br>モルテン先生から「はちみつの こびん」","when":"g30 / n >= 30","file":"sides","line":125}
-{"id":"ch01-01100","part":"OPTIONAL","group":"gifts","tag":"gifts","kind":"贈り物","who":"","mood":"","alias":"","text":"言葉を 8つ もどした！<br>ソルベリの町から 60コインの お礼","when":"w8 / w >= 8","file":"sides","line":125}
-{"id":"ch01-01101","part":"OPTIONAL","group":"gifts","tag":"gifts","kind":"贈り物","who":"","mood":"","alias":"","text":"ぜんぶの言葉を、呼びもどした！<br>学院から【言葉の番人】の 名が おくられた","when":"w12 / w >= 12","file":"sides","line":125}
-{"id":"ch01-01102","part":"OPTIONAL","group":"pet","tag":"PET / cat","kind":"吹き出し","who":"cat","mood":"","alias":"","text":"ごろごろごろ……","when":"","file":"sides","line":128}
-{"id":"ch01-01103","part":"OPTIONAL","group":"pet","tag":"PET / cat","kind":"吹き出し","who":"cat","mood":"","alias":"","text":"にゃ。（もっと、という顔）","when":"","file":"sides","line":128}
-{"id":"ch01-01104","part":"OPTIONAL","group":"pet","tag":"PET / cow","kind":"吹き出し","who":"cow","mood":"","alias":"","text":"もぉ〜（なめられた。べとべとだ）","when":"","file":"sides","line":128}
-{"id":"ch01-01105","part":"OPTIONAL","group":"pet","tag":"PET / cow","kind":"吹き出し","who":"cow","mood":"","alias":"","text":"もー。（満足そう）","when":"","file":"sides","line":128}
-{"id":"ch01-01106","part":"OPTIONAL","group":"pet","tag":"PET / sheep","kind":"吹き出し","who":"sheep","mood":"","alias":"","text":"もこ……もこ……（手が しずむ）","when":"","file":"sides","line":128}
-{"id":"ch01-01107","part":"OPTIONAL","group":"pet","tag":"PET / sheep","kind":"吹き出し","who":"sheep","mood":"","alias":"","text":"めぇ〜","when":"","file":"sides","line":128}
-{"id":"ch01-01108","part":"OPTIONAL","group":"pet","tag":"PET / birds","kind":"吹き出し","who":"birds","mood":"","alias":"","text":"くわっ♪","when":"","file":"sides","line":128}
-{"id":"ch01-01109","part":"OPTIONAL","group":"pet","tag":"PET / birds","kind":"吹き出し","who":"birds","mood":"","alias":"","text":"（ふたりで 首を かしげた）","when":"","file":"sides","line":128}
-{"id":"ch01-01110","part":"OPTIONAL","group":"pet","tag":"PET / owl","kind":"吹き出し","who":"owl","mood":"","alias":"","text":"ほう。……わるくない。","when":"","file":"sides","line":128}
-{"id":"ch01-01111","part":"OPTIONAL","group":"pet","tag":"PET / jarfrog","kind":"吹き出し","who":"jarfrog","mood":"","alias":"","text":"（びんごしに、鼻を くっつけてきた）","when":"","file":"sides","line":128}
-{"id":"ch01-01112","part":"OPTIONAL","group":"pet","tag":"PET / kaeru","kind":"吹き出し","who":"kaeru","mood":"","alias":"","text":"けろ〜ん♪ しっとり している。","when":"","file":"sides","line":128}
-{"id":"ch01-01113","part":"OPTIONAL","group":"pet","tag":"PET / usagi","kind":"吹き出し","who":"usagi","mood":"","alias":"","text":"ふんっ。（胸をはって なでさせてくれた）","when":"","file":"sides","line":128}
-{"id":"ch01-01114","part":"OPTIONAL","group":"pet","tag":"PET / libra","kind":"吹き出し","who":"libra","mood":"","alias":"","text":"かさ……かさ……（紙の においがする）","when":"","file":"sides","line":128}
-{"id":"ch01-01115","part":"OPTIONAL","group":"side","tag":"SD.act","kind":"吹き出し","who":"fin","mood":"","alias":"","text":"いばらの むこうだ。手が とどかない。","when":"!(a === 'shop') / !(a === 'pet') / a === 'open' / W.place === 'forest' && !F('hedge')","file":"sides","line":130}
-{"id":"ch01-01116","part":"OPTIONAL","group":"side","tag":"SD.act","kind":"案内","who":"","mood":"","alias":"","text":"<b>宝箱</b>をあけた！<br>35コイン と めくらまし粉","when":"!(a === 'shop') / !(a === 'pet') / a === 'open' / !(W.place === 'forest' && !F('hedge'))","file":"sides","line":130}
-{"id":"ch01-01117","part":"OPTIONAL","group":"white","tag":"WN / pond","kind":"名称","who":"","mood":"","alias":"","text":"池","when":"","file":"sides","line":146}
-{"id":"ch01-01118","part":"OPTIONAL","group":"white","tag":"WN / forge","kind":"名称","who":"","mood":"","alias":"","text":"鍛冶の炉","when":"","file":"sides","line":146}
-{"id":"ch01-01119","part":"OPTIONAL","group":"white","tag":"WN / windmill","kind":"名称","who":"","mood":"","alias":"","text":"風車","when":"","file":"sides","line":146}
-{"id":"ch01-01120","part":"OPTIONAL","group":"white","tag":"WN / fountain","kind":"名称","who":"","mood":"","alias":"","text":"噴水","when":"","file":"sides","line":146}
-{"id":"ch01-01121","part":"OPTIONAL","group":"white","tag":"WN / fireplace","kind":"名称","who":"","mood":"","alias":"","text":"暖炉","when":"","file":"sides","line":146}
-{"id":"ch01-01122","part":"OPTIONAL","group":"white","tag":"WN / dict","kind":"名称","who":"","mood":"","alias":"","text":"大辞典","when":"","file":"sides","line":146}
-{"id":"ch01-01123","part":"OPTIONAL","group":"white","tag":"WN / musicbox","kind":"名称","who":"","mood":"","alias":"","text":"オルゴール","when":"","file":"sides","line":146}
-{"id":"ch01-01124","part":"OPTIONAL","group":"white","tag":"WN / mushring","kind":"名称","who":"","mood":"","alias":"","text":"きのこの輪","when":"","file":"sides","line":146}
-{"id":"ch01-01125","part":"OPTIONAL","group":"white","tag":"WN / bigkabu","kind":"名称","who":"","mood":"","alias":"","text":"大カブさま","when":"","file":"sides","line":146}
-{"id":"ch01-01126","part":"OPTIONAL","group":"white","tag":"WN / gpillar","kind":"名称","who":"","mood":"","alias":"","text":"谷の石柱","when":"","file":"sides","line":146}
-{"id":"ch01-01127","part":"OPTIONAL","group":"white","tag":"WN / oldlamp","kind":"名称","who":"","mood":"","alias":"","text":"古いランプ","when":"","file":"sides","line":146}
-{"id":"ch01-01128","part":"OPTIONAL","group":"white","tag":"WN / scarecrow","kind":"名称","who":"","mood":"","alias":"","text":"かかし","when":"","file":"sides","line":146}
-{"id":"ch01-01129","part":"OPTIONAL","group":"side","tag":"SD.dress / name","kind":"名称","who":"","mood":"","alias":"","text":"ミケ","when":"sc && side('stonecat') === 2","file":"sides","line":148}
-{"id":"ch01-01130","part":"OPTIONAL","group":"side","tag":"SD.freeGoal","kind":"案内","who":"","mood":"","alias":"","text":"すきなところへ（白いもの あと${Math.max(0, w)}・影だけの忘れもの あと${s}）","when":"w > 0 || s > 0","file":"sides","line":149}
-{"id":"ch01-01131","part":"OPTIONAL","group":"side","tag":"SD.freeGoal","kind":"案内","who":"","mood":"","alias":"","text":"すきなところへ、すきな言葉を","when":"!(w > 0 || s > 0) / F('g_kage')","file":"sides","line":149}
-{"id":"ch01-01132","part":"OPTIONAL","group":"side","tag":"SD.freeGoal","kind":"案内","who":"","mood":"","alias":"","text":"森に、なにか ひそんでいる……","when":"!(w > 0 || s > 0) / !(F('g_kage'))","file":"sides","line":149}
-{"id":"ch01-01133","part":"OPTIONAL","group":"side","tag":"SD.freeHints","kind":"案内","who":"","mood":"","alias":"","text":"地図の 場所の下に「白」「影」の数が 出ている。のこっている数だ。","when":"","file":"sides","line":150}
-{"id":"ch01-01134","part":"OPTIONAL","group":"side","tag":"SD.freeHints","kind":"案内","who":"","mood":"","alias":"","text":"白いもの：もとは どんなものだったかを 読んで、ぬけた言葉を ひとつ かけ直す。","when":"","file":"sides","line":150}
-{"id":"ch01-01135","part":"OPTIONAL","group":"side","tag":"SD.freeHints","kind":"案内","who":"","mood":"","alias":"","text":"影だけの忘れもの：地面の 青い影を さわって「ノン・ニル」。中庭と 丘をのぞく、六つの場所に ひとつずつ。","when":"","file":"sides","line":150}
+{"id":"ch01-01097","part":"OPTIONAL","group":"gifts","tag":"gifts","kind":"贈り物","who":"","mood":"","alias":"","text":"じっけん記録が 10こ たまった！<br>モルテン先生から「もっと こわしたまえ」","when":"g10 / n >= 10","file":"sides","line":126}
+{"id":"ch01-01098","part":"OPTIONAL","group":"gifts","tag":"gifts","kind":"贈り物","who":"","mood":"","alias":"","text":"じっけん記録が 20こ たまった！<br>モルテン先生から 焼きたてパンと 40コイン","when":"g20 / n >= 20","file":"sides","line":126}
+{"id":"ch01-01099","part":"OPTIONAL","group":"gifts","tag":"gifts","kind":"贈り物","who":"","mood":"","alias":"","text":"じっけん記録が 30こ！<br>モルテン先生から「はちみつの こびん」","when":"g30 / n >= 30","file":"sides","line":126}
+{"id":"ch01-01100","part":"OPTIONAL","group":"gifts","tag":"gifts","kind":"贈り物","who":"","mood":"","alias":"","text":"言葉を 8つ もどした！<br>ソルベリの町から 60コインの お礼","when":"w8 / w >= 8","file":"sides","line":126}
+{"id":"ch01-01101","part":"OPTIONAL","group":"gifts","tag":"gifts","kind":"贈り物","who":"","mood":"","alias":"","text":"ぜんぶの言葉を、呼びもどした！<br>学院から【言葉の番人】の 名が おくられた","when":"w12 / w >= 12","file":"sides","line":126}
+{"id":"ch01-01102","part":"OPTIONAL","group":"pet","tag":"PET / cat","kind":"吹き出し","who":"cat","mood":"","alias":"","text":"ごろごろごろ……","when":"","file":"sides","line":129}
+{"id":"ch01-01103","part":"OPTIONAL","group":"pet","tag":"PET / cat","kind":"吹き出し","who":"cat","mood":"","alias":"","text":"にゃ。（もっと、という顔）","when":"","file":"sides","line":129}
+{"id":"ch01-01104","part":"OPTIONAL","group":"pet","tag":"PET / cow","kind":"吹き出し","who":"cow","mood":"","alias":"","text":"もぉ〜（なめられた。べとべとだ）","when":"","file":"sides","line":129}
+{"id":"ch01-01105","part":"OPTIONAL","group":"pet","tag":"PET / cow","kind":"吹き出し","who":"cow","mood":"","alias":"","text":"もー。（満足そう）","when":"","file":"sides","line":129}
+{"id":"ch01-01106","part":"OPTIONAL","group":"pet","tag":"PET / sheep","kind":"吹き出し","who":"sheep","mood":"","alias":"","text":"もこ……もこ……（手が しずむ）","when":"","file":"sides","line":129}
+{"id":"ch01-01107","part":"OPTIONAL","group":"pet","tag":"PET / sheep","kind":"吹き出し","who":"sheep","mood":"","alias":"","text":"めぇ〜","when":"","file":"sides","line":129}
+{"id":"ch01-01108","part":"OPTIONAL","group":"pet","tag":"PET / birds","kind":"吹き出し","who":"birds","mood":"","alias":"","text":"くわっ♪","when":"","file":"sides","line":129}
+{"id":"ch01-01109","part":"OPTIONAL","group":"pet","tag":"PET / birds","kind":"吹き出し","who":"birds","mood":"","alias":"","text":"（ふたりで 首を かしげた）","when":"","file":"sides","line":129}
+{"id":"ch01-01110","part":"OPTIONAL","group":"pet","tag":"PET / owl","kind":"吹き出し","who":"owl","mood":"","alias":"","text":"ほう。……わるくない。","when":"","file":"sides","line":129}
+{"id":"ch01-01111","part":"OPTIONAL","group":"pet","tag":"PET / jarfrog","kind":"吹き出し","who":"jarfrog","mood":"","alias":"","text":"（びんごしに、鼻を くっつけてきた）","when":"","file":"sides","line":129}
+{"id":"ch01-01112","part":"OPTIONAL","group":"pet","tag":"PET / kaeru","kind":"吹き出し","who":"kaeru","mood":"","alias":"","text":"けろ〜ん♪ しっとり している。","when":"","file":"sides","line":129}
+{"id":"ch01-01113","part":"OPTIONAL","group":"pet","tag":"PET / usagi","kind":"吹き出し","who":"usagi","mood":"","alias":"","text":"ふんっ。（胸をはって なでさせてくれた）","when":"","file":"sides","line":129}
+{"id":"ch01-01114","part":"OPTIONAL","group":"pet","tag":"PET / libra","kind":"吹き出し","who":"libra","mood":"","alias":"","text":"かさ……かさ……（紙の においがする）","when":"","file":"sides","line":129}
+{"id":"ch01-01115","part":"OPTIONAL","group":"side","tag":"SD.act","kind":"吹き出し","who":"fin","mood":"","alias":"","text":"いばらの むこうだ。手が とどかない。","when":"!(a === 'shop') / !(a === 'pet') / a === 'open' / W.place === 'forest' && !F('hedge')","file":"sides","line":131}
+{"id":"ch01-01116","part":"OPTIONAL","group":"side","tag":"SD.act","kind":"案内","who":"","mood":"","alias":"","text":"<b>宝箱</b>をあけた！<br>35コイン と めくらまし粉","when":"!(a === 'shop') / !(a === 'pet') / a === 'open' / !(W.place === 'forest' && !F('hedge'))","file":"sides","line":131}
+{"id":"ch01-01117","part":"OPTIONAL","group":"white","tag":"WN / pond","kind":"名称","who":"","mood":"","alias":"","text":"池","when":"","file":"sides","line":147}
+{"id":"ch01-01118","part":"OPTIONAL","group":"white","tag":"WN / forge","kind":"名称","who":"","mood":"","alias":"","text":"鍛冶の炉","when":"","file":"sides","line":147}
+{"id":"ch01-01119","part":"OPTIONAL","group":"white","tag":"WN / windmill","kind":"名称","who":"","mood":"","alias":"","text":"風車","when":"","file":"sides","line":147}
+{"id":"ch01-01120","part":"OPTIONAL","group":"white","tag":"WN / fountain","kind":"名称","who":"","mood":"","alias":"","text":"噴水","when":"","file":"sides","line":147}
+{"id":"ch01-01121","part":"OPTIONAL","group":"white","tag":"WN / fireplace","kind":"名称","who":"","mood":"","alias":"","text":"暖炉","when":"","file":"sides","line":147}
+{"id":"ch01-01122","part":"OPTIONAL","group":"white","tag":"WN / dict","kind":"名称","who":"","mood":"","alias":"","text":"大辞典","when":"","file":"sides","line":147}
+{"id":"ch01-01123","part":"OPTIONAL","group":"white","tag":"WN / musicbox","kind":"名称","who":"","mood":"","alias":"","text":"オルゴール","when":"","file":"sides","line":147}
+{"id":"ch01-01124","part":"OPTIONAL","group":"white","tag":"WN / mushring","kind":"名称","who":"","mood":"","alias":"","text":"きのこの輪","when":"","file":"sides","line":147}
+{"id":"ch01-01125","part":"OPTIONAL","group":"white","tag":"WN / bigkabu","kind":"名称","who":"","mood":"","alias":"","text":"大カブさま","when":"","file":"sides","line":147}
+{"id":"ch01-01126","part":"OPTIONAL","group":"white","tag":"WN / gpillar","kind":"名称","who":"","mood":"","alias":"","text":"谷の石柱","when":"","file":"sides","line":147}
+{"id":"ch01-01127","part":"OPTIONAL","group":"white","tag":"WN / oldlamp","kind":"名称","who":"","mood":"","alias":"","text":"古いランプ","when":"","file":"sides","line":147}
+{"id":"ch01-01128","part":"OPTIONAL","group":"white","tag":"WN / scarecrow","kind":"名称","who":"","mood":"","alias":"","text":"かかし","when":"","file":"sides","line":147}
+{"id":"ch01-01129","part":"OPTIONAL","group":"side","tag":"mike / name","kind":"名称","who":"","mood":"","alias":"","text":"ミケ","when":"","file":"sides","line":150}
+{"id":"ch01-01130","part":"OPTIONAL","group":"side","tag":"SD.freeGoal","kind":"案内","who":"","mood":"","alias":"","text":"すきなところへ（白いもの あと${Math.max(0, w)}・影だけの忘れもの あと${s}）","when":"w > 0 || s > 0","file":"sides","line":154}
+{"id":"ch01-01131","part":"OPTIONAL","group":"side","tag":"SD.freeGoal","kind":"案内","who":"","mood":"","alias":"","text":"すきなところへ、すきな言葉を","when":"!(w > 0 || s > 0) / F('g_kage')","file":"sides","line":154}
+{"id":"ch01-01132","part":"OPTIONAL","group":"side","tag":"SD.freeGoal","kind":"案内","who":"","mood":"","alias":"","text":"森に、なにか ひそんでいる……","when":"!(w > 0 || s > 0) / !(F('g_kage'))","file":"sides","line":154}
+{"id":"ch01-01133","part":"OPTIONAL","group":"side","tag":"SD.freeHints","kind":"案内","who":"","mood":"","alias":"","text":"地図の 場所の下に「白」「影」の数が 出ている。のこっている数だ。","when":"","file":"sides","line":155}
+{"id":"ch01-01134","part":"OPTIONAL","group":"side","tag":"SD.freeHints","kind":"案内","who":"","mood":"","alias":"","text":"白いもの：もとは どんなものだったかを 読んで、ぬけた言葉を ひとつ かけ直す。","when":"","file":"sides","line":155}
+{"id":"ch01-01135","part":"OPTIONAL","group":"side","tag":"SD.freeHints","kind":"案内","who":"","mood":"","alias":"","text":"影だけの忘れもの：地面の 青い影を さわって「ノン・ニル」。中庭と 丘をのぞく、六つの場所に ひとつずつ。","when":"","file":"sides","line":155}
 {"id":"ch01-01136","part":"OPTIONAL","group":"things","tag":"rock","kind":"名称","who":"","mood":"","alias":"","text":"大きな岩","when":"","file":"things","line":7}
 {"id":"ch01-01137","part":"OPTIONAL","group":"things","tag":"rock","kind":"説明","who":"","mood":"","alias":"","text":"どっしりした岩。おしても 引いても、びくともしない。","when":"","file":"things","line":7}
 {"id":"ch01-01138","part":"OPTIONAL","group":"things","tag":"stone","kind":"名称","who":"","mood":"","alias":"","text":"石","when":"","file":"things","line":8}
