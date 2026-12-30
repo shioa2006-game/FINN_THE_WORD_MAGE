@@ -17,8 +17,10 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 
-# 一時出力のみ。研究室の資料や計測データは追跡する
+# 検証は tmp/<工程>/<担当>-<実行ID>/ に分離。選んだ資料・計測データは追跡する
 /.migration/
 /tmp/
 /test-results/
 /playwright-report/
+/blob-report/
+/playwright/.auth/
