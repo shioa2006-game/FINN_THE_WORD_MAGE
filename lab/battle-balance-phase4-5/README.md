@@ -5,6 +5,8 @@
 - 対象：v0.3.0（コミット 32b0db5）
 - 見る：[ダッシュボード](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/battle-balance-phase4-5/)（本編からの入口はありません）
 
+**続き（Phase 4.5-D）**：経験者の再プレイ評価を受けた V5〜V9 の比較は [phase4-5d/](phase4-5d/README.md) にあります（[ダッシュボード](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/battle-balance-phase4-5/phase4-5d/)）。ここから下の V0〜V4 の記録は、比べられるようにそのまま残しています。
+
 > 下の資料は、どれも攻略や結末にふれます。
 
 ## どれを読むか

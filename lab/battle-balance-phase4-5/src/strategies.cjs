@@ -112,5 +112,6 @@ const list = {
   'P10-lock': planner('探索：なにもさせない', { tier: 3, deep: 1, keep: 8, lock: 1, w: { hit: -.2, fear: 2.2, voice: 1.4, keep: 1 } }),
   P9: planner('環境だけで戦う', { tier: 3, envOnly: 1, deep: 1, keep: 6, fight: 1 }),
 };
+Object.assign(list, require('./veteran.cjs').list); // 経験者 A・B（Phase 4.5-D）
 Object.keys(list).forEach(k => (list[k].id = k));
 module.exports = { list, planner, fixed, onAlly, novice, turtle, worth, FIX };

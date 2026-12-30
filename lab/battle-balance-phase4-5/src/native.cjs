@@ -33,10 +33,10 @@ class Stuck extends Error { } // 決着がつかないまま 巡が進みつづ�
 
 /* opts: { variant, state(HV) … 開始時の HV.S を ととのえる } */
 function open(opts) {
-  opts = opts || {}; const { patches, main } = opts.variant || {};
+  opts = opts || {}; const { patches, main, at } = opts.variant || {};
   const win = { console, Math, JSON, performance: { now: () => 0 }, setTimeout: f => { Promise.resolve().then(f); return 0; }, clearTimeout() { }, requestAnimationFrame() { return 0; }, addEventListener() { }, localStorage: { getItem: () => null, setItem() { } }, innerWidth: 1280, innerHeight: 720, devicePixelRatio: 1 };
   win.window = win; win.document = { querySelector: () => hole(), querySelectorAll: () => [], createElement: () => hole(), addEventListener() { }, body: hole() }; win.HV = {};
-  const ctx = vm.createContext(win), run = f => vm.runInContext(patched(f, patches, main), ctx, { filename: 'js/' + f });
+  const ctx = vm.createContext(win), run = f => vm.runInContext(patched(f, patches, main, at), ctx, { filename: 'js/' + f });
   ['core.js', 'lexicon.js', 'laws.js', 'battle.js', 'bestiary.js', 'gear.js', 'things.js', 'react.js', 'places.js'].forEach(run);
   const HV = ctx.HV, api = { HV, log: [], act: null, onRound: null };
   if (opts.variant && opts.variant.setup) opts.variant.setup(HV);
@@ -45,7 +45,7 @@ function open(opts) {
   HV.scenes = {}; Object.keys(HV.places).forEach(k => { HV.scenes[k] = { name: k, bgm: '' }; });
   HV.audio = { se: n => { if (n === 'lose') throw new Lost('まけ'); }, play() { }, stop() { }, start() { }, word() { }, now: '' };
   // 舞台：本物の stage.js から「世界」の部分だけを使う
-  const st = raw('stage.js', main), i = st.indexOf('  // ---- 世界 ----'), j = st.indexOf('})();', i); if (i < 0 || j < 0) throw new Error('stage.js の「世界」の部分が 見つからない');
+  const st = raw('stage.js', main, at), i = st.indexOf('  // ---- 世界 ----'), j = st.indexOf('})();', i); if (i < 0 || j < 0) throw new Error('stage.js の「世界」の部分が 見つからない');
   HV.stage = Object.assign(Object.create(null), { cam: {}, move: (e, x, y) => { if (e) { e.x = x; e.y = y; } return Promise.resolve(); }, look() { }, snap() { }, poke() { }, body: () => ({ cx: 0, cy: 0, w: 1, h: 1, f: 0 }), box: () => ({ x: 0, y: 0, w: 1, h: 1 }), head: () => ({ x: 0, y: 0 }), pt: () => ({ x: 0, y: 0 }), dim: () => [1, 1], resize() { }, t: 0 });
   HV.world = { ents: [], place: '', scene: null };
   vm.runInContext(`(function(){const HV=window.HV,W=HV.world,G=HV.stage,L=HV.laws;\n${st.slice(i, j)}\n})()`, ctx, { filename: 'js/stage.js#世界' });

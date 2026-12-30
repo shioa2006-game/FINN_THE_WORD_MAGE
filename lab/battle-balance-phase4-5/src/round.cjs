@@ -12,7 +12,7 @@ function start(HV, spec) {
   const B = HV.battle, S = spec.S, hero = HV.gear.hero(S), lv = hero.lv, solo = spec.solo;
   const fresh = spec.first === false ? [] : [...new Set(spec.foes)].filter(k => HV.beasts[k].see);
   const env = (spec.env || ['stone']).map((k, i) => { const e = ENVDEF[k] || [k, HV.things[k].name]; return HV.thing(e[0], 'env' + i, SPOT[i][0], SPOT[i][1], k === 'puddle' ? { size: 1 } : {}); });
-  const b = B.create({ hero, lotta: solo ? null : HV.gear.lotta(lv), nils: solo ? null : HV.gear.nils(lv), foes: spec.foes, env, palKnown: !!S.ami, scale: spec.scale, opt: { noFlee: spec.noFlee, look: !solo && fresh.length, stale: S.words.length >= 4 } });
+  const b = B.create({ hero, lotta: solo ? null : HV.gear.lotta(lv), nils: solo ? null : HV.gear.nils(lv), foes: spec.foes, env, palKnown: !!S.ami, scale: spec.scale, help: spec.help, opt: { noFlee: spec.noFlee, look: !solo && fresh.length, stale: S.words.length >= 4 } });
   b.ents.forEach(e => { if (e.d.person && e.side === 'a') e.d = Object.assign({}, HV.things[e.kind], { hp: e.max, noShadow: 0 }); });
   (spec.carry || []).forEach((q, i) => { const e = b.ents.filter(z => z.side === 'e')[i]; if (!e || !q) return; Object.assign(e.s, q.s); e.size = Math.max(0, e.size0 + (q.size || 0)); if (q.dmg) e.hp = Math.max(1, e.hp - q.dmg); if (e.s.up && !e.d.flyer) e.t.up = 2; if (e.s.fire && !e.d.fireBody) e.t.fire = 2; if (e.s.ice) e.t.ice = 1; if (e.s.sleep) e.t.sleep = 2; });
   B.plan(b);

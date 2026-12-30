@@ -6,11 +6,12 @@ const games = {};
 const game = v => games[v] || (games[v] = require('./game.cjs').loadGame(v === 'V0' ? null : require('./variants.cjs').get(v)));
 
 // 作戦の くらべ： watch … ずっと「手を出さない」／mix … 声が 三分の一を切るか だれかが半分を切ったら 手を出さない、ととのったら 共闘にもどす
-const withStance = (pol, how) => Object.assign((f, rng, mem) => { const b = f.b, bad = b.voice < b.maxVoice / 3 || f.HV.battle.party(b).some(p => p.hp < p.max * .5); return Object.assign({}, pol(f, rng, mem), { stance: how === 'watch' || bad ? 'watch' : 'fight' }); }, { random: pol.random, label: pol.label, key: pol.key });
+const withStance = (pol, how) => Object.assign((f, rng, mem) => { const b = f.b, bad = b.voice < b.maxVoice / 3 || f.HV.battle.party(b).some(p => p.hp < p.max * .5); return Object.assign({}, pol(f, rng, mem), { stance: how === 'watch' || bad ? 'watch' : 'fight' }); }, { random: pol.random, label: pol.label, key: pol.key, seed: pol.seed });
 function one(j) {
-  const HV = game(j.v), S = require('./stages.cjs'), M = require('./meter.cjs'), P = require('./strategies.cjs'), rngOf = require('./rng.cjs'), pol0 = j.on ? P.onAlly('x', j.fx[0], j.on, j.po) : j.fx ? P.fixed('x', j.fx, j.po) : j.planner ? P.planner('x', j.planner) : P.list[j.p], c = S.condition(HV, j.id, j.g, j.o), pol = j.stance ? withStance(pol0, j.stance) : pol0, spec = Object.assign({}, S.ENC[j.id], { S: c }, j.spec), n = pol.random ? j.n || 60 : 1, L = [];
-  for (let i = 0; i < n; i++) L.push(M.play(HV, spec, pol, { rng: rngOf(rngOf.hash(j.id + '/' + (j.p || 'x')) + i * 7919 + (j.seed || 0)), cap: j.cap || 40, log: j.log, quick: j.quick }));
-  return j.raw ? L : sum(j, c, L);
+  const HV = game(j.v); if (j.vet || (j.p && /^V[AB]/.test(j.p))) require('./veteran.cjs').forget(HV);
+  const S = require('./stages.cjs'), M = require('./meter.cjs'), P = require('./strategies.cjs'), rngOf = require('./rng.cjs'), pol0 = j.on ? P.onAlly('x', j.fx[0], j.on, j.po) : j.fx ? P.fixed('x', j.fx, j.po) : j.planner ? P.planner('x', j.planner) : j.vet ? require('./veteran.cjs').veteran('x', j.vet) : P.list[j.p], c = S.condition(HV, j.id, j.g, j.o), pol = j.stance ? withStance(pol0, j.stance) : pol0, spec = Object.assign({}, S.ENC[j.id], { S: c }, j.spec), n = pol.random ? j.n || 60 : 1, L = [];
+  for (let i = 0; i < n; i++) L.push(M.play(HV, spec, pol, { rng: rngOf(rngOf.hash(j.id + '/' + (pol.seed || j.p || 'x')) + i * 7919 + (j.seed || 0)), cap: j.cap || 40, log: j.log, quick: j.quick }));
+  return j.raw ? L : j.more ? require('./more.cjs').sum(j, c, L, sum(j, c, L)) : sum(j, c, L);
 }
 function sum(j, c, L) {
   const n = L.length, avg = f => mean(L.map(f)), W = L.filter(r => r.res === 'win'), keys = o => { const a = {}; L.forEach(r => Object.keys(o(r)).forEach(k => add(a, k, o(r)[k]))); Object.keys(a).forEach(k => (a[k] = r1(a[k] / n))); return a; };

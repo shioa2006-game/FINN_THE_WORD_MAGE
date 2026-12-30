@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>戦闘バランスの研究室 Phase 4.5-D</title>
+<link rel="icon" href="../../character-art/crest.svg">
+<link rel="stylesheet" href="../view/style.css">
+<style>
+.wide{width:100%}.dots text.n{font-size:13px;fill:var(--ink)}.goal{fill:var(--band)}.legend i.dot{width:10px;height:10px;border-radius:50%}.legend i.band{width:18px;height:10px;border-radius:2px;background:var(--band)}
+.tile em{font-style:normal;font-size:12px;color:var(--ink2);display:block}.tile b small{font-size:13px;font-weight:500;color:var(--ink2);margin:0 10px 0 3px}
+#tiles{grid-template-columns:repeat(5,1fr)}td.up{font-weight:650}.note{font-size:13px;color:var(--ink2);margin:8px 0 0}td i{font-style:normal;color:var(--ink2);margin-right:4px}
+#map .map button{width:48px}#map .map thead th{width:48px;word-break:normal;overflow-wrap:anywhere}#map{padding:2px 5px 5px 0}
+@media (max-width:820px){#tiles{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>戦闘バランスの研究室　Phase 4.5-D</h1>
+  <p>経験者の再プレイ評価を受けて、V5（いまの本編）から V9 までを比べた記録です。勝率は<b>計算上の行動モデル</b>のもので、人の勝率ではありません。本編はまだ変えていません。攻略と結末にふれます。以前の V0〜V4 は<a href="../">前の研究室</a>にそのまま残しています。</p>
+</header>
+<form id="filters" aria-label="条件">
+  <fieldset><legend>案</legend><span id="f-v" class="seg"></span></fieldset>
+  <fieldset><legend>育ち</legend><span id="f-g" class="seg"></span></fieldset>
+  <label>戦闘<select id="f-id"></select></label>
+</form>
+<main>
+  <section><h2 id="t-tiles"></h2><p class="sub" id="about"></p><div id="tiles"></div></section>
+  <section><h2 id="t-goal"></h2><p class="sub">左から右へ、勝率 0〜100%。灰色の帯は目安の範囲で、上が A、下が B のものです。点が離れているほど、予告を見る価値が大きい戦闘です。</p><div class="legend" id="lg-goal"></div><div id="goal"></div><details><summary>表で見る</summary><div class="scroll" id="goal-t"></div></details></section>
+  <section><h2 id="t-cmp"></h2><p class="sub">おなじ戦闘、おなじ育ちで、案だけを変えたとき。</p><div class="legend" id="lg-cmp"></div><div id="cmp"></div><details><summary>表で見る</summary><div class="scroll" id="cmp-t"></div></details></section>
+  <section><h2 id="t-battle"></h2><p class="sub">小さい字が V5、大きい字が選んだ案。回数は一戦あたりの平均です。「守りの割合」は、本来うけるはずだった痛みのうち、ニルスのかばう・手当てが消した割合。</p><div class="scroll" id="battle"></div></section>
+  <section><h2>行動モデル × 戦闘</h2><p class="sub">横が戦闘、縦が行動モデル。マスを選ぶと「戦闘」が切りかわります。</p><div class="row"><span id="f-m" class="seg" role="group" aria-label="数字"></span></div><div class="scroll" id="map"></div></section>
+  <section><h2 id="t-hp"></h2><p class="sub" id="hp-note"></p><div class="legend" id="lg-hp"></div><div class="pair" id="hp"></div></section>
+  <section><h2>一巡ずつの記録</h2><p class="sub">予告 → フィン → 仲間 → 相手 → ときが進む、の順。左が A、右が B。</p><div class="pair" id="log"></div></section>
+  <section><h2 id="t-sense"></h2><p class="sub">行動モデルの仮定を変えたとき。人の手際は分からないので、結論がどこまで仮定しだいかを示します。V5・V8・V9 だけ計算しています。</p><div class="legend" id="lg-sense"></div><div id="sense"></div><details><summary>表で見る</summary><div class="scroll" id="sense-t"></div></details></section>
+  <section><h2>V9 の部品を一つずつ戻す</h2><p class="sub">どの変更が効いているか。勝率（%）で、A／B／初心者3種の平均。いま選んでいる育ちが「物語だけ」ならその値、それ以外は「ふつうの寄り道」の値です。</p><div class="scroll" id="abl"></div></section>
+  <section><h2>負けたあと「手をかりる」を選んだとき（V9）</h2><p class="sub">一度負けた人だけが選べ、うける痛みが半分になります。選ばなければ何も変わりません。</p><div class="legend" id="lg-help"></div><div class="pair" id="help"></div></section>
+  <section><h2 id="t-lv"></h2><p class="sub">Lv だけを変えたとき。言葉・装備・道具は「ふつうの寄り道」のまま。育てる手ごたえが残っているかを見ます。</p><div class="legend" id="lg-lv"></div><div class="pair" id="lv"></div></section>
+</main>
+<footer><p>この画面は本編の記録に触れません。　資料：<a href="README.md">README</a>　<a href="RECOMMENDATION.md">推奨案</a>　<a href="RESULTS.md">結果</a>　<a href="TURN_ANALYSIS.md">経過の分析</a>　<a href="PLAYER_MODELS.md">行動モデル</a>　<a href="IMPLEMENTATION_4-5E.md">本編への反映仕様</a>　<a href="VERIFICATION.md">検証と限界</a></p></footer>
+<div id="tip" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
