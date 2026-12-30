@@ -29,5 +29,7 @@ with sync_playwright() as p:
     for n,c in ST:
         try: r=pg.evaluate("async c=>{const B=BOT,sl=ms=>new Promise(r=>setTimeout(r,ms));await B.idle();const v=await eval('(async()=>{'+c+'})()');await B.idle();return v+'  '+B.log.splice(0).join(' ')}",R+c); print(f'{time.time()-t0:5.1f}s {n} → {r}')
         except Exception as e: print('✗',n,str(e)[:420]); pg.evaluate("()=>{document.querySelectorAll('.sheet .x').forEach(x=>x.click())}")
+        if n=='生地':  # 通常程度の寄り道。第2章の引き継ぎ検証用に中間点も残す。
+            open(f'{CK}/main_normal.json','w',encoding='utf-8').write(pg.evaluate("()=>JSON.stringify(HV.S)"))
         if out: pg.screenshot(path=f'{out}/f_{ST.index((n,c))}.jpg',type='jpeg',quality=75)
     open(f'{CK}/main_free.json','w',encoding='utf-8').write(pg.evaluate("()=>JSON.stringify(HV.S)")); b.close()

@@ -876,7 +876,7 @@
         odile:smile|さあ、スープが 冷める。
         fin:think|（紙魚に「この字を 外に出すな」と頼んだのは、六人。……六人が、かくしたかったものって、なんだろう）`); set('asked6'); } } });
   // ---- 夕暮れ ----
-  step({ id: 's1', ph: 'dusk', at: null, before: async () => { await U.fade(1, 900); await go('court', { quick: 1, noTitle: 1 }); }, goal: () => `かすれた字を よみとく（${Math.min(3, (HV.S.sight.nil || []).length)}／3）`,
+  step({ id: 's1', ph: 'dusk', at: null, onSeen: 1, before: async () => { await U.fade(1, 900); await go('court', { quick: 1, noTitle: 1 }); }, goal: () => `かすれた字を よみとく（${Math.min(3, (HV.S.sight.nil || []).length)}／3）`,
     where: () => { const q = HV.S.sight.nil || []; return q.includes('hooks') || q.length >= 3 ? 'court' : q.includes('nils') && q.includes('shadow7') ? 'hall' : 'court'; },
     hints: ['夕暮れの いまなら、かすれた字が 読める。ひとつめは、ニルスの札。', 'ふたつめは、中庭にのびた 七つめの影。塔の影は みんな、根もとに 塔がある。……ひとつだけ、ない。みっつめは、大広間の……旗が ならんだ壁。', '中庭で「ニルス」と「七つめの影」（噴水の すぐ手前、道の上に のびた影）を さわる。地図で 大広間へ行き、壁の旗のあいだの「鉤」を さわる。'],
     intro: `
@@ -935,7 +935,7 @@
   step({ id: 'zz', ph: 'free', at: null, goal: () => HV.sides.freeGoal(), hints: () => HV.sides.freeHints(), test: () => false });
 
   // ================= すすめる しくみ =================
-  const cur = () => Z.find(q => q.id === HV.S.step) || Z[0], idx = () => Z.indexOf(cur());
+  const cur = () => ST.steps.find(q => q.id === HV.S.step);
   ST.dark = p => { const st = cur(); return !!st.dark && st.at === p && !F('in_' + st.id); }; // 暗いまま はじまる語りか
   ST.cur = cur; const val = (v, ...a) => typeof v === 'function' ? v(...a) : v;
   let running = 0;
@@ -960,10 +960,10 @@
       }
     } finally { running = 0; Y.hud(); U.refresh(); }
   };
-  const next = async st => { const i = Z.indexOf(st), n = Z[i + 1]; if (!n) return; HV.S.step = n.id; HV.S.phase = n.ph; set('ok_' + st.id); Y.undo.length = 0; HV.save(); Y.hud(); if (n.ph !== st.ph) { se('quest'); U.badge('map', 1); } ST.dress(); };
+  const next = async st => { const i = ST.steps.indexOf(st), n = ST.steps[i + 1]; if (!n) return; HV.S.step = n.id; HV.S.phase = n.ph; set('ok_' + st.id); Y.undo.length = 0; HV.save(); Y.hud(); if (n.ph !== st.ph) { se('quest'); U.badge('map', 1); } ST.dress(); };
   ST.check = (kind, R, sp, T) => run({ kind, R: R || [], sp, T });
   ST.enter = async () => { U.badge('map', 0); await run({ kind: 'enter', R: [] }); };
-  ST.seen = () => { const st = cur(); if (st.near && st.id === 's1') run({ kind: 'seen', R: [] }); };
+  ST.seen = () => { const st = cur(); if (st.near && st.onSeen) run({ kind: 'seen', R: [] }); };
   ST.goal = () => { const st = cur(); if (!HV.S.step) return ''; if (st.at && W.place && W.place !== st.at) return st.go || `地図から「${HV.scenes[st.at].name.split('・').pop()}」へ`; return val(st.goal) || ''; };
   ST.where = () => { const st = cur(); return st.where ? st.where() : st.at; }; ST.key = () => cur().id;
   ST.hints = () => { const st = cur(); if (st.at && W.place !== st.at) return [`右上の「地図」を ひらいて、★のついた 場所を おす。`]; return val(st.hints) || ['まずは、あたりを よく見てみよう。']; };
@@ -1038,5 +1038,6 @@
     lamper: () => HV.S.side.lamps === 2 ? ['lamper:happy|見たまえ、六つとも ともっている。こういう晩は、だれも 道に まよわない。'] : ['lamper:sad|点灯夫の オーレだ。……面目ない。火の言葉が 出てこんのだ。六つの街灯が、もう 二晩 暗いまま。子どもたちが、夜道を こわがってね。'],
   };
   const PALTALK = { usagi: 'ぷいっ、と そっぽを向いた。……でも、逃げない。', kaeru: 'けろ〜ん♪' };
-  ST.talk = e => HV.hold(async () => { const S = HV.S, st = cur(), id = e.id; try { if (e.s.sleep) { U.say(e, '……すう……すう……'); return; } if (e.s.stone) { U.say(e, '…………（石なので、しゃべれない）'); return; } if (e.s.ice) { U.say(e, '…………（かちこちだ）'); return; } if (st.talk && st.talk[id] && (!st.at || st.at === W.place)) { await scene(st.talk[id]); } else if (!(await HV.sides.talk(e))) { const l = (TALK[e.kind] || (() => [PALTALK[e.kind] ? `-|${PALTALK[e.kind]}` : '-|……。']))(), k = S.talk || (S.talk = {}), i = (k[id] || 0) % l.length; k[id] = (k[id] || 0) + 1; await scene(l[i]); } } finally { ST.dress(); } }).then(() => ST.check('talk'));
+  ST.talks = { TALK, PALTALK };
+  ST.talk = e => HV.hold(async () => { const S = HV.S, st = cur(), id = e.id; try { if (e.s.sleep) { U.say(e, '……すう……すう……'); return; } if (e.s.stone) { U.say(e, '…………（石なので、しゃべれない）'); return; } if (e.s.ice) { U.say(e, '…………（かちこちだ）'); return; } if (st.talk && st.talk[id] && (!st.at || st.at === W.place)) { await scene(st.talk[id]); } else if (!(await HV.sides.talk(e))) { const { TALK, PALTALK } = ST.talks, l = (TALK[e.kind] || (() => [PALTALK[e.kind] ? `-|${PALTALK[e.kind]}` : '-|……。']))(), k = S.talk || (S.talk = {}), i = (k[id] || 0) % l.length; k[id] = (k[id] || 0) + 1; await scene(l[i]); } } finally { ST.dress(); } }).then(() => ST.check('talk'));
 })();

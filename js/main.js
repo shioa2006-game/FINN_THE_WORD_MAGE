@@ -96,8 +96,10 @@
       await U.fade(1, 500);
       ttl?.remove(); ttl = null; detach();
       store.open(source);
-      H.S = sv || H.newState();
-      H.S.ch ??= 1;
+      const next = sv || H.newState();
+      next.ch ??= 1;
+      H.chapters.select(next);
+      H.S = next;
       if (fresh) H.S.step = H.story.steps[0].id;
       $('#hud').hidden = $('#panel').hidden = false; H.lock = 0;
       const place = H.S.place;

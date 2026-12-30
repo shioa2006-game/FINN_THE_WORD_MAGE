@@ -22,7 +22,7 @@
   Y.harm = () => { if (!Q.who || !(Q.who.sel||Q.who.ids) || !HV.lang.read(Q.fx).list.some(k => HARM.has(k.w + (k.neg ? '-' : '')))) return []; return U.targets().filter(e => W.fighting ? e.side === 'a' && !e.summoned : e.d.person && e.id !== 'fin'); };
 
   // ---- しらべる ----
-  const GATE = { ruf: () => 1, vita: () => HV.F('vitaOpen'), nil: () => HV.ph('dusk') || HV.F('nil'), ami: () => HV.at('lounge'), vel: () => HV.at('town'), sana: () => 0, tor: () => HV.at('gorge'), non: () => 0 }; Y.readable = w => (GATE[w] ? !!GATE[w]() : HV.at('class1'));
+  Y.readable = w => HV.access.readable(w);
   const rememberClue = (w, k) => {
     const s = HV.S.sight[w] || (HV.S.sight[w] = []);
     if (s.includes(k)) return false;
@@ -47,7 +47,7 @@
     if (e.s.hid) { const n = Y.see(e, 'nil'); return { text: '地面に、影だけが ある。……影の もちぬしは、どこにも いない。', words: S.words.includes('nil') ? [{ w: 'nil', k: 1 }] : [{ w: 'nil', n: Y.readable('nil') ? S.sight.nil.length + '/3' : 'かすれて 読めない' }], note: '', acts: readAct(['nil']), fresh: n }; }
     if (e.lost.length) { text = `まっしろだ。${e.d.lostText || ''}`; note = '言葉が ひとつ ぬけている。ぬけた言葉を かけ直せば、色が もどるかもしれない。'; }
     else if (e.s.stone && !/tera/.test(e.d.tags || '')) text = 'かちこちの 石になっている。'; else if (e.s.burnt) text = e.s.fire ? 'ぼうぼうと 燃えている。' : 'かさかさに かれて、ちぢれている。……ちょっと かわいそう。'; else if (e.s.ice) text = 'ひんやり 凍っている。'; else if (!e.d.person && text === (HV.things[e.kind] || {}).t) text = nowText(e) || text;
-    const un = []; L.wordsOf(e).forEach(w => { if (e.d.nohid && w === 'nil') { } if (S.words.includes(w)) { words.push({ w, k: 1 }); return; } if (w === 'vita' && !HV.F('vitaOpen')) return; if (w === 'ami' && !HV.at('lounge')) return; if (e.d.person && e.id !== 'nils' && !['ami', 'gran', 'vita'].includes(w)) return; if (Y.see(e, w)) un.fresh = 1; un.push(w); words.push({ w, n: Y.readable(w) ? Math.min(3, S.sight[w].length) + '/3' : 'かすれて 読めない' }); });
+    const un = []; L.wordsOf(e).forEach(w => { if (e.d.nohid && w === 'nil') { } if (S.words.includes(w)) { words.push({ w, k: 1 }); return; } if ((w === 'vita' || w === 'ami') && !Y.readable(w)) return; if (e.d.person && e.id !== 'nils' && !['ami', 'gran', 'vita'].includes(w)) return; if (Y.see(e, w)) un.fresh = 1; un.push(w); words.push({ w, n: Y.readable(w) ? Math.min(3, S.sight[w].length) + '/3' : 'かすれて 読めない' }); });
     if (e.kind === 'nils' && !S.words.includes('nil') && !words.some(q => q.w === 'nil')) { Y.see(e, 'nil'); words.push({ w: 'nil', n: Y.readable('nil') ? Math.min(3, S.sight.nil.length) + '/3' : 'かすれて 読めない' }); un.push('nil'); }
     if (e.kind === 'hooks' && HV.ph('dusk') && !S.words.includes('nil')) { Y.see(e, 'nil'); words.push({ w: 'nil', n: Math.min(3, S.sight.nil.length) + '/3' }); un.push('nil'); }
     if (isFoe(e) || W.fighting && e.side === 'e') { note = (S.beasts[e.kind] ? 'わけ：' + e.d.why + '　' : '') + (e.d.tip || ''); if (!W.fighting) acts.push({ a: 'fight', n: 'たたかう', c: 'red' }); }
@@ -120,7 +120,7 @@
   Y.remember = sp => { const S = HV.S, k = JSON.stringify([sp.who.sel || 0, sp.fx]); S.hist = S.hist.filter(h => JSON.stringify([h.sel || 0, h.fx]) !== k); S.hist.unshift({ sel: sp.who.sel || 0, fx: sp.fx }); S.hist.length = Math.min(S.hist.length, 14); };
 
   Y.cast = async () => {
-    if (HV.busy()) return; const sp = U.spell(), T = U.targets(), toks = HV.lang.read(sp.fx).list; if (!sp.who || !toks.length) return; if (!T.length) { U.tip('当てはまるものが、ここには ない。'); return; } if (U.needTo() && !sp.to) return;
+    if (HV.busy()) return; const sp = U.spell(), T = U.targets(), toks = HV.lang.read(sp.fx).list; if (!sp.who || !toks.length) return; if (!T.length) { U.tip('当てはまるものが、ここには ない。'); return; } if (U.needTo(toks, T) && !sp.to) return;
     if (W.fighting && !HV.auto) { const h = Y.harm(), key = h.length ? JSON.stringify(sp) : ''; if (key && Q.sure !== key) { Q.sure = key; se('ng'); U.tip(`${kan(h.map(e => e.name))}も 入っている。それでも よければ、もう一度 「となえる」。`); return; } } Q.sure = '';
     U.closeCard(); U.remember(sp); Y.remember(sp); HV.S.casts++; if (W.fighting) { HV.fight.cast(sp); return; }
     await HV.hold(async () => {

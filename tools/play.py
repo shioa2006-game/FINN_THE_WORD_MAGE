@@ -21,7 +21,9 @@ ALT=dict(MAIN,**{'a1':"await B.cast('lotta',['ruf']);await B.cast('trunk',['ruf'
 'f1':"await B.read('mr1','mushring','d1').catch(()=>0);await B.go('library');await B.card('rl1');const q=document.querySelector('#card [data-a=read]');if(q){q.click();await new Promise(r=>setTimeout(r,40));document.querySelector('.opts [data-i=\"0\"]').click();await new Promise(r=>setTimeout(r,40));await B.idle()}await B.go('forest');await B.cast(['lumi','ruf'].slice(0,1),['non','lumi']);if(HV.world.fighting)await B.fight((b,f)=>b.voice>=3&&f.some(e=>e.s.light)?[['lumi'],['non','lumi']]:B.ig(b,f))",
 'f2':"await B.cast('hedge',['non','tera'])",'r1':"await B.cast('gh1',['ig']);if(HV.world.fighting)await B.fight(B.ig);if(HV.S.step==='r1'){await B.cast('gh2',['ig'])}if(HV.world.fighting)await B.fight(B.ig);if(HV.S.step==='r1'){await B.cast('gm1',['ruf'])}",'r2':"await B.cast('bridge',['sil'])",'r3':"await B.enc('shika');await B.fight((b,f)=>b.voice>=3&&!['ak','non','ig'].some(w=>b.eaten[w])?[f[0].id,['ak','non','ig']]:B.ig(b,f))",
 'i3':"await B.cast('door',['ig','ak'])",'b1':"await B.enc('libra');await B.fight((b,f)=>f[0].intent&&f[0].intent.k==='eat'&&!b.eaten.ami?[f[0].id,['ami']]:B.ig(b,f))",'b2':"await B.cast('libra',['ig']);await B.cast('libra',['ami'])"})
-PL=ALT if R=='alt' else MAIN
+# 物語だけ。宿題をシル（おばけカボチャ・花だん・鉢植え）にすると、任意5語に頼らず通せる。
+SHORT=dict(MAIN, t2="await B.card('pumpkin');await B.go('court');await B.card('bed1');await B.go('class');await B.read('pot')")
+PL={'alt':ALT, 'short':SHORT}.get(R,MAIN)
 RUN="async ([id,code,at])=>{const B=BOT;if(at)await B.go(at);await B.idle();if(HV.S.step!==id)return 'skip '+HV.S.step;await eval('(async()=>{'+code+'})()');await B.idle();return HV.S.step+' '+HV.world.place+' Lv'+HV.gear.lvOf(HV.S.exp)+' exp'+HV.S.exp+' 語'+HV.S.words.length+(B.lost?' 負'+B.lost:'')+(B.log.length?'  '+B.log.splice(0).join(' '):'')}"
 with sync_playwright() as p:
     b=p.chromium.launch(channel='msedge',args=['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']); pg=b.new_page(viewport={'width':1280,'height':720}); errs=[]

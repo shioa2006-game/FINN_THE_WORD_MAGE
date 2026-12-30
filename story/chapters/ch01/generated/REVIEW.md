@@ -536,17 +536,17 @@
 
 改行を LF に揃えた UTF-8 の SHA-256。抽出に現れない分岐・呼び出しの変更も検査対象。
 
-- [story.js](../../../../js/story.js)　2b098c5dd66bcbaee3c220ed95ced30862c2623afa64d73351f857d691b85766
+- [story.js](../../../../js/story.js)　beb926ff2d9af3d01df84c37da5d2531c08f0a6891c87108fb9c133b58ca4fc7
 - [sides.js](../../../../js/sides.js)　2bf7939f77693dde8ead2286f218c8043768f9bd9c2f5bde6715d9d4718f5830
 - [things.js](../../../../js/things.js)　5724fa86ba23bf70ba1b07efa40693c6819dfe13959e74cc15a45b68ffd9b299
-- [places.js](../../../../js/places.js)　13b2273cabbef649a7ed71669ce73240e9e5aa86c39fb1097b3a7281de56a45e
+- [places.js](../../../../js/places.js)　9b51bfa03bea187afae7a17d678630f8dc4c9bc3da56f9f34a3667fd1270d904
 - [gear.js](../../../../js/gear.js)　57802429ea920aec96072015c275c1478021380a1230caa3dc85f09622bde938
 - [lexicon.js](../../../../js/lexicon.js)　31ed5348691a5d9628efdef55a316cf046ab341b9ae9528ea60eedde037d5536
 - [book.js](../../../../js/book.js)　05440ad1b5256914db9069bd4235030b329c99d8460f8eb4686a1cc81d781742
-- [play.js](../../../../js/play.js)　5208458e90bf5283b4d4245af2b9c5b1eadc21a61ec7819a7214184a5e29f5b3
+- [play.js](../../../../js/play.js)　5483859334e5770eb4b2c901ee22a924c38edd1897672653516a6906a157c5b8
 - [react.js](../../../../js/react.js)　6f443e384ee657eac3068848fba689afa4a1af10fdce6fb0a267709592a53200
 - [bestiary.js](../../../../js/bestiary.js)　28ae358948e0095078b0b17c1f1bdf88cd8ebffb31f5f99189b59662f80e9973
-- [fight.js](../../../../js/fight.js)　a192f1fac8a24f9af907561fbd0a81a5b3b1fd3e3674a424b06897a7025ec3bd
+- [fight.js](../../../../js/fight.js)　5394a9f5473e6bb04ff1aea665c0ab5abeaaead5c7aef9e5e2d96ed5c1f232de
 - [battle.js](../../../../js/battle.js)　1d8b8862b96dfc467fe2caf9a87172b9fddcef526bb60b44d96bf225a2ac3c08
 - [laws.js](../../../../js/laws.js)　13a41c6e2508b31637405b66f0baed385ed173e59db0c813721a05a9869d96ad
 - [scenes/indoor.js](../../../../js/scenes/indoor.js)　6b238bcb1e4a82ae6198216d2692fcdded1e9714d7644cbe7f1dc76513574913

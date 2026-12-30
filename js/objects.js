@@ -21,9 +21,12 @@
     gorge:{gpillar:[439,452,1.3],gbush:[54,494],gh1:[499,543],gm1:[643,639],gh2:[654,514],birds:[460,638]},
     hill:{sheep1:[625,467],sheep2:[486,468],inga:[1022,568],scarecrow:[1431,535]}
   };
+  const first=()=>!H.chapters||H.chapters.current.id===1;
   function place(e){
     const w=H.world;
     if(w.fighting)return;
+    // 同じ中庭でも第一章の足元補正を持ち越さない。未指定なら元の座標。
+    if(!first())return H.places[w.place]?.points?.[e.id];
     if(w.place==='court'){
       if(e.kind==='shadow7')return H.stage.tower7?[800,276]:[890,657];
       if(H.ph('arrive')&&e.id==='lotta')return [580,591];
@@ -37,7 +40,7 @@
   const pos=e=>{
     // 中庭の戦闘では奥列も石畳に立つ。手番計算や移動先の論理座標は従来のまま。
     if(H.world.place==='court'&&H.world.fighting)return {x:e.x,y:615+(e.y-565)*.76};
-    if(H.world.place==='court'&&H.ph('arrive')&&e.id==='nils'&&!H.world.fighting)
+    if(first()&&H.world.place==='court'&&H.ph('arrive')&&e.id==='nils'&&!H.world.fighting)
       return {x:e.x+85*H.clamp((1040-e.x)/190,0,1),y:e.y};
     const q=place(e),u=e._tw;
     if(!q)return e;
@@ -85,15 +88,18 @@
   // 物は状態別の面、人物と固有の構造物は指周辺だけを再描画する。
   const masks=new Map(),probe=P.canvas(43,43).getContext('2d',{willReadFrequently:true});
   let bytes=0,scene,pending=[];
+  function clear(){
+    // 川面と橋の大判の絵は、谷の探索画面にいる間だけ保持する。
+    if(scene==='gorge:false'&&A.vivid?.gorge){
+      A.vivid.gorge.clear();
+      A.vivid.gorge.reset();
+    }
+    scene=undefined;pending=[];masks.clear();bytes=0;A.reach.clear();
+  }
   function begin(){
     const key=H.world.place+':'+!!H.world.fighting;
     if(scene!==key){
-      // 川面と橋の大判の絵は、谷の探索画面にいる間だけ保持する。
-      if(scene==='gorge:false'&&A.vivid?.gorge){
-        A.vivid.gorge.clear();
-        A.vivid.gorge.reset();
-      }
-      scene=key;masks.clear();bytes=0;A.reach.clear();A.bank.enter(key);
+      clear();scene=key;A.bank.enter(key);
       // 移動中にだけ大物の輪郭を1コマ1個ずつ準備し、最初の押下で待たせない。
       pending=H.world.ents.filter(e=>!e.gone&&(e.kind==='bigtree'||e.kind==='hedge'));
     }else if(pending.length){
@@ -255,5 +261,5 @@
     if(hit.length>1&&exposedEdge(hit[0],hit[1],x,y,art)) [hit[0],hit[1]]=[hit[1],hit[0]];
     return [...new Set([...mark,...hit,...glass,...near.sort((a,b)=>a.d-b.d).map(q=>q.e)])];
   }
-  H.objects={begin,owns,draw,lights,pos,scale,info,bounds,mask,candidates,warm,impact,point,anchors,dim:e=>A.size(type(e)),bytes:()=>bytes};
+  H.objects={begin,clear(){clear();A.bank.clear();},owns,draw,lights,pos,scale,info,bounds,mask,candidates,warm,impact,point,anchors,dim:e=>A.size(type(e)),bytes:()=>bytes};
 })(HV,ObjectArt);

@@ -16,14 +16,21 @@
     U.refresh();
   };
   U.spell=()=>({who:Q.who && (Q.who.id ? source(ids().slice()) : {sel:Q.who.sel.slice()}),fx:Q.fx.slice(),to:Q.to});
-  U.cost=()=>(Q.who?.sel?.length||0)+Q.fx.length;
-  U.needTo=()=>HV.lang.read(Q.fx).list.some(t=>t.w==='vel'&&!t.neg)&&targets().some(e=>!e.d.wheel);
+  // 条件もノンも一語。入力上限・予告と castG の消費は同じ数え方にそろえる。
+  U.cost=()=>HV.battle.cost(Q);
+  const allowance=hero=>W.fighting?HV.bt.breath:(hero||HV.gear.hero(HV.S)).breath;
   const pool=()=>W.ents.filter(e=>!e.gone&&!e.ghost&&!e.down&&!e.noPick);
-  const targets=()=>Q.who?.ids ? ids().map(id=>W.get(id)).filter(e=>e&&pool().includes(e)) : Q.who ? L.targets(pool(),Q.who) : [];
+  const targets=()=>{
+    if(!Q.who)return [];
+    const all=pool();
+    return Q.who.ids ? ids().map(id=>all.find(e=>e.id===id)).filter(Boolean) : L.targets(all,Q.who);
+  };
+  // 翻訳と詠唱では、その時点で読み取った命令と候補だけで判定する。回転のみなら行き先不要。
+  U.needTo=(tokens=HV.lang.read(Q.fx).list,T)=>tokens.some(t=>t.w==='vel'&&!t.neg)&&(T||targets()).some(e=>!e.d.wheel);
   U.targets=targets;U.pool=pool;
   const chip=(t,i,mode)=>'<button type="button" class="chip" data-m="'+mode+'" data-i="'+i+'" aria-label="'+WD[t].kana+'を編集">'+mark(t)+'<b>'+WD[t].kana+'</b></button>';
   // 複数の指名は性質を使う授業が終わってから。戦闘は従来どおり、一体か性質で指定する。
-  const mayGroup = () => !W.fighting && HV.at('lounge') && HV.F('sel');
+  const mayGroup = () => !W.fighting && HV.access.group();
   const nameOf = e => e.s.hid ? '影' : e.name;
   const canSee = e => !e.gone && !e.ghost && !e.down && !e.noPick && !e.s.hid &&
     (!e.d.hideBy||HV.F(e.d.hideBy)) && (e.kind!=='shadow7'||HV.F('tower7')||HV.S.sight.nil?.includes('shadow7'));
@@ -91,8 +98,9 @@
     if(!Q.who && previous.who.sel)Q.who={sel:previous.who.sel.slice()};
     Q.fx=previous.fx.slice();Q.to=previous.to;
     Q.focus='fx';Q.pop=null;
-    if(!U.needTo() || ids().includes(Q.to) || !pool().some(e=>e.id===Q.to))Q.to=null;
-    if(U.needTo()&&!Q.to)Q.focus='to';
+    const need=U.needTo();
+    if(!need || ids().includes(Q.to) || !pool().some(e=>e.id===Q.to))Q.to=null;
+    if(need&&!Q.to)Q.focus='to';
     U.closeCard(); U.refresh(); HV.play.preview();se('tap');
   }
   function controls(k){
@@ -226,11 +234,18 @@
     const s = e.target.closest('[data-s]'); if (s) { const k = s.dataset.s; if (k === 'del') { del(); return; } if (k === 'clear') { se('del');Q.fx=[];Q.to=null;Q.pop=null;Q.focus='fx';if(Q.who?.sel)Q.who=null;U.refresh(); HV.play.preview(); return; } HV.play.side(k); }
   }
   function tile(w) {
-    const S = HV.S, hero = HV.gear.hero(S), max = W.fighting ? HV.bt.breath : hero.breath; if (Q.focus === 'to') Q.focus = 'fx';
+    const max = allowance(); if (Q.focus === 'to') Q.focus = 'fx';
     if (U.cost() >= max) { se('ng'); U.tip(`ひと息で 唱えられるのは、${max}語まで。`); return; } if (W.fighting && HV.bt.eaten[w]) { se('ng'); U.tip(`「${WD[w].kana}」の字は、食べられている！`); return; }
     const a = Q.focus === 'who' && Q.who && Q.who.sel ? Q.who.sel : Q.fx; a.push(w); Q.pop = null; HV.audio.word(w, HV.lang.read(a).list.at(-1)?.neg || false); if (Q.focus !== 'who' && w === 'vel' && a[a.length - 2] !== 'non' && U.needTo() && !Q.to) { Q.focus = 'to'; U.tip('どこへ 飛ばす？ 行き先を さわって。'); } U.closeCard(); U.refresh(); HV.play.preview();
   }
   const ER = { breath: m => `ひと息で 唱えられるのは ${m}語まで。`, voice: () => '声が 足りない。「息をつく」で ととのえよう。', eaten: () => '食べられた字が、まじっている！' };
+  // 習得語の順序と配置の判定を分離。幅を測る時は4通りの表記に必要な最大幅を渡す。
+  // 本編の短い画面は従来のCSSで折り返す。新語用の列数は実際の表記を確認してから採用する。
+  U.tileLayout=(n,{compact=false,width=Infinity,gap=0,minTile=0}={})=>{
+    const full=n>8;
+    const wrap=full&&(compact||n*minTile+(n-1)*gap>width);
+    return {full,rows:wrap?2:1,columns:wrap?Math.max(8,Math.ceil(n/2)):Math.max(1,n)};
+  };
   // ---- パネルを描きなおす ----
   // 作戦は参加者で決める。行動可能な味方だけを数えると、仲間が倒れたときにも消えてしまう。
   U.hasPartner = b => b.ents.some(e => e.side === 'a' && e.id !== 'fin');
@@ -243,16 +258,17 @@
     if(Q.who?.id)Q.who=source(ids().filter(id=>pool().some(e=>e.id===id)));
     if(Q.to && !there(Q.to))Q.to=null;
     if(Q.focus==='who'&&!Q.who?.sel)Q.focus='fx';
-    if(!U.needTo()){Q.to=null;if(Q.focus==='to')Q.focus='fx';}
+    const T=targets(),action=HV.lang.read(Q.fx),need=U.needTo(action.list,T);
+    if(!need){Q.to=null;if(Q.focus==='to')Q.focus='fx';}
     pn.classList.toggle('busy',busy);
     $('#app').classList.toggle('fight',!!f);
     $('#tools').classList.toggle('off',!!f);
     pn.classList.toggle('none',!S.words.length);
     setMode();
-    const hero=HV.gear.hero(S),max=f?b.breath:hero.breath,cost=U.cost(),T=targets(),who=Q.who,sel=who?.sel;
+    const hero=f?null:HV.gear.hero(S),max=allowance(hero),cost=U.cost(),who=Q.who,sel=who?.sel;
     if(!busy)Q.marks=T;
     const pop=m=>Q.pop && Q.pop.m===m ? '<span class="pop"><button data-p="l">◀ 左</button><button data-p="x">外す</button><button data-p="r">右 ▶</button></span>' : '';
-    const canSel=HV.F('sel');
+    const canSel=HV.access.select();
     const subject=sel ? sel.length ? sel.map((t,i)=>chip(t,i,'who')).join('') : '<em>なにもかも</em>' :
       T.length ? T.map(e=>'<button class="pt" type="button" data-drop="'+e.id+'">'+esc(nameOf(e))+' ×</button>').join('') :
       '<em>'+(U.multi?'複数をえらぶ':'ものを さわる')+'</em>';
@@ -262,7 +278,7 @@
     const act=Q.fx.length ? Q.fx.map((t,i)=>chip(t,i,'fx')).join('') :
       again ? '<button class="repeat" data-s="repeat">'+ICON.hist+' 前の文　'+esc(HV.lang.kana(previous.fx))+'</button>' : '<em>言葉を ならべる</em>';
     $('.fx',pn).innerHTML='<label>どうする<span>'+cost+' ／ '+max+' 語</span></label><div class="in">'+act+'</div>'+pop('fx');
-    const need=U.needTo(),tb=$('.to',pn);
+    const tb=$('.to',pn);
     tb.hidden=!need;
     tb.innerHTML='<label><button data-s="destination">どこへ ▾</button></label><div class="in">'+(Q.to && W.get(Q.to)?esc(nameOf(W.get(Q.to))):'<em>行き先</em>')+'</div>';
     for(const k of ['who','fx','to']){
@@ -283,12 +299,17 @@
     const neg=HV.lang.read(arr.concat('ruf')).list.at(-1).neg;
     const know=HV.WORD_ORDER.filter(HV.knows);
     const tiles=$('.tiles',pn);
-    const stamp=[know.join(),mode,neg,f && JSON.stringify([b.eaten,b.gold])].join('|');
+    const keys=know.join();
+    if(keys!==tiles.dataset.order){
+      tiles.dataset.order=keys;
+      const layout=U.tileLayout(know.length);
+      tiles.classList.toggle('two',layout.full);
+      tiles.style.setProperty('--n',layout.columns);
+    }
+    const stamp=[keys,mode,neg,f && JSON.stringify([b.eaten,b.gold])].join('|');
     if(stamp!==tiles.dataset.stamp){
       tiles.dataset.stamp=stamp;
       tiles.dataset.m=mode;
-      tiles.classList.toggle('two',know.length>8);
-      tiles.style.setProperty('--n',Math.max(1,know.length));
       tiles.innerHTML=know.map(w=>{
         const o=WD[w],r=(mode==='who'?(neg?o.nas:o.as):(neg?o.ncmd:o.cmd))||'打ち消す',et=f&&b.eaten[w],gd=f&&b.gold.includes(w);
         return '<button type="button" class="tile'+(et?' eaten':'')+(gd?' gold':'')+'" data-w="'+w+'" style="--h:'+o.hue+'">'+
@@ -300,7 +321,7 @@
       const n=words.filter(w=>w===tile.dataset.w).length;
       tile.classList.toggle('used',n>0);tile.dataset.count=n||'';
     }
-    const cb = $('.cast', pn), er = cost>max?'breath':f && cost ? HV.battle.check(b, { who: who || {}, fx: Q.fx }) : ''; const no = !who ? '「どれを」が まだ 決まっていない。ものを さわろう。' : !Q.fx.length ? '「どうする」に、言葉を ならべよう。' : HV.lang.read(Q.fx).dangling ? '「ノン」は、つぎの 一語を 裏がえす。あとに もう一語 つづけよう。' : need && !Q.to ? '「どこへ」を きめよう。行き先を さわって。' : !T.length ? '当てはまるものが、ここには ない。' : er ? ER[er](max) : ''; const ready = !no; cb.disabled = busy; cb.dataset.no = no; cb.classList.toggle('ready', ready && !busy); const hm = ready && !busy ? HV.play.harm() : []; cb.classList.toggle('warn', hm.length > 0); if (!hm.length) Q.sure = ''; $('small', cb).textContent = hm.length ? hm.length > 1 ? `${hm.length}人も 入る！` : `${hm[0].name.length > 4 ? 'ひと' : hm[0].name}も 入る！` : busy ? '…' : ready ? '詠唱できる' : !who ? '相手をえらぶ' : !Q.fx.length ? '言葉をえらぶ' : need && !Q.to ? '行き先をえらぶ' : '文をたしかめる';
+    const cb = $('.cast', pn), er = f ? HV.battle.check(b,Q) : cost>max?'breath':''; const no = !who ? '「どれを」が まだ 決まっていない。ものを さわろう。' : !Q.fx.length ? '「どうする」に、言葉を ならべよう。' : action.dangling ? '「ノン」は、つぎの 一語を 裏がえす。あとに もう一語 つづけよう。' : need && !Q.to ? '「どこへ」を きめよう。行き先を さわって。' : !T.length ? '当てはまるものが、ここには ない。' : er ? ER[er](max) : ''; const ready = !no; cb.disabled = busy; cb.dataset.no = no; cb.classList.toggle('ready', ready && !busy); const hm = ready && !busy ? HV.play.harm() : []; cb.classList.toggle('warn', hm.length > 0); if (!hm.length) Q.sure = ''; $('small', cb).textContent = hm.length ? hm.length > 1 ? `${hm.length}人も 入る！` : `${hm[0].name.length > 4 ? 'ひと' : hm[0].name}も 入る！` : busy ? '…' : ready ? '詠唱できる' : !who ? '相手をえらぶ' : !Q.fx.length ? '言葉をえらぶ' : need && !Q.to ? '行き先をえらぶ' : '文をたしかめる';
     $('.side',pn).innerHTML=sb('del','1字けす',ICON.del)+sb('clear','文を消す',icon('erase'),!cost)+
       sb('hist','まえの呪文',ICON.hist,!S.hist.length)+(f ?
         sb('breath','息をつく',ICON.breath)+sb('item','どうぐ',ICON.bag)+

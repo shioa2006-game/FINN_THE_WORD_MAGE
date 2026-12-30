@@ -95,5 +95,9 @@
       Impact321.draw(c,{...b,kind:e.kind,actor:!!e.d.person,lift:0},ev,G.t-t);
     }
   }
-  H.plates={paint,finish,impact,stats:()=>({lastMs,used,entries:cache.size}),clearEffects:()=>{hits=[];}};
+  function clear(){
+    for(const k of cache.keys())drop(k);
+    current=undefined;hits=[];lastMs=0;
+  }
+  H.plates={paint,finish,impact,clear,stats:()=>({lastMs,used,entries:cache.size}),clearEffects:()=>{hits=[];}};
 })(HV);

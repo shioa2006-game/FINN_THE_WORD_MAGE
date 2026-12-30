@@ -34,7 +34,7 @@ ONE PROMPT WORLDS Beyond9。Claude Opus 5.6 が制作した `game62` を原作�
 
 ## 保存と動作確認
 
-[js/core.js](js/core.js) の `HV.SAVE_KEY` は `opw.beyond9.finn.v1`、`HV.OPT_KEY` は `opw.beyond9.finn.opt`。既存の `v: 1` の記録と設定を読めるように保つ。新旧の Pages は同一オリジンで、同じブラウザプロファイルの localStorage を共有し得る。テストには専用のブラウザ環境とテストデータを使い、プレイヤーの記録には触れない。
+[保存の手順](docs/phase5-1/STORAGE.md)に従い、`HV.SAVE_KEY` の `opw.beyond9.finn.v1` は取込専用とする。現在の保存面と鍵は [js/storage.js](js/storage.js) で選ぶ。既存の `v: 1` の記録と設定 `opw.beyond9.finn.opt` を読めるように保つ。保存に触れる時は `node tools/storage51.cjs`、`python -B tools/save51.py`、`python -B tools/backup51.py` も実行する。新旧の Pages は同一オリジンで、同じブラウザプロファイルの localStorage を共有し得る。テストには専用のブラウザ環境とテストデータを使い、プレイヤーの記録には触れない。
 
 変更に応じて次から選ぶ。コマンドは特記がなければリポジトリのルートで実行する。
 

@@ -201,12 +201,13 @@
 
   // 最後の絵を一枚だけ持つ。札と残数は開くたびに更新し、絵に関わる状態が変わった時だけ描き直す。
   let plate, last;
+  art.clear = () => { if (plate) plate.width = 0; plate = last = null; };
   art.paint = w => {
     const restored = HV.S.white;
     const state = {
       wet: !HV.at('depart') || !!restored.fountain,
       fire: !HV.at('depart') || !!restored.fireplace,
-      crossed: HV.F('crossed'), inner: HV.places.ruin2.open(), tower7: HV.F('tower7')
+      crossed: HV.F('crossed'), inner: !!HV.places.ruin2?.open(), tower7: !!HV.places.court?.tower7?.()
     };
     const key = JSON.stringify(state);
     if (!plate || key !== last) {

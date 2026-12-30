@@ -99,10 +99,10 @@
 | <a id="ch01-00972"></a>[ch01-00972](../../../js/story.js#L1038) | 点灯夫のオーレ / lamper / sad | 点灯夫の オーレだ。……面目ない。火の言葉が 出てこんのだ。六つの街灯が、もう 二晩 暗いまま。子どもたちが、夜道を こわがってね。 | lamper<br>!(HV.S.side.lamps === 2) |
 | <a id="ch01-00973"></a>[ch01-00973](../../../js/story.js#L1040) | 地の文 | ぷいっ、と そっぽを向いた。……でも、逃げない。 | PALTALK.usagi |
 | <a id="ch01-00974"></a>[ch01-00974](../../../js/story.js#L1040) | 地の文 | けろ〜ん♪ | PALTALK.kaeru |
-| <a id="ch01-00975"></a>[ch01-00975](../../../js/story.js#L1041) | 吹き出し<br>e | ……すう……すう…… | ST.talk<br>e.s.sleep |
-| <a id="ch01-00976"></a>[ch01-00976](../../../js/story.js#L1041) | 吹き出し<br>e | …………（石なので、しゃべれない） | ST.talk<br>!(e.s.sleep) / e.s.stone |
-| <a id="ch01-00977"></a>[ch01-00977](../../../js/story.js#L1041) | 吹き出し<br>e | …………（かちこちだ） | ST.talk<br>!(e.s.sleep) / !(e.s.stone) / e.s.ice |
-| <a id="ch01-00978"></a>[ch01-00978](../../../js/story.js#L1041) | 地の文 | ……。 | ST.talk<br>!(e.s.sleep) / !(e.s.stone) / !(e.s.ice) / !(st.talk &amp;&amp; st.talk\[id\] &amp;&amp; (!st.at &#124;&#124; st.at === W.place)) / !(await HV.sides.talk(e)) / !(TALK\[e.kind\]) / !(PALTALK\[e.kind\]) |
+| <a id="ch01-00975"></a>[ch01-00975](../../../js/story.js#L1042) | 吹き出し<br>e | ……すう……すう…… | ST.talk<br>e.s.sleep |
+| <a id="ch01-00976"></a>[ch01-00976](../../../js/story.js#L1042) | 吹き出し<br>e | …………（石なので、しゃべれない） | ST.talk<br>!(e.s.sleep) / e.s.stone |
+| <a id="ch01-00977"></a>[ch01-00977](../../../js/story.js#L1042) | 吹き出し<br>e | …………（かちこちだ） | ST.talk<br>!(e.s.sleep) / !(e.s.stone) / e.s.ice |
+| <a id="ch01-00978"></a>[ch01-00978](../../../js/story.js#L1042) | 地の文 | ……。 | ST.talk<br>!(e.s.sleep) / !(e.s.stone) / !(e.s.ice) / !(st.talk &amp;&amp; st.talk\[id\] &amp;&amp; (!st.at &#124;&#124; st.at === W.place)) / !(await HV.sides.talk(e)) / !(TALK\[e.kind\]) / !(PALTALK\[e.kind\]) |
 
 <a id="quest"></a>
 
@@ -594,7 +594,7 @@
 | <a id="ch01-01466"></a>[ch01-01466](../../../js/play.js#L49) | 調査 | ぼうぼうと 燃えている。 | Y.info<br>!(e.s.hid) / !(e.lost.length) / !(e.s.stone &amp;&amp; !/tera/.test(e.d.tags &#124;&#124; '')) / e.s.burnt / e.s.fire |
 | <a id="ch01-01467"></a>[ch01-01467](../../../js/play.js#L49) | 調査 | かさかさに かれて、ちぢれている。……ちょっと かわいそう。 | Y.info<br>!(e.s.hid) / !(e.lost.length) / !(e.s.stone &amp;&amp; !/tera/.test(e.d.tags &#124;&#124; '')) / e.s.burnt / !(e.s.fire) |
 | <a id="ch01-01468"></a>[ch01-01468](../../../js/play.js#L49) | 調査 | ひんやり 凍っている。 | Y.info<br>!(e.s.hid) / !(e.lost.length) / !(e.s.stone &amp;&amp; !/tera/.test(e.d.tags &#124;&#124; '')) / !(e.s.burnt) / e.s.ice |
-| <a id="ch01-01469"></a>[ch01-01469](../../../js/play.js#L50) | 調査 | かすれて 読めない | Y.info / n<br>!(e.s.hid) / !(S.words.includes(w)) / !(w === 'vita' &amp;&amp; !HV.F('vitaOpen')) / !(w === 'ami' &amp;&amp; !HV.at('lounge')) / !(e.d.person &amp;&amp; e.id !== 'nils' &amp;&amp; !\['ami', 'gran', 'vita'\].includes(w)) / !(Y.readable(w)) |
+| <a id="ch01-01469"></a>[ch01-01469](../../../js/play.js#L50) | 調査 | かすれて 読めない | Y.info / n<br>!(e.s.hid) / !(S.words.includes(w)) / !((w === 'vita' &#124;&#124; w === 'ami') &amp;&amp; !Y.readable(w)) / !(e.d.person &amp;&amp; e.id !== 'nils' &amp;&amp; !\['ami', 'gran', 'vita'\].includes(w)) / !(Y.readable(w)) |
 | <a id="ch01-01470"></a>[ch01-01470](../../../js/play.js#L51) | 調査 | かすれて 読めない | Y.info / n<br>!(e.s.hid) / e.kind === 'nils' &amp;&amp; !S.words.includes('nil') &amp;&amp; !words.some(q =&gt; q.w === 'nil') / !(Y.readable('nil')) |
 | <a id="ch01-01471"></a>[ch01-01471](../../../js/play.js#L53) | 調査 | わけ： | Y.info<br>!(e.s.hid) / isFoe(e) &#124;&#124; W.fighting &amp;&amp; e.side === 'e' / S.beasts\[e.kind\] |
 | <a id="ch01-01472"></a>[ch01-01472](../../../js/play.js#L53) | 調査 | たたかう | Y.info / n<br>!(e.s.hid) / isFoe(e) &#124;&#124; W.fighting &amp;&amp; e.side === 'e' / !W.fighting |
