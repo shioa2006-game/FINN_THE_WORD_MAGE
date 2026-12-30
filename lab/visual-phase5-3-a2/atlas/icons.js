@@ -125,14 +125,14 @@
   }
   stamps.hofu=c=>coat(c,false);
   stamps.yukiwatari=c=>coat(c,true);
-  stamps.nekosuzu=c=>{
+  stamps.suzu=c=>{
     e(c,0,-21,10,12,null,gold(c,-13,-32,15,18),5);
     e(c,0,10,28,28,rg(c,-10,-9,1,50,'#fffee2','#ffdc4d','#b85926','#f4c455'),ink,3);
     rr(c,-31,4,62,10,5,gold(c,-29,3,58,6),ink,2.5);
     e(c,0,24,6,6,ink);p(c,'M0 29V37',null,ink,4);
     bow(c,0,-24,1.12);star(c,-15,-1,9,'#fff');
   };
-  stamps.tojiCandle=c=>{
+  stamps.rousoku=c=>{
     e(c,0,30,35,11,brass(c),ink,2.5);
     e(c,0,28,27,7,brown,ink,1.6);
     rr(c,-14,-13,28,45,6,lg(c,-14,0,13,0,'#d48645','#fff6bd','#e9ab60'),ink,2.5);
@@ -176,8 +176,8 @@
     });
     if(!flute)for(let i=0;i<12;i++)e(c,H.hash(i)*42-19,H.hash(i+98)*11,1.8,1,cream,null,0,i*.2);
   }
-  stamps.tojiPan=c=>at(c,0,0,1.1,-.27,()=>loaf(c));
-  stamps.apple=c=>{
+  stamps.toji=c=>at(c,0,0,1.1,-.27,()=>loaf(c));
+  stamps.ringo=c=>{
     e(c,0,27,40,12,silver(c,-17,19,47,15),ink,2.4);
     p(c,'M0 30Q-22 40-31 8Q-37-26-10-23Q0-18 9-23Q35-25 31 6Q26 36 7 32Z',
       rg(c,-14,-13,5,42,'#ffcd60','#f35029','#a71235','#61122d'),ink,2.6);
@@ -190,7 +190,7 @@
     e(c,-21,4,3,7,'#ffd482',null,0,-.18);
     star(c,-16,11,6,'#fff');
   };
-  stamps.ginger=c=>at(c,0,0,1.1,.32,()=>{
+  stamps.cookie=c=>at(c,0,0,1.1,.32,()=>{
     p(c,'M-8-14C-35-42 31-49 9-13L26-14Q37-7 27 0L11 5L23 24Q24 35 10 32L0 19L-10 32Q-27 34-23 22L-12 5L-28 1Q-38-10-26-14Z',copper(c),ink,2.6);
     for(const s of [-1,1]){
       e(c,6*s,-25,2.6,2.6,cream);
@@ -200,7 +200,7 @@
     for(const y of [2,11])e(c,0,y,3,3,'#ae2b37',cream,1.6);
     bow(c,0,-8,.39);
   });
-  stamps.hoshitetsu=c=>at(c,0,0,1,-.21,()=>{
+  stamps.hoshi=c=>at(c,0,0,1,-.21,()=>{
     p(c,'M-36-8L-5-30L23-29L37-10L35 11L6 34L-25 26L-38 13Z',
       lg(c,-26,-26,28,25,'#d2f5ff','#6496c1','#302449','#635389'),ink,3);
     p(c,'M-35-8L-6-29L18-28L7-16L-10-6L-21-9Z','#d3edff');
@@ -350,7 +350,7 @@
     p(c,'M18-31L22-29L-7 11L-9 20L-20 34L-28 29L-20 12L-12 8Z',copper(c),ink,2);
     star(c,-37,-13,6,cream);
   });
-  stamps.letter=c=>at(c,0,0,1,-.25,()=>{
+  stamps.broletter=c=>at(c,0,0,1,-.25,()=>{
     rr(c,-36,-24,72,49,5,lg(c,-32,-25,39,25,'#fffcd6','#ce8046'),ink,2.7);
     p(c,'M-34 22L0-6L35 22',null,brown,2.1);
     p(c,'M-35-21L0 8L35-21Z',cream,brown,2);
@@ -363,12 +363,12 @@
     p(c,'M2 41V-32',null,cream,1.8);
   });
   const singles={
-    hofu:'帆布の上着',yukiwatari:'雪わたりのコート',nekosuzu:'猫の鈴',tojiCandle:'冬至のろうそく',
-    yukidama:'とけない雪玉',uroko:'みなぞこの うろこ',tojiPan:'冬至パン',apple:'焼きリンゴ',ginger:'しょうがクッキー',hoshitetsu:'星鉄',
+    hofu:'帆布の上着',yukiwatari:'雪わたりのコート',suzu:'猫の鈴',rousoku:'冬至のろうそく',
+    yukidama:'とけない雪玉',uroko:'みなぞこの うろこ',toji:'冬至パン',ringo:'焼きリンゴ',cookie:'しょうがクッキー',hoshi:'星鉄',
     lostsock:'片方のくつ下',lostglove:'片方の手袋',lostcrown:'塔の髪かざり',lostflute:'木の笛',
     lostlens:'片眼鏡',losthammer:'金づち',lostreel:'凧の糸まき',lostspoon:'花のスプーン',
     m_star:'小さな星',m_cock:'風見どり',m_bread:'かごいっぱいのパン',m_book:'冬至の席のしたく',iceboat:'小舟',
-    letter:'海のにおいのする手紙',feather:'フクロウの羽根'
+    broletter:'海のにおいのする手紙',feather:'フクロウの羽根'
   };
   const item=(id,name,labels,note)=>({id,name,w:128,h:128,actions:Object.keys(labels),labels,note});
   const list=[
@@ -377,6 +377,7 @@
     ...Object.entries(singles).map(([id,name])=>item(id,name,{idle:'原画'},id.startsWith('lost')?'一層の落としもの。':'魔法書用の挿絵。'))
   ];
   function draw(c,id,t=0,key='idle',options={}){
+    if(id==='winterbook')id='m_book';
     // 64角では円枠の外端にも透明な一列を残す。128角では第一章の寸法のまま。
     const m=c.getTransform();
     at(c,64,64,Math.hypot(m.a,m.b)<.75?.97:1,0,()=>{

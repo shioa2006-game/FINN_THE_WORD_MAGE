@@ -38,14 +38,14 @@
 | 既存の杖 | `mebae` 見習い、`kashi` 樫、`hiuchi` 火打ち、`kazakiri` 風切り、`inazuma` いかずちの枝、`kage` 影ぼうし |
 | 新しい杖 | `tsurara` つらら、`mizukagami` 水かがみ |
 | 服 | `hofu` 帆布の上着、`yukiwatari` 雪わたりのコート |
-| おまもり | `nekosuzu` 猫の鈴、`tojiCandle` 冬至のろうそく、`yukidama` とけない雪玉、`uroko` みなぞこの うろこ |
-| 道具 | `tojiPan` 冬至パン、`apple` 焼きリンゴ、`ginger` しょうがクッキー、`hoshitetsu` 星鉄 |
+| おまもり | `suzu` 猫の鈴、`rousoku` 冬至のろうそく、`yukidama` とけない雪玉、`uroko` みなぞこの うろこ |
+| 道具 | `toji` 冬至パン、`ringo` 焼きリンゴ、`cookie` しょうがクッキー、`hoshi` 星鉄 |
 | 落としもの | `lostsock` くつ下、`lostglove` 手袋、`lostcrown` 紙と針金の七本の塔、`lostflute` 木の笛、`lostlens` 片眼鏡、`losthammer` 金づち、`lostreel` 糸まき、`lostspoon` 花のスプーン |
 | 小びん | `vialrow` 前髪のしるし、`vialbread` 粉、`vialseven` 塔の印、`vialsea` 潮、`vialhush` 札なし |
 | うつりもの | `m_star` 小さな星、`m_cock` 風見どり、`m_bread` かごいっぱいのパン、`m_book` 冬至の席のしたく、`iceboat` 小舟 |
-| その他 | `letter` 手紙、`feather` フクロウの羽根 |
+| その他 | `broletter` 手紙、`feather` フクロウの羽根 |
 
-`WinterIcons.staff(ctx,id,level)` は二本の新しい杖の原寸画。現行の道具座標に合わせ、握り (0,0)、先端の支点 (0,125)。`WinterIcons.forge(ctx,level,apprentice)` は同じ座標に星鉄の帯と見習いの若葉を重ねる。`level` は 0〜2。小びんや落としものは A-1 の `things.js`、うつりものは `places.js` の実体 ID と照合。帆布は `act5.js` の `@give hofu` に合わせた。他の装備・食べ物などの新 ID は本資料作成時点の暫定名。定義が出揃った段階で対応づける。
+`WinterIcons.staff(ctx,id,level)` は二本の新しい杖の原寸画。現行の道具座標に合わせ、握り (0,0)、先端の支点 (0,125)。`WinterIcons.forge(ctx,level,apprentice)` は同じ座標に星鉄の帯と見習いの若葉を重ねる。`level` は 0〜2。小びんや落としものは A-1 の `things.js`、うつりものは `places.js` の実体 ID と照合。帆布は `act5.js` の `@give hofu` に合わせた。`sides.js` の報酬 `suzu / rousoku / yukidama / toji / ringo / cookie / hoshi`、手紙 `broletter` と照合。`winterbook` は `m_book` の絵を使用。続いて `growth.js` の装備9件と道具4件を照合した。13件すべて同じ ID で呼べる。
 
 ## 検証記録
 

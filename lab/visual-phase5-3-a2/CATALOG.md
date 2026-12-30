@@ -99,14 +99,14 @@
 | [札のない小びん](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/vialhush) | `vialhush` | 128×128 | ふた `idle` |
 | [帆布の上着](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/hofu) | `hofu` | 128×128 | 原画 `idle` |
 | [雪わたりのコート](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/yukiwatari) | `yukiwatari` | 128×128 | 原画 `idle` |
-| [猫の鈴](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/nekosuzu) | `nekosuzu` | 128×128 | 原画 `idle` |
-| [冬至のろうそく](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/tojiCandle) | `tojiCandle` | 128×128 | 原画 `idle` |
+| [猫の鈴](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/suzu) | `suzu` | 128×128 | 原画 `idle` |
+| [冬至のろうそく](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/rousoku) | `rousoku` | 128×128 | 原画 `idle` |
 | [とけない雪玉](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/yukidama) | `yukidama` | 128×128 | 原画 `idle` |
 | [みなぞこの うろこ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/uroko) | `uroko` | 128×128 | 原画 `idle` |
-| [冬至パン](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/tojiPan) | `tojiPan` | 128×128 | 原画 `idle` |
-| [焼きリンゴ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/apple) | `apple` | 128×128 | 原画 `idle` |
-| [しょうがクッキー](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/ginger) | `ginger` | 128×128 | 原画 `idle` |
-| [星鉄](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/hoshitetsu) | `hoshitetsu` | 128×128 | 原画 `idle` |
+| [冬至パン](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/toji) | `toji` | 128×128 | 原画 `idle` |
+| [焼きリンゴ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/ringo) | `ringo` | 128×128 | 原画 `idle` |
+| [しょうがクッキー](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/cookie) | `cookie` | 128×128 | 原画 `idle` |
+| [星鉄](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/hoshi) | `hoshi` | 128×128 | 原画 `idle` |
 | [片方のくつ下](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/lostsock) | `lostsock` | 128×128 | 原画 `idle` |
 | [片方の手袋](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/lostglove) | `lostglove` | 128×128 | 原画 `idle` |
 | [塔の髪かざり](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/lostcrown) | `lostcrown` | 128×128 | 原画 `idle` |
@@ -120,5 +120,5 @@
 | [かごいっぱいのパン](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/m_bread) | `m_bread` | 128×128 | 原画 `idle` |
 | [冬至の席のしたく](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/m_book) | `m_book` | 128×128 | 原画 `idle` |
 | [小舟](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/iceboat) | `iceboat` | 128×128 | 原画 `idle` |
-| [海のにおいのする手紙](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/letter) | `letter` | 128×128 | 原画 `idle` |
+| [海のにおいのする手紙](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/broletter) | `broletter` | 128×128 | 原画 `idle` |
 | [フクロウの羽根](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/visual-phase5-3-a2/#icons/feather) | `feather` | 128×128 | 原画 `idle` |
