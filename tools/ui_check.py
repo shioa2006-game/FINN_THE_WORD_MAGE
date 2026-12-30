@@ -101,6 +101,39 @@ PORTRAITS = """
 """
 
 
+def assert_popup(page, target, *, detail=False):
+    # 画面を回転する端末でも、舞台の境界はアプリ内座標、操作との重なりは画面座標で比べる。
+    issues = page.evaluate("""([id,detail])=>{
+        const d=HV.$('#card'), panel=HV.$('#panel'), err=[];
+        if(HV.ui.cardOf?.id!==id || !d.dataset.side || !d.offsetHeight ||
+           d.classList.contains('peek')===detail) err.push('対象・表示方式');
+        if(d.offsetTop<0 || d.offsetTop+d.offsetHeight>panel.offsetTop ||
+           d.offsetLeft<0 || d.offsetLeft+d.offsetWidth>HV.$('#app').clientWidth)
+            err.push(['舞台外',d.offsetLeft,d.offsetTop,d.offsetWidth,d.offsetHeight,panel.offsetTop]);
+        const body=d.querySelector('.cardBody');
+        if(body.scrollWidth>body.clientWidth+1)err.push('横にはみ出し');
+        const r=d.getBoundingClientRect();
+        if(HV.world.fighting){
+            const G=HV.stage;
+            for(const e of HV.bt.ents){
+                if(!e.max||e.gone) continue;
+                const q=HV.fight.labelBox(e);
+                if(!q){err.push(['HP・予告 未描画',e.id]);continue;}
+                const a=G.screen(q.x-q.half,q.top),b=G.screen(q.x+q.half,q.y);
+                if(d.offsetLeft<b.x && d.offsetLeft+d.offsetWidth>a.x &&
+                   d.offsetTop<b.y && d.offsetTop+d.offsetHeight>a.y)err.push(['HP・予告と重なる',e.id]);
+            }
+        }
+        for(const bar of document.querySelectorAll('#app:not(.fight) #hud:not(.away) :is(#where,#tools)')){
+            const b=bar.getBoundingClientRect();
+            if(b.width && b.height && r.left<b.right && b.left<r.right && r.top<b.bottom && b.top<r.bottom)
+                err.push(['操作に重なる',bar.id]);
+        }
+        return err;
+    }""", [target, detail])
+    assert not issues, (target, '詳細' if detail else '要約', issues)
+
+
 def check(browser, touch):
     page = browser.new_page(viewport=dict(width=1024 if touch else 1366, height=768),
                             has_touch=touch, device_scale_factor=2 if touch else 1)
@@ -156,9 +189,8 @@ def check(browser, touch):
             press('.sheet > .x')
             for kind in ('fluff','kite','bubble'):
                 point(kind)
-                assert page.evaluate('HV.ui.cardOf?.id') == kind
+                assert_popup(page, kind, detail=True)
             shot('read')
-            assert page.is_visible('#card:not(.peek)')
             press('#card [data-a=read]')
             press('.opts [data-i="0"]')
             shot('learn')
@@ -184,13 +216,19 @@ def check(browser, touch):
             point('cstone')
         assert page.evaluate('HV.sp.who.id==="cstone"')
         shot('peek')
-        assert page.is_visible('#card.peek[data-side]')
+        assert_popup(page, 'cstone')
         press('[data-k=inspect]')
-        assert page.is_visible('#card:not(.peek)')
+        assert_popup(page, 'cstone', detail=True)
         press('#card [data-a=back]')
         point('cstone')
         press('[data-drop=cstone]')
         assert page.evaluate("HV.$('#card').hidden && !HV.sp.who")
+        # 対象を指定せず「調べる」を先に押した場合、その場で詳細を読み、指名は空のまま。
+        press('[data-k=inspect]')
+        point('cstone')
+        assert_popup(page, 'cstone', detail=True)
+        assert page.evaluate('!HV.sp.who && !HV.ui.inspect')
+        press('#card .x')
         point('cstone')
         press('.tile[data-w=ak]')
         assert page.evaluate("HV.$('#card').hidden && HV.sp.who.id==='cstone'")
@@ -216,7 +254,7 @@ def check(browser, touch):
         assert page.evaluate("HV.sp.who.id==='cstone' && HV.ui.targets().length===1")
         press('[data-k=multi]')
         press('[data-k=inspect]')
-        assert page.is_visible('#card:not(.peek)')
+        assert_popup(page, 'cstone', detail=True)
         press('[data-a=x]')
         press('[data-sw=sel]')
         press('.tile[data-w=tera]')
@@ -225,6 +263,9 @@ def check(browser, touch):
         assert page.evaluate("HV.sp.who.sel[0]==='tera' && HV.sp.fx[0]==='ak'")
         # 条件に合わない鉢植えの説明を見るだけなら、組み立てた文は変わらない。
         point('pot')
+        assert_popup(page, 'pot')
+        press('#card [data-a=more]')
+        assert_popup(page, 'pot', detail=True)
         assert page.is_visible('#card [data-a=aim]')
         assert page.evaluate("HV.sp.who.sel[0]==='tera' && HV.sp.fx[0]==='ak'")
         press('#card [data-a=aim]')

@@ -71,7 +71,7 @@
   const note = (e, h) => { const t = h.note || (L.EV[h.ev] ? L.text(h.ev, e, h.tok || { w: 'ruf' }) : ''); return t ? t.replace(/\{n\}/g, e.name) : ''; };
   // 直前の描画で決まったHPと予告の上に数字を出す。画面上端や隣の札に
   // ぶつかるときだけ、両肩のうち隣の人物まで余裕のある方へ移す。
-  const labels = new WeakMap();
+  const labels = new WeakMap(); F.labelBox = e => labels.get(e);
   function amount(e, value, col, r=34) {
     const h=G.head(e), label=labels.get(e), width=String(value).length*r*.33+9;
     let x=h.x, y=Math.min(h.y-36,label?.top??Infinity)-9;

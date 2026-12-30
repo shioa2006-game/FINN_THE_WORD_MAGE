@@ -57,7 +57,7 @@
     return { text, words, note, acts, fresh: un.fresh };
   };
   const readAct = ws => ws.filter(w => !HV.S.words.includes(w) && Y.readable(w) && (HV.S.sight[w] || []).length >= 3).slice(0, 1).map(w => ({ a: 'read', w, n: 'この字を よみとく', c: 'gold' }));
-  Y.showCard = e => { const i = Y.info(e); U.card(e, i); if (i.fresh) se('page'); HV.story.seen && HV.story.seen(e); };
+  Y.showCard = (e, detail) => { const i = Y.info(e); U.card(e, i, detail); if (i.fresh) se('page'); HV.story.seen && HV.story.seen(e); };
   Y.cardAct = (a, e, w) => { if (a === 'read') { U.closeCard(); Y.read(w); } else if (a === 'talk') { U.closeCard(); se('tap'); HV.story.talk(e); } else if (a === 'fight') { U.closeCard(); HV.hold(() => Y.battle(e.grp)); } else { U.closeCard(); HV.sides.act(a, e); } };
 
   // ---- 字を よみとく ----

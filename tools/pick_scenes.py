@@ -16,6 +16,33 @@ ROOMS = {
 }
 SIZES = [(1920, 1080), (1366, 768), (1363, 936), (1280, 720), (1024, 768), (844, 390)]
 
+# 前の表示方式で844×390の12対象が下部に戻った42対象。入力の検査とは別に、
+# 同じ場面のまま要約・詳細を開いても札や上部の操作を隠さないことを確認する。
+CARDS = """({H,U,get}, ids)=>{
+    const d=H.$('#card'),panel=H.$('#panel'),bad=[];
+    for(const id of ids){
+        U.clearSpell();
+        H.onStage(get(id));
+        const sight=JSON.stringify(H.S.sight);
+        for(const detail of [false,true]){
+            if(detail)d.querySelector('.more').click();
+            const body=d.querySelector('.cardBody');
+            if(U.cardOf?.id!==id||!d.dataset.side||!d.offsetHeight||d.classList.contains('peek')===detail||
+               H.sp.who?.id!==id||JSON.stringify(H.S.sight)!==sight||
+               d.offsetTop<0||d.offsetTop+d.offsetHeight>panel.offsetTop||
+               d.offsetLeft<0||d.offsetLeft+d.offsetWidth>H.stage.view.w||
+               body.scrollWidth>body.clientWidth+1)bad.push([id,detail,d.dataset.side,d.dataset.layout]);
+            for(const bar of [H.$('#where'),H.$('#tools')]){
+                if(d.offsetLeft+d.offsetWidth>bar.offsetLeft&&d.offsetLeft<bar.offsetLeft+bar.offsetWidth&&
+                   d.offsetTop<bar.offsetTop+bar.offsetHeight)bad.push([id,detail,bar.id]);
+            }
+        }
+        U.closeCard();
+    }
+    U.clearSpell();
+    return bad;
+}"""
+
 
 def check(browser, width, height):
     touch = width <= 1024
@@ -24,6 +51,7 @@ def check(browser, width, height):
     p.set_viewport_size(dict(width=width, height=height))
     click = p.touchscreen.tap if touch else p.mouse.click
     count = 0
+    cards = 0
 
     def point(id_, key, expected=None):
         nonlocal count
@@ -46,6 +74,10 @@ def check(browser, width, height):
             if id_ == 'pole1':
                 key = 'body'
             point(id_, [0, -23] if id_ == 'river' else key)
+        targets = items.split() + ('fountain lion lotta axel'.split() if room == 'court' else [])
+        issues = q.evaluate(CARDS, targets)
+        assert not issues, (width, room, issues)
+        cards += len(targets)
         if room == 'town':
             for word, delta, up in [('gran', 1, 0), ('gran', 2, 0), ('-gran', 1, 0), ('-gran', 0, 0),
                                     ('-gran', -1, 0), ('ruf', -1, 1), ('-ruf', -1, 0), ('gran', 0, 0)]:
@@ -68,7 +100,7 @@ def check(browser, width, height):
     assert not errors, errors
     assert p.evaluate("localStorage.getItem(HV.SAVE_KEY)===null")
     p.context.close()
-    print(width, height, 'タップ' if touch else 'クリック', count, 'OK', flush=True)
+    print(width, height, 'タップ' if touch else 'クリック', count, '要約・詳細', cards, '対象 OK', flush=True)
 
 
 if __name__ == '__main__':

@@ -45,12 +45,10 @@
     U.closeCard(); U.refresh(); HV.play.preview();
   }
   const expandCard=()=>{
-    const d=$('#card');
-    d.classList.remove('peek');
-    delete d.dataset.side;
-    delete d.dataset.strip;
+    $('#card').classList.remove('peek');
+    placeCard();
   };
-  const inspect=e=>{HV.play.showCard(e);expandCard();};
+  const inspect=e=>{HV.play.showCard(e,true);};
   U.point = e => {
     if(!e){
       if(Q.pop){Q.pop=null;U.refresh();return true;}
@@ -143,7 +141,7 @@
     if(window.ResizeObserver){
       const layout=new ResizeObserver(()=>{
         G.resize();
-        if(U.cardOf)placePeek();
+        if(U.cardOf)placeCard();
       });
       layout.observe($('#panel'));
       layout.observe($('#app'));
@@ -187,7 +185,7 @@
   function panelClick(e) {
     if(HV.busy())return;
     // 対象を外す・履歴を選ぶ・状態を戻す操作でも、古い説明やボタンを残さない。
-    if(U.cardOf&&!W.fighting)U.closeCard();
+    if(U.cardOf)U.closeCard();
     const command=e.target.closest('[data-s]')?.dataset.s;
     if(command==='translation'){U.modal('<h2>言葉の意味</h2><p>'+esc($('.tr').innerText)+'</p><p>'+targets().map(e=>esc(nameOf(e))).join('、')+'</p>');return;}
     if(command==='guide'){HV.book.guide();return;}
@@ -380,83 +378,135 @@
   U.title = async (a, b) => { const d = el('div', 'chap', `<small>${esc(a)}</small><b>${esc(b)}</b>`); $('#top').appendChild(d); await HV.wait(2300); d.classList.add('out'); await HV.wait(600); d.remove(); };
 
   // ---- 札 ----
-  // 要点と詳細は同じ紙を使う。再配置や展開では字の発見・調査イベントを繰り返さない。
-  function placePeek(){
-    const d=$('#card'),e=U.cardOf;
-    if(W.fighting || !d.classList.contains('peek'))return;
-    // #app 内の座標でそろえると、縦持ちで舞台が90度回転しても同じ計算でよい。
-    const edge=8,gap=14,deck=$('#panel').offsetTop;
-    const bars=[$('#where'),$('#tools'),$('#toast')].filter(b=>b.offsetHeight).map(b=>({
-      l:b.offsetLeft-edge,r:b.offsetLeft+b.offsetWidth+edge,y:b.offsetTop+b.offsetHeight+5
+  // 要点・詳細ともに舞台内で置き直す。調査や字の発見は繰り返さない。
+  function placeCard(){
+    const d=$('#card'), e=U.cardOf, v=G.view;
+    // 端末の縦持ちでも #app の論理的な横画面にそろえる。
+    const edge=7, gap=12, bottom=$('#panel').offsetTop-gap;
+    const bars=W.fighting?[]:[$('#where'),$('#tools')].filter(b=>b.offsetHeight).map(b=>({
+      l:b.offsetLeft-edge,r:b.offsetLeft+b.offsetWidth+edge,b:b.offsetTop+b.offsetHeight+6
     }));
-    const bounds=o=>{
-      const b=G.box(o),a=G.screen(b.x-b.w/2,b.y-b.h),z=G.screen(b.x+b.w/2,b.y);
-      return {l:a.x,r:z.x,t:a.y,b:z.y,person:o.d.person};
+    const rect=(l,t,r,b,pad=0)=>{
+      const p=G.screen(l,t),q=G.screen(r,b);
+      return {l:p.x-pad,t:p.y-pad,r:q.x+pad,b:q.y+pad};
     };
-    // 影だけのときは、消えた胴体ではなく、地面にある影の根元を指す。
-    const a=bounds(e),foot=HV.objects.pos(e);
-    const {x:cx,y:cy}=e.s.hid?G.screen(foot.x,foot.y):{x:(a.l+a.r)/2,y:(a.t+a.b)/2};
-    const others=pool().filter(o=>o!==e&&o.d.art!=='none').map(bounds);
-    let best,w,h;
-    // 上下と左右の候補を画面内に収め、対象・人の顔・上部の操作を避ける。
-    function tryAt(left,top,side){
-      const right=G.view.w-edge-w,bottom=deck-gap-h;
-      const x=Math.round(HV.clamp(left,edge,right));
-      let minY=edge;
-      for(const b of bars)if(x<b.r&&x+w>b.l)minY=Math.max(minY,b.y);
-      if(minY>bottom || right<edge)return;
-      let y=HV.clamp(top,minY,bottom);
-      // 足元の小物を選んだ場合は、隣の人の頭の上・足の下まで紙をずらせる。
-      for(const b of others){
-        if(!b.person||x>=b.r||x+w<=b.l)continue;
-        if(side==='above')y=Math.max(minY,Math.min(y,b.t-h-5));
-        if(side==='below')y=Math.min(bottom,Math.max(y,b.b+5));
+    const bounds=o=>{
+      const b=G.box(o);
+      if(o.s.hid){
+        const f=HV.objects.pos(o);
+        return rect(f.x,f.y,f.x,f.y,10);
       }
-      y=Math.round(y);
-      if(side==='above'&&y+h>a.t+(a.person?(a.b-a.t)*.04:0))return;
-      if(side==='below'&&y<a.b+9)return;
-      if((side==='right'&&x<a.r+9)||(side==='left'&&x+w>a.l-9))return;
-      const vertical=side==='above'||side==='below';
-      const tip=vertical?cx-x:cy-y,span=vertical?w:h;
-      if(tip<0||tip>span)return;
-      let cost=Math.abs(tip-span/2)*.45+Math.abs(y-top)+(vertical?0:50);
-      for(const b of others){
-        const dx=Math.min(x+w,b.r)-Math.max(x,b.l),dy=Math.min(y+h,b.b)-Math.max(y,b.t);
-        if(dx<=0||dy<=0)continue;
-        if(b.person&&y<b.t+(b.b-b.t)*.38&&y+h>b.t+(b.b-b.t)*.09)return;
-        cost+=180*dx*dy/((b.r-b.l)*(b.b-b.t));
+      return rect(b.x-b.w/2,b.y-b.h,b.x+b.w/2,b.y);
+    };
+    const a=bounds(e),cx=(a.l+a.r)/2,cy=(a.t+a.b)/2;
+    const avoid=[],labels=[];
+    for(const o of W.ents){
+      if(o.gone||o.ghost||o.d.art==='none')continue;
+      if(o!==e){
+        const b=bounds(o);
+        avoid.push({...b,weight:200});
+        if(o.d.person&&!o.s.hid){
+          const h=b.b-b.t;
+          avoid.push({...b,t:b.t+h*.09,b:b.t+h*.38,weight:1450});
+        }
       }
-      if(!best||cost<best.cost)best={x,y,side,cost,tip:HV.clamp(tip,23,span-23),strip:d.hasAttribute('data-strip')};
+      // HPと予告は混雑に合わせて描画側で位置をずらしている。選択した相手の分も避ける。
+      const q=W.fighting&&o.max&&HV.fight.labelBox(o);
+      if(q)labels.push(rect(q.x-q.half,q.top,q.x+q.half,q.y,5));
     }
-    // 通常の紙で別の対象が大きく隠れるときは、字を見出しの横に並べた薄い紙も試す。
-    d.dataset.side='above';
-    d.style.removeProperty('--tip');
-    const words=$('.gw',d);
-    for(const strip of $('#app').matches('.small,.mid')?[true]:[false,true]){
-      d.toggleAttribute('data-strip',strip);
-      w=d.offsetWidth;h=d.offsetHeight;
-      if(d.scrollWidth>d.clientWidth+1||words.scrollWidth>words.clientWidth+1)continue;
+    for(const line of document.querySelectorAll('#log .ln:not(.out), #toast .tst:not(.out), #bubs .bub')){
+      const b=line.getBoundingClientRect();
+      if(!b.width)continue;
+      const box=v.port?{l:b.top,r:b.bottom,t:v.h-b.right,b:v.h-b.left}:{l:b.left,r:b.right,t:b.top,b:b.bottom};
+      avoid.push({...box,weight:line.classList.contains('tst')?1900:480});
+    }
+
+    // 通常・横長の紙を比べ、戦闘では敵味方の間に収められる縦長の紙も試す。
+    let best;
+    const small=$('#app').matches('.small,.mid');
+    const layouts=small?['strip','normal']:['normal','strip'];
+    if(W.fighting)layouts.push('slim');
+    d.style.removeProperty('--card-limit');
+    delete d.dataset.scroll;
+    for(const layout of layouts){
+      d.dataset.layout=layout;
+      const w=d.offsetWidth, full=Math.ceil(d.getBoundingClientRect()[v.port?'width':'height']);
+      const left=edge,right=v.w-edge-w;
+      function tryAt(x,y,side,belowLabels=false){
+        x=Math.round(HV.clamp(x,left,right));
+        let top=edge;
+        for(const bar of bars)if(x<bar.r&&x+w>bar.l)top=Math.max(top,bar.b);
+        if(belowLabels){
+          for(const b of labels)if(x<b.r&&x+w>b.l)top=Math.max(top,Math.ceil(b.b));
+          if(bottom-top<80)return;
+        }
+        const h=Math.min(full,bottom-top);
+        if(h<=0)return;
+        y=Math.round(HV.clamp(y,top,bottom-h));
+        // 余白を探して移した場合も、対象が正面にあれば紙の先をそちらに向ける。
+        if(side==='free'){
+          if(cx>=x&&cx<=x+w && y+h<=a.t-gap)side='above';
+          else if(cx>=x&&cx<=x+w && y>=a.b+gap)side='below';
+          else if(cy>=y&&cy<=y+h && x+w<=a.l-gap)side='left';
+          else if(cy>=y&&cy<=y+h && x>=a.r+gap)side='right';
+        }
+        const vertical=side==='above'||side==='below';
+        const tip=vertical?cx-x:cy-y,span=vertical?w:h;
+        if(side!=='free'&&(tip<0||tip>span))return;
+        if(side==='above'&&y+h>a.t-8 || side==='below'&&y<a.b+8 ||
+           side==='left'&&x+w>a.l-8 || side==='right'&&x<a.r+8)return;
+        const overlap=b=>{
+          const dx=Math.min(x+w,b.r)-Math.max(x,b.l),dy=Math.min(y+h,b.b)-Math.max(y,b.t);
+          return dx>0&&dy>0 ? dx*dy/((b.r-b.l)*(b.b-b.t)) : 0;
+        };
+        // 離れた位置では矢印を出さず、まず舞台の上中央を候補にする。
+        let cost=side==='free'?240+Math.abs(x+w/2-v.w/2)*.15+y-top:
+          Math.abs(tip-span/2)*.38+(vertical?0:55)+Math.hypot(x+w/2-cx,y+h/2-cy)*.14;
+        cost+=overlap(a)*5000+(full-h)*14+(layout==='slim'?100:0);
+        if(h<full&&h<112)cost+=25*(112-h);
+        for(const b of avoid)cost+=b.weight*overlap(b);
+        for(const b of labels){
+          const area=overlap(b);
+          if(area>0)cost+=3000+area*7000;
+        }
+        if(!best||cost<best.cost)best={x,y,h,side,layout,cost,scroll:h<full,tip:HV.clamp(tip,22,span-22)};
+      }
       for(const f of [.5,.12,.88]){
-        tryAt(cx-w*f,a.t-h-gap-64*G.view.S,'above');
-        tryAt(cx-w*f,a.b+gap+32*G.view.S,'below');
-        tryAt(a.r+gap,cy-h*f,'right');
-        tryAt(a.l-gap-w,cy-h*f,'left');
+        tryAt(cx-w*f,a.t-full-gap-54*v.S,'above');
+        tryAt(cx-w*f,a.b+gap+24*v.S,'below');
+        tryAt(a.r+gap,cy-full*f,'right');
+        tryAt(a.l-gap-w,cy-full*f,'left');
       }
-      if(best&&best.cost<145)break;
+      if(best&&best.cost<125)break;
+      for(const x of [(left+right)/2,left,right,cx-w/2,cx-w-gap,cx+gap]){
+        tryAt(x,edge,'free');
+        tryAt(x,bottom-full,'free');
+        if(labels.length)tryAt(x,edge,'free',true);
+      }
+      for(const b of labels){
+        for(const x of [b.l-w-1,b.r+1]){
+          tryAt(x,edge,'free');
+          tryAt(x,bottom-full,'free');
+          tryAt(x,edge,'free',true);
+        }
+        tryAt(cx-w/2,b.t-full-1,'free');
+        tryAt(cx-w/2,b.b+1,'free');
+      }
     }
-    // 本文や操作を収める余白がなければ、札を残す従来の下部表示に戻す。
-    d.toggleAttribute('data-strip',!!best?.strip);
-    if(!best){delete d.dataset.side;return;}
+    // 極端に低い画面でも筆写台に重ねず、紙の内側だけをスクロールする。
+    best??={x:edge,y:edge,h:Math.max(1,bottom-edge),side:'free',layout:'strip',tip:0};
+    d.dataset.layout=best.layout;
     d.dataset.side=best.side;
+    d.toggleAttribute('data-scroll',!!best.scroll);
+    d.style.setProperty('--card-limit',best.h+'px');
     d.style.setProperty('--peek-x',best.x+'px');
     d.style.setProperty('--peek-y',best.y+'px');
     d.style.setProperty('--tip',best.tip+'px');
   }
   U.closeCard=()=>{ $('#card').hidden=true;U.cardOf=null; };
-  U.card=(e,info)=>{
+  U.card=(e,info,detail=false)=>{
     const d=$('#card');U.cardOf=e;Q.pop=null;
-    delete d.dataset.side;
-    d.classList.toggle('peek',!!HV.S.words.length);
+    d.classList.toggle('peek',!detail&&!!HV.S.words.length);
     const words=info.words.map(w=>w.k?'<span class="kn">'+mark(w.w)+'<b>'+esc(WD[w.w].as || '逆にする')+'</b></span>':
       '<span class="un">'+P.svg(w.w,'#6b5d7f')+'<b>？</b><small>'+esc(w.n)+'</small></span>').join('');
     const actions=info.acts.map(a=>'<button type="button" class="'+(a.c||'')+'" data-a="'+a.a+'" data-w="'+(a.w||'')+'">'+esc(a.n)+'</button>');
@@ -466,11 +516,12 @@
       actions.push('<button type="button" class="more" data-a="more">'+(info.note?'手がかりを読む':'くわしく')+'</button>');
       actions.push('<button type="button" class="aim" data-a="'+aim+'">'+icon('seal')+(aim==='aim'?'魔法の相手にする':'魔法の札へ')+'</button>');
     }
-    d.innerHTML=trim+'<button type="button" class="x" data-a="x" aria-label="とじる">✕</button>'+
-      '<div class="notes"><h3>'+icon('quill')+esc(nameOf(e))+'</h3><p>'+esc(info.text)+'</p>'+
-      (info.note?'<p class="nt">'+esc(info.note)+'</p>':'')+'</div><div class="inspect4"><div class="gw">'+words+'</div><div class="ac">'+actions.join('')+'</div></div>';
+    d.innerHTML='<button type="button" class="x" data-a="x" aria-label="とじる">✕</button>'+
+      '<div class="cardBody"><h3>'+icon('quill')+esc(nameOf(e))+'</h3><div class="ac">'+actions.join('')+'</div>'+
+      '<div class="notes"><p>'+esc(info.text)+'</p>'+(info.note?'<p class="nt">'+esc(info.note)+'</p>':'')+'</div>'+
+      '<div class="gw">'+words+'</div></div>';
     d.hidden=false;
-    placePeek();
+    placeCard();
   };
   U.sign=e=>{
     if(!U.marks||!canSee(e)||e.mark||W.fighting||U.cine||HV.busy()||!$('#talk').hidden)return null;
@@ -508,7 +559,9 @@
         P.star(c,x,y,r*.78,'#fff4ad');
       }
     }
-    const hot = G.hot; if (hot && !HV.busy() && $('#over').hidden) { const h = G.box(hot); label(c, hot.s.hid ? '？？？' : hot.name, h.x, h.y + fs(20) + 8, fs(20)); }
+    // 離して置いた紙でも、魔法の指名がない相手はタッチ後も名前で照合できる。
+    const hot = G.hot || (U.cardOf && !T.includes(U.cardOf) && $('#card').dataset.side==='free' && U.cardOf);
+    if (hot && !HV.busy() && $('#over').hidden) { const h = G.box(hot); label(c, hot.s.hid ? '？？？' : hot.name, h.x, h.y + fs(20) + 8, fs(20)); }
     if (!HV.busy() && !W.fighting) W.ents.forEach(e => {
       if(e.gone || !e.mark)return;
       const {x,y,r}=U.questSign(e);

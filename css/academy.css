@@ -41,8 +41,8 @@
 .tool[aria-pressed=true],.tbt button.on{background:var(--bright);color:#42293b;box-shadow:var(--gild)}
 .tool[aria-pressed=true] svg{color:#42293b}
 #app.fight #where{pointer-events:none}
-/* 綺羅星と羽根飾りを、会話・探索・調査の同じ境界に置く */
-#panel,#card,.tb{
+/* 会話と探索の境界に同じ飾りを置く。 */
+#panel,.tb{
   position:absolute;inset:auto 0 0 0;height:var(--deck);border-top:3px solid #dfb477;background:var(--lacquer);
   border-image:linear-gradient(90deg,#a67641,#fff2ab,#d59f57,#ffeaa1,#af793f) 1;
   box-shadow:inset 0 4px 0 #121a34,inset 0 5px 0 #bb995b,0 -4px 10px #22102d45;color:#fff3cc;
@@ -137,39 +137,9 @@
 #app .rune svg{color:white;width:78%;height:78%;filter:drop-shadow(0 1px 1px #100b2b88)}
 #app .chip .rune{width:1.36em}
 #app .gw .rune{width:1.85em}
-#card .gw .kn{padding:.2em .62em .2em .2em;border-color:var(--hue,#c49953)}
-/* 調べたものを筆写台の手前に。絵を隠さずに次の人や物を選べる。 */
-#card{z-index:8;display:grid;align-items:center;grid-template-columns:1.3fr 1fr;gap:2.2em;padding-inline:4.5%;background:var(--leaf);color:var(--ink)}
 #card .x,.sheet>.x{width:max(38px,2.5em);height:max(38px,2.5em);color:#efcd92;border:2px solid #d4a263;background:var(--lapis);font-weight:700}
-#card .notes,#card .inspect4{align-content:center;min-height:0;overflow-y:auto;max-height:100%;overscroll-behavior:contain;touch-action:pan-y;padding:.4em .4em .6em}
-#card h3{margin:0 0 .4em;display:flex;align-items:center;gap:.5em;font:900 1.4em/1.5 var(--maru);color:#1f4662;letter-spacing:.06em}
-#card h3 svg{color:#92602b;width:1.12em}
-#card p{margin:.25em 0;line-height:1.62;font-size:1.1em;font-weight:600}
-#card p.nt{font-size:.95em;color:#86422b;border-top:1.5px dotted #c59e60;padding-top:.45em;margin-top:.4em}
-#card .gw,#card .ac{display:flex;justify-content:center;gap:.54em;line-height:1.35}
-#card .ac:not(:first-child){margin-top:1em}
-#card .ac button{display:flex;align-items:center;gap:.42em;min-height:max(40px,2.7em);font-weight:700;font-size:1em;border-radius:.58em;padding:.46em .85em}
-#card .ac .aim{background:linear-gradient(#215575,#173e5b);color:#ffebca;box-shadow:var(--rim)}
-#card .ac .aim svg{width:1.55em;height:1.55em}
 .picker [aria-pressed=true]{background:var(--oath);color:#ffecab}
 .picker .it{font-size:1em;font-weight:700;min-height:44px;text-align:center}
-/* 通常の指名時は調査と札を同時に。詳しく読む時だけ全高を使う。 */
-#card:not(.peek) .more{display:none}
-#card.peek{top:calc(100% - var(--deck));bottom:auto;height:calc((var(--deck) - var(--foot)) * .533);padding:7px 4.8% 3px 2%;gap:1em;grid-template-columns:1fr 1.25fr}
-#card.peek :is(.inspect4,.notes){padding:.23em;scrollbar-width:thin}
-#card.peek h3{margin:0;font-size:1.18em}
-#card.peek p{font-size:1em;line-height:1.42;margin:0}
-#card.peek .nt{display:none}
-#card.peek .gw{gap:.35em;margin:0}
-#card.peek .gw span{padding:1px .35em}
-#card.peek .ac{margin-top:.27em}
-#card.peek .ac button{font-size:.93em;padding:.3em .84em;min-height:2.52em}
-#card.peek .ac .more{color:#30364e;border:1px solid #a9773e;background:var(--satin);box-shadow:var(--gild)}
-#card.peek .x{top:9px}
-#app.small #card.peek{height:calc((var(--deck) - var(--foot)) * .49);padding-block:6px 2px}
-.small #card.peek .gw{display:none}
-#app.small #card.peek .ac .more{display:flex}
-#app.small #card.peek p{font-size:10px}
 #over.lesson{background:transparent;align-items:flex-end}
 #over.lesson .sheet{border-radius:0;border-width:2px 0 0;padding:0;height:var(--deck);max-width:none;width:100%}
 .lesson .sheet>.x{display:none}
@@ -268,7 +238,7 @@
 /* 背の低い画面で札を二段に。縦端末は本編の90°横置き表示に従う。 */
 #app.mid .side button,.small .side button{font-size:.81em}
 #app.mid .box label{font-size:11px}
-#app.small #panel,#app.small #card,#app.small .tb{padding-block:8px calc(8px + var(--foot))}
+#app.small #panel,#app.small .tb{padding-block:8px calc(8px + var(--foot))}
 #app.small .binding4{display:none}
 .small .tool{padding:.32em .48em;gap:.25em;min-height:34px}
 .small #where{max-width:49%;font-size:10px}
@@ -303,50 +273,79 @@
 .small .nx{font-size:10px}
 .small .nm{font-size:12px}
 .small .ch button{font-size:11px}
-.small #card .x{width:30px;height:30px}
-.small #card .ac button{min-height:30px}
-.small #card .gw span{font-size:11px}
-.small #card p{line-height:1.46}
 .small #hud{padding:6px var(--pad)}
-/* 探索中の短い説明。詳細に切り替えると、同じ本文と操作が下の紙面に戻る。 */
-#app #card.peek[data-side]{
-  inset:var(--peek-y,0) auto auto var(--peek-x,0);height:auto;
-  width:clamp(372px,25%,426px);padding:10px 13px 13px 17px;
-  grid-template-columns:auto minmax(0,1fr) auto auto;gap:7px 9px;
-  font-size:clamp(15px,calc(14 * var(--u)),18px);
+/* ものの説明は舞台上の一枚の紙。×と紙の先は本文のスクロールに巻き込まない。 */
+#card{
+  position:absolute;left:var(--peek-x);top:var(--peek-y);z-index:8;
+  width:min(calc(100% - 16px),clamp(372px,25%,426px));
+  color:var(--ink);font-size:clamp(15px,calc(14 * var(--u)),18px);
   background:radial-gradient(ellipse at 50% 36%,#fffdf4 14%,#fff6dd 75%,#f6dfb4);
   border:2px solid #583848;border-radius:15px;
   box-shadow:inset 0 0 0 2px #fff4cc,inset 0 0 0 3px #c38c4d,0 6px 15px #24142c57
 }
-#card.peek[data-side]::after{
+#card:not(.peek){width:min(calc(100% - 16px),clamp(426px,32%,530px))}
+#card:not([data-side=free])::after{
   content:"";position:absolute;left:var(--tip);top:100%;width:15px;height:15px;
-  transform:translate(-50%,-50%) rotate(45deg);pointer-events:none;
-  background:#f7e3bb;border:solid #583848;border-width:0 2px 2px 0;clip-path:polygon(100% 0,100% 100%,0 100%)
+  transform:translate(-50%,-50%) rotate(45deg);background:#f7e3bb;pointer-events:none;
+  border:solid #583848;border-width:0 2px 2px 0;clip-path:polygon(100% 0,100% 100%,0 100%)
 }
-#card.peek[data-side=below]::after{top:0;transform:translate(-50%,-50%) rotate(225deg)}
-#card.peek[data-side=right]::after{left:0;top:var(--tip);transform:translate(-50%,-50%) rotate(135deg)}
-#card.peek[data-side=left]::after{left:100%;top:var(--tip);transform:translate(-50%,-50%) rotate(-45deg)}
-#card.peek[data-side] :is(.binding4,.aim[data-a=back],.gw:empty){display:none}
-#card.peek[data-side] :is(.notes,.inspect4){display:contents}
-#card.peek[data-side] h3{grid-area:1/1;gap:.3em;max-width:9em;text-wrap:balance}
-#card.peek[data-side] .ac{grid-area:1/2/2/4;justify-content:flex-end;margin:0;gap:7px}
-#card.peek[data-side] .ac button{font-size:.88em;padding:.25em .7em;min-height:34px;text-wrap:balance}
-#card.peek[data-side] .x{position:static;grid-area:1/4;width:35px;height:35px;font-size:17px}
-#card.peek[data-side] p{grid-area:2/1/3/-1;line-height:1.52;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
-#card.peek[data-side] .gw{grid-area:3/1/4/-1;justify-content:flex-start;border-top:1px solid #d9af73;padding-top:.5em}
-#card.peek[data-side] .gw span{font-size:.92em;white-space:nowrap}
-#card.peek[data-side] .gw .kn{padding:1px .45em 1px .15em;background:#fffcf7}
+#card[data-side=below]::after{top:0;transform:translate(-50%,-50%) rotate(225deg)}
+#card[data-side=right]::after{left:0;top:var(--tip);transform:translate(-50%,-50%) rotate(135deg)}
+#card[data-side=left]::after{left:100%;top:var(--tip);transform:translate(-50%,-50%) rotate(-45deg)}
+#card .cardBody{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:7px 9px;
+  max-height:calc(var(--card-limit,10000px) - 4px);padding:10px 14px 13px 17px;
+  overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin
+}
+#card .x{top:9px;right:10px;width:35px;height:35px;font-size:17px}
+#card h3{grid-area:1/1;max-width:9em;margin:0;display:flex;align-items:center;gap:.3em;
+  font:900 1.18em/1.42 var(--maru);color:#1f4662;letter-spacing:.05em;text-wrap:balance}
+#card h3 svg{color:#92602b;width:1.12em}
+#card .notes{grid-area:2/1/3/-1;min-width:0}
+#card p{margin:0;font-weight:600;line-height:1.52;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+#card p.nt{color:#86422b;border-top:1.5px dotted #c59e60;padding-top:.36em;margin-top:.35em}
+#card.peek :is(.nt,.aim[data-a=back]),#card:not(.peek) .more,#card .gw:empty{display:none}
+#card .ac{grid-area:1/2/2/-1;justify-content:flex-end;gap:7px;margin:0 40px 0 0;min-height:35px;align-items:center;line-height:1.35}
+#card .ac button{display:flex;align-items:center;gap:.42em;min-height:34px;font:700 .88em/1.3 var(--maru);border-radius:.58em;padding:.25em .7em;text-wrap:balance}
+#card .ac .more{color:#30364e;border:1px solid #a9773e;background:var(--satin);box-shadow:var(--gild)}
+#card .ac .aim{background:linear-gradient(#215575,#173e5b);color:#ffebca;box-shadow:var(--rim)}
+#card .ac .aim svg{width:1.55em;height:1.55em}
+#card .gw{grid-area:3/1/4/-1;gap:.35em;margin:0;line-height:1.35;border-top:1px solid #d9af73;padding-top:.5em}
+#card .gw span{font-size:.92em;white-space:nowrap;padding:1px .35em}
+#card .gw .kn{padding:1px .45em 1px .15em;background:#fffcf7;border-color:var(--hue,#c49953)}
 /* 背の低い画面や、物が混み合う場所では、名前の横に字を並べる。 */
-#app #card.peek[data-side][data-strip]{width:clamp(530px,42%,640px);gap:5px 9px}
-#app #card.peek[data-side][data-strip] .gw:not(:empty){display:flex;grid-area:1/2;border:0;padding:0;gap:4px}
-#app #card.peek[data-side][data-strip] .ac{grid-column:3;max-width:16em}
-#app:is(.small,.mid) #card.peek[data-side][data-strip]{
-  width:min(94%,clamp(464px,55%,540px));padding:4px 8px 7px 13px;
-  font-size:13px;gap:1px 7px
-}
-#app:is(.small,.mid) #card.peek[data-side] p{font-size:13px;line-height:1.45}
-#app:is(.small,.mid) #card.peek[data-side] .ac button{font-size:12px;min-height:32px;padding:.2em .65em}
-#app:is(.small,.mid) #card.peek[data-side] .x{width:32px;height:32px}
+#app #card[data-layout=strip]{width:min(calc(100% - 16px),clamp(530px,42%,640px))}
+#card[data-layout=strip] .cardBody{gap:5px 9px}
+#card[data-layout=strip] .gw{grid-area:1/2;border:0;padding:0;gap:4px}
+#card[data-layout=strip] .ac{grid-column:3;max-width:16em}
+#app:is(.small,.mid) #card{font-size:13px;width:min(calc(100% - 16px),350px)}
+#app:is(.small,.mid) #card[data-layout=strip]{width:min(calc(100% - 16px),clamp(464px,55%,540px))}
+:is(.small,.mid) #card .cardBody{padding:5px 10px 8px 13px;gap:3px 7px}
+:is(.small,.mid) #card p{line-height:1.45}
+:is(.small,.mid) #card .ac{min-height:32px;margin-right:37px}
+:is(.small,.mid) #card .ac button{font-size:12px;min-height:32px;padding:.2em .65em}
+:is(.small,.mid) #card .x{width:32px;height:32px;top:5px;right:8px}
+:is(.small,.mid) #card .gw span{font-size:11px}
+/* 味方と相手の間の余白を使えるとき。細い紙では操作ボタンを末尾へ。 */
+#app #card[data-layout=slim]{width:min(90%,clamp(214px,26%,318px))}
+#card[data-layout=slim] .cardBody{grid-template-columns:minmax(0,1fr);gap:5px}
+#card[data-layout=slim] h3{max-width:none;margin-right:34px;min-height:32px;font-size:1.05em;letter-spacing:0}
+#card[data-layout=slim] .ac{grid-area:4/1;justify-content:center;margin:0;max-width:none}
+#card[data-layout=slim] .ac button{flex:1;justify-content:center}
+#card[data-layout=slim] .gw{padding-top:.26em}
+#card[data-layout=slim] p{word-break:normal;line-height:1.4}
+#app.small #card[data-layout=slim]{width:clamp(136px,16%,205px);font-size:12px}
+.small #card[data-layout=slim] .cardBody{gap:3px;padding:5px 7px 8px 8px}
+.small #card[data-layout=slim] h3{font-size:12.5px;gap:0}
+.small #card[data-layout=slim] h3 svg{display:none}
+.small #card[data-layout=slim] p{line-height:1.32;text-wrap:wrap}
+.small #card[data-layout=slim] .gw{gap:2px}
+.small #card[data-layout=slim] .gw span{font-size:10.5px;gap:2px;padding-inline:2px}
+#card[data-scroll] .cardBody{scrollbar-color:#bb874b transparent}
+#card[data-scroll]:not([data-layout=slim]) .cardBody{margin-right:40px;padding-right:6px}
+#card[data-scroll]:not([data-layout=slim]) .ac{margin-right:0}
+#card[data-scroll][data-layout=slim] h3{position:sticky;top:0;z-index:1;background:#fff9e8;box-shadow:0 -7px 0 #fff9e8,0 2px 0 #ecd8ae;margin-right:0;padding-right:34px}
+#card[data-scroll] .gw span{white-space:normal;overflow-wrap:anywhere}
 @media (hover:hover){.cast.ready:hover,.tool:hover,.tile:hover,.pt:hover,.side button:not(:disabled):hover{filter:brightness(1.12)}}
 @media (prefers-reduced-motion:reduce){#app *,#app ::before,#app ::after{animation:none!important;transition:none!important}}
 #prelude {

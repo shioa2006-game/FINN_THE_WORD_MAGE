@@ -8,6 +8,7 @@ from argparse import ArgumentParser
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from capture import ROOT, ARGS, load, before
+from ui_check import assert_popup
 
 
 SIZES = ['844x390', '390x844', '1280x720', '1366x768', '1920x1080', '2560x1440']
@@ -53,6 +54,7 @@ def check(page, out, touch):
         else:
             page.mouse.click(x, y)
         page.wait_for_function('id=>HV.ui.cardOf?.id===id', arg=name, timeout=1700)
+        assert_popup(page, name, detail=page.evaluate('!HV.S.words.length'))
 
     load(page, ROOT)
     shot('01-title')
@@ -60,7 +62,7 @@ def check(page, out, touch):
     load(page, ROOT, 'v1')
     pick('kite')
     shot('02-village')
-    bounds('#card [data-a=x]')
+    bounds('#card [data-a=x],#panel [data-s=guide]')
     load(page, ROOT, 'a1')
     pick('trunk')
     assert page.evaluate("""()=>{
@@ -83,20 +85,15 @@ def check(page, out, touch):
     assert page.locator('.tile').count() == 15
     shot('05-all-words')
     bounds('.tile,.cast,.tool')
-    # 札・命令欄を覆わず、同じ相手の詳細だけが筆写台の位置に開く。
+    # 要約も詳細も舞台に置き、札・命令欄と上部の操作を塞がない。
     pick('fountain')
-    assert page.evaluate("""()=>{
-        const d=HV.$('#card'),panel=HV.$('#panel');
-        return d.matches('.peek[data-side]') && d.offsetTop+d.offsetHeight<=panel.offsetTop;
-    }""")
-    bounds('#card .more,#card .x,.tile,.cast,.tool,.tr,.box.who,.box.fx')
+    controls = '#card .x,.tile,.cast,.tool,.tr,.box.who,.box.fx'
+    bounds('#card .more,' + controls)
     shot('05a-peek')
     press('#card .more')
-    assert page.evaluate("""()=>{
-        const d=HV.$('#card'),panel=HV.$('#panel');
-        return !d.matches('.peek') && d.offsetTop===panel.offsetTop && d.offsetHeight===panel.offsetHeight
-               && HV.sp.who.id==='fountain';
-    }""")
+    assert_popup(page, 'fountain', detail=True)
+    bounds('#card [data-a=back],' + controls)
+    assert page.evaluate("HV.sp.who.id==='fountain'")
     shot('05b-details')
     press('#card [data-a=back]')
     pick('lotta')
@@ -123,7 +120,18 @@ def check(page, out, touch):
     bounds('.tile,.cast')
     assert page.evaluate('()=>HV.battle.foes(HV.bt).length>1')
     pick('fin')
-    assert page.is_visible('#card.peek:not([data-side])')
+    press('#card .x')
+    # 敵の手がかりを開いたまま札を押しても、対象が変わらずそのまま呪文を組める。
+    foe = page.evaluate('HV.battle.foes(HV.bt)[0].id')
+    pick(foe)
+    assert not page.is_visible('#card .nt')
+    press('#card .more')
+    assert_popup(page, foe, detail=True)
+    assert page.is_visible('#card .nt')
+    bounds('#card .x,.tile,.cast,.tr,.box.who,.box.fx')
+    shot('09a-battle-clue')
+    press('.tile[data-w=ak]')
+    assert page.evaluate("id=>HV.$('#card').hidden && HV.sp.who.id===id && HV.sp.fx.join()==='ak'", foe)
 
     load(page, ROOT, 's2', 'court', 'ぽっ、と。')
     page.wait_for_function("()=>HV.world.place==='court' && !HV.busy()")
@@ -137,6 +145,7 @@ def check(page, out, touch):
     page.wait_for_timeout(930)
     shot('11-window')
     assert page.evaluate('()=>HV.stage.tower7===1')
+    assert page.evaluate("HV.$('#card').hidden && HV.$('#talk .tb').offsetTop===HV.$('#panel').offsetTop")
     print(out.name, 'タッチ' if touch else 'マウス', '15札の1枚(px)', wh, 'OK', flush=True)
 
 
