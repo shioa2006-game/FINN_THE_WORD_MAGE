@@ -122,7 +122,10 @@
       $('cuts').replaceChildren();$('track').querySelectorAll('i').forEach(i=>i.remove());
       film.cuts.forEach((cut,i)=>{
         const b=document.createElement('button');b.className='thumb';
-        const image=new Image();image.alt='';image.src=Film.url('images/'+f.id+'-'+pad(i+1)+'.webp');
+        const image=new Image();image.alt='';
+        const src=new URL(Film.url('images/'+f.id+'-'+pad(i+1)+'.webp'));
+        if(f.thumbVersion)src.searchParams.set('v',f.thumbVersion);
+        image.src=src.href;
         b.appendChild(image);
         for(const [tag,val] of [['small','CUT '+pad(i+1)],['time',time(cut.start)],['strong',cut.title]]){
           const o=document.createElement(tag);o.textContent=val;b.append(o);

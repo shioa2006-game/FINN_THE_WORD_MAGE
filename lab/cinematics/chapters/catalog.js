@@ -6,12 +6,12 @@
   ];
   const chapter={chapter:'ch01',chapterName:'第一章　塔は六つ、影は七つ'};
   Film.catalog=[{
-    ...chapter,id:'departure',name:'ハルヴェルン魔法学院への旅立ち',
+    ...chapter,id:'departure',thumbVersion:'48b2',name:'ハルヴェルン魔法学院への旅立ち',
     files:[...common,[
       ...(!window.Uniform?.fin ? ['../character-art-phase2/fin.js'] : []),
-      'art/characters/trio.js?v=48b','art/characters/sendoff.js','art/characters/sight.js',
-      'art/backgrounds/porch.js','art/backgrounds/highroad.js','art/backgrounds/academy.js'
-    ],'chapters/ch01/departure.js']
+      'art/characters/trio.js?v=48b','art/characters/sendoff.js?v=48b2','art/characters/sight.js',
+      'art/backgrounds/porch.js','art/backgrounds/highroad.js?v=48b2','art/backgrounds/academy.js'
+    ],'chapters/ch01/departure.js?v=48b2']
   },{
     ...chapter,id:'home',name:'言葉が帰る夜',
     files:[...common,
