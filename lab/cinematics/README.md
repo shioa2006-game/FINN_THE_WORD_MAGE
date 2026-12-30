@@ -1,0 +1,38 @@
+# 言葉の魔法使いフィン　ムービー制作室
+
+**Phase 4.8-A**　[制作室を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　・　[「言葉が帰る夜」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&view=1&play=1)
+
+> 第一章の終盤に触れる。未プレイの方はご注意ください。本編への挿入は人間の確認後に検討する。
+
+重要な場面を数枚の専用原画と短い字幕で描く独立した研究室。原画から各時刻の光・人物・文字まで Canvas 2D で描く。画像ファイルは制作室のサムネイルと検証資料にだけ使用する。本編の記録、設定、進行は読み書きしない。
+
+## 第一章「言葉が帰る夜」
+
+4カット、48秒、字幕6区間。最初は消音。風や文字の音を聞くときは制作室でスピーカーを押し、「鑑賞モード」へ。サムネイルを押すと、その絵を見やすい時刻で停止する。
+
+| 00:00　[夜空へ飛び立つ言葉](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&cut=1) | 00:10　[それぞれの帰るところへ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&cut=2) |
+|---|---|
+| [![書庫](images/home-01.webp)](images/home-01.webp) | [![地方の夜景](images/home-02.webp)](images/home-02.webp) |
+| 00:21　[夜空を見上げる三人](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&cut=3) | 00:34　[見つからなかった言葉](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&cut=4) |
+| [![三人](images/home-03.webp)](images/home-03.webp) | [![フィン](images/home-04.webp)](images/home-04.webp) |
+
+## 使いかた
+
+- ルートで `python -m http.server 8000 --bind 127.0.0.1` を実行し、[手元の制作室](http://127.0.0.1:8000/lab/cinematics/)を開く。[index.html](index.html) を直接開く方法も Edge で確認した。
+- 上部で章と演目を選ぶ。現在は第一章の一本だけ。時刻のバーを動かすと停止し、その時刻へ移動する。下の左側は先頭から再生、前の絵、再生・停止、次の絵、スキップ、カット内の繰り返し。
+- オートを切ると、字幕が消える前に待つ。画面タップで続ける。再生中のタップは次の字幕へ進む。字幕を消すと読み待ちをしない。速度は0.5〜2倍。全画面が使えない環境では鑑賞モードに切り替える。
+- 重ねた紙のアイコンで、人物、背景、光と文字、カメラ、三分割線、しずかな演出を切り替える。拡大は最大3倍、ドラッグで移動。PNG出力は表示中の字幕・レイヤーを含む1600×900。確認用ガイドと拡大率は含まない。
+- 鑑賞中はポインターを動かして「戻る」、または Esc。タッチでは画面に触れると操作が再表示される。タブを離れたときは一時停止する。
+- キー操作はスペースで再生・停止、左右でカット、Home で最初から、Enter で送り、コンマ・ピリオドで1/30秒ずつ、C で字幕、M で鑑賞表示、F で全画面。フォームにフォーカスがある間はその操作を優先する。
+- 「この時刻のURLをコピー」で時刻と字幕の有無を共有できる。例として[最後の光が消えた後](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&t=45.8&text=0)。URLの `cut` は1始まり、`t` は全体の秒数で優先。ほかに `chapter=ch01`、`play=1`、`view=1`、`auto=0`、`calm=1` が使える。
+
+## 制作資料
+
+| 資料 | 内容 |
+|---|---|
+| [作画・演出設計](docs/ART.md) | 絵コンテ、原画との比較、初稿からの修正、評価のお願い |
+| [制作ガイド](docs/GUIDE.md) | 登録、カメラ、作画、字幕、音、撮影 |
+| [技術検証](docs/VERIFICATION.md) | 動作、測定条件、メモリ、未確認点 |
+| [本編統合ガイド](docs/INTEGRATION.md) | 将来の呼び出し、終了時の復帰、失敗時の扱い |
+
+`kit/` は共通の読み込みと再生、`studio/` は確認用UI、`chapters/` は登録と演出、`art/` は人物・背景・効果。検査・出力は `tools/`、代表画像は `images/` に置く。
