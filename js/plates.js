@@ -71,7 +71,7 @@
           else {const n=g.canvas.width*g.canvas.height*4;a.bytes+=n;used+=n;}
           a.tower=g.canvas;a.lit=!!G.win7;
         }
-        c.save();c.globalAlpha=G.tower7;c.drawImage(a.tower,640,50*(1-G.tower7),320,360);c.restore();
+        c.save();c.globalAlpha=G.tower7;c.drawImage(a.tower,640,50*(1-G.tower7)+(G.towerDrop||0),320,360);c.restore();
         if(G.tower7<1)P.glow(c,800,182,260,'#fff3bb',Math.sin(Math.PI*G.tower7)*.54);
       }
       c.drawImage(a.wall,0,0,1600,900);

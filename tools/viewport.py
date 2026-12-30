@@ -152,16 +152,18 @@ def check(page, out, touch):
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('out', type=Path)
-    parser.add_argument('--only', nargs='+', choices=SIZES)
+    # 通常の撮影枚数は据え置き。ブラウザの実効寸法やタブレット寸法も個別に指定できる。
+    parser.add_argument('--only', nargs='+', choices=SIZES + [
+        '1920x940', '1920x900', '1363x936', '1024x768', '1180x820'])
     args = parser.parse_args()
     failed = []
     with sync_playwright() as p:
         browser = p.chromium.launch(channel='msedge', args=ARGS)
         for size in args.only or SIZES:
             w, h = map(int, size.split('x'))
-            touch = min(w, h) < 520
+            touch = min(w, h) < 520 or size in ('1024x768', '1180x820')
             page = browser.new_page(viewport=dict(width=w, height=h), has_touch=touch,
-                                    device_scale_factor=2 if touch else 1)
+                                    device_scale_factor=2 if min(w, h) < 520 else 1)
             try:
                 check(page, args.out/size, touch)
             except Exception as exc:

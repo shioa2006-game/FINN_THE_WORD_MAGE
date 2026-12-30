@@ -49,7 +49,12 @@
     x=l<=ox?clamp(x,l,ox):(1-z)*800;
     if(Math.abs(q.y)<.25&&z>1)y=Math.max(y,oy+(vh-G.ph)/S-656*z);
     if (W.fighting && vh < 520) y += Math.min(35,oy*.23); // 前列の頭上にHPと吹き出しの余白をとる
-    if(W.place==='court'&&G.tower7&&Math.abs(q.y)<.25)y+=Math.max(0,oy-y-12)*G.tower7;
+    // 塔を見上げても、中庭手前の水たまりと足元（622＋余白）までは舞台に残す。
+    // 戦闘は通常の隊列用カメラ、物語の見上げは台本の指定を優先する。
+    if(W.place==='court'&&G.tower7&&!W.fighting&&Math.abs(q.y)<.25){
+      const top=Math.max(12,646-(vh-G.ph)/S);
+      y+=Math.max(0,oy-y-top)*G.tower7;
+    }
     if (W.place === 'court' && q.y < 0) y += Math.max(0, oy - y) * HV.ease(clamp(-q.y / 60, 0, 1));
     y = clamp(y,Math.min(oy,oy+(vh-G.ph)/S-900*z),oy); return { z, x: x + G.sx, y: y + G.sy }; }; /* 絵の外が 見えないように おさえる */ G.sx = G.sy = 0;
   G.look = (x, y, z) => { const q = G.cam; q.tx = x === undefined ? 800 : x; q.ty = y || 0; q.tz = z || 1; }; G.snap = () => { const q = G.cam; q.x = q.tx; q.y = q.ty; q.z = q.tz; };
@@ -59,7 +64,12 @@
   G.scaleOf = e => O.scale(e) * (W.fighting&&HV.castArt?.has(e) ? .88 : 1) * Math.pow(e.d.person ? 1.42 : 1.46, clamp(e.size - e.size0, -3, 3)) * depth(e.y);
   const BW = { hino: [130, 110], usagi: [84, 100], kaeru: [104, 84], shimi: [90, 70], hokori: [62, 54], kabu: [70, 74], dake: [104, 120], mogu: [120, 90], shika: [200, 230], yoroi: [110, 190], libra: [360, 250], kage: [220, 130], mokujin: [90, 150], axel: [84, 212] };
   G.dim = e => { if (HV.castArt?.has(e))return HV.castArt.dim(e); if(O.owns(e))return O.dim(e);const b = BW[e.kind] || [e.d.w || 80, e.d.h || 80]; return b; };
-  G.box = e => { const k = e._k || G.scaleOf(e), b = G.dim(e), h = e._h || 0; const a=O.pos(e);return { x: a.x + (e._dx || 0), y: a.y - h + (e._dy || 0), w: b[0] * k, h: b[1] * k }; };
+  G.box = e => {
+    const k = e._k || G.scaleOf(e), b = G.dim(e), h = e._h || 0, a=O.pos(e);
+    // 遠景の塔は手前の屋根に隠れる。見えている部分で札と魔法の中心を求める。
+    if(e.kind==='shadow7'&&G.tower7)return {x:a.x,y:a.y,w:b[0]*k,h:a.y-18-(G.towerDrop||0)};
+    return { x: a.x + (e._dx || 0), y: a.y - h + (e._dy || 0), w: b[0] * k, h: b[1] * k };
+  };
   G.body = e => { const b = G.box(e); return { entity:e, cx: b.x, cy: b.y - b.h * .5, w: b.w, h: b.h, f: b.y }; };
   G.head = e => { const b = G.box(e); return { x: b.x, y: b.y - b.h }; };
   G.hitList=(x,y,pad=6)=>O.candidates(x,y,Math.min(44,pad/(S*G.cam.z)),art);
@@ -189,6 +199,8 @@
     W.ents.forEach(e => ease(e, dt)); HV.fx.step(dt);
     O.begin();lights.clear();window.MagicArt?.begin(W,t);
     const m=cam(),z=S*R,sc2=W.scene;
+    // 横長の窓で不足した空の分だけ遠景を下げる。舞台と人物の縮尺は変えない。
+    G.towerDrop=G.tower7&&W.place==='court' ? clamp((oy-m.y+G.sy)/m.z-12,0,110) : 0;
     c.setTransform(1,0,0,1,0,0);c.fillStyle='#17223c';c.fillRect(0,0,cv.width,cv.height);
     c.lineCap=c.lineJoin='round';
     if(sc2===HV.scenes.title){

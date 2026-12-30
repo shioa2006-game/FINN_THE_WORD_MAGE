@@ -114,7 +114,8 @@
 .fight .side button{font-size:.86em}
 .fight .side button[data-s=hist]{grid-column:span 2}
 .fight .side button[data-s=breath]{color:#a0f4f4;border-color:#7dc5c1}
-.fight .side button[data-s=party]:last-child{grid-column:span 2}
+.fight .side:not(:has([data-s=party])) button[data-s=breath]{grid-column:span 2}
+.fight .side button:is([data-s=party],[data-s=item]):last-child{grid-column:span 2}
 .fight .cast{font-size:.87em}
 /* 全語が常設。選んだ札の角に、今回使った枚数を打つ */
 .tiles{grid-area:tiles;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--gap);min-height:0;padding-top:.16em}

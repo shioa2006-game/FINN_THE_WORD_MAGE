@@ -18,7 +18,9 @@ START = r"""async ([k, at]) => { const S = HV.newState(); S.exp = HV.gear.NEED[7
   HV.noSave = true; S.place = at; HV.S = S; await HV.begin(S); for (let i = 0; i < 200 && HV.busy(); i++) await new Promise(r => setTimeout(r, 50)); HV.speed = 1;
   let told = null; window.ROWS = []; const C = CanvasRenderingContext2D.prototype, f0 = C.fillText; C.fillText = function (t, ...a) { const m = /^(?:強い )?(?:こうげき|ぜんいんに) (\d+)/.exec(t); if (m) told = +m[1]; return f0.call(this, t, ...a); };
   const B = HV.battle, act = B.enemyAct; B.enemyAct = (b, u) => { const it = u.intent, n = told, c = B.clone(b), st = act(b, u); if (it && (it.k === 'hit' || it.k === 'breath') && st) st.hits.filter(h => h.ev === 'hit').forEach(h => ROWS.push({ turn: b.turn, k: it.k, size: u.size - u.size0, zzz: u.t.drowsy ? 1 : 0, cold: u.t.cold ? 1 : 0, told: n, want: B.strike(c, B.get(c, h.id), n, {}), dmg: h.dmg, to: h.id })); told = null; return st; };
-  if (k === 'axel') { S.f.duelN = 1; S.side.duel = 2; HV.fight.start({ foes: ['axel'], solo: 1, noFlee: 0, noReward: 1 }); } else HV.fight.start({ foes: [k], noReward: 1, bgm: 'duel' }); }"""
+  // 本編と同じく登場演出中の入力を止める。fighting は初手を受け取れる前に立つ。
+  if (k === 'axel') { S.f.duelN = 1; S.side.duel = 2; }
+  HV.hold(() => HV.fight.start(k === 'axel' ? { foes: ['axel'], solo: 1, noFlee: 0, noReward: 1 } : { foes: [k], noReward: 1, bgm: 'duel' })); }"""
 READY = "()=>HV.world.fighting&&HV.bt&&!HV.bt.over&&!HV.busy()"; END = "()=>!HV.world.fighting||!!document.querySelector('#over [data-r]')"
 bad = 0; n = 0; odd = 0
 with sync_playwright() as pw:

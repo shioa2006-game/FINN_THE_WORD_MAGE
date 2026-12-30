@@ -118,6 +118,15 @@
       const [k,n]=q.split(':');
       return '<button type="button" class="tool" data-k="'+k+'" aria-label="'+n+'">'+(ICON[k]||icon(k==='marks'?'spark':k==='inspect'?'lens':'multi'))+'<span>'+n+'</span><i hidden></i></button>';
     }).join('');
+    // 幕を出す前の押下が、背後のボタンや舞台への入力として届くのを防ぐ。
+    for(const event of ['pointerdown','pointerup','click'])$('#app').addEventListener(event,e=>{
+      const front=frontModal();
+      if(front&&!front.contains(e.target)){e.preventDefault();e.stopImmediatePropagation();}
+    },true);
+    document.addEventListener('focusin',e=>{
+      const front=frontModal();
+      if(front&&!front.contains(e.target))focusModal(front);
+    });
     $('#app').addEventListener('pointerdown',e=>{
       if(!e.target.closest('.tst.victory'))$('.tst.victory')?.remove();
       $('#log .tip')?.remove();
@@ -153,9 +162,23 @@
   };
   function key(e) {
     if(e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey)return;
-    const modal=$('#top.on') || $('#over.on');
+    const modal=frontModal();
     if(modal){
-      if(e.key==='Escape')modal.querySelector('[data-x]')?.click();
+      // 開いたときの長押しで、すぐ「とじる」や次の解答まで押さない。
+      if(e.repeat&&['Enter',' ','Escape'].includes(e.key)){e.preventDefault();return;}
+      if(e.key==='Escape'){
+        e.preventDefault();
+        modal.querySelector('[data-x]')?.click();
+      }else if(e.key==='Tab'){
+        // 装備変更・誤答などで、開いたままボタンと有効状態が変わる。
+        e.preventDefault();
+        const list=modalControls(modal),i=list.indexOf(document.activeElement);
+        const j=e.shiftKey?(i<=0?list.length-1:i-1):(i+1>=list.length?0:i+1);
+        (list[j]||$('.sheet',modal)).focus();
+      }else if(!modal.contains(e.target)){
+        e.preventDefault();
+        focusModal(modal);
+      }
       return;
     }
     if(e.key==='Escape'){
@@ -209,6 +232,8 @@
   }
   const ER = { breath: m => `ひと息で 唱えられるのは ${m}語まで。`, voice: () => '声が 足りない。「息をつく」で ととのえよう。', eaten: () => '食べられた字が、まじっている！' };
   // ---- パネルを描きなおす ----
+  // 作戦は参加者で決める。行動可能な味方だけを数えると、仲間が倒れたときにも消えてしまう。
+  U.hasPartner = b => b.ents.some(e => e.side === 'a' && e.id !== 'fin');
   const there = i => { const e = W.get(i); return !!e && !e.gone; };
   U.refresh = () => {
     const pn=$('#panel'), S=HV.S;
@@ -278,7 +303,8 @@
     const cb = $('.cast', pn), er = cost>max?'breath':f && cost ? HV.battle.check(b, { who: who || {}, fx: Q.fx }) : ''; const no = !who ? '「どれを」が まだ 決まっていない。ものを さわろう。' : !Q.fx.length ? '「どうする」に、言葉を ならべよう。' : HV.lang.read(Q.fx).dangling ? '「ノン」は、つぎの 一語を 裏がえす。あとに もう一語 つづけよう。' : need && !Q.to ? '「どこへ」を きめよう。行き先を さわって。' : !T.length ? '当てはまるものが、ここには ない。' : er ? ER[er](max) : ''; const ready = !no; cb.disabled = busy; cb.dataset.no = no; cb.classList.toggle('ready', ready && !busy); const hm = ready && !busy ? HV.play.harm() : []; cb.classList.toggle('warn', hm.length > 0); if (!hm.length) Q.sure = ''; $('small', cb).textContent = hm.length ? hm.length > 1 ? `${hm.length}人も 入る！` : `${hm[0].name.length > 4 ? 'ひと' : hm[0].name}も 入る！` : busy ? '…' : ready ? '詠唱できる' : !who ? '相手をえらぶ' : !Q.fx.length ? '言葉をえらぶ' : need && !Q.to ? '行き先をえらぶ' : '文をたしかめる';
     $('.side',pn).innerHTML=sb('del','1字けす',ICON.del)+sb('clear','文を消す',icon('erase'),!cost)+
       sb('hist','まえの呪文',ICON.hist,!S.hist.length)+(f ?
-        sb('breath','息をつく',ICON.breath)+sb('item','どうぐ',ICON.bag)+sb('party','作戦',ICON.flag)+(b.opt.noFlee?'':sb('flee','にげる',ICON.run)):
+        sb('breath','息をつく',ICON.breath)+sb('item','どうぐ',ICON.bag)+
+        (U.hasPartner(b)?sb('party','作戦',ICON.flag):'')+(b.opt.noFlee?'':sb('flee','にげる',ICON.run)):
         sb('undo','もとに もどす',ICON.undo,!HV.play.undo.length));
     const stat=$('.stat',pn);
     if(f){
@@ -369,7 +395,75 @@
   U.showLog = () => { U.ff=false;$('#talk [data-t=ff]')?.classList.remove('on');const o = U.modal(U.journal(), 'wide', 'top'); const l = $('.logs', o); l.scrollTop = l.scrollHeight; };
 
   // ---- かさなる紙 ----
-  U.modal = (html, cls, layer, onClose) => { const o = $(layer === 'top' ? '#top' : '#over'); o.hidden = false; o.innerHTML = `<div class="sheet ${cls || ''}"><button type="button" class="x" data-x aria-label="とじる">✕</button>${html}</div>`; o.classList.add('on');o.classList.toggle('lesson',!!$('.learn .faces',o)); const close = () => { o.classList.remove('on','lesson'); o.hidden = layer!=='top'; o.innerHTML = ''; onClose && onClose(); U.refresh(); }; o.close = close; o.onclick = e => { if (e.target === o || e.target.closest('[data-x]')) { se('tap'); close(); } }; return o; };
+  const frontModal=()=>$('#top.on')||$('#over.on');
+  const modalControls=o=>[...o.querySelectorAll('button,input,select,textarea,a[href],[tabindex]')]
+    .filter(b=>b.tabIndex>=0&&!b.disabled&&b.getClientRects().length&&getComputedStyle(b).visibility==='visible');
+  U.rejectChoice=b=>{
+    // 選んだ答えを無効にすると、ブラウザーのフォーカスが幕の外へ外れる。
+    const options=[...b.parentElement.querySelectorAll('button:enabled')],i=options.indexOf(b);
+    b.disabled=true;
+    if(options.length>1)options[(i+1)%options.length].focus({preventScroll:true});
+  };
+  function focusModal(o,previous){
+    const list=modalControls(o);
+    // 設定変更や魔法書のページ切替で、同じボタンを描きなおすことがある。
+    const attr=previous?.getAttributeNames().find(k=>k.startsWith('data-'));
+    const same=attr&&list.find(b=>b.getAttribute(attr)===previous.getAttribute(attr));
+    (same||list[0]||$('.sheet',o)).focus({preventScroll:true});
+  }
+  const blocked=new Set();
+  function syncModal(){
+    const front=frontModal();
+    for(const node of blocked)if(!front||front===node){
+      node.inert=false;blocked.delete(node);
+    }
+    if(front)for(const node of $('#app').children)if(node!==front&&!node.inert){
+      node.inert=true;blocked.add(node);
+    }
+  }
+  U.modal=(html,cls,layer,onClose)=>{
+    const o=$(layer==='top'?'#top':'#over'),active=document.activeElement;
+    if(!o.classList.contains('on'))o.opener=active;
+    const previous=o.contains(active)?active:null;
+    o.hidden=false;
+    o.innerHTML=`<div class="sheet ${cls||''}" role="dialog" aria-modal="true" tabindex="-1"><button type="button" class="x" data-x aria-label="とじる">✕</button>${html}</div>`;
+    o.classList.add('on');
+    o.classList.toggle('lesson',!!$('.learn .faces',o));
+    syncModal();
+    // 呼び出し側で地図や装備を組み立て、敗北時は閉じるボタンを除いた後に選ぶ。
+    queueMicrotask(()=>{
+      if(frontModal()!==o||o.close!==close)return;
+      const title=$('h2,.tabs .on',o);
+      if(title)$('.sheet',o).setAttribute('aria-label',title.textContent);
+      focusModal(o,previous);
+    });
+    const close=(notify=true)=>{
+      if(o.close!==close||!o.classList.contains('on'))return;
+      const back=o.opener;
+      o.opener=null;
+      o.classList.remove('on','lesson');
+      o.hidden=layer!=='top';o.innerHTML='';o.onclick=null;
+      syncModal();
+      if(notify)onClose?.();
+      U.refresh();
+      queueMicrotask(()=>{
+        const front=frontModal();
+        if(front){
+          if(front.contains(back))back.focus({preventScroll:true});
+          else if(!front.contains(document.activeElement))focusModal(front);
+          return;
+        }
+        // 呪文パネルは更新時に作り直すので、同じ操作を指す新しいボタンへ戻す。
+        const target=back?.isConnected?back:back?.dataset?.s&&$('#panel [data-s="'+back.dataset.s+'"]');
+        target?.focus({preventScroll:true});
+      });
+    };
+    o.close=close;
+    o.onclick=e=>{
+      if(e.target===o||e.target.closest('[data-x]')){se('tap');close();}
+    };
+    return o;
+  };
   U.fade = async (on, ms, col) => { const f = $('#fade'); f.style.background = col || '#1c1430'; // 「はやい」でも暗転の待ちとCSSを揃え、背景を替える前に最後のコマまで送る。
     f.style.transitionDuration = (ms || 400) / HV.speed * (HV.opts.fast ? .45 : 1) + 'ms';
     void f.offsetWidth; f.classList.toggle('on', !!on); await HV.wait(ms || 400);
@@ -415,9 +509,8 @@
       if(q)labels.push(rect(q.x-q.half,q.top,q.x+q.half,q.y,5));
     }
     for(const line of document.querySelectorAll('#log .ln:not(.out), #toast .tst:not(.out), #bubs .bub')){
-      const b=line.getBoundingClientRect();
-      if(!b.width)continue;
-      const box=v.port?{l:b.top,r:b.bottom,t:v.h-b.right,b:v.h-b.left}:{l:b.left,r:b.right,t:b.top,b:b.bottom};
+      const box=stageRect(line);
+      if(box.r<=box.l)continue;
       avoid.push({...box,weight:line.classList.contains('tst')?1900:480});
     }
 
@@ -559,9 +652,6 @@
         P.star(c,x,y,r*.78,'#fff4ad');
       }
     }
-    // 離して置いた紙でも、魔法の指名がない相手はタッチ後も名前で照合できる。
-    const hot = G.hot || (U.cardOf && !T.includes(U.cardOf) && $('#card').dataset.side==='free' && U.cardOf);
-    if (hot && !HV.busy() && $('#over').hidden) { const h = G.box(hot); label(c, hot.s.hid ? '？？？' : hot.name, h.x, h.y + fs(20) + 8, fs(20)); }
     if (!HV.busy() && !W.fighting) W.ents.forEach(e => {
       if(e.gone || !e.mark)return;
       const {x,y,r}=U.questSign(e);
@@ -570,7 +660,78 @@
       c.fillText(e.mark==='!'?'!':'…',x,y+r*(e.mark==='!'?.47:.3));
     });
     if (W.fighting && HV.fight.over) HV.fight.over(c, t, fs);
+    // HP・予告の今の位置が決まってから、名前札を置く。
+    const hot = G.hot || (U.cardOf && !T.includes(U.cardOf) && $('#card').dataset.side==='free' && U.cardOf);
+    if(hot&&!hot.gone&&W.ents.includes(hot)&&!HV.busy()&&!$('#over.on,#top.on')&&$('#talk').hidden)
+      nameTag(c,hot,T.includes(hot));
   };
+  // DOMの実測を、縦持ちでも回転後の舞台と同じ横向きCSS座標にする。
+  function stageRect(node){
+    const v=G.view,b=node.getBoundingClientRect();
+    return v.port ? {l:b.top,r:b.bottom,t:v.h-b.right,b:v.h-b.left}
+                  : {l:b.left,r:b.right,t:b.top,b:b.bottom};
+  }
+
+  // 名前札は足元が第一候補。頭上・側面でも置けないときは、手前のUIの縁も候補にする。
+  function nameTag(c,e,marked){
+    const v=G.view, r=fs(20), text=e.s.hid?'？？？':e.name;
+    c.save();
+    c.font=P.font(r);c.textAlign='center';c.textBaseline='alphabetic';
+    const w=c.measureText(text).width+r*.9,h=r*1.42;
+    const unit=1/(v.S*G.cam.z),gap=4*unit;
+    const point=(x,y)=>G.pt({offsetX:x,offsetY:y});
+    const origin=point(0,0), panel=$('#panel');
+    const floor=panel.hidden?v.h-G.ph:stageRect(panel).t;
+    const edge=point(v.w-5,floor-7);
+    const left=origin.x+5*unit,top=origin.y+5*unit;
+    const bars=[], bodies=[];
+    for(const node of document.querySelectorAll('#hud:not(.away) #where,#hud:not(.away) #tools,#card:not([hidden]),#log .ln:not(.out),#toast .tst:not(.out),#bubs .bub')){
+      const d=stageRect(node);
+      if(d.r<=d.l||d.b<=d.t)continue;
+      const p=point(d.l-4,d.t-4),q=point(d.r+4,d.b+4);
+      bars.push({l:p.x,r:q.x,t:p.y,b:q.y});
+    }
+    for(const o of W.ents){
+      if(o.gone||o.ghost||o.alpha===0)continue;
+      const q=W.fighting&&o.max&&HV.fight.labelBox(o);
+      if(q)bars.push({l:q.x-q.half-gap,r:q.x+q.half+gap,t:q.top-gap,b:q.y+gap});
+      const b=G.box(o),l=b.x-b.w/2,right=b.x+b.w/2;
+      if(o!==e&&o.d.art!=='none'&&!o.s.hid)bodies.push({l,r:right,t:b.y-b.h,b:b.y,weight:5});
+      if(o.d.person&&!o.s.hid)bodies.push({l,r:right,t:b.y-b.h*.94,b:b.y-b.h*.6,weight:40});
+      const sign=U.questSign(o)||U.sign(o);
+      if(sign)bodies.push({l:sign.x-sign.r,r:sign.x+sign.r,t:sign.y-sign.r,b:sign.y+sign.r,weight:20});
+    }
+    const b=G.box(e), f=e.s.hid?HV.objects.pos(e):b;
+    const head=f.y-(e.s.hid?8:b.h), mid=f.y-(e.s.hid?0:b.h*.32);
+    const cx=HV.clamp(f.x-w/2,left,edge.x-w);
+    let best;
+    function test(x,y,base){
+      if(y<top||y+h>edge.y||x<left||x+w>edge.x)return;
+      const overlap=d=>Math.max(0,Math.min(x+w,d.r)-Math.max(x,d.l))*
+                       Math.max(0,Math.min(y+h,d.b)-Math.max(y,d.t));
+      if(bars.some(d=>overlap(d)>0))return;
+      let cost=base;
+      for(const d of bodies)cost+=d.weight*overlap(d)/(w*h);
+      if(!best||cost<best.cost)best={x,y,cost};
+    }
+    test(cx,f.y+8+r*.02,0);
+    if(best?.cost!==0){
+      const sign=U.questSign(e)||U.sign(e);
+      const ceiling=sign ? sign.y-sign.r : head-(marked?48:0);
+      test(cx,ceiling-gap-h,.45);
+      const y=HV.clamp(mid-h/2,top,edge.y-h);
+      for(const side of [-1,1])test(f.x+side*((e.s.hid?12:b.w/2)+gap+w/2)-w/2,y,.85);
+      if(!best||best.cost>1){
+        // ひどく混み合うときも、別の相手より本人の足・胴に寄せる。
+        test(cx,HV.clamp(f.y-h,top,edge.y-h),1);
+        const xs=[cx,left,edge.x-w],ys=[y,top,edge.y-h];
+        for(const d of bars){xs.push(d.l-w,d.r);ys.push(d.t-h,d.b);}
+        for(const l of xs)for(const t of ys)test(l,t,2+Math.hypot(l-cx,t-y)/h);
+      }
+    }
+    if(best)label(c,text,best.x+w/2,best.y+r*.98,r);
+    c.restore();
+  }
   const label = (c, s, x, y, r, bg, fg) => { c.font = P.font(r); c.textAlign = 'center'; const w = c.measureText(s).width + r * .9; P.rr(c, x - w / 2, y - r * .98, w, r * 1.42, r * .5, bg || 'rgba(40,28,62,.82)'); c.fillStyle = fg || '#fffaf0'; c.fillText(s, x, y + r * .08); }; U.label = label;
   U.badge = (k, on) => {
     // 移動先がないとき、地図に新着の印は出さない。
