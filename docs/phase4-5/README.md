@@ -1,5 +1,7 @@
 # 第一章の戦闘バランス改修　Phase 4.5-B
 
+**続編**　[v0.3.2 の最終調整と再検証（Phase 4.5-E）](phase4-5e/README.md)　以下には調整前の記録を残す。
+
 **v0.3.1**　[本編を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/) ・ [計算の研究室](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/battle-balance-phase4-5/)
 
 > 攻略と結末にふれます。

@@ -52,12 +52,14 @@ function open(opts) {
   // 呪文の盤・会話・窓
   HV.sp = { who: null, fx: [], to: null, focus: 'fx', marks: [] };
   const U = HV.ui = Object.assign(Object.create(null), { history: [], esc: s => s, log: t => { api.said && api.said.push([].concat(t).join('／')); }, say() { }, tip() { }, toast() { }, hush() { }, closeCard() { }, clearSpell() { HV.sp.who = null; HV.sp.fx = []; HV.sp.to = null; }, talkClose() { }, badge() { }, fade: async () => { }, title: async () => { }, line: async () => { }, ask: async () => opts.answer || 0, show: async f => f(), remember() { }, card() { }, targets: () => HV.laws.targets(HV.world.ents, HV.sp.who), spell: () => ({ who: HV.sp.who, fx: HV.sp.fx.slice(), to: HV.sp.to }), needTo: () => false });
+  U.hasPartner = b => b.ents.some(e => e.side === 'a' && e.id !== 'fin');
   U.modal = html => (api.sheet = sheet(html));
   U.refresh = () => {
     if (!HV.world.fighting || HV.lock || !HV.bt || api.busy) return; const b = HV.bt, fin = HV.battle.get(b, 'fin'); if (!fin || fin.s.sleep || fin.s.ice) return;
     api.busy = 1; Promise.resolve().then(() => {
       api.busy = 0; if (!HV.world.fighting || HV.bt !== b || HV.lock) return;
-      api.sheet = null; HV.fight.side('party'); if (!api.sheet) return; // 「作戦」の窓が ひらく＝いまがフィンの番
+      // Phase 4.7 以降は単独戦に「作戦」がない。両方で開ける「どうぐ」で手番を確認する。
+      api.sheet = null; HV.fight.side('item'); if (!api.sheet) return;
       give(api.act ? api.act(b) : { k: 'breath' });
     });
   };

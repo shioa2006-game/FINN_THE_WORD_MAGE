@@ -1,14 +1,16 @@
 # 言葉の魔法使いフィン　第一章　塔は六つ、影は七つ
 
-**ONE PROMPT WORLDS Beyond9　v0.3.1**　魔法言語アドベンチャーRPG
+**ONE PROMPT WORLDS Beyond9　v0.3.2**　魔法言語アドベンチャーRPG
 
 [本編を遊ぶ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/) ・ [GitHub](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE) ・ [このフォルダで遊ぶ](index.html)
 
-[第62作『塔は六つ、影は七つ』](https://github.com/shioa2006-game/ONE_PROMPT_WORLDS/tree/eec174fc0e83122f3f2281a1d19984573c210627/game62)（game62）の第一章を移植しました。Beyond版では「言葉の魔法使いフィン」を作品名とし、主人公たちの表情、学院や町の風景、魔法の光と動きを新しく描いています。物語、魔法の法則、戦いの難しさ、音楽は原作のままです。
+[第62作『塔は六つ、影は七つ』](https://github.com/shioa2006-game/ONE_PROMPT_WORLDS/tree/eec174fc0e83122f3f2281a1d19984573c210627/game62)（game62）の第一章を移植しました。Beyond版では「言葉の魔法使いフィン」を作品名とし、主人公たちの表情、学院や町の風景、魔法の光と動きを新しく描いています。物語、魔法の法則、音楽は原作のままです。
 
 - 原作・ゲームデザイン・物語　Claude Opus 5.6
 - Beyond版移植・ビジュアル強化　GPT-6.3 Astra
 - 環境オブジェクトの作画・動き、魔法の状態変化と発動・飛翔・着弾　Claude Opus 5.6
+
+**v0.3.2 では、相手の予告を見て魔法を使うタイミングを選ぶ楽しみが増えました。** 負けたときは、次の一戦だけ相手の攻撃を4割に抑えて再挑戦することもできます。これまでの記録をそのまま使えます。[Phase 4.5-E の変更と検証](docs/phase4-5/phase4-5e/README.md)（攻略を含みます）
 
 **画面表示と操作を改善しました。** 名前札を見やすい位置に表示し、設定などを開いた間は手前の画面だけを操作できます。「作戦」は仲間が参加している戦いで表示します。[Phase 4.7 の変更と検証](docs/phase4-7/README.md)（第一章クリア後の画面を含みます）
 

@@ -590,7 +590,8 @@
       nils:calm|……きのこが、光ってる。
       fin:think|（あれも、火じゃない 光だ。……字が ある）
       dake:mad:ネムレズダケ|……ねむい……ねむれない……ねむい……ねむれない……
-      lotta:worry|すっごい きげん 悪そう！`,
+      lotta:worry|すっごい きげん 悪そう！
+      nils:calm|……たたかいに なったら、相手の 頭の上を 見て。矢印の先が ねらわれるよ。数字が 大きいほど、痛いんだ。`,
     test: () => F('g_dake'),
     outro: `
       nils:smile|……これで、通れるね。
@@ -919,7 +920,7 @@
   // ---- 戦いの しつらえ ----
   ST.fightCfg = grp => ({
     kaeru: { env: ['stone', 'bush'] }, usagi: { env: ['stone', 'bush'] }, usagi2: { env: ['rock', 'puddle'] }, dake: { env: ['log', 'rock'] }, hino: { env: ['rock', 'puddle', 'stone'] },
-    shika: { env: ['puddle', 'rock', 'stone'], bgm: 'duel', open: 'カミナリジカが 立ちはだかった！', lose: '角に 雷が あつまった次の番に、全員へ 落雷がくる。その前に ぬらす、眠らせる、凍らせる……。石の よろい（自分に テラ）でも 痛みは へる。', intro: async () => { if (!F('shikaTalk')) { set('shikaTalk'); await D(`
+    shika: { env: ['puddle', 'rock', 'stone'], bgm: 'duel', open: 'カミナリジカが 立ちはだかった！', lose: '角に 雷が あつまった 次の番は、全員に 落雷。角の雷を ぬくか、落雷の 番に 動きを とめよう。石の よろいでも 痛みは へる。', intro: async () => { if (!F('shikaTalk')) { set('shikaTalk'); await D(`
         nils:think|……足、ひきずってる。
         lotta:wow|あの角、光ってるよ！ つぎ、くるよ！
         fin:think|（雷は、水が 大すき。……もし、シカの体が ぬれていたら？）`); } } },

@@ -20,24 +20,32 @@
       calm: u => u.s.wet, calmText: '「けろ……けろろ〜ん」{n}の ひびわれた肌に 水がしみこんだ。うっとりした顔で、もう おこっていない。', desc: '池にすむ 気のいいカエル。……のはずが、池が干あがって カラカラ。', why: 'かわいていて、つらい。肌が ひびわれている。', tip: '水気が ないので、熱をうばっても 凍らない。' },
     kabu: { name: 'カブっこ', tags: 'vita sil', plantBody: 1, noGrow: 1, hp: 11, atk: 3, size: 0, exp: 5, coin: 2, plan: (u, b) => cyc(b, u, hit(b, u, 1, { reach: 1 }), { k: 'idle', note: '{n}は 根っこで 足ぶみしている。' }, hit(b, u, 1, { reach: 1 })),
       calm: u => u.s.heavy, calmText: '{n}は ずぼっと 土にうまって、きもちよさそうに 目をとじた。', desc: '温室の畑から 勝手にぬけだした カブ。土のかたまりを 投げてくる。', why: '寝床の土が うすくて、落ちつかない。ふかく うまりたい。', tip: '草木のなかま。数が多い。' },
-    dake: { name: 'ネムレズダケ', tags: 'vita sil lumi', plantBody: 1, hp: 40, atk: 7, size: 1, exp: 14, coin: 6, plan: (u, b) => cyc(b, u, { k: 'spore' }, hit(b, u), hit(b, u, 1.5)),
+    dake: { name: 'ネムレズダケ', tags: 'vita sil lumi', plantBody: 1, hp: 40, atk: 8, size: 1, exp: 14, coin: 6, plan: (u, b) => cyc(b, u, { k: 'spore' }, hit(b, u), hit(b, u, 1.5)),
       calm: u => !u.s.light || u.s.sleep, calmText: '{n}は まぶしくなくなった。「……ふわあ」やっと 眠れる、という顔で まるくなった。', desc: '森のきのこ。体が光りすぎて、もう何日も 眠っていない。', why: 'まぶしくて 眠れない。いらいらして、眠りの胞子を ふりまいている。', tip: '眠りの胞子は、うかんでいると 当たらない。' },
     hino: { name: 'ヒノコトカゲ', tags: 'vita ig', fireBody: 1, hp: 44, atk: 8, size: 1, weak: { ak: 1.3 }, exp: 16, coin: 8, plan: (u, b) => cyc(b, u, { k: 'charge', note: '{n}の のどが、赤く ふくらんだ……！' }, { k: 'breath', n: 12, w: 'ig' }, hit(b, u)),
       calm: u => u.s.fire >= 2, calmText: '{n}の炎が、ぼうっと大きくなった。「くるる……」あったかくて、すっかり ごきげんだ。', desc: 'しっぽに火をともすトカゲ。火が小さくなると、体が冷えて 気が立つ。', why: '寒い。しっぽの火が、いまにも 消えそうだ。', tip: 'のどが赤くふくらんだら、次は 炎。しめっていると 吐けない。' },
     mogu: { name: 'イワモグラ', tags: 'vita tera', stoneArmor: 1, hp: 42, atk: 10, size: 1, weak: { lumi: 1.6 }, exp: 17, coin: 8, plan: (u, b) => cyc(b, u, { k: 'charge', note: '{n}は 土にもぐった。地面が もりあがってくる……！' }, hit(b, u, 1.6, { big: 1 })),
       calm: u => u.s.up, calmText: '{n}の 岩の よろいが、羽根のように 軽くなった。「おお……肩が らくじゃ……」と いいたげだ。', desc: '岩のよろいを 着こんだモグラ。', why: '岩が重くて 肩がこっている。だから きげんが悪い。', tip: '岩のよろいは かたい。目は 光に弱い。' },
-    shika: { name: 'カミナリジカ', tags: 'vita tor vel', stormBody: 1, hp: 180, atk: 14, size: 2, max: 3, exp: 45, coin: 20, init: u => { u.s.hurt = 1; }, plan: (u, b) => cyc(b, u, hit(b, u, 1.1, { reach: 1 }), { k: 'charge', note: '{n}の角に、雷が あつまっていく……！' }, { k: 'breath', n: 28, w: 'tor' }),
+    shika: { name: 'カミナリジカ', keen: 1, tags: 'vita tor vel', stormBody: 1, hp: 180, atk: 14, size: 2, max: 3, exp: 45, coin: 20, init: u => { u.s.hurt = 1; }, plan: (u, b) => cyc(b, u, hit(b, u, 1.1, { reach: 1 }), { k: 'charge', note: '{n}の角に、雷が あつまっていく……！' }, { k: 'breath', n: 30, w: 'tor' }),
       resist: (e, tok) => e.s.shock && tok.w === 'sana', resistText: 'ばちっ！ {n}の雷が、言葉を はじきとばした。……先に、雷を なんとかしないと とどかない。',
       act: (u, b, st) => { if (u.intent.k === 'charge') u.s.shock = 1; if (u.intent.k === 'breath' && !u.s.shock) { st.k = 'skip'; st.note = '{n}は 角をふった。……雷が、たまっていない！'; return true; } return false; },
       calm: u => !u.s.hurt, calmText: '{n}の足の傷が ふさがった。あらい息が、しずかになっていく。……大きな目が、フィンを見ている。', desc: '雷雲とともに 旅をする、森の古い住人。', why: '足に けがをしている。近づくものは、みな 敵に見える。', tip: '角に雷があつまった次は、全員に 落雷。' },
-    yoroi: { name: 'さまようよろい', tags: 'vita', hp: 100, atk: 15, size: 1, weak: { tor: 1.6 }, exp: 22, coin: 12, init: u => { u.s.born = 1; }, plan: (u, b) => cyc(b, u, hit(b, u), { k: 'charge', note: '{n}は 剣を 高く ふりあげた……！' }, hit(b, u, 2.6, { big: 1 })),
-      calm: u => u.s.sleep || !u.s.life, calmText: 'がしゃん……。{n}は 三百年ぶりに 剣をおろし、しずかに 休んだ。', desc: '書庫の番をする、中身のない よろい。', why: '「まもれ」という 命令を、わすれられずにいる。', tip: '休むことさえ できれば、命令も わすれられる。' },
-    axel: { name: 'アクセル', tags: 'vita', person: 1, hp: 44, atk: 5, size: 1, exp: 24, coin: 10, plan: (u, b) => cyc(b, u, hit(b, u, 1.1, { w: 'ig', reach: 1 }), { k: 'idle', note: 'アクセルは 前髪を なおしている。' }, hit(b, u, 1.2, { w: 'ak', reach: 1 }), hit(b, u, 1.4, { w: 'ig', reach: 1 })),
-      openHeart: () => false, koText: '{n}は、ぺたんと しりもちを ついた。', desc: '名門の子。前髪に 命をかけている。', why: '負けず嫌い。', tip: '前髪がくずれると、なおすのに いそがしい。' },
-    libra: { name: '大紙魚リブラ', tags: 'vita ruf', flyer: 1, fluff: 1, boss: 1, noKO: 1, hp: 280, atk: 18, size: 3, max: 4, min: 2, exp: 0, coin: 0, weak: {},
+    yoroi: { name: 'さまようよろい', keen: 1, tags: 'vita', hp: 100, atk: 16, size: 1, weak: { tor: 1.6 }, exp: 22, coin: 12, init: u => { u.s.born = 1; }, plan: (u, b) => cyc(b, u, hit(b, u), { k: 'charge', note: '{n}は 剣を 高く ふりあげた……！' }, hit(b, u, 2.7, { big: 1 })),
+      calm: u => u.s.sleep || !u.s.life, calmText: 'がしゃん……。{n}は 三百年ぶりに 剣をおろし、しずかに 休んだ。', desc: '書庫の番をする、中身のない よろい。', why: '「まもれ」という 命令を、わすれられずにいる。', tip: '休むことさえ できれば、命令も わすれられる。剣を とめるなら、ふりおろす 番に。' },
+    axel: { name: 'アクセル', keen: 1, tags: 'vita', person: 1, hp: 44, atk: 5, size: 1, exp: 24, coin: 10,
+      // 初戦は従来のまま。再戦は従来のHPの伸びに合わせて、力だけをさらに上げる。
+      init: u => {
+        if (u.max <= u.d.hp) return;
+        u.atk = Math.round(u.atk * (1 + 1.4 * (u.max / u.d.hp - 1) / 1.2));
+        u.m = { again: 1 };
+      },
+      plan: (u, b) => u.m && u.m.again ? cyc(b, u, hit(b, u, 1.1, { w: 'ig', reach: 1 }), { k: 'charge', note: 'アクセルは 前髪を はらった。杖の先に 水が あつまっていく……！' }, hit(b, u, 2.4, { w: 'ak', reach: 1, big: 1 }), hit(b, u, 1.2, { w: 'ak', reach: 1 }))
+        : cyc(b, u, hit(b, u, 1.1, { w: 'ig', reach: 1 }), { k: 'idle', note: 'アクセルは 前髪を なおしている。' }, hit(b, u, 1.2, { w: 'ak', reach: 1 }), hit(b, u, 1.4, { w: 'ig', reach: 1 })),
+      openHeart: () => false, koText: '{n}は、ぺたんと しりもちを ついた。', desc: '名門の子。前髪に 命をかけている。', why: '負けず嫌い。', tip: 'はじめは 前髪を なおすのに いそがしい。再戦では、杖に 水をためた 次の一撃に 注意。' },
+    libra: { name: '大紙魚リブラ', tags: 'vita ruf', flyer: 1, fluff: 1, boss: 1, noKO: 1, hp: 280, atk: 25, size: 3, max: 4, min: 2, exp: 0, coin: 0, weak: {},
       init: u => { u.m = { charge: 0, n: 0, pal: 0 }; },
       resist: (e, tok) => tok.w === 'som' && !tok.neg && !e.m.sleepy, resistText: '{n}は 頭をふった。……まだ、眠るわけには いかない、というように。',
-      plan: (u, b) => { if (u.m.fed) return { k: 'idle' }; const p = u.m.phase2 ? ['storm', 'eat', 'hit'] : ['eat', 'hit', 'storm', 'hit'], k = p[u.m.n % p.length]; return k === 'eat' ? { k: 'eat', n: 0 } : k === 'storm' ? { k: 'breath', n: Math.round((u.m.phase2 ? 20 : 16) * (1 + (u.m.rage || 0))), paper: 1 } : hit(b, u, (u.m.phase2 ? 1.5 : 1.2) * (1 + (u.m.rage || 0)), { reach: 1, big: 1 }); },
+      plan: (u, b) => { if (u.m.fed) return { k: 'idle' }; const p = u.m.phase2 ? ['storm', 'eat', 'hit'] : ['eat', 'hit', 'storm', 'hit'], k = p[u.m.n % p.length]; return k === 'eat' ? { k: 'eat', n: 0 } : k === 'storm' ? { k: 'breath', n: Math.round((u.m.phase2 ? 36 : 28) * (1 + (u.m.rage || 0))), paper: 1 } : hit(b, u, (u.m.phase2 ? 1.6 : 1.25) * (1 + (u.m.rage || 0)), { reach: 1, big: 1 }); },
       // 食べそこねるたびに おなかが すいて、つぎからの痛みが 25%ずつ（75%まで）つよくなる。食べれば もとに もどる
       starve: (u, st) => { const r = u.m.rage || 0; u.m.rage = Math.min(.75, r + .25); st.hungry = r >= .75 ? '{n}の おなかが、ずっと 鳴っている。……もう これ以上ないほど、あばれている！' : r ? '{n}の おなかが、また 鳴った。……もっと あばれだした！（痛みが さらに つよくなる）' : '{n}の おなかが、ぐうう と 鳴った。……はらぺこで、あばれだした！（痛みが つよくなる）'; },
       act: (u, b, st) => {
@@ -56,7 +64,7 @@
       tick: (u, b) => { if (u.m.ate && !b.eaten[u.m.ate]) { const w = u.m.ate, s = u.s; u.m.ate = null; if (w === 'gran') u.size = Math.max(3, u.size - 1); if (w === 'tera') s.stone = 0; if (w === 'vel') s.move = 0; if (w === 'lumi') s.light = 0; if (w === 'sil') { s.plant = 0; s.vine = 0; } if (w === 'ig' && !u.t.fire) s.fire = 0; u.m.sleepy = 0; } },
       onPal: (e, b, h) => { h.note = '{n}の目が、いっしゅん やわらいだ。……口が、その言葉を ほしがるように 動いた。'; },
       desc: '三百年 生きた 紙魚。体の奥で、だれも読めない字が ひとつ またたいている。', why: 'まだ、だれも 知らない。', tip: '最後に聞いた言葉を 食べ、その言葉のとおりに なる。' },
-    kage: { name: 'カゲヒョウ', tags: 'vita nil vel', hp: 220, atk: 29, size: 2, exp: 60, coin: 40, plan: (u, b) => cyc(b, u, hit(b, u, 1, { reach: 1 }), { k: 'charge', note: '影が、低く かまえた……！' }, hit(b, u, 2.2, { reach: 1, big: 1 })),
+    kage: { name: 'カゲヒョウ', keen: 1, tags: 'vita nil vel', hp: 220, atk: 40, size: 2, exp: 60, coin: 40, plan: (u, b) => cyc(b, u, hit(b, u, 1, { reach: 1 }), { k: 'charge', note: '影が、低く かまえた……！' }, hit(b, u, 2.2, { reach: 1, big: 1 })),
       openHeart: u => !u.s.hid, desc: 'すがたの見えない けもの。影だけが 森を走る。', why: 'だれにも 見つけてもらえない。', tip: 'まず、見つけてあげること。それから、ひとりでは ないと 伝えること。' },
   };
   /* 仲間の ひとこと。 see … はじめて会ったとき、ニルスが 気づくこと（わけ）

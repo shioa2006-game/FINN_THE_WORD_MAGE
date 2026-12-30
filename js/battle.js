@@ -7,15 +7,17 @@
   const L = HV.laws, B = HV.battle = {};
   // 戦いの つりあいを きめる数字。理由と くらべた結果は docs/phase4-5/
   const K = B.TUNE = {
-    guard: .6, brace: .7,             // ニルスに かばわれた／息をついて 身がまえたとき、のこる痛み
+    guard: .7, brace: .7,             // ニルスに かばわれた／息をついて 身がまえたとき、のこる痛み
     breath: 9, regen: 2, cheer: 4,    // 声：息をつく・毎巡・ロッタの応援
     stale: [1, .7, .5],               // 同じ呪文を つづけたときの痛み（1回め・2回め・3回めから）
     hidden: .5, burn: .35,            // かくれた相手への痛み・相手の 火ののこり（魔法の力に かける）
+    grit: .8,                        // この割合いじょうの体力なら、フィンは 一度の攻撃では たおれない
     used: 2, hold: 2, firm: 2,        // 止められた手に なれている巡・つづけて止められる回数・ふりきった あと 止まらない巡
     sleepLen: 2, awake: 3,            // 眠っている巡・目がさめたあと 眠らない巡
+    help: .4,                         // 負けたあと 手をかりた再挑戦で、のこる痛み
     gap: 1.5,                         // すきのある相手への 仲間の痛み
     fling: [5, 8, 13, 18, 23], wear: .3, // 飛ばした ものの 重さ（大きさ0〜4）・くり返すたびに 軽くなる わりあい
-    heal: [6, 1.5], healAt: .45, healRest: 1, guardAt: 9, // ニルス：手当て（もと・Lvごと）・始める体力・あける巡・かばう予告の痛み
+    heal: [6, 1], healAt: .45, healRest: 2, guardAt: 12, guardRest: 1, // ニルス：手当て（もと・Lvごと）・始める体力・あける巡・かばう予告の痛み・かばった あと あける巡
   };
   const tokName = t => (t.neg ? 'ノン・' : '') + HV.WORDS[t.w].kana;
 
@@ -30,7 +32,7 @@
     const P = (id, name, hp, atk, x, y) => { const u = unit({ kind: id, name, tags: 'vita' + (id === 'fin' ? '' : cfg.palKnown ? ' ami' : ''), person: 1, hp, atk }, id, 'a', x, y); if (cfg.tags && cfg.tags[id]) cfg.tags[id].forEach(t => (u.s[L.TAG[t]] = 1)); b.ents.push(u); };
     P('fin', 'フィン', cfg.hero.hp, 3, 455, 560); if (cfg.lotta) P('lotta', 'ロッタ', cfg.lotta.hp, cfg.lotta.atk, 318, 505); if (cfg.nils) P('nils', 'ニルス', cfg.nils.hp, cfg.nils.atk, 178, 580);
     const n = cfg.foes.length, seat = B.seats(n), cnt = {};
-    cfg.foes.forEach((f, i) => { const d = HV.beasts[f]; cnt[f] = (cnt[f] || 0) + 1; const u = unit(d, f + cnt[f], 'e', seat[i][0], seat[i][1]); u.no = cnt[f]; if (cfg.foes.filter(q => q === f).length > 1) u.name = d.name + 'ＡＢＣＤＥＦＧＨ'[cnt[f] - 1]; if (cfg.scale) { u.hp = u.max = Math.round(u.max * cfg.scale); u.atk = Math.round(u.atk * cfg.scale); } if (d.init) d.init(u, b); b.ents.push(u); });
+    cfg.foes.forEach((f, i) => { const d = HV.beasts[f]; cnt[f] = (cnt[f] || 0) + 1; const u = unit(d, f + cnt[f], 'e', seat[i][0], seat[i][1]); u.no = cnt[f]; if (cfg.foes.filter(q => q === f).length > 1) u.name = d.name + 'ＡＢＣＤＥＦＧＨ'[cnt[f] - 1]; if (cfg.scale) { u.hp = u.max = Math.round(u.max * cfg.scale); u.atk = Math.round(u.atk * cfg.scale); } if (cfg.help) u.ease = K.help; if (d.init) d.init(u, b); b.ents.push(u); });
     (cfg.env || []).forEach((d, i) => { const u = unit(d, d.id || 'o' + i, 'o', d.x, d.y); b.ents.push(u); });
     B.plan(b); return b;
   };
@@ -54,6 +56,11 @@
     if (b.stale && u.side === 'e') k *= K.stale[Math.min(b.stale, K.stale.length - 1)]; if (s.hid && u.side === 'e') k *= K.hidden;
     if (u.t.guard) k *= K.guard; if (u.t.brace) k *= K.brace; if (u.side === 'a' && o.mine) k *= .4;
     n = Math.max(base > 0 ? 1 : 0, Math.round(n * k));
+    // 敵からの一撃だけが対象。戦闘不能を判定する前に、実際に失うHPを確定する。
+    if (o.enemy && K.grit && u.id === 'fin' && u.hp >= u.max * K.grit && n >= u.hp) {
+      n = u.hp - Math.max(1, Math.round(u.max * .15));
+      o.grit = 1;
+    }
     u.hp = Math.max(d.boss && u.m && !u.m.phase2 ? Math.round(u.max * .4) : 0, u.hp - n); if (s.sleep && n) { s.sleep = 0; u.t.sleep = 0; o.woke = 1; wake(u, 1); }
     if (u.side === 'e') { b.dmgDealt += n; if (d.onHurt) d.onHurt(u, b, n, o); }
     if (u.hp <= 0) { if (u.side === 'e') { if (d.noKO) u.hp = 1; else u.gone = 'ko'; } else if (u.side === 'a') { if (u.summoned) u.gone = 'broken'; else u.down = 1; } }
@@ -196,7 +203,7 @@
     if (b.stance === 'watch') return id === 'lotta' ? 'cheer' : 'guard';
     if (F.length && F.every(f => f.s.sleep)) return id === 'lotta' ? 'cheer' : B.party(b).some(p => p.hp <= p.max * .8) && !u.t.rest ? 'heal' : 'guard'; // 眠った相手は 起こさず、いきを ととのえる
     if (id === 'lotta') { if (F.some(f => f.s.ice || (f.s.stone && f.d.stoneArmor))) return 'smash'; const t = F.find(f => f.id === b.focus) || F[0]; if (t && (t.d.fireBody || t.s.wet || t.s.fire)) return 'smash'; return b.voice <= 3 && F.length < 3 ? 'cheer' : 'fire'; }
-    const P = B.party(b); if (!u.t.rest && P.some(p => p.hp <= p.max * K.healAt)) return 'heal'; if (F.some(f => B.threat(f) >= K.guardAt && !f.s.sleep && !(f.t.bind && !B.firm(f, 'bind')))) return 'guard'; return 'sneak';
+    const P = B.party(b); if (!u.t.rest && P.some(p => p.hp <= p.max * K.healAt)) return 'heal'; if (!u.t.tired && F.some(f => B.threat(f) >= K.guardAt && !f.s.sleep && !(f.t.bind && !B.firm(f, 'bind')))) return 'guard'; return 'sneak';
   };
   B.friendAct = (b, id, act) => {
     const u = B.get(b, id); if (!u || u.down || u.gone || !act) return null; const F = B.foes(b); const st = { type: 'act', by: id, act, hits: [] };
@@ -205,7 +212,14 @@
     if (u.s.sleep || u.s.ice) { st.act = 'skip'; st.note = u.s.ice ? '{n}は 凍りついて うごけない！' : '{n}は ぐうぐう 眠っている…'; if (u.s.ice) { u.s.ice = 0; u.t.ice = 0; } return st; }
     if (act === 'look') return st;
     if (act === 'cheer') { const n = Math.min(K.cheer, b.maxVoice - b.voice); b.voice += n; st.voice = n; return st; }
-    if (act === 'guard') { const P = B.party(b), tg = F.filter(f => f.intent && f.intent.t).sort((p, q) => B.threat(q) - B.threat(p))[0]; const g = B.get(b, tg ? tg.intent.t : 'fin') || P[0]; g.t.guard = 1; st.hits.push({ id: g.id, ev: 'guard' }); return st; }
+    if (act === 'guard') {
+      const tg = F.filter(f => f.intent && f.intent.t).sort((p, q) => B.threat(q) - B.threat(p))[0];
+      const g = B.get(b, tg ? tg.intent.t : 'fin') || B.party(b)[0];
+      g.t.guard = 1;
+      // 全体攻撃や小さな攻撃をかばっても、次の大技に備えられる。
+      if (tg && K.guardRest && B.threat(tg) >= K.guardAt) u.t.tired = K.guardRest + 1;
+      st.hits.push({ id: g.id, ev: 'guard' }); return st;
+    }
     if (act === 'heal') { const g = B.party(b).sort((p, q) => p.hp / p.max - q.hp / q.max)[0]; g.s.hurt = 0; if (K.healRest) u.t.rest = K.healRest + 1; st.hits.push({ id: g.id, ev: 'heal', heal: mend(g, K.heal[0] + b.lv * K.heal[1]) }); return st; }
     if (!F.length) return null;
     if (act === 'fire') { const f = pick(q => !q.s.sleep && !q.d.fireBody && !q.s.wet) || pick(q => !q.d.fireBody) || pick(); const pw = b.power; b.power = Math.round((u.atk - 1) * might * gap(f)); st.hits.push(hitOne(b, f, { w: 'ig', neg: false })); b.power = pw; return st; }
@@ -219,7 +233,7 @@
   B.allyActs = b => b.ents.filter(e => e.summoned && alive(e)).map(u => { const f = B.foes(b)[0]; if (!f || u.s.sleep || u.s.ice) return null; const st = { type: 'act', by: u.id, act: 'bump', hits: [] }, h = { id: f.id, ev: 'smash' }; const carry = L.touch(u, f); h.dmg = strike(b, f, u.atk, { phys: 1 }); if (!f.gone) carry.forEach(tk => { const r = hitOne(b, f, tk); h.dmg += r.dmg || 0; }); h.ko = f.gone === 'ko'; st.hits.push(h); return st; }).filter(Boolean);
 
   // ---- 相手 ----　予告（intent.n）は 補正前の もとの力。大小・うとうと・おそい・ひえ は atkOf で、見せるとき（threat）と 当てるとき（hurt）に、そのときの状態で いちどだけ かける
-  B.atkOf = (u, n) => Math.max(1, Math.round((n === undefined ? u.atk : n) * (u.size > u.size0 ? 1.4 : u.size < u.size0 ? (u.size0 - u.size > 1 ? .35 : .6) : 1) * (u.t.drowsy ? .5 : 1) * (u.t.slow || u.t.cold ? .7 : 1)));
+  B.atkOf = (u, n) => Math.max(1, Math.round((n === undefined ? u.atk : n) * (u.size > u.size0 ? 1.4 : u.size < u.size0 ? (u.size0 - u.size > 1 ? .35 : .6) : 1) * (u.t.drowsy ? .5 : 1) * (u.t.slow || u.t.cold ? .7 : 1) * (u.ease || 1)));
   B.threat = u => u.intent && u.intent.n ? B.atkOf(u, u.intent.n) : 0; B.plan = b => { B.foes(b).forEach(u => { u.intent = u.d.plan ? u.d.plan(u, b) : null; }); };
   B.pickTarget = (b, u) => { const P = b.ents.filter(e => e.side === 'a' && alive(e) && e.id !== 'nils' && (!e.s.hid || B.firm(u, 'lostsight'))); if (!P.length) return null; const i = (b.turn * 7 + (u.no || 0) * 3 + b.ents.indexOf(u)) % P.length; return P[i].id; };
   // 相手を止める手には 種類がある。一度 止められた種類には なれ、つづけて止められると ふりきって、しばらく どの手でも 止まらない。
@@ -243,13 +257,31 @@
     if (why === 'idle') { st.note = u.d.idleText || '{n}は 様子を うかがっている。'; return st; }
     if (why) {
       const t = u.t; st.k = 'skip'; st.why = why; st.note = BLOCK[why]; if (why === 'ice') { u.s.ice = 0; t.ice = 0; } if (why === 'blind') t.blind = Math.max(0, t.blind - 1); if (why === 'stun') t.stun = 0; if (why === 'bind') t.bind = 0;
-      if (it && it.k === 'hit' && u.m) u.m.charge = 0; if (it && it.k === 'charge') { u.m = u.m || {}; u.m.lag = (u.m.lag || 0) + 1; } // 力を ためるのを 止められたら、ためなおす
+      if (it && it.k === 'hit' && u.m) u.m.charge = 0;
+      if (it && it.k === 'charge') {
+        // 眠り、角の放電は例外。動きだけを封じても、大技の巡は先送りしない。
+        u.m = u.m || {};
+        if (u.d.keen && KIND[why] && (!u.d.stormBody || u.s.shock)) st.kept = 1;
+        else u.m.lag = (u.m.lag || 0) + 1;
+      }
       if (KIND[why]) t['used_' + KIND[why]] = K.used + 1; if (why !== 'fizzle') t.held = (t.held || 0) + 1;
       if (KIND[why] && t.held >= K.hold) { t.held = 0; t.firm = K.firm + 1; st.note += '　……でも、目の色が かわった。しばらくは、止められそうにない！'; }
+      if (st.kept) st.note += '　……それでも、力は たまっていく！';
       return st;
     }
     const br = B.strains(b, u); u.t.held = 0; if (br.length) { st.broke = br[0]; st.pre = BREAK[br[0]]; u.t.stun = 0; u.t.bind = 0; if (u.s.ice) { u.s.ice = 0; u.t.ice = 0; } if (br.includes('blind')) u.t.blind = Math.max(0, u.t.blind - 1); }
-    const hurt = (g, n, w) => { const h = { id: g.id, ev: 'hit' }; h.dmg = strike(b, g, B.atkOf(u, n), {}); if (g.down || g.gone) { h.down = 1; return h; } if (h.dmg) { const c = w ? [{ w, neg: false }] : L.touch(u, g); c.forEach(tk => { const ev = L.apply(g, tk, {}); timers(g, ev); h.carry = ev; }); if (h.dmg >= g.max * .3) g.s.hurt = 1; } return h; };
+    const hurt = (g, n, w) => {
+      const h = { id: g.id, ev: 'hit' }, o = { enemy: true };
+      h.dmg = strike(b, g, B.atkOf(u, n), o);
+      if (o.grit) h.grit = 1;
+      if (g.down || g.gone) { h.down = 1; return h; }
+      if (h.dmg) {
+        const c = w ? [{ w, neg: false }] : L.touch(u, g);
+        c.forEach(tk => { const ev = L.apply(g, tk, {}); timers(g, ev); h.carry = ev; });
+        if (h.dmg >= g.max * .3) g.s.hurt = 1;
+      }
+      return h;
+    };
     if (u.d.act) { const r = u.d.act(u, b, st, hurt); if (r) return st; }
     if (it.k === 'hit') { let g = B.get(b, it.t); if (!g || !alive(g)) g = B.get(b, B.pickTarget(b, u)); if (g) st.hits.push(hurt(g, it.n, it.w)); }
     else if (it.k === 'breath') B.party(b).forEach(g => { if (!g.s.hid) st.hits.push(hurt(g, it.n, it.w)); });
@@ -270,7 +302,7 @@
       if (s.fire && t.fire && !u.d.fireBody) { t.fire--; const d = strike(b, u, u.side === 'e' ? 2 + Math.floor(b.power * K.burn) : 2, { w: 'ig' }); st.hits.push({ id: u.id, ev: 'burning', dmg: d, ko: u.gone === 'ko', down: u.down }); if (!t.fire) s.fire = 0; }
       if (u.gone || u.down) return;
       if (s.up && t.up && !u.d.flyer) { t.up--; if (!t.up) { s.up = 0; const foe = u.side === 'e', d = foe ? strike(b, u, 3 + 2 * u.size, { phys: 1 }) : 0; st.hits.push({ id: u.id, ev: 'land', dmg: d, ko: u.gone === 'ko' }); } }
-      ['cold', 'drowsy', 'slow', 'might', 'fizzle', 'awake', 'rest', 'firm', 'used_ice', 'used_stun', 'used_bind', 'used_air', 'used_high', 'used_see'].forEach(k => { if (t[k]) t[k]--; }); if (!t.cold) s.cold = 0;
+      ['cold', 'drowsy', 'slow', 'might', 'fizzle', 'awake', 'rest', 'tired', 'firm', 'used_ice', 'used_stun', 'used_bind', 'used_air', 'used_high', 'used_see'].forEach(k => { if (t[k]) t[k]--; }); if (!t.cold) s.cold = 0;
       if (s.sleep) { t.sleep = (t.sleep || 1) - 1; if (t.sleep <= 0) { s.sleep = 0; t.sleep = 0; wake(u, 0); st.hits.push({ id: u.id, ev: 'wake' }); } }
       if (t.stone) { t.stone--; if (!t.stone && !u.d.stoneArmor) { s.stone = 0; st.hits.push({ id: u.id, ev: 'unstone' }); } } if (t.hid) { t.hid--; if (!t.hid) { s.hid = 0; st.hits.push({ id: u.id, ev: 'reveal' }); } }
       if (s.shock && !u.d.stormBody) { t.shock = (t.shock || 0) + 1; if (t.shock > 1) { s.shock = 0; t.shock = 0; } }

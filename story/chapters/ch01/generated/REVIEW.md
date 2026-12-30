@@ -8,9 +8,9 @@
 
 | 資料 | 件数 | 内訳 |
 |---|---:|---|
-| [SCRIPT](../SCRIPT.md) | 940 | 操作 145、地の文 81、演出 184、幕間 4、台詞 409、指示 52、助言 38、開戦 5、読解 2、選択肢 3、誤答 2、敗北 2、吹き出し 2、案内 1、手紙 7、終幕 3 |
-| [REACTIONS](../REACTIONS.md) | 809 | 案内 4、演出 2、吹き出し 375、通知 19、名称 14、戦闘 192、説明 14、助言 62、行動 10、魔法結果 117 |
-| [OPTIONAL](../OPTIONAL.md) | 658 | 台詞 135、地の文 19、吹き出し 18、案内 13、名称 188、説明 190、指示 7、選択肢 2、演出 1、開戦 1、敗北 1、贈り物 5、白抜け 12、語彙 30、店頭 1、調査 18、読解 17 |
+| [SCRIPT](../SCRIPT.md) | 941 | 操作 145、地の文 81、演出 184、幕間 4、台詞 410、指示 52、助言 38、開戦 5、読解 2、選択肢 3、誤答 2、敗北 2、吹き出し 2、案内 1、手紙 7、終幕 3 |
+| [REACTIONS](../REACTIONS.md) | 815 | 案内 4、演出 2、吹き出し 375、通知 19、名称 14、戦闘 198、説明 14、助言 62、行動 10、魔法結果 117 |
+| [OPTIONAL](../OPTIONAL.md) | 659 | 台詞 135、地の文 19、吹き出し 18、案内 13、名称 188、説明 190、指示 7、選択肢 2、演出 1、開戦 1、敗北 2、贈り物 5、白抜け 12、語彙 30、店頭 1、調査 18、読解 17 |
 
 ## 動的な差し込み・要確認
 
@@ -112,7 +112,7 @@
 | [ch01-02084](../REACTIONS.md#ch01-02084) | fight / 戦闘 | showFoe　${u.name}が 無数の紙を 吹きつけた！ |
 | [ch01-02085](../REACTIONS.md#ch01-02085) | fight / 吹き出し | showFoe　……ふわあ |
 | [ch01-02086](../REACTIONS.md#ch01-02086) | fight / 戦闘 | reward　&lt;b&gt;${calm === (F.last &#124;&#124; \[\]).length ? 'だれも きずつけずに おさ |
-| [ch01-02088](../REACTIONS.md#ch01-02088) | fight / 戦闘 | lost　&lt;h2&gt;……まけてしまった。&lt;/h2&gt;&lt;p&gt;フィンは ひざをついた。まだ、できることは あるはずだ。&lt;/ |
+| [ch01-02088](../REACTIONS.md#ch01-02088) | fight / 戦闘 | lost　&lt;h2&gt;……まけてしまった。&lt;/h2&gt;<br>        &lt;p&gt;フィンは ひざをついた。まだ、できることは |
 | [ch01-02102](../REACTIONS.md#ch01-02102) | fight / 戦闘 | INT / hit　${it.big ? '強い ' : ''}こうげき ${n} → ${g ? g.name : ''} |
 | [ch01-02103](../REACTIONS.md#ch01-02103) | fight / 戦闘 | INT / breath　ぜんいんに ${n} |
 | [ch01-02114](../REACTIONS.md#ch01-02114) | battle / 戦闘 | hitOne　{n}は、言葉を ふりはらった！ |
@@ -535,8 +535,8 @@
 
 改行を LF に揃えた UTF-8 の SHA-256。抽出に現れない分岐・呼び出しの変更も検査対象。
 
-- [story.js](../../../../js/story.js)　e1b1293f8b159b7b257b56d5892cffc192484877fcc8d59dfbba84ed4869c8dc
-- [sides.js](../../../../js/sides.js)　3ad117f0da58786f5b2901919299cd53b2cb6f7ea4789d30f308960422a7137c
+- [story.js](../../../../js/story.js)　359c11da5a32f59caee2d995f4a1073bde0635dfb476cc7d8e29167457fea3b5
+- [sides.js](../../../../js/sides.js)　f19c16b4ab5ff153b4138fb272a97f1cf8b8e0c67b9a681b01d5fac35bfff27f
 - [things.js](../../../../js/things.js)　5724fa86ba23bf70ba1b07efa40693c6819dfe13959e74cc15a45b68ffd9b299
 - [places.js](../../../../js/places.js)　13b2273cabbef649a7ed71669ce73240e9e5aa86c39fb1097b3a7281de56a45e
 - [gear.js](../../../../js/gear.js)　57802429ea920aec96072015c275c1478021380a1230caa3dc85f09622bde938
@@ -544,9 +544,9 @@
 - [book.js](../../../../js/book.js)　79a4d8b9efa18be7cd6e0d680a30f1423cb99d65bfa977cdec75a6446b16717a
 - [play.js](../../../../js/play.js)　ab5b89a0b739d9ab99dddee3bce0c3e1d95bf8fbbf8f2db3e6090065a3d76599
 - [react.js](../../../../js/react.js)　6f443e384ee657eac3068848fba689afa4a1af10fdce6fb0a267709592a53200
-- [bestiary.js](../../../../js/bestiary.js)　280ff129243e5ae63f25af9b0845e6fc97aa86b0e67c8149109a9a897d18dbef
-- [fight.js](../../../../js/fight.js)　bc15a1a342b9900aadc7b4a2c8179e7a985887461663882458734177e87c17e2
-- [battle.js](../../../../js/battle.js)　c9a8158e42876e0b25c3df5995aafa7ac4efe7bcc3b63cae6eae0fce5228bbbe
+- [bestiary.js](../../../../js/bestiary.js)　28ae358948e0095078b0b17c1f1bdf88cd8ebffb31f5f99189b59662f80e9973
+- [fight.js](../../../../js/fight.js)　9575c811035792af5aa3dd2c60b7c416adcdd39c85766de402f41f6ed9e31b52
+- [battle.js](../../../../js/battle.js)　1d8b8862b96dfc467fe2caf9a87172b9fddcef526bb60b44d96bf225a2ac3c08
 - [laws.js](../../../../js/laws.js)　13a41c6e2508b31637405b66f0baed385ed173e59db0c813721a05a9869d96ad
 - [scenes/indoor.js](../../../../js/scenes/indoor.js)　6b238bcb1e4a82ae6198216d2692fcdded1e9714d7644cbe7f1dc76513574913
 - [scenes/outdoor.js](../../../../js/scenes/outdoor.js)　f11a39ef879a607f0843aa2633ecc31872a6e051fe16b7b8bc7c464f5aae8e74

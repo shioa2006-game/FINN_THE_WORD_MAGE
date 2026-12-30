@@ -99,7 +99,7 @@
     return false;
   };
   const scene = f => HV.hold(() => U.show(() => typeof f === 'string' ? D(f) : f()));
-  const duel = async () => { const n = HV.S.f.duelN || 0; if (!side('duel')) { HV.S.side.duel = 1; } await scene(async () => { const r = await U.ask('axel', 'smug', n === 0 ? 'やあ、平民。教室を 燃やしたんだって？ ……どうだい、一対一で。名門の『イグ』と『アク』を 見せてあげよう。' : side('duel') === 2 ? '……もう一度だ。前髪の セットも、変えてきた。' : 'また 負けに 来たのかい？', ['いいよ、やろう。（ひとりで たたかう）', 'また こんど。']); U.talkClose(); if (r) return; const o = await HV.fight.start({ foes: ['axel'], solo: 1, env: ['stone', 'puddle'], bgm: 'duel', scale: 1 + Math.min(1.2, n * .3), open: 'アクセルは、前髪を さっと かきあげた。', noReward: 0, lose: 'アクセルは、前髪が くずれると 直すのに いそがしい。ぬらす、うかべる、凍らせる……。' }); if (o === 'win') { HV.setF('duelN', n + 1); if (n === 0) { set('duelwon'); await finish('duel', `
+  const duel = async () => { const n = HV.S.f.duelN || 0; if (!side('duel')) { HV.S.side.duel = 1; } await scene(async () => { const r = await U.ask('axel', 'smug', n === 0 ? 'やあ、平民。教室を 燃やしたんだって？ ……どうだい、一対一で。名門の『イグ』と『アク』を 見せてあげよう。' : side('duel') === 2 ? '……もう一度だ。前髪の セットも、変えてきた。' : 'また 負けに 来たのかい？', ['いいよ、やろう。（ひとりで たたかう）', 'また こんど。']); U.talkClose(); if (r) return; const o = await HV.fight.start({ foes: ['axel'], solo: 1, env: ['stone', 'puddle'], bgm: 'duel', scale: 1 + Math.min(1.2, n * .3), open: 'アクセルは、前髪を さっと かきあげた。', noReward: 0, lose: n ? '杖に 水が あつまったら、次は 水の一撃。とめるなら、うってくる 番に。' : 'アクセルは、前髪が くずれると 直すのに いそがしい。ぬらす、うかべる、凍らせる……。' }); if (o === 'win') { HV.setF('duelN', n + 1); if (n === 0) { set('duelwon'); await finish('duel', `
         axel:wow|ぼ、ぼくの……前髪が…………。
         axel:pout|……ふん。きょうは 湿度が 高かっただけだ。
         axel:shy|…………その組み立てかた、どこで 習った。……自分で 考えた？ ……ふうん。

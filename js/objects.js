@@ -73,6 +73,8 @@
   }
   // 飛行中、古木といばらの次の絵を1コマ1枚まで。結果を本編に適用するのは着弾時だけ。
   function warm(e,w,neg){
+    // 再開直後は舞台の初回描画より早く魔法が届くことがある。先読みだけを見送る。
+    if(!H.stage.matrix)return;
     if(H.world.fighting||e.gone||!['hedge','bigtree'].includes(e.kind)||w==='vel')return;
     const copy={...e,s:{...e.s},lost:e.lost.slice()};
     H.laws.apply(copy,{w,neg},{});

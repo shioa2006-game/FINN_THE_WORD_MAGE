@@ -2,6 +2,16 @@
 
 [章の索引](README.md) ・ [点検表](generated/REVIEW.md) ・ [整合性レビュー](../../reviews/CH01.md) ・ [更新手順](../../README.md)
 
+## Phase 4.5-E　予告と再挑戦の照合（v0.3.2）
+
+Phase 4.7 を含む `b0ada27` と比較。進行35件、台帳2,415件。追加8、変更25、参照位置のみの移動654、削除0。既存の進行ID・分岐・習得順と保存形式は維持した。
+
+- [森 f1](SCENES.md#f1)の導入で[ニルスの一言](SCRIPT.md#ch01-02408)を一度だけ読む。進行済みの記録や敗北後の再戦では繰り返さない。カミナリジカの敗北時には雷を抜く方法と発動する巡を案内する。
+- [決闘の敗北](OPTIONAL.md#ch01-02409)と[水をためる台詞](REACTIONS.md#ch01-02410)は再戦用。初戦には前髪を直す間がある。[水の一撃](REACTIONS.md#ch01-02412)はアクに合わせた。
+- [ふんばり](REACTIONS.md#ch01-02411)、[振り返り](REACTIONS.md#ch01-02413)、[雷のない予告](REACTIONS.md#ch01-02414)、[妨害しても進む準備](REACTIONS.md#ch01-02415)を該当条件と照合。再挑戦の選択肢は[画面の実装](../../../js/fight.js)と[操作検査](../../../docs/phase4-5/phase4-5e/VERIFICATION.md)で確認。
+
+`node tools/story.cjs --diff --write --check` で再生成し、再抽出、リンクと章固有の条件を検査。数値や攻略の比較は[戦闘調整記録](../../../docs/phase4-5/phase4-5e/README.md)を参照。
+
 <a id="a2"></a>
 ## Phase 5.0-A-2　整合性修正と再検証
 

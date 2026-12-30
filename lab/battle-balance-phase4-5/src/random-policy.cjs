@@ -1,6 +1,7 @@
 /* 突きあわせ用：でたらめだが かならず唱えられる手。ふだんは出ない組み合わせまで 通すためのもの（人のまねではない） */
 module.exports = (rng, words) => function (HV, b, items) {
-  const r = rng(); if (r < .02) return { k: 'breath', stance: b.stance === 'watch' ? 'fight' : 'watch' };
+  const r = rng(); if (r < .02) return b.ents.some(e => e.side === 'a' && e.id !== 'fin')
+    ? { k: 'breath', stance: b.stance === 'watch' ? 'fight' : 'watch' } : { k: 'breath' };
   if (r < .1 && items) { const l = Object.keys(items).filter(k => items[k] > 0); if (l.length) return { k: 'item', i: rng.pick(l) }; }
   if (r < .2) return { k: 'breath' };
   const ws = words.filter(w => w !== 'non'), seq = m => { const a = []; const n = 1 + Math.floor(rng() * m); for (let i = 0; i < n; i++) { if (words.includes('non') && rng() < .35) a.push('non'); a.push(rng.pick(ws)); } return a; };
