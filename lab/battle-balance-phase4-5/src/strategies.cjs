@@ -9,7 +9,7 @@ function worth(f, w) {
   let v = pv(f, w); const foes = b.ents.filter(e => e.side === 'e');
   foes.forEach(e => { if (e.gone) return; const base = e._m0 || (e._m0 = e.max); v -= (e.d.boss && !e.m.phase2 ? Math.max(0, e.hp - base * .4) + base * .25 : e.hp / (e.s.hid && B.TUNE ? (1 + B.TUNE.hidden) / 2 : 1)) * w.hit + 7; if (e.s.hid) v -= 6; if (e.kind === 'libra') { if (e.m.phase2) v += 24; if (e.m.tasted) v += 10; } });
   // つぎの番に 来そうな痛み（予告は 画面に出ている）
-  let th = 0; foes.forEach(e => { if (e.gone || !e.intent) return; const it = e.intent; if (!(it.k === 'hit' || it.k === 'breath' || it.k === 'eat')) { if (it.k === 'charge' && e.m && !B.blocked(b, e)) th += 2; if (it.k === 'spore') th += 5; return; } if (B.blocked(b, e)) return; const P = B.party(b); if (it.k === 'breath') th += (it.n || 0) * P.length * .7; else { const g = it.t && B.get(b, it.t); th += (it.n || 0) * (g && g.id === 'fin' ? 1.2 : .8) * (g && g.t && g.t.stone ? .45 : 1); } });
+  let th = 0; foes.forEach(e => { if (e.gone || !e.intent) return; const it = e.intent; if (!(it.k === 'hit' || it.k === 'breath' || it.k === 'eat')) { if (it.k === 'charge' && e.m && !B.blocked(b, e)) th += 2; if (it.k === 'spore') th += 5; return; } if (B.blocked(b, e)) return; const P = B.party(b); if (it.k === 'breath') th += R.told(B, e) * P.length * .7; else { const g = it.t && B.get(b, it.t); th += R.told(B, e) * (g && g.id === 'fin' ? 1.2 : .8) * (g && g.t && g.t.stone ? .45 : 1); } });
   return v - th * w.fear;
 }
 function pv(f, w) { const b = f.b; let v = 0; b.ents.forEach(e => { if (e.side !== 'a' || !e.max) return; if (e.summoned) { if (!e.gone) v += 8 + e.hp * .3; return; } const k = e.id === 'fin' ? 1 : .55; if (e.down) { v -= 45; return; } const q = frac(e); v += k * (70 * q - (q < .35 ? 55 * (.35 - q) / .35 : 0)); if (e.s.sleep) v -= 9; if (e.s.fire) v -= 2; if (e.t.might && e.id !== 'fin') v += 4; if (e.size > 1 && e.id !== 'fin') v += 5; }); return v + Math.min(b.voice, 16) * w.voice + (f.items.pan + f.items.drop) * 2.5; }
@@ -96,7 +96,7 @@ function turtle(name, o) {
   return Object.assign(f => {
     const { HV, b } = f, B = HV.battle, P = B.party(b), fin = B.get(b, 'fin'), ok = sp => !B.check(b, sp) && sp.fx.every(w => f.words.includes(w)), cast = (who, fx) => ({ k: 'cast', sp: { who, fx } }), w = P.slice().sort((p, q) => frac(p) - frac(q))[0];
     if (frac(w) < .6 && ok({ who: { id: w.id }, fx: ['sana'] })) return cast({ id: w.id }, ['sana']); if (o.items && frac(w) < .45 && f.items.pan) return { k: 'item', i: 'pan' };
-    const big = B.foes(b).some(e => e.intent && e.intent.n >= 8 && !B.blocked(b, e)); if (big && !fin.t.stone && ok({ who: { id: 'fin' }, fx: ['tera'] })) return cast({ id: 'fin' }, ['tera']);
+    const big = B.foes(b).some(e => R.told(B, e) >= 8 && !B.blocked(b, e)); if (big && !fin.t.stone && ok({ who: { id: 'fin' }, fx: ['tera'] })) return cast({ id: 'fin' }, ['tera']);
     if (o.poke && b.voice > b.maxVoice * .5) { const t = B.foes(b)[0], l = [['tor'], ['ig'], ['ak']].find(fx => ok({ who: { id: t.id }, fx }) && !(t.d.fireBody && fx[0] === 'ig') && !(t.d.stormBody && fx[0] === 'tor')); if (l) return cast({ id: t.id }, l); } return { k: 'breath' };
   }, { label: name });
 }

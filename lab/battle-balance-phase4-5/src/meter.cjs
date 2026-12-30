@@ -34,7 +34,7 @@ function play(HV, spec, policy, opt) {
     } else if (k === 'ally') { { const q = deltas('fin').foe; m.dmg.ally += q; palNow += q; } if (log) row.pals.push({ by: 'ally', act: 'bump', t: x.map(q => q.hits.map(hitLine).join('、')).join('、') }); }
     else if (k === 'before-foes') { who = {}; b.ents.forEach(e => { if (e.side === 'a') who[e.id] = [!!e.t.guard, !!e.t.brace]; }); }
     else if (k === 'foe') {
-      const it = y.intent || {}, big = it.n >= 9 && (it.k === 'hit' || it.k === 'breath'); if (big) m.big++; const real = x.k !== 'skip' && x.k !== 'idle';
+      const it = y.intent || {}, big = R.told(B, y) >= 9 && (it.k === 'hit' || it.k === 'breath'); if (big) m.big++; const real = x.k !== 'skip' && x.k !== 'idle';
       if (x.k === 'skip') m.foeStop[x.why || 'other'] = (m.foeStop[x.why || 'other'] || 0) + 1; else if (real) m.foeAct++; if (big && x.hits.some(h => h.dmg)) m.bigHit++;
       x.hits.forEach(h => { if (h.dmg && who[h.id]) { m.taken += h.dmg; m.maxHit = Math.max(m.maxHit, h.dmg); if (who[h.id][0]) m.guardCut += h.dmg / f.cut.guard - h.dmg; if (who[h.id][1]) m.braceCut += h.dmg / f.cut.brace - h.dmg; } });
       const d = deltas('fin'); m.dmg.self += d.foe; if (log) row.foes.push({ by: y.name, k: x.k, why: x.why, n: (x.note || '').replace(/\{n\}/g, y.name), t: x.hits.filter(h => h.dmg || h.ev === 'sleep' || h.ev === 'drowsy').map(h => hitLine(h) + (h.ev === 'sleep' ? ' 眠った' : h.ev === 'drowsy' ? ' うとうと' : '')).join('、') });
@@ -47,7 +47,7 @@ function play(HV, spec, policy, opt) {
   f.cut = Object.assign({ guard: .4, brace: .5 }, HV.battle.TUNE && { guard: HV.battle.TUNE.guard, brace: HV.battle.TUNE.brace }, HV.CUT); f.known = policy.words; let r = null;
   while (!r && b.turn <= cap) {
     const fin = B.get(b, 'fin'), asleep = fin.s.sleep || fin.s.ice; let act = asleep ? { k: 'none' } : policy(f, rng, mem);
-    if (log) row = { turn: b.turn, voice: b.voice, stance: act.stance || b.stance, phase2: E.some(e => e.m && e.m.phase2) ? 1 : 0, plan: B.foes(b).map(u => { const w = B.blocked(b, u), it = u.intent || {}; return { by: u.name, k: it.k, n: it.n, to: it.t ? (B.get(b, it.t) || {}).name : it.k === 'breath' ? '全員' : '', stop: w && w !== 'idle' ? w : '' }; }), pals: [], foes: [], time: [] };
+    if (log) row = { turn: b.turn, voice: b.voice, stance: act.stance || b.stance, phase2: E.some(e => e.m && e.m.phase2) ? 1 : 0, plan: B.foes(b).map(u => { const w = B.blocked(b, u), it = u.intent || {}; return { by: u.name, k: it.k, n: it.n === undefined ? it.n : R.told(B, u), to: it.t ? (B.get(b, it.t) || {}).name : it.k === 'breath' ? '全員' : '', stop: w && w !== 'idle' ? w : '' }; }), pals: [], foes: [], time: [] };
     let cf = null; if (!opt.quick && !asleep && act.k !== 'flee') { const c = R.clone(f), g = { pal: 0, own: 0 }; let q = snapOf(c.b); const o = k => { const z = snapOf(c.b); if (k === 'lotta' || k === 'nils' || k === 'ally') g.pal += loss(q, z, 'e'); else if (k === 'foe' || k === 'time') { g.own += loss(q, z, 'a'); } q = z; }; if (act.stance) c.b.stance = act.stance; R.rest(c, o); cf = g; }
     palNow = 0; const t0 = m.taken; snap(); if (log) row.before = { voice: b.voice };
     if (act.k === 'flee') { r = 'flee'; break; }

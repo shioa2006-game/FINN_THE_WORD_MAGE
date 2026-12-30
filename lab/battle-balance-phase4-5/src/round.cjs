@@ -68,4 +68,6 @@ function round(f, act, obs) {
   finAct(f, act, obs); const r = rest(f, obs);
   if (r) return (f.over = r); turnStart(f); return null;
 }
-module.exports = { start, round, finAct, rest, clone, done, turnStart, LIBRA, ENVDEF };
+/* 画面の予告に 出ている数字。いまの本編（Phase 4.5-C から）は B.threat が そのときの状態で 出す。V0〜V4 は 予告を つくったときの数字が そのまま のこる */
+const told = (B, e) => B.threat ? B.threat(e) : (e.intent && e.intent.n) || 0;
+module.exports = { start, round, finAct, rest, clone, done, turnStart, told, LIBRA, ENVDEF };

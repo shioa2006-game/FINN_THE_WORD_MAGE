@@ -196,7 +196,7 @@
     if (b.stance === 'watch') return id === 'lotta' ? 'cheer' : 'guard';
     if (F.length && F.every(f => f.s.sleep)) return id === 'lotta' ? 'cheer' : B.party(b).some(p => p.hp <= p.max * .8) && !u.t.rest ? 'heal' : 'guard'; // 眠った相手は 起こさず、いきを ととのえる
     if (id === 'lotta') { if (F.some(f => f.s.ice || (f.s.stone && f.d.stoneArmor))) return 'smash'; const t = F.find(f => f.id === b.focus) || F[0]; if (t && (t.d.fireBody || t.s.wet || t.s.fire)) return 'smash'; return b.voice <= 3 && F.length < 3 ? 'cheer' : 'fire'; }
-    const P = B.party(b); if (!u.t.rest && P.some(p => p.hp <= p.max * K.healAt)) return 'heal'; if (F.some(f => f.intent && f.intent.n >= K.guardAt && !f.s.sleep && !(f.t.bind && !B.firm(f, 'bind')))) return 'guard'; return 'sneak';
+    const P = B.party(b); if (!u.t.rest && P.some(p => p.hp <= p.max * K.healAt)) return 'heal'; if (F.some(f => B.threat(f) >= K.guardAt && !f.s.sleep && !(f.t.bind && !B.firm(f, 'bind')))) return 'guard'; return 'sneak';
   };
   B.friendAct = (b, id, act) => {
     const u = B.get(b, id); if (!u || u.down || u.gone || !act) return null; const F = B.foes(b); const st = { type: 'act', by: id, act, hits: [] };
@@ -205,7 +205,7 @@
     if (u.s.sleep || u.s.ice) { st.act = 'skip'; st.note = u.s.ice ? '{n}は 凍りついて うごけない！' : '{n}は ぐうぐう 眠っている…'; if (u.s.ice) { u.s.ice = 0; u.t.ice = 0; } return st; }
     if (act === 'look') return st;
     if (act === 'cheer') { const n = Math.min(K.cheer, b.maxVoice - b.voice); b.voice += n; st.voice = n; return st; }
-    if (act === 'guard') { const P = B.party(b), tg = F.map(f => f.intent).filter(i => i && i.t).sort((p, q) => q.n - p.n)[0]; const g = B.get(b, tg ? tg.t : 'fin') || P[0]; g.t.guard = 1; st.hits.push({ id: g.id, ev: 'guard' }); return st; }
+    if (act === 'guard') { const P = B.party(b), tg = F.filter(f => f.intent && f.intent.t).sort((p, q) => B.threat(q) - B.threat(p))[0]; const g = B.get(b, tg ? tg.intent.t : 'fin') || P[0]; g.t.guard = 1; st.hits.push({ id: g.id, ev: 'guard' }); return st; }
     if (act === 'heal') { const g = B.party(b).sort((p, q) => p.hp / p.max - q.hp / q.max)[0]; g.s.hurt = 0; if (K.healRest) u.t.rest = K.healRest + 1; st.hits.push({ id: g.id, ev: 'heal', heal: mend(g, K.heal[0] + b.lv * K.heal[1]) }); return st; }
     if (!F.length) return null;
     if (act === 'fire') { const f = pick(q => !q.s.sleep && !q.d.fireBody && !q.s.wet) || pick(q => !q.d.fireBody) || pick(); const pw = b.power; b.power = Math.round((u.atk - 1) * might * gap(f)); st.hits.push(hitOne(b, f, { w: 'ig', neg: false })); b.power = pw; return st; }
@@ -218,9 +218,9 @@
   };
   B.allyActs = b => b.ents.filter(e => e.summoned && alive(e)).map(u => { const f = B.foes(b)[0]; if (!f || u.s.sleep || u.s.ice) return null; const st = { type: 'act', by: u.id, act: 'bump', hits: [] }, h = { id: f.id, ev: 'smash' }; const carry = L.touch(u, f); h.dmg = strike(b, f, u.atk, { phys: 1 }); if (!f.gone) carry.forEach(tk => { const r = hitOne(b, f, tk); h.dmg += r.dmg || 0; }); h.ko = f.gone === 'ko'; st.hits.push(h); return st; }).filter(Boolean);
 
-  // ---- 相手 ----
+  // ---- 相手 ----　予告（intent.n）は 補正前の もとの力。大小・うとうと・おそい・ひえ は atkOf で、見せるとき（threat）と 当てるとき（hurt）に、そのときの状態で いちどだけ かける
   B.atkOf = (u, n) => Math.max(1, Math.round((n === undefined ? u.atk : n) * (u.size > u.size0 ? 1.4 : u.size < u.size0 ? (u.size0 - u.size > 1 ? .35 : .6) : 1) * (u.t.drowsy ? .5 : 1) * (u.t.slow || u.t.cold ? .7 : 1)));
-  B.plan = b => { B.foes(b).forEach(u => { u.intent = u.d.plan ? u.d.plan(u, b) : null; }); };
+  B.threat = u => u.intent && u.intent.n ? B.atkOf(u, u.intent.n) : 0; B.plan = b => { B.foes(b).forEach(u => { u.intent = u.d.plan ? u.d.plan(u, b) : null; }); };
   B.pickTarget = (b, u) => { const P = b.ents.filter(e => e.side === 'a' && alive(e) && e.id !== 'nils' && (!e.s.hid || B.firm(u, 'lostsight'))); if (!P.length) return null; const i = (b.turn * 7 + (u.no || 0) * 3 + b.ents.indexOf(u)) % P.length; return P[i].id; };
   // 相手を止める手には 種類がある。一度 止められた種類には なれ、つづけて止められると ふりきって、しばらく どの手でも 止まらない。
   // 炎をはく のどを しめらせる（fizzle）のは 手ではなく 法則なので、なれない。眠りは べつに 数える（awake）

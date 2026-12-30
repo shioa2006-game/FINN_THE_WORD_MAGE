@@ -4,7 +4,7 @@
   const HV = root.HV = root.HV || {};
   const B = HV.battle;
   const cyc = (b, u, ...a) => a[(b.turn - 1 + (u.no || 0) - (u.m && u.m.lag || 0)) % a.length];
-  const hit = (b, u, k, o) => Object.assign({ k: 'hit', t: B.pickTarget(b, u), n: B.atkOf(u, Math.round(u.atk * (k || 1))) }, o || {});
+  const hit = (b, u, k, o) => Object.assign({ k: 'hit', t: B.pickTarget(b, u), n: Math.round(u.atk * (k || 1)) }, o || {});
   const D = HV.beasts = {
     mokujin: { name: '木人くん', tags: 'vita sil', hp: 18, atk: 4, size: 1, noGrow: 1, exp: 8, coin: 0, plan: (u, b) => cyc(b, u, hit(b, u), { k: 'idle', note: '{n}は かくかくと 礼をした。' }),
       koText: '{n}は、かたんと 音をたてて 止まった。', desc: '稽古場の 木の人形。先生の言葉で うごいている。', why: 'たたかうのが 仕事。うらみは ない。', tip: '木でできている。火と 相性がよい（燃えるほうの意味で）。' },
@@ -22,11 +22,11 @@
       calm: u => u.s.heavy, calmText: '{n}は ずぼっと 土にうまって、きもちよさそうに 目をとじた。', desc: '温室の畑から 勝手にぬけだした カブ。土のかたまりを 投げてくる。', why: '寝床の土が うすくて、落ちつかない。ふかく うまりたい。', tip: '草木のなかま。数が多い。' },
     dake: { name: 'ネムレズダケ', tags: 'vita sil lumi', plantBody: 1, hp: 40, atk: 7, size: 1, exp: 14, coin: 6, plan: (u, b) => cyc(b, u, { k: 'spore' }, hit(b, u), hit(b, u, 1.5)),
       calm: u => !u.s.light || u.s.sleep, calmText: '{n}は まぶしくなくなった。「……ふわあ」やっと 眠れる、という顔で まるくなった。', desc: '森のきのこ。体が光りすぎて、もう何日も 眠っていない。', why: 'まぶしくて 眠れない。いらいらして、眠りの胞子を ふりまいている。', tip: '眠りの胞子は、うかんでいると 当たらない。' },
-    hino: { name: 'ヒノコトカゲ', tags: 'vita ig', fireBody: 1, hp: 44, atk: 8, size: 1, weak: { ak: 1.3 }, exp: 16, coin: 8, plan: (u, b) => cyc(b, u, { k: 'charge', note: '{n}の のどが、赤く ふくらんだ……！' }, { k: 'breath', n: B.atkOf(u, 12), w: 'ig' }, hit(b, u)),
+    hino: { name: 'ヒノコトカゲ', tags: 'vita ig', fireBody: 1, hp: 44, atk: 8, size: 1, weak: { ak: 1.3 }, exp: 16, coin: 8, plan: (u, b) => cyc(b, u, { k: 'charge', note: '{n}の のどが、赤く ふくらんだ……！' }, { k: 'breath', n: 12, w: 'ig' }, hit(b, u)),
       calm: u => u.s.fire >= 2, calmText: '{n}の炎が、ぼうっと大きくなった。「くるる……」あったかくて、すっかり ごきげんだ。', desc: 'しっぽに火をともすトカゲ。火が小さくなると、体が冷えて 気が立つ。', why: '寒い。しっぽの火が、いまにも 消えそうだ。', tip: 'のどが赤くふくらんだら、次は 炎。しめっていると 吐けない。' },
     mogu: { name: 'イワモグラ', tags: 'vita tera', stoneArmor: 1, hp: 42, atk: 10, size: 1, weak: { lumi: 1.6 }, exp: 17, coin: 8, plan: (u, b) => cyc(b, u, { k: 'charge', note: '{n}は 土にもぐった。地面が もりあがってくる……！' }, hit(b, u, 1.6, { big: 1 })),
       calm: u => u.s.up, calmText: '{n}の 岩の よろいが、羽根のように 軽くなった。「おお……肩が らくじゃ……」と いいたげだ。', desc: '岩のよろいを 着こんだモグラ。', why: '岩が重くて 肩がこっている。だから きげんが悪い。', tip: '岩のよろいは かたい。目は 光に弱い。' },
-    shika: { name: 'カミナリジカ', tags: 'vita tor vel', stormBody: 1, hp: 180, atk: 14, size: 2, max: 3, exp: 45, coin: 20, init: u => { u.s.hurt = 1; }, plan: (u, b) => cyc(b, u, hit(b, u, 1.1, { reach: 1 }), { k: 'charge', note: '{n}の角に、雷が あつまっていく……！' }, { k: 'breath', n: B.atkOf(u, 28), w: 'tor' }),
+    shika: { name: 'カミナリジカ', tags: 'vita tor vel', stormBody: 1, hp: 180, atk: 14, size: 2, max: 3, exp: 45, coin: 20, init: u => { u.s.hurt = 1; }, plan: (u, b) => cyc(b, u, hit(b, u, 1.1, { reach: 1 }), { k: 'charge', note: '{n}の角に、雷が あつまっていく……！' }, { k: 'breath', n: 28, w: 'tor' }),
       resist: (e, tok) => e.s.shock && tok.w === 'sana', resistText: 'ばちっ！ {n}の雷が、言葉を はじきとばした。……先に、雷を なんとかしないと とどかない。',
       act: (u, b, st) => { if (u.intent.k === 'charge') u.s.shock = 1; if (u.intent.k === 'breath' && !u.s.shock) { st.k = 'skip'; st.note = '{n}は 角をふった。……雷が、たまっていない！'; return true; } return false; },
       calm: u => !u.s.hurt, calmText: '{n}の足の傷が ふさがった。あらい息が、しずかになっていく。……大きな目が、フィンを見ている。', desc: '雷雲とともに 旅をする、森の古い住人。', why: '足に けがをしている。近づくものは、みな 敵に見える。', tip: '角に雷があつまった次は、全員に 落雷。' },
@@ -37,7 +37,7 @@
     libra: { name: '大紙魚リブラ', tags: 'vita ruf', flyer: 1, fluff: 1, boss: 1, noKO: 1, hp: 280, atk: 18, size: 3, max: 4, min: 2, exp: 0, coin: 0, weak: {},
       init: u => { u.m = { charge: 0, n: 0, pal: 0 }; },
       resist: (e, tok) => tok.w === 'som' && !tok.neg && !e.m.sleepy, resistText: '{n}は 頭をふった。……まだ、眠るわけには いかない、というように。',
-      plan: (u, b) => { if (u.m.fed) return { k: 'idle' }; const p = u.m.phase2 ? ['storm', 'eat', 'hit'] : ['eat', 'hit', 'storm', 'hit'], k = p[u.m.n % p.length]; return k === 'eat' ? { k: 'eat', n: 0 } : k === 'storm' ? { k: 'breath', n: B.atkOf(u, (u.m.phase2 ? 20 : 16) * (1 + (u.m.rage || 0))), paper: 1 } : hit(b, u, (u.m.phase2 ? 1.5 : 1.2) * (1 + (u.m.rage || 0)), { reach: 1, big: 1 }); },
+      plan: (u, b) => { if (u.m.fed) return { k: 'idle' }; const p = u.m.phase2 ? ['storm', 'eat', 'hit'] : ['eat', 'hit', 'storm', 'hit'], k = p[u.m.n % p.length]; return k === 'eat' ? { k: 'eat', n: 0 } : k === 'storm' ? { k: 'breath', n: Math.round((u.m.phase2 ? 20 : 16) * (1 + (u.m.rage || 0))), paper: 1 } : hit(b, u, (u.m.phase2 ? 1.5 : 1.2) * (1 + (u.m.rage || 0)), { reach: 1, big: 1 }); },
       // 食べそこねるたびに おなかが すいて、つぎからの痛みが 25%ずつ（75%まで）つよくなる。食べれば もとに もどる
       starve: (u, st) => { const r = u.m.rage || 0; u.m.rage = Math.min(.75, r + .25); st.hungry = r >= .75 ? '{n}の おなかが、ずっと 鳴っている。……もう これ以上ないほど、あばれている！' : r ? '{n}の おなかが、また 鳴った。……もっと あばれだした！（痛みが さらに つよくなる）' : '{n}の おなかが、ぐうう と 鳴った。……はらぺこで、あばれだした！（痛みが つよくなる）'; },
       act: (u, b, st) => {
