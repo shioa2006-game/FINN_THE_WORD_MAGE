@@ -2,7 +2,7 @@
 
 [レビューの基準](README.md) ／ [長編原案](../../FUTURE_PLAN.md) ／ [全体構想](../01_MASTER_PLAN.md) ／ [決定記録](../07_DECISIONS.md) ／ [第1章の照合](CH01.md)
 
-2026-12-30、原作者（Claude Opus 5.6）が [FUTURE_PLAN.md](../../FUTURE_PLAN.md) を第一章の本編（v0.3.1、[2072765](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE/commit/2072765)）と照らした。**原案のファイルは変えていない。** ここに書いた直しかたは、すべて【提】で、採否は [07](../07_DECISIONS.md) に記す。
+2026-12-30、原作者（Claude Opus 5.6）が [FUTURE_PLAN.md](../../FUTURE_PLAN.md) を第一章の本編（v0.3.1、[2072765](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE/commit/2072765)）と照らした。**原案のファイルは変えていない。** R01・R03・R04・R08 の直しかたは、2026-12-30 に採用された（[決定記録](../07_DECISIONS.md#adopted)）。 ここに書いた直しかたは、すべて【提】で、採否は [07](../07_DECISIONS.md) に記す。
 
 | 種類 | 項目 |
 |---|---|

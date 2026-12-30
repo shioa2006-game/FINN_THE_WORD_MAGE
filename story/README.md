@@ -19,7 +19,8 @@
 | [07 決定記録](07_DECISIONS.md) | 誰が何を採用・変更・廃止したか、理由と影響 | DEC |
 | [08 地図](08_MAP_DESIGN.md) | 世界地図・地域地図・探索場所・季節の景観、地図の伏線と制作規模 | MAP |
 | [人物索引](characters/README.md) ・ [設定ひな形](characters/TEMPLATE.md) | 話者・対象ID、見た目、呼称、性格、関係、秘密、章別の知識 | 人物ID |
-| [章別資料](chapters/ch01/README.md) | 進行、原文、条件分岐、章末の状態 | 章ID＋進行ID、レコードID |
+| [第1章の資料](chapters/ch01/README.md) | 進行、原文、条件分岐、章末の状態 | 章ID＋進行ID、レコードID |
+| [第2章の詳細設計](chapters/ch02/README.md) | 進行、場所、魔法、戦闘、寄り道、素材、引きつぎ（実装前） | 進行ID |
 | [原案の見直し](reviews/PLAN.md) | 長編原案と第1章の食い違い、直しかたの提案 | PLAN-R番号 |
 | [レビューの手順](reviews/README.md) | 根拠の差、矛盾、謎や伏線の保留、対応候補 | CH01-R番号 |
 
@@ -64,9 +65,10 @@ git diff -- story
 
 ## いまの状況と、第2章への引き継ぎ
 
-Phase 5.0-B（2026-12-30）で、原作者が 01〜07 と人物の資料を書いた。つづく Phase 5.0-B-2 で、[08 地図](08_MAP_DESIGN.md)を加えた。**第二章以降はすべて原案か提案で、正式決定はまだない。**
+Phase 5.0-B（2026-12-30）で 01〜07 と人物の資料、5.0-B-2 で [08 地図](08_MAP_DESIGN.md)、5.0-C で [第2章の詳細設計](chapters/ch02/README.md) を書いた。**第2章は、まだ実装していない。** 第三章より後は、[決まったこと](07_DECISIONS.md#adopted)を除いて原案か提案。
 
-1. はじめて読む人は、[全体構想](01_MASTER_PLAN.md) → [原案の見直し](reviews/PLAN.md) → [判断がいること](07_DECISIONS.md#open) の順に読む。場所と地図は [08](08_MAP_DESIGN.md)。
-2. 第2章の台本に入る前に、DEC-101〜109 と、地図の DEC-119〜121・124 の採否を制作責任者が決める。決まったら [07](07_DECISIONS.md) に決定者と日付を書き、関係する資料の【提】を【決】へ変える。
-3. 台詞を書く前に、[執筆ガイド](06_WRITING_GUIDE.md) と、登場する人物の[個別資料](characters/README.md)を読む。
-4. 影ぼうしの杖（R07）と、第1章の小さな点（R15〜R19）は、[照合記録](reviews/CH01.md)で追う。
+1. はじめて読む人は、[全体構想](01_MASTER_PLAN.md) → [決まったこと](07_DECISIONS.md#adopted) → [第2章の入口](chapters/ch02/README.md) の順に読む。
+2. 第2章の台本に入る前に、[判断がいること](07_DECISIONS.md#open)（DEC-129〜138）を制作責任者が決める。決まったら 07 に決定者と日付を書き、関係する資料の【提】を【決】へ変える。
+3. 台本は、[場面](chapters/ch02/SCENES.md)の行の上限を守り、[執筆ガイド](06_WRITING_GUIDE.md)と、登場する人物の[個別資料](characters/README.md)を読んで書く。書いたものは `chapters/ch02/` の別のファイルに置く。
+4. 実装は、[作る順番](chapters/ch02/ASSETS.md)の一番、「一つの部屋で遊びをたしかめる」から始める。
+5. 第1章の小さな点（R15〜R19）は、[照合記録](reviews/CH01.md)で追う。
