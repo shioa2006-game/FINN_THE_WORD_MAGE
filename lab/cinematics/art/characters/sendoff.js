@@ -25,6 +25,11 @@
       p('M-2 1L0-3L2-1L0 3Z','#543324');
     });
   }
+  // 両目で共通の虹彩の線。光や視線の動きは瞳の座標変換で表す。
+  const iris=Array.from({length:16},(_,i)=>{
+    const a=i*.19+.16,x=cos(a),y=sin(a);
+    return 'M'+x*5+' '+y*6+'L'+x*9+' '+y*10;
+  });
   function eye(B,far,o){
     const {p,l,e,g,r,at,clip}=B, h=1-o.blink;
     at(far?67:-4,far?-1:0,far?[.78,.96]:1,far?.055:-.04,()=>{
@@ -36,10 +41,7 @@
           at((far?5.5:7.6)+o.look,1.5,far?[.9,1]:1,0,()=>{
             e(0,0,10.85,11.9,g(-2,-11,3,10,'#291929','#503035','#705447','#ac8e64'),'#45212a',1.3);
             e(-1,6,9,6,r(-1,9,10,'#fff7b2','#d2b282','#53404900'));
-            for(let i=0;i<16;i++){
-              const a=i*.19+.16,x=cos(a),y=sin(a);
-              l('M'+x*5+' '+y*6+'L'+x*9+' '+y*10,'#ffeaaa83',.51);
-            }
+            for(const d of iris)l(d,'#ffeaaa83',.51);
             e(.6,0,5.7,7.5,g(0,-8,0,7,'#1a1323','#331c2a','#594033'),'#341b29',.7);
             e(-2,-7,12,8,g(0,-9,0,0,'#110f2566','#38233400'));
             // 朝日と窓の縁が虹彩にだけ入る。細めた目ではまぶたで自然に隠れる。
@@ -265,13 +267,16 @@
     button(B,915,780,1.95);
   }
   // 明け方の光を二人で分ける。現実の経過時間に依存せず、直前に描いたコマのみ使い回す。
-  const last=new WeakMap();
-  A.sendoff=(out,v)=>{
-    const target=v.cache('portraits',()=>{}),frame=Math.round(v.t*30);
+  // 右端は揺れる髪と袖の外側まで。人物と光の原点・解像度は保つ。
+  const width=1536,last=new WeakMap();
+  A.farewell=v=>{
+    const target=v.cache('portraits',()=>{},width),tick=Math.round(v.t*30);
+    // しずかな演出では2秒から3.4秒の間だけ、視線と口元が変わる。
+    const frame=v.still?Math.max(60,Math.min(102,tick)):tick;
     const stamp=frame+'-'+v.light+'-'+v.still;
-    if(last.get(target)===stamp){out.drawImage(target,0,0);return;}
+    if(last.get(target)===stamp)return target;
     const c=target.getContext('2d'),B=pen(c),{at}=B;
-    c.clearRect(0,0,1600,900);
+    c.clearRect(0,0,target.width,target.height);
     const t=frame/30,wind=v.still?0:.42*sin(t*2.81)+.35*sin(t*1.68)+.23*sin(3.76*t+.5);
     const breath=v.still?0:sin(t*1.71),old=v.still?0:cos(t*1.55);
     const press=v.still?0:beat(t,4.49,4.92,5.41,6.14);
@@ -299,9 +304,14 @@
         a.fillStyle=g(490,0,460,879,'#ffe48c23','#ef7e4600','#84153215','#321a3f4a');a.fillRect(0,0,1600,900);
         a.fillStyle=r(195,145,502,'#fff6b66e','#ffdf6534','#ffbf6500');a.fillRect(0,0,698,648);
         a.fillStyle=r(908,285,368,'#fffbbe63','#ffd37f25','#ff985300');a.fillRect(539,0,738,654);
-      });
+      },width);
       c.save();c.globalCompositeOperation='source-atop';c.drawImage(sun,0,0);c.restore();
     }
-    last.set(target,stamp);out.drawImage(target,0,0);
+    last.set(target,stamp);return target;
+  };
+  A.sendoff=(out,v)=>{
+    const prepared=v.ahead?.get(Math.round(v.t*30));
+    if(prepared){v.drop('portraits');v.drop('sun');}
+    out.drawImage(prepared||A.farewell(v),0,0);
   };
 })();

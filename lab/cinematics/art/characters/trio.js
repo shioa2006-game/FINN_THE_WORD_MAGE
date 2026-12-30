@@ -52,6 +52,11 @@
     c.restore();
   }
 
+  // 虹彩の放射線は視線を変えても同じ。筆順を残したまま座標を一度だけ求める。
+  const rays=Array.from({length:43},(_,i)=>{
+    const u=i*2.39996,m=6.7+2*sin(i*39),n=m+2.3+1.9*cos(i*3);
+    return 'M'+(cos(u)*m)+' '+(sin(u)*m*1.27-1)+'L'+(cos(u)*n)+' '+(sin(u)*n*1.27-1);
+  });
   // 横顔。耳側の目尻を起点に、上まぶたと下まぶたを同じ曲線へ閉じる。
   function eye(c,o){
     const {p,l,e,g,r,at,clip}=pen(c), {end,closed,lamp,t,close}=o;
@@ -71,10 +76,7 @@
           p(d,g(0,-14,0,14,'#171729','#23302b','#577932','#bace44',hue('87d5b2','fcff93',lamp)),'#472130',1.45);
           clip(d,()=>{
             e(2,-3,9,13,g(2,-11,3,10,'#16232a','#23302b','#95b439','#f7f785'));
-            for(let i=0;i<43;i++){
-              const u=i*2.39996,m=6.7+2*sin(i*39),n=m+2.3+1.9*cos(i*3);
-              l('M'+(cos(u)*m)+' '+(sin(u)*m*1.27-1)+'L'+(cos(u)*n)+' '+(sin(u)*n*1.27-1),i%3?'#453c2377':'#ffffb687',.33);
-            }
+            for(let i=0;i<rays.length;i++)l(rays[i],i%3?'#453c2377':'#ffffb687',.33);
             e(1,-2.2,6.1,9.6,g(.3,-4,.2,8,'#151726','#191e26','#52502b'),'#24302f',.45);
             p('M-12 4Q-8 17 4 11Q11 7 13 2L12 16L-10 19Z',g(0,5,0,13,'#c9e85800','#efffb7bc'));
             p('M-7 10L-10 5L-7 7L-7 3L-5 6L-2 8L-3 9Z','#e7ff9c');
@@ -417,39 +419,60 @@
   }
   // 単独の透過レイヤーの中で人物にだけ夜の色を落とし、明るい光源から離れた
   // 側を青くする。背景に影を描き込まず、再生側と同じ寿命でバッファを解放。
-  const last=new WeakMap();
-  function plate(out,v,close){
-    const target=v.cache('portraits',()=>{}), c=target.getContext('2d');
+  const plates=new WeakMap();
+  function lighting(c,close){
+    const {g,r}=pen(c);
+    const x=close?500:320, cx=close?944:858, cy=48, radius=close?655:780;
+    return {
+      dusk:g(0,close?300:225,0,960,'#130e3a0d','#1b165214','#1213389e'),
+      left:g(0,255,x,345,'#212270a9','#15367e55','#13063900'),
+      // 斜めの青い影が透明になる境界は画面上端で最も右に来る。
+      leftWidth:Math.ceil(x+345*(345-255)/x),
+      right:close?null:g(1600,270,1330,345,'#132575a1','#37289254','#21134200'),
+      moon:g(0,750,940,320,'#141239be','#2521628c','#25308039'),
+      lamp:r(cx,cy,radius,'#fff6b644','#ffd06618','#ff995200'),
+      lampLeft:cx-radius, lampBottom:cy+radius
+    };
+  }
+  function portrait(v,close){
+    // アップは肩・髪の後光を含めても右端の400pxは空。等倍のまま余白だけを省く。
+    const target=v.cache('portraits',()=>{},close?1200:1600,900), c=target.getContext('2d');
+    let state=plates.get(target);
+    if(!state){state=lighting(c,close);plates.set(target,state);}
     // 呼吸と瞬きは毎秒30コマ。カメラと文字の描画周期には干渉しない。
     const frame=Math.round(v.t*30);
     const key=frame+'-'+v.light+'-'+v.still;
-    if(last.get(target)===key){out.drawImage(target,0,0);return;}
+    if(state.key===key)return target;
     v={...v,t:frame/30};
-    c.clearRect(0,0,1600,900);
+    const w=target.width;
+    c.clearRect(0,0,w,900);
     if(!close){nils(c,v);lotta(c,v);}
     fin(c,v,close);
     c.save(); c.globalCompositeOperation='source-atop';
     const cast=close?ease(v.t,4,10.5):0;
     const shadow=v.light===false?1:cast;
-    const {g,r}=pen(c);
-    c.fillStyle=g(0,close?300:225,0,960,'#130e3a0d','#1b165214','#1213389e');c.fillRect(0,0,1600,900);
-    c.fillStyle=g(0,255,close?500:320,345,'#212270a9','#15367e55','#13063900');c.fillRect(0,0,1600,900);
-    if(!close){
-      c.fillStyle=g(1600,270,1330,345,'#132575a1','#37289254','#21134200');c.fillRect(1250,0,350,900);
-    }
+    c.fillStyle=state.dusk;c.fillRect(0,0,w,900);
+    c.fillStyle=state.left;c.fillRect(0,0,state.leftWidth,900);
+    if(!close){c.fillStyle=state.right;c.fillRect(1250,0,350,900);}
     if(shadow>0){
       c.save();c.globalAlpha=shadow;
-      c.fillStyle=g(0,750,940,320,'#141239be','#2521628c','#25308039');c.fillRect(0,0,1600,900);
+      c.fillStyle=state.moon;c.fillRect(0,0,w,900);
       c.restore();
     }
     const power=1-shadow;
     if(power>0){
       c.globalAlpha=power*(v.still?.84:.84+.11*sin(v.t*1.45));
-      c.fillStyle=r(close?944:858,48,close?655:780,'#fff6b644','#ffd06618','#ff995200');c.fillRect(0,0,1600,900);
+      c.fillStyle=state.lamp;c.fillRect(state.lampLeft,0,w-state.lampLeft,state.lampBottom);
     }
     c.restore();
-    last.set(target,key);
-    out.drawImage(target,0,0);
+    state.key=key;
+    return target;
+  }
+  A.portrait=portrait;
+  function plate(out,v,close){
+    const prepared=v.ahead?.get(Math.round(v.t*30));
+    if(prepared)v.drop('portraits');
+    out.drawImage(prepared||portrait(v,close),0,0);
   }
   A.trio=(c,v)=>plate(c,v,false);
   A.finn=(c,v)=>plate(c,v,true);

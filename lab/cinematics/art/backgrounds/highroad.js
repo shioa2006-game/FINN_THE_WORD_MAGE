@@ -439,7 +439,10 @@
       const a=i*3.45+t*4.31;
       at(c,563+22*t+34*i,138-21*sin(i*1.4)-i*6-i*t*.26,1.15-i*.072,-.12+cos(a*.24)*.11,()=>{
         const y=2+sin(a)*3;
-        line(c,'M-10 '+(-y)+'Q-4 -4 0 0Q3 -5 9 '+(-y-1),'#496a88',1.68);
+        // 羽ばたきで毎回変わる経路を文字列にして共有パス表に残さない。
+        const bird=new Path2D();
+        bird.moveTo(-10,-y);bird.quadraticCurveTo(-4,-4,0,0);bird.quadraticCurveTo(3,-5,9,-y-1);
+        c.strokeStyle='#496a88';c.lineWidth=1.68;c.lineJoin=c.lineCap='round';c.stroke(bird);
       });
     }
     if(v.light){

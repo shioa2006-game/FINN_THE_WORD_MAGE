@@ -25,18 +25,24 @@
     }
     set(k,value){
       if(k==='speed')value=Math.max(.1,Math.min(4,Number(value)||1));
+      if(k!=='sound'&&this.options[k]===value)return;
       if(k==='sound'){
-        if(value)value=this.sound.enable();
+        if(value&&!this.finished)value=this.sound.enable();
         if(!value)this.sound.close();
         else if(this.playing && this.time<this.duration-4)this.sound.cue('wind',this.time);
       }
-      if(['people','background','light','camera','calm'].includes(k))this.art.release();
+      const picture=['people','background','light','camera','calm'].includes(k);
+      if(picture)this.art.release();
       this.options[k]=value;
       if(this.waiting&&(this.options.auto||!this.options.text))return this.play();
-      if(!this.playing)this.show();
+      if(!this.playing&&(picture||k==='text')){
+        this.show();
+        if(this.finished)this.art.release();
+      }
     }
     seek(t){
       this.sound.stop();
+      this.art.cancelAhead();
       this.clock=Math.min(this.duration,Math.max(0,Number(t)||0));
       this.finished=false; this.waiting=false; this.last=performance.now();
       this.show();
@@ -49,12 +55,14 @@
       if(this.playing)return;
       if(this.finished||this.time>=this.duration)this.seek(this.options.loop?this.cut.start:0);
       if(this.options.sound)this.options.sound=this.sound.enable();
+      this.art.running=true;
       this.playing=true;this.waiting=false;this.last=performance.now();
       this.request=requestAnimationFrame(this.tick);
       this.onFrame?.(this);
     }
     stop(){
       cancelAnimationFrame(this.request);
+      this.art.running=false;this.art.cancelAhead();
       this.playing=false;this.waiting=false;this.sound.stop();
     }
     pause(){this.stop();this.onFrame?.(this);}
@@ -87,7 +95,7 @@
       const {speed,auto,text,loop,sound}=this.options, {lines}=this.film;
       const cut=this.cut, begin=this.time;
       let end=Math.min(this.duration,begin+Math.max(0,now-this.last)*.001*speed);
-      this.last=now;
+      this.last=now;this.art.stamp=now;
       if(!auto&&text){
         const line=lines.find(l=>begin<l.end-.4&&end>=l.end-.4);
         if(line){end=line.end-.4;this.stop();this.waiting=true;}

@@ -17,13 +17,13 @@
       title:'夜空を見上げる三人', d:13, poster:3, camera:[[1.004,820,380],[1.054,410,321]],
       lines:[[.45,3.55,'きれーーーい！！','ロッタ'],
              [3.92,11.62,'（じいちゃんの言葉！ 「スプーン」も、\nうちの 家の言葉も、このなかに……！）','フィン']],
-      background:A.chamber, behind:A.flights, people:A.trio, light:A.motes, sound:[[.16,'air'],[1.7,'spark'],[5.45,'spark'],[7.15,'wind'],[9.7,'spark']]
+      bake:A.chamberBake, background:A.chamber, behind:A.flights, portraits:'trio', people:A.trio, light:A.motes, sound:[[.16,'air'],[1.7,'spark'],[5.45,'spark'],[7.15,'wind'],[9.7,'spark']]
     },
     {
       title:'見つからなかった言葉', d:14, poster:4.2, camera:[[1.01,620,400],[1.093,566,368]],
       lines:[[.38,8.85,'フィンは、最後の一文字が \n見えなくなるまで さがした。'],
              [9.3,13.23,'……家の言葉らしい字だけは、\nどこにも なかった。']],
-      background:A.distant, behind:A.last, people:A.finn, light:A.quiet, sound:[[.1,'wind'],[1.65,'spark'],[5.4,'last'],[9,'last']]
+      background:A.distant, behind:A.last, portraits:'close', people:A.finn, light:A.quiet, sound:[[.1,'wind'],[1.65,'spark'],[5.4,'last'],[9,'last']]
     }
   ]);
 })();

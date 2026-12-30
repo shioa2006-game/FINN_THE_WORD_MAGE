@@ -9,9 +9,9 @@
     ...chapter,id:'departure',thumbVersion:'48b2',name:'ハルヴェルン魔法学院への旅立ち',
     files:[...common,[
       ...(!window.Uniform?.fin ? ['../character-art-phase2/fin.js'] : []),
-      'art/characters/trio.js?v=48b','art/characters/sendoff.js?v=48b2','art/characters/sight.js',
-      'art/backgrounds/porch.js','art/backgrounds/highroad.js?v=48b2','art/backgrounds/academy.js'
-    ],'chapters/ch01/departure.js?v=48b2']
+      'art/characters/trio.js?v=48b3','art/characters/sendoff.js?v=48b3','art/characters/sight.js?v=48b3',
+      'art/backgrounds/porch.js','art/backgrounds/highroad.js?v=48b3','art/backgrounds/academy.js?v=48b3'
+    ],'chapters/ch01/departure.js?v=48b3']
   },{
     ...chapter,id:'home',name:'言葉が帰る夜',
     files:[...common,
@@ -19,8 +19,8 @@
       [
         ...(!window.Uniform?.lotta ? ['../character-art-phase2/lotta.js'] : []),
         ...(!window.Uniform?.nils ? ['../character-art-phase2/nils.js'] : []),
-        'art/effects/letters.js','art/backgrounds/archive.js','art/backgrounds/valley.js',
-        'art/backgrounds/orrery.js','art/characters/trio.js?v=48b'
-      ],'chapters/ch01/home.js']
+        'art/effects/letters.js?v=48b3','art/backgrounds/archive.js','art/backgrounds/valley.js',
+        'art/backgrounds/orrery.js?v=48b3','art/characters/trio.js?v=48b3'
+      ],'chapters/ch01/home.js?v=48b3']
   }];
 })();

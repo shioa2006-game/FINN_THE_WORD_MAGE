@@ -2,14 +2,17 @@
 (() => {
   'use strict';
   const A=window.CineArt,{sin,cos,PI}=Math,P=HV.pen,R=HV.hash;
-  function canopy(c,close){
+  // 天球儀の星雲は大きな光を重ねる。前のカットでは24個ずつ用意する。
+  function* build(c,close=false){
     const sky=c.createLinearGradient(0,0,340,940);
     ['#090e2d','#193675','#534c99','#9273ad','#313755'].forEach((col,i)=>sky.addColorStop(i*.25,col));
     c.fillStyle=sky;c.fillRect(0,0,1600,900);
     for(let i=0;i<320;i++){
+      if(i&&i%24===0)yield;
       const x=R(i)*1800-100,y=525-250*sin(.0025*x)-x*.18+270*(R(i+13)-R(13-i));
       P.glow(c,x,y,22+R(i+123)*235,i%5?'#3752c8':'#9b76c3',.024+.041*R(i+1056));
     }
+    yield;
     for(let i=0;i<2860;i++){
       const x=R(1+i)*1600,y=R(i+8403)*753,r=.36+1.6*R(i+3078)**6;
       c.fillStyle=i%4?'#eeedff88':'#96edffb3';c.fillRect(x,y,r,r);
@@ -59,6 +62,10 @@
       c.restore();
     }
   }
+  A.chamberBake={key:'night',build};
+  function canopy(c,close){
+    for(const _ of build(c,close)){ /* 直接移動時も同じ筆順 */ }
+  }
   function backdrop(c,v,close){
     const t=v.still?0:v.t,bright=close?Math.max(0,Math.min(1,(10.5-v.t)*.17)):1;
     if(close){
@@ -80,7 +87,7 @@
       });
       c.drawImage(focus,0,0);
     }else c.drawImage(v.cache('night',g=>canopy(g,false)),0,0);
-    if(v.light){
+    if(v.light&&bright>0){
       P.glow(c,1160,3,749,'#ffd891',bright*(.39+.027*sin(t*1.82)));
       for(let j=0;j<12;j++){
         const x=710-j*135+58*cos(t*.34+j);c.beginPath();c.moveTo(1190,-70);c.lineTo(x,900);c.lineTo(x+66+45*sin(t*.26+j),900);

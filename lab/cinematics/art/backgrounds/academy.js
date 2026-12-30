@@ -626,12 +626,15 @@
     }
     petals.width=petals.height=0;
   }
+  // 旗と翼は一コマごとに輪郭が変わる。固定の原画を共有する絵筆のパス表に残さない。
   function pennant(c,t){
     const a=sin(t*4)*4;
     box(c,637,43,2,45,'#785148');
     e(c,638,43,3.5,3.5,gold,shade,.8);
-    p(c,'M639 46Q655 '+(38+a)+' 680 48T742 '+(45-a)+'L722 63L744 '+(76+a)+'Q715 70 698 76T663 73Q647 69 639 77Z',
-      lg(c,643,0,730,0,'#eb4954','#ff8153','#b61a4c','#f13555','#ef2945'),'#ffe988',2);
+    const flag=new Path2D('M639 46Q655 '+(38+a)+' 680 48T742 '+(45-a)+'L722 63L744 '+(76+a)+'Q715 70 698 76T663 73Q647 69 639 77Z');
+    c.fillStyle=lg(c,643,0,730,0,'#eb4954','#ff8153','#b61a4c','#f13555','#ef2945');
+    c.fill(flag);
+    c.strokeStyle='#ffe988';c.lineWidth=2;c.lineCap=c.lineJoin='round';c.stroke(flag);
     star(c,660,58+a*.4,11,'#ffed81',.04*a);
     e(c,660,58+a*.4,3.5,3,'#fffde7');
   }
@@ -640,7 +643,10 @@
       const x=1295-i*59-t*(40+i*1.3),y=103+32*sin(i*3+t*.47)+22*cos(i*1.35);
       const h=4*sin(i*8+t*8);
       at(c,x,y,.53+.41*sin(1+i*1.3),-.3,()=>{
-        p(c,'M-20 '+(-5+h)+' Q-7 '+(-8+h)+' 0 0 Q9 '+(-7+h)+' 21 '+(-5+h)+'Q4 -1 0 4Q-5 -1 -20 '+(-5+h)+'Z','#304788');
+        const bird=new Path2D();
+        bird.moveTo(-20,-5+h);bird.quadraticCurveTo(-7,-8+h,0,0);bird.quadraticCurveTo(9,-7+h,21,-5+h);
+        bird.quadraticCurveTo(4,-1,0,4);bird.quadraticCurveTo(-5,-1,-20,-5+h);bird.closePath();
+        c.fillStyle='#304788';c.fill(bird);
       });
     }
   }
@@ -648,7 +654,8 @@
   A.academy=function(c,v){
     const t=v.still?7.4:v.t;
     const view=smooth(t/4.7),back=272*(1-view);
-    c.drawImage(v.cache('sky',air),0,0);
+    // 山の不透明な帯は y=454 から下を覆い、最も沈んでも 454+272=726。
+    c.drawImage(v.cache('sky',air,1600,736),0,0);
     swallows(c,t);
     c.drawImage(v.cache('academy',scenery),0,back);
     at(c,0,back,1,0,()=>pennant(c,t));

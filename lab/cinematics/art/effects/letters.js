@@ -5,6 +5,7 @@
   const letters=HV.WORD_ORDER.slice(0,13);
   const clamp=x=>Math.max(0,Math.min(1,x)), fade=(x,w)=>clamp(x/w)*clamp((1-x)/w);
   const palette=['#ffbd56','#66edff','#ffd480','#79fbcd','#c49fff','#ff9876'];
+  const hues=[0,1,2,3,2,5,4,0];
   // にじみを含む文字と点を小さな1枚にまとめ、色・大きさ・角度で遠近をつける。
   function ink(v){
     return v.cache('*alphabet',g=>{
@@ -21,7 +22,17 @@
         P.glow(g,x,775,13,'#fffcec',.96);
         P.star(g,x,775,8,'#fffef3');
       });
-    });
+    },13*120+2,725+100+2);
+  }
+  // 同じ種の光点は毎コマ同じ数値を使う。字の原画の解放時に表と軌跡も手放す。
+  const tables=new WeakMap();
+  function pattern(s){
+    if(!tables.has(s)){
+      // 雨の最小・最大の種は -33 と 719*5+171+823。範囲外の追加にも同じ式を使う。
+      const values=Float64Array.from({length:4623},(_,i)=>R(i-33));
+      tables.set(s,{sample:n=>values[n+33]??R(n),paths:new Map()});
+    }
+    return tables.get(s);
   }
   function symbol(c,s,n,col,x,y,r,alpha,angle){
     c.save();c.globalCompositeOperation='source-over';c.translate(x,y); c.rotate(angle); c.globalAlpha=clamp(alpha);
@@ -37,27 +48,36 @@
   function stream(c,s,t,path,N,spread,size,rate,seed,force){
     const [x0,y0,x1,y1,x2,y2,x3,y3]=path;
     c.save(); c.globalCompositeOperation='lighter';
-    const xy=(k,j)=>{
-      const w=spread*(.08+.92*sin(PI*k*.71)),a=R(j)*8.3+t*.49+k*6;
-      return [curve(x0,x1,x2,x3,k)+w*(cos(a)+R(j+6)-.5)*.65,
-              curve(y0,y1,y2,y3,k)+w*(sin(a*.97)+R(j+9)-.5)*.5];
-    };
+    const {sample:R,paths}=pattern(s);
+    // 帯ごとに固有の種。13本の糸は中心線と幅を共有し、揺らぎだけ時刻から求める。
+    if(!paths.has(seed))paths.set(seed,Array.from({length:57},(_,l)=>{
+      const k=l/56;
+      return {x:curve(x0,x1,x2,x3,k),y:curve(y0,y1,y2,y3,k),w:spread*(.08+.92*sin(PI*k*.71)),phase:k*6};
+    }));
+    const points=paths.get(seed);
     const col=seed%2?'#80dfff':'#ffd985';
     const flow=c.createLinearGradient(x0,y0,x3,y3);
     flow.addColorStop(0,col);flow.addColorStop(.48,col+'bd');flow.addColorStop(1,col+'00');
     c.strokeStyle=flow;
     for(let j=0;j<13;j++){
       c.beginPath();
-      for(let l=0;l<=56;l++)c.lineTo(...xy(l/56,seed+j));
+      const index=seed+j,offset=R(index)*8.3+t*.49,rx=R(index+6),ry=R(index+9);
+      for(const p of points){
+        const a=offset+p.phase;
+        c.lineTo(p.x+p.w*(cos(a)+rx-.5)*.65,p.y+p.w*(sin(a*.97)+ry-.5)*.5);
+      }
       c.lineWidth=j<4?spread*.26:1.35;
       c.globalAlpha=force*(j<4?.048:.21);
       c.stroke();
     }
     for(let i=0;i<N;i++){
-      const j=i+seed,k=(R(j+222)+t*rate*(.67+R(j+14)*.64))%1,[x,y]=xy(k,j);
+      const j=i+seed,k=(R(j+222)+t*rate*(.67+R(j+14)*.64))%1;
+      const w=spread*(.08+.92*sin(PI*k*.71)),phase=R(j)*8.3+t*.49+k*6;
+      const x=curve(x0,x1,x2,x3,k)+w*(cos(phase)+R(j+6)-.5)*.65;
+      const y=curve(y0,y1,y2,y3,k)+w*(sin(phase*.97)+R(j+9)-.5)*.5;
       const a=fade(k,.098)*(.75+.24*sin(j+t*2.6))*force;
       const r=(.38+.75*R(j+83)**2)*size*(.28+.85*k);
-      const color=[0,1,2,3,2,5,4,0][j%8];
+      const color=hues[j%8];
       if(i%7===0 && r>8){
         symbol(c,s,j,color,x,y,r,a*1.2,.45*sin(j+t*.65));
       }else spark(c,s,color,x,y,r*.39,a*.94);
@@ -83,7 +103,7 @@
   };
   const ports=[[700,311],[424,484],[188,625],[706,602],[1020,547],[1220,459]];
   A.rain=(c,v)=>{
-    const s=ink(v),t=v.still?6:v.t;
+    const s=ink(v),t=v.still?6:v.t,{sample:R}=pattern(s);
     c.save(); c.globalCompositeOperation='lighter';
     ports.forEach(([x,y],i)=>{
       const force=.82-.55*clamp((t-7.2-i*.27)/2.6);
@@ -128,6 +148,7 @@
     c.restore();
   };
   A.last=(c,v)=>{
+    if(v.t>=9.4)return; // 終端へ直接移動したときも、消えた文字の原画を生成しない。
     const t=v.t,s=ink(v),k=v.still?0:t;
     c.save();c.globalCompositeOperation='lighter';
     for(let i=0;i<61;i++){

@@ -71,6 +71,11 @@
       l('M9 83L54 55','#f5cc83',3.4);
     });
   }
+  // 虹彩の線は瞳の中で不動。両目と全コマで同じ座標を使う。
+  const iris=Array.from({length:51},(_,j)=>{
+    const a=j*.1232,b=5.7+1.76*sin(j*6.6);
+    return `M${b*cos(a)} ${b*sin(a)*1.33}L${(b+3.4)*cos(a)} ${(b+3.4)*sin(a)*1.26}`;
+  });
   // 目の開閉と前髪は既存原画と同時刻。塔の反射は瞳の下側にだけ置く。
   function reflected(c,x,y,right,o){
     const {at,e,g,p,l,clip}=brush(c);
@@ -82,10 +87,7 @@
         at((right?3.95:4.4)+f*o.look*5.65,-.4,[f*1.06,1.06],-.04,()=>{
           c.save();c.beginPath();c.ellipse(0,0,10.73,13.19,0,0,7);c.clip();
           e(0,-2,12,17,g(0,-13,0,14,'#211a2b','#17282e','#537733','#bdde64','#fff38a'));
-          for(let j=0;j<51;j++){
-            const a=j*.1232,b=5.7+1.76*sin(j*6.6);
-            l(`M${b*cos(a)} ${b*sin(a)*1.33}L${(b+3.4)*cos(a)} ${(b+3.4)*sin(a)*1.26}`,j%3?'#34323855':'#fffcc461',.27);
-          }
+          for(let j=0;j<iris.length;j++)l(iris[j],j%3?'#34323855':'#fffcc461',.27);
           e(.62,-2,4.35,6.18,g(0,-8,0,5,'#181322','#242227','#3a4025'));
           e(-1,-8,14,6,g(0,-14,0,-1,'#180e20db','#37162c00'));
           if(o.lit){
@@ -161,9 +163,10 @@
       P.glow(c,394,96,55,'#fff47d',.45);
     }
   }
-  const ticks=new WeakMap();
+  // 右肩とケープは最大でも x=1250 まで。空白の列を人物・朝日とも確保しない。
+  const width=1280,ticks=new WeakMap();
   A.firstSight=(out,v)=>{
-    const target=v.cache('student',()=>{}), c=target.getContext('2d');
+    const target=v.cache('student',()=>{},width), c=target.getContext('2d');
     const frame=Math.round(30*v.t);
     if(ticks.get(target)!==frame){
       const t=frame/30,joy=ease(t,2.88,4.65),s=v.still?0:sin(t*1.8);
@@ -172,7 +175,7 @@
         look:.48+(v.still?0:.33*ease(t,.62,.97)-.41*ease(t,2.55,2.82)+.3*ease(t,5.12,5.44)),
         blink:v.still?0:blink(2.68)+blink(7.42),
         sway:v.still?0:1.4*sin(t*2.8)+sin(t*1.8)+.27*sin(t*3.7)};
-      c.clearRect(0,0,1600,900);
+      c.clearRect(0,0,target.width,target.height);
       P.at(c,699,629+3*s-6*joy,2.46,-.068,()=>{
         cloak(c,s);
         P.at(c,7,7,1,-.06-.037*joy-.018*s,()=>{
@@ -187,7 +190,7 @@
           a.fillStyle=P.lg(a,202,479,1051,202,'#62276938','#bd573306','#ffea8c0a','#ffce6858');
           a.fillRect(0,0,1600,900);
           a.fillStyle=P.rg(a,1116,54,0,492,'#fffed9d1','#fff7b43a','#ffbd5300');a.fillRect(623,0,977,547);
-        });
+        },width);
         c.save();c.globalCompositeOperation='source-atop';c.drawImage(sun,0,0);c.restore();
       }
       ticks.set(target,frame);

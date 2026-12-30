@@ -15,10 +15,22 @@
     return paths.get(path);
   };
   async function load(entry) {
-    for (const item of entry.files) {
-      if (typeof item === 'string') await add(item);
-      else await Promise.all(item.map(add));
+    // 通信は選択した演目の中で重ね、実行順と失敗時の中断位置は保つ。
+    const hints=[];
+    if(/^https?:$/.test(base.protocol)){
+      for(const path of new Set(entry.files.flat())){
+        if(paths.has(path))continue;
+        const hint=document.createElement('link');
+        hint.rel='preload';hint.as='script';hint.href=url(path);
+        document.head.append(hint);hints.push(hint);
+      }
     }
+    try{
+      for (const item of entry.files) {
+        if (typeof item === 'string') await add(item);
+        else await Promise.all(item.map(add));
+      }
+    }finally{for(const hint of hints)hint.remove();}
     const film = films.get(entry.id);
     if (!film) throw Error('未登録の演目　'+entry.id);
     return film;

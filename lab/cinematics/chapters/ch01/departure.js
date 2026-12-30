@@ -6,7 +6,7 @@
     {
       title:'旅立ちの朝',d:10,poster:4.3,camera:[[1.015,690,435],[1.084,776,395]],
       lines:[[2.8,7.9,'……行ってきます、じいちゃん。','フィン']],
-      background:A.porch,people:A.sendoff,light:A.morning,
+      background:A.porch,portraits:'farewell',people:A.sendoff,light:A.morning,
       sound:[[.25,'breeze'],[.92,'birds'],[4.62,'cloth'],[7.41,'birds']]
     },
     {
