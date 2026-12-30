@@ -948,9 +948,13 @@
         if (st.before && !F('be_' + st.id)) { set('be_' + st.id); await scene(() => st.before()); }
         if (st.at && W.place !== st.at) break;
         if (!F('in_' + st.id)) { set('in_' + st.id); if (st.dress) st.dress(); Y.hud(); if (st.intro) { await scene(st.intro); HV.save(); } Y.undo.length = 0; ST.dress(); Y.hud(); U.refresh(); }
-        else if (st.retry && c.kind === 'enter' && !(st.test && st.test(c))) await HV.hold(() => st.retry());
+        // 通常は木人を intro 後、図書館・カブを next の段送りと一緒に保存。再挑戦は勝利後の会話の前に確定。
+        else if (st.retry && c.kind === 'enter' && !(st.test && st.test(c))) {
+          await HV.hold(() => st.retry());
+          if (st.test && st.test(c)) HV.save();
+        }
         if (st.between) await st.between();
-        if (!st.test || !st.test(c)) { if (st.near && c.kind !== 'enter' && !st._quiet) { const n = st.near(c); if (n) { const e = g(n[0]); if (e) { e.temp = n[1]; e.tempT = G.t + 2.6; const d = c.kind === 'cast' ? 700 : 200; setTimeout(() => { if (!HV.busy() || HV.auto) U.say(e, n[2], 3600); }, d / HV.speed); } } } break; }
+        if (!st.test || !st.test(c)) { if (st.near && c.kind !== 'enter' && !st._quiet) { const n = st.near(c); if (n) { const e = g(n[0]); if (e) { e.temp = n[1]; e.tempT = G.t + 2.6; const d = c.kind === 'cast' ? 700 : 200; HV.later(() => { if (!HV.busy() || HV.auto) U.say(e, n[2], 3600); }, d / HV.speed); } } } break; }
         if (st.outro) await scene(() => typeof st.outro === 'string' ? D(st.outro) : st.outro(c));
         await next(st); c = { kind: 'enter' };
       }

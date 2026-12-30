@@ -939,12 +939,12 @@ v0.4.0 から、右端に「上映」とある行は字幕に対応する会話�
 | <a id="ch01-00606"></a>[ch01-00606](../../../js/story.js#L692) | 操作 | ぬれた体に 自分の雷が まわると、雷は 空っぽになる。先に ぬらしておくと……。 | 同上 |
 | <a id="ch01-00607"></a>[ch01-00607](../../../js/story.js#L692) | 操作 | 「アク」で ぬらす → 角の雷が 消えたら「サナ」。もしくは、眠らせたり 凍らせたりして 落雷を ふせぎながら たたかう。 | 同上 |
 | <a id="ch01-00608"></a>[ch01-00608](../../../js/story.js#L693) | 演出 | Y.battle('shika') | intro |
-| <a id="ch01-02391"></a>[ch01-02391](../../../js/story.js#L974) | 演出 | bgm duel | shika / bgm<br>grp = shika |
-| <a id="ch01-00609"></a>[ch01-00609](../../../js/story.js#L974) | 開戦 | カミナリジカが 立ちはだかった！ | shika / open<br>grp = shika |
-| <a id="ch01-00610"></a>[ch01-00610](../../../js/story.js#L974) | 敗北 | 角に 雷が あつまった 次の番は、全員に 落雷。角の雷を ぬくか、落雷の 番に 動きを とめよう。石の よろいでも 痛みは へる。 | shika / lose<br>grp = shika |
-| <a id="ch01-00611"></a>[ch01-00611](../../../js/story.js#L975) | ニルス / nils / think | ……足、ひきずってる。 | shika / intro<br>grp = shika / !F('shikaTalk') |
-| <a id="ch01-00612"></a>[ch01-00612](../../../js/story.js#L976) | ロッタ / lotta / wow | あの角、光ってるよ！ つぎ、くるよ！ | 同上 |
-| <a id="ch01-00613"></a>[ch01-00613](../../../js/story.js#L977) | フィン / fin / think | （雷は、水が 大すき。……もし、シカの体が ぬれていたら？） | 同上 |
+| <a id="ch01-02391"></a>[ch01-02391](../../../js/story.js#L978) | 演出 | bgm duel | shika / bgm<br>grp = shika |
+| <a id="ch01-00609"></a>[ch01-00609](../../../js/story.js#L978) | 開戦 | カミナリジカが 立ちはだかった！ | shika / open<br>grp = shika |
+| <a id="ch01-00610"></a>[ch01-00610](../../../js/story.js#L978) | 敗北 | 角に 雷が あつまった 次の番は、全員に 落雷。角の雷を ぬくか、落雷の 番に 動きを とめよう。石の よろいでも 痛みは へる。 | shika / lose<br>grp = shika |
+| <a id="ch01-00611"></a>[ch01-00611](../../../js/story.js#L979) | ニルス / nils / think | ……足、ひきずってる。 | shika / intro<br>grp = shika / !F('shikaTalk') |
+| <a id="ch01-00612"></a>[ch01-00612](../../../js/story.js#L980) | ロッタ / lotta / wow | あの角、光ってるよ！ つぎ、くるよ！ | 同上 |
+| <a id="ch01-00613"></a>[ch01-00613](../../../js/story.js#L981) | フィン / fin / think | （雷は、水が 大すき。……もし、シカの体が ぬれていたら？） | 同上 |
 | <a id="ch01-02392"></a>[ch01-02392](../../../js/story.js#L695) | 演出 | W.add(HV.thing('shika', 'shika', 1400, 540, { plan: null, temp: 1, mood: 'calm' })) | outro<br>!(g('shika')) |
 | <a id="ch01-02393"></a>[ch01-02393](../../../js/story.js#L695) | 演出 | e.mood = 'calm' | outro |
 | <a id="ch01-00614"></a>[ch01-00614](../../../js/story.js#L695) | 演出 | HV.audio.play('heart') | 同上 |
@@ -1080,50 +1080,50 @@ v0.4.0 から、右端に「上映」とある行は字幕に対応する会話�
 | <a id="ch01-00697"></a>[ch01-00697](../../../js/story.js#L782) | 大紙魚リブラ / libra / mad | コトバ、コトバ、コトバ！！ | 同上 |
 | <a id="ch01-00698"></a>[ch01-00698](../../../js/story.js#L783) | 演出 | G.look() | 同上 |
 | <a id="ch01-00699"></a>[ch01-00699](../../../js/story.js#L783) | 演出 | Y.battle('libra') | 同上 |
-| <a id="ch01-00700"></a>[ch01-00700](../../../js/story.js#L981) | 演出 | bgm boss | libra / bgm |
-| <a id="ch01-00701"></a>[ch01-00701](../../../js/story.js#L981) | 開戦 | 大紙魚リブラが、言葉を さがしている……。 | libra / open |
-| <a id="ch01-00702"></a>[ch01-00702](../../../js/story.js#L981) | 敗北 | リブラは 最後に聞いた言葉を 食べて、そのとおりになる。「ソム」や「グラン」、「トール」……食べさせる言葉は、こちらが えらべる。 | libra / lose |
-| <a id="ch01-00703"></a>[ch01-00703](../../../js/story.js#L983) | ニルス / nils / think | ……【最後に 聞いた言葉】を、食べる気だ。 | libra / intro<br>!F('libTalk') |
-| <a id="ch01-00704"></a>[ch01-00704](../../../js/story.js#L984) | フィン / fin / think | （最後の一語……。それなら、なにを 食べさせるかは、ぼくが えらべる） | 同上 |
-| <a id="ch01-00705"></a>[ch01-00705](../../../js/story.js#L986) | 吹き出し<br>ニルス / nils | ……からっぽの 口に、どんな言葉を あげたら いいんだろう。 | libra / onTurn<br>!u &#124;&#124; u.m.phase2 &#124;&#124; u.m.fed &#124;&#124; (u.hp &gt; u.max \* .55 &amp;&amp; !u.m.tasted) / u &amp;&amp; u.m.phase2 &amp;&amp; !u.m.fed / b.p2 === 3 |
-| <a id="ch01-00706"></a>[ch01-00706](../../../js/story.js#L986) | 演出 | HV.wait(500) | 同上 |
-| <a id="ch01-00707"></a>[ch01-00707](../../../js/story.js#L986) | 吹き出し<br>ロッタ / lotta | 『アミ』！ 『アミ』の ときだけ、ちがう顔 してたよ！ | libra / onTurn<br>!u &#124;&#124; u.m.phase2 &#124;&#124; u.m.fed &#124;&#124; (u.hp &gt; u.max \* .55 &amp;&amp; !u.m.tasted) / u &amp;&amp; u.m.phase2 &amp;&amp; !u.m.fed / !(b.p2 === 3) / b.p2 === 6 |
-| <a id="ch01-00708"></a>[ch01-00708](../../../js/story.js#L986) | 演出 | HV.wait(500) | 同上 |
-| <a id="ch01-00709"></a>[ch01-00709](../../../js/story.js#L986) | 演出 | HV.audio.stop() | libra / onTurn<br>!(!u &#124;&#124; u.m.phase2 &#124;&#124; u.m.fed &#124;&#124; (u.hp &gt; u.max \* .55 &amp;&amp; !u.m.tasted)) |
-| <a id="ch01-00710"></a>[ch01-00710](../../../js/story.js#L986) | 演出 | G.shake = 16 | 同上 |
-| <a id="ch01-00711"></a>[ch01-00711](../../../js/story.js#L986) | 演出 | se('eat') | 同上 |
-| <a id="ch01-02397"></a>[ch01-02397](../../../js/story.js#L986) | 演出 | u.act = 1 | 同上 |
-| <a id="ch01-00712"></a>[ch01-00712](../../../js/story.js#L988) | 大紙魚リブラ / libra / sad | ……イマノ、ナニ？ ……アタタカイ。……モット。モット！ | libra / onTurn<br>!(!u &#124;&#124; u.m.phase2 &#124;&#124; u.m.fed &#124;&#124; (u.hp &gt; u.max \* .55 &amp;&amp; !u.m.tasted)) / u.m.tasted |
-| <a id="ch01-00713"></a>[ch01-00713](../../../js/story.js#L988) | 大紙魚リブラ / libra / pain | タリナイ……タリナイ……！ | libra / onTurn<br>!(!u &#124;&#124; u.m.phase2 &#124;&#124; u.m.fed &#124;&#124; (u.hp &gt; u.max \* .55 &amp;&amp; !u.m.tasted)) / !(u.m.tasted) |
-| <a id="ch01-00714"></a>[ch01-00714](../../../js/story.js#L989) | 大紙魚リブラ / libra / mad | ゼンブ。……ゼンブ、チョウダイ！！ | libra / onTurn<br>!(!u &#124;&#124; u.m.phase2 &#124;&#124; u.m.fed &#124;&#124; (u.hp &gt; u.max \* .55 &amp;&amp; !u.m.tasted)) |
-| <a id="ch01-00715"></a>[ch01-00715](../../../js/story.js#L990) | 演出 | X.add('glyph', 460 + i \* 40, 700, { w, r: 44, col: '#e2574c', vx: 420, vy: -260, life: 1 }) | 同上 |
-| <a id="ch01-00716"></a>[ch01-00716](../../../js/story.js#L990) | 演出 | se('vanish') | 同上 |
-| <a id="ch01-00717"></a>[ch01-00717](../../../js/story.js#L990) | 演出 | HV.wait(1300) | 同上 |
-| <a id="ch01-02398"></a>[ch01-02398](../../../js/story.js#L990) | 演出 | u.act = 0 | 同上 |
-| <a id="ch01-00718"></a>[ch01-00718](../../../js/story.js#L992) | 地の文 | 手もとの字が、ぜんぶ 消えた。 | 同上 |
-| <a id="ch01-00719"></a>[ch01-00719](../../../js/story.js#L993) | フィン / fin / wow | ……よめない。なにも、書いてない。……ひとつも、言葉が | 同上 |
-| <a id="ch01-00720"></a>[ch01-00720](../../../js/story.js#L994) | ロッタ / lotta / brave | フィン！！ | 同上 |
-| <a id="ch01-00721"></a>[ch01-00721](../../../js/story.js#L995) | ロッタ / lotta / brave | 字が なくても！ 言葉は、なくならないよ！！ | 同上 |
-| <a id="ch01-00722"></a>[ch01-00722](../../../js/story.js#L996) | 演出 | HV.audio.play('duel') | 同上 |
-| <a id="ch01-00723"></a>[ch01-00723](../../../js/story.js#L997) | ロッタ / lotta / brave | わたし、ぜんぶ おぼえてる！ フィンが 言ったの、ぜんぶ 聞いてた！ | 同上 |
-| <a id="ch01-00724"></a>[ch01-00724](../../../js/story.js#L998) | ロッタ / lotta / brave | ${all.slice(0, -2).map(w =&gt; HV.WORDS\[w\].kana + '！').join(' ')} | 同上 |
-| <a id="ch01-00725"></a>[ch01-00725](../../../js/story.js#L999) | ロッタ / lotta / cry | ${all.slice(-2).map(w =&gt; HV.WORDS\[w\].kana + '！').join(' ')} ……くりかえして、フィン！ わたしの あとに！！ | 同上 |
-| <a id="ch01-00726"></a>[ch01-00726](../../../js/story.js#L1000) | フィン / fin / brave | ……『ルフ』！ 『イグ』！ 『アク』！ | 同上 |
-| <a id="ch01-00727"></a>[ch01-00727](../../../js/story.js#L1001) | ニルス / nils / brave | ……『サナ』。……『アミ』！ | 同上 |
-| <a id="ch01-00728"></a>[ch01-00728](../../../js/story.js#L1002) | フィン / fin / think | （……さっき、ひとつだけ、かみくだかずに 首を かしげた言葉が あった。……どれだったっけ） | libra / onTurn<br>!(!u &#124;&#124; u.m.phase2 &#124;&#124; u.m.fed &#124;&#124; (u.hp &gt; u.max \* .55 &amp;&amp; !u.m.tasted)) / u.m.tasted |
-| <a id="ch01-00729"></a>[ch01-00729](../../../js/story.js#L1002) | フィン / fin / think | （あの子が ほんとうに ほしいのは……どの言葉だろう） | libra / onTurn<br>!(!u &#124;&#124; u.m.phase2 &#124;&#124; u.m.fed &#124;&#124; (u.hp &gt; u.max \* .55 &amp;&amp; !u.m.tasted)) / !(u.m.tasted) |
-| <a id="ch01-00730"></a>[ch01-00730](../../../js/story.js#L1003) | 演出 | X.ev('heal', G.body(e), 1) | libra / onTurn<br>!(!u &#124;&#124; u.m.phase2 &#124;&#124; u.m.fed &#124;&#124; (u.hp &gt; u.max \* .55 &amp;&amp; !u.m.tasted)) |
-| <a id="ch01-00731"></a>[ch01-00731](../../../js/story.js#L1003) | 演出 | se('learn') | 同上 |
-| <a id="ch01-00732"></a>[ch01-00732](../../../js/story.js#L1003) | 演出 | G.flash = .6 | 同上 |
-| <a id="ch01-00733"></a>[ch01-00733](../../../js/story.js#L1003) | 案内 | &lt;b&gt;声の言葉&lt;/b&gt;&lt;br&gt;もう、字が なくても となえられる！ | 同上 |
-| <a id="ch01-00734"></a>[ch01-00734](../../../js/story.js#L1003) | 演出 | HV.wait(600) | 同上 |
-| <a id="ch01-02399"></a>[ch01-02399](../../../js/story.js#L1005) | 演出 | u.mood = 'calm' | libra / after1<br>u.m.fed |
-| <a id="ch01-00735"></a>[ch01-00735](../../../js/story.js#L1005) | 演出 | HV.wait(500) | 同上 |
-| <a id="ch01-00736"></a>[ch01-00736](../../../js/story.js#L1006) | ロッタ / lotta / wow | 『アミ』を、食べた……。 | 同上 |
-| <a id="ch01-00737"></a>[ch01-00737](../../../js/story.js#L1007) | 大紙魚リブラ / libra / sad | …………コレハ。……コレハ、ナアニ？ | 同上 |
-| <a id="ch01-00738"></a>[ch01-00738](../../../js/story.js#L1008) | フィン / fin / smile | 「なかま」だよ。 | 同上 |
-| <a id="ch01-02400"></a>[ch01-02400](../../../js/story.js#L1008) | 演出 | u.mood = 'daze' | libra / after1<br>!(u.m.fed) / u.hp &lt;= 1 |
-| <a id="ch01-00739"></a>[ch01-00739](../../../js/story.js#L1008) | 演出 | HV.wait(700) | 同上 |
+| <a id="ch01-00700"></a>[ch01-00700](../../../js/story.js#L985) | 演出 | bgm boss | libra / bgm |
+| <a id="ch01-00701"></a>[ch01-00701](../../../js/story.js#L985) | 開戦 | 大紙魚リブラが、言葉を さがしている……。 | libra / open |
+| <a id="ch01-00702"></a>[ch01-00702](../../../js/story.js#L985) | 敗北 | リブラは 最後に聞いた言葉を 食べて、そのとおりになる。「ソム」や「グラン」、「トール」……食べさせる言葉は、こちらが えらべる。 | libra / lose |
+| <a id="ch01-00703"></a>[ch01-00703](../../../js/story.js#L987) | ニルス / nils / think | ……【最後に 聞いた言葉】を、食べる気だ。 | libra / intro<br>!F('libTalk') |
+| <a id="ch01-00704"></a>[ch01-00704](../../../js/story.js#L988) | フィン / fin / think | （最後の一語……。それなら、なにを 食べさせるかは、ぼくが えらべる） | 同上 |
+| <a id="ch01-00705"></a>[ch01-00705](../../../js/story.js#L990) | 吹き出し<br>ニルス / nils | ……からっぽの 口に、どんな言葉を あげたら いいんだろう。 | libra / onTurn<br>!u &#124;&#124; u.m.phase2 &#124;&#124; u.m.fed &#124;&#124; (u.hp &gt; u.max \* .55 &amp;&amp; !u.m.tasted) / u &amp;&amp; u.m.phase2 &amp;&amp; !u.m.fed / b.p2 === 3 |
+| <a id="ch01-00706"></a>[ch01-00706](../../../js/story.js#L990) | 演出 | HV.wait(500) | 同上 |
+| <a id="ch01-00707"></a>[ch01-00707](../../../js/story.js#L990) | 吹き出し<br>ロッタ / lotta | 『アミ』！ 『アミ』の ときだけ、ちがう顔 してたよ！ | libra / onTurn<br>!u &#124;&#124; u.m.phase2 &#124;&#124; u.m.fed &#124;&#124; (u.hp &gt; u.max \* .55 &amp;&amp; !u.m.tasted) / u &amp;&amp; u.m.phase2 &amp;&amp; !u.m.fed / !(b.p2 === 3) / b.p2 === 6 |
+| <a id="ch01-00708"></a>[ch01-00708](../../../js/story.js#L990) | 演出 | HV.wait(500) | 同上 |
+| <a id="ch01-00709"></a>[ch01-00709](../../../js/story.js#L990) | 演出 | HV.audio.stop() | libra / onTurn<br>!(!u &#124;&#124; u.m.phase2 &#124;&#124; u.m.fed &#124;&#124; (u.hp &gt; u.max \* .55 &amp;&amp; !u.m.tasted)) |
+| <a id="ch01-00710"></a>[ch01-00710](../../../js/story.js#L990) | 演出 | G.shake = 16 | 同上 |
+| <a id="ch01-00711"></a>[ch01-00711](../../../js/story.js#L990) | 演出 | se('eat') | 同上 |
+| <a id="ch01-02397"></a>[ch01-02397](../../../js/story.js#L990) | 演出 | u.act = 1 | 同上 |
+| <a id="ch01-00712"></a>[ch01-00712](../../../js/story.js#L992) | 大紙魚リブラ / libra / sad | ……イマノ、ナニ？ ……アタタカイ。……モット。モット！ | libra / onTurn<br>!(!u &#124;&#124; u.m.phase2 &#124;&#124; u.m.fed &#124;&#124; (u.hp &gt; u.max \* .55 &amp;&amp; !u.m.tasted)) / u.m.tasted |
+| <a id="ch01-00713"></a>[ch01-00713](../../../js/story.js#L992) | 大紙魚リブラ / libra / pain | タリナイ……タリナイ……！ | libra / onTurn<br>!(!u &#124;&#124; u.m.phase2 &#124;&#124; u.m.fed &#124;&#124; (u.hp &gt; u.max \* .55 &amp;&amp; !u.m.tasted)) / !(u.m.tasted) |
+| <a id="ch01-00714"></a>[ch01-00714](../../../js/story.js#L993) | 大紙魚リブラ / libra / mad | ゼンブ。……ゼンブ、チョウダイ！！ | libra / onTurn<br>!(!u &#124;&#124; u.m.phase2 &#124;&#124; u.m.fed &#124;&#124; (u.hp &gt; u.max \* .55 &amp;&amp; !u.m.tasted)) |
+| <a id="ch01-00715"></a>[ch01-00715](../../../js/story.js#L994) | 演出 | X.add('glyph', 460 + i \* 40, 700, { w, r: 44, col: '#e2574c', vx: 420, vy: -260, life: 1 }) | 同上 |
+| <a id="ch01-00716"></a>[ch01-00716](../../../js/story.js#L994) | 演出 | se('vanish') | 同上 |
+| <a id="ch01-00717"></a>[ch01-00717](../../../js/story.js#L994) | 演出 | HV.wait(1300) | 同上 |
+| <a id="ch01-02398"></a>[ch01-02398](../../../js/story.js#L994) | 演出 | u.act = 0 | 同上 |
+| <a id="ch01-00718"></a>[ch01-00718](../../../js/story.js#L996) | 地の文 | 手もとの字が、ぜんぶ 消えた。 | 同上 |
+| <a id="ch01-00719"></a>[ch01-00719](../../../js/story.js#L997) | フィン / fin / wow | ……よめない。なにも、書いてない。……ひとつも、言葉が | 同上 |
+| <a id="ch01-00720"></a>[ch01-00720](../../../js/story.js#L998) | ロッタ / lotta / brave | フィン！！ | 同上 |
+| <a id="ch01-00721"></a>[ch01-00721](../../../js/story.js#L999) | ロッタ / lotta / brave | 字が なくても！ 言葉は、なくならないよ！！ | 同上 |
+| <a id="ch01-00722"></a>[ch01-00722](../../../js/story.js#L1000) | 演出 | HV.audio.play('duel') | 同上 |
+| <a id="ch01-00723"></a>[ch01-00723](../../../js/story.js#L1001) | ロッタ / lotta / brave | わたし、ぜんぶ おぼえてる！ フィンが 言ったの、ぜんぶ 聞いてた！ | 同上 |
+| <a id="ch01-00724"></a>[ch01-00724](../../../js/story.js#L1002) | ロッタ / lotta / brave | ${all.slice(0, -2).map(w =&gt; HV.WORDS\[w\].kana + '！').join(' ')} | 同上 |
+| <a id="ch01-00725"></a>[ch01-00725](../../../js/story.js#L1003) | ロッタ / lotta / cry | ${all.slice(-2).map(w =&gt; HV.WORDS\[w\].kana + '！').join(' ')} ……くりかえして、フィン！ わたしの あとに！！ | 同上 |
+| <a id="ch01-00726"></a>[ch01-00726](../../../js/story.js#L1004) | フィン / fin / brave | ……『ルフ』！ 『イグ』！ 『アク』！ | 同上 |
+| <a id="ch01-00727"></a>[ch01-00727](../../../js/story.js#L1005) | ニルス / nils / brave | ……『サナ』。……『アミ』！ | 同上 |
+| <a id="ch01-00728"></a>[ch01-00728](../../../js/story.js#L1006) | フィン / fin / think | （……さっき、ひとつだけ、かみくだかずに 首を かしげた言葉が あった。……どれだったっけ） | libra / onTurn<br>!(!u &#124;&#124; u.m.phase2 &#124;&#124; u.m.fed &#124;&#124; (u.hp &gt; u.max \* .55 &amp;&amp; !u.m.tasted)) / u.m.tasted |
+| <a id="ch01-00729"></a>[ch01-00729](../../../js/story.js#L1006) | フィン / fin / think | （あの子が ほんとうに ほしいのは……どの言葉だろう） | libra / onTurn<br>!(!u &#124;&#124; u.m.phase2 &#124;&#124; u.m.fed &#124;&#124; (u.hp &gt; u.max \* .55 &amp;&amp; !u.m.tasted)) / !(u.m.tasted) |
+| <a id="ch01-00730"></a>[ch01-00730](../../../js/story.js#L1007) | 演出 | X.ev('heal', G.body(e), 1) | libra / onTurn<br>!(!u &#124;&#124; u.m.phase2 &#124;&#124; u.m.fed &#124;&#124; (u.hp &gt; u.max \* .55 &amp;&amp; !u.m.tasted)) |
+| <a id="ch01-00731"></a>[ch01-00731](../../../js/story.js#L1007) | 演出 | se('learn') | 同上 |
+| <a id="ch01-00732"></a>[ch01-00732](../../../js/story.js#L1007) | 演出 | G.flash = .6 | 同上 |
+| <a id="ch01-00733"></a>[ch01-00733](../../../js/story.js#L1007) | 案内 | &lt;b&gt;声の言葉&lt;/b&gt;&lt;br&gt;もう、字が なくても となえられる！ | 同上 |
+| <a id="ch01-00734"></a>[ch01-00734](../../../js/story.js#L1007) | 演出 | HV.wait(600) | 同上 |
+| <a id="ch01-02399"></a>[ch01-02399](../../../js/story.js#L1009) | 演出 | u.mood = 'calm' | libra / after1<br>u.m.fed |
+| <a id="ch01-00735"></a>[ch01-00735](../../../js/story.js#L1009) | 演出 | HV.wait(500) | 同上 |
+| <a id="ch01-00736"></a>[ch01-00736](../../../js/story.js#L1010) | ロッタ / lotta / wow | 『アミ』を、食べた……。 | 同上 |
+| <a id="ch01-00737"></a>[ch01-00737](../../../js/story.js#L1011) | 大紙魚リブラ / libra / sad | …………コレハ。……コレハ、ナアニ？ | 同上 |
+| <a id="ch01-00738"></a>[ch01-00738](../../../js/story.js#L1012) | フィン / fin / smile | 「なかま」だよ。 | 同上 |
+| <a id="ch01-02400"></a>[ch01-02400](../../../js/story.js#L1012) | 演出 | u.mood = 'daze' | libra / after1<br>!(u.m.fed) / u.hp &lt;= 1 |
+| <a id="ch01-00739"></a>[ch01-00739](../../../js/story.js#L1012) | 演出 | HV.wait(700) | 同上 |
 
 <a id="b2"></a>
 

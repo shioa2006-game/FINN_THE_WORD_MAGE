@@ -116,7 +116,7 @@
     return out;
   };
   Y.tell = R => { const g = {}; R.forEach(r => { const k = r.ev + (r.ev === 'regain' ? r.e.id : ''); (g[k] = g[k] || []).push(r); }); const l = Object.values(g).map(a => { const n = [...new Set(a.map(r => r.e.name))], e = { name: kan(n) }; return { t: L.text(a[0].ev, e, a[0].tok), bad: (L.EV[a[0].ev] || {}).bad, n: a.length }; }).sort((a, b) => (a.bad || 0) - (b.bad || 0) || b.n - a.n).slice(0, 3); U.log(l.map(q => q.t)); };
-  Y.record = R => { const S = HV.S; [...new Set(R.map(r => r.ev))].forEach(ev => { const c = L.REC.find(q => q[0] === ev); if (c && !S.rec[ev]) { S.rec[ev] = 1; const n = Object.keys(S.rec).length; HV.gain(2, 1); setTimeout(() => { se('find'); U.toast(`じっけん記録 ${n}<br><b>「${c[1]}」</b>`); }, 700 / HV.speed); } }); };
+  Y.record = R => { const S = HV.S; [...new Set(R.map(r => r.ev))].forEach(ev => { const c = L.REC.find(q => q[0] === ev); if (c && !S.rec[ev]) { S.rec[ev] = 1; const n = Object.keys(S.rec).length; HV.gain(2, 1); HV.later(() => { se('find'); U.toast(`じっけん記録 ${n}<br><b>「${c[1]}」</b>`); }, 700 / HV.speed); } }); };
   Y.remember = sp => { const S = HV.S, k = JSON.stringify([sp.who.sel || 0, sp.fx]); S.hist = S.hist.filter(h => JSON.stringify([h.sel || 0, h.fx]) !== k); S.hist.unshift({ sel: sp.who.sel || 0, fx: sp.fx }); S.hist.length = Math.min(S.hist.length, 14); };
 
   Y.cast = async () => {
@@ -144,19 +144,30 @@
   // 旗の 立てわすれを なくす：みな おだやかになった群れは、たとえ 同じ呪文から 別の戦いが はじまっても、かたづいたことにする
   Y.chief = () => { const l = W.ents.some(e => e.kind === 'yoroi' && e.calmed) ? W.ents.filter(e => e.grp === 'yoroi' && isFoe(e)) : []; l.forEach(e => { e.calmed = 1; }); return l.length; };
   Y.tidy = () => { if (W.fighting) return; Y.chief(); [...new Set(W.ents.filter(e => e.grp && e.calmed).map(e => e.grp))].forEach(g => { if (HV.S.f['g_' + g] || W.ents.some(e => e.grp === g && isFoe(e))) return; clearGroup(g); W.ents.filter(e => e.grp === g && e.kind !== 'shika' && e.kind !== 'libra').forEach(e => { e.gone = 'calm'; e.fade = 1; }); }); };
-  Y.regain = async (e, w) => { const S = HV.S; S.white[e.id] = w; G.flash = .35; await HV.wait(500); const n = Object.keys(S.white).length; HV.gain(10, 1); U.toast(`<b>${U.esc(e.name)}</b>に「${WD[w].kana}」が もどった<br>もどした言葉 ${n}`, 'gold'); await HV.wait(700); };
-  Y.battle = async (grp, first) => { const E = W.ents.filter(e => e.grp === grp && isFoe(e)); if (!E.length) return 'win'; const cfg = Object.assign({ foes: E.map(e => e.kind), carry: E.map(e => ({ s: Object.assign({}, e.s), size: e.size - e.size0, dmg: first && Object.keys(e.s).some(k => ['fire', 'wet', 'hurt', 'ice', 'shock', 'cold'].includes(k) && e.s[k]) ? 4 : 0 })) }, HV.story.fightCfg(grp)); const r = await HV.fight.start(cfg); if (r === 'win') { clearGroup(grp); W.ents.filter(e => e.grp === grp).forEach(e => { e.gone = 'ko'; }); await HV.story.check('settle'); } return r; };
+  Y.regain = async (e, w) => { const S = HV.S, first = !S.white[e.id]; S.white[e.id] = w; G.flash = .35; await HV.wait(500); const n = Object.keys(S.white).length; if (first) HV.gain(10, 1); U.toast(`<b>${U.esc(e.name)}</b>に「${WD[w].kana}」が もどった<br>もどした言葉 ${n}`, 'gold'); await HV.wait(700); };
+  Y.battle = async (grp, first) => { if (HV.F('g_' + grp)) return 'win'; const E = W.ents.filter(e => e.grp === grp && isFoe(e)); if (!E.length) return 'win'; const cfg = Object.assign({ foes: E.map(e => e.kind), carry: E.map(e => ({ s: Object.assign({}, e.s), size: e.size - e.size0, dmg: first && Object.keys(e.s).some(k => ['fire', 'wet', 'hurt', 'ice', 'shock', 'cold'].includes(k) && e.s[k]) ? 4 : 0 })) }, HV.story.fightCfg(grp)); const r = await HV.fight.start(cfg); if (r === 'win') { clearGroup(grp); W.ents.filter(e => e.grp === grp).forEach(e => { e.gone = 'ko'; }); if (!cfg.noReward) HV.save(); await HV.story.check('settle'); } return r; };
 
   // ---- 右の ならび ----
   Y.side = k => {
     if (W.fighting) { HV.fight.side(k); return; }
-    if (k === 'undo') { const z = Y.undo.pop(); if (z) { W.back(z); X.clear(); se('del'); U.log('ひとつ前の すがたに もどした。'); Q.marks = Q.who ? U.targets() : []; U.refresh(); HV.save(); } } else if (k === 'hist') Y.hist();
+    if (k === 'undo') {
+      const z = Y.undo.pop();
+      if (!z) return;
+      // お礼を受け取った箱、和解した相手、片づいた群れを未解決の姿に戻さない。
+      for (const q of z) {
+        const e = q.e;
+        if (e.kind === 'box' && HV.F('box_' + e.id)) q.open = 1;
+        if (e.grp && e.calmed) q.calmed = 1;
+        if (e.grp && HV.F('g_' + e.grp)) q.gone = e.gone;
+      }
+      W.back(z); X.clear(); se('del'); U.log('ひとつ前の すがたに もどした。'); Q.marks = Q.who ? U.targets() : []; U.refresh(); HV.save();
+    } else if (k === 'hist') Y.hist();
   };
   Y.hist = () => { const S = HV.S, H = S.hist.filter(h => h.fx.concat(h.sel || []).every(w => S.words.includes(w))); const o = U.modal(`<h2>まえの呪文<small>えらぶと、そのまま 使える</small></h2><div class="hist">${H.map((h, i) => `<button type="button" data-h="${i}">${h.sel ? h.sel.length ? h.sel.map(chipS).join('') : 'なにもかも' : '☞'}<span>を</span>${h.fx.map(chipS).join('')}<small style="color:#8a6a6a">${h.sel ? HV.lang.phrase(h.sel) + 'を、' : ''}${HV.lang.deed(h.fx)}</small></button>`).join('') || '<p>まだ なにも 唱えていない。</p>'}</div>`, 'wide'); o.querySelectorAll('[data-h]').forEach(b => { b.onclick = e => { e.stopPropagation(); const h = H[+b.dataset.h]; o.close(); se('ok'); if (h.sel) Q.who = { sel: h.sel.slice() }; else if (Q.who && Q.who.sel) Q.who = null; Q.fx = h.fx.slice(); Q.to = null; Q.focus = U.needTo() ? 'to' : 'fx'; if (!Q.who) U.tip('だれに 唱える？ ものを さわって。'); U.refresh(); Y.preview(); }; }); };
   const chipS = t => `<span class="chip" style="--h:${WD[t].hue}">${P.svg(t)}<b>${WD[t].kana}</b></span>`; Y.chipS = chipS;
 
   // ---- 経験と段 ----
-  HV.gain = (n, quiet) => { const S = HV.S, a = HV.gear.lvOf(S.exp); S.exp += n; const b = HV.gear.lvOf(S.exp); if (!quiet) U.toast(`経験 +${n}`); if (b > a) Y.lvup = (Y.lvup || a); U.refresh(); if (b > a && !W.fighting) setTimeout(() => Y.showLv(), 900 / HV.speed); };
+  HV.gain = (n, quiet) => { const S = HV.S, a = HV.gear.lvOf(S.exp); S.exp += n; const b = HV.gear.lvOf(S.exp); if (!quiet) U.toast(`経験 +${n}`); if (b > a) Y.lvup = (Y.lvup || a); U.refresh(); if (b > a && !W.fighting) HV.later(() => Y.showLv(), 900 / HV.speed); };
   Y.showLv = () => { if (!Y.lvup) return; const a = Y.lvup, b = HV.gear.lvOf(HV.S.exp); Y.lvup = 0; if (b <= a) return; const p = HV.gear.base(a), q = HV.gear.base(b); se('level'); if (W.get('fin')) HV.magic.accent('victory',G.body(W.get('fin'))); U.toast(`<b>レベル ${b} に あがった！</b><br>HP ${p.hp}→${q.hp}　声 ${p.voice}→${q.voice}${q.breath > p.breath ? `<br>ひと息で <b>${HV.gear.hero(HV.S).breath}語</b> 唱えられる` : ''}${q.power > p.power ? `　魔法の力 +${q.power - p.power}` : ''}`, 'gold', 4600); };
 
   // ---- 場所をかえる ----

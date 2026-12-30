@@ -103,7 +103,7 @@ def screen(page, cdp):
               '上映中の舞台描画回数', result['stage'], '終了後 GC後 JS MiB', heap(cdp))
 
 
-def measure(browser, url, runs, movies):
+def measure(browser, url, runs, movies, field=False):
     times, errors, sizes = [], [], set()
     for i in range(runs):
         page = browser.new_page(viewport={'width': 1366, 'height': 768})
@@ -141,6 +141,18 @@ def measure(browser, url, runs, movies):
         print('GC後 JS MiB', heap(cdp))
     if movies:
         screen(page, cdp)
+    if field:
+        for name in ['forest', 'town']:
+            print(name, page.evaluate("""async place=>{
+              HV.noSave=1; HV.speed=40; HV.S.step='zz'; HV.S.phase='free';
+              await HV.play.enter(place,{noStory:1,quick:1,noTitle:1});
+              HV.speed=1;
+              if(place==='town')for(const e of HV.world.ents)Object.assign(e.s,{fire:1,up:1});
+              return HV.world.ents.length;
+            }""", name))
+            page.wait_for_timeout(1200)
+            report(name, page.evaluate(STAGE, 5000))
+            print('物の作画面 B', page.evaluate('HV.objects.bytes()'), 'GC後 JS MiB', heap(cdp))
     assert not errors, errors
     page.close()
 
@@ -149,6 +161,7 @@ if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--runs', type=int, default=5)
+    parser.add_argument('--field', action='store_true', help='森と、町の全対象に火・浮遊を付けた合成負荷')
     parser.add_argument('--movies', action='store_true')
     parser.add_argument('--software', action='store_true')
     args = parser.parse_args()
@@ -160,6 +173,6 @@ if __name__ == '__main__':
         try:
             with sync_playwright() as pw, pw.chromium.launch(channel='msedge', args=['--disable-gpu'] if args.software else []) as b:
                 print('Edge', b.version)
-                measure(b, 'http://127.0.0.1:'+str(server.server_port)+'/', args.runs, args.movies)
+                measure(b, 'http://127.0.0.1:'+str(server.server_port)+'/', args.runs, args.movies, args.field)
         finally:
             server.shutdown()

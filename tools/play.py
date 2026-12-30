@@ -33,11 +33,16 @@ with sync_playwright() as p:
     last=''; n=0; stuck={}
     while n<60:
         n+=1; pg.evaluate("()=>BOT.idle()"); st=pg.evaluate("()=>HV.S.step"); at=pg.evaluate("()=>{const s=HV.story.cur();return s.at||HV.world.place}")
+        if 'natural' in OPT:
+            raw=pg.evaluate("()=>HV.store ? HV.store.read().raw : localStorage.getItem(HV.SAVE_KEY)")
+            assert raw and json.loads(raw)['step']==st,(st,raw and json.loads(raw)['step'])
+            with open(f'{CK}/{R}_auto_{st}.json','w',encoding='utf-8') as f: f.write(raw)
         if st=='zz': break
-        if last!=st: open(f'{CK}/{R}{FZ}_{st}.json','w',encoding='utf-8').write(pg.evaluate("()=>{HV.save();return JSON.stringify(HV.S)}"))
+        if 'natural' not in OPT and last!=st: open(f'{CK}/{R}{FZ}_{st}.json','w',encoding='utf-8').write(pg.evaluate("()=>{HV.save();return JSON.stringify(HV.S)}"))
         if out: pg.screenshot(path=f'{out}/p_{st}.jpg',type='jpeg',quality=78)
         if 'reload' in OPT and n>1:
-            pg.evaluate("()=>HV.save()"); pg.reload(); pg.evaluate("sp=>{HV.auto=1;HV.autoPick=0;HV.speed=sp}",float(sp)); pg.add_script_tag(path=os.path.join(H,'bot.js')); pg.evaluate("()=>{document.querySelector('[data-g=cont]').click()}"); time.sleep(.35); pg.evaluate("()=>BOT.idle()"); s2=pg.evaluate("()=>HV.S.step")
+            if 'natural' not in OPT: pg.evaluate("()=>HV.save()")
+            pg.reload(); pg.evaluate("sp=>{HV.auto=1;HV.autoPick=0;HV.speed=sp}",float(sp)); pg.add_script_tag(path=os.path.join(H,'bot.js')); pg.evaluate("()=>{document.querySelector('[data-g=cont]').click()}"); time.sleep(.35); pg.evaluate("()=>BOT.idle()"); s2=pg.evaluate("()=>HV.S.step")
             if s2!=st: print('✗ 再開すると 段が かわった',st,s2); break
         if 'fuzz' in OPT and not stuck.get(st):   # 「もとに もどす」の あとは、でたらめを はさまずに すすめるかを見る
             try: print('   でたらめ',st,pg.evaluate("async ([n,sd,at])=>{if(at)await BOT.go(at);return BOT.fuzz(n,sd)}",[int(OPT['fuzz']),int(OPT.get('seed','1'))*97+n,at]))
@@ -52,5 +57,6 @@ with sync_playwright() as p:
         last=now==st and st or ''
     print('おわり',pg.evaluate("()=>[HV.S.step,HV.world.place,HV.S.casts,HV.S.wins,HV.S.calms,Object.keys(HV.S.rec).length,Object.keys(HV.S.white).join(),JSON.stringify(HV.S.bag)].join(' ')"),'誤り',len(errs))
     if out: pg.screenshot(path=f'{out}/p_end.jpg',type='jpeg',quality=78)
-    open(f'{CK}/{R}{FZ}_end.json','w',encoding='utf-8').write(pg.evaluate("()=>{HV.save();return JSON.stringify(HV.S)}"))
+    if 'natural' not in OPT: pg.evaluate("()=>HV.save()")
+    open(f'{CK}/{R}{FZ}_end.json','w',encoding='utf-8').write(pg.evaluate("()=>JSON.stringify(HV.S)"))
     b.close()

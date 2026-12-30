@@ -401,11 +401,11 @@
 | ID・出典 | 区分／話者 | 原文・指示 | 呼出箇所・条件 |
 |---|---|---|---|
 | <a id="ch01-00899"></a>[ch01-00899](../../../js/story.js#L15) | 案内 | &lt;b&gt;${HV.gear.ITEMS\[a\[0\]\].name}&lt;/b&gt; ×${+a\[1\] &#124;&#124; 1} を もらった | C / item |
-| <a id="ch01-00900"></a>[ch01-00900](../../../js/story.js#L963) | 案内 | 地図から「${HV.scenes\[st.at\].name.split('・').pop()}」へ | ST.goal<br>!(!HV.S.step) / st.at &amp;&amp; W.place &amp;&amp; W.place !== st.at / !(st.go) |
-| <a id="ch01-00901"></a>[ch01-00901](../../../js/story.js#L965) | 案内 | 右上の「地図」を ひらいて、★のついた 場所を おす。 | ST.hints<br>st.at &amp;&amp; W.place !== st.at |
-| <a id="ch01-00902"></a>[ch01-00902](../../../js/story.js#L965) | 案内 | まずは、あたりを よく見てみよう。 | ST.hints<br>!(st.at &amp;&amp; W.place !== st.at) / !(val(st.hints)) |
-| <a id="ch01-00903"></a>[ch01-00903](../../../js/story.js#L978) | 演出 | bgm duel | yoroi.bgm<br>grp = yoroi |
-| <a id="ch01-00904"></a>[ch01-00904](../../../js/story.js#L978) | 演出 | bgm duel | kage.bgm<br>grp = kage |
+| <a id="ch01-00900"></a>[ch01-00900](../../../js/story.js#L967) | 案内 | 地図から「${HV.scenes\[st.at\].name.split('・').pop()}」へ | ST.goal<br>!(!HV.S.step) / st.at &amp;&amp; W.place &amp;&amp; W.place !== st.at / !(st.go) |
+| <a id="ch01-00901"></a>[ch01-00901](../../../js/story.js#L969) | 案内 | 右上の「地図」を ひらいて、★のついた 場所を おす。 | ST.hints<br>st.at &amp;&amp; W.place !== st.at |
+| <a id="ch01-00902"></a>[ch01-00902](../../../js/story.js#L969) | 案内 | まずは、あたりを よく見てみよう。 | ST.hints<br>!(st.at &amp;&amp; W.place !== st.at) / !(val(st.hints)) |
+| <a id="ch01-00903"></a>[ch01-00903](../../../js/story.js#L982) | 演出 | bgm duel | yoroi.bgm<br>grp = yoroi |
+| <a id="ch01-00904"></a>[ch01-00904](../../../js/story.js#L982) | 演出 | bgm duel | kage.bgm<br>grp = kage |
 
 <a id="explore"></a>
 
@@ -441,11 +441,11 @@
 | <a id="ch01-01508"></a>[ch01-01508](../../../js/play.js#L131) | 通知 | ${left\[0\].name}が、こちらに 気づいた！ | Y.cast<br>!(HV.busy()) / !(!sp.who &#124;&#124; !toks.length) / !(!T.length) / !(U.needTo() &amp;&amp; !sp.to) / !(W.fighting) / F.length &#124;&#124; W.ents.some(isFoe) / left.length &amp;&amp; !HV.S.f\['g\_' + g\] / !kind |
 | <a id="ch01-01509"></a>[ch01-01509](../../../js/play.js#L137) | 通知 | {n}は おとなしくなった。 | Y.calm<br>name / !(e.d.calmText) |
 | <a id="ch01-01510"></a>[ch01-01510](../../../js/play.js#L147) | 通知 | &lt;b&gt;${U.esc(e.name)}&lt;/b&gt;に「${WD\[w\].kana}」が もどった&lt;br&gt;もどした言葉 ${n} | Y.regain |
-| <a id="ch01-01511"></a>[ch01-01511](../../../js/play.js#L153) | 通知 | ひとつ前の すがたに もどした。 | Y.side<br>!(W.fighting) / k === 'undo' / z |
-| <a id="ch01-01512"></a>[ch01-01512](../../../js/play.js#L155) | 通知 | &lt;h2&gt;まえの呪文&lt;small&gt;えらぶと、そのまま 使える&lt;/small&gt;&lt;/h2&gt;&lt;div class="hist"&gt;${H.map((h, i) =&gt; \`&lt;button type="button" data-h="${i}"&gt;${h.sel ? h.sel.length ? h.sel.map(chipS).join('') : 'なにもかも' : '☞'}&lt;span&gt;を&lt;/span&gt;${h.fx.map(chipS).join('')}&lt;small style="color:#8a6a6a"&gt;${h.sel ? HV.lang.phrase(h.sel) + 'を、' : ''}${HV.lang.deed(h.fx)}&lt;/small&gt;&lt;/button&gt;\`).join('') &#124;&#124; '&lt;p&gt;まだ なにも 唱えていない。&lt;/p&gt;'}&lt;/div&gt; | Y.hist |
-| <a id="ch01-01513"></a>[ch01-01513](../../../js/play.js#L155) | 通知 | だれに 唱える？ ものを さわって。 | Y.hist<br>!Q.who |
-| <a id="ch01-01514"></a>[ch01-01514](../../../js/play.js#L159) | 通知 | 経験 +${n} | HV.gain<br>!quiet |
-| <a id="ch01-01515"></a>[ch01-01515](../../../js/play.js#L160) | 通知 | &lt;b&gt;レベル ${b} に あがった！&lt;/b&gt;&lt;br&gt;HP ${p.hp}→${q.hp}　声 ${p.voice}→${q.voice}${q.breath &gt; p.breath ? \`&lt;br&gt;ひと息で &lt;b&gt;${HV.gear.hero(HV.S).breath}語&lt;/b&gt; 唱えられる\` : ''}${q.power &gt; p.power ? \`　魔法の力 +${q.power - p.power}\` : ''} | Y.showLv<br>!(!Y.lvup) / !(b &lt;= a) |
+| <a id="ch01-01511"></a>[ch01-01511](../../../js/play.js#L163) | 通知 | ひとつ前の すがたに もどした。 | Y.side<br>!(W.fighting) / k === 'undo' / !(!z) |
+| <a id="ch01-01512"></a>[ch01-01512](../../../js/play.js#L166) | 通知 | &lt;h2&gt;まえの呪文&lt;small&gt;えらぶと、そのまま 使える&lt;/small&gt;&lt;/h2&gt;&lt;div class="hist"&gt;${H.map((h, i) =&gt; \`&lt;button type="button" data-h="${i}"&gt;${h.sel ? h.sel.length ? h.sel.map(chipS).join('') : 'なにもかも' : '☞'}&lt;span&gt;を&lt;/span&gt;${h.fx.map(chipS).join('')}&lt;small style="color:#8a6a6a"&gt;${h.sel ? HV.lang.phrase(h.sel) + 'を、' : ''}${HV.lang.deed(h.fx)}&lt;/small&gt;&lt;/button&gt;\`).join('') &#124;&#124; '&lt;p&gt;まだ なにも 唱えていない。&lt;/p&gt;'}&lt;/div&gt; | Y.hist |
+| <a id="ch01-01513"></a>[ch01-01513](../../../js/play.js#L166) | 通知 | だれに 唱える？ ものを さわって。 | Y.hist<br>!Q.who |
+| <a id="ch01-01514"></a>[ch01-01514](../../../js/play.js#L170) | 通知 | 経験 +${n} | HV.gain<br>!quiet |
+| <a id="ch01-01515"></a>[ch01-01515](../../../js/play.js#L171) | 通知 | &lt;b&gt;レベル ${b} に あがった！&lt;/b&gt;&lt;br&gt;HP ${p.hp}→${q.hp}　声 ${p.voice}→${q.voice}${q.breath &gt; p.breath ? \`&lt;br&gt;ひと息で &lt;b&gt;${HV.gear.hero(HV.S).breath}語&lt;/b&gt; 唱えられる\` : ''}${q.power &gt; p.power ? \`　魔法の力 +${q.power - p.power}\` : ''} | Y.showLv<br>!(!Y.lvup) / !(b &lt;= a) |
 
 <a id="advice"></a>
 
@@ -630,85 +630,85 @@
 | <a id="ch01-02032"></a>[ch01-02032](../../../js/fight.js#L7) | 戦闘 | 丸太 | envDef / log |
 | <a id="ch01-02033"></a>[ch01-02033](../../../js/fight.js#L7) | 戦闘 | 本の山 | envDef / bookpile |
 | <a id="ch01-02034"></a>[ch01-02034](../../../js/fight.js#L7) | 戦闘 | じょうろ | envDef / can |
-| <a id="ch01-02035"></a>[ch01-02035](../../../js/fight.js#L31) | 戦闘 | ${names.join('と ')}が あらわれた！ | round<br>!(cfg.open) |
-| <a id="ch01-02036"></a>[ch01-02036](../../../js/fight.js#L33) | 戦闘 | フィンは 凍りついて 声が出ない！ | round<br>fin.s.sleep &#124;&#124; fin.s.ice / fin.s.ice |
-| <a id="ch01-02037"></a>[ch01-02037](../../../js/fight.js#L33) | 戦闘 | フィンは 眠ってしまっている…… | round<br>fin.s.sleep &#124;&#124; fin.s.ice / !(fin.s.ice) |
-| <a id="ch01-02038"></a>[ch01-02038](../../../js/fight.js#L45) | 助言<br>ニルス / nils | ……${b.told\['h' + k\] ? '' : 'あのこには、'}『${HV.lang.kana(f)}』は、どうかな。 | chat<br>!(!id('nils') &#124;&#124; !id('lotta')) / !(k0) / !(!k) / b.turn &gt;= 5 &amp;&amp; !b.told\['f' + k\] / f |
-| <a id="ch01-02039"></a>[ch01-02039](../../../js/fight.js#L46) | 助言<br>ニルス / nils | ……いまの ぼくらの言葉だと、とどかないかも。……きょうは、追いはらうだけで いいと思う。 | chat<br>!(!id('nils') &#124;&#124; !id('lotta')) / !(k0) / !(!k) / b.turn &gt;= 3 &amp;&amp; d.hint &amp;&amp; !b.told\['h' + k\] / !(can(d)) |
-| <a id="ch01-02040"></a>[ch01-02040](../../../js/fight.js#L47) | 助言<br>ロッタ / lotta | わたしたちに 待ってて ほしいときは、「作戦」で 言ってね！ | chat<br>!(!id('nils') &#124;&#124; !id('lotta')) / !(k0) / !(!k) / !(b.turn &gt;= 3 &amp;&amp; d.hint &amp;&amp; !b.told\['h' + k\]) / b.turn === 2 &amp;&amp; b.stance === 'fight' &amp;&amp; !HV.F('watchTip') |
-| <a id="ch01-02041"></a>[ch01-02041](../../../js/fight.js#L54) | 戦闘 | ひと息で 唱えられるのは ${HV.bt.breath}語まで。 | F.cast / breath<br>!(!turn) / er / er = breath |
-| <a id="ch01-02042"></a>[ch01-02042](../../../js/fight.js#L54) | 戦闘 | 声が 足りない。「息をつく」で ととのえよう。 | F.cast / voice<br>!(!turn) / er / er = voice |
-| <a id="ch01-02043"></a>[ch01-02043](../../../js/fight.js#L54) | 戦闘 | 食べられた字が、まじっている！ | F.cast / eaten<br>!(!turn) / er / er = eaten |
-| <a id="ch01-02044"></a>[ch01-02044](../../../js/fight.js#L55) | 戦闘 | &lt;h2&gt;にげる？&lt;/h2&gt;&lt;p&gt;にげても、なにも失わない。相手は その場所に のこる。&lt;/p&gt;&lt;div class="opts"&gt;&lt;button type="button" class="btn" data-y&gt;にげる&lt;/button&gt;&lt;button type="button" class="btn gold" data-x&gt;つづける&lt;/button&gt;&lt;/div&gt; | F.side<br>!(!turn &#124;&#124; HV.busy()) / !(k === 'del') / !(k === 'hist') / !(k === 'breath') / k === 'flee' |
-| <a id="ch01-02045"></a>[ch01-02045](../../../js/fight.js#L56) | 戦闘 | &lt;h2&gt;どうぐ&lt;small&gt;つかうと、フィンの番が おわる&lt;/small&gt;&lt;/h2&gt;&lt;div class="list"&gt;${Object.keys(I).map(k =&gt; \`&lt;button type="button" class="it ${S.items\[k\] ? '' : 'no'}" data-i="${k}" ${S.items\[k\] ? '' : 'disabled'}&gt;&lt;b&gt;${I\[k\].name} ×${S.items\[k\] &#124;&#124; 0}&lt;/b&gt;${I\[k\].t}&lt;/button&gt;\`).join('')}&lt;/div&gt; | items |
-| <a id="ch01-02046"></a>[ch01-02046](../../../js/fight.js#L57) | 戦闘 | &lt;h2&gt;作戦&lt;small&gt;ロッタとニルスへ&lt;/small&gt;&lt;/h2&gt;&lt;div class="list"&gt;&lt;button type="button" class="it ${b.stance === 'fight' ? 'eqd2' : ''}" data-i="fight"&gt;&lt;b&gt;いっしょに たたかって！${b.stance === 'fight' ? '（いま）' : ''}&lt;/b&gt;ロッタは 火とハンマー、ニルスは 守りと手当てと 不意打ち。&lt;/button&gt;&lt;button type="button" class="it" data-i="watch"&gt;&lt;b&gt;手を出さないで。${b.stance === 'watch' ? '（いま）' : ''}&lt;/b&gt;相手を きずつけず、声の はげましと 守りに まわる。相手の「わけ」を なんとかしたいときに。&lt;/button&gt;&lt;/div&gt; | party |
-| <a id="ch01-02047"></a>[ch01-02047](../../../js/fight.js#L57) | 吹き出し<br>ロッタ / lotta | わかった。きみに まかせる！ | party<br>id('lotta') / b.stance === 'watch' |
-| <a id="ch01-02048"></a>[ch01-02048](../../../js/fight.js#L57) | 吹き出し<br>ロッタ / lotta | よーし、いくよ！ | party<br>id('lotta') / !(b.stance === 'watch') |
-| <a id="ch01-02049"></a>[ch01-02049](../../../js/fight.js#L62) | 戦闘 | たち | play<br>!(!K.length) / N.length &gt; 3 |
-| <a id="ch01-02050"></a>[ch01-02050](../../../js/fight.js#L62) | 戦闘 | と  | play<br>!(!K.length) / !(N.length &gt; 3) |
-| <a id="ch01-02051"></a>[ch01-02051](../../../js/fight.js#L62) | 戦闘 | ${n}は、${why &#124;&#124; '目をまわして'} 逃げていった。 | play<br>!(!K.length) / !(own) |
-| <a id="ch01-02052"></a>[ch01-02052](../../../js/fight.js#L63) | 戦闘 | うまく にげきった！ | play<br>act.k === 'flee' |
-| <a id="ch01-02053"></a>[ch01-02053](../../../js/fight.js#L64) | 戦闘 | 声 +${q.n} | play<br>!(act.k === 'flee') / act.k === 'breath' |
-| <a id="ch01-02054"></a>[ch01-02054](../../../js/fight.js#L64) | 戦闘 | フィンは 大きく 息をすった。声が もどってくる。 | 同上 |
-| <a id="ch01-02055"></a>[ch01-02055](../../../js/fight.js#L64) | 戦闘 | （身がまえて、痛みも すこし へる） | play<br>!(act.k === 'flee') / act.k === 'breath' / q.brace |
-| <a id="ch01-02056"></a>[ch01-02056](../../../js/fight.js#L64) | 戦闘 | （つづけてなので、身がまえる ひまがない） | play<br>!(act.k === 'flee') / act.k === 'breath' / !(q.brace) |
-| <a id="ch01-02057"></a>[ch01-02057](../../../js/fight.js#L67) | 吹き出し<br>フィン / fin | HV.lang.kana((act.sp.who.sel &#124;&#124; \[\]).concat(act.sp.fx)) + '！' | play<br>!(act.k === 'flee') / !(act.k === 'breath') / !(act.k === 'item') / act.k === 'cast' |
-| <a id="ch01-02058"></a>[ch01-02058](../../../js/fight.js#L68) | 戦闘 | おなじ呪文が つづいて、相手は 慣れてきたようだ。（痛みが 弱い） | play<br>!(act.k === 'flee') / !(act.k === 'breath') / !(act.k === 'item') / act.k === 'cast' / b.stale &amp;&amp; !it.told &amp;&amp; st.hits.some(h =&gt; h.dmg &amp;&amp; (id(h.id) &#124;&#124; {}).side === 'e') |
-| <a id="ch01-02059"></a>[ch01-02059](../../../js/fight.js#L75) | 戦闘 | 火の 熱さに 目をまわして | play<br>!(act.k === 'flee') / !(r = await done()) / !(r = await done()) / tm.hits.length / w.length / w.every(h =&gt; h.ev === 'burning') |
-| <a id="ch01-02060"></a>[ch01-02060](../../../js/fight.js#L75) | 戦闘 | どすんと 落ちて、目をまわして | play<br>!(act.k === 'flee') / !(r = await done()) / !(r = await done()) / tm.hits.length / w.length / !(w.every(h =&gt; h.ev === 'burning')) / w.every(h =&gt; h.ev === 'land') |
-| <a id="ch01-02061"></a>[ch01-02061](../../../js/fight.js#L75) | 戦闘 | 「${WD\[w\].kana}」の字が もどってきた。 | play<br>!(act.k === 'flee') / !(r = await done()) / !(r = await done()) |
-| <a id="ch01-02062"></a>[ch01-02062](../../../js/fight.js#L77) | 戦闘 | みんなで 焼きたてパンを ほおばった！ | item<br>k === 'pan' |
-| <a id="ch01-02063"></a>[ch01-02063](../../../js/fight.js#L77) | 戦闘 | 声 +${n} | item<br>!(k === 'pan') / k === 'drop' |
-| <a id="ch01-02064"></a>[ch01-02064](../../../js/fight.js#L77) | 戦闘 | のどが すうっとした。声が もどった！ | 同上 |
-| <a id="ch01-02065"></a>[ch01-02065](../../../js/fight.js#L77) | 戦闘 | ぱっと 粉が ひろがった！ 相手は 目が くらんでいる。 | item<br>!(k === 'pan') / !(k === 'drop') |
-| <a id="ch01-02066"></a>[ch01-02066](../../../js/fight.js#L111) | 戦闘 | おだやかに なった | hit<br>!(!e) / e.gone / h.calm &#124;&#124; e.gone === 'calm' |
-| <a id="ch01-02411"></a>[ch01-02411](../../../js/fight.js#L112) | 戦闘 | フィンは、ふみとどまった！ | hit<br>!(!e) / h.grit |
-| <a id="ch01-02067"></a>[ch01-02067](../../../js/fight.js#L113) | 戦闘 | ${e.name}は、もう 立てない……！ | hit<br>!(!e) / h.down &#124;&#124; e.down / !e.\_dn |
-| <a id="ch01-02068"></a>[ch01-02068](../../../js/fight.js#L119) | 戦闘 | たち | show / name<br>a.length &gt; 1 &amp;&amp; !a\[0\].h.note &amp;&amp; L.EV\[a\[0\].h.ev\] / a.length &gt; 3 |
-| <a id="ch01-02069"></a>[ch01-02069](../../../js/fight.js#L119) | 戦闘 | と  | show / name<br>a.length &gt; 1 &amp;&amp; !a\[0\].h.note &amp;&amp; L.EV\[a\[0\].h.ev\] / !(a.length &gt; 3) |
-| <a id="ch01-02070"></a>[ch01-02070](../../../js/fight.js#L120) | 行動 | 「まずは、よーく 見よう！」ロッタは 身がまえた。 | LN / look |
-| <a id="ch01-02071"></a>[ch01-02071](../../../js/fight.js#L120) | 行動 | 「イグ！」ロッタの炎が とぶ！ | LN / fire |
-| <a id="ch01-02072"></a>[ch01-02072](../../../js/fight.js#L120) | 行動 | 「燃えろーっ、イグ！」 | 同上 |
-| <a id="ch01-02073"></a>[ch01-02073](../../../js/fight.js#L120) | 行動 | 「ハンマーの 時間だよ！」 | LN / smash |
-| <a id="ch01-02074"></a>[ch01-02074](../../../js/fight.js#L120) | 行動 | 「どっせーい！」 | 同上 |
-| <a id="ch01-02075"></a>[ch01-02075](../../../js/fight.js#L120) | 行動 | 「声、出てるよ！ がんばれ！」 | LN / cheer |
-| <a id="ch01-02076"></a>[ch01-02076](../../../js/fight.js#L120) | 行動 | ニルスが、そっと 前に出た。 | LN / guard |
-| <a id="ch01-02077"></a>[ch01-02077](../../../js/fight.js#L120) | 行動 | 「……じっとして。すぐ すむから」 | LN / heal |
-| <a id="ch01-02078"></a>[ch01-02078](../../../js/fight.js#L120) | 行動 | いつのまにか、ニルスが 後ろにいた。 | LN / sneak |
-| <a id="ch01-02079"></a>[ch01-02079](../../../js/fight.js#L120) | 行動 | {n}の たいあたり！ | LN / bump |
-| <a id="ch01-02080"></a>[ch01-02080](../../../js/fight.js#L122) | 戦闘 | 声 +${st.voice} | showAct<br>!(st.act === 'skip') / st.voice !== undefined / st.voice |
-| <a id="ch01-02081"></a>[ch01-02081](../../../js/fight.js#L123) | 戦闘 | 「……これ、落ちてた」ニルスが ${c}コイン ひろってきた。 | showAct<br>!(st.act === 'skip') / st.steal |
-| <a id="ch01-02412"></a>[ch01-02412](../../../js/fight.js#L141) | 戦闘 | アクセルの 水の一撃！ | showFoe<br>!(st.k === 'skip' &#124;&#124; (st.note &amp;&amp; !st.hits.length)) / st.k === 'hit' &amp;&amp; t / water |
-| <a id="ch01-02082"></a>[ch01-02082](../../../js/fight.js#L148) | 戦闘 | ${u.name}が 炎を 吹いた！ | showFoe<br>!(st.k === 'skip' &#124;&#124; (st.note &amp;&amp; !st.hits.length)) / !(st.k === 'hit' &amp;&amp; t) / st.k === 'breath' / w === 'ig' |
-| <a id="ch01-02083"></a>[ch01-02083](../../../js/fight.js#L148) | 戦闘 | ${u.name}の 落雷！ | showFoe<br>!(st.k === 'skip' &#124;&#124; (st.note &amp;&amp; !st.hits.length)) / !(st.k === 'hit' &amp;&amp; t) / st.k === 'breath' / !(w === 'ig') / w === 'tor' |
-| <a id="ch01-02084"></a>[ch01-02084](../../../js/fight.js#L148) | 戦闘 | ${u.name}が 無数の紙を 吹きつけた！ | showFoe<br>!(st.k === 'skip' &#124;&#124; (st.note &amp;&amp; !st.hits.length)) / !(st.k === 'hit' &amp;&amp; t) / st.k === 'breath' / !(w === 'ig') / !(w === 'tor') |
-| <a id="ch01-02085"></a>[ch01-02085](../../../js/fight.js#L150) | 吹き出し<br>e | ……ふわあ | showFoe<br>!(st.k === 'skip' &#124;&#124; (st.note &amp;&amp; !st.hits.length)) / !(st.k === 'hit' &amp;&amp; t) / !(st.k === 'breath') / !(st.k === 'eat') / h.ev === 'drowsy' |
-| <a id="ch01-02086"></a>[ch01-02086](../../../js/fight.js#L155) | 戦闘 | &lt;b&gt;${calm === (F.last &#124;&#124; \[\]).length ? 'だれも きずつけずに おさめた！' : 'きりぬけた！'}&lt;/b&gt;${calm &amp;&amp; calm &lt; F.last.length ? \`&lt;br&gt;おだやかに ${calm}・目をまわした ${F.last.length - calm}\` : ''}&lt;br&gt;経験 +${xp}${co ? \`　${co} コイン\` : ''} | reward |
-| <a id="ch01-02087"></a>[ch01-02087](../../../js/fight.js#L155) | 戦闘 | 相手の「わけ」を なんとかできれば、たたかわずに おさまることも ある。（経験も 多い） | reward<br>!calm &amp;&amp; HV.S.f.koTip !== 2 &amp;&amp; (F.last &#124;&#124; \[\]).some(q =&gt; HV.beasts\[q.k\].calm &amp;&amp; can(HV.beasts\[q.k\])) |
-| <a id="ch01-02088"></a>[ch01-02088](../../../js/fight.js#L160) | 戦闘 | &lt;h2&gt;……まけてしまった。&lt;/h2&gt;<br>        &lt;p&gt;フィンは ひざをついた。まだ、できることは あるはずだ。&lt;/p&gt;<br>        &lt;p class="nt" style="background:#fff;border:2px dashed #cdb48c;border-radius:12px;padding:9px 14px"&gt;&lt;b&gt;ふりかえり&lt;/b&gt;　${h}&lt;/p&gt;<br>        &lt;div class="opts"&gt;<br>          &lt;button type="button" class="btn gold" data-r="0"&gt;はじめから もう一度&lt;/button&gt;<br>          &lt;button type="button" class="btn" data-r="1"&gt;装備を かえて もう一度&lt;/button&gt;<br>          &lt;button type="button" class="btn" data-r="3"&gt;手を かりて もう一度&lt;br&gt;&lt;small&gt;この一戦だけ、相手の攻撃の 痛みが4割に&lt;/small&gt;&lt;/button&gt;<br>          ${cfg.noFlee ? '' : '&lt;button type="button" class="btn" data-r="2"&gt;いったん 引きかえす&lt;/button&gt;'}<br>        &lt;/div&gt; | lost |
-| <a id="ch01-02413"></a>[ch01-02413](../../../js/fight.js#L186) | 戦闘 | 力を ためているあいだは、動きを とめても 力は たまる。とめるなら、大技を だす番に。「息をつく」で 身がまえる手も あるよ。 | why<br>!(cfg.lose) / l.some(u =&gt; u.d.keen &amp;&amp; (u.intent?.big &#124;&#124; u.intent?.k === 'charge')) |
-| <a id="ch01-02089"></a>[ch01-02089](../../../js/fight.js#L187) | 戦闘 | 声を つかいきっていた。「息をつく」と、声がもどり、痛みも すこし へる。（つづけると、身がまえる ひまはない） | why<br>!(cfg.lose) / !(l.some(u =&gt; u.d.keen &amp;&amp; (u.intent?.big &#124;&#124; u.intent?.k === 'charge'))) / b.voice &lt; 3 |
-| <a id="ch01-02090"></a>[ch01-02090](../../../js/fight.js#L188) | 戦闘 | 数に おされた。「言葉で えらぶ」で、まとめて ねらえないだろうか。 | why<br>!(cfg.lose) / !(l.some(u =&gt; u.d.keen &amp;&amp; (u.intent?.big &#124;&#124; u.intent?.k === 'charge'))) / !(b.voice &lt; 3) / l.length &gt; 2 |
-| <a id="ch01-02091"></a>[ch01-02091](../../../js/fight.js#L189) | 戦闘 | 相手が「ためている」ときは、大きな攻撃の まえぶれ。眠らせる、凍らせる、うかべる……動けなくする手がある。おなじ手には なれてしまうから、ちがう手を まぜてみよう。 | why<br>!(cfg.lose) / !(l.some(u =&gt; u.d.keen &amp;&amp; (u.intent?.big &#124;&#124; u.intent?.k === 'charge'))) / !(b.voice &lt; 3) / !(l.length &gt; 2) / l.some(u =&gt; u.intent &amp;&amp; u.intent.k === 'charge') |
-| <a id="ch01-02092"></a>[ch01-02092](../../../js/fight.js#L190) | 戦闘 | まわりのものも、魔法の相手になる。 | why<br>!(cfg.lose) / !(l.some(u =&gt; u.d.keen &amp;&amp; (u.intent?.big &#124;&#124; u.intent?.k === 'charge'))) / !(b.voice &lt; 3) / !(l.length &gt; 2) / !(l.some(u =&gt; u.intent &amp;&amp; u.intent.k === 'charge')) / !(d) |
-| <a id="ch01-02414"></a>[ch01-02414](../../../js/fight.js#L195) | 戦闘 | 雷が ぬけている | INT<br>it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w |
-| <a id="ch01-02093"></a>[ch01-02093](../../../js/fight.js#L196) | 戦闘 | ねむっている | INT / sleep<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / w &amp;&amp; w !== 'idle' / w = sleep |
-| <a id="ch01-02094"></a>[ch01-02094](../../../js/fight.js#L196) | 戦闘 | 凍っている | INT / ice<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / w &amp;&amp; w !== 'idle' / w = ice |
-| <a id="ch01-02095"></a>[ch01-02095](../../../js/fight.js#L196) | 戦闘 | くらくら | INT / stun<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / w &amp;&amp; w !== 'idle' / w = stun |
-| <a id="ch01-02096"></a>[ch01-02096](../../../js/fight.js#L196) | 戦闘 | うごけない | INT / bind<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / w &amp;&amp; w !== 'idle' / w = bind |
-| <a id="ch01-02097"></a>[ch01-02097](../../../js/fight.js#L196) | 戦闘 | 空中で じたばた | INT / air<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / w &amp;&amp; w !== 'idle' / w = air |
-| <a id="ch01-02098"></a>[ch01-02098](../../../js/fight.js#L196) | 戦闘 | 火が でない | INT / fizzle<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / w &amp;&amp; w !== 'idle' / w = fizzle |
-| <a id="ch01-02099"></a>[ch01-02099](../../../js/fight.js#L196) | 戦闘 | とどかない | INT / high<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / w &amp;&amp; w !== 'idle' / w = high |
-| <a id="ch01-02100"></a>[ch01-02100](../../../js/fight.js#L196) | 戦闘 | 見うしなった | INT / lostsight<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / w &amp;&amp; w !== 'idle' / w = lostsight |
-| <a id="ch01-02101"></a>[ch01-02101](../../../js/fight.js#L196) | 戦闘 | 目がくらんでいる | INT / blind<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / w &amp;&amp; w !== 'idle' / w = blind |
-| <a id="ch01-02102"></a>[ch01-02102](../../../js/fight.js#L196) | 戦闘 | ${it.big ? '強い ' : ''}こうげき ${n} → ${g ? g.name : ''} | INT / hit<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / !(w &amp;&amp; w !== 'idle') / !(!it) / it.k = hit |
-| <a id="ch01-02103"></a>[ch01-02103](../../../js/fight.js#L196) | 戦闘 | ぜんいんに ${n} | INT / breath<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / !(w &amp;&amp; w !== 'idle') / !(!it) / it.k = breath |
-| <a id="ch01-02104"></a>[ch01-02104](../../../js/fight.js#L196) | 戦闘 | 力を ためている | INT / charge<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / !(w &amp;&amp; w !== 'idle') / !(!it) / it.k = charge |
-| <a id="ch01-02105"></a>[ch01-02105](../../../js/fight.js#L196) | 戦闘 | 言葉を 食べる | INT / eat<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / !(w &amp;&amp; w !== 'idle') / !(!it) / it.k = eat |
-| <a id="ch01-02106"></a>[ch01-02106](../../../js/fight.js#L196) | 戦闘 | 眠りの 胞子 | INT / spore<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / !(w &amp;&amp; w !== 'idle') / !(!it) / it.k = spore |
-| <a id="ch01-02107"></a>[ch01-02107](../../../js/fight.js#L196) | 戦闘 | ようすを 見ている | INT / idle<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / !(w &amp;&amp; w !== 'idle') / !(!it) / it.k = idle |
-| <a id="ch01-02108"></a>[ch01-02108](../../../js/fight.js#L212) | 戦闘 | まもられている | F.over<br>!(!b) / !(foe) / e.t.guard |
-| <a id="ch01-02109"></a>[ch01-02109](../../../js/fight.js#L212) | 戦闘 | ねらわれている | F.over<br>!(!b) / !(foe) / !(e.t.guard) / threat |
+| <a id="ch01-02035"></a>[ch01-02035](../../../js/fight.js#L36) | 戦闘 | ${names.join('と ')}が あらわれた！ | round<br>!(cfg.open) |
+| <a id="ch01-02036"></a>[ch01-02036](../../../js/fight.js#L38) | 戦闘 | フィンは 凍りついて 声が出ない！ | round<br>fin.s.sleep &#124;&#124; fin.s.ice / fin.s.ice |
+| <a id="ch01-02037"></a>[ch01-02037](../../../js/fight.js#L38) | 戦闘 | フィンは 眠ってしまっている…… | round<br>fin.s.sleep &#124;&#124; fin.s.ice / !(fin.s.ice) |
+| <a id="ch01-02038"></a>[ch01-02038](../../../js/fight.js#L50) | 助言<br>ニルス / nils | ……${b.told\['h' + k\] ? '' : 'あのこには、'}『${HV.lang.kana(f)}』は、どうかな。 | chat<br>!(!id('nils') &#124;&#124; !id('lotta')) / !(k0) / !(!k) / b.turn &gt;= 5 &amp;&amp; !b.told\['f' + k\] / f |
+| <a id="ch01-02039"></a>[ch01-02039](../../../js/fight.js#L51) | 助言<br>ニルス / nils | ……いまの ぼくらの言葉だと、とどかないかも。……きょうは、追いはらうだけで いいと思う。 | chat<br>!(!id('nils') &#124;&#124; !id('lotta')) / !(k0) / !(!k) / b.turn &gt;= 3 &amp;&amp; d.hint &amp;&amp; !b.told\['h' + k\] / !(can(d)) |
+| <a id="ch01-02040"></a>[ch01-02040](../../../js/fight.js#L52) | 助言<br>ロッタ / lotta | わたしたちに 待ってて ほしいときは、「作戦」で 言ってね！ | chat<br>!(!id('nils') &#124;&#124; !id('lotta')) / !(k0) / !(!k) / !(b.turn &gt;= 3 &amp;&amp; d.hint &amp;&amp; !b.told\['h' + k\]) / b.turn === 2 &amp;&amp; b.stance === 'fight' &amp;&amp; !HV.F('watchTip') |
+| <a id="ch01-02041"></a>[ch01-02041](../../../js/fight.js#L59) | 戦闘 | ひと息で 唱えられるのは ${HV.bt.breath}語まで。 | F.cast / breath<br>!(!turn) / er / er = breath |
+| <a id="ch01-02042"></a>[ch01-02042](../../../js/fight.js#L59) | 戦闘 | 声が 足りない。「息をつく」で ととのえよう。 | F.cast / voice<br>!(!turn) / er / er = voice |
+| <a id="ch01-02043"></a>[ch01-02043](../../../js/fight.js#L59) | 戦闘 | 食べられた字が、まじっている！ | F.cast / eaten<br>!(!turn) / er / er = eaten |
+| <a id="ch01-02044"></a>[ch01-02044](../../../js/fight.js#L60) | 戦闘 | &lt;h2&gt;にげる？&lt;/h2&gt;&lt;p&gt;にげても、なにも失わない。相手は その場所に のこる。&lt;/p&gt;&lt;div class="opts"&gt;&lt;button type="button" class="btn" data-y&gt;にげる&lt;/button&gt;&lt;button type="button" class="btn gold" data-x&gt;つづける&lt;/button&gt;&lt;/div&gt; | F.side<br>!(!turn &#124;&#124; HV.busy()) / !(k === 'del') / !(k === 'hist') / !(k === 'breath') / k === 'flee' |
+| <a id="ch01-02045"></a>[ch01-02045](../../../js/fight.js#L61) | 戦闘 | &lt;h2&gt;どうぐ&lt;small&gt;つかうと、フィンの番が おわる&lt;/small&gt;&lt;/h2&gt;&lt;div class="list"&gt;${Object.keys(I).map(k =&gt; \`&lt;button type="button" class="it ${S.items\[k\] ? '' : 'no'}" data-i="${k}" ${S.items\[k\] ? '' : 'disabled'}&gt;&lt;b&gt;${I\[k\].name} ×${S.items\[k\] &#124;&#124; 0}&lt;/b&gt;${I\[k\].t}&lt;/button&gt;\`).join('')}&lt;/div&gt; | items |
+| <a id="ch01-02046"></a>[ch01-02046](../../../js/fight.js#L62) | 戦闘 | &lt;h2&gt;作戦&lt;small&gt;ロッタとニルスへ&lt;/small&gt;&lt;/h2&gt;&lt;div class="list"&gt;&lt;button type="button" class="it ${b.stance === 'fight' ? 'eqd2' : ''}" data-i="fight"&gt;&lt;b&gt;いっしょに たたかって！${b.stance === 'fight' ? '（いま）' : ''}&lt;/b&gt;ロッタは 火とハンマー、ニルスは 守りと手当てと 不意打ち。&lt;/button&gt;&lt;button type="button" class="it" data-i="watch"&gt;&lt;b&gt;手を出さないで。${b.stance === 'watch' ? '（いま）' : ''}&lt;/b&gt;相手を きずつけず、声の はげましと 守りに まわる。相手の「わけ」を なんとかしたいときに。&lt;/button&gt;&lt;/div&gt; | party |
+| <a id="ch01-02047"></a>[ch01-02047](../../../js/fight.js#L62) | 吹き出し<br>ロッタ / lotta | わかった。きみに まかせる！ | party<br>id('lotta') / b.stance === 'watch' |
+| <a id="ch01-02048"></a>[ch01-02048](../../../js/fight.js#L62) | 吹き出し<br>ロッタ / lotta | よーし、いくよ！ | party<br>id('lotta') / !(b.stance === 'watch') |
+| <a id="ch01-02049"></a>[ch01-02049](../../../js/fight.js#L67) | 戦闘 | たち | play<br>!(!K.length) / N.length &gt; 3 |
+| <a id="ch01-02050"></a>[ch01-02050](../../../js/fight.js#L67) | 戦闘 | と  | play<br>!(!K.length) / !(N.length &gt; 3) |
+| <a id="ch01-02051"></a>[ch01-02051](../../../js/fight.js#L67) | 戦闘 | ${n}は、${why &#124;&#124; '目をまわして'} 逃げていった。 | play<br>!(!K.length) / !(own) |
+| <a id="ch01-02052"></a>[ch01-02052](../../../js/fight.js#L68) | 戦闘 | うまく にげきった！ | play<br>act.k === 'flee' |
+| <a id="ch01-02053"></a>[ch01-02053](../../../js/fight.js#L69) | 戦闘 | 声 +${q.n} | play<br>!(act.k === 'flee') / act.k === 'breath' |
+| <a id="ch01-02054"></a>[ch01-02054](../../../js/fight.js#L69) | 戦闘 | フィンは 大きく 息をすった。声が もどってくる。 | 同上 |
+| <a id="ch01-02055"></a>[ch01-02055](../../../js/fight.js#L69) | 戦闘 | （身がまえて、痛みも すこし へる） | play<br>!(act.k === 'flee') / act.k === 'breath' / q.brace |
+| <a id="ch01-02056"></a>[ch01-02056](../../../js/fight.js#L69) | 戦闘 | （つづけてなので、身がまえる ひまがない） | play<br>!(act.k === 'flee') / act.k === 'breath' / !(q.brace) |
+| <a id="ch01-02057"></a>[ch01-02057](../../../js/fight.js#L72) | 吹き出し<br>フィン / fin | HV.lang.kana((act.sp.who.sel &#124;&#124; \[\]).concat(act.sp.fx)) + '！' | play<br>!(act.k === 'flee') / !(act.k === 'breath') / !(act.k === 'item') / act.k === 'cast' |
+| <a id="ch01-02058"></a>[ch01-02058](../../../js/fight.js#L73) | 戦闘 | おなじ呪文が つづいて、相手は 慣れてきたようだ。（痛みが 弱い） | play<br>!(act.k === 'flee') / !(act.k === 'breath') / !(act.k === 'item') / act.k === 'cast' / b.stale &amp;&amp; !it.told &amp;&amp; st.hits.some(h =&gt; h.dmg &amp;&amp; (id(h.id) &#124;&#124; {}).side === 'e') |
+| <a id="ch01-02059"></a>[ch01-02059](../../../js/fight.js#L80) | 戦闘 | 火の 熱さに 目をまわして | play<br>!(act.k === 'flee') / !(r = await done()) / !(r = await done()) / tm.hits.length / w.length / w.every(h =&gt; h.ev === 'burning') |
+| <a id="ch01-02060"></a>[ch01-02060](../../../js/fight.js#L80) | 戦闘 | どすんと 落ちて、目をまわして | play<br>!(act.k === 'flee') / !(r = await done()) / !(r = await done()) / tm.hits.length / w.length / !(w.every(h =&gt; h.ev === 'burning')) / w.every(h =&gt; h.ev === 'land') |
+| <a id="ch01-02061"></a>[ch01-02061](../../../js/fight.js#L80) | 戦闘 | 「${WD\[w\].kana}」の字が もどってきた。 | play<br>!(act.k === 'flee') / !(r = await done()) / !(r = await done()) |
+| <a id="ch01-02062"></a>[ch01-02062](../../../js/fight.js#L82) | 戦闘 | みんなで 焼きたてパンを ほおばった！ | item<br>k === 'pan' |
+| <a id="ch01-02063"></a>[ch01-02063](../../../js/fight.js#L82) | 戦闘 | 声 +${n} | item<br>!(k === 'pan') / k === 'drop' |
+| <a id="ch01-02064"></a>[ch01-02064](../../../js/fight.js#L82) | 戦闘 | のどが すうっとした。声が もどった！ | 同上 |
+| <a id="ch01-02065"></a>[ch01-02065](../../../js/fight.js#L82) | 戦闘 | ぱっと 粉が ひろがった！ 相手は 目が くらんでいる。 | item<br>!(k === 'pan') / !(k === 'drop') |
+| <a id="ch01-02066"></a>[ch01-02066](../../../js/fight.js#L116) | 戦闘 | おだやかに なった | hit<br>!(!e) / e.gone / h.calm &#124;&#124; e.gone === 'calm' |
+| <a id="ch01-02411"></a>[ch01-02411](../../../js/fight.js#L117) | 戦闘 | フィンは、ふみとどまった！ | hit<br>!(!e) / h.grit |
+| <a id="ch01-02067"></a>[ch01-02067](../../../js/fight.js#L118) | 戦闘 | ${e.name}は、もう 立てない……！ | hit<br>!(!e) / h.down &#124;&#124; e.down / !e.\_dn |
+| <a id="ch01-02068"></a>[ch01-02068](../../../js/fight.js#L124) | 戦闘 | たち | show / name<br>a.length &gt; 1 &amp;&amp; !a\[0\].h.note &amp;&amp; L.EV\[a\[0\].h.ev\] / a.length &gt; 3 |
+| <a id="ch01-02069"></a>[ch01-02069](../../../js/fight.js#L124) | 戦闘 | と  | show / name<br>a.length &gt; 1 &amp;&amp; !a\[0\].h.note &amp;&amp; L.EV\[a\[0\].h.ev\] / !(a.length &gt; 3) |
+| <a id="ch01-02070"></a>[ch01-02070](../../../js/fight.js#L125) | 行動 | 「まずは、よーく 見よう！」ロッタは 身がまえた。 | LN / look |
+| <a id="ch01-02071"></a>[ch01-02071](../../../js/fight.js#L125) | 行動 | 「イグ！」ロッタの炎が とぶ！ | LN / fire |
+| <a id="ch01-02072"></a>[ch01-02072](../../../js/fight.js#L125) | 行動 | 「燃えろーっ、イグ！」 | 同上 |
+| <a id="ch01-02073"></a>[ch01-02073](../../../js/fight.js#L125) | 行動 | 「ハンマーの 時間だよ！」 | LN / smash |
+| <a id="ch01-02074"></a>[ch01-02074](../../../js/fight.js#L125) | 行動 | 「どっせーい！」 | 同上 |
+| <a id="ch01-02075"></a>[ch01-02075](../../../js/fight.js#L125) | 行動 | 「声、出てるよ！ がんばれ！」 | LN / cheer |
+| <a id="ch01-02076"></a>[ch01-02076](../../../js/fight.js#L125) | 行動 | ニルスが、そっと 前に出た。 | LN / guard |
+| <a id="ch01-02077"></a>[ch01-02077](../../../js/fight.js#L125) | 行動 | 「……じっとして。すぐ すむから」 | LN / heal |
+| <a id="ch01-02078"></a>[ch01-02078](../../../js/fight.js#L125) | 行動 | いつのまにか、ニルスが 後ろにいた。 | LN / sneak |
+| <a id="ch01-02079"></a>[ch01-02079](../../../js/fight.js#L125) | 行動 | {n}の たいあたり！ | LN / bump |
+| <a id="ch01-02080"></a>[ch01-02080](../../../js/fight.js#L127) | 戦闘 | 声 +${st.voice} | showAct<br>!(st.act === 'skip') / st.voice !== undefined / st.voice |
+| <a id="ch01-02081"></a>[ch01-02081](../../../js/fight.js#L128) | 戦闘 | 「……これ、落ちてた」ニルスが ${c}コイン ひろってきた。 | showAct<br>!(st.act === 'skip') / st.steal |
+| <a id="ch01-02412"></a>[ch01-02412](../../../js/fight.js#L146) | 戦闘 | アクセルの 水の一撃！ | showFoe<br>!(st.k === 'skip' &#124;&#124; (st.note &amp;&amp; !st.hits.length)) / st.k === 'hit' &amp;&amp; t / water |
+| <a id="ch01-02082"></a>[ch01-02082](../../../js/fight.js#L153) | 戦闘 | ${u.name}が 炎を 吹いた！ | showFoe<br>!(st.k === 'skip' &#124;&#124; (st.note &amp;&amp; !st.hits.length)) / !(st.k === 'hit' &amp;&amp; t) / st.k === 'breath' / w === 'ig' |
+| <a id="ch01-02083"></a>[ch01-02083](../../../js/fight.js#L153) | 戦闘 | ${u.name}の 落雷！ | showFoe<br>!(st.k === 'skip' &#124;&#124; (st.note &amp;&amp; !st.hits.length)) / !(st.k === 'hit' &amp;&amp; t) / st.k === 'breath' / !(w === 'ig') / w === 'tor' |
+| <a id="ch01-02084"></a>[ch01-02084](../../../js/fight.js#L153) | 戦闘 | ${u.name}が 無数の紙を 吹きつけた！ | showFoe<br>!(st.k === 'skip' &#124;&#124; (st.note &amp;&amp; !st.hits.length)) / !(st.k === 'hit' &amp;&amp; t) / st.k === 'breath' / !(w === 'ig') / !(w === 'tor') |
+| <a id="ch01-02085"></a>[ch01-02085](../../../js/fight.js#L155) | 吹き出し<br>e | ……ふわあ | showFoe<br>!(st.k === 'skip' &#124;&#124; (st.note &amp;&amp; !st.hits.length)) / !(st.k === 'hit' &amp;&amp; t) / !(st.k === 'breath') / !(st.k === 'eat') / h.ev === 'drowsy' |
+| <a id="ch01-02086"></a>[ch01-02086](../../../js/fight.js#L160) | 戦闘 | &lt;b&gt;${calm === (F.last &#124;&#124; \[\]).length ? 'だれも きずつけずに おさめた！' : 'きりぬけた！'}&lt;/b&gt;${calm &amp;&amp; calm &lt; F.last.length ? \`&lt;br&gt;おだやかに ${calm}・目をまわした ${F.last.length - calm}\` : ''}&lt;br&gt;経験 +${xp}${co ? \`　${co} コイン\` : ''} | reward |
+| <a id="ch01-02087"></a>[ch01-02087](../../../js/fight.js#L160) | 戦闘 | 相手の「わけ」を なんとかできれば、たたかわずに おさまることも ある。（経験も 多い） | reward<br>!calm &amp;&amp; HV.S.f.koTip !== 2 &amp;&amp; (F.last &#124;&#124; \[\]).some(q =&gt; HV.beasts\[q.k\].calm &amp;&amp; can(HV.beasts\[q.k\])) |
+| <a id="ch01-02088"></a>[ch01-02088](../../../js/fight.js#L166) | 戦闘 | &lt;h2&gt;……まけてしまった。&lt;/h2&gt;<br>        &lt;p&gt;フィンは ひざをついた。まだ、できることは あるはずだ。&lt;/p&gt;<br>        &lt;p class="nt" style="background:#fff;border:2px dashed #cdb48c;border-radius:12px;padding:9px 14px"&gt;&lt;b&gt;ふりかえり&lt;/b&gt;　${h}&lt;/p&gt;<br>        &lt;div class="opts"&gt;<br>          &lt;button type="button" class="btn gold" data-r="0"&gt;はじめから もう一度&lt;/button&gt;<br>          &lt;button type="button" class="btn" data-r="1"&gt;装備を かえて もう一度&lt;/button&gt;<br>          &lt;button type="button" class="btn" data-r="3"&gt;手を かりて もう一度&lt;br&gt;&lt;small&gt;この一戦だけ、相手の攻撃の 痛みが4割に&lt;/small&gt;&lt;/button&gt;<br>          ${cfg.noFlee ? '' : '&lt;button type="button" class="btn" data-r="2"&gt;いったん 引きかえす&lt;/button&gt;'}<br>        &lt;/div&gt; | lost |
+| <a id="ch01-02413"></a>[ch01-02413](../../../js/fight.js#L192) | 戦闘 | 力を ためているあいだは、動きを とめても 力は たまる。とめるなら、大技を だす番に。「息をつく」で 身がまえる手も あるよ。 | why<br>!(cfg.lose) / l.some(u =&gt; u.d.keen &amp;&amp; (u.intent?.big &#124;&#124; u.intent?.k === 'charge')) |
+| <a id="ch01-02089"></a>[ch01-02089](../../../js/fight.js#L193) | 戦闘 | 声を つかいきっていた。「息をつく」と、声がもどり、痛みも すこし へる。（つづけると、身がまえる ひまはない） | why<br>!(cfg.lose) / !(l.some(u =&gt; u.d.keen &amp;&amp; (u.intent?.big &#124;&#124; u.intent?.k === 'charge'))) / b.voice &lt; 3 |
+| <a id="ch01-02090"></a>[ch01-02090](../../../js/fight.js#L194) | 戦闘 | 数に おされた。「言葉で えらぶ」で、まとめて ねらえないだろうか。 | why<br>!(cfg.lose) / !(l.some(u =&gt; u.d.keen &amp;&amp; (u.intent?.big &#124;&#124; u.intent?.k === 'charge'))) / !(b.voice &lt; 3) / l.length &gt; 2 |
+| <a id="ch01-02091"></a>[ch01-02091](../../../js/fight.js#L195) | 戦闘 | 相手が「ためている」ときは、大きな攻撃の まえぶれ。眠らせる、凍らせる、うかべる……動けなくする手がある。おなじ手には なれてしまうから、ちがう手を まぜてみよう。 | why<br>!(cfg.lose) / !(l.some(u =&gt; u.d.keen &amp;&amp; (u.intent?.big &#124;&#124; u.intent?.k === 'charge'))) / !(b.voice &lt; 3) / !(l.length &gt; 2) / l.some(u =&gt; u.intent &amp;&amp; u.intent.k === 'charge') |
+| <a id="ch01-02092"></a>[ch01-02092](../../../js/fight.js#L196) | 戦闘 | まわりのものも、魔法の相手になる。 | why<br>!(cfg.lose) / !(l.some(u =&gt; u.d.keen &amp;&amp; (u.intent?.big &#124;&#124; u.intent?.k === 'charge'))) / !(b.voice &lt; 3) / !(l.length &gt; 2) / !(l.some(u =&gt; u.intent &amp;&amp; u.intent.k === 'charge')) / !(d) |
+| <a id="ch01-02414"></a>[ch01-02414](../../../js/fight.js#L201) | 戦闘 | 雷が ぬけている | INT<br>it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w |
+| <a id="ch01-02093"></a>[ch01-02093](../../../js/fight.js#L202) | 戦闘 | ねむっている | INT / sleep<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / w &amp;&amp; w !== 'idle' / w = sleep |
+| <a id="ch01-02094"></a>[ch01-02094](../../../js/fight.js#L202) | 戦闘 | 凍っている | INT / ice<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / w &amp;&amp; w !== 'idle' / w = ice |
+| <a id="ch01-02095"></a>[ch01-02095](../../../js/fight.js#L202) | 戦闘 | くらくら | INT / stun<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / w &amp;&amp; w !== 'idle' / w = stun |
+| <a id="ch01-02096"></a>[ch01-02096](../../../js/fight.js#L202) | 戦闘 | うごけない | INT / bind<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / w &amp;&amp; w !== 'idle' / w = bind |
+| <a id="ch01-02097"></a>[ch01-02097](../../../js/fight.js#L202) | 戦闘 | 空中で じたばた | INT / air<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / w &amp;&amp; w !== 'idle' / w = air |
+| <a id="ch01-02098"></a>[ch01-02098](../../../js/fight.js#L202) | 戦闘 | 火が でない | INT / fizzle<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / w &amp;&amp; w !== 'idle' / w = fizzle |
+| <a id="ch01-02099"></a>[ch01-02099](../../../js/fight.js#L202) | 戦闘 | とどかない | INT / high<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / w &amp;&amp; w !== 'idle' / w = high |
+| <a id="ch01-02100"></a>[ch01-02100](../../../js/fight.js#L202) | 戦闘 | 見うしなった | INT / lostsight<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / w &amp;&amp; w !== 'idle' / w = lostsight |
+| <a id="ch01-02101"></a>[ch01-02101](../../../js/fight.js#L202) | 戦闘 | 目がくらんでいる | INT / blind<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / w &amp;&amp; w !== 'idle' / w = blind |
+| <a id="ch01-02102"></a>[ch01-02102](../../../js/fight.js#L202) | 戦闘 | ${it.big ? '強い ' : ''}こうげき ${n} → ${g ? g.name : ''} | INT / hit<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / !(w &amp;&amp; w !== 'idle') / !(!it) / it.k = hit |
+| <a id="ch01-02103"></a>[ch01-02103](../../../js/fight.js#L202) | 戦闘 | ぜんいんに ${n} | INT / breath<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / !(w &amp;&amp; w !== 'idle') / !(!it) / it.k = breath |
+| <a id="ch01-02104"></a>[ch01-02104](../../../js/fight.js#L202) | 戦闘 | 力を ためている | INT / charge<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / !(w &amp;&amp; w !== 'idle') / !(!it) / it.k = charge |
+| <a id="ch01-02105"></a>[ch01-02105](../../../js/fight.js#L202) | 戦闘 | 言葉を 食べる | INT / eat<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / !(w &amp;&amp; w !== 'idle') / !(!it) / it.k = eat |
+| <a id="ch01-02106"></a>[ch01-02106](../../../js/fight.js#L202) | 戦闘 | 眠りの 胞子 | INT / spore<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / !(w &amp;&amp; w !== 'idle') / !(!it) / it.k = spore |
+| <a id="ch01-02107"></a>[ch01-02107](../../../js/fight.js#L202) | 戦闘 | ようすを 見ている | INT / idle<br>!(it?.k === 'breath' &amp;&amp; u.d.stormBody &amp;&amp; !u.s.shock &amp;&amp; !w) / !(w &amp;&amp; w !== 'idle') / !(!it) / it.k = idle |
+| <a id="ch01-02108"></a>[ch01-02108](../../../js/fight.js#L218) | 戦闘 | まもられている | F.over<br>!(!b) / !(foe) / e.t.guard |
+| <a id="ch01-02109"></a>[ch01-02109](../../../js/fight.js#L218) | 戦闘 | ねらわれている | F.over<br>!(!b) / !(foe) / !(e.t.guard) / threat |
 
 <a id="battle"></a>
 

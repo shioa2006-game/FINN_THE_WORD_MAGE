@@ -19,7 +19,12 @@
       help = choice === 3;
       if (choice === 1) await HV.book.gearModal();
     }
-    await U.fade(1, 260); W.fighting = 0; W.scene = sc0; HV.bt = null; W.ents = keep.ents; W.ents.forEach(e => { if (e.d.person) { e.s = L.make(e.d, e.id).s; e.size = e.size0; } }); G.look(); G.snap(); X.clear(); U.clearSpell(); Q.marks = []; HV.audio.play(cfg.after || keep.bgm); U.hush(); await U.fade(0, 300); if (res === 'win' && !cfg.noReward) await reward(cfg); HV.play.hud(); return res;
+    // タブ非表示などで最後の手が描画されなくても、今回の戦いの結果を一度だけ集計する。
+    F.last = HV.bt.ents.filter(e => e.side === 'e').map(e => ({ k:e.kind, g:e.gone }));
+    await U.fade(1, 260); W.fighting = 0; W.scene = sc0; HV.bt = null; W.ents = keep.ents; W.ents.forEach(e => { if (e.d.person) { e.s = L.make(e.d, e.id).s; e.size = e.size0; } }); G.look(); G.snap(); X.clear(); U.clearSpell(); Q.marks = []; HV.audio.play(cfg.after || keep.bgm); U.hush(); await U.fade(0, 300);
+    // 報酬だけの保存はしない。呼び出し元で群れ・授業・決闘の完了印をそろえて保存する。
+    if (res === 'win' && !cfg.noReward) { reward(); await HV.wait(500); }
+    HV.play.hud(); return res;
   };
   const swirl = async () => { se('charge'); G.look(800, 0, 1.16); await U.fade(1, 340, '#fff8e8'); };
   const defs = cfg => (cfg.env || ['stone']).map((k, i) => { const e = envDef[k] || [k, HV.things[k].name]; return HV.thing(e[0], 'env' + i, SPOT[i][0], SPOT[i][1], k === 'puddle' ? { size: 1 } : {}); });
@@ -151,8 +156,9 @@
     u.act = 0; if (st.calm || u.gone === 'calm') { hit(b, { id: u.id, calm: 1 }); U.log((u.d.calmText || '').replace('{n}', u.name)); await HV.wait(700); }
   }
   // ---- 勝ち・負け ----
-  async function reward(cfg) {
-    const S = HV.S; let xp = 0, co = 0, calm = 0; (F.last || []).forEach(q => { const d = HV.beasts[q.k]; if (q.g === 'calm' || q.g === 'flee') { xp += Math.round(d.exp * 1.3); calm++; S.beasts[q.k].c++; S.calms++; } else { xp += d.exp; S.beasts[q.k].w++; } co += d.coin; }); S.wins++; S.coin += co; se('win'); if (W.get('fin')) HV.magic.accent('victory', G.body(W.get('fin'))); U.toast(`<b>${calm === (F.last || []).length ? 'だれも きずつけずに おさめた！' : 'きりぬけた！'}</b>${calm && calm < F.last.length ? `<br>おだやかに ${calm}・目をまわした ${F.last.length - calm}` : ''}<br>経験 +${xp}${co ? `　${co} コイン` : ''}`, 'gold victory', 3000); HV.gain(xp, 1); if (!calm && HV.S.f.koTip !== 2 && (F.last || []).some(q => HV.beasts[q.k].calm && can(HV.beasts[q.k]))) { HV.S.f.koTip = (HV.S.f.koTip || 0) + 1; U.tip('相手の「わけ」を なんとかできれば、たたかわずに おさまることも ある。（経験も 多い）'); } HV.save(); await HV.wait(500); }
+  function reward() {
+    const S = HV.S; let xp = 0, co = 0, calm = 0; (F.last || []).forEach(q => { const d = HV.beasts[q.k]; if (q.g === 'calm' || q.g === 'flee') { xp += Math.round(d.exp * 1.3); calm++; S.beasts[q.k].c++; S.calms++; } else { xp += d.exp; S.beasts[q.k].w++; } co += d.coin; }); S.wins++; S.coin += co; se('win'); if (W.get('fin')) HV.magic.accent('victory', G.body(W.get('fin'))); U.toast(`<b>${calm === (F.last || []).length ? 'だれも きずつけずに おさめた！' : 'きりぬけた！'}</b>${calm && calm < F.last.length ? `<br>おだやかに ${calm}・目をまわした ${F.last.length - calm}` : ''}<br>経験 +${xp}${co ? `　${co} コイン` : ''}`, 'gold victory', 3000); HV.gain(xp, 1); if (!calm && HV.S.f.koTip !== 2 && (F.last || []).some(q => HV.beasts[q.k].calm && can(HV.beasts[q.k]))) { HV.S.f.koTip = (HV.S.f.koTip || 0) + 1; U.tip('相手の「わけ」を なんとかできれば、たたかわずに おさまることも ある。（経験も 多い）'); }
+  }
   const lost = async cfg => {
     se('lose'); HV.audio.stop(); await HV.wait(500);
     const h = why(HV.bt, cfg);
@@ -199,7 +205,7 @@
   F.over = (c, t, fs) => {
     const b=HV.bt;
     if(!b)return;
-    F.last=b.ents.filter(e=>e.side==='e').map(e=>({k:e.kind,g:e.gone}));
+
     for(const k of Object.keys(flash)){flash[k]-=.016;if(flash[k]<=0)delete flash[k];}
     const r=fs(19), top=G.pt({offsetX:0,offsetY:0}).y+r*.5, used=[];
     const foes=B.foes(b), units=b.ents.filter(e=>!e.gone&&e.max).map(e=>({e,h:G.head(e)}));

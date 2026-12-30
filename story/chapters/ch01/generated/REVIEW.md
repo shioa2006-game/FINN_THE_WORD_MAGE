@@ -283,17 +283,17 @@
 | 出典 | 理由・場所 | 冒頭 |
 |---|---|---|
 | [story 36](../../../../js/story.js#L36) | 内部エラー / D | 台本： |
-| [sides 130](../../../../js/sides.js#L130) | 表示部品 / SD.acts / n | 買いもの |
-| [sides 130](../../../../js/sides.js#L130) | 表示部品 / SD.acts / n | 話す |
-| [sides 130](../../../../js/sides.js#L130) | 表示部品 / SD.acts / n | あける |
-| [sides 130](../../../../js/sides.js#L130) | 表示部品 / SD.acts / n | なでる |
-| [sides 138](../../../../js/sides.js#L138) | 表示部品 / SD.badge | 白 |
-| [sides 138](../../../../js/sides.js#L138) | 表示部品 / SD.badge | 白いもの |
-| [sides 138](../../../../js/sides.js#L138) | 表示部品 / SD.badge | 影 |
-| [sides 138](../../../../js/sides.js#L138) | 表示部品 / SD.badge | 影だけの忘れもの |
-| [sides 139](../../../../js/sides.js#L139) | 表示部品 / SD.badge | 頼 |
-| [sides 139](../../../../js/sides.js#L139) | 表示部品 / SD.badge | たのまれごと |
-| [sides 141](../../../../js/sides.js#L141) | 表示部品 / SD.badge | &lt;span class="${cls}" title="${name} あと${n}"&gt;&lt;i&gt;${mark}&lt;/i&gt;${n}&lt;/s |
+| [sides 135](../../../../js/sides.js#L135) | 表示部品 / SD.acts / n | 買いもの |
+| [sides 135](../../../../js/sides.js#L135) | 表示部品 / SD.acts / n | 話す |
+| [sides 135](../../../../js/sides.js#L135) | 表示部品 / SD.acts / n | あける |
+| [sides 135](../../../../js/sides.js#L135) | 表示部品 / SD.acts / n | なでる |
+| [sides 143](../../../../js/sides.js#L143) | 表示部品 / SD.badge | 白 |
+| [sides 143](../../../../js/sides.js#L143) | 表示部品 / SD.badge | 白いもの |
+| [sides 143](../../../../js/sides.js#L143) | 表示部品 / SD.badge | 影 |
+| [sides 143](../../../../js/sides.js#L143) | 表示部品 / SD.badge | 影だけの忘れもの |
+| [sides 144](../../../../js/sides.js#L144) | 表示部品 / SD.badge | 頼 |
+| [sides 144](../../../../js/sides.js#L144) | 表示部品 / SD.badge | たのまれごと |
+| [sides 146](../../../../js/sides.js#L146) | 表示部品 / SD.badge | &lt;span class="${cls}" title="${name} あと${n}"&gt;&lt;i&gt;${mark}&lt;/i&gt;${n}&lt;/s |
 | [lexicon 12](../../../../js/lexicon.js#L12) | 語形・翻訳 / W / ruf.noun | うかぶ |
 | [lexicon 12](../../../../js/lexicon.js#L12) | 語形・翻訳 / W / ruf.adj | ういている |
 | [lexicon 12](../../../../js/lexicon.js#L12) | 語形・翻訳 / W / ruf.te | ういていて |
@@ -535,17 +535,17 @@
 
 改行を LF に揃えた UTF-8 の SHA-256。抽出に現れない分岐・呼び出しの変更も検査対象。
 
-- [story.js](../../../../js/story.js)　d4445fb2bda38a625f8c1ef1d515b9feeed20402590cd01a9c5c507d089b2bfe
-- [sides.js](../../../../js/sides.js)　141543378f0574cf89af4434d86681813fff4a83b18cc2dac303de881808f4a9
+- [story.js](../../../../js/story.js)　2b098c5dd66bcbaee3c220ed95ced30862c2623afa64d73351f857d691b85766
+- [sides.js](../../../../js/sides.js)　2bf7939f77693dde8ead2286f218c8043768f9bd9c2f5bde6715d9d4718f5830
 - [things.js](../../../../js/things.js)　5724fa86ba23bf70ba1b07efa40693c6819dfe13959e74cc15a45b68ffd9b299
 - [places.js](../../../../js/places.js)　13b2273cabbef649a7ed71669ce73240e9e5aa86c39fb1097b3a7281de56a45e
 - [gear.js](../../../../js/gear.js)　57802429ea920aec96072015c275c1478021380a1230caa3dc85f09622bde938
 - [lexicon.js](../../../../js/lexicon.js)　31ed5348691a5d9628efdef55a316cf046ab341b9ae9528ea60eedde037d5536
-- [book.js](../../../../js/book.js)　79a4d8b9efa18be7cd6e0d680a30f1423cb99d65bfa977cdec75a6446b16717a
-- [play.js](../../../../js/play.js)　ab5b89a0b739d9ab99dddee3bce0c3e1d95bf8fbbf8f2db3e6090065a3d76599
+- [book.js](../../../../js/book.js)　c9d426ef3ab8eff2a7fbca070d835abda5d1f7e7392b38e1c943141b149fd2d0
+- [play.js](../../../../js/play.js)　5208458e90bf5283b4d4245af2b9c5b1eadc21a61ec7819a7214184a5e29f5b3
 - [react.js](../../../../js/react.js)　6f443e384ee657eac3068848fba689afa4a1af10fdce6fb0a267709592a53200
 - [bestiary.js](../../../../js/bestiary.js)　28ae358948e0095078b0b17c1f1bdf88cd8ebffb31f5f99189b59662f80e9973
-- [fight.js](../../../../js/fight.js)　9575c811035792af5aa3dd2c60b7c416adcdd39c85766de402f41f6ed9e31b52
+- [fight.js](../../../../js/fight.js)　a192f1fac8a24f9af907561fbd0a81a5b3b1fd3e3674a424b06897a7025ec3bd
 - [battle.js](../../../../js/battle.js)　1d8b8862b96dfc467fe2caf9a87172b9fddcef526bb60b44d96bf225a2ac3c08
 - [laws.js](../../../../js/laws.js)　13a41c6e2508b31637405b66f0baed385ed173e59db0c813721a05a9869d96ad
 - [scenes/indoor.js](../../../../js/scenes/indoor.js)　6b238bcb1e4a82ae6198216d2692fcdded1e9714d7644cbe7f1dc76513574913

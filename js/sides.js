@@ -104,7 +104,10 @@
         axel:pout|……ふん。きょうは 湿度が 高かっただけだ。
         axel:shy|…………その組み立てかた、どこで 習った。……自分で 考えた？ ……ふうん。
         axel:smug|これは 参加賞だ。ぼくが 渡すんだから、光栄に 思いたまえ。
-        @item drop 2`, 14); coin(25); } else { await D(`axel:shy|……つぎは、負けない。`); } } else if (o === 'flee') await D(`axel:smug|ははは、また いつでも。`); }); };
+        @item drop 2`, 14); coin(25); }
+        // 初回は参加賞を渡し終えてから、再戦は勝利数を進めた時点で保存する。
+        HV.save();
+        if (n) await D(`axel:shy|……つぎは、負けない。`); } else if (o === 'flee') await D(`axel:smug|ははは、また いつでも。`); }); };
 
   // ---- 条件の みはり ----
   SD.check = async () => { for (const k of Object.keys(Q)) { const q = Q[k]; if (q.at !== W.place || !q.end || side(k) === 2 || !q.open() || (!side(k) && !q.self && k !== 'windmill') || !q.done()) continue; HV.S.side[k] = 1; await HV.hold(async () => { await q.endRun(); }); } };
@@ -127,8 +130,10 @@
 
   // ---- 札の ボタン ----
   const PET = { cat: ['ごろごろごろ……', 'にゃ。（もっと、という顔）'], cow: ['もぉ〜（なめられた。べとべとだ）', 'もー。（満足そう）'], sheep: ['もこ……もこ……（手が しずむ）', 'めぇ〜'], birds: ['くわっ♪', '（ふたりで 首を かしげた）'], owl: ['ほう。……わるくない。'], jarfrog: ['（びんごしに、鼻を くっつけてきた）'], kaeru: ['けろ〜ん♪ しっとり している。'], usagi: ['ふんっ。（胸をはって なでさせてくれた）'], libra: ['かさ……かさ……（紙の においがする）'] };
-  SD.acts = e => { const a = []; if (W.fighting) return a; if (e.kind === 'borg') a.push({ a: 'shop', n: '買いもの', c: 'gold' }); if (['owl', 'libra'].includes(e.kind) && !Y.isFoe(e) || (e.kind === 'chainbook' || e.kind === 'lion') && side(e.kind) === 2) a.push({ a: 'talk', n: '話す', c: 'gold' }); if (e.kind === 'box' && !e.open) a.push({ a: 'open', n: 'あける', c: 'gold' }); if (PET[e.kind] && !Y.isFoe(e) && !e.s.hid && !e.s.stone && !e.s.ice) a.push({ a: 'pet', n: 'なでる' }); return a; };
-  SD.act = (a, e) => { if (a === 'shop') { se('open'); HV.book.shop(); } else if (a === 'pet') { const l = PET[e.kind], n = HV.S.pets = (HV.S.pets || 0) + 1; se('pal'); if(e.kind==='cow') HV.castArt.cue(e,'pal',1.45); G.poke(e, .14, 0); X.burst('spark', e.x, G.head(e).y, 6, { col: ['#ff9ab4', '#ffcf8a'], v: 90, r: 9, up: 1 }); U.say(e, l[n % l.length]); } else if (a === 'open') HV.hold(async () => { if (W.place === 'forest' && !F('hedge')) { U.say('fin', 'いばらの むこうだ。手が とどかない。'); return; } e.open = 1; se('find'); X.burst('spark', e.x, e.y - 50, 18, { col: ['#ffe27a', '#fff'], v: 220, r: 12, up: 1 }); HV.S.coin += 35; HV.S.items.kona = (HV.S.items.kona || 0) + 1; U.toast('<b>宝箱</b>をあけた！<br>35コイン と めくらまし粉', 'gold'); HV.save(); await HV.wait(400); }); };
+  // 宝箱の受取印は、もとにもどせる物の姿と分けて持つ。
+  const canOpen = e => e.kind === 'box' && !e.open && !F('box_' + e.id);
+  SD.acts = e => { const a = []; if (W.fighting) return a; if (e.kind === 'borg') a.push({ a: 'shop', n: '買いもの', c: 'gold' }); if (['owl', 'libra'].includes(e.kind) && !Y.isFoe(e) || (e.kind === 'chainbook' || e.kind === 'lion') && side(e.kind) === 2) a.push({ a: 'talk', n: '話す', c: 'gold' }); if (canOpen(e)) a.push({ a: 'open', n: 'あける', c: 'gold' }); if (PET[e.kind] && !Y.isFoe(e) && !e.s.hid && !e.s.stone && !e.s.ice) a.push({ a: 'pet', n: 'なでる' }); return a; };
+  SD.act = (a, e) => { if (a === 'shop') { se('open'); HV.book.shop(); } else if (a === 'pet') { const l = PET[e.kind], n = HV.S.pets = (HV.S.pets || 0) + 1; se('pal'); if(e.kind==='cow') HV.castArt.cue(e,'pal',1.45); G.poke(e, .14, 0); X.burst('spark', e.x, G.head(e).y, 6, { col: ['#ff9ab4', '#ffcf8a'], v: 90, r: 9, up: 1 }); U.say(e, l[n % l.length]); } else if (a === 'open' && canOpen(e)) return HV.hold(async () => { if (W.place === 'forest' && !F('hedge')) { U.say('fin', 'いばらの むこうだ。手が とどかない。'); return; } set('box_' + e.id); e.open = 1; se('find'); X.burst('spark', e.x, e.y - 50, 18, { col: ['#ffe27a', '#fff'], v: 220, r: 12, up: 1 }); HV.S.coin += 35; HV.S.items.kona = (HV.S.items.kona || 0) + 1; U.toast('<b>宝箱</b>をあけた！<br>35コイン と めくらまし粉', 'gold'); HV.save(); await HV.wait(400); }); };
 
   // ---- 地図の しるし・そのほか ----
   const whites = p => { const w0 = HV.S; try { return HV.places[p].ents().filter(d => d && d.lost && d.lost.length && !w0.white[d.id]).length; } catch (e) { return 0; } }, shades = p => HV.at('free') ? HV.places[p].ents().filter(d => d && / nil |^nil | nil$|^nil$/.test(' ' + (d.tags || '') + ' ') && d.kind !== 'shadow7' && d.kind !== 'kage' && !HV.S.shade[d.kind]).length : 0;
@@ -150,7 +155,12 @@
   const MIKE = [900, 548], mike = (x, y) => W.add(HV.thing('cat', 'stonecat2', x, y, { tags: 'vita', temp: 1, name: 'ミケ' }));
   const unstone = () => { const e = g('stonecat'), p = HV.objects.pos(e), m = mike(p.x, p.y); m._k = e._k; W.drop('stonecat'); X.ev('unstone', G.body(e)); return m; };
   const goHome = async m => { for (const [x, y] of [[685, 640], [785, 612], MIKE]) await G.move(m, x, y, 280, 44); };
-  SD.dress = () => { const sc = g('stonecat'); if (sc && side('stonecat') === 2) { W.drop('stonecat'); mike(...MIKE); } const hd = g('hedge'); if (hd && F('hedge') && hd.s.fire) hd.s.fire = 0; };
+  SD.dress = () => {
+    // 旧記録は開封済みの姿が残っているときだけ補う。残高からは推測しない。
+    if (HV.S.ents.forest?.fbox?.open) set('box_fbox');
+    const box = g('fbox');
+    if (box && F('box_fbox')) box.open = 1;
+    const sc = g('stonecat'); if (sc && side('stonecat') === 2) { W.drop('stonecat'); mike(...MIKE); } const hd = g('hedge'); if (hd && F('hedge') && hd.s.fire) hd.s.fire = 0; };
   SD.freeGoal = () => { const w = 12 - Object.keys(HV.S.white).length, s = 6 - Object.keys(HV.S.shade).length; return w > 0 || s > 0 ? `すきなところへ（白いもの あと${Math.max(0, w)}・影だけの忘れもの あと${s}）` : F('g_kage') ? 'すきなところへ、すきな言葉を' : '森に、なにか ひそんでいる……'; };
   SD.freeHints = () => ['地図の 場所の下に「白」「影」の数が 出ている。のこっている数だ。', '白いもの：もとは どんなものだったかを 読んで、ぬけた言葉を ひとつ かけ直す。', '影だけの忘れもの：地面の 青い影を さわって「ノン・ニル」。中庭と 丘をのぞく、六つの場所に ひとつずつ。'];
 })();
