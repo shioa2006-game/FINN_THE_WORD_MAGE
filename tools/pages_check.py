@@ -105,7 +105,8 @@ def inspect(context, url, main):
     page.on('response', response)
     page.on('requestfailed', lambda r: errors.append(f'通信 {r.failure} {r.url}'))
     page.on('pageerror', lambda e: errors.append(f'JS {e}'))
-    page.on('console', lambda m: errors.append(f'console {m.text}') if m.type == 'error' else None)
+    page.on('console', lambda m: errors.append(
+        f"console {m.text} {m.location.get('url', '')}") if m.type == 'error' else None)
     try:
         res = page.goto(url, timeout=60000)
         if not res or not res.ok:
