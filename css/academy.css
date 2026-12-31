@@ -86,6 +86,14 @@
 .tr>.ln,.tr>.co{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tr>.co{flex:none;max-width:72%;animation:none}
 .tr .cnt{font-size:.91em;font-style:normal;color:#ffd591}
+.tr .full{flex:none;padding:.08em .6em;border:1px solid #dbbc80;border-radius:.5em;background:var(--lapis);color:#fff3c9;font-size:.88em}
+.sheet.spell-review dl{display:grid;grid-template-columns:auto 1fr;gap:.55em .9em;align-items:baseline;margin:1em 0}
+.spell-review dt{font-weight:800;color:#79432b}
+.spell-review dd{min-width:0;margin:0;overflow-wrap:anywhere}
+.spell-review .chips{display:flex;flex-wrap:wrap;gap:.3em}
+.spell-review .chip{font-weight:700;font-size:.94em;white-space:nowrap;padding:.18em .42em}
+.spell-review .chip svg{width:1.35em;height:1.35em}
+.spell-review .meaning{font-size:1.1em;font-weight:700;line-height:1.7;padding:.75em 1em;border-block:1px solid #bb9354;color:#233654}
 #panel .tr svg{color:#ffda8d;width:1.3em}
 .stat{grid-area:stat;min-width:0;display:flex;gap:.67em;align-items:center;white-space:nowrap;font-weight:700;font-size:.84em;color:#e0edff;padding:0 .46em 0 .8em;border-left:1px solid #f1d19275}
 .stat b,.stat span{color:#ffde98}
@@ -190,8 +198,9 @@
 .ch{display:flex;flex-wrap:wrap;gap:.66em}
 .ch:not(:empty){margin-top:.52em}
 .tb:has(.ch:not(:empty)) p{font-size:1.15em}
-.ch button{border:1px solid #ac7b45;background:var(--satin);box-shadow:var(--gild);border-radius:.66em;min-height:2.45em;padding:.42em 1em;font-weight:750}
-.ch button:first-child{background:var(--oath);color:#ffe8b4;box-shadow:var(--rim)}
+.ch button{border:1px solid #ac7b45;background:var(--satin);color:#233654;box-shadow:var(--gild);border-radius:.66em;min-height:2.45em;padding:.42em 1em;font-weight:750}
+.ch button:first-child{background:linear-gradient(#126e71,#0b505f);color:#fff5d9;box-shadow:var(--rim)}
+.ch button:focus-visible{outline:2px solid #ffe8ac;outline-offset:2px;box-shadow:0 0 0 5px #1c3457}
 #over.on:not(.lesson),#top.on{background:radial-gradient(ellipse,#25365359,#08142eda)}
 /* 魔法書、地図、記録 */
 .sheet{border-radius:1em;background:var(--leaf);box-shadow:var(--edge),0 0 0 2px #d8a85e,0 0 0 7px #242a46,0 0 0 9px #98603b,0 16px 48px #0c1323bb;border-color:#794431}

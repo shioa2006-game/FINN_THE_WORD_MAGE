@@ -16,7 +16,7 @@
 
   // 三つの声と十四の文は戦いの前に選ぶ。やり直しても同じ相手。
   A.setup = (id, s) => {
-    const f = C.fights[id], opt = { ...f.opt, winter:id, noItem:f.noItem };
+    const f = C.fights[id], opt = { ...f.opt, winter:id, optional:!f.must, noItem:f.noItem };
     if (opt.hist === 'hist14') opt.hist = s.hist.slice(0,14).map(q => q.fx.slice());
     if (opt.voices === 'pick3') {
       const pool = Object.keys(C.voices);

@@ -543,7 +543,7 @@
 - [gear.js](../../../../js/gear.js)　43da7d6372677707c1d27d2eb2db6d2ea9afe635824930d833c6577cbc88660f
 - [lexicon.js](../../../../js/lexicon.js)　31ed5348691a5d9628efdef55a316cf046ab341b9ae9528ea60eedde037d5536
 - [book.js](../../../../js/book.js)　7228ce8d13480aea5a9d78d5495a2b6164587d001210c3461247c89706dd6ca9
-- [play.js](../../../../js/play.js)　2c508424dfaabdf0187f55bf3cbb84e0b212a9c7021dacf629a3c48d7a540a8b
+- [play.js](../../../../js/play.js)　4225aeac94e9b7147c948e29bc40896ec1e9c72e6389cbf1a8cff449d8f245e4
 - [react.js](../../../../js/react.js)　6f443e384ee657eac3068848fba689afa4a1af10fdce6fb0a267709592a53200
 - [bestiary.js](../../../../js/bestiary.js)　28ae358948e0095078b0b17c1f1bdf88cd8ebffb31f5f99189b59662f80e9973
 - [fight.js](../../../../js/fight.js)　4e6afafbec6b1153ecb550a2beaaa6fc60a3434ecc6003b58b77e999b405e979

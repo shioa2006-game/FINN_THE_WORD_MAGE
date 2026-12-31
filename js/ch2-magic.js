@@ -66,6 +66,26 @@
     return '';
   }
   const button = (label, attr) => '<button type="button" class="sw extra" '+attr+'>'+label+'</button>';
+  M.reviewLabels=()=>({who:called(Q.who),to:called(Q.to),letter:letterName(Q.letter)});
+  // 地図の札に答えるのは街灯や時計塔。届かない語や複合文は結果を断定しない。
+  const farText={
+    town:{ig:'ソルベリの街灯に、火をともす',lumi:'ソルベリの町の灯りを、明るくする'},
+    village:{vel:'ミルデ村の時計塔の針を、進める','-vel':'ミルデ村の時計塔の針を、休ませる'},
+    court:{ig:'中庭の噴水を、あたためる',som:'中庭の噴水を、眠らせる'},
+    library:{som:'大図書館の大辞典を、静かに眠らせる',ami:'大図書館の大辞典に、よびかける'},
+    hill:{vel:'風車の丘の風車を、回す',ak:'風車の羽根の霜を、水で流す'},
+    forest:{som:'シダルの森の大木を、眠らせる',lumi:'シダルの森の奥に、光を送る'}
+  };
+  function distant(who){
+    const {list,dangling}=lang.read(Q.fx), id=Q.who.place, t=list[0];
+    if(dangling)return who+'へ、'+lang.kana(Q.fx)+'・……';
+    if(!list.length)return who+'に、……';
+    if(id && list.length===1 && C.farHit(world(),id,t)==='far:ok'){
+      const text=farText[id]?.[(t.neg?'-':'')+t.w];
+      if(text)return text;
+    }
+    return who+'へ、'+lang.kana(Q.fx)+'と 呼びかける';
+  }
   M.panel = (pn,T,need) => {
     const copy=M.copies(), from=called(Q.who), w=Q.letter;
     const dest=Q.to?.sel ? lang.phrase(Q.to.sel)+'（'+M.destinations().length+'）' : called(Q.to);
@@ -80,14 +100,16 @@
     const to=dest || (Q.to&&W.get(Q.to)?name(W.get(Q.to)):'');
     if(from||dest||copy||paired()){
       const action=lang.deed(Q.fx,to,{fly:need,spin:T.some(e=>e.d.wheel)});
-      line.textContent='「'+(who||'……')+'を、'+(action||'……')+'」';
+      const far=Q.who?.place || (!W.fighting && Q.who?.name && !T.length);
+      line.textContent='「'+(far?distant(who):(who||'……')+'を、'+(action||'……'))+'」';
       if(paired()) line.textContent='「'+who+'と、'+(to||'……')+'を結ぶ」';
       if(copy && Q.who){
         $('.to label',pn).insertAdjacentHTML('beforeend',button('条件','data-condition'));
         $('.fx .in',pn).insertAdjacentHTML('beforeend',button(w?'写す字・'+letterName(w):'字をえらぶ','data-select'));
         $('.fx .in',pn).scrollLeft=$('.fx .in',pn).scrollWidth;
         const msg=why();
-        const deed=action.replace(/写す|写して|うつす|うつして/g,m=>(to||'どこか')+'へ'+m);
+        const aim=Q.to?.place==='town' && C.farHit(world(),'town',{w},true)==='far:ok'?'ソルベリの街灯':to;
+        const deed=action.replace(/写す|写して|うつす|うつして/g,m=>(aim||'どこか')+'へ'+m);
         line.textContent=msg || '「'+who+'の'+letterName(w)+'を、'+deed+'」';
         return msg;
       }
