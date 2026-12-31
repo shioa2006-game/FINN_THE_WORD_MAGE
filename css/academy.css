@@ -245,6 +245,13 @@
 .sheet h2:not(.learn h2):before{content:"✦";font-size:.8em;margin-right:.5em;color:#ad6b2b}
 #log .ln:not(.tip){background:#1e2944ef;box-shadow:inset 0 0 0 1px #edc88f6b}
 .bub,.tst{box-shadow:0 3px 9px #32204442}
+.bub{overflow-wrap:anywhere;text-wrap:balance}
+.bub[data-speaker]::before{
+  content:attr(data-speaker);display:inline-block;max-width:100%;margin-right:.5em;
+  padding:.06em .56em;border-radius:.48em;vertical-align:.07em;
+  color:#fff1c0;background:#253552;font-size:max(11px,.86em);line-height:1.45;
+}
+.bub.aside::after{display:none}
 /* 背の低い画面で札を二段に。縦端末は本編の90°横置き表示に従う。 */
 #app.mid .side button,.small .side button{font-size:.81em}
 #app.mid .box label{font-size:11px}

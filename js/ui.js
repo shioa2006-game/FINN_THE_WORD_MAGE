@@ -408,29 +408,119 @@
   U.rememberLine = (k,text,o) => entry(o.name || (k ? NAME(k) : ''),text);
 
   // ---- ふきだし（話の流れを 止めない ひとこと） ----
-  let bubs = []; U.say = (e, text, ms) => { e = typeof e === 'string' ? W.get(e) : e; if (!e || e.gone) return; bubs = bubs.filter(b => { if (b.e === e) { b.d.remove(); return false; } return true; }); while (bubs.length > 2) bubs.shift().d.remove(); const d = el('div', 'bub', esc(text)); $('#bubs').appendChild(d); entry(e.name, text); bubs.push({ e, d, t: performance.now() + (ms || 2200 + text.length * 70) / (HV.speed > 1 ? 3 : 1) }); };
+  let bubs = [], bubbleTimers;
+  U.say = (e, text, ms) => {
+    e = typeof e === 'string' ? W.get(e) : e;
+    if (!e || e.gone) return;
+    bubs = bubs.filter(b => {
+      if (b.e !== e) return true;
+      b.d.remove(); return false;
+    });
+    while (bubs.length >= 3) bubs.shift().d.remove();
+    const d = el('div', 'bub', esc(text));
+    // 頭の真上からずらすときも、発言者を取り違えないようにする。
+    if(e.name)d.dataset.speaker = e.s.hid ? '？？？' : e.name;
+    d.style.visibility = 'hidden';
+    $('#bubs').appendChild(d);
+    entry(e.name, text);
+    bubs.push({e, d, t: performance.now() + (ms || 2200 + text.length * 70) / (HV.speed > 1 ? 3 : 1)});
+    // 同時の発言をまとめ、次の入力より先に初回の位置を確定する。
+    queueMicrotask(()=>{if(G.view && bubs.at(-1)?.d===d)U.frame();});
+  };
   U.hush = reason => {
     bubs.forEach(b => b.d.remove()); bubs = [];
     if(reason==='move')$('#toast .arrival')?.remove();
   };
+
+  // 画面と障害物の上下の縁を候補にし、各段の空きから頭に最も近い位置を選ぶ。
+  // 先端も吹き出しの高さに含める。座標は回転後の #app 内の CSS px。
+  function bubbleSpot(q, w, h, blocks, floor, facesOnly=false) {
+    const pad=6, target=q.y-h, center=q.x-w/2, right=G.view.w-pad;
+    const bottom=r=>facesOnly && r.face!=null ? r.face : r.b;
+    let best;
+    function row(y) {
+      if(y<pad || y+h>floor || (best && Math.abs(y-target)>best.cost))return;
+      let left=pad;
+      function gap(end) {
+        if(end-left<w)return;
+        const x=HV.clamp(center,left,end-w);
+        const off=Math.max(x+16-q.x,q.x-(x+w-16),0);
+        const cost=Math.abs(y-target)+Math.abs(x-center)*.24+off+Math.max(0,y-target)*.8;
+        if(!best || cost<best.cost)best={x,y,cost};
+      }
+      for(const r of blocks){
+        if(y>=bottom(r)+pad || y+h<=r.t-pad)continue;
+        gap(Math.min(right,r.l-pad));
+        left=Math.max(left,r.r+pad);
+        if(left+w>right)return;
+      }
+      gap(right);
+    }
+    row(HV.clamp(target,pad,floor-h));
+    for(const r of blocks){row(r.t-pad-h);row(bottom(r)+pad);}
+    return best;
+  }
+
   U.frame = () => {
     if(!bubs.length)return;
     const now=performance.now(),v=G.view;
-    const bars=!W.fighting?[$('#where'),$('#tools')]:[];
     bubs=bubs.filter(b=>{
-      if(now>b.t||b.e.gone){b.d.remove();return false;}
-      const h=G.head(b.e),q=G.screen(h.x,h.y-6),w=b.d.offsetWidth;
-      const x=HV.clamp(q.x-w/2,6,v.w-w-6);
-      let top=4;
-      for(const bar of bars){
-        if(x<bar.offsetLeft+bar.offsetWidth&&x+w>bar.offsetLeft)
-          top=Math.max(top,bar.offsetTop+bar.offsetHeight+4);
-      }
-      const y=Math.max(top,q.y-b.d.offsetHeight-10-(W.fighting?104*G.u:0));
-      b.d.style.transform='translate('+(x|0)+'px,'+(y|0)+'px)';
-      b.d.style.setProperty('--a',HV.clamp(q.x-x,16,w-16)+'px');
-      return true;
+      if(now<=b.t && !b.e.gone && W.ents.includes(b.e))return true;
+      b.d.remove();return false;
     });
+    if(!bubs.length)return;
+    if(frontModal() || !$('#talk').hidden){
+      for(const {d} of bubs)d.style.visibility='hidden';
+      return;
+    }
+    const panel=$('#panel'), floor=Math.min(v.h-G.ph,panel.hidden?v.h:stageRect(panel).t)-6;
+    const blocks=[];
+    const avoid=(l,t,r,b,face)=>{
+      const a=G.screen(l,t),z=G.screen(r,b);
+      blocks.push({l:a.x,t:a.y,r:z.x,b:z.y,face:face==null?null:G.screen(l,face).y});
+    };
+    for(const node of document.querySelectorAll('#app:not(.fight) #hud:not(.away) #where,#hud:not(.away) :is(#tools,#winterAction),#card:not([hidden]),#log .ln,#toast .tst,.tst.victory')){
+      const r=stageRect(node);
+      // しるべの下の未保存表示は、親の実測範囲に入らない。
+      if(node.id==='where' && node.classList.contains('unsaved'))r.b+=parseFloat(getComputedStyle(node).fontSize)*2.2;
+      if(r.r>r.l && r.b>r.t)blocks.push(r);
+    }
+    for(const o of W.ents){
+      if(o.gone||o.ghost||o.alpha===0)continue;
+      if(!o.s.hid && (o.d.person || W.fighting && o.max)){
+        const b=G.box(o);
+        avoid(b.x-b.w/2,b.y-b.h,b.x+b.w/2,b.y,b.y-b.h*.58);
+      }
+      // 選択矢印は上下に揺れる範囲をまとめて空ける。
+      if(!U.cine && (!W.fighting || !o.max) && Q.marks?.includes(o)){
+        const {x,y}=G.head(o);
+        avoid(x-18,y-57,x+18,y-10);
+      }
+      const sign=U.questSign(o)||U.sign(o);
+      if(sign)avoid(sign.x-sign.r,sign.y-sign.r,sign.x+sign.r,sign.y+sign.r);
+      const label=W.fighting && o.max && HV.fight.labelBox(o);
+      if(label)avoid(label.x-label.half,label.top,label.x+label.half,label.y);
+    }
+    for(const r of bubbleTimers||[])avoid(r.l,r.t,r.r,r.b);
+    // 全件を実測してから配置。入らない一言は期限内に空きができれば戻し、履歴にも残す。
+    const sizes=bubs.map(({d})=>({w:d.offsetWidth,h:d.offsetHeight+12}));
+    for(let i=bubs.length-1;i>=0;i--){
+      const {e,d}=bubs[i],{w,h}=sizes[i],head=G.head(e);
+      const label=W.fighting && e.max && HV.fight.labelBox(e);
+      const q=G.screen(head.x,Math.min(head.y,label?label.top:Infinity)-9);
+      // まず全身を空ける。混み合っても顔とHP・予告の領域は譲らない。
+      blocks.sort((a,b)=>a.l-b.l);
+      const spot=bubbleSpot(q,w,h,blocks,floor) || bubbleSpot(q,w,h,blocks,floor,true);
+      if(!spot){
+        d.style.visibility='hidden';continue;
+      }
+      const x=Math.round(spot.x),y=Math.round(spot.y);
+      blocks.push({l:x,t:y,r:x+w,b:y+h});
+      d.style.transform='translate('+x+'px,'+y+'px)';
+      d.style.setProperty('--a',HV.clamp(q.x-x,16,w-16)+'px');
+      d.classList.toggle('aside',q.x<x+6 || q.x>x+w-6 || Math.abs(q.y-y-h)>24);
+      d.style.visibility='visible';
+    }
   };
 
   // ---- 会話 ----
@@ -730,6 +820,7 @@
       c.fillText(e.mark==='!'?'!':'…',x,y+r*(e.mark==='!'?.47:.3));
     });
     const timers=winter()&&!U.cine&&$('#talk').hidden&&winter().timers(c);
+    bubbleTimers=bubs.length && timers ? timers.slice() : null;
     if (W.fighting && HV.fight.over) HV.fight.over(c, t, fs);
     // HP・予告の今の位置が決まってから、名前札を置く。
     const hot = G.hot || (U.cardOf && !T.includes(U.cardOf) && $('#card').dataset.side==='free' && U.cardOf);
