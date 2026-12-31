@@ -1,5 +1,7 @@
 # 進行、入手、取り逃し、セーブの点検表
 
+> 以下は旧案の記録。v0.6.0 は[実走と中断試験](../../../docs/phase5-6/VERIFICATION.md)。
+
 [本編 v0.5.0 の検証](../../../docs/phase5-3-b/VERIFICATION.md) ・ [章間の14項目](../../../docs/phase5-3-b/SAVE.md) ・ [魔法札と画面](../../../docs/phase5-3-b/MAGIC.md)
 
 [二章の入口](README.md) · [場面](SCENES.md) · [名札の手に入れかた](SIDE.md#names) · [第一章からの引きつぎ](END_STATE.md#carry) · [実装時の点検](#review-51)

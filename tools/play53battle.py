@@ -10,6 +10,10 @@ A = argparse.ArgumentParser()
 A.add_argument('ids', nargs='*')
 A.add_argument('--size',default='1366x768')
 A.add_argument('--shots',action='store_true')
+A.add_argument('--rich',action='store_true')
+A.add_argument('--hands',choices=['peace','left','right','both'],default='peace')
+A.add_argument('--meter',action='store_true')
+A.add_argument('--other',action='store_true',help='雪合戦の敗北、配達しない勝利、つかまりと飛行、反射解除も試す')
 A.add_argument('--url',default=(ROOT/'index.html').as_uri())
 args = A.parse_args()
 out = Path(tempfile.gettempdir())/'winter-battle'
@@ -18,19 +22,19 @@ width,height = map(int,args.size.split('x'))
 touch = width <= 1180
 
 # 入口・報酬は本編のまま。対戦を独立に再現し、通しプレイとは区別する。
-START = """async id=>{
+START = """async ([id,rich,other])=>{
  const H=HV,C=Ch2,f=C.fights[id],s=C.carry(H.newState());
  const i=Object.keys(C.fights).indexOf(id);
- s.exp=[500,560,640,730,830,960,1080,1300][i]||2600;
- s.eq={staff:i>=6?'kage':'inazuma',robe:i>=7?'hofu':'seifuku',charm:'ring'};
+ s.exp=([500,545,615,699,787,887,1047][i]||2190)+(rich?432:0);
+ s.eq={staff:i>=5?'kage':'inazuma',robe:i>=6?'hofu':rich?'koke':'seifuku',charm:'ring'};
  s.bag=['mebae','seifuku','ring','kage','inazuma','hofu'];
- s.coin=200; s.items.hoshi=2; s.items.cookie=1;
- s.words=i<5?C.MUST.slice():f.must?C.MUST.concat('mira'):H.WORD_ORDER.slice();
- s.tags=i?C.TAGS.filter(k=>k!=='nils'||i>=7):[];
- s.slots=i>=3?['pupilB']:[]; s.hist=[{sel:0,fx:['sana']},{sel:0,fx:['ami']}];
+ s.coin=200;
+ s.words=(rich?H.WORD_ORDER.filter(k=>k!=='mira'):C.MUST.slice()).concat(i<3?[]:['mira']);
+ s.tags=i?(i>=7?C.TAGS.slice():['pupilB','lotta','fin'].concat(i>=6?['nils']:[])):[];
+ s.hist=other?[{sel:0,fx:Array(9).fill('tor')},{sel:0,fx:['ig']}]:[{sel:0,fx:['sana']},{sel:0,fx:['ami']}];
  s.place=f.at;s.step=C.parts().find(x=>x.fight===id)?.id||'xx';
  s.phase=C.scenes.find(x=>x.parts.some(p=>p.id===s.step)).ph;
- Object.assign(s.f,{in_m2:i>=3,tagbook:i>0,help_oke:1,skill_nobashi:i>=4,skill_nanori:i>=8,watchTip:1,selAsk:1});
+ Object.assign(s.f,{tagbook:i>0,inkMira:i>=3,watchTip:1,selAsk:1,day:i+1});
  H.ui.clearSpell();H.world.place='';H.world.scene=null;H.$('#toast').replaceChildren();H.$('#log').replaceChildren();
  H.$('.tst.victory')?.click();H.chapters.select(s);H.S=s;H.play.undo=[];
  await H.play.enter(f.at,{fresh:true,noTitle:true,quick:true,noStory:true});
@@ -57,37 +61,10 @@ def shot(key):
         p.wait_for_timeout(120)
         p.screenshot(path=out/(args.size+'-'+key+'.png'))
 
-def gear_sheet():
-    counts=p.evaluate("""()=>{
-      const H=HV,I=WinterIcons,s=H.S,f=H.world.get('fin'),keys=Object.keys(Ch2.forge.best);
-      const cv=document.createElement('canvas'),c=cv.getContext('2d');
-      cv.width=keys.length*200;cv.height=3*335;cv.id='gear-test';
-      document.body.append(cv);cv.style='position:fixed;inset:0;z-index:99999;width:100%;height:100%;background:#d9eef4';
-      c.fillStyle='#d9eef4';c.fillRect(0,0,cv.width,cv.height);
-      const mods=s.mods,{staff,forge}=I,n=[0,0];
-      I.staff=(...a)=>{n[0]++;staff(...a)};I.forge=(...a)=>{n[1]++;forge(...a)};
-      try {
-        for(const [i,k] of keys.entries())for(let j=0;j<3;j++){
-          s.mods={[k]:j};
-          const fin={...f,staff:H.gear.EQ[k].look,robe:['cape','sail','snow'][j]};
-          c.save();c.translate(100+i*200,315+j*335);const scale=285/H.castArt.dim(fin)[1];
-          c.scale(scale,scale);const tip=H.castArt.draw(c,fin,0,{});
-          if(!Number.isFinite(tip?.x+tip?.y))throw Error('杖頭 '+k);
-          c.restore();
-        }
-      }finally{s.mods=mods;I.staff=staff;I.forge=forge;}
-      return n;
-    }""")
-    assert counts==[6,12],counts
-    if args.shots:
-        import base64
-        (out/(args.size+'-staff.png')).write_bytes(base64.b64decode(p.evaluate(
-            "document.querySelector('#gear-test').toDataURL().split(',')[1]")))
-    p.evaluate("document.querySelector('#gear-test').remove()")
-
 def play(key):
-    p.evaluate(START,key)
+    p.evaluate(START,[key,args.rich,args.other])
     tried=0
+    opened=False
     for num in range(75):
         p.wait_for_function(READY)
         res=p.evaluate("window.result")
@@ -95,7 +72,13 @@ def play(key):
             assert res in ('win','lose'),res
             assert p.evaluate("id=>!!HV.S.f['f_'+id]",key)
             if key=='snowball':
-                assert p.evaluate("HV.F('snowball_odile')")
+                if args.other:
+                    assert res=='lose' and p.evaluate("HV.F('l_snowball')&&HV.S.exp===500+"+str(432 if args.rich else 0)+"+45")
+                else: assert p.evaluate("HV.F('snowball_odile')")
+            if key=='mogomogo':
+                assert p.evaluate("!!HV.F('voice_sent')")!=args.other
+            if key=='yubikiri' and args.hands=='both':
+                assert not opened and p.evaluate("HV.fight.last.every(q=>q.g==='ko')")
             print(key,res,num,'手','手助け',tried,flush=True)
             return
         if p.locator('#over.on [data-r]').count():
@@ -106,13 +89,55 @@ def play(key):
         old=p.evaluate("HV.bt.turn")
         if not num:
             shot(key)
+            if args.meter:
+                print('描画',key,p.evaluate('''async()=>{
+                  const H=HV;
+                  const dt=[];
+                  let t=await new Promise(requestAnimationFrame);
+                  for(let i=0;i<60;i++){
+                    const now=await new Promise(requestAnimationFrame);
+                    dt.push(now-t);
+                    t=now;
+                  }
+                  dt.sort((a,b)=>a-b);
+                  return {hz:(60000/dt.reduce((a,v)=>a+v)).toFixed(1),median:dt[29].toFixed(1),p95:dt[56].toFixed(1),quality:H.stage.quality};
+                }'''),flush=True)
             b=p.evaluate("""()=>{const H=HV,F=H.fight;
               const bars=H.bt.ents.filter(e=>e.max&&!e.gone).map(e=>F.labelBox(e)).filter(Boolean);
               return {n:H.S.words.length,tiles:document.querySelectorAll('.tiles .tile').length,
                 labels:bars.length,collisions:bars.reduce((n,q,i)=>n+bars.slice(i+1).filter(r=>Math.abs(q.x-r.x)<q.half+r.half&&q.top<r.y&&r.top<q.y).length,0)};}""")
             assert b['tiles']==b['n'],b
             if b['collisions']: print('予告の重なり',key,b)
-        if key=='katappo':
+        if key=='yubikiri' and not opened and p.evaluate("HV.battle.foes(HV.bt).length===1"):
+            if args.shots: p.wait_for_timeout(950)
+            shot('open'+args.hands)
+            opened=True
+        if args.other and key=='snowball':
+            if old==1:
+                tap('[data-s="party"]');tap('[data-i="watch"]')
+            tap('[data-s="breath"]')
+        elif args.other and key in ('katappo','mogomogo','karasu'):
+            p.evaluate('''()=>{const H=HV,b=H.bt,u=H.battle.foes(b)[0],Q=H.sp;
+                H.ui.clearSpell();
+                if (b.voice<4 || b.eaten.ig&&b.eaten.tor) return H.fight.side('breath');
+                const w=b.eaten.ig?'tor':b.eaten.tor?'ig':b.turn%2?'ig':'tor';
+                Q.who={id:u.id};Q.fx=[w,w,w,w];
+                H.ui.refresh();H.play.cast();
+            }''')
+        elif args.other and key=='tsurara' and old==1:
+            assert p.evaluate("Ch2.rules.find(HV,HV.bt,{sel:['ruf']}).length===2")
+            tap('[data-w="ruf"]');stage('tsurara1');tap('#panel .cast')
+        elif args.other and key=='tsurara':
+            assert p.evaluate("Ch2.rules.find(HV,HV.bt,{sel:['ruf']}).length===4")
+            shot('fly')
+            tap('[data-w="ak"]');stage('env0');tap('#panel .cast')
+        elif args.other and key=='kagami' and old==1:
+            tap('[data-w="tor"]');stage('kagami1');tap('#panel .cast')
+        elif args.other and key=='kagami' and old==2:
+            assert p.evaluate("HV.world.get('kagami1').m.copy[0]==='tor'")
+            shot('tor')
+            tap('[data-w="non"]');tap('[data-w="mira"]');stage('kagami1');tap('#panel .cast')
+        elif key=='katappo':
             tap('[data-w="vel"]');stage('katappo1');stage('katappo2');tap('#panel .cast')
         elif key=='mogomogo':
             who,name=p.evaluate("()=>{const f=HV.battle.foes(HV.bt)[0];return [f.id,f.m.to]}")
@@ -122,22 +147,63 @@ def play(key):
             tap('[data-w="ak"]');stage('env0');tap('#panel .cast')
         elif key=='karasu':
             tap('[data-w="mira"]');stage('env0');tap('[data-letter="lumi"]')
-            tap('[data-condition]');tap('[data-cond="non"]');tap('[data-cond="ami"]');tap('[data-accept]');shot('copy');tap('#panel .cast')
-        elif key=='brun1' and not num:
-            tap('[data-names="who"]');shot('book');tap('[data-call="pupilB"]')
-        elif key=='yubikiri' and p.evaluate("!!HV.bt.canName"):
+            tap('[data-condition]');tap('[data-cond="ruf"]');tap('[data-accept]');shot('copy');tap('#panel .cast')
+        elif key=='yubikiri' and args.hands=='both':
+            assert args.rich, '両手を同時に選ぶグランを使うため --rich を指定する'
+            if old==1:
+                tap('[data-s="party"]');tap('[data-i="watch"]')
+            assert p.evaluate('''()=>{const H=HV,b=H.bt,q=H.sp;
+              const hands=H.battle.foes(b);
+              if(hands.length!==2 || hands[0].hp!==hands[1].hp) return false;
+              H.ui.clearSpell();
+              if(b.voice<8){H.fight.side('breath');return true;}
+              if(H.world.get('fin').hp<48){
+                 q.who={id:'fin'};q.fx=['sana','sana','sana'];
+              }else{
+                 q.who={sel:['gran']};
+                 q.fx=b.turn%2?['non','sana','non','sana','non','sana']:['tor','non','sana','non','sana','non','sana'];
+              }
+              H.ui.refresh();H.play.cast(); return true;
+            }''')
+        elif key=='yubikiri' and args.hands=='peace' and p.evaluate("!!HV.bt.canName"):
             tap('[data-s="party"]');shot('room');tap('[data-i="command"]')
-        elif key=='snowball' and p.evaluate("HV.bt.turn<3"):
-            tap('[data-s="breath"]')
         elif key=='snowball':
-            tap('[data-w="vel"]');stage('env1');stage('odile');tap('#panel .cast')
+            if old==1:
+                assert p.evaluate("Ch2.rules.find(HV,HV.bt,{sel:['ruf']}).length===3")
+                p.evaluate("auto53battle()")
+            elif old==2:
+                shot('rolling')
+                assert p.evaluate("!Ch2.rules.find(HV,HV.bt,{sel:['ruf']}).length")
+                tap('[data-w="ruf"]');stage('bigSnow');tap('#panel .cast')
+            elif old==3:
+                if args.shots:
+                    p.wait_for_timeout(2300)
+                    p.evaluate("HV.auto=false")
+                shot('odile')
+                tap('[data-w="vel"]');stage('bigSnow');stage('odile');tap('#panel .cast')
+                if args.shots:
+                    p.wait_for_function("()=>!HV.$('#talk').hidden&&HV.world.get('odile')?.snowHat")
+                    p.wait_for_timeout(500)
+                    shot('hat')
+                    p.evaluate("()=>{HV.auto=true; HV.ui._next();}")
+            else:
+                raise RuntimeError('雪合戦で校長に届かない')
+        elif key=='yubikiri':
+            if args.hands=='left' and old==1:
+                tap('[data-w="nil"]');stage('yubikiriL1');tap('#panel .cast')
+            else:
+                if args.hands=='left' and old==2: shot('shadow')
+                p.evaluate("hands=>auto53battle(hands)",args.hands)
+        elif key=='kagami':
+            if old in (2,3): shot('returned' if old==2 else 'warp')
+            p.evaluate("auto53battle()")
         elif key=='korobi':
             tap('[data-w="vel"]');stage('korobi1');tap('[data-names="to"]');tap('[data-tag="pupilA"]');tap('#panel .cast')
         else:
             p.evaluate("auto53battle()")
         p.wait_for_timeout(25)
         assert not errors,errors
-        if key not in ('brun1','kagami'):
+        if key!='kagami':
             assert p.evaluate("t=>window.result||HV.busy()||!HV.bt||HV.bt.turn!==t",old),key
     raise RuntimeError('手数超過 '+key)
 
@@ -147,6 +213,7 @@ with sync_playwright() as pw:
     p=browser.new_page(viewport={'width':width,'height':height},has_touch=touch)
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e.stack)))
+    p.on('requestfailed',lambda r:errors.append(str(r.url)))
     p.set_default_timeout(12000)
     try:
         p.goto(args.url)
@@ -158,19 +225,8 @@ with sync_playwright() as pw:
           await HV.begin(s);}""")
         for key in args.ids or p.evaluate("Object.keys(Ch2.fights)"):
             play(key)
-        p.evaluate("()=>{HV.S.step='xx';HV.S.phase='after';HV.winterFight.shop('uncle')}")
-        tap('[data-forge="mebae"]');tap('[data-do]')
-        p.wait_for_function('()=>!HV.busy()')
-        assert p.evaluate("HV.S.mods.mebae===1&&HV.S.items.hoshi===1")
-        p.evaluate("()=>{HV.winterFight.shop('uncle')}")
-        shot('forge');tap('[data-e="tsurara"]')
-        assert p.evaluate("HV.S.bag.includes('tsurara')&&HV.S.coin>=0")
-        tap('#over .x');p.evaluate("()=>{HV.winterFight.shop('hanne')}")
-        tap('[data-i="toji"]');p.wait_for_function('()=>!HV.busy()')
-        assert p.evaluate("HV.F('help_hanne')&&HV.S.items.toji>0")
-        gear_sheet()
         assert not errors,errors
-        print('店・鍛冶・杖の描画 合格',flush=True)
+        print('全戦終了',flush=True)
     except Exception:
         print(errors[:4],flush=True)
         print(p.evaluate("()=>[window.result,window.HV?.S?.step,HV.bt?.turn,HV.lock,HV.sp?.who,HV.sp?.fx,HV.sp?.to,document.body.innerText.slice(-340)]"),flush=True)

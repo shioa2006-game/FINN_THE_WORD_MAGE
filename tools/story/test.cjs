@@ -13,7 +13,7 @@ const {rows,steps}=base.doc;
 for (const r of rows) {
   assert(!/HV\.winter|\.opt\.winter|cfg\.winter|HV\.S\.ch\s*(?:!==|===)\s*2/.test(r.text+r.when),r.id);
   if (r.file==='fight' || r.file==='battle') {
-    assert(!/鏡に うつされて|カラスが 名札を|小指を つたって|つららが とけた|のばし歌|手のひらが、みんなを|ぜんたいこうげき|鏡の中|ひらりと かわした/.test(r.text),r.id);
+    assert(!/雪玉を 投げた|指に 力が もどった|鏡に うつされて|カラスが 名札を|小指を つたって|つららが とけた|のばし歌|手のひらが、みんなを|ぜんたいこうげき|鏡の中|ひらりと かわした/.test(r.text),r.id);
   }
   assert(r.tag!=='TR.mira' && !(r.tag==='G.desc' && r.text.includes('鍛え')),r.id);
 }

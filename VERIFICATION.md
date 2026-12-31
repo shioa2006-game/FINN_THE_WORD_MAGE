@@ -1,5 +1,7 @@
 # 検証記録　言葉の魔法使いフィン v0.1.0
 
+[v0.6.0 第二章刷新の通し試験、保存・操作・目視確認](docs/phase5-6/VERIFICATION.md)（攻略と結末を含む）
+
 [v0.5.1 安定版の統合検証](docs/phase5-4-e/VERIFICATION.md)（両章の攻略と結末を含む）
 
 [v0.5.0 第二章の本編検証](docs/phase5-3-b/VERIFICATION.md)（攻略と結末を含む）。以下は独立時の記録。

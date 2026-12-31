@@ -1,5 +1,7 @@
 # 章のつながりとセーブ
 
+> **第二章 v0.6.0【実】**　旧冬専用の進行は引き継がない。v: 1 の秋と原本、共通設定を維持する。新しい冬の f.winter は 6。既存の秋を再利用できる場合のみ第二章に進める。[保存の検証](../docs/phase5-6/VERIFICATION.md)を参照。 [該当する決定](07_DECISIONS.md#winter56)を従来案より優先する。
+
 [本編での実装と検証](../docs/phase5-3-b/SAVE.md)　v0.5.0 で第一章・第二章間を接続した。以下は設計時点の記録。
 
 [資料の入口](README.md) · [決定記録](07_DECISIONS.md#adopted-flow) · [全体構想](01_MASTER_PLAN.md) · [地図](08_MAP_DESIGN.md) · [二章への引きつぎ](chapters/ch02/END_STATE.md#carry)

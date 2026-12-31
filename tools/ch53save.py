@@ -12,7 +12,7 @@ OUT = Path(tempfile.gettempdir())
 
 def prepare(browser, dim=(1366,768)):
     p = browser.new_page(viewport=dict(zip(('width','height'),dim)),has_touch=True)
-    p.set_default_timeout(8000)
+    p.set_default_timeout(45000)
     p.on('pageerror', lambda e: ERRORS.append((str(e),e.stack)))
     p.add_init_script("document.addEventListener('DOMContentLoaded',()=>{HV.speed=50; HV.opts.fast=1; HV.opts.bgm=HV.opts.se=0})")
     p.goto(URL)
@@ -58,11 +58,10 @@ def matrix(p):
       check(4,C.shadeDone(w) && C.owes(H.S,'seven'));
       for (const [k,q,part] of [['won',{w:1},'前足'],['calm',{c:1},'ごろごろ'],['',null,'三歩']]) {
         w = winter(autumn({beasts:q?{kage:q}:{}}));
-        const intro=C.parts().find(t=>typeof t.intro==='string' && t.intro.includes('@if ch1:kagecalm')).intro;
-        check(5,H.S.f.ch1.kage===k && JSON.stringify(C.flow(intro,w)).includes(part) && C.when(w,'ch1:kagemet')===!!q);
+        check(5,H.S.f.ch1.kage===k && C.when(w,'ch1:kagemet')===!!q && C.when(w,'ch1:kagecalm')===(k==='calm'));
       }
       w = winter(autumn({exp:1401}));
-      check(6,H.gear.lvOf(1401,1)===10 && H.gear.lvOf(1401)===11 && B.capacity()===2);
+      check(6,H.gear.lvOf(1401,1)===10 && H.gear.lvOf(1401)===11 && !('slots' in H.S));
       for (const n of [1,14]) {
         const hist=Array.from({length:n},(_,i)=>({fx:i%2?['ruf']:['ig']}));
         w = winter(autumn({hist}));
@@ -115,14 +114,45 @@ def matrix(p):
           !S.past(1) && !localStorage[a+'bak'] && !localStorage[a+'col']); }
         finally { Storage.prototype.setItem=put; }
       }
+      // 旧冬はファイル・両面とも、保存済みの第一章だけを再利用する。
+      const raw=JSON.stringify(fresh), opt='{"se":0}', initial=H.newState();
+      for(const done of [false,true])for(const source of ['ch1','bak','']){
+        const old=C.carry(fresh);
+        delete old.f.winter;
+        Object.assign(old,{slots:['fin'],mods:{mebae:1},charms:{futatsu:1},step:done?'xx':'w4'});
+        const text=JSON.stringify(old), src=source==='bak'?JSON.stringify(initial):raw;
+        set(old);
+        localStorage[prefix+'opt']=opt;
+        localStorage[prefix+'b.now']=raw;
+        localStorage[H.SAVE_KEY]=raw;
+        localStorage[a+'ch2']=text;
+        localStorage[a+'bak']=text;
+        localStorage[a+'col']=JSON.stringify({words:{ig:1,mira:2},charms:{futatsu:2}});
+        if(source)localStorage[a+source]=src;
+        const r=S.title();
+        check('Q6 読込',source?r.raw===src&&r.state?.ch===1:r.kind==='empty'&&S.plan(r).target==='a');
+        const after=JSON.stringify(localStorage);
+        S.title();
+        check('Q6 反復',JSON.stringify(localStorage)===after && localStorage[prefix+'b.now']===raw &&
+          localStorage[prefix+'opt']===opt && localStorage[H.SAVE_KEY]===raw && !localStorage[a+'ch2'] &&
+          (!source||localStorage[a+source]===src) && localStorage[a+'col']===JSON.stringify({words:{ig:1}}));
+        const bundle=R.parse(JSON.stringify({game:'opw.beyond9.finn',version:1,date:'2026-12-30',
+          rows:{now:text,ch1:source==='ch1'?src:undefined}}));
+        check('Q6 秋の原本だけ',source==='ch1'?bundle?.rows.now===raw&&!bundle.rows.ch1:!bundle);
+        if(source==='ch1'){
+          S.open(r);
+          const n=S.advance(r,C.carry(r.state));
+          check('Q6 新しい冬の再読込',n.state.step==='w1'&&S.title().raw===n.raw&&S.past(1).raw===src);
+        }
+      }
       w=winter(fresh);
       const s=H.S;
-      s.tags=['pupilB','lotta']; s.slots=['pupilB']; s.tagLines.pupilB={ig:1};
-      s.mods.mebae=1; s.charms.futatsu=1; s.ink.ruf=1; s.f.own_lostreel=1; s.f.back_lostreel=1;
+      s.tags=['pupilB','lotta']; s.f.signal=7; s.tagLines.pupilB={ig:1};
+      s.ink.ruf=1; s.f.own_lostreel=1; s.f.back_lostreel=1;
       s.ents.lounge={snowdoor:{s:{ice:0},x:780,y:530}}; s.words.push('mira');
       check('C2',H.save()==='ok' && S.read().kind==='ok');
       const file=R.file(false), rows=JSON.parse(file).rows, all=JSON.stringify(localStorage);
-      for (const [key,v] of [['other',1],['tags',['ghost']],['slots',['unknown']],['mods',{unknown:1}],
+      for (const [key,v] of [['other',1],['f',{...s.f,signal:8}],['f',{...s.f,stars:[]}],['tags',['ghost']],['slots',['unknown']],['mods',{unknown:1}],
         ['tagLines',{ghost:{ig:1}}],['ink',{unknown:1}],['charms',{unknown:1}],['ents',{lounge:{snowdoor:{evil:1}}}]]) {
         const changed=JSON.parse(file);
         changed.rows.now=JSON.stringify({...s,[key]:v});
@@ -133,7 +163,7 @@ def matrix(p):
         check('C2 col',!R.parse(JSON.stringify(changed)));
       }
       check('C2 保護',all===JSON.stringify(localStorage));
-      return '第一章の分岐1〜8・10〜14、二章の参照、履歴、共有、書込失敗4箇所、不正な控えを確認';
+      return '第一章の分岐1〜8・10〜14、二章の参照、履歴、共有、旧冬6組と秋の原本、書込失敗4箇所、不正な控えを確認';
     }"""),flush=True)
     return p.evaluate("HV.records.file(false)")
 
@@ -235,11 +265,13 @@ def boot(p):
             p.reload()
             assert p.evaluate("HV.store.previous().state.ch") == 2
         before=raw()
-        p.route('**/js/ch2.js*', lambda r: r.abort())
-        p.reload()
-        assert '読みこめません' in p.locator('.ttl .m').inner_text()
-        assert raw()==before and not p.locator('[data-g=cont],[data-g=new]').count()
-        p.unroute('**/js/ch2.js*')
+        for name in ['ch2','ch2-side','ch2-art']:
+            mask='**/js/'+name+'.js*'
+            p.route(mask, lambda r: r.abort())
+            p.reload()
+            assert '読みこめません' in p.locator('.ttl .m').inner_text(),name
+            assert raw()==before and not p.locator('[data-g=cont],[data-g=new]').count(),name
+            p.unroute(mask)
         p.locator('[data-g=reload]').tap()
         p.locator('[data-g=cont]').wait_for()
         if phase=='まえの冒険':

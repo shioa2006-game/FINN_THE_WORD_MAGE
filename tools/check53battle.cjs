@@ -9,17 +9,18 @@ for (const [kind,d] of Object.entries(C.things)) H.things[kind] = {kind,...d};
 H.WORDS.mira={id:'mira',kana:'ミラ'}; H.laws.TAG.mira='mira';
 let script = [], records = [];
 H.winter = {world:()=>({F:k=>H.S.f[k],has:k=>H.S.tags.includes(k)}),run:async l=>script.push(...l)};
-H.ui = {log(){},tip(){},toast(){},talkClose(){}};
+H.ui = {log(){},tip(){},toast(){},talkClose(){},say(){}};
+H.stage = {move:async (q,x,y)=>Object.assign(q,{x,y})};
 H.play = {record:l=>records.push(...l.map(q=>q.ev)),hud(){}};
 H.setF = (k,v=1)=>H.S.f[k]=v; H.F=k=>!!H.S.f[k];
 H.audio = {se(){}}; H.wait = async()=>{}; H.gain = n=>H.S.exp+=n;
 require('../js/ch2-battle.js');
 const A = H.winterFight;
-const state = () => Object.assign(C.carry({exp:1650,eq:{staff:'mebae',robe:'seifuku',charm:'none'},words:C.MUST,coin:20,bag:[],hist:[],items:{},beasts:{},wins:0,calms:0}),{tags:C.TAGS,slots:['pupilB','brun','mike']});
+const state = () => Object.assign(C.carry({exp:1650,eq:{staff:'mebae',robe:'seifuku',charm:'none'},words:C.MUST,coin:20,bag:[],hist:[],items:{},beasts:{},wins:0,calms:0}),{tags:C.TAGS});
 H.S = state();
 function battle(id, options={}) {
   const s = H.S, cfg = A.setup(id,s), hero = G.hero(s);
-  H.bt = B.create({hero,lotta:!cfg.solo&&G.lotta(hero.lv),nils:!cfg.solo&&G.nils(hero.lv),opt:cfg.opt,foes:cfg.foes,slots:s.slots,
+  H.bt = B.create({hero,lotta:!cfg.solo&&G.lotta(hero.lv),nils:!cfg.solo&&G.nils(hero.lv),opt:cfg.opt,foes:cfg.foes,
     env:cfg.env.map((k,i)=>H.thing(k==='lamp'?'rlamp':k,'env'+i,700,500)),...options});
   A.arrange(H.bt,cfg);
   return H.bt;
@@ -27,24 +28,20 @@ function battle(id, options={}) {
 const cast = (b,id,words,to,letter)=>[...A.cast(b,{who:typeof id==='string'?{id}:id,fx:words.split(' '),to,letter})].slice(1).flatMap(st=>st.hits);
 const get = id=>B.get(H.bt,id);
 async function main(){
-  assert.equal(Object.keys(C.fights).length,15);
-  assert.equal(Object.keys(C.fights).filter(id=>C.fights[id].must).length,8);
+  assert.equal(Object.keys(C.fights).length,14);
+  assert.equal(Object.keys(C.fights).filter(id=>C.fights[id].must).length,7);
   assert.equal(G.lvOf(3000,1),10); assert.equal(G.lvOf(3000,2),15); assert.equal(G.lvOf(1400,2),11);
-  assert.equal(G.base(13).breath,10); assert.equal(G.NEED[15],2600);
-  for (const [k,words] of Object.entries(C.forge.best)){
-    const s = state(); s.eq.staff=k;
-    const before=G.hero(s); s.mods[k]=2;
-    const after=G.hero(s);
-    assert.equal(after.power,before.power+2);
-    for (const w of words) assert.equal(after.gear['+'+w],(before.gear['+'+w]||0)+2);
-  }
+  assert.equal(G.base(13).breath,11); assert.equal(G.NEED[15],2600);
+  assert.equal(G.base(11).breath,10);
+  assert.deepEqual(Object.keys(C.voices).sort(),['fin','lotta','pupilB']);
+  assert(!C.charms && !C.forge && !C.rules.tag && !C.fights.brun1);
   H.S.ch=1; assert.equal(G.MAXLV,10); assert.equal(G.hero(H.S).lv,10);
   assert.deepEqual(G.stock(),['pan','drop','kona']);
   H.S.ch=2; assert.equal(G.MAXLV,15); assert.equal(G.stock().includes('fluff'),true);
-  let xp = 0;
+  let xp = 0, side = 0;
   for (const [id,f] of Object.entries(C.fights)){
     H.S=state();
-    if (f.must) xp+=C.expOf(id,H.beasts);
+    if (f.must) xp+=C.expOf(id,H.beasts); else side+=C.expOf(id,H.beasts);
     let b = battle(id);
     assert.equal(B.foes(b).length, f.foes.length);
     assert.equal(b.ents.filter(e=>e.side==='a').length,f.solo?1:3);
@@ -70,76 +67,130 @@ async function main(){
     await attempt('win'); await attempt('win'); assert(H.F('f_'+id)); assert.equal(H.S.exp,old+C.expOf(id,H.beasts));
     if(f.anyEnd){H.S=state(); await attempt('lose'); assert(H.F('l_'+id)); assert(H.F('f_'+id)); assert.equal(H.S.exp,old+C.expOf(id,H.beasts));}
   }
-  assert.equal(xp,837);
+  assert.equal(xp,767);
+  assert.equal(side,1020);
+  H.S=state();
+  const flying=b=>C.rules.find(H,b,{sel:['ruf']}).map(q=>q.id);
+  const snow=battle('snowball');
+  assert.deepEqual(flying(snow),['snow1','snow2','snow3']);
+  assert.equal(cast(snow,{sel:['ruf']},'ig').length,3);
+  for(const u of B.foes(snow))assert.equal(B.enemyAct(snow,u).k,'skip');
+  B.endRound(snow);
+  const snowCfg=A.setup('snowball',H.S);
+  await snowCfg.onTurn(snow);
+  assert.deepEqual(flying(snow),[]);
+  assert.equal(get('bigSnow').size,3);
+  cast(snow,'bigSnow','ruf');
+  assert.equal(B.enemyAct(snow,B.foes(snow)[0]).k,'skip');
+  B.endRound(snow);
+  await snowCfg.onTurn(snow);
+  assert(flying(snow).includes('bigSnow'));
+  assert(get('odile'));
+  const toHat=cast(snow,'bigSnow','gran vel','odile');
+  assert.equal(get('bigSnow').size,4);
+  assert.equal(await A.afterCast(snow,{},toHat,snowCfg),'win');
+  assert(H.F('snowball_odile'));
+
   H.S = state();
   let b = battle('katappo'); cast(b,'katappo1','vel','katappo2');
   assert.equal(B.outcome(b),'win'); assert(b.ents.filter(e=>e.side==='e').every(e=>e.gone==='calm'));
   b=battle('mogomogo');
   assert.equal(new Set(b.opt.voices).size,3);
-  for(const u of B.foes(b)){
-    const h=cast(b,u.id,'vel',{name:u.m.to})[0];
-    assert.equal(h.say,C.voices[u.m.to].read); assert.equal(u.gone,'calm');
+  assert.equal(flying(b).length,3);
+  const wrong=cast(b,'mogomogo1','vel',{name:b.opt.voices[2]})[0];
+  assert.match(wrong.note,/オーケ|フィン|ロッタ/);
+  assert.equal(B.foes(b).length,3);
+  for(const name of Object.keys(C.voices)){
+    b=battle('mogomogo');
+    const u=B.foes(b).find(e=>e.m.to===name);
+    const h=cast(b,u.id,'vel',{name})[0];
+    assert.equal(h.say,C.voices[name].read); assert.equal(u.gone,'calm');
+    assert.equal(B.outcome(b),'win');
+    assert.equal(b.ents.filter(e=>e.m?.read).length,1);
   }
-  b=battle('tsurara'); cast(b,'env0','ak'); assert.equal(B.outcome(b),'win');
+  b=battle('tsurara');
+  assert.deepEqual(flying(b),['tsurara2','tsurara4']);
+  cast(b,'tsurara1','ruf');
+  assert(!get('tsurara1').s.perch);
+  assert.equal(flying(b).length,3);
+  B.endRound(b);
+  assert.equal(flying(b).length,4);
+  cast(b,'env0','ak'); assert.equal(B.outcome(b),'win');
   b=battle('karasu');
-  const hits=cast(b,'env0','mira',{sel:['vita','non','ami']},'lumi');
+  assert.deepEqual(flying(b),['karasu1','karasu2']);
+  cast(b,'karasu1','non ruf');
+  assert.deepEqual(flying(b),['karasu2']);
+  cast(b,'karasu1','mira','karasu2','heavy');
+  assert.equal(flying(b).length,0);
+  cast(b,'karasu2','non mira');
+  assert.deepEqual(flying(b),['karasu2']);
+  cast(b,'karasu1','ruf');
+  assert.equal(flying(b).length,2);
+  cast(b,'env0','mira','karasu1','ig');
+  assert.equal(B.foes(b).length,2);
+  const hits=cast(b,'env0','mira',{sel:['ruf']},'lumi');
   assert(hits.length>=2); assert.equal(B.outcome(b),'win');
+  b=battle('yubikiri');
+  assert.match(cast(b,'yubikiriL1','tor')[0].note,/手首/);
   b=battle('yubikiri');
   const u=get('yubikiriR1'), z=get('yubikiriL1');
   cast(b,'env1','mira',u.id,'ig'); B.endRound(b); assert(z.s.fire);
   cast(b,z.id,'non mira'); assert(!z.s.fire);
   B.strike(b,u,300); B.endRound(b); assert(b.canName);
   assert.equal(await A.command(b),'win'); assert.equal(z.gone,'calm'); assert(H.F('c_yubikiri'));
+  for(const order of [['R','L'],['L','R']]){
+    b=battle('yubikiri');
+    const [first,last]=order.map(hand=>get('yubikiri'+hand+'1'));
+    B.strike(b,first,first.hp-1);B.endRound(b);assert(!b.canName);
+    B.strike(b,first,1);B.endRound(b);assert(b.canName);
+    assert.deepEqual(B.foes(b).map(u=>u.id),[last.id]);
+    B.strike(b,last,last.hp);assert.equal(B.outcome(b),'win');
+  }
+  b=battle('yubikiri');
+  B.foes(b).forEach(q=>{q.hp=4;});
+  cast(b,{sel:['vita','non','ami']},'tor');
+  assert.equal(B.outcome(b),'win');
+  H.S.hist=[{fx:['tor','tor']}];
   b=battle('kagami');
   const mirror=get('kagami1'), cfg=A.setup('kagami',H.S);
-  cast(b,'fin','sana'); B.enemyAct(b,mirror); B.endRound(b); assert.deepEqual(mirror.intent.back,['sana']);
+  cast(b,'fin','sana'); B.enemyAct(b,mirror);
+  assert.equal(mirror.m.copy,null);
+  for(let i=0;i<2;i++){B.endRound(b);B.enemyAct(b,mirror);}
+  B.endRound(b);
+  cast(b,mirror.id,'sana'); B.enemyAct(b,mirror); B.endRound(b); assert.deepEqual(mirror.intent.back,['sana']);
   get('fin').hp=10; B.enemyAct(b,mirror); assert.equal(get('fin').hp,36);
   B.endRound(b); B.enemyAct(b,mirror); B.endRound(b); cast(b,mirror.id,'ig ig');
   B.enemyAct(b,mirror); B.endRound(b); assert(mirror.m.copy);
   cast(b,mirror.id,'non mira'); assert(!mirror.m.copy); assert.equal(B.enemyAct(b,mirror).k,'skip');
-  B.strike(b,mirror,340); await cfg.onTurn(b);
-  assert(get('lotta').t.still); assert.equal(A.friend(b,'lotta'),null);
-  const call=cast(b,{name:'lotta'},'sana'); assert.equal(call[0].ev,'called');
-  await A.afterCast(b,{},call,cfg); assert.equal(get('lotta').t.still,0);
-  for (let i=1;i<=6;i++){
-    B.endRound(b); await cfg.onTurn(b);
-    if(i===3) assert(get('fin').t.still); if(i===4) assert(!get('fin').t.still); if(i===6) assert.equal(b.face,'nils');
-  }
-  B.strike(b,mirror,999);assert.equal(cfg.after1(b),'win');
+  B.endRound(b);
+  assert.equal(mirror.m.open,true);
+  assert.equal(B.strike(b,mirror,20,{w:'tor'}),27);
+  B.strike(b,mirror,999);assert(mirror.m.phase2);B.strike(b,mirror,999);assert.equal(cfg.after1(b),'win');
   b=battle('korobi');cast(b,'korobi1','vel',{name:'pupilA'});assert.equal(B.outcome(b),'win');
   H.S.hist=[{fx:['sana']},{fx:['ig']}];
   b=battle('three');H.S.hist[0].fx[0]='ig';assert.equal(get('mirrorFin1').intent.k,'idle');
+  const hidden=get('mirrorNils1'); assert(!hidden.s.hid); B.enemyAct(b,hidden);assert(hidden.s.hid);
   B.endRound(b);assert.equal(get('mirrorFin1').intent.k,'breath');
   b=battle('nushi');B.endRound(b);B.endRound(b);
   const fish=get('nushi1'); B.enemyAct(b,fish); B.endRound(b); assert(fish.m.under);
   cast(b,'env0','mira',fish.id,'ice'); assert.equal(B.enemyAct(b,fish).k,'skip');
   H.S=state();
-  for (const name of C.TAGS) {
-    b=battle('brun1'); b.slots=[name,'lotta'];
-    const reply=Rtag(b,name);
-    assert(!reply.why); assert(A.tagWhy(name)); assert(A.tagWhy('lotta'));
-    B.endRound(b); assert(A.tagWhy(name));
-    A.item(b,'cookie',name); assert.equal(A.tagWhy(name),'');
-  }
-  b=battle('brun2'); Rtag(b,'borg'); B.endRound(b); const half=B.enemyAct(b,get('brun21'));
-  assert(half.shield);assert(!b.shield);
-  b=battle('brun1');Rtag(b,'brun');b.voice=0;
-  assert.equal(B.check(b,{who:{id:'fin'},fx:['sana']}),'');cast(b,'fin','sana');assert.equal(b.voice,0);
-  H.S.eq.staff='mizukagami'; H.S.ink.mira=2; b=battle('brun1');
+  H.S.eq.staff='mizukagami'; H.S.ink.mira=2; b=battle('brun2');
   const field = {who:{id:'env2'},fx:['mira'],to:{sel:['non','ak']}};
   assert.equal(B.cost(field),3); assert.equal(B.voiceCost(b,field),1);
-  H.S.eq.charm='rousoku';b=battle('brun1');get('fin').hp=1;
+  H.S.eq.charm='rousoku';b=battle('brun2');get('fin').hp=1;
   B.strike(b,get('fin'),100);assert.equal(get('fin').hp,1);B.strike(b,get('fin'),100);assert(get('fin').down);
-  b=battle('brun1');b.request={nils:'nanori'};A.friend(b,'nils');
-  assert.equal(get('brun11').intent.t,'nils');assert.equal(B.enemyAct(b,get('brun11')).hits[0].ev,'dodge');
-  b=battle('brun1');cast(b,'brun11','som ami');assert.equal(get('brun11').t.sleep,3);
-  b.request={lotta:'sing'};A.friend(b,'lotta');assert.equal(get('brun11').t.sleep,4);
-  b=battle('brun1');get('fin').hp-=5;assert.equal(cast(b,'fin','sana vel','brun11')[1].dmg,5);
-  b=battle('brun1');cast(b,'fin','ami mira','lotta');get('lotta').hp-=40;get('fin').hp-=10;cast(b,'fin','sana');assert.equal(get('lotta').hp,get('lotta').max-30);
-  b=battle('brun1');const n=cast(b,'brun11','tor')[0].dmg;
-  b=battle('brun1');cast(b,'fin','nil non nil');assert.equal(cast(b,'brun11','tor')[0].dmg,2*n);
-  for (const k of Object.keys(C.charms)) assert(records.includes(k),k);
-  console.log('合格　必須8戦 '+xp+'経験、任意7戦、名札'+C.TAGS.length+'枚、仲間2技、まじない4つ、杖8本、章別上限・報酬・鏡・しおり');
+  b=battle('brun2');b.request={nils:'nanori'};A.friend(b,'nils');
+  assert.equal(get('brun21').intent.t,'nils');assert.equal(B.enemyAct(b,get('brun21')).hits[0].ev,'dodge');
+  b=battle('brun2');cast(b,'brun21','som som');assert.equal(get('brun21').t.sleep,2);
+  b.request={lotta:'sing'};A.friend(b,'lotta');assert.equal(get('brun21').t.sleep,3);
+  b=battle('karasu');const words=A.cast(b,{who:{id:'env0'},fx:['ak','mira'],letter:'ig',to:'karasu1'});
+  words.next();
+  assert(get('env0').s.fire);
+  assert.equal(words.next().value.hits[0].ev,'sizzle');
+  assert(!get('env0').s.fire);
+  assert.equal(words.next().value.hits[0].ev,'nocopy');
+  assert(!get('karasu1').s.fire);
+  console.log('合格　必須7戦 '+xp+'経験、任意7戦 '+side+'経験、雪玉・飛行・配達・手の左右と同時・鎮静・鏡・仲間2技・複合文・報酬の一回性');
 }
-function Rtag(b,name){return C.rules.tag(H,b,name,true);}
 main().catch(e=>{console.error(e);process.exitCode=1;});

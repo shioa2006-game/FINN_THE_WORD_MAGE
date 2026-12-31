@@ -1,5 +1,7 @@
 # 『言葉の魔法使いフィン』ストーリー制作資料
 
+**第二章 v0.6.0 の入口**　[24場面と進行条件](chapters/ch02/SCENES.md) ・ [制作責任者の決定6件](07_DECISIONS.md#winter56) ・ [章末の情報差](chapters/ch02/END_STATE.md) ・ [検証と未確認点](../docs/phase5-6/VERIFICATION.md)。以下、旧工程の記録と区別して使う。
+
 > **制作担当向け。各章の結末・攻略・未公開の原案を扱う。** ゲームの入口や一般向け README には転載しない。リポジトリと同じ公開範囲なので、外部に出せない情報は置かない。
 
 実装された出来事を調べる入口は [第1章](chapters/ch01/README.md)。台詞を探すときは [本筋](chapters/ch01/SCRIPT.md)・[寄り道](chapters/ch01/OPTIONAL.md)・[反応](chapters/ch01/REACTIONS.md) を使う。続きを構想する前には [章末の情報差](chapters/ch01/END_STATE.md) と [照合記録](reviews/CH01.md) を先に読む。
@@ -69,7 +71,7 @@ git diff -- story
 Phase 5.0-B（2026-12-30）で 01〜07 と人物の資料、5.0-B-2 で [08 地図](08_MAP_DESIGN.md)、5.0-C で [第2章の詳細設計](chapters/ch02/README.md) を書き、5.0-C-2 で不整合を直して、設計の十一件を正式決定にした。5.0-C-3 で、全七章に共通の [09 章のつながりとセーブ](09_CHAPTER_FLOW.md)を足し、5.0-C-4 で残る四件も決まった。**第2章の実装の前の設計は、ここでひと区切り。**Phase 5.3-A-1（2026-12-31）で、[台本・データ・環境オブジェクト](../lab/content-phase5-3-a1/README.md)がそろった。[Phase 5.3-B](../docs/phase5-3-b/README.md) で本編に統合した。 第三章より後は、[決まったこと](07_DECISIONS.md#adopted)を除いて原案か提案。
 
 1. はじめて読む人は、[全体構想](01_MASTER_PLAN.md) → [決まったこと](07_DECISIONS.md#adopted) → [第2章の入口](chapters/ch02/README.md) の順に読む。
-2. 第2章の台本は、[第2章の設計で決まったこと](07_DECISIONS.md#adopted-ch02)にそって書いた。統合の前に判断を待つものは、いまはない。直すときは制作室の `data/` を直し、`node lab/content-phase5-3-a1/tools/story.cjs --write` で原文を作りなおす。新しく決まったことは 07 に決定者と日付を書き、関係する資料の【提】を【決】へ変える。
-3. 台本は、[場面](chapters/ch02/SCENES.md)の行の上限を守り、[執筆ガイド](06_WRITING_GUIDE.md)と、登場する人物の[個別資料](characters/README.md)を読んで書く。第2章の原文は [SCRIPT](chapters/ch02/SCRIPT.md)・[OPTIONAL](chapters/ch02/OPTIONAL.md)・[REACTIONS](chapters/ch02/REACTIONS.md)。
-4. [第二章の本編接続と検査](../docs/phase5-3-b/README.md)、[保存の検証](../docs/phase5-3-b/SAVE.md)を参照。制作室の原文を直したら本編でも通して確かめる。
+2. 第2章は[改訂の決定](07_DECISIONS.md#winter56)を優先する。統合の前に判断を待つものは、いまはない。直すときは制作室の `data/` を直し、`node lab/content-phase5-3-a1/tools/story.cjs --write` で原文を作りなおす。新しく決まったことは 07 に決定者と日付を書き、関係する資料の【提】を【決】へ変える。
+3. 台本は、[場面](chapters/ch02/SCENES.md)の目的と判定を確認し、[執筆ガイド](06_WRITING_GUIDE.md)と、登場する人物の[個別資料](characters/README.md)を読んで書く。第2章の原文は [SCRIPT](chapters/ch02/SCRIPT.md)・[OPTIONAL](chapters/ch02/OPTIONAL.md)・[REACTIONS](chapters/ch02/REACTIONS.md)。
+4. [第二章の本編接続](../docs/phase5-6/README.md)、[保存を含む検証](../docs/phase5-6/VERIFICATION.md)を参照。制作室の原文を直したら本編でも通して確かめる。
 5. 第1章の小さな点（R15〜R19）と、未修正の不具合（R21・R22）は、[照合記録](reviews/CH01.md)で追う。

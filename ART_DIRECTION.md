@@ -1,5 +1,7 @@
 # 言葉の魔法使いフィン　絵と動きの手引き
 
+第二章 v0.6.0 は [冬の画面・演出と検証](docs/phase5-6/ART.md) を参照。実行中の状態と選択範囲を同じ個体から描き、場面の節目は本編の Canvas と会話の中で演出する。
+
 ONE PROMPT WORLDS Beyond9 v0.1.0　第一章「塔は六つ、影は七つ」
 
 物語後半の演出条件に触れる。まず [扉絵](docs/visual-comparison/01-title.webp) と [三人の表情](docs/visual-comparison/25-expressions.webp) を見る。

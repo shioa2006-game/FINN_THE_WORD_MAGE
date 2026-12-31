@@ -23,14 +23,20 @@ def check(browser, url):
     page.on('pageerror', lambda e: errors.append(e.message))
     page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
     page.on('requestfailed', lambda r: errors.append((r.url, r.failure)))
-    page.on('response', lambda r: responses.update({r.url: r}) if r.ok else errors.append((r.url, r.status)))
+    def record(r):
+        if r.ok:
+            responses[r.url]=r
+        elif r.status != 304 or r.url not in responses:
+            errors.append((r.url,r.status))
+    page.on('response',record)
     page.set_default_timeout(60000)
     page.goto(url)
     page.locator('.ttl .version').wait_for()
     version = page.locator('meta[name=version]').get_attribute('content')
     title = page.locator('.ttl .version').text_content()
     print(browser.version, page.url, version, title, flush=True)
-    assert version == '0.5.1' and title.endswith('v' + version)
+    assert version == '0.6.0' and title.endswith('v' + version)
+    assert page.evaluate('HV.flow.ready() && Ch2.scenes.length===23 && Ch2.parts().length===46')
     page.screenshot(path=out / 'title.jpg')
     paths = page.evaluate("""() => [...document.querySelectorAll('script[src],link[rel=stylesheet]')]
         .map(el=>el.getAttribute('src')||el.getAttribute('href'))""")
@@ -53,6 +59,7 @@ def check(browser, url):
     page.evaluate('HV.auto=true;HV.autoPick=0;HV.speed=50')
     page.locator('[data-g=new]').click()
     page.wait_for_function("HV.S.step==='v1' && !HV.busy() && HV.world.place==='village'")
+    assert page.evaluate('HV.flow.ready() && Ch2.scenes.length===23 && Ch2.parts().length===46')
     page.screenshot(path=out / 'village.jpg')
     page.reload()
     page.evaluate('HV.auto=true;HV.autoPick=0;HV.speed=50')

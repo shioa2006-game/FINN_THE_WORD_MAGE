@@ -527,10 +527,10 @@
 | [book 68](../../../../js/book.js#L68) | 魔法書・画面操作 / PG / gear.charm | おまもり |
 | [book 68](../../../../js/book.js#L68) | 魔法書・画面操作 / PG / gear | &lt;h2&gt;もちもの&lt;small&gt;Lv${h.lv}　HP ${h.hp}　声 ${h.voice}　息 ${h.breath}語　魔 |
 | [book 71](../../../../js/book.js#L71) | 魔法書・画面操作 / K.gearModal | &lt;div class="bd"&gt;&lt;/div&gt;&lt;div class="opts"&gt;&lt;button type="button" cla |
-| [book 78](../../../../js/book.js#L78) | 魔法書・画面操作 / HV.give | &lt;b&gt;${e.name}&lt;/b&gt;を 手に入れた！&lt;br&gt;${e.t} |
-| [book 78](../../../../js/book.js#L78) | 魔法書・画面操作 / HV.give | さっそく 身につけた。（かえるときは 魔法書の「もちもの」） |
-| [book 83](../../../../js/book.js#L83) | 魔法書・画面操作 / K.opt | &lt;h2&gt;設定&lt;/h2&gt;&lt;div class="row"&gt;&lt;label for="musicVol"&gt;音楽&lt;/label&gt;&lt;inpu |
-| [book 90](../../../../js/book.js#L90) | 魔法書・画面操作 / K.opt | &lt;h2&gt;記録&lt;/h2&gt;&lt;p&gt;記録できていない分が きえます。タイトルに もどりますか？&lt;/p&gt;&lt;div class="opts"&gt; |
+| [book 73](../../../../js/book.js#L73) | 魔法書・画面操作 / HV.give | &lt;b&gt;${e.name}&lt;/b&gt;を 手に入れた！&lt;br&gt;${e.t} |
+| [book 73](../../../../js/book.js#L73) | 魔法書・画面操作 / HV.give | さっそく 身につけた。（かえるときは 魔法書の「もちもの」） |
+| [book 78](../../../../js/book.js#L78) | 魔法書・画面操作 / K.opt | &lt;h2&gt;設定&lt;/h2&gt;&lt;div class="row"&gt;&lt;label for="musicVol"&gt;音楽&lt;/label&gt;&lt;inpu |
+| [book 85](../../../../js/book.js#L85) | 魔法書・画面操作 / K.opt | &lt;h2&gt;記録&lt;/h2&gt;&lt;p&gt;記録できていない分が きえます。タイトルに もどりますか？&lt;/p&gt;&lt;div class="opts"&gt; |
 
 ## 入力の照合
 
@@ -540,14 +540,14 @@
 - [sides.js](../../../../js/sides.js)　da73d44ef903c08850e6263f25f0389a61e3291bd662c85770285b2f337d4006
 - [things.js](../../../../js/things.js)　5724fa86ba23bf70ba1b07efa40693c6819dfe13959e74cc15a45b68ffd9b299
 - [places.js](../../../../js/places.js)　9b51bfa03bea187afae7a17d678630f8dc4c9bc3da56f9f34a3667fd1270d904
-- [gear.js](../../../../js/gear.js)　43da7d6372677707c1d27d2eb2db6d2ea9afe635824930d833c6577cbc88660f
+- [gear.js](../../../../js/gear.js)　b6a9eabd64ada038b52a1ab5882811d0846fdd7e7c73717e5984c23cd8e0a275
 - [lexicon.js](../../../../js/lexicon.js)　31ed5348691a5d9628efdef55a316cf046ab341b9ae9528ea60eedde037d5536
-- [book.js](../../../../js/book.js)　7228ce8d13480aea5a9d78d5495a2b6164587d001210c3461247c89706dd6ca9
-- [play.js](../../../../js/play.js)　4225aeac94e9b7147c948e29bc40896ec1e9c72e6389cbf1a8cff449d8f245e4
+- [book.js](../../../../js/book.js)　3c1ba35e0eb916f8e3dfa7a52166ded18e16edeb3f005587e5d62412219f8ec5
+- [play.js](../../../../js/play.js)　29c32f202e8a5912ea1fd8f551859ac24db1f37f7479b6b7e726549252cc4f9d
 - [react.js](../../../../js/react.js)　6f443e384ee657eac3068848fba689afa4a1af10fdce6fb0a267709592a53200
 - [bestiary.js](../../../../js/bestiary.js)　28ae358948e0095078b0b17c1f1bdf88cd8ebffb31f5f99189b59662f80e9973
-- [fight.js](../../../../js/fight.js)　4e6afafbec6b1153ecb550a2beaaa6fc60a3434ecc6003b58b77e999b405e979
-- [battle.js](../../../../js/battle.js)　153734534eca1b67f3c4311dd7b337dc0c8da25c060256cd88ac8194ed62c8ce
+- [fight.js](../../../../js/fight.js)　04b45d05b7ffb9491f0a0d6f806c64c2fd60ced70a2f4666880f35fa8727e5c6
+- [battle.js](../../../../js/battle.js)　137eb17d681cd42d1ab9153dcbb9ed6aed1e327a690497d5b7a9a87f45770264
 - [laws.js](../../../../js/laws.js)　13a41c6e2508b31637405b66f0baed385ed173e59db0c813721a05a9869d96ad
 - [scenes/indoor.js](../../../../js/scenes/indoor.js)　6b238bcb1e4a82ae6198216d2692fcdded1e9714d7644cbe7f1dc76513574913
 - [scenes/outdoor.js](../../../../js/scenes/outdoor.js)　f11a39ef879a607f0843aa2633ecc31872a6e051fe16b7b8bc7c464f5aae8e74

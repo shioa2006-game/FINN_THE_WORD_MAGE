@@ -8,7 +8,8 @@ const join = parts => parts.filter(Boolean).join(' / ');
 // 共通コードにある第二章だけの行動・印。第一章でも立つ noFlee 等は残す。
 const winterBattle = new Set([
   'b.opt.winter','cfg.winter','fin.t.still','e.t.still','u.t.still','h.linked','e.m?.pop',
-  'g.t.dodge','st.shield','it?.sign','HV.bt.away?.[sp.who?.name]','HV.bt.away?.[sp.to?.name]',
+  'g.t.dodge','st.shield','it?.sign','reflection','st.snow',
+  "b.opt.winter==='snowball'","u.d.pair==='yubikiri'","e.d.pair==='yubikiri'","act==='snow'",
   "act.k==='command'","act.k==='tag'","st.act==='sing'","st.act==='nanori'","act==='sing'","act==='nanori'"
 ]);
 const autumn = file => expr => {
@@ -220,6 +221,7 @@ function extract(read) {
       } else if (file==='laws' && scope==='REC') {
         set('OPTIONAL','records',av[0]);add(array.elements[1]===n?'名称':'説明',text);
       } else {
+        if (file==='fight' && scope==='LN' && field==='snow') return false;
         set('REACTIONS',file,join([scope,field]));
         if (call('U.say')) add('吹き出し',say.arguments[1].type==='BinaryExpression'?compact(say.arguments[1]):text,arg(say,0));
         else if (say) add('助言',text,arg(say,0));
