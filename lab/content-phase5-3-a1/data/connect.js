@@ -83,13 +83,15 @@
     if (t && t.refuse && !w.has(id) && !w.F('refused_' + id)) return { kind: 'refuse', txt: t.refuse, set: 'refused_' + id };
     const g = (C.talk[id] || []).find(([x]) => C.when(w, x)); return g ? { kind: 'talk', txt: g[1][w.n('t_' + id) % g[1].length].replace('{kindw}', C.kindWord(w)) } : null;
   };
-  /* 本編の章の表へ。port は 5.3-B が 用意する： world() 窓口w ／ run(行の配列) 台本（既存の ST.play に、追加の命令を足したもの） ／ ask(key) ／ coach(お手本) ／ sides・access（第一章の js/sides.js・js/access.js と おなじ関数の組） */
+  /* 本編の章の表へ。port は 5.3-B が 用意する： world() 窓口w ／ run(行の配列) 台本（既存の ST.play に、追加の命令を足したもの） ／ ask(key) ／ coach(お手本) ／ sides・access（第一章の js/sides.js・js/places.js の HV.access と おなじ関数の組） */
   C.build = (HV, port) => {
     const say = txt => port.run(C.flow(typeof txt === 'function' ? txt(port.world()) : txt, port.world())), val = (x, w) => typeof x === 'function' ? x(w) : x;
     const steps = C.scenes.flatMap(s => s.parts.map(p => ({ id: p.id, ph: s.ph, get at() { return p.any && (!p.intro || port.world().F('in_' + p.id)) ? undefined : p.at || s.at; }, scene: s.id, title: s.title, goal: () => val(p.goal, port.world()) || '', go: p.go, hints: () => val(p.hints, port.world()) || [], coach: p.coach ? () => port.coach(p.coach) : undefined, intro: p.intro ? () => say(p.intro) : undefined, fight: p.fight, ask: p.ask, stay: p.stay ? () => 1 : undefined, reset: p.reset,
       skip: p.skip ? () => p.skip(port.world()) : undefined, test: (R, sp, c) => !!p.test && !!p.test(port.world(), c), near: (R, sp, c) => p.near ? p.near(port.world(), c) : null, outro: p.outro ? () => say(p.outro) : undefined })));
-    const places = {}, scenes = {}; Object.keys(C.places).forEach(id => { const p = C.places[id], old = HV.places[id] || {}, at = p.tower ? C.towerMap(p.tower) : null;
-      places[id] = { map: p.map || old.map || at.map, landmark: p.landmark || old.landmark || at.landmark, open: () => C.openNow(port.world(), id), time: () => val(p.time, port.world()) || 'day', points: p.points, ents: () => HV.party3(...p.party).concat(old.ents && p.winter ? old.ents().filter(e => e && (p.keep || []).includes(e.id)) : [], C.entsOf(port.world(), id).map(e => HV.thing(e.kind, e.id, e.x, e.y, e.o))) }; scenes[id] = Object.assign({}, HV.scenes && HV.scenes[id], p.name ? { name: p.name } : {}); });
+    const art = root.ObjectArt && root.ObjectArt.tower; // 絵の 番号（いすの向き・雪だるまの顔など）は、作画の側が 知っている
+    const places = {}, scenes = {}; Object.keys(C.places).forEach(id => { const p = C.places[id], old = HV.places[id] || {}, at = p.tower ? C.towerMap(p.tower) : p.door ? HV.places[p.door] : null; // 戸口から入る所（家）は、地図では 戸口の場所と おなじ
+     
+      places[id] = { map: p.map || old.map || at.map, landmark: p.landmark || old.landmark || at.landmark, open: () => C.openNow(port.world(), id), time: () => val(p.time, port.world()) || 'day', points: p.points, ents: () => HV.party3(...p.party).concat(old.ents && p.winter ? old.ents().filter(e => e && (p.keep || []).includes(e.id)) : [], C.entsOf(port.world(), id).map(e => HV.thing(e.kind, e.id, e.x, e.y, Object.assign({}, e.o, art ? { seed: art.seedOf(e.kind, e.id, e.o) } : {})))) }; scenes[id] = Object.assign({}, HV.scenes && HV.scenes[id], p.name ? { name: p.name } : {}); });
     const TALK = {}; Object.keys(C.talk).forEach(k => { TALK[k] = () => { const w = port.world(), q = C.talk[k].find(([x]) => C.when(w, x)); return q ? q[1].map(t => t.replace('{kindw}', C.kindWord(w))) : []; }; });
     return { PH: C.PH, places, scenes, sides: port.sides, access: port.access, steps, talks: { TALK, PALTALK: port.palTalk || {} }, fightCfg: id => C.fights[id] || { env: ['stone'] } };
   };

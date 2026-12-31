@@ -35,3 +35,6 @@ for (const id of ['usagi3', 'korobi', 'axel2', 'brun2', 'nushi', 'fubuki', 'thre
 // 影の忘れもの（第一章で のこした分）
 W.go('tw1'); for (const k of C.SHADES) { const e = w.g(k); assert(e, '影が ない ' + k); W.act(on(k, 'non nil')); W.set('shade_' + k); W.dress(); } assert(C.shadeDone(w)); console.log('影の忘れもの：第一章で 一つも あらわしていなくても そろう');
 assert.equal(miss.length, 0); assert.equal(C.lostCount(w), 7);
+// 第一章で 取りのこした装備。獅子と インガに 話せば、一度だけ もらえる。すでに持っていれば、二つ目は 出ない
+for (const [save, name] of [[{ ...BASE1 }, 'やりのこし'], [{ ...BASE1, bag: [...BASE1.bag, 'tategami', 'muffler'], side: { lion: 2, windmill: 2 } }, 'もらいずみ']]) { const Z = sides(save), z = Z.w; for (const [pl, who] of [['court', 'lion'], ['hill', 'inga']]) { Z.go(pl); for (let i = 0; i < 8; i++) Z.act(t(who)); } const n = k => Z.S.bag.filter(q => q === k).length, gave = Z.log.filter(l => /@give (tategami|muffler)/.test(l)).length; assert(n('tategami') === 1 && n('muffler') === 1 && gave === (name === 'やりのこし' ? 2 : 0), `${name} ${n('tategami')} ${n('muffler')} ${gave}`); }
+console.log('第一章で取りのこした装備：一度だけ もらえる');

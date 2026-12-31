@@ -10,7 +10,7 @@
     w1: { name: '雪で ふさがった 戸', judge: '戸の前に 雪が ない（とけた・消えた・浮いた・どいた）', ways: [
       { must: 1, t: 'とかす', do: [on('snowdoor', 'ig')] }, { must: 1, t: '水気を なくす', do: [on('snowdoor', 'non ak')] }, { must: 1, t: '浮かせる', do: [on('snowdoor', 'ruf')] }, { must: 1, t: 'どかす', do: [on('snowdoor', 'vel', 'musicbox')] }, { must: 1, t: 'なにもかも とかす', do: [all('ak', 'ig')] }] },
     w4: { name: 'どこかで 寝ている オーケ', judge: 'オーケが 返事を して、居場所が 分かった', ways: ['ruf', 'ig', 'ak', 'sana', 'ami', 'tor', 'non ig'].map((fx, i) => ({ must: 1, t: ['浮かぶ', '「あちっ」', 'びしょぬれ', 'らくになる', '「……おう」', 'びりっ', 'ひんやり'][i], do: [name('pupilB', fx)] })).concat([{ t: 'いびきが 大きくなる', do: [name('pupilB', 'som')] }, { t: '光る', do: [name('pupilB', 'lumi')] }]) },
-    o1: { name: '名前を聞く扉', judge: '三人とも 名のった', ways: [
+    o1: { name: '名前を聞く扉', judge: '三人とも 名のった', end: 'o1b', ways: [
       { must: 1, t: 'フィンから', do: [{ ask: 'door', tag: 'fin' }, { ask: 'door', tag: 'lotta' }, { ask: 'door', opt: 'three' }] }, { must: 1, t: 'ロッタから', do: [{ ask: 'door', tag: 'lotta' }, { ask: 'door', tag: 'odile' }, { ask: 'door', tag: 'fin' }, { ask: 'door', opt: 'voice' }, { ask: 'door', opt: 'three' }] }] },
     o2: { name: '影だけの 落としもの', judge: '八つとも 影でなくなった', ways: [
       { must: 1, t: 'かくれているもの ぜんぶ', do: [all('nil', 'non nil')] }, { must: 1, t: '一つずつ', do: ['lostsock', 'lostglove', 'lostcrown', 'lostflute', 'lostlens', 'losthammer', 'lostreel', 'lostspoon'].map(i => on(i, 'non nil')) }] },
@@ -19,7 +19,7 @@
       { must: 1, t: 'パンの粉 → モルテン先生', do: [on('vialbread', 'vel', { name: 'morten' })] }, { must: 1, t: '蝋の塔 → 校長先生', do: [on('vialseven', 'vel', { name: 'odile' })] }, { must: 1, t: '潮の結び目 → フィン', do: [on('vialsea', 'vel', { name: 'fin' })] }, { must: 1, t: 'まちがえてから', do: [on('vialbread', 'vel', { name: 'lotta' }), on('vialbread', 'vel', { name: 'morten' })] }, { must: 1, t: '前髪のびんを さわがせる', do: [on('vialrow', 'ruf')] }] },
     q1: { name: '四つの鐘', judge: '一の鐘から 四の鐘まで、だんだん ひくい', ways: [
       { must: 1, t: '水を ならす', do: [on('bell1', 'non ak'), on('bell2', 'ak'), on('bell3', 'non ak'), on('bell4', 'ak')] }, { must: 1, t: '鐘を 入れかえる', do: [on('bell1', 'vel', 'bell2'), on('bell3', 'vel', 'bell4')] }, { must: 1, t: '熱で 水を とばす', do: [on('bell1', 'ig'), on('bell2', 'ak'), on('bell3', 'non ak'), on('bell4', 'ak')] }, { t: '大きさを かえる', do: [on('bell1', 'non gran'), on('bell3', 'non gran'), on('bell2', 'gran'), on('bell4', 'gran'), on('bell4', 'gran')] }] },
-    q2: { name: '灯りの消えた 九つの家', judge: '九つの家が、同時に 光っている', from: 'q2c', ways: [
+    q2: { name: '灯りの消えた 九つの家', judge: '九つの家が、同時に 光っている', from: 'q2c', end: 'q2d', ways: [
       { must: 1, t: '「イグでない もの」へ 写す', do: [on('everflame', 'mira', 'house1', 'lumi'), on('everflame', 'mira', { sel: ['non', 'ig'] }, 'lumi')] }, { must: 1, t: '一けんずつ 写す', do: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => on('everflame', 'mira', 'house' + i, 'lumi')) }, { must: 1, t: '家から 家へ', do: [on('everflame', 'mira', 'house1', 'lumi'), on('house1', 'mira', { sel: ['non', 'lumi'] }, 'lumi')] }, { t: 'ルミを じかに', do: [all('non ig', 'lumi')] }] },
     q4: { name: '鏡の中にだけ 立つ杖', judge: '杖が、うつっているだけで なくなった', ways: [{ must: 1, t: '本物に もどす', do: [on('oldmirror', 'ruf'), on('oldmirror', 'non mira')] }] },
     j1: { name: 'はなれない 約束の手', judge: '手が ほどけた', from: 'j1b', ways: [{ must: 1, t: '部屋の名を 告げる', do: [{ fight: 'name' }] }, { must: 1, t: 'さいごまで', do: [{ fight: 'ko' }] }] },
@@ -34,5 +34,7 @@
   C.miraSeen = { frostpane: 'lounge', icefountain: 'court', classpane: 'class', handmirror: 'hall', vialrow: 'tw2', basin: 'tw4', icefall: 'gorge' };
   // 任意の五語が 二章で 読めるところ（三つで よみとける）
   C.sightOf = { som: ['tw2cat', 'bed', 'choir'], tera: ['terapost', 'lion', 'gpillar'], lumi: ['lumilamp', 'everflame', 'oldlamp'], gran: ['granstone', 'bigkabu', 'bigtree'], vita: ['bellbeam', 'mike', 'owl'] };
+  // その部分で 判定する謎。from は 解きはじめ、end は 判定する部分（同じなら from だけ）
+  C.puzzleAt = id => Object.entries(C.puzzles).filter(([k, q]) => (q.end || q.from || k) === id).map(([, q]) => q)[0] || null;
   if (typeof module !== 'undefined') module.exports = C;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,5 +1,6 @@
 /* 第二章の場所。map・landmark の単位は絵地図（1000×520）、置くものは舞台（1600×900、足もと中央）。
  * ents は置くものの表。[kind, id, x, y, 追加]。追加の if は C.when の条件（&で つなぐ）。
+ * 追加の then は、解いたあとの すがた。[[条件, 足す項目], …]。入りなおしても、前から できていたように 置く（st は足しあわせる）。
  * 追加の z は重なり順。足もとの y のかわりに使う（卓や炉の上の物は、その物より少し大きい値。床にひらたい物は小さい値）。
  * 塔の七層は断面の地図（window: 窓の中心）から えらぶ。前からある場所は、秋の物を消さず keep に残すものを書く。 */
 (function (root) {
@@ -11,9 +12,10 @@
 
   // ---- 塔。背景は Phase 5.3-A-2 の grounds（tw1〜tw7、landing） ----
   const floor = (n, name, o) => place('tw' + n, name, Object.assign({ tower: n, time: 'night', bgm: 'tower' }, o));
+  const SEEN = { if: '!took', then: [['step>o2', { st: { hid: 0 } }]] };
   floor(1, '一層　なくしたもの', { open: 'step>=o2', party: [400, 610], ents: [
-    ['lostsock', 'lostsock', 470, 470, { if: '!took' }], ['lostglove', 'lostglove', 600, 478, { if: '!took' }], ['lostcrown', 'lostcrown', 730, 470, { if: '!took' }], ['lostflute', 'lostflute', 850, 474, { if: '!took' }],
-    ['lostlens', 'lostlens', 970, 468, { if: '!took' }], ['losthammer', 'losthammer', 1090, 474, { if: '!took' }], ['lostreel', 'lostreel', 1210, 470, { if: '!took' }], ['lostspoon', 'lostspoon', 1330, 474, { if: '!took' }],
+    ['lostsock', 'lostsock', 470, 470, SEEN], ['lostglove', 'lostglove', 600, 478, SEEN], ['lostcrown', 'lostcrown', 730, 470, SEEN], ['lostflute', 'lostflute', 850, 474, SEEN],
+    ['lostlens', 'lostlens', 970, 468, SEEN], ['losthammer', 'losthammer', 1090, 474, SEEN], ['lostreel', 'lostreel', 1210, 470, SEEN], ['lostspoon', 'lostspoon', 1330, 474, SEEN],
     ['slab', 'granstone', 1180, 630, { name: 'ふくらんだ小石', tags: 'gran', size: 1, t: '小石のはずなのに、ひと抱え ある。どまんなかに、字が 一つ。' }], ['pillar', 'terapost', 1450, 560, { t: '棚を ささえる 石の柱。三百年、びくとも しない。' }],
     // 第一章で あらわさなかった 影だけの忘れもの。高い棚に 流れついている。m1 から手がとどく
     ['brooch', 'brooch', 330, 236, { if: 'left:brooch', high: 1 }], ['chair', 'chair', 500, 232, { if: 'left:chair', high: 1 }], ['duck', 'duck', 680, 236, { if: 'left:duck', high: 1 }],
@@ -23,27 +25,27 @@
     ['vialbread', 'vialbread', 520, 474, { if: '!v_bread' }], ['vialseven', 'vialseven', 900, 474, { if: '!v_seven' }], ['vialsea', 'vialsea', 1120, 474, { if: '!v_sea' }], ['vialhush', 'vialhush', 1330, 474, { if: 'f_mogomogo' }],
     ['rlamp', 'lumilamp', 640, 474, { name: '書庫のあかり', t: '火ではない。光の字が、そのまま ともっている。' }], ['cat', 'tw2cat', 250, 640, { name: '眠りこけた 影の猫', tags: 'som', t: '影だけの猫。おなかに、字が 一つ。寝息に あわせて ふくらんだり、しぼんだり。', life0: 1 }]] });
   floor(3, '三層　歌われなくなった歌', { open: 'step>=o4', party: [345, 620], ents: [
-    ['bell1', 'bell1', 520, 500], ['bell2', 'bell2', 700, 440], ['bell3', 'bell3', 880, 380], ['bell4', 'bell4', 1060, 320], ['bell5', 'bell5', 1250, 262],
+    ...[[520, 500], [700, 440], [880, 380], [1060, 320]].map(([x, y], i) => ['bell' + (i + 1), 'bell' + (i + 1), x, y, { then: [['step>q1', { st: { level: i, wet: i ? 1 : 0 } }]] }]), ['bell5', 'bell5', 1250, 262],
     ['bowl', 'tubwater', 480, 646, { name: '水おけ', t: '鐘の下に置いてある 水おけ。ふちに、水の字が 見える。' }], ['bellbeam', 'bellbeam', 1430, 570, { read: 'bellbeam' }]] });
   const homes = [['a', 420, 470], ['b', 600, 456], ['c', 780, 470], ['a', 960, 456], ['b', 1140, 470], ['c', 500, 600], ['a', 660, 612], ['b', 960, 612], ['c', 1150, 600]];
   floor(4, '四層　消えた村', { open: 'step>=q2', party: [345, 648], ents: [
-    ...homes.map(([k, x, y], i) => ['house' + k, 'house' + (i + 1), x, y, { st: { light: 0 } }]), ['everflame', 'everflame', 805, 548], ['basin', 'basin', 1330, 610]] });
+    ...homes.map(([k, x, y], i) => ['house' + k, 'house' + (i + 1), x, y, { st: { light: 0 }, then: [['village_lit', { st: { light: 1 } }]] }]), ['everflame', 'everflame', 805, 548], ['basin', 'basin', 1330, 610]] });
   floor(5, '五層　わすれられた約束', { open: 'step>=j1', party: [345, 640], ents: [
     ['roundtable', 'roundtable', 800, 590], ...[[600, 520], [690, 478], [800, 462], [910, 478], [1000, 520], [990, 640], [610, 640]].map(([x, y], i) => ['sevenchair', 'chair' + (i + 1), x, y, i === 4 ? { name: 'しるしのない いす', t: 'ほかの六つと、おなじ 高さ。背もたれには、なにも ほっていない。', look: 'plain' } : {}]),
     ['halfpaper', 'halfpaper', 800, 500, { z: 591 }], ['candle', 'fire5', 1180, 610, { st: { fire: 1 }, name: '持ってきた ろうそく', t: '塔へ のぼる時に、三人で 持ってきた ろうそく。火の字が、まだ しっかり ある。' }]] });
   floor(6, '六層　だれも来ない部屋', { open: 'step>=j5', party: [360, 640], time: 'lit', ents: [
-    ['fireplace', 'fire6', 1240, 470, { st: { fire: 1 }, t: '三百年まえの 薪が、まだ 燃えている。' }], ['roundtable', 'table6', 800, 590], ['seventea', 'seventea', 800, 500, { z: 591 }], ['guestbook', 'guestbook', 1040, 610]] });
+    ['fireplace', 'fire6', 1240, 470, { st: { fire: 1 }, t: '三百年まえの 薪が、まだ 燃えている。' }], ['roundtable', 'table6', 800, 590], ['seventea', 'seventea', 800, 500, { z: 591 }], ['guestbook', 'guestbook', 1040, 610, { then: [['step>j5b', { st: { signed: 1 } }]] }]] });
   floor(7, '七層　灯りの窓', { open: 'step>=j6', party: [330, 640], time: w => w.F('dawn') ? 'day' : 'night', bgm: 'lampwindow', ents: [
-    ['greatmirror', 'greatmirror', 800, 560], ['lampwindow', 'lampwindow', 1190, 470], ['kagebito', 'kagebito', 1080, 560, { if: 'step>=j6' }], ['greyletters', 'greyletters', 1360, 540]] });
+    ['greatmirror', 'greatmirror', 800, 560, { then: [['dawn', { st: { dawn: 1 } }]] }], ['lampwindow', 'lampwindow', 1190, 470], ['kagebito', 'kagebito', 1080, 560, { if: 'step>=j6' }], ['greyletters', 'greyletters', 1360, 540]] });
   place('landing', '影の踊り場', { tower: 4.5, time: 'day', bgm: 'tower', open: 'step>=q4', party: [360, 640], ents: [
-    ['oldmirror', 'oldmirror', 980, 540, { mira: 1 }], ['kage', 'kage', 720, 600, { plan: null, noHurt: 1 }]] });
+    ['oldmirror', 'oldmirror', 980, 540, { mira: 1, then: [['step>q4', { mira: 0, mirage: 0, st: { mira: 0 } }]] }], ['kage', 'kage', 720, 600, { plan: null, noHurt: 1 }]] });
 
   // ---- 新しい屋外と家 ----
   place('lake', 'みずうみ', { map: [150, 210], landmark: [150, 170, 210, 120], open: 'lake', time: 'day', party: [330, 640], ice: 1, ents: [
     ['icehole', 'icehole', 1240, 600], ['hegel', 'hegel', 1330, 560, { if: 'step>=y2', mood: 'calm' }], ['iceboat', 'iceboat', 760, 610, { if: '!m_boat', z: 210 }], ['iceboat', 'boat', 760, 610, { if: 'm_boat', mirage: 0, name: '小舟', t: '氷の上でも、よく すべる 小舟。これなら、沖まで 行ける。' }], ['iceblock', 'iceblock', 560, 640], ['hidekids', 'hidekids', 960, 476, { if: 'step>=y2' }],
     ['wintercart', 'wintercart', 520, 560, { if: 'step=y1b' }], ['sledge', 'sledge', 700, 640, { if: 'step=y1b' }]] });
   place('home', 'フィンの家', { door: 'village', open: 'step>=y2', time: w => ['y2', 'y2b', 'y2c'].includes(w.step) ? 'dusk' : 'day', party: [360, 640], bgm: 'title', ents: [
-    ['homehearth', 'homehearth', 1120, 480], ['taggedpot', 'taggedpot', 1120, 444, { z: 481, k: .86 }], ['grandchair', 'grandchair', 930, 590], ['oneseat', 'oneseat', 1040, 610], ['heightpost', 'heightpost', 300, 500], ['wallclock', 'wallclock', 640, 330],
+    ['homehearth', 'homehearth', 1120, 480], ['taggedpot', 'taggedpot', 1120, 444, { z: 481 }], ['grandchair', 'grandchair', 930, 590], ['oneseat', 'oneseat', 1040, 610], ['heightpost', 'heightpost', 300, 500], ['wallclock', 'wallclock', 640, 330],
     ['yorn', 'yorn', 900, 600, { if: 'step>=y2' }], ['tilda', 'tilda', 700, 600, { if: 'step>=y2' }], ['einar', 'einar', 1290, 580, { if: 'step=y2|step=y2b|step=y2c|step=y2d' }], ['greta', 'greta', 1400, 600, { if: 'step=y2|step=y2b|step=y2c|step=y2d' }]] });
 
   /* ---- 前からある場所の冬 ----
@@ -78,7 +80,7 @@
   winter('ruin1', { open: 'step>=m1', bgm: 'ruin', party: [350, 595], keep: ['tor1', 'tor2', 'tor3', 'tor4', 'oldlamp', 'door', 'rpil'], ents: [['scroll', 'papers', 1130, 620, { name: '紙くず', t: 'リブラが いたところの 紙くず。まだ 少し、あたたかい。' }]] });
   winter('ruin2', { open: 'step>=m1', bgm: 'ruin', party: [400, 590], keep: ['nest'], ents: [], nameless: 1 });
   /* 残した物の、絵の上の接地点 [x, y, 大きさ]。js/objects.js の第一章の補正表は 二章では使われず、かわりに places の points を読む（place(e)）。
-   * 秋とおなじ所に見えるように、残す物の分だけを写した。足した物は ents の x・y が そのまま 接地点 */
+   * 秋とおなじ所に見えるように、残す物の分だけを写した。足した物は ents の x・y が そのまま 接地点（大きさも 決めたい物だけ、ここに書く） */
   const POINT = {
     class: { morten: [1314, 587], broom: [1490, 517, 1.44], dragonbone: [898, 427, .93], globe: [781, 428, 1.02], teacup: [1001, 429, 1.3], jarfrog: [1112, 429, .95] },
     library: { ladder: [1496, 514, 1.66], dict: [805, 446, 1.54], rl1: [665, 451, 1.23], rl2: [944, 451, 1.23], lpile: [734, 631, 1.12], chainbook: [1150, 596, .92] },
@@ -86,7 +88,7 @@
     hall: { hooks: [800, 273], portrait: [441, 270, .82], odile: [800, 564] }, court: { lion: [1270, 546] }, lounge: { musicbox: [1281, 597], lcan: [375, 608], lcat: [218, 598] },
     ruin1: { tor1: [273, 319], tor2: [628, 318], tor3: [972, 318], tor4: [1327, 319], door: [800, 451], oldlamp: [564, 621] }, ruin2: { nest: [1289, 573] }, village: { cow: [1230, 621], vcat: [1456, 621] },
     town: { uncle: [585, 487, .9], borg: [827, 527, .78], pole1: [190, 441], pole2: [392, 452], pole3: [655, 450], pole4: [905, 440], pole6: [1321, 457], well: [972, 513], hanne: [1454, 583], lamper: [704, 599, .91] },
-    forest: { mr2: [580, 467], owl: [1017, 360], bigtree: [1045, 489, .9] }, gorge: { gpillar: [439, 452, 1.3], gbush: [54, 494] }, hill: { inga: [1022, 568], scarecrow: [1431, 535] }
+    forest: { mr2: [580, 467], owl: [1017, 360], bigtree: [1045, 489, .9] }, gorge: { gpillar: [439, 452, 1.3], gbush: [54, 494] }, hill: { inga: [1022, 568], scarecrow: [1431, 535] }, home: { taggedpot: [1120, 444, .86] }
   };
   Object.keys(POINT).forEach(id => { P[id].points = POINT[id]; });
   /* 背景の絵（Phase 5.3-A-2 の grounds）の どの姿を出すか。C.view(w, 場所) → WinterGrounds の姿の名 */
@@ -101,6 +103,9 @@
     night1: ['court', 'tw1', 'tw2', 'tw3'], solstice: ['town', 'tw5', 'tw6', 'tw7'], morrow: ['town', 'lake', 'village', 'home'], spring: ['class']
   };
   C.openNow = (w, id) => (!C.only[w.ph] || C.only[w.ph].includes(id)) && C.when(w, P[id].open);
-  C.entsOf = (w, id) => P[id].ents.filter(e => C.when(w, (e[4] || {}).if)).map(([kind, eid, x, y, o]) => ({ kind, id: eid, x, y, o: o || {} }));
+  C.entsOf = (w, id) => P[id].ents.filter(e => C.when(w, (e[4] || {}).if)).map(([kind, eid, x, y, o]) => {
+    const add = ((o || {}).then || []).filter(([q]) => C.when(w, q)).map(q => q[1]), all = Object.assign({}, o, ...add), base = C.things[kind] || {}, st = Object.assign({}, base.st, (o || {}).st, ...add.map(q => q.st));
+    delete all.then; if (all.mirage !== undefined ? all.mirage || all.mira : base.mirage || all.mira) st.mira = 1; if (Object.keys(st).length) all.st = st; return { kind, id: eid, x, y, o: all }; // うつりものは、はじめから st.mira を もつ
+  });
   if (typeof module !== 'undefined') module.exports = C;
 })(typeof window !== 'undefined' ? window : globalThis);
