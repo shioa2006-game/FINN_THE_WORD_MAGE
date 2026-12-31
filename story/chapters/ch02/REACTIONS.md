@@ -1096,13 +1096,13 @@
 | <a id="ch02-02769"></a>[ch02-02769](../../../lab/content-phase5-3-a1/data/reacts.js#L129) | 遺跡の書庫 | 言葉は、あて先を さがして……もどってきた。呼べる名前が、書いてない。 | far.ruin2<br>そのほか |
 | <a id="ch02-02770"></a>[ch02-02770](../../../lab/content-phase5-3-a1/data/reacts.js#L129) |  | ……とおくて、字が かすれた。 | far. |
 | <a id="ch02-02771"></a>[ch02-02771](../../../lab/content-phase5-3-a1/data/sides.js#L249) | オーレ / lamper / wow | ゆうべ、だれか わしの町を 呼んだかね。 | far.town.next<br>つぎの日 |
-| <a id="ch02-02772"></a>[ch02-02772](../../../lab/content-phase5-3-a1/data/sides.js#L249) | ティルダ / tilda / happy | きのう、一分 はやかった！ | far.village.next<br>つぎの日 |
-| <a id="ch02-02773"></a>[ch02-02773](../../../lab/content-phase5-3-a1/data/sides.js#L250) | 地の文 | かくれんぼ組が、噴水の ふちに ならんで、足湯を していた。 | far.court.next<br>つぎの日 |
-| <a id="ch02-02774"></a>[ch02-02774](../../../lab/content-phase5-3-a1/data/sides.js#L250) | ヘーゲル / hegel / calm | 大辞典が、よく 眠っております。……お礼に、ひざかけを どうぞ。 | far.library.next<br>つぎの日 |
-| <a id="ch02-02775"></a>[ch02-02775](../../../lab/content-phase5-3-a1/data/sides.js#L251) | インガ / inga / happy | 朝いちばんの 風だったよ！ ほら、パンを 持ってきな！ | far.hill.next<br>つぎの日 |
-| <a id="ch02-02776"></a>[ch02-02776](../../../lab/content-phase5-3-a1/data/sides.js#L251) | 指示 | @item pan 1 | 同上 |
-| <a id="ch02-02777"></a>[ch02-02777](../../../lab/content-phase5-3-a1/data/sides.js#L251) | 地の文 | フクロウの大木の 下に、羽根が 一枚 落ちていた。とても やわらかい。 | far.forest.next<br>つぎの日 |
-| <a id="ch02-02778"></a>[ch02-02778](../../../lab/content-phase5-3-a1/data/sides.js#L256) | 地図の絵 | 羅針盤は、すまして 北を さしている。 | mapArt.compass |
+| <a id="ch02-02772"></a>[ch02-02772](../../../lab/content-phase5-3-a1/data/sides.js#L250) | ティルダ / tilda / happy | きのう、一分 はやかった！ | far.village.next<br>つぎの日 |
+| <a id="ch02-02773"></a>[ch02-02773](../../../lab/content-phase5-3-a1/data/sides.js#L251) | 地の文 | かくれんぼ組が、噴水の ふちに ならんで、足湯を していた。 | far.court.next<br>つぎの日 |
+| <a id="ch02-02774"></a>[ch02-02774](../../../lab/content-phase5-3-a1/data/sides.js#L251) | ヘーゲル / hegel / calm | 大辞典が、よく 眠っております。……お礼に、ひざかけを どうぞ。 | far.library.next<br>つぎの日 |
+| <a id="ch02-02775"></a>[ch02-02775](../../../lab/content-phase5-3-a1/data/sides.js#L252) | インガ / inga / happy | 朝いちばんの 風だったよ！ ほら、パンを 持ってきな！ | far.hill.next<br>つぎの日 |
+| <a id="ch02-02776"></a>[ch02-02776](../../../lab/content-phase5-3-a1/data/sides.js#L252) | 指示 | @item pan 1 | 同上 |
+| <a id="ch02-02777"></a>[ch02-02777](../../../lab/content-phase5-3-a1/data/sides.js#L252) | 地の文 | フクロウの大木の 下に、羽根が 一枚 落ちていた。とても やわらかい。 | far.forest.next<br>つぎの日 |
+| <a id="ch02-02778"></a>[ch02-02778](../../../lab/content-phase5-3-a1/data/sides.js#L262) | 地図の絵 | 羅針盤は、すまして 北を さしている。 | mapArt.compass |
 
 <a id="copy"></a>
 
