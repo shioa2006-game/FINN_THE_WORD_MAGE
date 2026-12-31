@@ -90,7 +90,7 @@
       skip: p.skip ? () => p.skip(port.world()) : undefined, test: (R, sp, c) => !!p.test && !!p.test(port.world(), c), near: (R, sp, c) => p.near ? p.near(port.world(), c) : null, outro: p.outro ? () => say(p.outro) : undefined })));
     const art = root.ObjectArt && root.ObjectArt.tower; // 絵の 番号（いすの向き・雪だるまの顔など）は、作画の側が 知っている
     const places = {}, scenes = {}; Object.keys(C.places).forEach(id => { const p = C.places[id], old = HV.places[id] || {}, at = p.tower ? C.towerMap(p.tower) : p.door ? HV.places[p.door] : null; // 戸口から入る所（家）は、地図では 戸口の場所と おなじ
-     
+
       places[id] = { map: p.map || old.map || at.map, landmark: p.landmark || old.landmark || at.landmark, open: () => C.openNow(port.world(), id), time: () => val(p.time, port.world()) || 'day', points: p.points, ents: () => HV.party3(...p.party).concat(old.ents && p.winter ? old.ents().filter(e => e && (p.keep || []).includes(e.id)) : [], C.entsOf(port.world(), id).map(e => HV.thing(e.kind, e.id, e.x, e.y, Object.assign({}, e.o, art ? { seed: art.seedOf(e.kind, e.id, e.o) } : {})))) }; scenes[id] = Object.assign({}, HV.scenes && HV.scenes[id], p.name ? { name: p.name } : {}); });
     const TALK = {}; Object.keys(C.talk).forEach(k => { TALK[k] = () => { const w = port.world(), q = C.talk[k].find(([x]) => C.when(w, x)); return q ? q[1].map(t => t.replace('{kindw}', C.kindWord(w))) : []; }; });
     return { PH: C.PH, places, scenes, sides: port.sides, access: port.access, steps, talks: { TALK, PALTALK: port.palTalk || {} }, fightCfg: id => C.fights[id] || { env: ['stone'] } };
