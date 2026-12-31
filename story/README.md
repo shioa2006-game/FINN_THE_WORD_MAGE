@@ -21,7 +21,7 @@
 | [09 章のつながり](09_CHAPTER_FLOW.md) | 章末から次の章へ、セーブ、全章で共有する図鑑、季節のつなぎ、実装の注意と検証項目 | FLOW |
 | [人物索引](characters/README.md) ・ [設定ひな形](characters/TEMPLATE.md) | 話者・対象ID、見た目、呼称、性格、関係、秘密、章別の知識 | 人物ID |
 | [第1章の資料](chapters/ch01/README.md) | 進行、原文、条件分岐、章末の状態 | 章ID＋進行ID、レコードID |
-| [第2章の詳細設計](chapters/ch02/README.md) | 進行、場所、魔法、戦闘、寄り道、素材、引きつぎ（実装前） | 進行ID |
+| [第2章の設計と原文](chapters/ch02/README.md) | 進行、場所、魔法、戦闘、寄り道、素材、引きつぎ、完成した台本（本編への統合前） | 進行ID、レコードID |
 | [原案の見直し](reviews/PLAN.md) | 長編原案と第1章の食い違い、直しかたの提案 | PLAN-R番号 |
 | [レビューの手順](reviews/README.md) | 根拠の差、矛盾、謎や伏線の保留、対応候補 | CH01-R番号 |
 
@@ -66,10 +66,10 @@ git diff -- story
 
 ## いまの状況と、第2章への引き継ぎ
 
-Phase 5.0-B（2026-12-30）で 01〜07 と人物の資料、5.0-B-2 で [08 地図](08_MAP_DESIGN.md)、5.0-C で [第2章の詳細設計](chapters/ch02/README.md) を書き、5.0-C-2 で不整合を直して、設計の十一件を正式決定にした。5.0-C-3 で、全七章に共通の [09 章のつながりとセーブ](09_CHAPTER_FLOW.md)を足し、5.0-C-4 で残る四件も決まった。**第2章の実装の前の設計は、ここでひと区切り。****第2章は、まだ実装していない。** 第三章より後は、[決まったこと](07_DECISIONS.md#adopted)を除いて原案か提案。
+Phase 5.0-B（2026-12-30）で 01〜07 と人物の資料、5.0-B-2 で [08 地図](08_MAP_DESIGN.md)、5.0-C で [第2章の詳細設計](chapters/ch02/README.md) を書き、5.0-C-2 で不整合を直して、設計の十一件を正式決定にした。5.0-C-3 で、全七章に共通の [09 章のつながりとセーブ](09_CHAPTER_FLOW.md)を足し、5.0-C-4 で残る四件も決まった。**第2章の実装の前の設計は、ここでひと区切り。**Phase 5.3-A-1（2026-12-31）で、[台本・データ・環境オブジェクト](../lab/content-phase5-3-a1/README.md)がそろった。**本編には、まだ入っていない。** 第三章より後は、[決まったこと](07_DECISIONS.md#adopted)を除いて原案か提案。
 
 1. はじめて読む人は、[全体構想](01_MASTER_PLAN.md) → [決まったこと](07_DECISIONS.md#adopted) → [第2章の入口](chapters/ch02/README.md) の順に読む。
-2. 第2章の台本は、[第2章の設計で決まったこと](07_DECISIONS.md#adopted-ch02)にそって始められる。実装の前に判断を待つものは、いまはない。新しく決まったことは 07 に決定者と日付を書き、関係する資料の【提】を【決】へ変える。
-3. 台本は、[場面](chapters/ch02/SCENES.md)の行の上限を守り、[執筆ガイド](06_WRITING_GUIDE.md)と、登場する人物の[個別資料](characters/README.md)を読んで書く。書いたものは `chapters/ch02/` の別のファイルに置く。
-4. 実装は、[作る順番](chapters/ch02/ASSETS.md)の一番、「一つの部屋で遊びをたしかめる」から始める。セーブは [09 の順番](09_CHAPTER_FLOW.md#build)で進める。**次のリファクタリングで直せる七つ**は [A1〜A7](09_CHAPTER_FLOW.md#refactor)。いまの第一章でも起きる不具合なので、二章より先に。
+2. 第2章の台本は、[第2章の設計で決まったこと](07_DECISIONS.md#adopted-ch02)にそって書いた。統合の前に判断を待つものは、いまはない。直すときは制作室の `data/` を直し、`node lab/content-phase5-3-a1/tools/story.cjs --write` で原文を作りなおす。新しく決まったことは 07 に決定者と日付を書き、関係する資料の【提】を【決】へ変える。
+3. 台本は、[場面](chapters/ch02/SCENES.md)の行の上限を守り、[執筆ガイド](06_WRITING_GUIDE.md)と、登場する人物の[個別資料](characters/README.md)を読んで書く。第2章の原文は [SCRIPT](chapters/ch02/SCRIPT.md)・[OPTIONAL](chapters/ch02/OPTIONAL.md)・[REACTIONS](chapters/ch02/REACTIONS.md)。
+4. 実装は、[統合実装ガイド](../lab/content-phase5-3-a1/docs/INTEGRATION.md)の順に、「一つの部屋で遊びをたしかめる」から始める。セーブは [09 の順番](09_CHAPTER_FLOW.md#build)で進める。**次のリファクタリングで直せる七つ**は [A1〜A7](09_CHAPTER_FLOW.md#refactor)。いまの第一章でも起きる不具合なので、二章より先に。
 5. 第1章の小さな点（R15〜R19）と、未修正の不具合（R21・R22）は、[照合記録](reviews/CH01.md)で追う。
