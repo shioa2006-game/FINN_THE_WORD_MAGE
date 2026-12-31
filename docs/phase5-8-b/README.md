@@ -70,3 +70,11 @@ node tools/story.cjs --check
 ```
 
 `--before` は旧版の点呼・戦闘で実際に衝突することを確認する。修正版は検出時に検査を止める。探索の出力は各記録を開いてからの累積値。画像は各一時フォルダー内の `寸法-場面.jpg`、戦闘の詳細は `battle-before/` と `battle-after/` に残る。公開版の再確認は、新しい一時フォルダーで `release54.py` と `bubbles58.py $full --roll-only` の各コマンドに `--url https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/` を加える。
+
+## 公開版の確認
+
+2026-12-31 23:48（日本時間）、[本編のコミット 825e074](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE/commit/825e07482ac99db8b437a478ca6b1323a8022e21) の [Pages への反映](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE/actions/runs/52984553513) 後、[公開先](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/) で上記の公開版用コマンドを実行した。
+
+- タイトルと HTML の版は v0.6.3。配信された HTML、JS、CSS、中庭の画像3枚を含む140件が手元とバイト単位で一致。第一章の開始、再読込、再開に成功。例外・コンソールエラー・通信失敗なし。
+- 点呼で地図を押した直後の直接アミと、もう一度の直接アミを 1363×936 と 1024×768 で検査した。両方でロッタとニルスを同時表示し、重なりと画面外への欠けは0件。公開版の 1024×768 の再詠唱画像でも二人の全文が読めた。
+- 検査中に撮り直した一時画像151件（54,300,421バイト）を選別し、この151件は残していない。旧版と修正版の比較画像、再現用の基準、最終検査の画像・計測値は別に保持した。
