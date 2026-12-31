@@ -128,11 +128,16 @@ def play():
         print(round(time.time()-start,2),k,room,p.evaluate("[HV.S.words.length,HV.S.exp,HV.S.tags.length,HV.store.read().state?.step]"),flush=True)
         if args.stop==k:break
         assert p.evaluate("HV.store.read().state?.step===HV.S.step")
+        assert not p.locator('#fade.on').count(), '操作復帰後の暗転 '+k
         (OUT/(k+'.json')).write_text(json.dumps(p.evaluate('Object.assign({},localStorage)')),encoding='utf8')
         if args.shots:
             p.locator('.victory').first.evaluate_all('a=>a.forEach(b=>b.click())')
             shot(k+'-'+room)
         if k=='xx':
+            # 再読込だけで暗転が解消される不具合も検出する。先に実ボタンで開閉。
+            hit('[data-k=map]')
+            hit('#over.on .x')
+            act('pupilB','sit');ready()
             refresh()
             assert p.evaluate('!!HV.records.parse(HV.records.file(true))')
             assert p.evaluate("HV.F('white_pupilB')&&HV.S.f.stars.length===3&&HV.S.f.signal&&HV.S.f.cleared")

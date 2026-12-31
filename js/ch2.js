@@ -166,6 +166,8 @@
         set('in_' + p.id);
         if(p.id==='j7')set('staffWorn',+(H.S.eq.staff==='kage'));
         sync(p.reset);
+        // 章題の前後とも教室にいる。場所移動を伴わないため、ここで午後の教室を開ける。
+        if (p.id==='xx' && H.$('#fade.on')) await U.fade(0,760);
         if (p.intro) await U.show(p.intro);
         sync(); Y.undo.length = 0; U.refresh(); H.save();
       }
