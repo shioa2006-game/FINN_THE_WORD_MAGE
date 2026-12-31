@@ -166,12 +166,12 @@
 | `lake` | みずうみ | lake | 330, 640 | morning reflection | icehole hegel〔step>=y2〕 iceboat〔!m_boat〕 boat〔m_boat〕 iceblock hidekids〔step>=y2〕 wintercart〔step=y1b〕 sledge〔step=y1b〕 |  |
 | `home` | フィンの家 | step>=y2 | 360, 640 | evening morning | homehearth taggedpot grandchair oneseat heightpost wallclock yorn〔step>=y2〕 tilda〔step>=y2〕 einar〔step=y2／step=y2b／step=y2c／step=y2d〕 greta〔step=y2／step=y2b／step=y2c／step=y2d〕 |  |
 | `lounge` | 談話室 | はじめから | 560, 590 | day original | snowdoor〔!snowout〕 frostpane memo2〔step>=m1&!memo2〕 bed〔step=x1〕 marenletter〔step>=x1&!charm_itaino〕 laundry〔step=w4〕 pupilB〔step=w1〕 pupilB〔step>w4&!step=x2〕 pupilA〔step=w4／step=xx〕 | fireplace musicbox lcup lcan lcat |
-| `court` | 学院の中庭 | step>=w2 | 430, 580 | lit day night original | icefountain〔!step=o1&!step=o1b〕 memo1〔step>=m1&!memo1〕 m_star〔knows:mira&!m_star〕 sm1 sm2 sm3 sm4 sm5 sm6 sm7 heap1〔!dug1〕 pupilA〔step=w2／phase:tagging&step>=w4b／free〕 pupilC〔step=w2／phase:tagging&step>=w4b／free〕 axel〔step=w2／free〕 brun〔step>=m1〕 hidekids〔free&!q_hide〕 hk1〔q_hide&!q_hide2〕 hk2〔q_hide&!q_hide2〕 hk3〔q_hide&!q_hide2〕 hk4〔q_hide&!q_hide2〕 hk5〔q_hide&!q_hide2〕 hk6〔q_hide&!q_hide2〕 hk7〔q_hide&!q_hide2〕 towerdoor〔step=o1／step=o1b〕 noticeboard | lion |
+| `court` | 学院の中庭 | step>=w2 | 430, 580 | lit day night original | icefountain〔!night〕 memo1〔step>=m1&!memo1〕 m_star〔!night&knows:mira&!m_star〕 sm1 sm2 sm3 sm4 sm5 sm6 sm7 heap1〔!dug1〕 pupilA〔step=w2／phase:tagging&step>=w4b／free〕 pupilC〔step=w2／phase:tagging&step>=w4b／free〕 axel〔step=w2／free〕 brun〔step>=m1&!night〕 hidekids〔free&!q_hide〕 hk1〔q_hide&!q_hide2&!night〕 hk2〔q_hide&!q_hide2&!night〕 hk3〔q_hide&!q_hide2&!night〕 hk4〔q_hide&!q_hide2&!night〕 hk5〔q_hide&!q_hide2&!night〕 hk6〔q_hide&!q_hide2&!night〕 hk7〔q_hide&!q_hide2&!night〕 towerdoor〔night〕 noticeboard | lion |
 | `hall` | 大広間 | step>=w5 | 430, 580 | day original | hallfire memo4〔step>=m1&!memo4〕 coldseat | hooks portrait soup odile |
 | `class` | ウル語教室 | step>=w3 | 400, 585 | day original | box1〔step=w3／step=w3b／step=w4c〕 box2〔step=w3／step=w3b／step=w4c〕 box3〔step=w3／step=w3b／step=w4c〕 box4〔step=w3／step=w3b／step=w4c〕 box5〔step=w3／step=w3b／step=w4c〕 boxj〔step>=m1〕 memo5〔memo1&memo2&memo3&memo4&!memo5〕 | morten teacup dragonbone jarfrog broom globe |
 | `library` | 大図書館 | step>=w4b | 400, 590 | day original | hegel〔!step>=y2〕 libra m_book〔knows:mira&!m_book〕 pale1〔q_libra&!pale1〕 pale2〔q_libra&!pale2〕 pale3〔q_libra&!pale3〕 bowl memo3〔step>=m1&!memo3〕 | dict rl1 rl2 lpile ladder chainbook |
 | `greenhouse` | 大温室 | step>=w4b | 380, 590 | day original | seedling | mogo sunflower tulip fern cactus sack can bigkabu |
-| `hill` | 風車の丘 | step>=m1 | 350, 590 | day original | pond m_cock〔knows:mira&!m_cock〕 petter heap2〔!dug2〕 korobi〔!f_korobi〕 fubuki〔step>=x1&!f_fubuki〕 | windmill inga hcat scarecrow signpost |
+| `hill` | 風車の丘 | step>=m1 | 350, 590 | day original | pond m_cock〔knows:mira&!m_cock〕 petter heap2〔!dug2〕 korobi〔stands:korobi〕 fubuki〔step>=x1&!f_fubuki〕 | windmill inga hcat scarecrow signpost |
 | `town` | ソルベリの町 | step>=m1 | 451, 603 | festival day after original | mike〔step>=m1〕 petter〔step=j3／step=j3b〕 m_bread〔knows:mira&!m_bread〕 heap3〔!dug3〕 heap4〔!dug4〕 snowwork〔step>=j3〕 feastseat〔step>=j3〕 barrel olad roofsnow einar〔step=j3／step=j3b〕 greta〔step=j3／step=j3b〕 maren〔step=j3／step=j3b〕 yorn〔step=j3／step=j3b〕 tilda〔step=j3／step=j3b〕 odile〔step=j4〕 | forge anvil uncle borg well hanne lamper pole1 pole2 pole3 pole4 pole5 pole6 |
 | `village` | ミルデ村 | step>=y2 | 400, 580 | day original | yorn〔step>=x1〕 tilda〔step>=x1〕 vsnow heap5〔!dug5〕 | cow vcat cart |
 | `forest` | シダルの森 | step>=m1 | 350, 590 | day original | u1〔!f_usagi3〕 u2〔!f_usagi3〕 u3〔!f_usagi3〕 | bigtree owl mr1 mr2 log |
@@ -484,7 +484,8 @@
 | `call1` | 進行側 | connect |
 | `call2` | 進行側 | act7 |
 | `ch1` | 進行側 | ch2 sides carry |
-| `dawn` | act5 | places |
+| `dawn` | act5 | ch2 places |
+| `day` | 進行側 | sides |
 | `door_fin` | act2 | act2 |
 | `door_lotta` | act2 | act2 |
 | `door_nils` | act2 | act2 |

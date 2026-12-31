@@ -5,14 +5,15 @@
   B.guide=o=>{
     const step=H.story.cur();
     for(const [id,side] of Object.entries(C.sides)){
-      if(!H.F('q_'+id)||H.F('q_'+id+'2')||!side.hints?.length)continue;
+      const hints=H.F('q_'+id)&&!H.F('q_'+id+'2')?C.hintsOf(B.world(),id):[];
+      if(!hints.length)continue;
       const box=H.el('details','side-tips');
       box.append(H.el('summary','',side.name+' の 手がかり'));
       const more=H.el('button','btn','もうすこし くわしく');
       let n=0;
       function next(){
-        box.insertBefore(H.el('p','',side.hints[n++]),more);
-        if(n===side.hints.length)more.remove();
+        box.insertBefore(H.el('p','',hints[n++]),more);
+        if(n===hints.length)more.remove();
       }
       more.onclick=next;box.append(more);next();o.querySelector('.opts').after(box);
     }

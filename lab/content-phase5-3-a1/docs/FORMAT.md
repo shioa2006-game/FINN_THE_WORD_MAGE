@@ -38,7 +38,7 @@
 
 `C.when(w, 条件)`。台本の `@if`、物の `if`、場所の `open`、会話の組で共通。関数も書ける。
 
-`a&b` どちらも ／ `a|b` どちらか（`&` が先） ／ `!a` でない ／ `step=o2` `step>=o2` `step>o2` 進行 ／ `phase:eve` 段階 ／ `free` 自由に歩ける段階 ／ `has:名札` ／ `knows:語` ／ `at:場所` ／ `left:影の忘れもの` 第一章であらわさなかった ／ `bag:落としもの` まだ返していない ／ `ch1:leftshade|duel|kagecalm|kagewon|kagemet|kindw|lion|windmill` 前の章の事実 ／ それ以外は `w.F`。
+`a&b` どちらも ／ `a|b` どちらか（`&` が先） ／ `!a` でない ／ `step=o2` `step>=o2` `step>o2` 進行 ／ `phase:eve` 段階 ／ `free` 自由に歩ける段階 ／ `night` 夜の区間（`C.night`。外の時刻・背景・置く物・行ける所を、これ一つで決める） ／ `later:印` その印がついた日の、次の日から ／ `shown:もの` いま見えている ／ `stands:相手` 舞台に立っている（力で止めただけなら、次の日また立つ） ／ `has:名札` ／ `knows:語` ／ `at:場所` ／ `left:影の忘れもの` 第一章であらわさなかった ／ `bag:落としもの` まだ返していない ／ `ch1:leftshade|duel|kagecalm|kagewon|kagemet|kindw|lion|windmill` 前の章の事実 ／ それ以外は `w.F`。
 
 `ch1:` の一つずつは `&`・`|` で組める。知らない進行や条件は、その場で例外になる。
 
@@ -65,6 +65,10 @@
 `test` と寄り道の `when`・`done` に渡す。`kind` は `enter`（着いた）、`talk`（話した・答えた。`who`）、`seen`（調べた。`who`）、`show`（かごの物 `bag` を `who` に見せた）、`cast`、`fight`（`id`）、`learn`（よみといた。`letter`）。どれも `R` と `words` は空でも配列にする。
 
 `cast` は `C.cast()` が返す形で、`who`（`{id}`・`{sel}`・`{name}`・`{place}`・`{map}`・`{bag}`）、`to`、`letter`（写した字）、`words`、`R`＝`[{ e, ev, tok, to }]`、遠よびの `far`・`ok` を持つ。`ok` は、文のどれか一語が届けば立つ。写した時に別の反応も起きたら、`R` の `by` にその名が入る。
+
+寄り道の `on` に `early: 1` を付けると、たのまれる前でも起きる。`now(w)` は、進みぐあいで変わる手がかりの配列（なければ `hints` のまま）。読む側は `C.hintsOf(w, id)` を使う。
+
+`near(w, c)` は、`cast`・`seen`・`show` で、まだできていない時に呼ばれる。ほかのできごとでは `null` を返すように書く。
 
 `test` には、できれば `c` か物の状態を使う。保存の印で見る時は、**その印がこの場面より前に立たないこと**を `tools/gate_test.cjs` で確かめる。
 

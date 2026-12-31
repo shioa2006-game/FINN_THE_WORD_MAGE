@@ -185,6 +185,9 @@
     U.clearSpell(); H.sp.marks = []; Y.undo.length = 0; sync(); U.refresh();
     H.save();
   }
+  // まだの時の一言。しらべた物には一つにつき一度だけ返し、二度目からは札をそのまま読めるようにする。
+  const told = new Set();
+  B.near = (p,c) => ['cast','seen','show'].includes(c.kind) && !(c.kind === 'seen' && told.has(p.id+' '+c.who)) && p.near?.(c.R,c.sp,c) || null;
   async function progress(c) {
     U.closeCard();
     for (;;) {
@@ -210,9 +213,10 @@
         c = await battle(p.fight);
       }
       if (!p.test(c.R,c.sp,c)) {
-        if (!fresh && c.kind === 'cast' && p.near) {
-          const line = p.near(c.R,c.sp,c);
-          if (line) await U.show(() => U.line(...line));
+        const line = !fresh && B.near(p,c);
+        if (line) {
+          if (c.kind === 'seen') told.add(p.id+' '+c.who);
+          await U.show(() => U.line(...line));
         }
         break;
       }

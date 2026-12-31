@@ -547,7 +547,7 @@
 - [react.js](../../../../js/react.js)　6f443e384ee657eac3068848fba689afa4a1af10fdce6fb0a267709592a53200
 - [bestiary.js](../../../../js/bestiary.js)　28ae358948e0095078b0b17c1f1bdf88cd8ebffb31f5f99189b59662f80e9973
 - [fight.js](../../../../js/fight.js)　4e6afafbec6b1153ecb550a2beaaa6fc60a3434ecc6003b58b77e999b405e979
-- [battle.js](../../../../js/battle.js)　0a3cabc5b9445332c6b7e5122be0a6d6d6ebe1d5fa0e688eb0711bbbb628472a
+- [battle.js](../../../../js/battle.js)　153734534eca1b67f3c4311dd7b337dc0c8da25c060256cd88ac8194ed62c8ce
 - [laws.js](../../../../js/laws.js)　13a41c6e2508b31637405b66f0baed385ed173e59db0c813721a05a9869d96ad
 - [scenes/indoor.js](../../../../js/scenes/indoor.js)　6b238bcb1e4a82ae6198216d2692fcdded1e9714d7644cbe7f1dc76513574913
 - [scenes/outdoor.js](../../../../js/scenes/outdoor.js)　f11a39ef879a607f0843aa2633ecc31872a6e051fe16b7b8bc7c464f5aae8e74

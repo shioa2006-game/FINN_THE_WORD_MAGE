@@ -33,8 +33,8 @@
     if (result === 'flee') return result;
     const win = result === 'win', resolved = win || f.anyEnd;
     const calm = win && (H.fight.last.every(e => e.g === 'calm' || e.g === 'flee') || f.command && H.F(f.command.set));
-    if (resolved) H.setF('f_'+id);
-    H.setF((win ? (calm && !f.soft ? 'c_' : 'w_') : 'l_')+id);
+    if (resolved) H.setF('f_'+id, H.S.f['f_'+id] || today());
+    H.setF((win ? (calm && !f.soft ? 'c_' : 'w_') : 'l_')+id, today());
     if (!cfg.guestHit) await say(win ? f.win : f.lose);
     if (!resolved) return result;
     const s = H.S;
@@ -193,9 +193,10 @@
     }
     const hits = out.steps.flatMap(q=>q.hits);
     for (const u of before.filter(q=>q.gone === 'calm')) {
-      const h = hits.find(q=>q.id === u.id);
+      // 言葉が重なった時は、おさまった語のところで知らせる。
+      const h = hits.filter(q=>q.id === u.id).at(-1);
       if (h) { h.calm = 1; if (u.d.calmText) h.note = u.d.calmText; }
-      else out.steps.at(-1)?.hits.push({id:u.id,calm:1,note:u.d.calmText});
+      else (out.steps.filter(q=>q.hits.length).at(-1) || out.steps.at(-1))?.hits.push({id:u.id,calm:1,note:u.d.calmText});
     }
     if (hits.some(h=>h.ev === 'copy')) {
       const ev = C.recOf('copy',sp.letter,copied);
@@ -203,7 +204,10 @@
     }
     for (const step of out.steps) {
       if (step.far && !step.hits.length) U.log('返事は とおい。ここには いないようだ。');
-      for (const h of step.hits) if (h.ev === 'copy' && !h.note) h.note = '{n}に「'+kana(h.letter)+'」が 写った。もとの字は、消えていない。';
+      for (const h of step.hits) {
+        if (h.ev === 'copy' && !h.note) h.note = '{n}に「'+kana(h.letter)+'」が 写った。もとの字は、消えていない。';
+        if (h.ev === 'renew') h.note = '{n}の「'+kana(h.letter)+'」の写しが、また 濃くなった。';
+      }
       A.link(b,step.hits);
       yield step;
     }
@@ -211,7 +215,7 @@
   A.afterCast = async (b,sp,hits,cfg) => {
     if (cfg.guest && sp.to === cfg.guest.kind && hits.some(h=>h.to === cfg.guest.kind)) {
       cfg.guestHit = true;
-      H.setF('snowball_odile');
+      H.setF('snowball_odile',today());
       await say(cfg.guest.hit.txt);
       return cfg.guest.hit.end;
     }

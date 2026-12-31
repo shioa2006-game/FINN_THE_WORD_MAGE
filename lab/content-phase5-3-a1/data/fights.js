@@ -98,26 +98,41 @@
   // ================= 文を 唱える 一つの入口 =================
   /* spell＝{ who:{id}|{sel:[…]}|{name:名札}, fx:[…], to:id|{name}|{sel}, letter:写す字 }。戻り＝{targets, steps, charm?} */
   R.find = (HV, b, who) => who.name ? b.ents.filter(e => !e.gone && (e.id === who.name || e.d.art === who.name || (b.named || {})[who.name] === e.id)) : HV.laws.targets(b.ents.filter(e => !e.gone && !e.down), who);
+  /* 文は、ならべた順に 一語ずつ 効く。ミラと、名札へ むけたヴェルも、ほかの語と おなじ 一語（探索の C.cast と おなじ順）。
+   * 声と 使った回数は、文 一つに 一度だけ はらう */
   R.run = (HV, b, spell) => {
     const B = HV.battle, toks = HV.lang.read(spell.fx).list, last = toks[toks.length - 1] || {}, to = spell.to && typeof spell.to === 'object' ? spell.to : spell.to ? { id: spell.to } : null, cost = b.freeCast ? 0 : R.cost(spell, { gear: b.gear, ink: b.ink || {} });
-    const id = C.asCharm(toks), T = R.find(HV, b, spell.who); b.freeCast = 0; b.castTurn = b.turn; b.lastFx = spell.fx.slice();
+    const id = C.asCharm(toks); let who = spell.who, T = R.find(HV, b, who); b.freeCast = 0; b.castTurn = b.turn; b.lastFx = spell.fx.slice();
     const pay = () => { b.voice -= cost; b.casts++; spell.fx.forEach(w => { if (w !== 'non') b.used[w] = (b.used[w] || 0) + 1; }); b.last = last.w; b.lastKey = spell.fx.join(); };
     // まじない
     if (id && b.charms && T[0] && (C.charms[id].on === 'pal' ? T[0].side === 'a' : T[0].side === 'e')) { pay(); const z = to && R.find(HV, b, to)[0]; return { targets: [T[0].id], charm: id, steps: [{ type: 'charm', hits: R.charm(HV, b, id, T[0], z).hits }] }; }
-    // 名札の人を 呼びもどす（鏡に うつされた人・ころび雪だるま）
-    if (spell.who.name) { pay(); const e = T[0]; b.ents.forEach(u => { if (u.side === 'e' && !u.gone && u.d.onCall) { u.d.onCall(u, b, spell.who.name); if (u.d.calm && u.d.calm(u, b)) u.gone = 'calm'; } }); if (!e) return { targets: [], steps: [{ type: 'word', tok: last, hits: [], far: 1 }] }; if (e.t.still) { e.t.still = 0; return { targets: [e.id], steps: [{ type: 'word', tok: last, hits: [{ id: e.id, ev: 'called' }] }] }; } b.voice += cost; return R.run(HV, b, Object.assign({}, spell, { who: { id: e.id } })); }
-    // ミラ
-    if (last.w === 'mira') {
-      pay(); const st = { type: 'word', tok: last, hits: [] };
-      if (last.neg) T.forEach(e => { const had = e.m && e.m.copy, l = R.uncopy(b, e, 1); if (e.d.clear) e.d.clear(e, b); st.hits.push({ id: e.id, ev: l.length || had ? 'clear' : 'already', letters: l }); });
-      else if (T[0]) { const Z = to ? R.find(HV, b, to) : []; Z.filter(z => z !== T[0]).forEach(z => { st.hits.push(R.copy(HV, b, T[0], spell.letter, z)); }); }
-      return { targets: T.map(e => e.id), steps: [st] };
+    // 名札の人を 呼びもどす（鏡に うつされた人・ころび雪だるま）。そこにいて 答えられる人なら、さわった時と おなじ文として つづける
+    if (who.name) {
+      const e = T[0]; b.ents.forEach(u => { if (u.side === 'e' && !u.gone && u.d.onCall) { u.d.onCall(u, b, who.name); if (u.d.calm && u.d.calm(u, b)) u.gone = 'calm'; } });
+      if (!e) { pay(); return { targets: [], steps: [{ type: 'word', tok: last, hits: [], far: 1 }] }; }
+      if (e.t.still) { pay(); e.t.still = 0; return { targets: [e.id], steps: [{ type: 'word', tok: last, hits: [{ id: e.id, ev: 'called' }] }] }; }
+      who = { id: e.id }; T = R.find(HV, b, who);
     }
-    // ヴェルで 名札へ
-    if (last.w === 'vel' && !last.neg && to && to.name) { pay(); const st = { type: 'word', tok: last, hits: [] }; T.forEach(e => { const h = { id: e.id, ev: 'undrawn' }; if (e.d.onName) { e.d.onName(e, b, to.name, h); if (e.d.calm && e.d.calm(e, b)) { e.gone = 'calm'; h.ev = 'drawn'; h.calm = 1; h.note = e.d.calmText; } } st.hits.push(h); }); return { targets: T.map(e => e.id), steps: [st] }; }
-    const v0 = b.voice, out = B.cast(b, { who: spell.who, fx: spell.fx, to: spell.to }); b.voice = v0 - cost; R.after(HV, b, out); return out;
+    // 写す文の「どこへ」に、そこにいる人の 名札を 置いたら、その人 自身のこと
+    const copies = toks.some(t => t.w === 'mira' && !t.neg), Z = to ? R.find(HV, b, to) : [], name = to && to.name && !(copies && Z[0]) ? to.name : null, done = new Set();
+    const own = t => t.w === 'mira' || t.w === 'vel' && !t.neg && !!name; // この章だけの はたらきを する語
+    const word = t => {
+      if (!own(t)) return null; const hits = [], A = T.filter(e => !e.gone && !e.down);
+      if (t.w === 'vel') A.forEach(e => { const h = { id: e.id, ev: 'undrawn' }; if (e.d.onName) { e.d.onName(e, b, name, h); if (e.d.calm && e.d.calm(e, b)) { e.gone = 'calm'; h.ev = 'drawn'; h.calm = 1; h.note = e.d.calmText; } } hits.push(h); });
+      else if (t.neg) A.forEach(e => { const had = e.m && e.m.copy, l = R.uncopy(b, e, 1); if (e.d.clear) e.d.clear(e, b); l.forEach(k => done.delete(e.id + ' ' + k)); hits.push({ id: e.id, ev: l.length || had ? 'clear' : 'already', letters: l }); });
+      else if (A[0]) { // もとの字は、この語の 番が きた時に まだ あるか。おなじ文で 二度めの 写しは、濃くなるだけで 痛みは ない
+        const L = Z.filter(z => !z.gone).map(z => [z, A.find(e => e !== z && R.letters(e).includes(spell.letter))]).filter(q => q[1]);
+        L.forEach(([z, from]) => { const k = z.id + ' ' + spell.letter; if (done.has(k)) { hits.push({ id: z.id, ev: 'renew', letter: spell.letter }); return; } done.add(k); hits.push(R.copy(HV, b, from, spell.letter, z)); });
+        if (!L.length) hits.push({ id: A[0].id, ev: 'nocopy' });
+      }
+      return hits;
+    };
+    if (toks.length && toks.every(own)) { pay(); return { targets: T.map(e => e.id), steps: toks.map(t => ({ type: 'word', tok: t, hits: word(t) })) }; }
+    const v0 = b.voice, focus = b.focus, out = { targets: [], steps: [] };
+    for (const st of B.castG(b, { who, fx: spell.fx, to: to ? to.id || !name && Z[0] && Z[0].id : null, word })) { if (st.type === 'aim') { out.targets = st.targets; continue; } out.steps.push(st); if (!own(st.tok)) R.after(HV, b, { steps: [st] }); }
+    b.voice = v0 - cost; if (toks.some(own) && !b.focus) b.focus = focus; return out;
   };
-  // ふつうの文の あとしまつ：手袋どうしが 近づいた、鐘が ひくくなった
+  // ふつうの語の あとしまつ：手袋どうしが 近づいた、鐘が ひくくなった
   R.after = (HV, b, out) => out.steps.forEach(st => st.hits.forEach(h => {
     const e = HV.battle.get(b, h.id); if (!e) return; if (e.copies) R.syncCopies(e, st.tok && !st.tok.neg && HV.laws.has(e, st.tok.w) && !(HV.laws.EV[h.ev] || { bad: 1 }).bad ? HV.laws.TAG[st.tok.w] : null);
     if (h.ev === 'crash' && e.d.pair === 'katappo') { const z = HV.battle.get(b, h.to); if (z && z.d.pair === 'katappo') [e, z].forEach(q => { q.m = q.m || {}; q.m.met = 1; if (!q.gone) q.gone = 'calm'; }); }

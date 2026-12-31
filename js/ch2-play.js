@@ -14,11 +14,9 @@
     for(const [flag,k] of Object.entries(marks)) if(w.F(flag)) giveClue('mira',k);
   };
   B.visit = async () => {
-    const key='far_' + w.place, far=C.far[w.place];
-    if(w.F(key) && !w.F('heard_'+key) && far?.next) {
-      set('heard_'+key); await scene(far.next);
-    }
-    if(w.place==='class' && w.F('snowball_odile') && !w.F('desk')) {
+    const thanks=C.farNext(w,w.place);
+    if(thanks){ set('heard_far_'+w.place); await scene(thanks); }
+    if(w.place==='class' && w.later('snowball_odile') && !w.F('desk')) {
       set('desk'); await scene(C.secrets.snowball_odile.later.txt);
     }
     if(w.place==='tw7' && C.done(w,'j7b') && !w.F('windowsill') && H.S.side && Object.values(H.S.side).includes(2)){
@@ -49,7 +47,7 @@
     if(['borg','hanne','uncle'].includes(id))put('store',id==='uncle'?'鍛えなおす':'買いもの');
     if(w.place==='village' && id==='fin')put('home','家に 入る','gold');
     if(id==='fin')put('look','考える');
-    if(id==='fireplace' && C.FREE.includes(w.ph) && w.step!=='x1')put('rest','ひと晩 休む');
+    if(id==='fireplace' && C.canRest(w))put('rest','ひと晩 休む');
     if(e.d.bell)put('ring','鳴らす');
     for(const [k,s] of Object.entries(C.starts)) if((id===s.who||e.kind===s.who) && s.at===w.place && C.when(w,s.if) && !w.F('f_'+k))
       put('fight_'+k,s.t||'たたかう','red');
@@ -139,7 +137,7 @@
       }
     }
     const c=event('seen',{who:e.id}), p=H.story.cur();
-    if(p.at===W.place && p.test([],null,c))return B.after(c);
+    if(p.at===W.place && (p.test([],null,c) || B.near(p,c)))return B.after(c);
   };
   B.examine = (e,info) => {
     const k=e.id;

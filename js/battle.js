@@ -187,8 +187,8 @@
     const T = L.targets(b.ents.filter(alive), spell.who); b.ents.forEach(e => { e.t.zapped = 0; });
     yield { type: 'aim', targets: T.map(e => e.id) }; const me = B.get(b, 'fin'); if (me.s.hid && T.some(e => e.side !== 'a')) { me.s.hid = 0; me.t.hid = 0; }
     for (let i = 0; i < toks.length; i++) {
-      const tok = toks[i], st = { type: 'word', tok, hits: [] };
-      T.forEach(e => {
+      const tok = toks[i], own = spell.word?.(tok), st = { type: 'word', tok, hits: own || [] }; // word＝章に固有の語。効いた相手の並びを返す
+      if (!own) T.forEach(e => {
         if (e.gone || !alive(e)) return;
         if (tok.w === 'vel' && !tok.neg && !e.d.wheel) { st.hits.push(fling(b, e, spell.to, { id: e.id, tok })); return; }
         st.hits.push(hitOne(b, e, tok)); if (e.side === 'e' && !b.focus && !e.gone) b.focus = e.id;

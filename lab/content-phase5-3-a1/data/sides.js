@@ -5,6 +5,8 @@
   const C = root.Ch2 || (typeof require !== 'undefined' && require('./ch2.js'));
   const seenBy = (c, name) => C.isCast(c) && c.who && c.who.name === name && c.R.some(r => !['vanish', 'hidden', 'faint', 'noname'].includes(r.ev));
   C.vis = seenBy;
+  // いまの 手がかり。now … 進みぐあいで かわる 手がかり（なければ hints の まま）
+  C.hintsOf = (w, id) => { const s = C.sides[id]; return s.now && s.now(w) || s.hints || []; };
 
   // ================= 寄り道 八つ =================
   const Q = C.sides = {};
@@ -49,6 +51,7 @@
       petter:happy|名前なら ある！ 兄ちゃんに 書いてもらったやつ！ ……貸すだけ だからな！
       @tag petterbro lend`,
     hints: ['「どこへ」に、遠くの人の名札を 置いても いい。', '「どれを」かごの 糸まき、「どうする」ヴェル、「どこへ」トマス。'],
+    now: w => !w.F('back_lostreel') ? null : w.later('back_lostreel') ? ['丘の ペッテルに、話しかけてみよう。返事が とどいている ころだ。'] : ['糸まきは、いま 海の上。返事が とどくのは、早くても つぎの日。', C.canRest(w) ? '談話室の 暖炉に さわると、「ひと晩 休む」ことが できる。' : '話が 先へ 進めば、日も かわる。'],
     on: [{ when: (w, c) => C.isCast(c) && c.to && c.to.name === 'petterbro' && c.R.some(r => r.e.id === 'lostreel' && r.ev === 'drawn') && !w.F('back_lostreel'), set: 'back_lostreel', txt: `
         @cue reel_fly
         -|糸まきは からからと まわって、糸を ひとすじ のばしながら、海の ほうの 空へ 消えた。
@@ -108,8 +111,12 @@
         -|「「わーーっ！」」 雪の下から、木の かげから、六人が いっせいに 返事を した。
         hidekids:happy:かくれんぼ組|「「みつかったー！」」
         lotta:think|六人、ぜんいん いるよ？ ……じゃあ、七つ目の声は？
-        nils:calm|……あそこ。灯りの つかない 影が、ある。` }],
-    done: (w, c) => w.F('hide6') && C.isCast(c) && c.R.some(r => r.e.id === 'hk7' && r.ev === 'reveal'),
+        @if shown:hk7
+        nils:wow|……ほら。六人の うしろに、もう ひとり。
+        @else
+        nils:calm|……あそこ。灯りの つかない 影が、ある。
+        @end` }],
+    done: w => w.F('hide6') && C.cond.shown(w, 'hk7'), // 六人と 七つめが、どんな 順ばんで あらわれても いい
     end: `
       -|ぶわっと 影が ふくらんで、大きな猫が、しっぽを ぱたぱた ふっていた。
       @if step>=q4
@@ -140,22 +147,35 @@
       axel:pout|……読むなと 書いてあるのに、なぜ 読んだ。……ふん。五枚目だけは、おぼえておく。
       @set duel2_open`, exp: 15 };
 
+  // 作った人に 会わせた時。たのまれごとを 力で おわらせた あとに 会わせても、おなじ
+  const MEET = `
+      pupilA:wow|なに この子！ ……え？ わたしが 作ったの？ うそ、かわいい！ さすが わたし！
+      -|雪だるまは、春まで 寮のまえに 立つことに なった。リヴは 毎朝、はじめて 会ったように よろこぶ。
+      @set korobi_home`;
   Q.korobi = { name: 'だれの雪だるま', at: 'hill', who: 'inga', open: 'step>=m1', t: 'ころがりつづける 雪だるまを、作った人に 会わせる。（粉ひきの インガ）',
     ask: `
+      @if c_korobi
+      inga:happy|あの雪だるま、学院の ほうへ まっすぐ ころがってったよ。……作った人に、会えたんだねえ。
+      @else
+      @if stands:korobi
       inga:worry|あれだよ、あの雪だるま。だれかを さがしてる みたいなんだよ。ころんでは、ふとってさ。
       fin:think|（頭の枝が、二本。……おさげ、みたいだ）
       nils:calm|……ボタンが、青い 髪どめ。
-      lotta:think|胸に 字が ある！ 「火、見た？」だって！`,
+      lotta:think|胸に 字が ある！ 「火、見た？」だって！
+      @else
+      inga:worry|あの雪だるま、とまっちまったねえ。だれかを さがしてる みたいだったんだよ。
+      nils:calm|……雪の山に、青い 髪どめ。
+      @end
+      @end`,
     hints: ['枝の おさげ、青い 髪どめ、「火、見た？」。……だれの くちぐせだったろう。', '作った人の 名札で 呼ぶ。戦いの まえでも、とちゅうでも いい。', '「どれを」ころび雪だるま、「どうする」ヴェル、「どこへ」リヴ。'],
-    on: [{ when: (w, c) => C.isCast(c) && !w.F('f_korobi') && (c.to && c.to.name === 'pupilA' && c.R.some(r => r.e.kind === 'korobi')), set: 'c_korobi', txt: `
+    on: [{ early: 1, when: (w, c) => C.isCast(c) && !w.F('c_korobi') && (c.to && c.to.name === 'pupilA' && c.R.some(r => r.e.kind === 'korobi')), set: 'c_korobi', txt: `
         @set f_korobi
-        -|雪だるまが、ぴたりと とまった。それから、学院の ほうへ、まっすぐ ころがりだした。` }],
-    done: w => w.F('f_korobi'),
+        -|雪だるまが、ぴたりと とまった。それから、学院の ほうへ、まっすぐ ころがりだした。
+        @if q_korobi2${MEET}
+        @end` }],
+    done: w => w.F('c_korobi') || w.F('f_korobi') && !w.later('f_korobi'), // 前の日に 止めてあっても、また 立っているうちは おわらない
     end: `
-      @if c_korobi
-      pupilA:wow|なに この子！ ……え？ わたしが 作ったの？ うそ、かわいい！ さすが わたし！
-      -|雪だるまは、春まで 寮のまえに 立つことに なった。リヴは 毎朝、はじめて 会ったように よろこぶ。
-      @set korobi_home
+      @if c_korobi${MEET}
       @else
       -|雪だるまは 雪の山に なった。……つぎの朝には、また おなじ所に 立っている。さがしものは、まだ 見つからない。
       @end
@@ -246,12 +266,14 @@
 
   // ================= 遠よび =================
   C.far = {
-    town: { ok: ['ig', 'lumi', 'copy:ig', 'copy:lumi'], next: 'lamper:wow|ゆうべ、だれか わしの町を 呼んだかね。',
-      stop: (w, words) => w.step === 'j2' && words.some(t => t.w === 'nil' && !t.neg) }, village: { ok: ['vel', '-vel'], next: 'tilda:happy|きのう、一分 はやかった！' },
+    town: { ok: ['ig', 'lumi', 'copy:ig', 'copy:lumi'], next: 'lamper:wow|ゆうべ、だれか わしの町を 呼んだかね。', late: 'lamper:wow|このあいだ、だれか わしの町を 呼んだかね。',
+      stop: (w, words) => w.step === 'j2' && words.some(t => t.w === 'nil' && !t.neg) }, village: { ok: ['vel', '-vel'], next: 'tilda:happy|きのう、一分 はやかった！', late: 'tilda:happy|このあいだ、一分 はやかった！' },
     court: { ok: ['ig', 'som'], next: '-|かくれんぼ組が、噴水の ふちに ならんで、足湯を していた。' }, library: { ok: ['som', 'ami'], next: 'hegel:calm|大辞典が、よく 眠っております。……お礼に、ひざかけを どうぞ。' },
     hill: { ok: ['vel', 'ak'], next: 'inga:happy|朝いちばんの 風だったよ！ ほら、パンを 持ってきな！\n@item pan 1' }, forest: { ok: ['som', 'lumi'], next: '-|フクロウの大木の 下に、羽根が 一枚 落ちていた。とても やわらかい。' },
     ruin2: { ok: [], never: 1 } // 名のない間。どの言葉でも 呼べない
   };
+  /* 呼んだ所へ 行った時の お礼。次の日から 一度だけで、夜の あいだは まつ。late は、二日より あとに 行った時の 言いかた */
+  C.farNext = (w, id) => { const f = C.far[id], k = 'far_' + id; return !f || !f.next || !w.later(k) || w.F('heard_' + k) || C.night(w) ? '' : f.late && w.F('day') - w.F(k) > 1 ? f.late : f.next; };
   C.farHit = (w, place, tok, copied) => { const f = C.far[place]; if (!f) return 'far'; if (f.never) return 'noname'; const k = (copied ? 'copy:' : tok.neg ? '-' : '') + tok.w; return f.ok.includes(k) ? 'far:ok' : 'far'; };
   /* 冬至の夜、この 一文で 町の街灯が ともったか。町の絵に 灯り（じかに、または 写して）、または オーレの名札に 灯りの言葉か 目をさます言葉。
    * 前に 呼んだことの 有る無し（far_town）は 見ない。その夜の 一文だけで きまる */

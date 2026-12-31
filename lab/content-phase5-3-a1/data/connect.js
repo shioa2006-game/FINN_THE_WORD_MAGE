@@ -103,7 +103,7 @@
     Object.keys(C.vials).forEach(k => { if (hit(k, 'drawn')) add(C.vials[k].flag, C.vials[k].after); }); Object.keys(C.lost).forEach(k => { if (hit(k, 'drawn')) add('own_' + k); });
     Object.keys(C.mirages).forEach(k => { if (hit(k, 'real')) add(C.mirages[k].flag || k, C.mirages[k].txt + '\n' + C.mirages[k].give); }); if (hit('oldmirror', 'real')) add('staff_real');
     for (let i = 1; i <= 5; i++) { const r = c.R.find(q => q.e.id === 'heap' + i); if (r && (r.e.gone || C.heaps.clear(r.e))) add('dug' + i, C.heaps.txt + '\n@coin ' + C.heaps.coin); }
-    Object.keys(C.sides).forEach(k => { if (w.F('q_' + k)) (C.sides[k].on || []).forEach(q => { if (q.when(w, c)) add(q.set, q.txt); }); });
+    Object.keys(C.sides).forEach(k => { (C.sides[k].on || []).forEach(q => { if ((w.F('q_' + k) || q.early) && q.when(w, c)) add(q.set, q.txt); }); }); // early … たのまれる 前でも おこる
     const id = C.asCharm(c.words); if (id && !w.F('charm_' + id) && c.R.length) add('charm_' + id); return o;
   };
   // たのまれなくても はじまる 寄り道（auto）。場所へ 入った時と、進行が かわった時に 見る

@@ -153,8 +153,8 @@
 | <a id="ch02-00925"></a>[ch02-00925](../../../lab/content-phase5-3-a1/data/talks.js#L119) | ボルグ / borg / shy | ……片方の手……つめたい……。 | 同上 |
 | <a id="ch02-00926"></a>[ch02-00926](../../../lab/content-phase5-3-a1/data/talks.js#L120) | ボルグ / borg / shy | ……いらっしゃい……（やっぱり とても ちいさい声） | borg<br>いつでも |
 | <a id="ch02-00927"></a>[ch02-00927](../../../lab/content-phase5-3-a1/data/talks.js#L122) | オーレ / lamper / calm | 学院の 窓の灯りが、一つ 早く 消えるようになった。……わしは、消さんよ。毎晩 ともす。 | lamper<br>step=xx |
-| <a id="ch02-00928"></a>[ch02-00928](../../../lab/content-phase5-3-a1/data/talks.js#L123) | オーレ / lamper / wow | ゆうべ、灯りが いっせいに ともったんだ。だれか、わしの町を 呼んだかね。 | lamper<br>step&gt;=j4&amp;!step&gt;=x1 |
-| <a id="ch02-00929"></a>[ch02-00929](../../../lab/content-phase5-3-a1/data/talks.js#L124) | オーレ / lamper / calm | 空いた席の となりは、いい席だよ。話しかけて ごらん。返事は なくても、灯りが ゆれる。 | lamper<br>step&gt;=j3&amp;!step&gt;=j4 |
+| <a id="ch02-00928"></a>[ch02-00928](../../../lab/content-phase5-3-a1/data/talks.js#L123) | オーレ / lamper / wow | ゆうべ、灯りが いっせいに ともったんだ。だれか、わしの町を 呼んだかね。 | lamper<br>step&gt;=y1&amp;!step&gt;=x1 |
+| <a id="ch02-00929"></a>[ch02-00929](../../../lab/content-phase5-3-a1/data/talks.js#L124) | オーレ / lamper / calm | 空いた席の となりは、いい席だよ。話しかけて ごらん。返事は なくても、灯りが ゆれる。 | lamper<br>step&gt;=j3&amp;!step&gt;=y1 |
 | <a id="ch02-00930"></a>[ch02-00930](../../../lab/content-phase5-3-a1/data/talks.js#L125) | オーレ / lamper / laugh | 七つ？ 六つだよ。毎晩、わしが ともすんだから。 | lamper<br>m\_seven |
 | <a id="ch02-00931"></a>[ch02-00931](../../../lab/content-phase5-3-a1/data/talks.js#L126) | オーレ / lamper / happy | 冬は 仕事が 早い。昼の四時から、はしごを かついで いるよ。 | lamper<br>いつでも |
 | <a id="ch02-00932"></a>[ch02-00932](../../../lab/content-phase5-3-a1/data/talks.js#L126) | オーレ / lamper / think | 六つ ともして、ふりむくと、道が 思ったより 明るい。……ふしぎと、毎晩ね。 | 同上 |
@@ -163,40 +163,45 @@
 | <a id="ch02-00935"></a>[ch02-00935](../../../lab/content-phase5-3-a1/data/talks.js#L128) | 指示 | @set ingagift | 同上 |
 | <a id="ch02-00936"></a>[ch02-00936](../../../lab/content-phase5-3-a1/data/talks.js#L129) | インガ / inga / wow | 風見どり？ うちの風車には、そんなもの……。……あれ。屋根に、とまってた あとが あるねえ。 | inga<br>m\_cock |
 | <a id="ch02-00937"></a>[ch02-00937](../../../lab/content-phase5-3-a1/data/talks.js#L130) | インガ / inga / worry | 吹雪が、ひとつだけ のこってるんだよ。丘の むこうを、行ったり 来たり。帰り道を さがすみたいにさ。 | inga<br>step&gt;=x1 |
-| <a id="ch02-00938"></a>[ch02-00938](../../../lab/content-phase5-3-a1/data/talks.js#L131) | インガ / inga / worry | 大きな雪だるまが、丘を ころがりまわってるんだよ。ころぶたび、ふとるのさ。 | inga<br>いつでも |
-| <a id="ch02-00939"></a>[ch02-00939](../../../lab/content-phase5-3-a1/data/talks.js#L131) | インガ / inga / laugh | 池は 凍っても、風車は まわる！ これが なきゃ、朝が 来ないよ！ | 同上 |
-| <a id="ch02-00940"></a>[ch02-00940](../../../lab/content-phase5-3-a1/data/talks.js#L133) | ペッテル / petter / sad | ねむってる 兄ちゃん、いるんだろ。……おれの 兄ちゃんの手紙、読んであげようか。すっげー ねむくなるよ。 | petter<br>step=xx |
-| <a id="ch02-00941"></a>[ch02-00941](../../../lab/content-phase5-3-a1/data/talks.js#L134) | ペッテル / petter / laugh | 兄ちゃんから 小包！ 海の におい！ すっげー くせえ！ | petter<br>q\_reel2 |
-| <a id="ch02-00942"></a>[ch02-00942](../../../lab/content-phase5-3-a1/data/talks.js#L134) | ペッテル / petter / happy | 送ったら、かえってきた！ なあ、ヴェルって すっげーな！ | 同上 |
-| <a id="ch02-00943"></a>[ch02-00943](../../../lab/content-phase5-3-a1/data/talks.js#L135) | ペッテル / petter / happy | 雪像くらべ、おれ 三年連続「参加賞」！ | petter<br>step&gt;=j3&amp;!step&gt;=j4 |
-| <a id="ch02-00944"></a>[ch02-00944](../../../lab/content-phase5-3-a1/data/talks.js#L136) | ペッテル / petter / sad | 兄ちゃん、冬は 帰ってこないんだ。船が 出せないから。 | petter<br>いつでも |
-| <a id="ch02-00945"></a>[ch02-00945](../../../lab/content-phase5-3-a1/data/talks.js#L136) | ペッテル / petter / happy | 凧の糸、足りないんだよなー。糸まきが 一つ、どっか いっちゃってさ。 | 同上 |
-| <a id="ch02-00946"></a>[ch02-00946](../../../lab/content-phase5-3-a1/data/talks.js#L137) | かかし / scarecrow / smile | 雪の日は、だれも 来ないね。……きみは、来たね。 | scarecrow<br>いつでも |
-| <a id="ch02-00947"></a>[ch02-00947](../../../lab/content-phase5-3-a1/data/talks.js#L141) | マーレン / maren / smile | ニルスが 小さいころ、「いたいの とんでいけ」って 言うとね、ほんとうに とんでいったのよ。……『サナ・ヴェル』。教えて あげる。 | maren<br>tk\_maren |
-| <a id="ch02-00948"></a>[ch02-00948](../../../lab/content-phase5-3-a1/data/talks.js#L141) | 指示 | @charm itaino | 同上 |
-| <a id="ch02-00949"></a>[ch02-00949](../../../lab/content-phase5-3-a1/data/talks.js#L141) | マーレン / maren / calm | 毎朝、わすれそうに なるの。……だから 毎朝、書くの。それだけよ。 | 同上 |
-| <a id="ch02-00950"></a>[ch02-00950](../../../lab/content-phase5-3-a1/data/talks.js#L163) | グレタ / greta / laugh | 手紙、書くわね。父さんのは 三行、わたしのは 三枚！ | greta<br>step=y2d |
-| <a id="ch02-00951"></a>[ch02-00951](../../../lab/content-phase5-3-a1/data/talks.js#L163) | グレタ / greta / happy | この いす？ ずっと あるのよ。だれの席でも ないけど、かたづけると 部屋が へんなの。 | greta<br>step&gt;=y2 |
-| <a id="ch02-00952"></a>[ch02-00952](../../../lab/content-phase5-3-a1/data/talks.js#L163) | グレタ / greta / smile | ティルダの札、いいでしょう。わたしの せなかにも「おかあさん」って はられたわ。 | 同上 |
-| <a id="ch02-00953"></a>[ch02-00953](../../../lab/content-phase5-3-a1/data/talks.js#L163) | グレタ / greta / laugh | 見て、この 雪だるま！ 父さんに そっくり！ しゃべらないとこまで！ | greta<br>いつでも |
-| <a id="ch02-00954"></a>[ch02-00954](../../../lab/content-phase5-3-a1/data/talks.js#L164) | エイナル / einar / shy | ……びん、か。……聞かれて いたか。……そうか。 | einar<br>step=y2d&amp;v\_sea |
-| <a id="ch02-00955"></a>[ch02-00955](../../../lab/content-phase5-3-a1/data/talks.js#L164) | エイナル / einar / calm | ……手を 見せろ。……杖の まめか。わるくない。 | einar<br>step&gt;=y2 |
-| <a id="ch02-00956"></a>[ch02-00956](../../../lab/content-phase5-3-a1/data/talks.js#L164) | エイナル / einar / think | ……風が、北だ。あしたは 晴れる。 | 同上 |
-| <a id="ch02-00957"></a>[ch02-00957](../../../lab/content-phase5-3-a1/data/talks.js#L164) | エイナル / einar / calm | ……屋台の 柱。ほぞが、あまい。（なおしはじめた） | einar<br>いつでも |
-| <a id="ch02-00958"></a>[ch02-00958](../../../lab/content-phase5-3-a1/data/talks.js#L165) | ヨルン / yorn / smile | フィン。きょうも ええ天気じゃ。……これは、まだ 言える。 | yorn<br>step&gt;=x1&amp;at:village |
-| <a id="ch02-00959"></a>[ch02-00959](../../../lab/content-phase5-3-a1/data/talks.js#L165) | ヨルン / yorn / think | 時計塔が、一分 はやい日が あってのう。得したような、損したような。 | 同上 |
-| <a id="ch02-00960"></a>[ch02-00960](../../../lab/content-phase5-3-a1/data/talks.js#L165) | ヨルン / yorn / calm | ばあさんはな、春に なると、あの花を……。……うむ。もう少しで、出てくる。 | yorn<br>spoon\_kept |
-| <a id="ch02-00961"></a>[ch02-00961](../../../lab/content-phase5-3-a1/data/talks.js#L165) | ヨルン / yorn / happy | 火の そばへ おいで。ほれ、ここが いちばん……ぬくい。ぬくい、は 言えたぞ。 | yorn<br>step&gt;=y2 |
-| <a id="ch02-00962"></a>[ch02-00962](../../../lab/content-phase5-3-a1/data/talks.js#L165) | ヨルン / yorn / laugh | 人が 多いのう。ほっほ。ティルダ、手を はなすでないぞ。……はなさんでくれ。 | yorn<br>いつでも |
-| <a id="ch02-00963"></a>[ch02-00963](../../../lab/content-phase5-3-a1/data/talks.js#L166) | ティルダ / tilda / happy | きのう、時計が 一分 はやかった！ おにいちゃんでしょ！ | tilda<br>step&gt;=x1&amp;at:village |
-| <a id="ch02-00964"></a>[ch02-00964](../../../lab/content-phase5-3-a1/data/talks.js#L166) | ティルダ / tilda / smile | じいちゃんね、「まど」が 書けるように なったの。ほら、ここ。ふるえてるけど。 | 同上 |
-| <a id="ch02-00965"></a>[ch02-00965](../../../lab/content-phase5-3-a1/data/talks.js#L166) | ティルダ / tilda / happy | これは「なべ」。これは「とけい」。……これは、「じいちゃん」。うごくから、はりにくいの。 | tilda<br>step&gt;=y2 |
-| <a id="ch02-00966"></a>[ch02-00966](../../../lab/content-phase5-3-a1/data/talks.js#L166) | ティルダ / tilda / laugh | おにいちゃん、りんごあめ！ りんごあめ！ りんごあめ！ | tilda<br>いつでも |
-| <a id="ch02-00967"></a>[ch02-00967](../../../lab/content-phase5-3-a1/data/talks.js#L167) | 影のひと / kagebito / smile | フィン。ロッタ。ニルス。……三回 言えた。 | kagebito<br>step&gt;=x1 |
-| <a id="ch02-00968"></a>[ch02-00968](../../../lab/content-phase5-3-a1/data/talks.js#L167) | 影のひと / kagebito / calm | 灯りが、少し 明るくなったの。あなたたちが 来ると、いつも。 | 同上 |
-| <a id="ch02-00969"></a>[ch02-00969](../../../lab/content-phase5-3-a1/data/talks.js#L167) | 影のひと / kagebito / think | むこうの 都は、朝だけ 見えるの。……なつかしい、と 思うのに、なぜかは わからない。 | 同上 |
-| <a id="ch02-00970"></a>[ch02-00970](../../../lab/content-phase5-3-a1/data/talks.js#L167) | 影のひと / kagebito / calm | ……お茶、さめないうちに。さめないのだけれど。 | kagebito<br>いつでも |
-| <a id="ch02-00971"></a>[ch02-00971](../../../lab/content-phase5-3-a1/data/talks.js#L168) | 地の文 | フィンは、だれも いない席に、小さく おじぎを した。 | feastseat<br>いつでも |
+| <a id="ch02-00938"></a>[ch02-00938](../../../lab/content-phase5-3-a1/data/talks.js#L131) | インガ / inga / worry | 大きな雪だるまが、丘を ころがりまわってるんだよ。ころぶたび、ふとるのさ。 | inga<br>stands:korobi |
+| <a id="ch02-03116"></a>[ch02-03116](../../../lab/content-phase5-3-a1/data/talks.js#L131) | インガ / inga / laugh | 池は 凍っても、風車は まわる！ これが なきゃ、朝が 来ないよ！ | 同上 |
+| <a id="ch02-00939"></a>[ch02-00939](../../../lab/content-phase5-3-a1/data/talks.js#L132) | インガ / inga / laugh | 池は 凍っても、風車は まわる！ これが なきゃ、朝が 来ないよ！ | inga<br>いつでも |
+| <a id="ch02-03117"></a>[ch02-03117](../../../lab/content-phase5-3-a1/data/talks.js#L134) | ペッテル / petter / happy | もう ついたかな。……まだか。船で 五日だもんな！ | petter<br>back\_lostreel&amp;!later:back\_lostreel&amp;!q\_reel2 |
+| <a id="ch02-03118"></a>[ch02-03118](../../../lab/content-phase5-3-a1/data/talks.js#L134) | ペッテル / petter / think | 返事、あした 来るかも。……今夜は、はやく 寝よーっと。 | 同上 |
+| <a id="ch02-00940"></a>[ch02-00940](../../../lab/content-phase5-3-a1/data/talks.js#L135) | ペッテル / petter / sad | ねむってる 兄ちゃん、いるんだろ。……おれの 兄ちゃんの手紙、読んであげようか。すっげー ねむくなるよ。 | petter<br>step=xx |
+| <a id="ch02-00941"></a>[ch02-00941](../../../lab/content-phase5-3-a1/data/talks.js#L136) | ペッテル / petter / laugh | 兄ちゃんから 小包！ 海の におい！ すっげー くせえ！ | petter<br>q\_reel2 |
+| <a id="ch02-00942"></a>[ch02-00942](../../../lab/content-phase5-3-a1/data/talks.js#L136) | ペッテル / petter / happy | 送ったら、かえってきた！ なあ、ヴェルって すっげーな！ | 同上 |
+| <a id="ch02-00943"></a>[ch02-00943](../../../lab/content-phase5-3-a1/data/talks.js#L137) | ペッテル / petter / happy | 雪像くらべ、おれ 三年連続「参加賞」！ | petter<br>step&gt;=j3&amp;!step&gt;=j4 |
+| <a id="ch02-00944"></a>[ch02-00944](../../../lab/content-phase5-3-a1/data/talks.js#L138) | ペッテル / petter / sad | 兄ちゃん、冬は 帰ってこないんだ。船が 出せないから。 | petter<br>いつでも |
+| <a id="ch02-00945"></a>[ch02-00945](../../../lab/content-phase5-3-a1/data/talks.js#L138) | ペッテル / petter / happy | 凧の糸、足りないんだよなー。糸まきが 一つ、どっか いっちゃってさ。 | 同上 |
+| <a id="ch02-00946"></a>[ch02-00946](../../../lab/content-phase5-3-a1/data/talks.js#L139) | かかし / scarecrow / smile | 雪の日は、だれも 来ないね。……きみは、来たね。 | scarecrow<br>いつでも |
+| <a id="ch02-00947"></a>[ch02-00947](../../../lab/content-phase5-3-a1/data/talks.js#L143) | マーレン / maren / smile | ニルスが 小さいころ、「いたいの とんでいけ」って 言うとね、ほんとうに とんでいったのよ。……『サナ・ヴェル』。教えて あげる。 | maren<br>tk\_maren |
+| <a id="ch02-00948"></a>[ch02-00948](../../../lab/content-phase5-3-a1/data/talks.js#L143) | 指示 | @charm itaino | 同上 |
+| <a id="ch02-00949"></a>[ch02-00949](../../../lab/content-phase5-3-a1/data/talks.js#L143) | マーレン / maren / calm | 毎朝、わすれそうに なるの。……だから 毎朝、書くの。それだけよ。 | 同上 |
+| <a id="ch02-00950"></a>[ch02-00950](../../../lab/content-phase5-3-a1/data/talks.js#L165) | グレタ / greta / laugh | 手紙、書くわね。父さんのは 三行、わたしのは 三枚！ | greta<br>step=y2d |
+| <a id="ch02-00951"></a>[ch02-00951](../../../lab/content-phase5-3-a1/data/talks.js#L165) | グレタ / greta / happy | この いす？ ずっと あるのよ。だれの席でも ないけど、かたづけると 部屋が へんなの。 | greta<br>step&gt;=y2 |
+| <a id="ch02-00952"></a>[ch02-00952](../../../lab/content-phase5-3-a1/data/talks.js#L165) | グレタ / greta / smile | ティルダの札、いいでしょう。わたしの せなかにも「おかあさん」って はられたわ。 | 同上 |
+| <a id="ch02-00953"></a>[ch02-00953](../../../lab/content-phase5-3-a1/data/talks.js#L165) | グレタ / greta / laugh | 見て、この 雪だるま！ 父さんに そっくり！ しゃべらないとこまで！ | greta<br>いつでも |
+| <a id="ch02-00954"></a>[ch02-00954](../../../lab/content-phase5-3-a1/data/talks.js#L166) | エイナル / einar / shy | ……びん、か。……聞かれて いたか。……そうか。 | einar<br>step=y2d&amp;v\_sea |
+| <a id="ch02-00955"></a>[ch02-00955](../../../lab/content-phase5-3-a1/data/talks.js#L166) | エイナル / einar / calm | ……手を 見せろ。……杖の まめか。わるくない。 | einar<br>step&gt;=y2 |
+| <a id="ch02-00956"></a>[ch02-00956](../../../lab/content-phase5-3-a1/data/talks.js#L166) | エイナル / einar / think | ……風が、北だ。あしたは 晴れる。 | 同上 |
+| <a id="ch02-00957"></a>[ch02-00957](../../../lab/content-phase5-3-a1/data/talks.js#L166) | エイナル / einar / calm | ……屋台の 柱。ほぞが、あまい。（なおしはじめた） | einar<br>いつでも |
+| <a id="ch02-03119"></a>[ch02-03119](../../../lab/content-phase5-3-a1/data/talks.js#L167) | ヨルン / yorn / smile | フィン。きょうも ええ天気じゃ。……これは、まだ 言える。 | yorn<br>step&gt;=x1&amp;at:village&amp;later:far\_village |
+| <a id="ch02-00959"></a>[ch02-00959](../../../lab/content-phase5-3-a1/data/talks.js#L167) | ヨルン / yorn / think | 時計塔が、一分 はやい日が あってのう。得したような、損したような。 | 同上 |
+| <a id="ch02-00958"></a>[ch02-00958](../../../lab/content-phase5-3-a1/data/talks.js#L167) | ヨルン / yorn / smile | フィン。きょうも ええ天気じゃ。……これは、まだ 言える。 | yorn<br>step&gt;=x1&amp;at:village |
+| <a id="ch02-00960"></a>[ch02-00960](../../../lab/content-phase5-3-a1/data/talks.js#L167) | ヨルン / yorn / calm | ばあさんはな、春に なると、あの花を……。……うむ。もう少しで、出てくる。 | yorn<br>spoon\_kept |
+| <a id="ch02-00961"></a>[ch02-00961](../../../lab/content-phase5-3-a1/data/talks.js#L167) | ヨルン / yorn / happy | 火の そばへ おいで。ほれ、ここが いちばん……ぬくい。ぬくい、は 言えたぞ。 | yorn<br>step&gt;=y2 |
+| <a id="ch02-00962"></a>[ch02-00962](../../../lab/content-phase5-3-a1/data/talks.js#L167) | ヨルン / yorn / laugh | 人が 多いのう。ほっほ。ティルダ、手を はなすでないぞ。……はなさんでくれ。 | yorn<br>いつでも |
+| <a id="ch02-03120"></a>[ch02-03120](../../../lab/content-phase5-3-a1/data/talks.js#L168) | ティルダ / tilda / happy | このあいだ、時計が 一分 はやかった！ おにいちゃんでしょ！ | tilda<br>step&gt;=x1&amp;at:village&amp;later:far\_village |
+| <a id="ch02-03121"></a>[ch02-03121](../../../lab/content-phase5-3-a1/data/talks.js#L168) | ティルダ / tilda / smile | じいちゃんね、「まど」が 書けるように なったの。ほら、ここ。ふるえてるけど。 | 同上 |
+| <a id="ch02-00964"></a>[ch02-00964](../../../lab/content-phase5-3-a1/data/talks.js#L168) | ティルダ / tilda / smile | じいちゃんね、「まど」が 書けるように なったの。ほら、ここ。ふるえてるけど。 | tilda<br>step&gt;=x1&amp;at:village |
+| <a id="ch02-00965"></a>[ch02-00965](../../../lab/content-phase5-3-a1/data/talks.js#L168) | ティルダ / tilda / happy | これは「なべ」。これは「とけい」。……これは、「じいちゃん」。うごくから、はりにくいの。 | tilda<br>step&gt;=y2 |
+| <a id="ch02-00966"></a>[ch02-00966](../../../lab/content-phase5-3-a1/data/talks.js#L168) | ティルダ / tilda / laugh | おにいちゃん、りんごあめ！ りんごあめ！ りんごあめ！ | tilda<br>いつでも |
+| <a id="ch02-00967"></a>[ch02-00967](../../../lab/content-phase5-3-a1/data/talks.js#L169) | 影のひと / kagebito / smile | フィン。ロッタ。ニルス。……三回 言えた。 | kagebito<br>step&gt;=x1 |
+| <a id="ch02-00968"></a>[ch02-00968](../../../lab/content-phase5-3-a1/data/talks.js#L169) | 影のひと / kagebito / calm | 灯りが、少し 明るくなったの。あなたたちが 来ると、いつも。 | 同上 |
+| <a id="ch02-00969"></a>[ch02-00969](../../../lab/content-phase5-3-a1/data/talks.js#L169) | 影のひと / kagebito / think | むこうの 都は、朝だけ 見えるの。……なつかしい、と 思うのに、なぜかは わからない。 | 同上 |
+| <a id="ch02-00970"></a>[ch02-00970](../../../lab/content-phase5-3-a1/data/talks.js#L169) | 影のひと / kagebito / calm | ……お茶、さめないうちに。さめないのだけれど。 | kagebito<br>いつでも |
+| <a id="ch02-00971"></a>[ch02-00971](../../../lab/content-phase5-3-a1/data/talks.js#L170) | 地の文 | フィンは、だれも いない席に、小さく おじぎを した。 | feastseat<br>いつでも |
 
 <a id="duo"></a>
 
@@ -204,21 +209,21 @@
 
 | ID・出典 | 区分／話者 | 原文・指示 | 呼出箇所・条件 |
 |---|---|---|---|
-| <a id="ch02-00972"></a>[ch02-00972](../../../lab/content-phase5-3-a1/data/talks.js#L144) | グレタ / greta / happy | 冬至の夜じゃ、お産は たいへんだったでしょう。 | duo.g\_m<br>ソルベリの町　step=j3b |
-| <a id="ch02-00973"></a>[ch02-00973](../../../lab/content-phase5-3-a1/data/talks.js#L145) | マーレン / maren / calm | ……いいえ。ちっとも。 | 同上 |
-| <a id="ch02-00974"></a>[ch02-00974](../../../lab/content-phase5-3-a1/data/talks.js#L146) | 地の文 | マーレンさんは 笑って、ニルスの 帽子の 雪を はらった。 | 同上 |
-| <a id="ch02-00975"></a>[ch02-00975](../../../lab/content-phase5-3-a1/data/talks.js#L148) | バルドル / uncle / laugh | 船の くぎは、うちの 鉄が いちばんだろう！ | duo.e\_u<br>ソルベリの町　step=j3b |
-| <a id="ch02-00976"></a>[ch02-00976](../../../lab/content-phase5-3-a1/data/talks.js#L149) | エイナル / einar / calm | ……ああ。 | 同上 |
-| <a id="ch02-00977"></a>[ch02-00977](../../../lab/content-phase5-3-a1/data/talks.js#L150) | バルドル / uncle / laugh | わはは、三十年 ぶりに ほめられた！ | 同上 |
-| <a id="ch02-00978"></a>[ch02-00978](../../../lab/content-phase5-3-a1/data/talks.js#L152) | ヨルン / yorn / think | オーレ。町の灯りは、いくつじゃったかの。 | duo.y\_l<br>ソルベリの町　step=j3b |
-| <a id="ch02-00979"></a>[ch02-00979](../../../lab/content-phase5-3-a1/data/talks.js#L153) | オーレ / lamper / happy | 六つだよ、ヨルン。毎年 聞くねえ。 | 同上 |
-| <a id="ch02-00980"></a>[ch02-00980](../../../lab/content-phase5-3-a1/data/talks.js#L154) | ヨルン / yorn / smile | ……そうか。もう一つ、あった 気が してのう。 | 同上 |
-| <a id="ch02-00981"></a>[ch02-00981](../../../lab/content-phase5-3-a1/data/talks.js#L156) | ヘーゲル / hegel / calm | ……しーっ。 | duo.h\_l<br>大図書館　step&gt;=m1 |
+| <a id="ch02-00972"></a>[ch02-00972](../../../lab/content-phase5-3-a1/data/talks.js#L146) | グレタ / greta / happy | 冬至の夜じゃ、お産は たいへんだったでしょう。 | duo.g\_m<br>ソルベリの町　step=j3b |
+| <a id="ch02-00973"></a>[ch02-00973](../../../lab/content-phase5-3-a1/data/talks.js#L147) | マーレン / maren / calm | ……いいえ。ちっとも。 | 同上 |
+| <a id="ch02-00974"></a>[ch02-00974](../../../lab/content-phase5-3-a1/data/talks.js#L148) | 地の文 | マーレンさんは 笑って、ニルスの 帽子の 雪を はらった。 | 同上 |
+| <a id="ch02-00975"></a>[ch02-00975](../../../lab/content-phase5-3-a1/data/talks.js#L150) | バルドル / uncle / laugh | 船の くぎは、うちの 鉄が いちばんだろう！ | duo.e\_u<br>ソルベリの町　step=j3b |
+| <a id="ch02-00976"></a>[ch02-00976](../../../lab/content-phase5-3-a1/data/talks.js#L151) | エイナル / einar / calm | ……ああ。 | 同上 |
+| <a id="ch02-00977"></a>[ch02-00977](../../../lab/content-phase5-3-a1/data/talks.js#L152) | バルドル / uncle / laugh | わはは、三十年 ぶりに ほめられた！ | 同上 |
+| <a id="ch02-00978"></a>[ch02-00978](../../../lab/content-phase5-3-a1/data/talks.js#L154) | ヨルン / yorn / think | オーレ。町の灯りは、いくつじゃったかの。 | duo.y\_l<br>ソルベリの町　step=j3b |
+| <a id="ch02-00979"></a>[ch02-00979](../../../lab/content-phase5-3-a1/data/talks.js#L155) | オーレ / lamper / happy | 六つだよ、ヨルン。毎年 聞くねえ。 | 同上 |
+| <a id="ch02-00980"></a>[ch02-00980](../../../lab/content-phase5-3-a1/data/talks.js#L156) | ヨルン / yorn / smile | ……そうか。もう一つ、あった 気が してのう。 | 同上 |
+| <a id="ch02-00981"></a>[ch02-00981](../../../lab/content-phase5-3-a1/data/talks.js#L158) | ヘーゲル / hegel / calm | ……しーっ。 | duo.h\_l<br>大図書館　step&gt;=m1 |
 | <a id="ch02-00982"></a>[ch02-00982](../../../lab/content-phase5-3-a1/data/talks.js#L59) | リブラ / libra / happy | シーーーッ！！ | 同上 |
-| <a id="ch02-00983"></a>[ch02-00983](../../../lab/content-phase5-3-a1/data/talks.js#L158) | ヘーゲル / hegel / happy | ……たいへん、けっこうです。（目に 羽を あてている） | 同上 |
-| <a id="ch02-00984"></a>[ch02-00984](../../../lab/content-phase5-3-a1/data/talks.js#L160) | ブリュン / brun / smug | アクセル。受け身が 二語 おそい。 | duo.a\_b<br>中庭　step&gt;=x1&amp;w\_axel |
-| <a id="ch02-00985"></a>[ch02-00985](../../../lab/content-phase5-3-a1/data/talks.js#L161) | アクセル / axel / pout | 雪の せいです。 | 同上 |
-| <a id="ch02-00986"></a>[ch02-00986](../../../lab/content-phase5-3-a1/data/talks.js#L162) | ブリュン / brun / smile | あしたは 雪が ないぞ。言いわけを 考えときな。 | 同上 |
+| <a id="ch02-00983"></a>[ch02-00983](../../../lab/content-phase5-3-a1/data/talks.js#L160) | ヘーゲル / hegel / happy | ……たいへん、けっこうです。（目に 羽を あてている） | 同上 |
+| <a id="ch02-00984"></a>[ch02-00984](../../../lab/content-phase5-3-a1/data/talks.js#L162) | ブリュン / brun / smug | アクセル。受け身が 二語 おそい。 | duo.a\_b<br>中庭　step&gt;=x1&amp;w\_axel |
+| <a id="ch02-00985"></a>[ch02-00985](../../../lab/content-phase5-3-a1/data/talks.js#L163) | アクセル / axel / pout | 雪の せいです。 | 同上 |
+| <a id="ch02-00986"></a>[ch02-00986](../../../lab/content-phase5-3-a1/data/talks.js#L164) | ブリュン / brun / smile | あしたは 雪が ないぞ。言いわけを 考えときな。 | 同上 |
 
 <a id="tags"></a>
 
@@ -437,135 +442,146 @@
 
 | ID・出典 | 区分／話者 | 原文・指示 | 呼出箇所・条件 |
 |---|---|---|---|
-| <a id="ch02-01191"></a>[ch02-01191](../../../lab/content-phase5-3-a1/data/sides.js#L11) | 題 | ミケの三匹 | side.kittens<br>ソルベリの町　ボルグ　step&gt;=m1 |
-| <a id="ch02-01192"></a>[ch02-01192](../../../lab/content-phase5-3-a1/data/sides.js#L11) | めあて | いなくなった 子ネコ三匹を、名前で 呼んで さがす。（道具屋の ボルグ） | side.kittens.t |
-| <a id="ch02-01193"></a>[ch02-01193](../../../lab/content-phase5-3-a1/data/sides.js#L20) | しるべ | 名前で 呼べば、見えなくても 返事を する。ひかる、うく、くしゃみ。どれでも。 | side.kittens.hints |
-| <a id="ch02-01194"></a>[ch02-01194](../../../lab/content-phase5-3-a1/data/sides.js#L20) | しるべ | 三匹目を 呼ぶと、二匹目が 返事を する。……名前が、ちがうのかも しれない。 | 同上 |
-| <a id="ch02-01195"></a>[ch02-01195](../../../lab/content-phase5-3-a1/data/sides.js#L20) | しるべ | ボルグに もう一度 聞こう。こんどは、小さな声を 聞くのが 上手な人と。 | 同上 |
-| <a id="ch02-01196"></a>[ch02-01196](../../../lab/content-phase5-3-a1/data/sides.js#L13) | ボルグ / borg / cry | ……子ネコ……三びき……。雪の朝……いなく……。 | side.kittens.ask<br>たのまれる |
-| <a id="ch02-01197"></a>[ch02-01197](../../../lab/content-phase5-3-a1/data/sides.js#L14) | ロッタ / lotta / brave | （耳を くっつけて）……うん、うん！ 名前はね、「コケ」と「コイシ」と……「コイシ」！ | 同上 |
-| <a id="ch02-01198"></a>[ch02-01198](../../../lab/content-phase5-3-a1/data/sides.js#L15) | ボルグ / borg / worry | ……。……え……と……。 | 同上 |
-| <a id="ch02-01199"></a>[ch02-01199](../../../lab/content-phase5-3-a1/data/sides.js#L16) | ニルス / nils / think | ……いま、二回 おなじ名前 言った？ | 同上 |
-| <a id="ch02-01200"></a>[ch02-01200](../../../lab/content-phase5-3-a1/data/sides.js#L22) | 地の文 | 屋根の雪が もこっと うごいて、苔玉みたいな 子ネコが 顔を 出した。 | side.kittens.on<br>とちゅう kit1 |
-| <a id="ch02-01201"></a>[ch02-01201](../../../lab/content-phase5-3-a1/data/sides.js#L23) | 地の文 | 空の樽の なかから「ミャ！」。小石もようの 子ネコが、ころんと 出てきた。 | side.kittens.on<br>とちゅう kit2 |
-| <a id="ch02-01202"></a>[ch02-01202](../../../lab/content-phase5-3-a1/data/sides.js#L25) | 地の文 | 「ミャ！」……返事をしたのは、さっきの コイシ だった。 | side.kittens.on<br>とちゅう kit\_ask |
-| <a id="ch02-01203"></a>[ch02-01203](../../../lab/content-phase5-3-a1/data/sides.js#L26) | ロッタ / lotta / think | あれ？ この子、だれを 呼んでも 返事 する。 | 同上 |
-| <a id="ch02-01204"></a>[ch02-01204](../../../lab/content-phase5-3-a1/data/sides.js#L27) | ニルス / nils / calm | ……三びき目の 名前。もう一回、聞いてみよう。 | 同上 |
-| <a id="ch02-01205"></a>[ch02-01205](../../../lab/content-phase5-3-a1/data/sides.js#L29) | ボルグ / borg / shy | ……さいごの子は……こ……しょ……。 | side.kittens.on<br>とちゅう kit\_right |
-| <a id="ch02-01206"></a>[ch02-01206](../../../lab/content-phase5-3-a1/data/sides.js#L30) | ニルス / nils / calm | ……「コショウ」。 | 同上 |
-| <a id="ch02-01207"></a>[ch02-01207](../../../lab/content-phase5-3-a1/data/sides.js#L31) | ロッタ / lotta / shy | こしょう！？ ……わたし、「こいし」って 聞こえた……。 | 同上 |
-| <a id="ch02-01208"></a>[ch02-01208](../../../lab/content-phase5-3-a1/data/sides.js#L32) | 地の文 | はしごの てっぺんで「くしゅん！」。黒い つぶつぶ もようの 子ネコが、びっくりした 顔を していた。 | side.kittens.on<br>とちゅう kit3 |
-| <a id="ch02-01209"></a>[ch02-01209](../../../lab/content-phase5-3-a1/data/sides.js#L35) | ボルグ / borg / cry | ……コケ……コイシ……コショウ……。 | side.kittens.end<br>おわり |
-| <a id="ch02-01210"></a>[ch02-01210](../../../lab/content-phase5-3-a1/data/sides.js#L36) | 地の文 | ミケが 三びきを ひとなめずつ して、フィンの帳面に、ぺたりと 前足を のせた。子ネコたちも、まねを した。 | 同上 |
-| <a id="ch02-01211"></a>[ch02-01211](../../../lab/content-phase5-3-a1/data/sides.js#L37) | 指示 | @tag mike | 同上 |
-| <a id="ch02-01212"></a>[ch02-01212](../../../lab/content-phase5-3-a1/data/sides.js#L38) | 指示 | @tag kitten1 | 同上 |
-| <a id="ch02-01213"></a>[ch02-01213](../../../lab/content-phase5-3-a1/data/sides.js#L39) | 指示 | @tag kitten2 | 同上 |
-| <a id="ch02-01214"></a>[ch02-01214](../../../lab/content-phase5-3-a1/data/sides.js#L40) | 指示 | @tag kitten3 | 同上 |
-| <a id="ch02-01215"></a>[ch02-01215](../../../lab/content-phase5-3-a1/data/sides.js#L41) | ボルグ / borg / smile | ……これ……ミケの……おさがり……。 | 同上 |
-| <a id="ch02-01216"></a>[ch02-01216](../../../lab/content-phase5-3-a1/data/sides.js#L42) | 指示 | @give suzu | 同上 |
-| <a id="ch02-01217"></a>[ch02-01217](../../../lab/content-phase5-3-a1/data/sides.js#L44) | 題 | とどかない糸まき | side.reel<br>風車の丘　ペッテル　step&gt;=m1&amp;took |
-| <a id="ch02-01218"></a>[ch02-01218](../../../lab/content-phase5-3-a1/data/sides.js#L44) | めあて | 遠い港の 兄に、凧の糸まきを とどける。（ペッテル） | side.reel.t |
-| <a id="ch02-01219"></a>[ch02-01219](../../../lab/content-phase5-3-a1/data/sides.js#L51) | しるべ | 「どこへ」に、遠くの人の名札を 置いても いい。 | side.reel.hints |
-| <a id="ch02-01220"></a>[ch02-01220](../../../lab/content-phase5-3-a1/data/sides.js#L51) | しるべ | 「どれを」かごの 糸まき、「どうする」ヴェル、「どこへ」トマス。 | 同上 |
-| <a id="ch02-01221"></a>[ch02-01221](../../../lab/content-phase5-3-a1/data/sides.js#L46) | ペッテル / petter / wow | それ、兄ちゃんの 糸まきだ！ 名前、半分 ほって あきちゃった やつ！ | side.reel.ask<br>たのまれる |
-| <a id="ch02-01222"></a>[ch02-01222](../../../lab/content-phase5-3-a1/data/sides.js#L47) | ペッテル / petter / sad | ……でも、兄ちゃん、いま 港なんだ。船で 五日。 | 同上 |
-| <a id="ch02-01223"></a>[ch02-01223](../../../lab/content-phase5-3-a1/data/sides.js#L48) | フィン / fin / think | 名前が あれば、とどくかも しれない。 | 同上 |
-| <a id="ch02-01224"></a>[ch02-01224](../../../lab/content-phase5-3-a1/data/sides.js#L49) | ペッテル / petter / happy | 名前なら ある！ 兄ちゃんに 書いてもらったやつ！ ……貸すだけ だからな！ | 同上 |
-| <a id="ch02-01225"></a>[ch02-01225](../../../lab/content-phase5-3-a1/data/sides.js#L50) | 指示 | @tag petterbro lend | 同上 |
-| <a id="ch02-01226"></a>[ch02-01226](../../../lab/content-phase5-3-a1/data/sides.js#L53) | 指示 | @cue reel\_fly | side.reel.on<br>とちゅう back\_lostreel |
-| <a id="ch02-01227"></a>[ch02-01227](../../../lab/content-phase5-3-a1/data/sides.js#L54) | 地の文 | 糸まきは からからと まわって、糸を ひとすじ のばしながら、海の ほうの 空へ 消えた。 | 同上 |
-| <a id="ch02-01228"></a>[ch02-01228](../../../lab/content-phase5-3-a1/data/sides.js#L55) | ペッテル / petter / wow | ……いった。すっげー。……ほんとに、いった。 | 同上 |
-| <a id="ch02-01229"></a>[ch02-01229](../../../lab/content-phase5-3-a1/data/sides.js#L58) | ペッテル / petter / laugh | 来た！ 小包！ 海の におい！ 兄ちゃんから！！ | side.reel.end<br>おわり |
-| <a id="ch02-01230"></a>[ch02-01230](../../../lab/content-phase5-3-a1/data/sides.js#L59) | 指示 | @read broletter | 同上 |
-| <a id="ch02-01231"></a>[ch02-01231](../../../lab/content-phase5-3-a1/data/sides.js#L60) | ペッテル / petter / happy | 名札、やるよ！ おれは、また 書いてもらう。……つぎに 帰ってきた時に！ | 同上 |
-| <a id="ch02-01232"></a>[ch02-01232](../../../lab/content-phase5-3-a1/data/sides.js#L50) | 指示 | @tag petterbro | 同上 |
-| <a id="ch02-01233"></a>[ch02-01233](../../../lab/content-phase5-3-a1/data/sides.js#L62) | 指示 | @item cookie 1 | 同上 |
-| <a id="ch02-01234"></a>[ch02-01234](../../../lab/content-phase5-3-a1/data/sides.js#L64) | 題 | 七本の髪かざり | side.crown<br>大広間　オーディル　step&gt;=m1&amp;back\_lostcrown |
-| <a id="ch02-01235"></a>[ch02-01235](../../../lab/content-phase5-3-a1/data/sides.js#L64) | めあて | 校長先生の おじいさんの 声を さがす。（オーディル校長） | side.crown.t |
-| <a id="ch02-01236"></a>[ch02-01236](../../../lab/content-phase5-3-a1/data/sides.js#L68) | しるべ | 塔の 二層に、蝋の塔が 七本 おしてある 小びんが ある。 | side.crown.hints |
-| <a id="ch02-01237"></a>[ch02-01237](../../../lab/content-phase5-3-a1/data/sides.js#L68) | しるべ | 「どれを」古い 小びん、「どうする」ヴェル、「どこへ」オーディル。 | 同上 |
-| <a id="ch02-01238"></a>[ch02-01238](../../../lab/content-phase5-3-a1/data/sides.js#L66) | オーディル / odile / sad | 影を 七つ 見て、七つ 作った。祖父は、だまって 取りあげた。……理由は、聞けなかった。 | side.crown.ask<br>たのまれる |
-| <a id="ch02-01239"></a>[ch02-01239](../../../lab/content-phase5-3-a1/data/sides.js#L67) | ニルス / nils / think | ……二層の棚に、塔が 七本の びんが あった。 | 同上 |
-| <a id="ch02-01240"></a>[ch02-01240](../../../lab/content-phase5-3-a1/data/sides.js#L71) | 地の文 | 話を 聞いて、校長は しばらく 窓の外を 見ていた。 | side.crown.end<br>おわり |
-| <a id="ch02-01241"></a>[ch02-01241](../../../lab/content-phase5-3-a1/data/sides.js#L72) | オーディル / odile / calm | ……「わしにも、七つ、見えていた」。そう 言ったのだな。 | 同上 |
-| <a id="ch02-01242"></a>[ch02-01242](../../../lab/content-phase5-3-a1/data/sides.js#L73) | オーディル / odile / smile | わたしは、五十年、ひとりで 数えていると 思っていた。……礼を させなさい。 | 同上 |
-| <a id="ch02-01243"></a>[ch02-01243](../../../lab/content-phase5-3-a1/data/sides.js#L74) | 指示 | @give rousoku | 同上 |
-| <a id="ch02-01244"></a>[ch02-01244](../../../lab/content-phase5-3-a1/data/sides.js#L75) | 地の文 | 次の日から、校長の 髪かざりは、七本に なった。だれも、気づかなかった。 | 同上 |
-| <a id="ch02-01245"></a>[ch02-01245](../../../lab/content-phase5-3-a1/data/sides.js#L77) | 題 | 見習い司書の冬 | side.libra<br>大図書館　リブラ　knows:mira |
-| <a id="ch02-01246"></a>[ch02-01246](../../../lab/content-phase5-3-a1/data/sides.js#L77) | めあて | うすれた字を、おなじ字のある ものから 写す。三か所。（見習い司書 リブラ） | side.libra.t |
-| <a id="ch02-01247"></a>[ch02-01247](../../../lab/content-phase5-3-a1/data/sides.js#L82) | しるべ | うすれた本の まえに、なんの 字の本かが 分かる 手がかりが ある。 | side.libra.hints |
-| <a id="ch02-01248"></a>[ch02-01248](../../../lab/content-phase5-3-a1/data/sides.js#L82) | しるべ | 水鉢には「みず」、読書ランプには「ひかり」。……かくれんぼの本には？ | 同上 |
-| <a id="ch02-01249"></a>[ch02-01249](../../../lab/content-phase5-3-a1/data/sides.js#L82) | しるべ | 「ニル」の字は、どの本にも ない。……三人の なかに、ひとり。 | 同上 |
-| <a id="ch02-01250"></a>[ch02-01250](../../../lab/content-phase5-3-a1/data/sides.js#L79) | リブラ / libra / sad | ……ジガ、ウスイ。ワタシノ 字、キッテ、ハッタ。……ワタシ、ヘッタ。 | side.libra.ask<br>たのまれる |
-| <a id="ch02-01251"></a>[ch02-01251](../../../lab/content-phase5-3-a1/data/sides.js#L80) | ヘーゲル / hegel / worry | また、やせたのですか！ ……どうか、あなたの 体を つかわないで ください。 | 同上 |
-| <a id="ch02-01252"></a>[ch02-01252](../../../lab/content-phase5-3-a1/data/sides.js#L81) | フィン / fin / think | おなじ字が、ほかの所に のこっていれば。……写して あげられる。 | 同上 |
-| <a id="ch02-01253"></a>[ch02-01253](../../../lab/content-phase5-3-a1/data/sides.js#L85) | リブラ / libra / happy | ……「ミズ」。ヨメル。……ヨメル！ | side.libra.on<br>とちゅう pale1 |
-| <a id="ch02-01254"></a>[ch02-01254](../../../lab/content-phase5-3-a1/data/sides.js#L85) | リブラ / libra / happy | ……「ヒカリ」。……マブシクナイ。アタタカイ。 | side.libra.on<br>とちゅう pale2 |
-| <a id="ch02-01255"></a>[ch02-01255](../../../lab/content-phase5-3-a1/data/sides.js#L86) | 地の文 | ニルスの 札から 写した字が、かくれんぼの 本に、すっと なじんだ。 | side.libra.on<br>とちゅう pale3 |
-| <a id="ch02-01256"></a>[ch02-01256](../../../lab/content-phase5-3-a1/data/sides.js#L87) | ニルス / nils / shy | ……ぼくの字で、よければ。 | 同上 |
-| <a id="ch02-01257"></a>[ch02-01257](../../../lab/content-phase5-3-a1/data/sides.js#L88) | リブラ / libra / calm | ……「ナイ」。コノ字、シッテル。……ナガイコト、オナカニ、イタ。 | 同上 |
-| <a id="ch02-01258"></a>[ch02-01258](../../../lab/content-phase5-3-a1/data/sides.js#L91) | リブラ / libra / calm | ナフダ。……ジハ、カケナイ。ダカラ、オッタ。 | side.libra.end<br>おわり |
-| <a id="ch02-01259"></a>[ch02-01259](../../../lab/content-phase5-3-a1/data/sides.js#L92) | 地の文 | 四つに 折った、羽の かたちの 紙。ひらいても、なにも 書いていない。でも、だれの ものかは すぐ 分かる。 | 同上 |
-| <a id="ch02-01260"></a>[ch02-01260](../../../lab/content-phase5-3-a1/data/sides.js#L93) | 指示 | @tag libra | 同上 |
-| <a id="ch02-01261"></a>[ch02-01261](../../../lab/content-phase5-3-a1/data/sides.js#L94) | ヘーゲル / hegel / happy | ……目録に、新しい らんを 作りましょう。「折り紙」と。 | 同上 |
-| <a id="ch02-01262"></a>[ch02-01262](../../../lab/content-phase5-3-a1/data/sides.js#L96) | 題 | かくれんぼの七人目 | side.hide<br>中庭　かくれんぼ組　step&gt;=m1 |
-| <a id="ch02-01263"></a>[ch02-01263](../../../lab/content-phase5-3-a1/data/sides.js#L96) | めあて | 一年生の かくれんぼの、おにに なる。（かくれんぼ組） | side.hide.t |
-| <a id="ch02-01264"></a>[ch02-01264](../../../lab/content-phase5-3-a1/data/sides.js#L105) | しるべ | かくれんぼ組の 名札で 呼べば、六人とも 返事を する。 | side.hide.hints |
-| <a id="ch02-01265"></a>[ch02-01265](../../../lab/content-phase5-3-a1/data/sides.js#L105) | しるべ | 六人は 見つかる。……返事を しない影が、もう 一つ。 | 同上 |
-| <a id="ch02-01266"></a>[ch02-01266](../../../lab/content-phase5-3-a1/data/sides.js#L105) | しるべ | 灯りの つかなかった 影に、『ノン・ニル』。 | 同上 |
-| <a id="ch02-01267"></a>[ch02-01267](../../../lab/content-phase5-3-a1/data/sides.js#L98) | かくれんぼ組 / hidekids / happy | 「「おにー！」」「「おに、やってー！」」 | side.hide.ask<br>たのまれる |
-| <a id="ch02-01268"></a>[ch02-01268](../../../lab/content-phase5-3-a1/data/sides.js#L99) | 地の文 | 六人は、一枚の紙に まるく 名前を 書いて、フィンに わたした。字が かさなって、一人ずつは 読めない。 | 同上 |
-| <a id="ch02-01269"></a>[ch02-01269](../../../lab/content-phase5-3-a1/data/sides.js#L100) | 指示 | @tag hidekids | 同上 |
-| <a id="ch02-01270"></a>[ch02-01270](../../../lab/content-phase5-3-a1/data/sides.js#L101) | かくれんぼ組 / hidekids / laugh | 「「百 かぞえてー！」」 | 同上 |
-| <a id="ch02-01271"></a>[ch02-01271](../../../lab/content-phase5-3-a1/data/sides.js#L102) | 指示 | @wait 500 | 同上 |
-| <a id="ch02-01272"></a>[ch02-01272](../../../lab/content-phase5-3-a1/data/sides.js#L103) | 地の文 | 「もう いいかい」「もう いいよーー！」 | 同上 |
-| <a id="ch02-01273"></a>[ch02-01273](../../../lab/content-phase5-3-a1/data/sides.js#L104) | ニルス / nils / think | ……いまの声、七つ あった。 | 同上 |
-| <a id="ch02-01274"></a>[ch02-01274](../../../lab/content-phase5-3-a1/data/sides.js#L108) | 地の文 | 「「わーーっ！」」 雪の下から、木の かげから、六人が いっせいに 返事を した。 | side.hide.on<br>とちゅう hide6 |
-| <a id="ch02-01275"></a>[ch02-01275](../../../lab/content-phase5-3-a1/data/sides.js#L109) | かくれんぼ組 / hidekids / happy | 「「みつかったー！」」 | 同上 |
-| <a id="ch02-01276"></a>[ch02-01276](../../../lab/content-phase5-3-a1/data/sides.js#L110) | ロッタ / lotta / think | 六人、ぜんいん いるよ？ ……じゃあ、七つ目の声は？ | 同上 |
-| <a id="ch02-01277"></a>[ch02-01277](../../../lab/content-phase5-3-a1/data/sides.js#L111) | ニルス / nils / calm | ……あそこ。灯りの つかない 影が、ある。 | 同上 |
-| <a id="ch02-01278"></a>[ch02-01278](../../../lab/content-phase5-3-a1/data/sides.js#L114) | 地の文 | ぶわっと 影が ふくらんで、大きな猫が、しっぽを ぱたぱた ふっていた。 | side.hide.end<br>おわり |
-| <a id="ch02-01279"></a>[ch02-01279](../../../lab/content-phase5-3-a1/data/sides.js#L116) | ロッタ / lotta / laugh | 塔の 猫！ また、ついてきたの？ | side.hide.end<br>おわり　もし step&gt;=q4 |
-| <a id="ch02-01280"></a>[ch02-01280](../../../lab/content-phase5-3-a1/data/sides.js#L119) | ロッタ / lotta / laugh | 森の カゲヒョウ！ ……あそびたかったの！？ | side.hide.end<br>おわり　ちがえば（step&gt;=q4）　もし ch1:kagemet |
-| <a id="ch02-01281"></a>[ch02-01281](../../../lab/content-phase5-3-a1/data/sides.js#L121) | ロッタ / lotta / wow | おっきい！ ……ねこ！？ ……あそびたかったの！？ | side.hide.end<br>おわり　ちがえば（step&gt;=q4）　ちがえば（ch1:kagemet） |
-| <a id="ch02-01282"></a>[ch02-01282](../../../lab/content-phase5-3-a1/data/sides.js#L124) | かくれんぼ組 / hidekids / laugh | 「「しちにんめーーー！」」 | side.hide.end<br>おわり |
-| <a id="ch02-01283"></a>[ch02-01283](../../../lab/content-phase5-3-a1/data/sides.js#L125) | かくれんぼ組 / hidekids / happy | 「「おしえてあげる！ かくれて、でてくると つよいの！」」「「もういいかい、って いうの！」」 | 同上 |
-| <a id="ch02-01284"></a>[ch02-01284](../../../lab/content-phase5-3-a1/data/sides.js#L126) | 指示 | @charm moiikai | 同上 |
-| <a id="ch02-01285"></a>[ch02-01285](../../../lab/content-phase5-3-a1/data/sides.js#L127) | 指示 | @set kage\_friend | 同上 |
-| <a id="ch02-01286"></a>[ch02-01286](../../../lab/content-phase5-3-a1/data/sides.js#L134) | 題 | アクセルの覚え書き | side.memo<br>中庭　memo　step&gt;=m1 |
-| <a id="ch02-01287"></a>[ch02-01287](../../../lab/content-phase5-3-a1/data/sides.js#L134) | めあて | 学院じゅうに 落ちている、アクセルの字の 紙きれを 集める。 | side.memo.t |
-| <a id="ch02-01288"></a>[ch02-01288](../../../lab/content-phase5-3-a1/data/sides.js#L135) | しるべ | 中庭、談話室、大図書館、大広間に 一枚ずつ。 | side.memo.hints |
-| <a id="ch02-01289"></a>[ch02-01289](../../../lab/content-phase5-3-a1/data/sides.js#L135) | しるべ | 四枚 そろうと、教室に 五枚目が ある。五枚 そろったら、本人に 見せよう。 | 同上 |
-| <a id="ch02-01290"></a>[ch02-01290](../../../lab/content-phase5-3-a1/data/sides.js#L138) | アクセル / axel / angry | だれだ、ぼくの字を……。……いや。これは、ぼくの字だ。 | side.memo.end<br>おわり |
-| <a id="ch02-01291"></a>[ch02-01291](../../../lab/content-phase5-3-a1/data/sides.js#L139) | 地の文 | アクセルは 五枚を 順に 読んで、手のひらの 字と 見くらべた。 | 同上 |
-| <a id="ch02-01292"></a>[ch02-01292](../../../lab/content-phase5-3-a1/data/sides.js#L140) | アクセル / axel / pout | ……読むなと 書いてあるのに、なぜ 読んだ。……ふん。五枚目だけは、おぼえておく。 | 同上 |
-| <a id="ch02-01293"></a>[ch02-01293](../../../lab/content-phase5-3-a1/data/sides.js#L141) | 指示 | @set duel2\_open | 同上 |
-| <a id="ch02-01294"></a>[ch02-01294](../../../lab/content-phase5-3-a1/data/sides.js#L143) | 題 | だれの雪だるま | side.korobi<br>風車の丘　インガ　step&gt;=m1 |
-| <a id="ch02-01295"></a>[ch02-01295](../../../lab/content-phase5-3-a1/data/sides.js#L143) | めあて | ころがりつづける 雪だるまを、作った人に 会わせる。（粉ひきの インガ） | side.korobi.t |
-| <a id="ch02-01296"></a>[ch02-01296](../../../lab/content-phase5-3-a1/data/sides.js#L149) | しるべ | 枝の おさげ、青い 髪どめ、「火、見た？」。……だれの くちぐせだったろう。 | side.korobi.hints |
-| <a id="ch02-01297"></a>[ch02-01297](../../../lab/content-phase5-3-a1/data/sides.js#L149) | しるべ | 作った人の 名札で 呼ぶ。戦いの まえでも、とちゅうでも いい。 | 同上 |
-| <a id="ch02-01298"></a>[ch02-01298](../../../lab/content-phase5-3-a1/data/sides.js#L149) | しるべ | 「どれを」ころび雪だるま、「どうする」ヴェル、「どこへ」リヴ。 | 同上 |
-| <a id="ch02-01299"></a>[ch02-01299](../../../lab/content-phase5-3-a1/data/sides.js#L145) | インガ / inga / worry | あれだよ、あの雪だるま。だれかを さがしてる みたいなんだよ。ころんでは、ふとってさ。 | side.korobi.ask<br>たのまれる |
-| <a id="ch02-01300"></a>[ch02-01300](../../../lab/content-phase5-3-a1/data/sides.js#L146) | フィン / fin / think | （頭の枝が、二本。……おさげ、みたいだ） | 同上 |
-| <a id="ch02-01301"></a>[ch02-01301](../../../lab/content-phase5-3-a1/data/sides.js#L147) | ニルス / nils / calm | ……ボタンが、青い 髪どめ。 | 同上 |
-| <a id="ch02-01302"></a>[ch02-01302](../../../lab/content-phase5-3-a1/data/sides.js#L148) | ロッタ / lotta / think | 胸に 字が ある！ 「火、見た？」だって！ | 同上 |
-| <a id="ch02-01303"></a>[ch02-01303](../../../lab/content-phase5-3-a1/data/sides.js#L151) | 指示 | @set f\_korobi | side.korobi.on<br>とちゅう c\_korobi |
-| <a id="ch02-01304"></a>[ch02-01304](../../../lab/content-phase5-3-a1/data/sides.js#L152) | 地の文 | 雪だるまが、ぴたりと とまった。それから、学院の ほうへ、まっすぐ ころがりだした。 | 同上 |
-| <a id="ch02-01305"></a>[ch02-01305](../../../lab/content-phase5-3-a1/data/sides.js#L156) | リヴ / pupilA / wow | なに この子！ ……え？ わたしが 作ったの？ うそ、かわいい！ さすが わたし！ | side.korobi.end<br>おわり　もし c\_korobi |
-| <a id="ch02-01306"></a>[ch02-01306](../../../lab/content-phase5-3-a1/data/sides.js#L157) | 地の文 | 雪だるまは、春まで 寮のまえに 立つことに なった。リヴは 毎朝、はじめて 会ったように よろこぶ。 | 同上 |
-| <a id="ch02-01307"></a>[ch02-01307](../../../lab/content-phase5-3-a1/data/sides.js#L158) | 指示 | @set korobi\_home | 同上 |
-| <a id="ch02-01308"></a>[ch02-01308](../../../lab/content-phase5-3-a1/data/sides.js#L160) | 地の文 | 雪だるまは 雪の山に なった。……つぎの朝には、また おなじ所に 立っている。さがしものは、まだ 見つからない。 | side.korobi.end<br>おわり　ちがえば（c\_korobi） |
-| <a id="ch02-01309"></a>[ch02-01309](../../../lab/content-phase5-3-a1/data/sides.js#L162) | 指示 | @item hoshi 1 | side.korobi.end<br>おわり |
-| <a id="ch02-01310"></a>[ch02-01310](../../../lab/content-phase5-3-a1/data/sides.js#L164) | 題 | 雪像くらべ | side.snow<br>ソルベリの町　オーレ　step&gt;=j3b |
-| <a id="ch02-01311"></a>[ch02-01311](../../../lab/content-phase5-3-a1/data/sides.js#L182) | めあて | 広場の雪に 三つまで 言葉を かけて、作品に する。何度でも。（点灯夫の オーレ） | side.snow.t |
-| <a id="ch02-01312"></a>[ch02-01312](../../../lab/content-phase5-3-a1/data/sides.js#L186) | しるべ | オーレは 灯り、ハンネは ふくらみ、バルドルは かたさが すき。 | side.snow.hints |
-| <a id="ch02-01313"></a>[ch02-01313](../../../lab/content-phase5-3-a1/data/sides.js#L186) | しるべ | 雪は、はじめから 少し かたい。もう 一度 冷やすと、もっと しまる。 | 同上 |
-| <a id="ch02-01314"></a>[ch02-01314](../../../lab/content-phase5-3-a1/data/sides.js#L186) | しるべ | 「ルフ」で ふわり、「ノン・イグ」で かたく、灯りは 街灯から『ミラ』で。 | 同上 |
-| <a id="ch02-01315"></a>[ch02-01315](../../../lab/content-phase5-3-a1/data/sides.js#L184) | オーレ / lamper / happy | 雪像くらべだ。言葉は 三つまで。審査は、わしと、ハンネと、バルドル。 | side.snow.ask<br>たのまれる |
-| <a id="ch02-01316"></a>[ch02-01316](../../../lab/content-phase5-3-a1/data/sides.js#L185) | ロッタ / lotta / happy | 題名は わたしが つける！ ぜったい、わたし！ | 同上 |
-| <a id="ch02-01317"></a>[ch02-01317](../../../lab/content-phase5-3-a1/data/sides.js#L189) | 指示 | @item ringo 1 | side.snow.end<br>おわり |
-| <a id="ch02-01318"></a>[ch02-01318](../../../lab/content-phase5-3-a1/data/sides.js#L190) | オーレ / lamper / wow | 三人とも まるを つけるとは。……十年ぶりだ！ | side.snow.perfect<br>みごとな おわり |
-| <a id="ch02-01319"></a>[ch02-01319](../../../lab/content-phase5-3-a1/data/sides.js#L191) | 指示 | @give yukidama | 同上 |
+| <a id="ch02-01191"></a>[ch02-01191](../../../lab/content-phase5-3-a1/data/sides.js#L13) | 題 | ミケの三匹 | side.kittens<br>ソルベリの町　ボルグ　step&gt;=m1 |
+| <a id="ch02-01192"></a>[ch02-01192](../../../lab/content-phase5-3-a1/data/sides.js#L13) | めあて | いなくなった 子ネコ三匹を、名前で 呼んで さがす。（道具屋の ボルグ） | side.kittens.t |
+| <a id="ch02-01193"></a>[ch02-01193](../../../lab/content-phase5-3-a1/data/sides.js#L22) | しるべ | 名前で 呼べば、見えなくても 返事を する。ひかる、うく、くしゃみ。どれでも。 | side.kittens.hints |
+| <a id="ch02-01194"></a>[ch02-01194](../../../lab/content-phase5-3-a1/data/sides.js#L22) | しるべ | 三匹目を 呼ぶと、二匹目が 返事を する。……名前が、ちがうのかも しれない。 | 同上 |
+| <a id="ch02-01195"></a>[ch02-01195](../../../lab/content-phase5-3-a1/data/sides.js#L22) | しるべ | ボルグに もう一度 聞こう。こんどは、小さな声を 聞くのが 上手な人と。 | 同上 |
+| <a id="ch02-01196"></a>[ch02-01196](../../../lab/content-phase5-3-a1/data/sides.js#L15) | ボルグ / borg / cry | ……子ネコ……三びき……。雪の朝……いなく……。 | side.kittens.ask<br>たのまれる |
+| <a id="ch02-01197"></a>[ch02-01197](../../../lab/content-phase5-3-a1/data/sides.js#L16) | ロッタ / lotta / brave | （耳を くっつけて）……うん、うん！ 名前はね、「コケ」と「コイシ」と……「コイシ」！ | 同上 |
+| <a id="ch02-01198"></a>[ch02-01198](../../../lab/content-phase5-3-a1/data/sides.js#L17) | ボルグ / borg / worry | ……。……え……と……。 | 同上 |
+| <a id="ch02-01199"></a>[ch02-01199](../../../lab/content-phase5-3-a1/data/sides.js#L18) | ニルス / nils / think | ……いま、二回 おなじ名前 言った？ | 同上 |
+| <a id="ch02-01200"></a>[ch02-01200](../../../lab/content-phase5-3-a1/data/sides.js#L24) | 地の文 | 屋根の雪が もこっと うごいて、苔玉みたいな 子ネコが 顔を 出した。 | side.kittens.on<br>とちゅう kit1 |
+| <a id="ch02-01201"></a>[ch02-01201](../../../lab/content-phase5-3-a1/data/sides.js#L25) | 地の文 | 空の樽の なかから「ミャ！」。小石もようの 子ネコが、ころんと 出てきた。 | side.kittens.on<br>とちゅう kit2 |
+| <a id="ch02-01202"></a>[ch02-01202](../../../lab/content-phase5-3-a1/data/sides.js#L27) | 地の文 | 「ミャ！」……返事をしたのは、さっきの コイシ だった。 | side.kittens.on<br>とちゅう kit\_ask |
+| <a id="ch02-01203"></a>[ch02-01203](../../../lab/content-phase5-3-a1/data/sides.js#L28) | ロッタ / lotta / think | あれ？ この子、だれを 呼んでも 返事 する。 | 同上 |
+| <a id="ch02-01204"></a>[ch02-01204](../../../lab/content-phase5-3-a1/data/sides.js#L29) | ニルス / nils / calm | ……三びき目の 名前。もう一回、聞いてみよう。 | 同上 |
+| <a id="ch02-01205"></a>[ch02-01205](../../../lab/content-phase5-3-a1/data/sides.js#L31) | ボルグ / borg / shy | ……さいごの子は……こ……しょ……。 | side.kittens.on<br>とちゅう kit\_right |
+| <a id="ch02-01206"></a>[ch02-01206](../../../lab/content-phase5-3-a1/data/sides.js#L32) | ニルス / nils / calm | ……「コショウ」。 | 同上 |
+| <a id="ch02-01207"></a>[ch02-01207](../../../lab/content-phase5-3-a1/data/sides.js#L33) | ロッタ / lotta / shy | こしょう！？ ……わたし、「こいし」って 聞こえた……。 | 同上 |
+| <a id="ch02-01208"></a>[ch02-01208](../../../lab/content-phase5-3-a1/data/sides.js#L34) | 地の文 | はしごの てっぺんで「くしゅん！」。黒い つぶつぶ もようの 子ネコが、びっくりした 顔を していた。 | side.kittens.on<br>とちゅう kit3 |
+| <a id="ch02-01209"></a>[ch02-01209](../../../lab/content-phase5-3-a1/data/sides.js#L37) | ボルグ / borg / cry | ……コケ……コイシ……コショウ……。 | side.kittens.end<br>おわり |
+| <a id="ch02-01210"></a>[ch02-01210](../../../lab/content-phase5-3-a1/data/sides.js#L38) | 地の文 | ミケが 三びきを ひとなめずつ して、フィンの帳面に、ぺたりと 前足を のせた。子ネコたちも、まねを した。 | 同上 |
+| <a id="ch02-01211"></a>[ch02-01211](../../../lab/content-phase5-3-a1/data/sides.js#L39) | 指示 | @tag mike | 同上 |
+| <a id="ch02-01212"></a>[ch02-01212](../../../lab/content-phase5-3-a1/data/sides.js#L40) | 指示 | @tag kitten1 | 同上 |
+| <a id="ch02-01213"></a>[ch02-01213](../../../lab/content-phase5-3-a1/data/sides.js#L41) | 指示 | @tag kitten2 | 同上 |
+| <a id="ch02-01214"></a>[ch02-01214](../../../lab/content-phase5-3-a1/data/sides.js#L42) | 指示 | @tag kitten3 | 同上 |
+| <a id="ch02-01215"></a>[ch02-01215](../../../lab/content-phase5-3-a1/data/sides.js#L43) | ボルグ / borg / smile | ……これ……ミケの……おさがり……。 | 同上 |
+| <a id="ch02-01216"></a>[ch02-01216](../../../lab/content-phase5-3-a1/data/sides.js#L44) | 指示 | @give suzu | 同上 |
+| <a id="ch02-01217"></a>[ch02-01217](../../../lab/content-phase5-3-a1/data/sides.js#L46) | 題 | とどかない糸まき | side.reel<br>風車の丘　ペッテル　step&gt;=m1&amp;took |
+| <a id="ch02-01218"></a>[ch02-01218](../../../lab/content-phase5-3-a1/data/sides.js#L46) | めあて | 遠い港の 兄に、凧の糸まきを とどける。（ペッテル） | side.reel.t |
+| <a id="ch02-01219"></a>[ch02-01219](../../../lab/content-phase5-3-a1/data/sides.js#L53) | しるべ | 「どこへ」に、遠くの人の名札を 置いても いい。 | side.reel.hints |
+| <a id="ch02-01220"></a>[ch02-01220](../../../lab/content-phase5-3-a1/data/sides.js#L53) | しるべ | 「どれを」かごの 糸まき、「どうする」ヴェル、「どこへ」トマス。 | 同上 |
+| <a id="ch02-03122"></a>[ch02-03122](../../../lab/content-phase5-3-a1/data/sides.js#L54) | しるべ | 丘の ペッテルに、話しかけてみよう。返事が とどいている ころだ。 | side.reel.now<br>（進みぐあいで かわる） |
+| <a id="ch02-03123"></a>[ch02-03123](../../../lab/content-phase5-3-a1/data/sides.js#L54) | しるべ | 糸まきは、いま 海の上。返事が とどくのは、早くても つぎの日。 | 同上 |
+| <a id="ch02-03124"></a>[ch02-03124](../../../lab/content-phase5-3-a1/data/sides.js#L54) | しるべ | 談話室の 暖炉に さわると、「ひと晩 休む」ことが できる。 | 同上 |
+| <a id="ch02-03125"></a>[ch02-03125](../../../lab/content-phase5-3-a1/data/sides.js#L54) | しるべ | 話が 先へ 進めば、日も かわる。 | 同上 |
+| <a id="ch02-01221"></a>[ch02-01221](../../../lab/content-phase5-3-a1/data/sides.js#L48) | ペッテル / petter / wow | それ、兄ちゃんの 糸まきだ！ 名前、半分 ほって あきちゃった やつ！ | side.reel.ask<br>たのまれる |
+| <a id="ch02-01222"></a>[ch02-01222](../../../lab/content-phase5-3-a1/data/sides.js#L49) | ペッテル / petter / sad | ……でも、兄ちゃん、いま 港なんだ。船で 五日。 | 同上 |
+| <a id="ch02-01223"></a>[ch02-01223](../../../lab/content-phase5-3-a1/data/sides.js#L50) | フィン / fin / think | 名前が あれば、とどくかも しれない。 | 同上 |
+| <a id="ch02-01224"></a>[ch02-01224](../../../lab/content-phase5-3-a1/data/sides.js#L51) | ペッテル / petter / happy | 名前なら ある！ 兄ちゃんに 書いてもらったやつ！ ……貸すだけ だからな！ | 同上 |
+| <a id="ch02-01225"></a>[ch02-01225](../../../lab/content-phase5-3-a1/data/sides.js#L52) | 指示 | @tag petterbro lend | 同上 |
+| <a id="ch02-01226"></a>[ch02-01226](../../../lab/content-phase5-3-a1/data/sides.js#L56) | 指示 | @cue reel\_fly | side.reel.on<br>とちゅう back\_lostreel |
+| <a id="ch02-01227"></a>[ch02-01227](../../../lab/content-phase5-3-a1/data/sides.js#L57) | 地の文 | 糸まきは からからと まわって、糸を ひとすじ のばしながら、海の ほうの 空へ 消えた。 | 同上 |
+| <a id="ch02-01228"></a>[ch02-01228](../../../lab/content-phase5-3-a1/data/sides.js#L58) | ペッテル / petter / wow | ……いった。すっげー。……ほんとに、いった。 | 同上 |
+| <a id="ch02-01229"></a>[ch02-01229](../../../lab/content-phase5-3-a1/data/sides.js#L61) | ペッテル / petter / laugh | 来た！ 小包！ 海の におい！ 兄ちゃんから！！ | side.reel.end<br>おわり |
+| <a id="ch02-01230"></a>[ch02-01230](../../../lab/content-phase5-3-a1/data/sides.js#L62) | 指示 | @read broletter | 同上 |
+| <a id="ch02-01231"></a>[ch02-01231](../../../lab/content-phase5-3-a1/data/sides.js#L63) | ペッテル / petter / happy | 名札、やるよ！ おれは、また 書いてもらう。……つぎに 帰ってきた時に！ | 同上 |
+| <a id="ch02-01232"></a>[ch02-01232](../../../lab/content-phase5-3-a1/data/sides.js#L52) | 指示 | @tag petterbro | 同上 |
+| <a id="ch02-01233"></a>[ch02-01233](../../../lab/content-phase5-3-a1/data/sides.js#L65) | 指示 | @item cookie 1 | 同上 |
+| <a id="ch02-01234"></a>[ch02-01234](../../../lab/content-phase5-3-a1/data/sides.js#L67) | 題 | 七本の髪かざり | side.crown<br>大広間　オーディル　step&gt;=m1&amp;back\_lostcrown |
+| <a id="ch02-01235"></a>[ch02-01235](../../../lab/content-phase5-3-a1/data/sides.js#L67) | めあて | 校長先生の おじいさんの 声を さがす。（オーディル校長） | side.crown.t |
+| <a id="ch02-01236"></a>[ch02-01236](../../../lab/content-phase5-3-a1/data/sides.js#L71) | しるべ | 塔の 二層に、蝋の塔が 七本 おしてある 小びんが ある。 | side.crown.hints |
+| <a id="ch02-01237"></a>[ch02-01237](../../../lab/content-phase5-3-a1/data/sides.js#L71) | しるべ | 「どれを」古い 小びん、「どうする」ヴェル、「どこへ」オーディル。 | 同上 |
+| <a id="ch02-01238"></a>[ch02-01238](../../../lab/content-phase5-3-a1/data/sides.js#L69) | オーディル / odile / sad | 影を 七つ 見て、七つ 作った。祖父は、だまって 取りあげた。……理由は、聞けなかった。 | side.crown.ask<br>たのまれる |
+| <a id="ch02-01239"></a>[ch02-01239](../../../lab/content-phase5-3-a1/data/sides.js#L70) | ニルス / nils / think | ……二層の棚に、塔が 七本の びんが あった。 | 同上 |
+| <a id="ch02-01240"></a>[ch02-01240](../../../lab/content-phase5-3-a1/data/sides.js#L74) | 地の文 | 話を 聞いて、校長は しばらく 窓の外を 見ていた。 | side.crown.end<br>おわり |
+| <a id="ch02-01241"></a>[ch02-01241](../../../lab/content-phase5-3-a1/data/sides.js#L75) | オーディル / odile / calm | ……「わしにも、七つ、見えていた」。そう 言ったのだな。 | 同上 |
+| <a id="ch02-01242"></a>[ch02-01242](../../../lab/content-phase5-3-a1/data/sides.js#L76) | オーディル / odile / smile | わたしは、五十年、ひとりで 数えていると 思っていた。……礼を させなさい。 | 同上 |
+| <a id="ch02-01243"></a>[ch02-01243](../../../lab/content-phase5-3-a1/data/sides.js#L77) | 指示 | @give rousoku | 同上 |
+| <a id="ch02-01244"></a>[ch02-01244](../../../lab/content-phase5-3-a1/data/sides.js#L78) | 地の文 | 次の日から、校長の 髪かざりは、七本に なった。だれも、気づかなかった。 | 同上 |
+| <a id="ch02-01245"></a>[ch02-01245](../../../lab/content-phase5-3-a1/data/sides.js#L80) | 題 | 見習い司書の冬 | side.libra<br>大図書館　リブラ　knows:mira |
+| <a id="ch02-01246"></a>[ch02-01246](../../../lab/content-phase5-3-a1/data/sides.js#L80) | めあて | うすれた字を、おなじ字のある ものから 写す。三か所。（見習い司書 リブラ） | side.libra.t |
+| <a id="ch02-01247"></a>[ch02-01247](../../../lab/content-phase5-3-a1/data/sides.js#L85) | しるべ | うすれた本の まえに、なんの 字の本かが 分かる 手がかりが ある。 | side.libra.hints |
+| <a id="ch02-01248"></a>[ch02-01248](../../../lab/content-phase5-3-a1/data/sides.js#L85) | しるべ | 水鉢には「みず」、読書ランプには「ひかり」。……かくれんぼの本には？ | 同上 |
+| <a id="ch02-01249"></a>[ch02-01249](../../../lab/content-phase5-3-a1/data/sides.js#L85) | しるべ | 「ニル」の字は、どの本にも ない。……三人の なかに、ひとり。 | 同上 |
+| <a id="ch02-01250"></a>[ch02-01250](../../../lab/content-phase5-3-a1/data/sides.js#L82) | リブラ / libra / sad | ……ジガ、ウスイ。ワタシノ 字、キッテ、ハッタ。……ワタシ、ヘッタ。 | side.libra.ask<br>たのまれる |
+| <a id="ch02-01251"></a>[ch02-01251](../../../lab/content-phase5-3-a1/data/sides.js#L83) | ヘーゲル / hegel / worry | また、やせたのですか！ ……どうか、あなたの 体を つかわないで ください。 | 同上 |
+| <a id="ch02-01252"></a>[ch02-01252](../../../lab/content-phase5-3-a1/data/sides.js#L84) | フィン / fin / think | おなじ字が、ほかの所に のこっていれば。……写して あげられる。 | 同上 |
+| <a id="ch02-01253"></a>[ch02-01253](../../../lab/content-phase5-3-a1/data/sides.js#L88) | リブラ / libra / happy | ……「ミズ」。ヨメル。……ヨメル！ | side.libra.on<br>とちゅう pale1 |
+| <a id="ch02-01254"></a>[ch02-01254](../../../lab/content-phase5-3-a1/data/sides.js#L88) | リブラ / libra / happy | ……「ヒカリ」。……マブシクナイ。アタタカイ。 | side.libra.on<br>とちゅう pale2 |
+| <a id="ch02-01255"></a>[ch02-01255](../../../lab/content-phase5-3-a1/data/sides.js#L89) | 地の文 | ニルスの 札から 写した字が、かくれんぼの 本に、すっと なじんだ。 | side.libra.on<br>とちゅう pale3 |
+| <a id="ch02-01256"></a>[ch02-01256](../../../lab/content-phase5-3-a1/data/sides.js#L90) | ニルス / nils / shy | ……ぼくの字で、よければ。 | 同上 |
+| <a id="ch02-01257"></a>[ch02-01257](../../../lab/content-phase5-3-a1/data/sides.js#L91) | リブラ / libra / calm | ……「ナイ」。コノ字、シッテル。……ナガイコト、オナカニ、イタ。 | 同上 |
+| <a id="ch02-01258"></a>[ch02-01258](../../../lab/content-phase5-3-a1/data/sides.js#L94) | リブラ / libra / calm | ナフダ。……ジハ、カケナイ。ダカラ、オッタ。 | side.libra.end<br>おわり |
+| <a id="ch02-01259"></a>[ch02-01259](../../../lab/content-phase5-3-a1/data/sides.js#L95) | 地の文 | 四つに 折った、羽の かたちの 紙。ひらいても、なにも 書いていない。でも、だれの ものかは すぐ 分かる。 | 同上 |
+| <a id="ch02-01260"></a>[ch02-01260](../../../lab/content-phase5-3-a1/data/sides.js#L96) | 指示 | @tag libra | 同上 |
+| <a id="ch02-01261"></a>[ch02-01261](../../../lab/content-phase5-3-a1/data/sides.js#L97) | ヘーゲル / hegel / happy | ……目録に、新しい らんを 作りましょう。「折り紙」と。 | 同上 |
+| <a id="ch02-01262"></a>[ch02-01262](../../../lab/content-phase5-3-a1/data/sides.js#L99) | 題 | かくれんぼの七人目 | side.hide<br>中庭　かくれんぼ組　step&gt;=m1 |
+| <a id="ch02-01263"></a>[ch02-01263](../../../lab/content-phase5-3-a1/data/sides.js#L99) | めあて | 一年生の かくれんぼの、おにに なる。（かくれんぼ組） | side.hide.t |
+| <a id="ch02-01264"></a>[ch02-01264](../../../lab/content-phase5-3-a1/data/sides.js#L108) | しるべ | かくれんぼ組の 名札で 呼べば、六人とも 返事を する。 | side.hide.hints |
+| <a id="ch02-01265"></a>[ch02-01265](../../../lab/content-phase5-3-a1/data/sides.js#L108) | しるべ | 六人は 見つかる。……返事を しない影が、もう 一つ。 | 同上 |
+| <a id="ch02-01266"></a>[ch02-01266](../../../lab/content-phase5-3-a1/data/sides.js#L108) | しるべ | 灯りの つかなかった 影に、『ノン・ニル』。 | 同上 |
+| <a id="ch02-01267"></a>[ch02-01267](../../../lab/content-phase5-3-a1/data/sides.js#L101) | かくれんぼ組 / hidekids / happy | 「「おにー！」」「「おに、やってー！」」 | side.hide.ask<br>たのまれる |
+| <a id="ch02-01268"></a>[ch02-01268](../../../lab/content-phase5-3-a1/data/sides.js#L102) | 地の文 | 六人は、一枚の紙に まるく 名前を 書いて、フィンに わたした。字が かさなって、一人ずつは 読めない。 | 同上 |
+| <a id="ch02-01269"></a>[ch02-01269](../../../lab/content-phase5-3-a1/data/sides.js#L103) | 指示 | @tag hidekids | 同上 |
+| <a id="ch02-01270"></a>[ch02-01270](../../../lab/content-phase5-3-a1/data/sides.js#L104) | かくれんぼ組 / hidekids / laugh | 「「百 かぞえてー！」」 | 同上 |
+| <a id="ch02-01271"></a>[ch02-01271](../../../lab/content-phase5-3-a1/data/sides.js#L105) | 指示 | @wait 500 | 同上 |
+| <a id="ch02-01272"></a>[ch02-01272](../../../lab/content-phase5-3-a1/data/sides.js#L106) | 地の文 | 「もう いいかい」「もう いいよーー！」 | 同上 |
+| <a id="ch02-01273"></a>[ch02-01273](../../../lab/content-phase5-3-a1/data/sides.js#L107) | ニルス / nils / think | ……いまの声、七つ あった。 | 同上 |
+| <a id="ch02-01274"></a>[ch02-01274](../../../lab/content-phase5-3-a1/data/sides.js#L111) | 地の文 | 「「わーーっ！」」 雪の下から、木の かげから、六人が いっせいに 返事を した。 | side.hide.on<br>とちゅう hide6 |
+| <a id="ch02-01275"></a>[ch02-01275](../../../lab/content-phase5-3-a1/data/sides.js#L112) | かくれんぼ組 / hidekids / happy | 「「みつかったー！」」 | 同上 |
+| <a id="ch02-01276"></a>[ch02-01276](../../../lab/content-phase5-3-a1/data/sides.js#L113) | ロッタ / lotta / think | 六人、ぜんいん いるよ？ ……じゃあ、七つ目の声は？ | 同上 |
+| <a id="ch02-03126"></a>[ch02-03126](../../../lab/content-phase5-3-a1/data/sides.js#L115) | ニルス / nils / wow | ……ほら。六人の うしろに、もう ひとり。 | side.hide.on<br>とちゅう hide6　もし shown:hk7 |
+| <a id="ch02-01277"></a>[ch02-01277](../../../lab/content-phase5-3-a1/data/sides.js#L117) | ニルス / nils / calm | ……あそこ。灯りの つかない 影が、ある。 | side.hide.on<br>とちゅう hide6　ちがえば（shown:hk7） |
+| <a id="ch02-01278"></a>[ch02-01278](../../../lab/content-phase5-3-a1/data/sides.js#L121) | 地の文 | ぶわっと 影が ふくらんで、大きな猫が、しっぽを ぱたぱた ふっていた。 | side.hide.end<br>おわり |
+| <a id="ch02-01279"></a>[ch02-01279](../../../lab/content-phase5-3-a1/data/sides.js#L123) | ロッタ / lotta / laugh | 塔の 猫！ また、ついてきたの？ | side.hide.end<br>おわり　もし step&gt;=q4 |
+| <a id="ch02-01280"></a>[ch02-01280](../../../lab/content-phase5-3-a1/data/sides.js#L126) | ロッタ / lotta / laugh | 森の カゲヒョウ！ ……あそびたかったの！？ | side.hide.end<br>おわり　ちがえば（step&gt;=q4）　もし ch1:kagemet |
+| <a id="ch02-01281"></a>[ch02-01281](../../../lab/content-phase5-3-a1/data/sides.js#L128) | ロッタ / lotta / wow | おっきい！ ……ねこ！？ ……あそびたかったの！？ | side.hide.end<br>おわり　ちがえば（step&gt;=q4）　ちがえば（ch1:kagemet） |
+| <a id="ch02-01282"></a>[ch02-01282](../../../lab/content-phase5-3-a1/data/sides.js#L131) | かくれんぼ組 / hidekids / laugh | 「「しちにんめーーー！」」 | side.hide.end<br>おわり |
+| <a id="ch02-01283"></a>[ch02-01283](../../../lab/content-phase5-3-a1/data/sides.js#L132) | かくれんぼ組 / hidekids / happy | 「「おしえてあげる！ かくれて、でてくると つよいの！」」「「もういいかい、って いうの！」」 | 同上 |
+| <a id="ch02-01284"></a>[ch02-01284](../../../lab/content-phase5-3-a1/data/sides.js#L133) | 指示 | @charm moiikai | 同上 |
+| <a id="ch02-01285"></a>[ch02-01285](../../../lab/content-phase5-3-a1/data/sides.js#L134) | 指示 | @set kage\_friend | 同上 |
+| <a id="ch02-01286"></a>[ch02-01286](../../../lab/content-phase5-3-a1/data/sides.js#L141) | 題 | アクセルの覚え書き | side.memo<br>中庭　memo　step&gt;=m1 |
+| <a id="ch02-01287"></a>[ch02-01287](../../../lab/content-phase5-3-a1/data/sides.js#L141) | めあて | 学院じゅうに 落ちている、アクセルの字の 紙きれを 集める。 | side.memo.t |
+| <a id="ch02-01288"></a>[ch02-01288](../../../lab/content-phase5-3-a1/data/sides.js#L142) | しるべ | 中庭、談話室、大図書館、大広間に 一枚ずつ。 | side.memo.hints |
+| <a id="ch02-01289"></a>[ch02-01289](../../../lab/content-phase5-3-a1/data/sides.js#L142) | しるべ | 四枚 そろうと、教室に 五枚目が ある。五枚 そろったら、本人に 見せよう。 | 同上 |
+| <a id="ch02-01290"></a>[ch02-01290](../../../lab/content-phase5-3-a1/data/sides.js#L145) | アクセル / axel / angry | だれだ、ぼくの字を……。……いや。これは、ぼくの字だ。 | side.memo.end<br>おわり |
+| <a id="ch02-01291"></a>[ch02-01291](../../../lab/content-phase5-3-a1/data/sides.js#L146) | 地の文 | アクセルは 五枚を 順に 読んで、手のひらの 字と 見くらべた。 | 同上 |
+| <a id="ch02-01292"></a>[ch02-01292](../../../lab/content-phase5-3-a1/data/sides.js#L147) | アクセル / axel / pout | ……読むなと 書いてあるのに、なぜ 読んだ。……ふん。五枚目だけは、おぼえておく。 | 同上 |
+| <a id="ch02-01293"></a>[ch02-01293](../../../lab/content-phase5-3-a1/data/sides.js#L148) | 指示 | @set duel2\_open | 同上 |
+| <a id="ch02-01294"></a>[ch02-01294](../../../lab/content-phase5-3-a1/data/sides.js#L155) | 題 | だれの雪だるま | side.korobi<br>風車の丘　インガ　step&gt;=m1 |
+| <a id="ch02-01295"></a>[ch02-01295](../../../lab/content-phase5-3-a1/data/sides.js#L155) | めあて | ころがりつづける 雪だるまを、作った人に 会わせる。（粉ひきの インガ） | side.korobi.t |
+| <a id="ch02-01296"></a>[ch02-01296](../../../lab/content-phase5-3-a1/data/sides.js#L170) | しるべ | 枝の おさげ、青い 髪どめ、「火、見た？」。……だれの くちぐせだったろう。 | side.korobi.hints |
+| <a id="ch02-01297"></a>[ch02-01297](../../../lab/content-phase5-3-a1/data/sides.js#L170) | しるべ | 作った人の 名札で 呼ぶ。戦いの まえでも、とちゅうでも いい。 | 同上 |
+| <a id="ch02-01298"></a>[ch02-01298](../../../lab/content-phase5-3-a1/data/sides.js#L170) | しるべ | 「どれを」ころび雪だるま、「どうする」ヴェル、「どこへ」リヴ。 | 同上 |
+| <a id="ch02-03127"></a>[ch02-03127](../../../lab/content-phase5-3-a1/data/sides.js#L158) | インガ / inga / happy | あの雪だるま、学院の ほうへ まっすぐ ころがってったよ。……作った人に、会えたんだねえ。 | side.korobi.ask<br>たのまれる　もし c\_korobi |
+| <a id="ch02-01299"></a>[ch02-01299](../../../lab/content-phase5-3-a1/data/sides.js#L161) | インガ / inga / worry | あれだよ、あの雪だるま。だれかを さがしてる みたいなんだよ。ころんでは、ふとってさ。 | side.korobi.ask<br>たのまれる　ちがえば（c\_korobi）　もし stands:korobi |
+| <a id="ch02-01300"></a>[ch02-01300](../../../lab/content-phase5-3-a1/data/sides.js#L162) | フィン / fin / think | （頭の枝が、二本。……おさげ、みたいだ） | 同上 |
+| <a id="ch02-01301"></a>[ch02-01301](../../../lab/content-phase5-3-a1/data/sides.js#L163) | ニルス / nils / calm | ……ボタンが、青い 髪どめ。 | 同上 |
+| <a id="ch02-01302"></a>[ch02-01302](../../../lab/content-phase5-3-a1/data/sides.js#L164) | ロッタ / lotta / think | 胸に 字が ある！ 「火、見た？」だって！ | 同上 |
+| <a id="ch02-03128"></a>[ch02-03128](../../../lab/content-phase5-3-a1/data/sides.js#L166) | インガ / inga / worry | あの雪だるま、とまっちまったねえ。だれかを さがしてる みたいだったんだよ。 | side.korobi.ask<br>たのまれる　ちがえば（c\_korobi）　ちがえば（stands:korobi） |
+| <a id="ch02-03129"></a>[ch02-03129](../../../lab/content-phase5-3-a1/data/sides.js#L167) | ニルス / nils / calm | ……雪の山に、青い 髪どめ。 | 同上 |
+| <a id="ch02-01303"></a>[ch02-01303](../../../lab/content-phase5-3-a1/data/sides.js#L172) | 指示 | @set f\_korobi | side.korobi.on<br>とちゅう c\_korobi |
+| <a id="ch02-01304"></a>[ch02-01304](../../../lab/content-phase5-3-a1/data/sides.js#L173) | 地の文 | 雪だるまが、ぴたりと とまった。それから、学院の ほうへ、まっすぐ ころがりだした。 | 同上 |
+| <a id="ch02-03130"></a>[ch02-03130](../../../lab/content-phase5-3-a1/data/sides.js#L152) | リヴ / pupilA / wow | なに この子！ ……え？ わたしが 作ったの？ うそ、かわいい！ さすが わたし！ | side.korobi.on<br>とちゅう c\_korobi　もし q\_korobi2 |
+| <a id="ch02-03131"></a>[ch02-03131](../../../lab/content-phase5-3-a1/data/sides.js#L153) | 地の文 | 雪だるまは、春まで 寮のまえに 立つことに なった。リヴは 毎朝、はじめて 会ったように よろこぶ。 | 同上 |
+| <a id="ch02-03132"></a>[ch02-03132](../../../lab/content-phase5-3-a1/data/sides.js#L154) | 指示 | @set korobi\_home | 同上 |
+| <a id="ch02-01305"></a>[ch02-01305](../../../lab/content-phase5-3-a1/data/sides.js#L152) | リヴ / pupilA / wow | なに この子！ ……え？ わたしが 作ったの？ うそ、かわいい！ さすが わたし！ | side.korobi.end<br>おわり　もし c\_korobi |
+| <a id="ch02-01306"></a>[ch02-01306](../../../lab/content-phase5-3-a1/data/sides.js#L153) | 地の文 | 雪だるまは、春まで 寮のまえに 立つことに なった。リヴは 毎朝、はじめて 会ったように よろこぶ。 | 同上 |
+| <a id="ch02-01307"></a>[ch02-01307](../../../lab/content-phase5-3-a1/data/sides.js#L154) | 指示 | @set korobi\_home | 同上 |
+| <a id="ch02-01308"></a>[ch02-01308](../../../lab/content-phase5-3-a1/data/sides.js#L180) | 地の文 | 雪だるまは 雪の山に なった。……つぎの朝には、また おなじ所に 立っている。さがしものは、まだ 見つからない。 | side.korobi.end<br>おわり　ちがえば（c\_korobi） |
+| <a id="ch02-01309"></a>[ch02-01309](../../../lab/content-phase5-3-a1/data/sides.js#L182) | 指示 | @item hoshi 1 | side.korobi.end<br>おわり |
+| <a id="ch02-01310"></a>[ch02-01310](../../../lab/content-phase5-3-a1/data/sides.js#L184) | 題 | 雪像くらべ | side.snow<br>ソルベリの町　オーレ　step&gt;=j3b |
+| <a id="ch02-01311"></a>[ch02-01311](../../../lab/content-phase5-3-a1/data/sides.js#L202) | めあて | 広場の雪に 三つまで 言葉を かけて、作品に する。何度でも。（点灯夫の オーレ） | side.snow.t |
+| <a id="ch02-01312"></a>[ch02-01312](../../../lab/content-phase5-3-a1/data/sides.js#L206) | しるべ | オーレは 灯り、ハンネは ふくらみ、バルドルは かたさが すき。 | side.snow.hints |
+| <a id="ch02-01313"></a>[ch02-01313](../../../lab/content-phase5-3-a1/data/sides.js#L206) | しるべ | 雪は、はじめから 少し かたい。もう 一度 冷やすと、もっと しまる。 | 同上 |
+| <a id="ch02-01314"></a>[ch02-01314](../../../lab/content-phase5-3-a1/data/sides.js#L206) | しるべ | 「ルフ」で ふわり、「ノン・イグ」で かたく、灯りは 街灯から『ミラ』で。 | 同上 |
+| <a id="ch02-01315"></a>[ch02-01315](../../../lab/content-phase5-3-a1/data/sides.js#L204) | オーレ / lamper / happy | 雪像くらべだ。言葉は 三つまで。審査は、わしと、ハンネと、バルドル。 | side.snow.ask<br>たのまれる |
+| <a id="ch02-01316"></a>[ch02-01316](../../../lab/content-phase5-3-a1/data/sides.js#L205) | ロッタ / lotta / happy | 題名は わたしが つける！ ぜったい、わたし！ | 同上 |
+| <a id="ch02-01317"></a>[ch02-01317](../../../lab/content-phase5-3-a1/data/sides.js#L209) | 指示 | @item ringo 1 | side.snow.end<br>おわり |
+| <a id="ch02-01318"></a>[ch02-01318](../../../lab/content-phase5-3-a1/data/sides.js#L210) | オーレ / lamper / wow | 三人とも まるを つけるとは。……十年ぶりだ！ | side.snow.perfect<br>みごとな おわり |
+| <a id="ch02-01319"></a>[ch02-01319](../../../lab/content-phase5-3-a1/data/sides.js#L211) | 指示 | @give yukidama | 同上 |
 
 <a id="snow"></a>
 
@@ -573,15 +589,15 @@
 
 | ID・出典 | 区分／話者 | 原文・指示 | 呼出箇所・条件 |
 |---|---|---|---|
-| <a id="ch02-01320"></a>[ch02-01320](../../../lab/content-phase5-3-a1/data/sides.js#L105) | すきなもの | 灯り | snowshow.lamper |
-| <a id="ch02-01321"></a>[ch02-01321](../../../lab/content-phase5-3-a1/data/sides.js#L168) | ほめ言葉 | 見たまえ！ 雪の なかから 光っとる！ | 同上 |
-| <a id="ch02-01322"></a>[ch02-01322](../../../lab/content-phase5-3-a1/data/sides.js#L168) | おしい時 | もう少し、明るい ところが あるとねえ。 | 同上 |
-| <a id="ch02-01323"></a>[ch02-01323](../../../lab/content-phase5-3-a1/data/sides.js#L169) | すきなもの | ふくらみ | snowshow.hanne |
-| <a id="ch02-01324"></a>[ch02-01324](../../../lab/content-phase5-3-a1/data/sides.js#L169) | ほめ言葉 | ふっくら！ ふんわり！ 焼きたて みたい！ | 同上 |
-| <a id="ch02-01325"></a>[ch02-01325](../../../lab/content-phase5-3-a1/data/sides.js#L169) | おしい時 | ぺたんこねえ。ふくらみが ほしいわ！ | 同上 |
-| <a id="ch02-01326"></a>[ch02-01326](../../../lab/content-phase5-3-a1/data/sides.js#L170) | すきなもの | かたさ | snowshow.uncle |
-| <a id="ch02-01327"></a>[ch02-01327](../../../lab/content-phase5-3-a1/data/sides.js#L170) | ほめ言葉 | こいつは かてえ！ いい仕事だ！ | 同上 |
-| <a id="ch02-01328"></a>[ch02-01328](../../../lab/content-phase5-3-a1/data/sides.js#L170) | おしい時 | やわらけえ！ もっと たたけ！ | 同上 |
+| <a id="ch02-01320"></a>[ch02-01320](../../../lab/content-phase5-3-a1/data/sides.js#L108) | すきなもの | 灯り | snowshow.lamper |
+| <a id="ch02-01321"></a>[ch02-01321](../../../lab/content-phase5-3-a1/data/sides.js#L188) | ほめ言葉 | 見たまえ！ 雪の なかから 光っとる！ | 同上 |
+| <a id="ch02-01322"></a>[ch02-01322](../../../lab/content-phase5-3-a1/data/sides.js#L188) | おしい時 | もう少し、明るい ところが あるとねえ。 | 同上 |
+| <a id="ch02-01323"></a>[ch02-01323](../../../lab/content-phase5-3-a1/data/sides.js#L189) | すきなもの | ふくらみ | snowshow.hanne |
+| <a id="ch02-01324"></a>[ch02-01324](../../../lab/content-phase5-3-a1/data/sides.js#L189) | ほめ言葉 | ふっくら！ ふんわり！ 焼きたて みたい！ | 同上 |
+| <a id="ch02-01325"></a>[ch02-01325](../../../lab/content-phase5-3-a1/data/sides.js#L189) | おしい時 | ぺたんこねえ。ふくらみが ほしいわ！ | 同上 |
+| <a id="ch02-01326"></a>[ch02-01326](../../../lab/content-phase5-3-a1/data/sides.js#L190) | すきなもの | かたさ | snowshow.uncle |
+| <a id="ch02-01327"></a>[ch02-01327](../../../lab/content-phase5-3-a1/data/sides.js#L190) | ほめ言葉 | こいつは かてえ！ いい仕事だ！ | 同上 |
+| <a id="ch02-01328"></a>[ch02-01328](../../../lab/content-phase5-3-a1/data/sides.js#L190) | おしい時 | やわらけえ！ もっと たたけ！ | 同上 |
 
 <a id="lost"></a>
 
@@ -589,59 +605,59 @@
 
 | ID・出典 | 区分／話者 | 原文・指示 | 呼出箇所・条件 |
 |---|---|---|---|
-| <a id="ch02-01329"></a>[ch02-01329](../../../lab/content-phase5-3-a1/data/sides.js#L195) | フィン / fin / think | はき口に「オ」。……書きかけだ。 | lost.lostsock.clue<br>片方のくつ下の手がかり |
-| <a id="ch02-01330"></a>[ch02-01330](../../../lab/content-phase5-3-a1/data/sides.js#L195) | ロッタ / lotta / think | ちょっと ねむそうな におい。 | 同上 |
-| <a id="ch02-01331"></a>[ch02-01331](../../../lab/content-phase5-3-a1/data/sides.js#L195) | ニルス / nils / calm | ……影が、ころんと 横に なってる。 | 同上 |
-| <a id="ch02-01332"></a>[ch02-01332](../../../lab/content-phase5-3-a1/data/sides.js#L196) | フィン / fin / think | 内がわに 刺しゅうが ある。手が、二つ ならんだ もよう。 | lost.lostglove.clue<br>片方の手袋の手がかり |
-| <a id="ch02-01333"></a>[ch02-01333](../../../lab/content-phase5-3-a1/data/sides.js#L196) | ロッタ / lotta / wow | 頭が 入った！ 前が 見えない！ | 同上 |
-| <a id="ch02-01334"></a>[ch02-01334](../../../lab/content-phase5-3-a1/data/sides.js#L196) | ニルス / nils / calm | ……影のほうが、岩より 大きい。 | 同上 |
-| <a id="ch02-01335"></a>[ch02-01335](../../../lab/content-phase5-3-a1/data/sides.js#L197) | ボルグ / borg / cry | ……これ……ちいさいころ……なくした……。 | lost.lostglove.back<br>ボルグへ 返す |
-| <a id="ch02-01336"></a>[ch02-01336](../../../lab/content-phase5-3-a1/data/sides.js#L198) | 地の文 | 小さいころの 手袋なのに、いまの手に ぴったり だった。苔の編み目は、のびるらしい。 | 同上 |
-| <a id="ch02-01337"></a>[ch02-01337](../../../lab/content-phase5-3-a1/data/sides.js#L199) | ボルグ / borg / smile | ……対の 手袋……片方が あったかいと……もう片方も あったかい……。……まじない……あげる……。 | 同上 |
-| <a id="ch02-01338"></a>[ch02-01338](../../../lab/content-phase5-3-a1/data/sides.js#L200) | 指示 | @charm futatsu | 同上 |
-| <a id="ch02-01339"></a>[ch02-01339](../../../lab/content-phase5-3-a1/data/sides.js#L201) | フィン / fin / think | 紙と 針金の 塔。……七本 ある。 | lost.lostcrown.clue<br>塔の髪かざりの手がかり |
-| <a id="ch02-01340"></a>[ch02-01340](../../../lab/content-phase5-3-a1/data/sides.js#L201) | ロッタ / lotta / happy | ちっちゃい子が 作ったんだね。のりが はみ出てる。 | 同上 |
-| <a id="ch02-01341"></a>[ch02-01341](../../../lab/content-phase5-3-a1/data/sides.js#L201) | ニルス / nils / calm | ……数えて、作ったんだ。七つ。 | 同上 |
-| <a id="ch02-01342"></a>[ch02-01342](../../../lab/content-phase5-3-a1/data/sides.js#L202) | オーディル / odile / blank | ………………。 | lost.lostcrown.back<br>オーディルへ 返す |
-| <a id="ch02-01343"></a>[ch02-01343](../../../lab/content-phase5-3-a1/data/sides.js#L203) | 地の文 | 校長は、髪かざりを 手のひらに のせたまま、だいぶ 長いあいだ、だまっていた。 | 同上 |
-| <a id="ch02-01344"></a>[ch02-01344](../../../lab/content-phase5-3-a1/data/sides.js#L204) | オーディル / odile / calm | ……六つの時に、作った。 | 同上 |
-| <a id="ch02-01345"></a>[ch02-01345](../../../lab/content-phase5-3-a1/data/sides.js#L205) | フィン / fin / think | パンの かたち。……名前は、けずれて 読めない。 | lost.lostflute.clue<br>木の笛の手がかり |
-| <a id="ch02-01346"></a>[ch02-01346](../../../lab/content-phase5-3-a1/data/sides.js#L205) | ロッタ / lotta / laugh | ぷう！ ……あはは、ぷうだって！ | 同上 |
-| <a id="ch02-01347"></a>[ch02-01347](../../../lab/content-phase5-3-a1/data/sides.js#L205) | ニルス / nils / calm | ……影から、いいにおいが する。 | 同上 |
-| <a id="ch02-01348"></a>[ch02-01348](../../../lab/content-phase5-3-a1/data/sides.js#L206) | モルテン / morten / wow | おお……！ ぷう。……ぷう！ この音だ！ | lost.lostflute.back<br>モルテンへ 返す |
-| <a id="ch02-01349"></a>[ch02-01349](../../../lab/content-phase5-3-a1/data/sides.js#L207) | モルテン / morten / shy | 家の言葉が 言えない子でね。パン屋の子なのに、「ふくらめ」だけが、どうしても。……姉が 焼いて、わたしは 横で、これを 吹いていた。 | 同上 |
-| <a id="ch02-01350"></a>[ch02-01350](../../../lab/content-phase5-3-a1/data/sides.js#L208) | モルテン / morten / smile | 吹くと、生地が ふくらむ 気が したんだ。……気が しただけ、だがね。 | 同上 |
-| <a id="ch02-01351"></a>[ch02-01351](../../../lab/content-phase5-3-a1/data/sides.js#L62) | 指示 | @item cookie 1 | 同上 |
-| <a id="ch02-01352"></a>[ch02-01352](../../../lab/content-phase5-3-a1/data/sides.js#L210) | フィン / fin / think | のぞくと、字が 大きく見える。 | lost.lostlens.clue<br>片眼鏡の手がかり |
-| <a id="ch02-01353"></a>[ch02-01353](../../../lab/content-phase5-3-a1/data/sides.js#L210) | ロッタ / lotta / wow | 「しーっ」って 言った！ めがねが！ | 同上 |
-| <a id="ch02-01354"></a>[ch02-01354](../../../lab/content-phase5-3-a1/data/sides.js#L210) | ニルス / nils / calm | ……影が、片足で 立ってる。 | 同上 |
-| <a id="ch02-01355"></a>[ch02-01355](../../../lab/content-phase5-3-a1/data/sides.js#L211) | ヘーゲル / hegel / wow | 三つ目の 予備！ ……二つ目は、どこかと さがしておりました。 | lost.lostlens.back<br>ヘーゲルへ 返す |
-| <a id="ch02-01356"></a>[ch02-01356](../../../lab/content-phase5-3-a1/data/sides.js#L212) | ニルス / nils / calm | ……頭の、上。 | 同上 |
+| <a id="ch02-01329"></a>[ch02-01329](../../../lab/content-phase5-3-a1/data/sides.js#L215) | フィン / fin / think | はき口に「オ」。……書きかけだ。 | lost.lostsock.clue<br>片方のくつ下の手がかり |
+| <a id="ch02-01330"></a>[ch02-01330](../../../lab/content-phase5-3-a1/data/sides.js#L215) | ロッタ / lotta / think | ちょっと ねむそうな におい。 | 同上 |
+| <a id="ch02-01331"></a>[ch02-01331](../../../lab/content-phase5-3-a1/data/sides.js#L215) | ニルス / nils / calm | ……影が、ころんと 横に なってる。 | 同上 |
+| <a id="ch02-01332"></a>[ch02-01332](../../../lab/content-phase5-3-a1/data/sides.js#L216) | フィン / fin / think | 内がわに 刺しゅうが ある。手が、二つ ならんだ もよう。 | lost.lostglove.clue<br>片方の手袋の手がかり |
+| <a id="ch02-01333"></a>[ch02-01333](../../../lab/content-phase5-3-a1/data/sides.js#L216) | ロッタ / lotta / wow | 頭が 入った！ 前が 見えない！ | 同上 |
+| <a id="ch02-01334"></a>[ch02-01334](../../../lab/content-phase5-3-a1/data/sides.js#L216) | ニルス / nils / calm | ……影のほうが、岩より 大きい。 | 同上 |
+| <a id="ch02-01335"></a>[ch02-01335](../../../lab/content-phase5-3-a1/data/sides.js#L217) | ボルグ / borg / cry | ……これ……ちいさいころ……なくした……。 | lost.lostglove.back<br>ボルグへ 返す |
+| <a id="ch02-01336"></a>[ch02-01336](../../../lab/content-phase5-3-a1/data/sides.js#L218) | 地の文 | 小さいころの 手袋なのに、いまの手に ぴったり だった。苔の編み目は、のびるらしい。 | 同上 |
+| <a id="ch02-01337"></a>[ch02-01337](../../../lab/content-phase5-3-a1/data/sides.js#L219) | ボルグ / borg / smile | ……対の 手袋……片方が あったかいと……もう片方も あったかい……。……まじない……あげる……。 | 同上 |
+| <a id="ch02-01338"></a>[ch02-01338](../../../lab/content-phase5-3-a1/data/sides.js#L220) | 指示 | @charm futatsu | 同上 |
+| <a id="ch02-01339"></a>[ch02-01339](../../../lab/content-phase5-3-a1/data/sides.js#L221) | フィン / fin / think | 紙と 針金の 塔。……七本 ある。 | lost.lostcrown.clue<br>塔の髪かざりの手がかり |
+| <a id="ch02-01340"></a>[ch02-01340](../../../lab/content-phase5-3-a1/data/sides.js#L221) | ロッタ / lotta / happy | ちっちゃい子が 作ったんだね。のりが はみ出てる。 | 同上 |
+| <a id="ch02-01341"></a>[ch02-01341](../../../lab/content-phase5-3-a1/data/sides.js#L221) | ニルス / nils / calm | ……数えて、作ったんだ。七つ。 | 同上 |
+| <a id="ch02-01342"></a>[ch02-01342](../../../lab/content-phase5-3-a1/data/sides.js#L222) | オーディル / odile / blank | ………………。 | lost.lostcrown.back<br>オーディルへ 返す |
+| <a id="ch02-01343"></a>[ch02-01343](../../../lab/content-phase5-3-a1/data/sides.js#L223) | 地の文 | 校長は、髪かざりを 手のひらに のせたまま、だいぶ 長いあいだ、だまっていた。 | 同上 |
+| <a id="ch02-01344"></a>[ch02-01344](../../../lab/content-phase5-3-a1/data/sides.js#L224) | オーディル / odile / calm | ……六つの時に、作った。 | 同上 |
+| <a id="ch02-01345"></a>[ch02-01345](../../../lab/content-phase5-3-a1/data/sides.js#L225) | フィン / fin / think | パンの かたち。……名前は、けずれて 読めない。 | lost.lostflute.clue<br>木の笛の手がかり |
+| <a id="ch02-01346"></a>[ch02-01346](../../../lab/content-phase5-3-a1/data/sides.js#L225) | ロッタ / lotta / laugh | ぷう！ ……あはは、ぷうだって！ | 同上 |
+| <a id="ch02-01347"></a>[ch02-01347](../../../lab/content-phase5-3-a1/data/sides.js#L225) | ニルス / nils / calm | ……影から、いいにおいが する。 | 同上 |
+| <a id="ch02-01348"></a>[ch02-01348](../../../lab/content-phase5-3-a1/data/sides.js#L226) | モルテン / morten / wow | おお……！ ぷう。……ぷう！ この音だ！ | lost.lostflute.back<br>モルテンへ 返す |
+| <a id="ch02-01349"></a>[ch02-01349](../../../lab/content-phase5-3-a1/data/sides.js#L227) | モルテン / morten / shy | 家の言葉が 言えない子でね。パン屋の子なのに、「ふくらめ」だけが、どうしても。……姉が 焼いて、わたしは 横で、これを 吹いていた。 | 同上 |
+| <a id="ch02-01350"></a>[ch02-01350](../../../lab/content-phase5-3-a1/data/sides.js#L228) | モルテン / morten / smile | 吹くと、生地が ふくらむ 気が したんだ。……気が しただけ、だがね。 | 同上 |
+| <a id="ch02-01351"></a>[ch02-01351](../../../lab/content-phase5-3-a1/data/sides.js#L65) | 指示 | @item cookie 1 | 同上 |
+| <a id="ch02-01352"></a>[ch02-01352](../../../lab/content-phase5-3-a1/data/sides.js#L230) | フィン / fin / think | のぞくと、字が 大きく見える。 | lost.lostlens.clue<br>片眼鏡の手がかり |
+| <a id="ch02-01353"></a>[ch02-01353](../../../lab/content-phase5-3-a1/data/sides.js#L230) | ロッタ / lotta / wow | 「しーっ」って 言った！ めがねが！ | 同上 |
+| <a id="ch02-01354"></a>[ch02-01354](../../../lab/content-phase5-3-a1/data/sides.js#L230) | ニルス / nils / calm | ……影が、片足で 立ってる。 | 同上 |
+| <a id="ch02-01355"></a>[ch02-01355](../../../lab/content-phase5-3-a1/data/sides.js#L231) | ヘーゲル / hegel / wow | 三つ目の 予備！ ……二つ目は、どこかと さがしておりました。 | lost.lostlens.back<br>ヘーゲルへ 返す |
+| <a id="ch02-01356"></a>[ch02-01356](../../../lab/content-phase5-3-a1/data/sides.js#L232) | ニルス / nils / calm | ……頭の、上。 | 同上 |
 | <a id="ch02-01357"></a>[ch02-01357](../../../lab/content-phase5-3-a1/data/reacts.js#L105) | ヘーゲル / hegel / shy | ……。……しーっ。 | 同上 |
-| <a id="ch02-01358"></a>[ch02-01358](../../../lab/content-phase5-3-a1/data/sides.js#L209) | 指示 | @item cookie 1 | 同上 |
-| <a id="ch02-01359"></a>[ch02-01359](../../../lab/content-phase5-3-a1/data/sides.js#L215) | フィン / fin / think | 柄に ほってある。「高いところ きんし」。 | lost.losthammer.clue<br>金づちの手がかり |
-| <a id="ch02-01360"></a>[ch02-01360](../../../lab/content-phase5-3-a1/data/sides.js#L215) | ロッタ / lotta / think | この にぎり、うちの 店のだ。……でも、わたしのじゃ ない。 | 同上 |
-| <a id="ch02-01361"></a>[ch02-01361](../../../lab/content-phase5-3-a1/data/sides.js#L215) | ニルス / nils / calm | ……影が、屋根の上に ある。 | 同上 |
-| <a id="ch02-01362"></a>[ch02-01362](../../../lab/content-phase5-3-a1/data/sides.js#L216) | バルドル / uncle / wow | おおっ！？ こりゃ、じいさまの 金づちじゃねえか！ | lost.losthammer.back<br>バルドルへ 返す |
-| <a id="ch02-01363"></a>[ch02-01363](../../../lab/content-phase5-3-a1/data/sides.js#L217) | バルドル / uncle / laugh | 屋根から おりられなくなって、泣きながら 落としたやつだ！ わはは！ ……言うなよ。 | 同上 |
-| <a id="ch02-01364"></a>[ch02-01364](../../../lab/content-phase5-3-a1/data/sides.js#L218) | バルドル / uncle / happy | 礼だ。杖を 一本、ただで 鍛えて やる。星鉄も いらねえ！ | 同上 |
-| <a id="ch02-01365"></a>[ch02-01365](../../../lab/content-phase5-3-a1/data/sides.js#L219) | 指示 | @set freeforge | 同上 |
-| <a id="ch02-01366"></a>[ch02-01366](../../../lab/content-phase5-3-a1/data/sides.js#L220) | フィン / fin / think | ほった字が、半分で 終わってる。「ト」……。 | lost.lostreel.clue<br>凧の糸まきの手がかり |
-| <a id="ch02-01367"></a>[ch02-01367](../../../lab/content-phase5-3-a1/data/sides.js#L220) | ロッタ / lotta / think | くんくん。……海！ 海の においだ！ | 同上 |
-| <a id="ch02-01368"></a>[ch02-01368](../../../lab/content-phase5-3-a1/data/sides.js#L220) | ニルス / nils / calm | ……影が、遠くを 向いてる。 | 同上 |
-| <a id="ch02-01369"></a>[ch02-01369](../../../lab/content-phase5-3-a1/data/sides.js#L221) | フィン / fin / think | 花の ほりもの。……じいちゃんが、名前を 思いだせなかった 花だ。 | lost.lostspoon.clue<br>花のスプーンの手がかり |
-| <a id="ch02-01370"></a>[ch02-01370](../../../lab/content-phase5-3-a1/data/sides.js#L221) | ロッタ / lotta / sad | どの名札を 置いても、ぴくりとも しないね。 | 同上 |
-| <a id="ch02-01371"></a>[ch02-01371](../../../lab/content-phase5-3-a1/data/sides.js#L221) | ニルス / nils / calm | ……影が、ない。……ううん。すごく、うすい。 | 同上 |
-| <a id="ch02-01372"></a>[ch02-01372](../../../lab/content-phase5-3-a1/data/sides.js#L229) | びんの声 | 「言えなくても、いいのよ。……そう 言えば、よかった」 | vial.vialbread<br>粉のついた 小びん |
-| <a id="ch02-01373"></a>[ch02-01373](../../../lab/content-phase5-3-a1/data/sides.js#L229) | フィン / fin / think | （パン屋さんの 声だ。……モルテン先生に、聞かせて あげられたかな） | vial.vialbread.after<br>とどけたあと |
-| <a id="ch02-01374"></a>[ch02-01374](../../../lab/content-phase5-3-a1/data/sides.js#L230) | びんの声 | 「……わしにも、七つ、見えていた」 | vial.vialseven<br>古い 小びん |
-| <a id="ch02-01375"></a>[ch02-01375](../../../lab/content-phase5-3-a1/data/sides.js#L230) | ニルス / nils / calm | ……ずっと、言えなかったんだ。 | vial.vialseven.after<br>とどけたあと |
-| <a id="ch02-01376"></a>[ch02-01376](../../../lab/content-phase5-3-a1/data/sides.js#L231) | びんの声 | 「言葉を、渡してやれなくて……すまん」 | vial.vialsea<br>潮のしみた 小びん |
-| <a id="ch02-01377"></a>[ch02-01377](../../../lab/content-phase5-3-a1/data/sides.js#L231) | フィン / fin / blank | （……父さんの、声だ） | vial.vialsea.after<br>とどけたあと |
-| <a id="ch02-01378"></a>[ch02-01378](../../../lab/content-phase5-3-a1/data/sides.js#L232) | びんの声 | （小さく、息を すう音。……それきり） | vial.vialhush<br>札のない 小びん |
+| <a id="ch02-01358"></a>[ch02-01358](../../../lab/content-phase5-3-a1/data/sides.js#L229) | 指示 | @item cookie 1 | 同上 |
+| <a id="ch02-01359"></a>[ch02-01359](../../../lab/content-phase5-3-a1/data/sides.js#L235) | フィン / fin / think | 柄に ほってある。「高いところ きんし」。 | lost.losthammer.clue<br>金づちの手がかり |
+| <a id="ch02-01360"></a>[ch02-01360](../../../lab/content-phase5-3-a1/data/sides.js#L235) | ロッタ / lotta / think | この にぎり、うちの 店のだ。……でも、わたしのじゃ ない。 | 同上 |
+| <a id="ch02-01361"></a>[ch02-01361](../../../lab/content-phase5-3-a1/data/sides.js#L235) | ニルス / nils / calm | ……影が、屋根の上に ある。 | 同上 |
+| <a id="ch02-01362"></a>[ch02-01362](../../../lab/content-phase5-3-a1/data/sides.js#L236) | バルドル / uncle / wow | おおっ！？ こりゃ、じいさまの 金づちじゃねえか！ | lost.losthammer.back<br>バルドルへ 返す |
+| <a id="ch02-01363"></a>[ch02-01363](../../../lab/content-phase5-3-a1/data/sides.js#L237) | バルドル / uncle / laugh | 屋根から おりられなくなって、泣きながら 落としたやつだ！ わはは！ ……言うなよ。 | 同上 |
+| <a id="ch02-01364"></a>[ch02-01364](../../../lab/content-phase5-3-a1/data/sides.js#L238) | バルドル / uncle / happy | 礼だ。杖を 一本、ただで 鍛えて やる。星鉄も いらねえ！ | 同上 |
+| <a id="ch02-01365"></a>[ch02-01365](../../../lab/content-phase5-3-a1/data/sides.js#L239) | 指示 | @set freeforge | 同上 |
+| <a id="ch02-01366"></a>[ch02-01366](../../../lab/content-phase5-3-a1/data/sides.js#L240) | フィン / fin / think | ほった字が、半分で 終わってる。「ト」……。 | lost.lostreel.clue<br>凧の糸まきの手がかり |
+| <a id="ch02-01367"></a>[ch02-01367](../../../lab/content-phase5-3-a1/data/sides.js#L240) | ロッタ / lotta / think | くんくん。……海！ 海の においだ！ | 同上 |
+| <a id="ch02-01368"></a>[ch02-01368](../../../lab/content-phase5-3-a1/data/sides.js#L240) | ニルス / nils / calm | ……影が、遠くを 向いてる。 | 同上 |
+| <a id="ch02-01369"></a>[ch02-01369](../../../lab/content-phase5-3-a1/data/sides.js#L241) | フィン / fin / think | 花の ほりもの。……じいちゃんが、名前を 思いだせなかった 花だ。 | lost.lostspoon.clue<br>花のスプーンの手がかり |
+| <a id="ch02-01370"></a>[ch02-01370](../../../lab/content-phase5-3-a1/data/sides.js#L241) | ロッタ / lotta / sad | どの名札を 置いても、ぴくりとも しないね。 | 同上 |
+| <a id="ch02-01371"></a>[ch02-01371](../../../lab/content-phase5-3-a1/data/sides.js#L241) | ニルス / nils / calm | ……影が、ない。……ううん。すごく、うすい。 | 同上 |
+| <a id="ch02-01372"></a>[ch02-01372](../../../lab/content-phase5-3-a1/data/sides.js#L249) | びんの声 | 「言えなくても、いいのよ。……そう 言えば、よかった」 | vial.vialbread<br>粉のついた 小びん |
+| <a id="ch02-01373"></a>[ch02-01373](../../../lab/content-phase5-3-a1/data/sides.js#L249) | フィン / fin / think | （パン屋さんの 声だ。……モルテン先生に、聞かせて あげられたかな） | vial.vialbread.after<br>とどけたあと |
+| <a id="ch02-01374"></a>[ch02-01374](../../../lab/content-phase5-3-a1/data/sides.js#L250) | びんの声 | 「……わしにも、七つ、見えていた」 | vial.vialseven<br>古い 小びん |
+| <a id="ch02-01375"></a>[ch02-01375](../../../lab/content-phase5-3-a1/data/sides.js#L250) | ニルス / nils / calm | ……ずっと、言えなかったんだ。 | vial.vialseven.after<br>とどけたあと |
+| <a id="ch02-01376"></a>[ch02-01376](../../../lab/content-phase5-3-a1/data/sides.js#L251) | びんの声 | 「言葉を、渡してやれなくて……すまん」 | vial.vialsea<br>潮のしみた 小びん |
+| <a id="ch02-01377"></a>[ch02-01377](../../../lab/content-phase5-3-a1/data/sides.js#L251) | フィン / fin / blank | （……父さんの、声だ） | vial.vialsea.after<br>とどけたあと |
+| <a id="ch02-01378"></a>[ch02-01378](../../../lab/content-phase5-3-a1/data/sides.js#L252) | びんの声 | （小さく、息を すう音。……それきり） | vial.vialhush<br>札のない 小びん |
 | <a id="ch02-01379"></a>[ch02-01379](../../../lab/content-phase5-3-a1/data/act1.js#L108) | ニルス / nils / blank | ……これ。 | vial.vialhush.after<br>とどけたあと |
-| <a id="ch02-01380"></a>[ch02-01380](../../../lab/content-phase5-3-a1/data/sides.js#L234) | 地の文 | ニルスは びんの札を 見て、すぐに うらがえした。それから、棚の いちばん おくに、そっと もどした。 | 同上 |
-| <a id="ch02-01381"></a>[ch02-01381](../../../lab/content-phase5-3-a1/data/sides.js#L235) | ニルス / nils / calm | ……いいんだ。まだ。 | 同上 |
+| <a id="ch02-01380"></a>[ch02-01380](../../../lab/content-phase5-3-a1/data/sides.js#L254) | 地の文 | ニルスは びんの札を 見て、すぐに うらがえした。それから、棚の いちばん おくに、そっと もどした。 | 同上 |
+| <a id="ch02-01381"></a>[ch02-01381](../../../lab/content-phase5-3-a1/data/sides.js#L255) | ニルス / nils / calm | ……いいんだ。まだ。 | 同上 |
 | <a id="ch02-01382"></a>[ch02-01382](../../../lab/content-phase5-3-a1/data/beasts.js#L10) | とぎれた声 | 「おき……」 | voice.pupilB<br>オーケあて |
 | <a id="ch02-01383"></a>[ch02-01383](../../../lab/content-phase5-3-a1/data/beasts.js#L10) | 手がかり | 「おき……」と 言いかけて、あくびに なった。 | 同上 |
 | <a id="ch02-01384"></a>[ch02-01384](../../../lab/content-phase5-3-a1/data/beasts.js#L10) | 読めた声 | 「起きてる時に、言えば よかった。……いつも、わらって くれて——」 | 同上 |
@@ -660,16 +676,16 @@
 | <a id="ch02-01397"></a>[ch02-01397](../../../lab/content-phase5-3-a1/data/beasts.js#L12) | とぎれた声 | 「数え……」 | voice.odile<br>オーディルあて |
 | <a id="ch02-01398"></a>[ch02-01398](../../../lab/content-phase5-3-a1/data/beasts.js#L12) | 手がかり | 「数え……て、くれて」。朝の 廊下の 声だ。 | 同上 |
 | <a id="ch02-01399"></a>[ch02-01399](../../../lab/content-phase5-3-a1/data/beasts.js#L12) | 読めた声 | 「毎朝、数えて くれて。——」 | 同上 |
-| <a id="ch02-01400"></a>[ch02-01400](../../../lab/content-phase5-3-a1/data/sides.js#L240) | 地の文 | 氷の中で 光っていた 星が、ことんと 手の中に 落ちた。……つめたくて、少し あたたかい。鉄の においが する。 | mirage.m\_star<br>あらわした時 |
-| <a id="ch02-01401"></a>[ch02-01401](../../../lab/content-phase5-3-a1/data/sides.js#L162) | 指示 | @item hoshi 1 | mirage.m\_star |
-| <a id="ch02-01402"></a>[ch02-01402](../../../lab/content-phase5-3-a1/data/sides.js#L241) | 地の文 | 池の氷の上に、鉄の 風見どりが 立っていた。風車の屋根には、むかしから なにも ない。……尾羽の 先が、星の 鉄だ。 | mirage.m\_cock<br>あらわした時 |
-| <a id="ch02-01403"></a>[ch02-01403](../../../lab/content-phase5-3-a1/data/sides.js#L240) | 指示 | @item hoshi 1 | mirage.m\_cock |
-| <a id="ch02-01404"></a>[ch02-01404](../../../lab/content-phase5-3-a1/data/sides.js#L242) | 地の文 | 窓の下に、かごが あらわれた。冬至パンが、五つ。……まだ、あたたかい。 | mirage.m\_bread<br>あらわした時 |
-| <a id="ch02-01405"></a>[ch02-01405](../../../lab/content-phase5-3-a1/data/sides.js#L242) | 指示 | @item toji 5 | mirage.m\_bread |
-| <a id="ch02-01406"></a>[ch02-01406](../../../lab/content-phase5-3-a1/data/sides.js#L243) | 地の文 | 窓ぎわの 机に、うすい本が 一冊 のっていた。題は『冬至の席の したく』。 | mirage.m\_book<br>あらわした時 |
-| <a id="ch02-01407"></a>[ch02-01407](../../../lab/content-phase5-3-a1/data/sides.js#L243) | 指示 | @read winterbook | mirage.m\_book |
-| <a id="ch02-01408"></a>[ch02-01408](../../../lab/content-phase5-3-a1/data/sides.js#L244) | 地の文 | 氷の上に、小舟が ことんと あらわれた。これなら、沖まで すべって 行ける。 | mirage.iceboat<br>あらわした時 |
-| <a id="ch02-01409"></a>[ch02-01409](../../../lab/content-phase5-3-a1/data/sides.js#L291) | 地の文 | 雪の下から、だれかの 手ぶくろと、コインが 六まい。 | heaps<br>雪かき |
+| <a id="ch02-01400"></a>[ch02-01400](../../../lab/content-phase5-3-a1/data/sides.js#L260) | 地の文 | 氷の中で 光っていた 星が、ことんと 手の中に 落ちた。……つめたくて、少し あたたかい。鉄の においが する。 | mirage.m\_star<br>あらわした時 |
+| <a id="ch02-01401"></a>[ch02-01401](../../../lab/content-phase5-3-a1/data/sides.js#L182) | 指示 | @item hoshi 1 | mirage.m\_star |
+| <a id="ch02-01402"></a>[ch02-01402](../../../lab/content-phase5-3-a1/data/sides.js#L261) | 地の文 | 池の氷の上に、鉄の 風見どりが 立っていた。風車の屋根には、むかしから なにも ない。……尾羽の 先が、星の 鉄だ。 | mirage.m\_cock<br>あらわした時 |
+| <a id="ch02-01403"></a>[ch02-01403](../../../lab/content-phase5-3-a1/data/sides.js#L260) | 指示 | @item hoshi 1 | mirage.m\_cock |
+| <a id="ch02-01404"></a>[ch02-01404](../../../lab/content-phase5-3-a1/data/sides.js#L262) | 地の文 | 窓の下に、かごが あらわれた。冬至パンが、五つ。……まだ、あたたかい。 | mirage.m\_bread<br>あらわした時 |
+| <a id="ch02-01405"></a>[ch02-01405](../../../lab/content-phase5-3-a1/data/sides.js#L262) | 指示 | @item toji 5 | mirage.m\_bread |
+| <a id="ch02-01406"></a>[ch02-01406](../../../lab/content-phase5-3-a1/data/sides.js#L263) | 地の文 | 窓ぎわの 机に、うすい本が 一冊 のっていた。題は『冬至の席の したく』。 | mirage.m\_book<br>あらわした時 |
+| <a id="ch02-01407"></a>[ch02-01407](../../../lab/content-phase5-3-a1/data/sides.js#L263) | 指示 | @read winterbook | mirage.m\_book |
+| <a id="ch02-01408"></a>[ch02-01408](../../../lab/content-phase5-3-a1/data/sides.js#L264) | 地の文 | 氷の上に、小舟が ことんと あらわれた。これなら、沖まで すべって 行ける。 | mirage.iceboat<br>あらわした時 |
+| <a id="ch02-01409"></a>[ch02-01409](../../../lab/content-phase5-3-a1/data/sides.js#L313) | 地の文 | 雪の下から、だれかの 手ぶくろと、コインが 六まい。 | heaps<br>雪かき |
 
 <a id="reads"></a>
 
@@ -677,21 +693,21 @@
 
 | ID・出典 | 区分／話者 | 原文・指示 | 呼出箇所・条件 |
 |---|---|---|---|
-| <a id="ch02-01410"></a>[ch02-01410](../../../lab/content-phase5-3-a1/data/talks.js#L172) | 読みもの | わすれても、お客の間だけは、あけておくこと | read.halfpaper |
-| <a id="ch02-01411"></a>[ch02-01411](../../../lab/content-phase5-3-a1/data/talks.js#L173) | 読みもの | （古い名前は、どれも にじんで 読めない。新しいページは、まっしろだ） | read.guestbook |
-| <a id="ch02-01412"></a>[ch02-01412](../../../lab/content-phase5-3-a1/data/talks.js#L174) | 読みもの | 息をするものには、はじめから書いてある | read.bellbeam |
-| <a id="ch02-01413"></a>[ch02-01413](../../../lab/content-phase5-3-a1/data/talks.js#L176) | 読みもの | 「雪どけ注意。上から 来ます」<br>「落としもの：くつ下（片方）。……もう片方も」<br>「春休みの 宿題：なし（モルテン）」<br>「春休みの 宿題：あり（ブリュン）」 | read.noticeboard<br>step&gt;=x1 |
-| <a id="ch02-01414"></a>[ch02-01414](../../../lab/content-phase5-3-a1/data/talks.js#L176) | 読みもの | 「冬至の あいだ、大広間の スープは おかわり 七杯まで（校長）」<br>「噴水で すべるな（ブリュン）」<br>「すべりました（六名）」 | read.noticeboard<br>step&gt;=j3 |
-| <a id="ch02-01415"></a>[ch02-01415](../../../lab/content-phase5-3-a1/data/talks.js#L176) | 読みもの | 「噴水で すべるな（ブリュン）」<br>「かくれんぼの おに、ぼしゅう（一年）」<br>「塔を 見た人は——」<br>　……つづきが、書かれていない。 | read.noticeboard<br>step&gt;=m1 |
-| <a id="ch02-01416"></a>[ch02-01416](../../../lab/content-phase5-3-a1/data/talks.js#L177) | 読みもの | 「雪かきの 当番：オーケ」<br>「雪かきの 当番：オーケ（寝ている）」<br>「雪かきの 当番：リヴ（おこっている）」 | read.noticeboard |
-| <a id="ch02-01417"></a>[ch02-01417](../../../lab/content-phase5-3-a1/data/talks.js#L178) | 読みもの | 『冬至の席の したく』<br>一、いすを 一つ、よぶんに 出すこと。<br>一、皿と、さじと、灯りを 置くこと。<br>一、だれのための 席かは、たずねないこと。<br>一、朝まで、灯りを 消さないこと。<br>……「だれのための 席か」の 頁だけ、はじめから 白い。 | read.winterbook |
-| <a id="ch02-01418"></a>[ch02-01418](../../../lab/content-phase5-3-a1/data/talks.js#L179) | 読みもの | ニルスへ。<br>きのうは、よく ねむれましたか。<br>わすれものを しました。あの おまじないです。<br>いたいところに『サナ』、それから『ヴェル』。いたいのは、とおくへ とばして しまいなさい。<br>お弁当に、名札を つけておきました。<br>母さんより。 | read.marenletter |
-| <a id="ch02-01419"></a>[ch02-01419](../../../lab/content-phase5-3-a1/data/talks.js#L180) | 読みもの | ペッテルへ。<br>糸まき、とどいた。空から 来て、頭に 当たった。<br>たんこぶを さわるたび、うちを 思いだす。<br>新しい糸まきを 送る。こんどは 船の綱と おなじ糸だ。切れない。<br>凧、まだ あるか。<br>トマス | read.broletter |
+| <a id="ch02-01410"></a>[ch02-01410](../../../lab/content-phase5-3-a1/data/talks.js#L174) | 読みもの | わすれても、お客の間だけは、あけておくこと | read.halfpaper |
+| <a id="ch02-01411"></a>[ch02-01411](../../../lab/content-phase5-3-a1/data/talks.js#L175) | 読みもの | （古い名前は、どれも にじんで 読めない。新しいページは、まっしろだ） | read.guestbook |
+| <a id="ch02-01412"></a>[ch02-01412](../../../lab/content-phase5-3-a1/data/talks.js#L176) | 読みもの | 息をするものには、はじめから書いてある | read.bellbeam |
+| <a id="ch02-01413"></a>[ch02-01413](../../../lab/content-phase5-3-a1/data/talks.js#L178) | 読みもの | 「雪どけ注意。上から 来ます」<br>「落としもの：くつ下（片方）。……もう片方も」<br>「春休みの 宿題：なし（モルテン）」<br>「春休みの 宿題：あり（ブリュン）」 | read.noticeboard<br>step&gt;=x1 |
+| <a id="ch02-01414"></a>[ch02-01414](../../../lab/content-phase5-3-a1/data/talks.js#L178) | 読みもの | 「冬至の あいだ、大広間の スープは おかわり 七杯まで（校長）」<br>「噴水で すべるな（ブリュン）」<br>「すべりました（六名）」 | read.noticeboard<br>step&gt;=j3 |
+| <a id="ch02-01415"></a>[ch02-01415](../../../lab/content-phase5-3-a1/data/talks.js#L178) | 読みもの | 「噴水で すべるな（ブリュン）」<br>「かくれんぼの おに、ぼしゅう（一年）」<br>「塔を 見た人は——」<br>　……つづきが、書かれていない。 | read.noticeboard<br>step&gt;=m1 |
+| <a id="ch02-01416"></a>[ch02-01416](../../../lab/content-phase5-3-a1/data/talks.js#L179) | 読みもの | 「雪かきの 当番：オーケ」<br>「雪かきの 当番：オーケ（寝ている）」<br>「雪かきの 当番：リヴ（おこっている）」 | read.noticeboard |
+| <a id="ch02-01417"></a>[ch02-01417](../../../lab/content-phase5-3-a1/data/talks.js#L180) | 読みもの | 『冬至の席の したく』<br>一、いすを 一つ、よぶんに 出すこと。<br>一、皿と、さじと、灯りを 置くこと。<br>一、だれのための 席かは、たずねないこと。<br>一、朝まで、灯りを 消さないこと。<br>……「だれのための 席か」の 頁だけ、はじめから 白い。 | read.winterbook |
+| <a id="ch02-01418"></a>[ch02-01418](../../../lab/content-phase5-3-a1/data/talks.js#L181) | 読みもの | ニルスへ。<br>きのうは、よく ねむれましたか。<br>わすれものを しました。あの おまじないです。<br>いたいところに『サナ』、それから『ヴェル』。いたいのは、とおくへ とばして しまいなさい。<br>お弁当に、名札を つけておきました。<br>母さんより。 | read.marenletter |
+| <a id="ch02-01419"></a>[ch02-01419](../../../lab/content-phase5-3-a1/data/talks.js#L182) | 読みもの | ペッテルへ。<br>糸まき、とどいた。空から 来て、頭に 当たった。<br>たんこぶを さわるたび、うちを 思いだす。<br>新しい糸まきを 送る。こんどは 船の綱と おなじ糸だ。切れない。<br>凧、まだ あるか。<br>トマス | read.broletter |
 | <a id="ch02-01420"></a>[ch02-01420](../../../lab/content-phase5-3-a1/data/act1.js#L47) | 紙きれ | 「塔がある」<br>——ぼくの字だ。つまり、ぼくが 書いた。 | memo.1 |
-| <a id="ch02-01421"></a>[ch02-01421](../../../lab/content-phase5-3-a1/data/sides.js#L131) | 紙きれ | 「だれも信じるな。ぼくも 信じるな」<br>——うらに、小さく。「だが、ぼくの字は 信じろ」 | memo.2 |
+| <a id="ch02-01421"></a>[ch02-01421](../../../lab/content-phase5-3-a1/data/sides.js#L138) | 紙きれ | 「だれも信じるな。ぼくも 信じるな」<br>——うらに、小さく。「だが、ぼくの字は 信じろ」 | memo.2 |
 | <a id="ch02-01422"></a>[ch02-01422](../../../lab/content-phase5-3-a1/data/talks.js#L77) | 紙きれ | 「二層。読むな」<br>——インクが にじむほど、強く 線が 引いてある。 | memo.3 |
-| <a id="ch02-01423"></a>[ch02-01423](../../../lab/content-phase5-3-a1/data/sides.js#L132) | 紙きれ | 「三人は、知っている。聞けば いい。……聞けるか、ぼくに」 | memo.4 |
-| <a id="ch02-01424"></a>[ch02-01424](../../../lab/content-phase5-3-a1/data/sides.js#L132) | 紙きれ | フィンへ。<br>${memoLast(w)}<br>冬至の あと、中庭で 待つ。<br>わすれていたら、この紙を 見せてくれ。<br>アクセル | memo.5<br>（進みぐあいで かわる） |
+| <a id="ch02-01423"></a>[ch02-01423](../../../lab/content-phase5-3-a1/data/sides.js#L139) | 紙きれ | 「三人は、知っている。聞けば いい。……聞けるか、ぼくに」 | memo.4 |
+| <a id="ch02-01424"></a>[ch02-01424](../../../lab/content-phase5-3-a1/data/sides.js#L139) | 紙きれ | フィンへ。<br>${memoLast(w)}<br>冬至の あと、中庭で 待つ。<br>わすれていたら、この紙を 見せてくれ。<br>アクセル | memo.5<br>（進みぐあいで かわる） |
 
 <a id="secrets"></a>
 
@@ -699,17 +715,17 @@
 
 | ID・出典 | 区分／話者 | 原文・指示 | 呼出箇所・条件 |
 |---|---|---|---|
-| <a id="ch02-01425"></a>[ch02-01425](../../../lab/content-phase5-3-a1/data/sides.js#L284) | きっかけ | 中庭で、校長先生に 雪玉を 当てる | secret.snowball\_odile |
-| <a id="ch02-01426"></a>[ch02-01426](../../../lab/content-phase5-3-a1/data/sides.js#L284) | 地の文 | ぼふっ。……校長先生は、よけなかった。「よろしい」とも、言わなかった。 | 同上 |
-| <a id="ch02-01427"></a>[ch02-01427](../../../lab/content-phase5-3-a1/data/sides.js#L284) | 地の文 | フィンの 机に、完ぺきに まるい 雪玉が 一つ、のっていた。 | secret.snowball\_odile<br>つぎの日 |
-| <a id="ch02-01428"></a>[ch02-01428](../../../lab/content-phase5-3-a1/data/sides.js#L285) | きっかけ | 街灯を 六本 しらべてから、もう一本 しらべる | secret.seventh\_lamp |
-| <a id="ch02-01429"></a>[ch02-01429](../../../lab/content-phase5-3-a1/data/sides.js#L285) | フィン / fin / think | （一、二、三、四、五、六。……あれ、もう 一本） | 同上 |
-| <a id="ch02-01430"></a>[ch02-01430](../../../lab/content-phase5-3-a1/data/sides.js#L286) | きっかけ | お礼の品を 持って、七層へ 行く | secret.windowsill |
-| <a id="ch02-01431"></a>[ch02-01431](../../../lab/content-phase5-3-a1/data/sides.js#L286) | 地の文 | 窓べに、みんなの お礼の品が、一つずつ ならんでいる。影の人が、名前を 声に出して、順に さわった。 | 同上 |
-| <a id="ch02-01432"></a>[ch02-01432](../../../lab/content-phase5-3-a1/data/sides.js#L287) | きっかけ | 名札帳を 一度も ひらかずに x2 へ | secret.never\_opened |
+| <a id="ch02-01425"></a>[ch02-01425](../../../lab/content-phase5-3-a1/data/sides.js#L306) | きっかけ | 中庭で、校長先生に 雪玉を 当てる | secret.snowball\_odile |
+| <a id="ch02-01426"></a>[ch02-01426](../../../lab/content-phase5-3-a1/data/sides.js#L306) | 地の文 | ぼふっ。……校長先生は、よけなかった。「よろしい」とも、言わなかった。 | 同上 |
+| <a id="ch02-01427"></a>[ch02-01427](../../../lab/content-phase5-3-a1/data/sides.js#L306) | 地の文 | フィンの 机に、完ぺきに まるい 雪玉が 一つ、のっていた。 | secret.snowball\_odile<br>つぎの日 |
+| <a id="ch02-01428"></a>[ch02-01428](../../../lab/content-phase5-3-a1/data/sides.js#L307) | きっかけ | 街灯を 六本 しらべてから、もう一本 しらべる | secret.seventh\_lamp |
+| <a id="ch02-01429"></a>[ch02-01429](../../../lab/content-phase5-3-a1/data/sides.js#L307) | フィン / fin / think | （一、二、三、四、五、六。……あれ、もう 一本） | 同上 |
+| <a id="ch02-01430"></a>[ch02-01430](../../../lab/content-phase5-3-a1/data/sides.js#L308) | きっかけ | お礼の品を 持って、七層へ 行く | secret.windowsill |
+| <a id="ch02-01431"></a>[ch02-01431](../../../lab/content-phase5-3-a1/data/sides.js#L308) | 地の文 | 窓べに、みんなの お礼の品が、一つずつ ならんでいる。影の人が、名前を 声に出して、順に さわった。 | 同上 |
+| <a id="ch02-01432"></a>[ch02-01432](../../../lab/content-phase5-3-a1/data/sides.js#L309) | きっかけ | 名札帳を 一度も ひらかずに x2 へ | secret.never\_opened |
 | <a id="ch02-01433"></a>[ch02-01433](../../../lab/content-phase5-3-a1/data/act7.js#L31) | ニルス / nils / worry | （だまって、名札帳の 一枚目を ひらいてくれた） | 同上 |
-| <a id="ch02-01434"></a>[ch02-01434](../../../lab/content-phase5-3-a1/data/sides.js#L288) | きっかけ | 冬毛の ふわふわを、ネコに 見せる | secret.fluff\_cat |
-| <a id="ch02-01435"></a>[ch02-01435](../../../lab/content-phase5-3-a1/data/sides.js#L288) | 地の文 | ミケが、ふわふわの 上で 三回 まわって、眠った。……起きるまで、返してもらえない。 | 同上 |
+| <a id="ch02-01434"></a>[ch02-01434](../../../lab/content-phase5-3-a1/data/sides.js#L310) | きっかけ | 冬毛の ふわふわを、ネコに 見せる | secret.fluff\_cat |
+| <a id="ch02-01435"></a>[ch02-01435](../../../lab/content-phase5-3-a1/data/sides.js#L310) | 地の文 | ミケが、ふわふわの 上で 三回 まわって、眠った。……起きるまで、返してもらえない。 | 同上 |
 | <a id="ch02-01436"></a>[ch02-01436](../../../lab/content-phase5-3-a1/data/talks.js#L35) | フィン / fin / think | （知りたいことが、また ふえた） | look.fin<br>自分を しらべる |
 | <a id="ch02-01437"></a>[ch02-01437](../../../lab/content-phase5-3-a1/data/talks.js#L35) | フィン / fin / smile | （手のひらの まめ、かたくなってきたな） | 同上 |
 
@@ -768,49 +784,49 @@
 | <a id="ch02-01484"></a>[ch02-01484](../../../lab/content-phase5-3-a1/data/growth.js#L70) | バルドル / uncle / think | こいつは もう、これ以上 打つと 鳴いちまう。 | forge.full<br>鍛えなおし |
 | <a id="ch02-01485"></a>[ch02-01485](../../../lab/content-phase5-3-a1/data/growth.js#L70) | バルドル / uncle / worry | 星鉄が いるんだ。空から 落ちてくる やつ。……今年は、氷の中で 見たって 話を 聞くなあ。 | forge.none<br>鍛えなおし |
 | <a id="ch02-01486"></a>[ch02-01486](../../../lab/content-phase5-3-a1/data/tags.js#L31) | まじない | いたいの とんでいけ | charm.itaino |
-| <a id="ch02-01487"></a>[ch02-01487](../../../lab/content-phase5-3-a1/data/sides.js#L266) | 説明 | 傷が なおり、なおった分の いたみが 相手へ 飛ぶ。 | 同上 |
-| <a id="ch02-01488"></a>[ch02-01488](../../../lab/content-phase5-3-a1/data/sides.js#L266) | 手がかり | 医務室の 貼り紙。「いたいところに 手を。それから……→」。矢じるしの 先が、消えかけている。 | 同上 |
+| <a id="ch02-01487"></a>[ch02-01487](../../../lab/content-phase5-3-a1/data/sides.js#L288) | 説明 | 傷が なおり、なおった分の いたみが 相手へ 飛ぶ。 | 同上 |
+| <a id="ch02-01488"></a>[ch02-01488](../../../lab/content-phase5-3-a1/data/sides.js#L288) | 手がかり | 医務室の 貼り紙。「いたいところに 手を。それから……→」。矢じるしの 先が、消えかけている。 | 同上 |
 | <a id="ch02-01489"></a>[ch02-01489](../../../lab/content-phase5-3-a1/data/act3.js#L17) | まじない | ねんねこ ほい | charm.nenneko |
-| <a id="ch02-01490"></a>[ch02-01490](../../../lab/content-phase5-3-a1/data/sides.js#L267) | 説明 | 眠りが 一巡 長くなる。目をさました あとも、しばらく ぼんやり。 | 同上 |
-| <a id="ch02-01491"></a>[ch02-01491](../../../lab/content-phase5-3-a1/data/sides.js#L267) | 手がかり | オーケは『ソム』の あと、かならず 手を にぎる。 | 同上 |
+| <a id="ch02-01490"></a>[ch02-01490](../../../lab/content-phase5-3-a1/data/sides.js#L289) | 説明 | 眠りが 一巡 長くなる。目をさました あとも、しばらく ぼんやり。 | 同上 |
+| <a id="ch02-01491"></a>[ch02-01491](../../../lab/content-phase5-3-a1/data/sides.js#L289) | 手がかり | オーケは『ソム』の あと、かならず 手を にぎる。 | 同上 |
 | <a id="ch02-01492"></a>[ch02-01492](../../../lab/content-phase5-3-a1/data/talks.js#L102) | まじない | もういいかい | charm.moiikai |
-| <a id="ch02-01493"></a>[ch02-01493](../../../lab/content-phase5-3-a1/data/sides.js#L268) | 説明 | かくれて、出てくる。つぎの一手が 二倍。 | 同上 |
-| <a id="ch02-01494"></a>[ch02-01494](../../../lab/content-phase5-3-a1/data/sides.js#L268) | 手がかり | 影だけに なった子が、とび出してくると、みんな びっくりする。 | 同上 |
-| <a id="ch02-01495"></a>[ch02-01495](../../../lab/content-phase5-3-a1/data/sides.js#L269) | まじない | ふたつで ひとつ | charm.futatsu |
-| <a id="ch02-01496"></a>[ch02-01496](../../../lab/content-phase5-3-a1/data/sides.js#L269) | 説明 | しばらくの あいだ、片方を なおすと、もう片方も なおる。 | 同上 |
-| <a id="ch02-01497"></a>[ch02-01497](../../../lab/content-phase5-3-a1/data/sides.js#L269) | 手がかり | 手袋の 内がわの 刺しゅう。二つの手が、おなじ字を にぎっている。 | 同上 |
-| <a id="ch02-01498"></a>[ch02-01498](../../../lab/content-phase5-3-a1/data/sides.js#L275) | じっけん記録 | 写しの火 | rec.c\_fire |
-| <a id="ch02-01499"></a>[ch02-01499](../../../lab/content-phase5-3-a1/data/sides.js#L275) | しるべ | 燃えないものにも、火を 持たせられる。もとの 火は、へらない。 | 同上 |
-| <a id="ch02-01500"></a>[ch02-01500](../../../lab/content-phase5-3-a1/data/sides.js#L275) | じっけん記録 | 写しの氷 | rec.c\_ice |
-| <a id="ch02-01501"></a>[ch02-01501](../../../lab/content-phase5-3-a1/data/sides.js#L275) | しるべ | 氷の つめたさは、だれかに 分けられる。 | 同上 |
-| <a id="ch02-01502"></a>[ch02-01502](../../../lab/content-phase5-3-a1/data/sides.js#L275) | じっけん記録 | 写しの光 | rec.c\_light |
-| <a id="ch02-01503"></a>[ch02-01503](../../../lab/content-phase5-3-a1/data/sides.js#L275) | しるべ | 灯りは、いくつにでも なる。 | 同上 |
-| <a id="ch02-01504"></a>[ch02-01504](../../../lab/content-phase5-3-a1/data/sides.js#L275) | じっけん記録 | 写しの眠り | rec.c\_sleep |
-| <a id="ch02-01505"></a>[ch02-01505](../../../lab/content-phase5-3-a1/data/sides.js#L275) | しるべ | 先に 眠った だれかの、眠けを 借りる。 | 同上 |
-| <a id="ch02-01506"></a>[ch02-01506](../../../lab/content-phase5-3-a1/data/sides.js#L276) | じっけん記録 | 写しの重さ | rec.c\_heavy |
-| <a id="ch02-01507"></a>[ch02-01507](../../../lab/content-phase5-3-a1/data/sides.js#L276) | しるべ | 重いものの となりに、軽いものが いたら。 | 同上 |
-| <a id="ch02-01508"></a>[ch02-01508](../../../lab/content-phase5-3-a1/data/sides.js#L276) | じっけん記録 | 写しの石 | rec.c\_stone |
-| <a id="ch02-01509"></a>[ch02-01509](../../../lab/content-phase5-3-a1/data/sides.js#L276) | しるべ | まだ 言えない字の 力も、ものから 借りられる。 | 同上 |
-| <a id="ch02-01510"></a>[ch02-01510](../../../lab/content-phase5-3-a1/data/sides.js#L276) | じっけん記録 | 写しの写し | rec.c\_copy |
-| <a id="ch02-01511"></a>[ch02-01511](../../../lab/content-phase5-3-a1/data/sides.js#L276) | しるべ | 写した字を、もう一度 写すと？ | 同上 |
-| <a id="ch02-01512"></a>[ch02-01512](../../../lab/content-phase5-3-a1/data/sides.js#L276) | じっけん記録 | 字のうすれ | rec.fade |
-| <a id="ch02-01513"></a>[ch02-01513](../../../lab/content-phase5-3-a1/data/sides.js#L276) | しるべ | 写した字は、しばらくすると……。 | 同上 |
-| <a id="ch02-01514"></a>[ch02-01514](../../../lab/content-phase5-3-a1/data/sides.js#L277) | じっけん記録 | うつっているのに ない | rec.real |
-| <a id="ch02-01515"></a>[ch02-01515](../../../lab/content-phase5-3-a1/data/sides.js#L277) | しるべ | 鏡や 氷を、よく 見てみよう。 | 同上 |
-| <a id="ch02-01516"></a>[ch02-01516](../../../lab/content-phase5-3-a1/data/sides.js#L277) | じっけん記録 | ふたつで ひとつ | rec.futatsu |
-| <a id="ch02-01517"></a>[ch02-01517](../../../lab/content-phase5-3-a1/data/sides.js#L277) | しるべ | 「なかま」を、「うつす」。 | 同上 |
-| <a id="ch02-01518"></a>[ch02-01518](../../../lab/content-phase5-3-a1/data/talks.js#L141) | じっけん記録 | いたいの とんでいけ | rec.itaino |
-| <a id="ch02-01519"></a>[ch02-01519](../../../lab/content-phase5-3-a1/data/sides.js#L277) | しるべ | なおした いたみは、どこへ 行くのだろう。 | 同上 |
+| <a id="ch02-01493"></a>[ch02-01493](../../../lab/content-phase5-3-a1/data/sides.js#L290) | 説明 | かくれて、出てくる。つぎの一手が 二倍。 | 同上 |
+| <a id="ch02-01494"></a>[ch02-01494](../../../lab/content-phase5-3-a1/data/sides.js#L290) | 手がかり | 影だけに なった子が、とび出してくると、みんな びっくりする。 | 同上 |
+| <a id="ch02-01495"></a>[ch02-01495](../../../lab/content-phase5-3-a1/data/sides.js#L291) | まじない | ふたつで ひとつ | charm.futatsu |
+| <a id="ch02-01496"></a>[ch02-01496](../../../lab/content-phase5-3-a1/data/sides.js#L291) | 説明 | しばらくの あいだ、片方を なおすと、もう片方も なおる。 | 同上 |
+| <a id="ch02-01497"></a>[ch02-01497](../../../lab/content-phase5-3-a1/data/sides.js#L291) | 手がかり | 手袋の 内がわの 刺しゅう。二つの手が、おなじ字を にぎっている。 | 同上 |
+| <a id="ch02-01498"></a>[ch02-01498](../../../lab/content-phase5-3-a1/data/sides.js#L297) | じっけん記録 | 写しの火 | rec.c\_fire |
+| <a id="ch02-01499"></a>[ch02-01499](../../../lab/content-phase5-3-a1/data/sides.js#L297) | しるべ | 燃えないものにも、火を 持たせられる。もとの 火は、へらない。 | 同上 |
+| <a id="ch02-01500"></a>[ch02-01500](../../../lab/content-phase5-3-a1/data/sides.js#L297) | じっけん記録 | 写しの氷 | rec.c\_ice |
+| <a id="ch02-01501"></a>[ch02-01501](../../../lab/content-phase5-3-a1/data/sides.js#L297) | しるべ | 氷の つめたさは、だれかに 分けられる。 | 同上 |
+| <a id="ch02-01502"></a>[ch02-01502](../../../lab/content-phase5-3-a1/data/sides.js#L297) | じっけん記録 | 写しの光 | rec.c\_light |
+| <a id="ch02-01503"></a>[ch02-01503](../../../lab/content-phase5-3-a1/data/sides.js#L297) | しるべ | 灯りは、いくつにでも なる。 | 同上 |
+| <a id="ch02-01504"></a>[ch02-01504](../../../lab/content-phase5-3-a1/data/sides.js#L297) | じっけん記録 | 写しの眠り | rec.c\_sleep |
+| <a id="ch02-01505"></a>[ch02-01505](../../../lab/content-phase5-3-a1/data/sides.js#L297) | しるべ | 先に 眠った だれかの、眠けを 借りる。 | 同上 |
+| <a id="ch02-01506"></a>[ch02-01506](../../../lab/content-phase5-3-a1/data/sides.js#L298) | じっけん記録 | 写しの重さ | rec.c\_heavy |
+| <a id="ch02-01507"></a>[ch02-01507](../../../lab/content-phase5-3-a1/data/sides.js#L298) | しるべ | 重いものの となりに、軽いものが いたら。 | 同上 |
+| <a id="ch02-01508"></a>[ch02-01508](../../../lab/content-phase5-3-a1/data/sides.js#L298) | じっけん記録 | 写しの石 | rec.c\_stone |
+| <a id="ch02-01509"></a>[ch02-01509](../../../lab/content-phase5-3-a1/data/sides.js#L298) | しるべ | まだ 言えない字の 力も、ものから 借りられる。 | 同上 |
+| <a id="ch02-01510"></a>[ch02-01510](../../../lab/content-phase5-3-a1/data/sides.js#L298) | じっけん記録 | 写しの写し | rec.c\_copy |
+| <a id="ch02-01511"></a>[ch02-01511](../../../lab/content-phase5-3-a1/data/sides.js#L298) | しるべ | 写した字を、もう一度 写すと？ | 同上 |
+| <a id="ch02-01512"></a>[ch02-01512](../../../lab/content-phase5-3-a1/data/sides.js#L298) | じっけん記録 | 字のうすれ | rec.fade |
+| <a id="ch02-01513"></a>[ch02-01513](../../../lab/content-phase5-3-a1/data/sides.js#L298) | しるべ | 写した字は、しばらくすると……。 | 同上 |
+| <a id="ch02-01514"></a>[ch02-01514](../../../lab/content-phase5-3-a1/data/sides.js#L299) | じっけん記録 | うつっているのに ない | rec.real |
+| <a id="ch02-01515"></a>[ch02-01515](../../../lab/content-phase5-3-a1/data/sides.js#L299) | しるべ | 鏡や 氷を、よく 見てみよう。 | 同上 |
+| <a id="ch02-01516"></a>[ch02-01516](../../../lab/content-phase5-3-a1/data/sides.js#L299) | じっけん記録 | ふたつで ひとつ | rec.futatsu |
+| <a id="ch02-01517"></a>[ch02-01517](../../../lab/content-phase5-3-a1/data/sides.js#L299) | しるべ | 「なかま」を、「うつす」。 | 同上 |
+| <a id="ch02-01518"></a>[ch02-01518](../../../lab/content-phase5-3-a1/data/talks.js#L143) | じっけん記録 | いたいの とんでいけ | rec.itaino |
+| <a id="ch02-01519"></a>[ch02-01519](../../../lab/content-phase5-3-a1/data/sides.js#L299) | しるべ | なおした いたみは、どこへ 行くのだろう。 | 同上 |
 | <a id="ch02-01520"></a>[ch02-01520](../../../lab/content-phase5-3-a1/data/talks.js#L81) | じっけん記録 | ねんねこ ほい | rec.nenneko |
-| <a id="ch02-01521"></a>[ch02-01521](../../../lab/content-phase5-3-a1/data/sides.js#L277) | しるべ | 眠らせて、手を にぎる。 | 同上 |
-| <a id="ch02-01522"></a>[ch02-01522](../../../lab/content-phase5-3-a1/data/sides.js#L125) | じっけん記録 | もういいかい | rec.moiikai |
-| <a id="ch02-01523"></a>[ch02-01523](../../../lab/content-phase5-3-a1/data/sides.js#L268) | しるべ | かくれて、出てくる。 | 同上 |
-| <a id="ch02-01524"></a>[ch02-01524](../../../lab/content-phase5-3-a1/data/sides.js#L278) | じっけん記録 | 返事のない名前 | rec.noname |
-| <a id="ch02-01525"></a>[ch02-01525](../../../lab/content-phase5-3-a1/data/sides.js#L278) | しるべ | 名前の 書いていない 場所を、呼んでみたら。 | 同上 |
-| <a id="ch02-01526"></a>[ch02-01526](../../../lab/content-phase5-3-a1/data/sides.js#L278) | じっけん記録 | とおい返事 | rec.faint |
-| <a id="ch02-01527"></a>[ch02-01527](../../../lab/content-phase5-3-a1/data/sides.js#L278) | しるべ | ここに いない人の 名札で 呼ぶと。 | 同上 |
-| <a id="ch02-01528"></a>[ch02-01528](../../../lab/content-phase5-3-a1/data/sides.js#L278) | じっけん記録 | 持ち主のほうへ | rec.drawn |
-| <a id="ch02-01529"></a>[ch02-01529](../../../lab/content-phase5-3-a1/data/sides.js#L278) | しるべ | 「どこへ」に、ものの 持ち主を。 | 同上 |
+| <a id="ch02-01521"></a>[ch02-01521](../../../lab/content-phase5-3-a1/data/sides.js#L299) | しるべ | 眠らせて、手を にぎる。 | 同上 |
+| <a id="ch02-01522"></a>[ch02-01522](../../../lab/content-phase5-3-a1/data/sides.js#L132) | じっけん記録 | もういいかい | rec.moiikai |
+| <a id="ch02-01523"></a>[ch02-01523](../../../lab/content-phase5-3-a1/data/sides.js#L290) | しるべ | かくれて、出てくる。 | 同上 |
+| <a id="ch02-01524"></a>[ch02-01524](../../../lab/content-phase5-3-a1/data/sides.js#L300) | じっけん記録 | 返事のない名前 | rec.noname |
+| <a id="ch02-01525"></a>[ch02-01525](../../../lab/content-phase5-3-a1/data/sides.js#L300) | しるべ | 名前の 書いていない 場所を、呼んでみたら。 | 同上 |
+| <a id="ch02-01526"></a>[ch02-01526](../../../lab/content-phase5-3-a1/data/sides.js#L300) | じっけん記録 | とおい返事 | rec.faint |
+| <a id="ch02-01527"></a>[ch02-01527](../../../lab/content-phase5-3-a1/data/sides.js#L300) | しるべ | ここに いない人の 名札で 呼ぶと。 | 同上 |
+| <a id="ch02-01528"></a>[ch02-01528](../../../lab/content-phase5-3-a1/data/sides.js#L300) | じっけん記録 | 持ち主のほうへ | rec.drawn |
+| <a id="ch02-01529"></a>[ch02-01529](../../../lab/content-phase5-3-a1/data/sides.js#L300) | しるべ | 「どこへ」に、ものの 持ち主を。 | 同上 |
 
 <a id="things"></a>
 
@@ -974,9 +990,9 @@
 | <a id="ch02-01683"></a>[ch02-01683](../../../lab/content-phase5-3-a1/data/places.js#L55) | 名 | ニルスへの 手紙 | place.lounge.marenletter<br>step&gt;=x1&amp;!charm\_itaino |
 | <a id="ch02-01684"></a>[ch02-01684](../../../lab/content-phase5-3-a1/data/places.js#L55) | 説明 | お弁当の つつみに、手紙が はさんである。 | 同上 |
 | <a id="ch02-01685"></a>[ch02-01685](../../../lab/content-phase5-3-a1/data/places.js#L58) | 名 | アクセルの字の 紙きれ | place.court.memo1<br>step&gt;=m1&amp;!memo1 |
-| <a id="ch02-01686"></a>[ch02-01686](../../../lab/content-phase5-3-a1/data/places.js#L58) | 名 | 氷の中の 星 | place.court.m\_star<br>knows:mira&amp;!m\_star |
+| <a id="ch02-01686"></a>[ch02-01686](../../../lab/content-phase5-3-a1/data/places.js#L58) | 名 | 氷の中の 星 | place.court.m\_star<br>!night&amp;knows:mira&amp;!m\_star |
 | <a id="ch02-01687"></a>[ch02-01687](../../../lab/content-phase5-3-a1/data/places.js#L58) | 説明 | ほかの六つと、少し はなれて 立っている。胸に、指で「ニ」。 | place.court.sm7 |
-| <a id="ch02-01688"></a>[ch02-01688](../../../lab/content-phase5-3-a1/data/places.js#L60) | 名 | 七つめの「もういいよ」 | place.court.hk7<br>q\_hide&amp;!q\_hide2 |
+| <a id="ch02-01688"></a>[ch02-01688](../../../lab/content-phase5-3-a1/data/places.js#L60) | 名 | 七つめの「もういいよ」 | place.court.hk7<br>q\_hide&amp;!q\_hide2&amp;!night |
 | <a id="ch02-01689"></a>[ch02-01689](../../../lab/content-phase5-3-a1/data/places.js#L60) | 名 | 掲示板 | place.court.noticeboard |
 | <a id="ch02-01690"></a>[ch02-01690](../../../lab/content-phase5-3-a1/data/places.js#L60) | 説明 | 学院の 掲示板。紙が 何まいも 重なって、はってある。 | 同上 |
 | <a id="ch02-01691"></a>[ch02-01691](../../../lab/content-phase5-3-a1/data/places.js#L61) | 名 | アクセルの字の 紙きれ | place.hall.memo4<br>step&gt;=m1&amp;!memo4 |

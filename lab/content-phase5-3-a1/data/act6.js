@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const C = root.Ch2 || (typeof require !== 'undefined' && require('./ch2.js'));
-  const found = (c, id) => ['seen', 'talk'].includes(c.kind) && c.who === id || C.hitBy(c, id);
+  const found = (c, id) => ['seen', 'talk'].includes(c.kind) && c.who === id || C.hitBy(c, id), other = (w, c) => c.kind === 'seen' && !!w.g(c.who) && !w.g(c.who).d.person; // 人に さわっただけなら、だまっている
   C.scene({ id: 'y1', ph: 'morrow', at: 'town', title: '羅針盤の下', cap: 12, parts: [{
     go: '町で、家族と 落ちあう', goal: '地図の 羅針盤を、どかす',
     hints: ['地図の 絵にも、字が ある。しらべてみよう。', 'どかす。とばす。小さくする。……かくれているものを、あらわしても いい。', '地図の 羅針盤に『ヴェル』。'],
@@ -40,12 +40,12 @@
       fin:think|（家じゅうに、札が はってある。「なべ」「まど」「とけい」。……ティルダの字だ）
       yorn:smile|フィン。ほれ、あれを 頼む。……湯気の 出る、あれじゃ。`,
     test: (w, c) => found(c, 'taggedpot'),
-    near: (w, c) => c.kind === 'seen' ? ['yorn', 'laugh', 'ほっほ。それも ええが、ちがうのう。'] : null,
+    near: (w, c) => other(w, c) ? ['yorn', 'laugh', 'ほっほ。それも ええが、ちがうのう。'] : null,
     outro: `
       yorn:happy|それじゃ、それじゃ。……つぎは、あれじゃ。ちっく、たっくの。` }, {
     goal: 'じいちゃんの つぎの「あれ」を さがす', hints: ['ちっく、たっくと 鳴るもの。……いまは、止まっている。', '壁を 見あげてみよう。'],
     test: (w, c) => found(c, 'wallclock'),
-    near: (w, c) => c.kind === 'seen' ? ['yorn', 'think', 'もっと こう、ちっく、たっくと。'] : null,
+    near: (w, c) => other(w, c) ? ['yorn', 'think', 'もっと こう、ちっく、たっくと。'] : null,
     outro: `
       yorn:laugh|おお、おお。……あとは、あれじゃ。スープを すくう。……ばあさんの、花の。` }, {
     goal: '家の どこにも ない「あれ」を、じいちゃんに 見せる', hints: ['家の中の スプーンは、どれも ちがう。', '花の……。どこかで、見なかっただろうか。', 'かごの中の「花のスプーン」を、じいちゃんに 見せる。'],
