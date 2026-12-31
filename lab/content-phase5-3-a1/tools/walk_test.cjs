@@ -13,7 +13,7 @@ const ROUTE = {
   j1: () => [{ go: 'tw5' }, { seen: 'halfpaper', read: 'halfpaper' }], j1b: v => puz('j1', v.j1), j2: v => puz('j2', [0, 1, 4][v.j2 % 3]), j3: v => [{ go: 'town' }, ...(v.j3 ? [T('yorn'), T('maren')] : [T('maren'), T('yorn')])], j3b: () => [T('feastseat')], j4: v => [{ ask: 'j4', opt: ['lotta', 'nils', 'fin'][v.j3 % 3] }], j5: v => [{ go: 'tw5' }, ...puz('j5', v.j5)], j5b: () => [{ go: 'tw6' }, { seen: 'guestbook', read: 'guestbook' }],
   j6: () => [{ go: 'tw7' }, { fight: 'ko' }], j6b: v => puz('j6', v.j6), j7: () => [T('kagebito')], j7b: v => [{ seen: v.j3 ? 'greyletters' : 'lampwindow' }],
   y1: v => [{ go: 'town' }, ...puz('y1', v.y1 % 3)], y1b: v => [{ go: 'lake' }, ...puz('y1b', v.y1b)], y2: () => [{ go: 'home' }, { seen: 'taggedpot' }], y2b: () => [{ seen: 'wallclock' }], y2c: () => [{ show: ['lostspoon', 'yorn'] }], y2d: v => [T(v.j3 ? 'greta' : 'einar')],
-  x1: () => [{ go: 'class' }, { go: 'lounge' }, { ask: 'bed', opt: 'sleep' }], x2: () => [{ go: 'class' }, { call: 'pupilB' }, { call: 'pupilB' }], xx: () => [{ go: 'lounge' }]
+  x1: () => [{ go: 'class' }, { go: 'lounge' }, { ask: 'bed', opt: 'sleep' }], x2: () => [{ go: 'class' }, { who: { name: 'pupilB' }, fx: 'ruf' }, { who: { name: 'pupilB' }, fx: 'ami' }], xx: () => [{ go: 'lounge' }]
 };
 function walk(v, side) {
   const W = make(v.save); W.trace = ['w1']; W.go('lounge'); let n = 0, rest = [];
@@ -22,7 +22,7 @@ function walk(v, side) {
     if (side && side[id]) side[id].forEach(a => { W.act(a); });
     if (W.w.step !== id) continue;
     for (const a of acts) {
-      if (a === 'box') { const es = W.w.ents.filter(e => /^box\d$/.test(e.id)); W.act({ who: { id: 'box1' }, fx: 'ruf' }); if (W.w.step === id) W.act({ who: { id: 'box2' }, fx: 'ruf' }); if (W.w.step === id) W.act({ who: { sel: ['sil'] }, fx: 'ruf' }); break; }
+      if (a === 'box') { const es = W.w.ents.filter(e => /^box\d$/.test(e.id)); W.act({ who: { id: 'box1' }, fx: 'ruf' }); W.act({ who: { id: 'box2' }, fx: 'ruf' }); W.act({ who: { sel: ['ruf'] }, fx: 'ak' }); assert.equal(W.w.step, id, '二箱で 解けた'); W.act({ who: { sel: ['sil'] }, fx: 'ruf' }); break; }
       if (a.go && W.w.place === a.go) { W.run({ kind: 'enter', place: a.go, R: [], words: [], who: {} }); if (W.w.step !== id) break; continue; }
       W.act(a); if (W.w.step !== id) { rest = acts.slice(acts.indexOf(a) + 1); break; }
     }

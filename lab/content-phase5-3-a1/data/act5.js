@@ -45,9 +45,13 @@
       fin:worry|走っても……間に合わない。
       @map
       -|ニルスが 地図を ひらいた。町の絵に、そっと 指を 置く。
-      nils:think|……町にも、名前、あるよね。`,
-    test: w => w.F('far_town'),
-    near: (w, c) => c.kind !== 'cast' || !c.who || c.who.place !== 'town' ? null : c.words && c.words.some(t => t.w === 'nil' && !t.neg) ? ['nils', 'brave', '（フィンの手を おさえて）……それは、だめ。……なんでか、わかんないけど。だめ。'] : ['fin', 'think', '（とどいた。……でも、いま いるのは 灯りだ）'],
+      nils:think|……町にも、名前、あるよね。
+      @if far_town
+      fin:think|（まえに 呼んだ時は、灯りが ともった。……今夜も、とどけ）
+      @end`,
+    test: (w, c) => C.townLit(c),
+    near: (w, c) => { if (!C.isCast(c) || !c.who) return null; if (c.who.name === 'lamper') return ['lotta', 'think', 'オーレさんに、とどいた！ ……でも、灯りは まだ。灯りの 言葉か、目の さめる 言葉なら？'];
+      if (c.who.place !== 'town' && !(c.to && c.to.place === 'town')) return null; return c.letter === 'nil' || c.words.some(t => t.w === 'nil' && !t.neg) ? ['nils', 'brave', '（フィンの手を おさえて）……それは、だめ。……なんでか、わかんないけど。だめ。'] : ['fin', 'think', '（とどいた。……でも、いま いるのは 灯りだ）']; },
     outro: `
       @cue town_lights
       -|ぽつん。

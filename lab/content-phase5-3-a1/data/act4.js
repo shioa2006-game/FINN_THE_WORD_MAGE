@@ -71,7 +71,7 @@
     outro: `
       -|小さな窓に、ぽっと 灯りが ともった。
       lotta:happy|ついた！ つぎ！ ……あれ。さっきの家、もう うすくなってる。` }, {
-    goal: w => `九つの家を、いっぺんに 明るくする（あと ${dark(w).length}）`, skip: w => !dark(w).length,
+    goal: w => `九つの家を、いっぺんに 明るくする（あと ${dark(w).length}）`, // skip は つけない。一度に ぜんぶ ともした時も、終わりの台詞と village_lit が いる
     hints: ['一軒ずつだと、先の家から うすれていく。', '「どこへ」にも、性質を 置ける。ろうそくに あって、家に ない字は？', '「どれを」ろうそく、「どうする」ミラ（ルミ）、「どこへ」に ノン・イグ＝火でない もの、ぜんぶ。'],
     test: w => !dark(w).length,
     near: (w, c) => C.isCast(c) && c.R.some(r => r.e.d.house) ? c.R.some(r => r.ev === 'singe') ? ['lotta', 'wow', 'こげる こげる！ 火じゃなくて、光！'] : ['nils', 'think', `……あと ${dark(w).length}けん。「これに」じゃなくて、「こういう ものに」なら。`] : null,

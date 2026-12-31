@@ -3,6 +3,7 @@
   'use strict';
   const C = root.Ch2 || (typeof require !== 'undefined' && require('./ch2.js'));
   const moved = e => Math.abs(e.x - e.d.x) > 60 || Math.abs(e.y - e.d.y) > 60, cast = c => c.kind === 'cast';
+  const boxes = w => w.ents.filter(e => e.d.box && /^box\d$/.test(e.id) && !e.gone);
   const hitBy = (c, id) => cast(c) && c.R.some(r => r.e.id === id), named = (c, id) => cast(c) && c.who && c.who.name === id;
   Object.assign(C, { moved, hitBy, named, isCast: cast });
 
@@ -60,7 +61,7 @@
       morten:happy|おーい、風邪をひくよ。一時間目は、【名前】の 授業だ。` }] });
 
   C.scene({ id: 'w3', ph: 'snow', at: 'class', title: '名ざしの授業', cap: 24, parts: [{
-    go: '地図から「ウル語教室」へ 行く', goal: '「シルなもの」を えらんで、箱を まとめて さわがせる',
+    go: '地図から「ウル語教室」へ 行く', goal: '「シルなもの」を えらんで、五つの箱を いちどに さわがせる',
     hints: ['「どれを」には、性質を置ける。秋に 教室の火を まとめて消した時と、おなじだ。', '箱は 木で、中は わら。「シルなもの」で、五つとも えらべる。', '「言葉で えらぶ」で シル。「どうする」は、すきな言葉を。'],
     reset: ['box1', 'box2', 'box3', 'box4', 'box5'],
     intro: `
@@ -68,8 +69,12 @@
       -|そっくりな 木箱が、五つ。わらを つめて、どれも「骨・われもの」と 書いてある。
       morten:smile|中身は、手のひら竜の骨だ。五体とも、おなじ大きさ。箱の外からは、見わけが つかない。
       morten:normal|まず、おさらいだ。「シルなもの」で、五つ まとめて 話しかけてごらん。`,
-    test: (w, c) => cast(c) && new Set(c.R.filter(r => r.e.d.box).map(r => r.e.id)).size >= 2,
-    near: (w, c) => cast(c) && c.R.some(r => r.e.d.box) ? ['morten', 'smile', '一つだけだね。こんどは「言葉で えらぶ」で、五つ まとめて。'] : null,
+    test: (w, c) => cast(c) && boxes(w).length > 0 && boxes(w).every(e => hitBy(c, e.id)),
+    near: (w, c) => {
+      const all = boxes(w), n = all.filter(e => hitBy(c, e.id)).length; if (!n) return null;
+      if (all.some(e => e.s.hid)) return ['lotta', 'wow', '見えなくなった 箱が ある！ さきに、出して あげなくちゃ。'];
+      return n === 1 ? ['morten', 'smile', '一つだけだね。こんどは「言葉で えらぶ」で、五つ まとめて。'] : ['morten', 'think', `いま さわいだのは、${['', '', '二つ', '三つ', '四つ'][n]}。五つ とも「シルなもの」だよ。いちどに、五つだ。`];
+    },
     outro: `
       @cue boxes
       -|がたごと、がたごと。五つの箱が、いっせいに さわいだ。

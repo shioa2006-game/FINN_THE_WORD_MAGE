@@ -32,7 +32,7 @@
       @end
       @open tagbook`,
     calls: ['-|……返事が、ない。', '-|もう一度、呼んだ。……返事が、ない。'],
-    test: w => w.n('call_pupilB') >= 2,
+    test: w => w.F('call2'),
     outro: `
       @cue tag_white
       -|名札の字が、フィンの手の中で うすくなって……白く なった。

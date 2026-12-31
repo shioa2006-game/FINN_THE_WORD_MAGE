@@ -10,7 +10,7 @@ const BASE1 = { exp: 500, coin: 40, eq: { staff: 'inazuma', robe: 'seifuku', cha
 
 function make(s1) {
   const S = C.carry(s1 || BASE1), W = { S, ents: [], log: [], rooms: {}, lines: 0, words: new Set() };
-  const w = { F: k => S.f[k], has: t => S.tags.includes(t), knows: k => S.words.includes(k), g: id => W.ents.find(e => e.id === id && !e.gone), s: id => (w.g(id) || { s: {} }).s, n: k => S.f['n_' + k] || 0, later: k => S.f[k] && S.f[k] !== W.day, get ents() { return W.ents; }, get ph() { return S.phase; }, get step() { return S.step; }, get place() { return S.place; } };
+  const w = { F: k => S.f[k], has: t => S.tags.includes(t), knows: k => S.words.includes(k), g: id => W.ents.find(e => e.id === id && !e.gone), s: id => (w.g(id) || { s: {} }).s, n: k => S.f['n_' + k] || 0, later: k => S.f[k] && S.f[k] !== W.day, get ents() { return W.ents; }, get ph() { return S.phase; }, get step() { return S.step; }, get place() { return S.place; }, get now() { return W.clock; } }; W.clock = 0;
   W.w = w; W.day = 1; const cur = W.cur = () => C.part(S.step), set = (k, v) => { S.f[k] = v === undefined ? S.f[k] || W.day : v; };
   W.set = set;
   // 場所の物。段階が かわるたびに if を 見なおす（もとからある物の 状態は のこす）
@@ -32,7 +32,7 @@ function make(s1) {
   // 本編の run と おなじ順：場所 → intro（一度） → test → near → outro → 次へ
   W.run = c => {
     for (let guard = 0; guard < 6; guard++) {
-      const p = cur(), s = C.scenes.find(z => z.id === p.scene), at = p.at || s.at; if (p.skip && p.skip(w)) { next(); continue; } if (at && S.place !== at && !anywhere(p)) return;
+      const p = cur(), s = C.scenes.find(z => z.id === p.scene), at = p.at || s.at; if (p.skip && !S.f['in_' + p.id] && p.skip(w)) { (W.skipped = W.skipped || []).push(p.id); next(); continue; } if (at && S.place !== at && !anywhere(p)) return;
       if (p.reset && !S.f['in_' + p.id]) W.rooms[S.place] = W.rooms[S.place].filter(e => !p.reset.includes(e.id)); let fresh = 0; if (!S.f['in_' + p.id]) { S.f['in_' + p.id] = 1; if (p.reset) W.dress(); if (p.intro) W.play(p.intro, p.id); W.dress(); fresh = 1; if (p.test(w, { kind: 'talk', who: '', place: S.place, R: [], words: [], who: {} })) W.early = (W.early || []).concat(p.id); }
       if (c && p.test(w, c)) { if (p.outro) W.play(p.outro, p.id); next(); c = { kind: 'enter', place: S.place, R: [], words: [], who: {} }; continue; }
       if (c && c.kind === 'cast' && p.near && !fresh) { const n = p.near(w, c); if (n) { assert(n.length >= 3, p.id + ' near'); W.lines++; } } return;
@@ -40,18 +40,18 @@ function make(s1) {
   };
   const anywhere = p => !!p.any && (!p.intro || !!S.f['in_' + p.id]); // connect.js の at と おなじ
   W.anywhere = anywhere;
-  W.go = id => { assert(C.openNow(w, id), `${S.step}：${id} へ 行けない（段階 ${S.phase}）`); S.place = id; W.dress(); if (C.places[id].tower) set('tower_' + id); W.run({ kind: 'enter', place: id, R: [], words: [], who: {} }); };
+  // 場所を 出れば、物は 保存から 作りなおされる。写しは のこらない（C.withoutCopies）
+  W.go = id => { assert(C.openNow(w, id), `${S.step}：${id} へ 行けない（段階 ${S.phase}）`); C.settle(HV, w); W.ents.forEach(e => C.uncopy(HV, e)); S.place = id; W.dress(); if (C.places[id].tower) set('tower_' + id); W.run({ kind: 'enter', place: id, R: [], words: [], who: {} }); };
   const talked = W.talked = id => { const q = C.talkPlan(w, id); if (!q) return null; if (q.txt) W.play(q.txt, 'talk'); if (q.tag) CMD.tag([q.tag]); if (q.set) set(q.set); if (q.exp) S.exp += q.exp; S.f['n_t_' + id] = w.n('t_' + id) + 1; W.dress(); return q; };
   // 話しかけなくても おわる 寄り道
   const sides = W.sides = c => { for (const k in C.sides) { const s = C.sides[k]; if (w.F('q_' + k) && !w.F('q_' + k + '2') && s.done && s.done(w, c)) { set('q_' + k + '2'); W.play(s.end, 'side'); S.exp += s.exp; W.dress(); } } };
   W.act = a => {
     if (a.clue) { assert(w.F('took') && C.lost[a.clue], 'かごに ない'); C.lost[a.clue].clue.forEach(t => W.play(t, 'clue')); set('clue_' + a.clue); return; }
-    W.auto(); if (a.go) return W.go(a.go); if (a.memo) { assert(w.g('memo' + a.memo), '紙きれが ない'); set('memo' + a.memo); W.dress(); W.auto(); return; } if (a.wait) { W.day++; return; }
+    W.auto(); if (a.go) return W.go(a.go); if (a.memo) { assert(w.g('memo' + a.memo), '紙きれが ない'); set('memo' + a.memo); W.dress(); W.auto(); return; } if (a.wait) { W.day++; return; } if (a.sec) { W.clock += a.sec; return C.fade(HV, w); }
     if (a.ask) { const q = C.asks[a.ask]; if (a.tag) { assert(w.has(a.tag), '持っていない名札 ' + a.tag); const r = q.tagsOf(w, a.tag); W.play(r.txt, 'ask'); if (r.set) set(r.set); } else { const o = q.opts.find(z => z.k === a.opt); assert(o && C.when(w, o.if), '選べない ' + a.ask + ':' + a.opt); if (o.txt) W.play(o.txt, 'ask'); if (o.set) set(o.set); if (q.need) set('asked_' + a.ask); } return W.run({ kind: 'talk', who: q.by, R: [], words: [], to: null }); }
     if (a.talk) { const e = w.g(a.talk); assert(e, `${S.step}：${a.talk} が ${S.place} に いない`); talked(a.talk); return W.run({ kind: 'talk', who: a.talk, R: [], words: [], to: null, place: S.place }); }
     if (a.seen) { assert(w.g(a.seen), `${S.step}：${a.seen} が ${S.place} に ない`); if (a.read) CMD.read([a.read]); return W.run({ kind: 'seen', who: a.seen, R: [], words: [], to: null }); }
     if (a.show) return W.run({ kind: 'show', bag: a.show[0], who: a.show[1], R: [], words: [] });
-    if (a.call) { S.f['n_call_' + a.call] = w.n('call_' + a.call) + 1; return W.run({ kind: 'cast', who: { name: a.call }, R: [], words: [{ w: 'ruf' }], place: S.place }); }
     if (a.fight) { const id = a.id || cur().fight; assert(C.fights[id], '戦いがない'); set('f_' + id); set((a.fight === 'ko' ? 'w_' : a.fight === 'lose' ? 'l_' : 'c_') + id); S.exp += C.expOf(id, HV.beasts); C.fights[id].foes.forEach(k => { S.coin += HV.beasts[k].coin; }); if (a.fight !== 'lose' && C.fights[id].prize) W.play(C.fights[id].prize, id); W.dress(); return W.run({ kind: 'fight', id, R: [], words: [] }); }
     if (a.pick) { // ミラを よみとく
       assert(w.F('inkMira'), 'まだ よみとけない'); S.words.push('mira'); return W.run({ kind: 'learn', letter: 'mira', R: [], words: [] }); }

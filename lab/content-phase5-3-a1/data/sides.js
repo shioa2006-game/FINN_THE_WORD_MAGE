@@ -246,14 +246,20 @@
 
   // ================= 遠よび =================
   C.far = {
-    town: { ok: ['ig', 'lumi', 'copy:ig', 'copy:lumi'], next: 'lamper:wow|ゆうべ、だれか わしの町を 呼んだかね。' }, village: { ok: ['vel', '-vel'], next: 'tilda:happy|きのう、一分 はやかった！' },
+    town: { ok: ['ig', 'lumi', 'copy:ig', 'copy:lumi'], next: 'lamper:wow|ゆうべ、だれか わしの町を 呼んだかね。',
+      stop: (w, words) => w.step === 'j2' && words.some(t => t.w === 'nil' && !t.neg) }, village: { ok: ['vel', '-vel'], next: 'tilda:happy|きのう、一分 はやかった！' },
     court: { ok: ['ig', 'som'], next: '-|かくれんぼ組が、噴水の ふちに ならんで、足湯を していた。' }, library: { ok: ['som', 'ami'], next: 'hegel:calm|大辞典が、よく 眠っております。……お礼に、ひざかけを どうぞ。' },
     hill: { ok: ['vel', 'ak'], next: 'inga:happy|朝いちばんの 風だったよ！ ほら、パンを 持ってきな！\n@item pan 1' }, forest: { ok: ['som', 'lumi'], next: '-|フクロウの大木の 下に、羽根が 一枚 落ちていた。とても やわらかい。' },
     ruin2: { ok: [], never: 1 } // 名のない間。どの言葉でも 呼べない
   };
   C.farHit = (w, place, tok, copied) => { const f = C.far[place]; if (!f) return 'far'; if (f.never) return 'noname'; const k = (copied ? 'copy:' : tok.neg ? '-' : '') + tok.w; return f.ok.includes(k) ? 'far:ok' : 'far'; };
-  // 地図の絵。羅針盤は どかすと 湖が あらわれる
-  C.mapArt = { compass: { ok: ['vel', '-nil', '-gran', 'ruf'], set: 'lake', else: '羅針盤は、すまして 北を さしている。' } };
+  /* 冬至の夜、この 一文で 町の街灯が ともったか。町の絵に 灯り（じかに、または 写して）、または オーレの名札に 灯りの言葉か 目をさます言葉。
+   * 前に 呼んだことの 有る無し（far_town）は 見ない。その夜の 一文だけで きまる */
+  C.rouse = ['ig', 'lumi', 'tor', '-som'];
+  C.townLit = c => C.isCast(c) && !!c.who && (!!c.ok && c.who.place === 'town' || c.who.name === 'lamper' && c.R.some(r => r.ev !== 'noname') && !c.words.some(t => t.w === 'nil' && !t.neg) && c.words.reduce((on, t) => C.rouse.includes((t.neg ? '-' : '') + t.w) || on && !(t.w === 'som' && !t.neg), false));
+  // 地図の絵。羅針盤は どかすと 湖が あらわれる。from より前は、どの言葉でも うごかない
+  C.mapHit = (w, id, k) => { const m = C.mapArt[id]; return C.order(w.step) >= C.order(m.from) && m.ok.includes(k); };
+  C.mapArt = { compass: { from: 'y1', ok: ['vel', '-nil', '-gran', 'ruf'], set: 'lake', else: '羅針盤は、すまして 北を さしている。' } };
 
   // ================= まじない 四つ =================
   C.charms = {

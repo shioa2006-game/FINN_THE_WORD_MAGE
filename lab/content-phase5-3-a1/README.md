@@ -41,6 +41,8 @@
 | `node tools/check.cjs` | 文字・表記・使わない語・参照・行の数 |
 | `node tools/walk_test.cjs` | 必須の語だけで、二十六場面を最後まで。解きかた七通り |
 | `node tools/sides_test.cjs` | 寄り道、名札三十一枚、落としもの、任意の戦い |
+| `node tools/gate_test.cjs` | 進行の判定。冬至の夜、名ざしの授業、先にしたことで後の謎が終わらないか、一語で終わる組み合わせの表 |
+| `node tools/copy_test.cjs` | ミラの写し。全部の字の解除・時間切れ・写しなおし・重なり、戦いの中 |
 | `node tools/battle.cjs` | 戦いの試算 |
 | `node tools/build_test.cjs` | 本編の章の登録検査、入りなおした時の姿 |
 | `node tools/crowd.cjs` | 人物と物の重なり |

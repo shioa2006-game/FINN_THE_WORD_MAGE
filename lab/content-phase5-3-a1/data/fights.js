@@ -109,7 +109,7 @@
     // ミラ
     if (last.w === 'mira') {
       pay(); const st = { type: 'word', tok: last, hits: [] };
-      if (last.neg) T.forEach(e => { if (e.d.clear) e.d.clear(e, b); st.hits.push({ id: e.id, ev: 'clear' }); });
+      if (last.neg) T.forEach(e => { const had = e.m && e.m.copy, l = R.uncopy(b, e, 1); if (e.d.clear) e.d.clear(e, b); st.hits.push({ id: e.id, ev: l.length || had ? 'clear' : 'already', letters: l }); });
       else if (T[0]) { const Z = to ? R.find(HV, b, to) : []; Z.filter(z => z !== T[0]).forEach(z => { st.hits.push(R.copy(HV, b, T[0], spell.letter, z)); }); }
       return { targets: T.map(e => e.id), steps: [st] };
     }
@@ -119,13 +119,13 @@
   };
   // ふつうの文の あとしまつ：手袋どうしが 近づいた、鐘が ひくくなった
   R.after = (HV, b, out) => out.steps.forEach(st => st.hits.forEach(h => {
-    const e = HV.battle.get(b, h.id); if (!e) return;
+    const e = HV.battle.get(b, h.id); if (!e) return; if (e.copies) R.syncCopies(e, st.tok && !st.tok.neg && HV.laws.has(e, st.tok.w) && !(HV.laws.EV[h.ev] || { bad: 1 }).bad ? HV.laws.TAG[st.tok.w] : null);
     if (h.ev === 'crash' && e.d.pair === 'katappo') { const z = HV.battle.get(b, h.to); if (z && z.d.pair === 'katappo') [e, z].forEach(q => { q.m = q.m || {}; q.m.met = 1; if (!q.gone) q.gone = 'calm'; }); }
     if (/^bell/.test(e.kind || '') && ['wet', 'splash', 'grow'].includes(h.ev)) b.ents.forEach(q => { if (q.kind === 'tsurara' && !q.gone) { q.m.low = 1; q.gone = 'calm'; } });
   }));
   // 巡の はじめ：カラスが 名札を 返す、鏡の 姿（戻り＝見せる台詞の 鍵）
   R.turn = (HV, b) => {
-    b.away = b.away || {}; Object.keys(b.away).forEach(k => { if (--b.away[k] <= 0) delete b.away[k]; }); b.ents.forEach(e => { if (e.t.still) e.t.still--; });
+    b.faded = b.ents.map(e => ({ id: e.id, letters: R.uncopy(b, e) })).filter(q => q.letters.length); b.away = b.away || {}; Object.keys(b.away).forEach(k => { if (--b.away[k] <= 0) delete b.away[k]; }); b.ents.forEach(e => { if (e.t.still) e.t.still--; });
     const u = b.ents.find(e => e.kind === 'kagami' && !e.gone); if (!u || !u.m.phase2 || !u.m.faces || !u.m.faces.length || b.turn < (u.m.next || 0)) return null;
     const k = u.m.faces.shift(), p = HV.battle.get(b, k); u.m.next = b.turn + F.kagami.faces.gap; if (p && !p.down && k !== 'nils') p.t.still = k === 'fin' ? 1 : F.kagami.faces.still; if (k === 'nils' && p) p.t.still = 1; return { face: k, txt: F.kagami.faces[k].txt };
   };

@@ -106,9 +106,22 @@
   /* 戦いの中の ミラ。写せるのは、いま 見えている性質 一つ。二巡で うすれる（濃ければ 三巡） */
   R.letters = e => { const s = e.s, o = []; if (s.fire) o.push('ig'); if (s.ice) o.push('ice'); else if (s.wet) o.push('ak'); if (s.sleep) o.push('som'); if (s.light) o.push('lumi'); if (s.hid) o.push('nil'); if (s.up) o.push('ruf'); if (s.heavy) o.push('heavy'); if (s.stone) o.push('tera'); if (s.shock) o.push('tor'); if (s.plant || s.vine) o.push('sil'); if (s.pal) o.push('ami'); if (s.move) o.push('vel'); if (e.size >= 2) o.push('gran'); if (e.size === 0) o.push('small'); return o; };
   R.miraLasts = 2;
-  R.copy = (HV, b, from, letter, to) => { const s = to.s, pw = b.power + (b.gear['+' + letter] || 0) + (b.gear['+mira'] || 0), h = { id: to.id, ev: 'copy', letter }; if (!R.letters(from).includes(letter)) return { ev: 'nocopy' };
+  /* 写した所だけを おぼえる。to.copies[字] = { until 消える巡, was: { 状態: { from, to } }, t 縛りや 重さの 数, size ふえた（へった）大きさ }。
+   * ノン・ミラと 時間切れ（R.turn）は R.uncopy。はじめから あった 状態と、あとから かわった所には さわらない */
+  const SETS = { ig: ['fire'], som: ['sleep'], ice: ['wet', 'ice'], ak: ['wet'], lumi: ['light'], tera: ['stone'], nil: ['hid'], tor: ['shock'], ruf: ['up'], heavy: ['heavy'] }, HOLD = { sil: 'bind', heavy: 'slow' };
+  const own = e => { if (e.copies) e.copies = JSON.parse(JSON.stringify(e.copies)); }; // 先読みの 写し（B.clone）と 分ける
+  const keepOf = (b, letter, to, s0, t0, n0) => {
+    own(to); const old = (to.copies || {})[letter] || { was: {}, size: 0 }, p = { until: b.turn + R.miraLasts + ((b.ink || {})[letter === 'ice' ? 'ak' : letter] === 2 ? 1 : 0), was: old.was, size: old.size + to.size - n0, t: old.t };
+    (SETS[letter] || []).forEach(f => { if (!s0[f] && to.s[f]) p.was[f] = { from: 0, to: to.s[f] }; }); if (HOLD[letter] && !t0[HOLD[letter]] && to.t[HOLD[letter]]) p.t = HOLD[letter]; if (Object.keys(p.was).length || p.size || p.t) { (to.copies = to.copies || {})[letter] = p; to.s.mira = 1; }
+  };
+  // かわった所を 写しから はずす。real は、ほんとうに かけた語が つけた 状態
+  const bareIf = e => { if (e.copies && !Object.keys(e.copies).length) { e.copies = null; delete e.s.mira; } };
+  R.syncCopies = (e, real) => { own(e); Object.keys(e.copies || {}).forEach(k => { const p = e.copies[k]; Object.keys(p.was).forEach(f => { if (e.s[f] !== p.was[f].to || real === f) delete p.was[f]; }); if (p.t && !e.t[p.t]) p.t = null; if (!Object.keys(p.was).length && !p.size && !p.t) delete e.copies[k]; }); bareIf(e); };
+  R.uncopy = (b, e, all) => { const out = []; R.syncCopies(e); Object.keys(e.copies || {}).forEach(k => { const p = e.copies[k]; if (!all && b.turn < p.until) return; Object.keys(p.was).forEach(f => { e.s[f] = p.was[f].from; e.t[f] = 0; }); if (p.was.wet && e.s.ice) { e.s.ice = 0; e.t.ice = 0; } if (p.t) e.t[p.t] = 0; e.size = Math.max(0, Math.min(4, e.size - p.size)); delete e.copies[k]; out.push(k); }); bareIf(e); return out; };
+  R.copy = (HV, b, from, letter, to) => { const s = to.s, s0 = Object.assign({}, s), t0 = Object.assign({}, to.t), n0 = to.size, pw = b.power + (b.gear['+' + letter] || 0) + (b.gear['+mira'] || 0), h = { id: to.id, ev: 'copy', letter }; if (!R.letters(from).includes(letter)) return { ev: 'nocopy' };
     // からだの状態を そのまま写す。「つかれるまで 眠らない」などの じゃまは うけない
     if (letter === 'ig') { s.fire = 1; to.t.fire = R.miraLasts; h.dmg = HV.battle.strike(b, to, pw + 2, { w: 'ig' }); } else if (letter === 'som') { s.sleep = 1; to.t.sleep = R.miraLasts; } else if (letter === 'ice') { s.ice = s.wet = 1; to.t.ice = 1; } else if (letter === 'ak') s.wet = 1; else if (letter === 'lumi') { s.light = 1; if (to.side === 'e') to.t.blind = 1; } else if (letter === 'tera') { s.stone = 1; to.t.stone = R.miraLasts; } else if (letter === 'nil') { s.hid = 1; to.t.hid = R.miraLasts; } else if (letter === 'tor') { s.shock = 1; h.dmg = HV.battle.strike(b, to, pw + 3, { w: 'tor' }); if (to.side === 'e' && !to.d.boss) to.t.stun = 1; } else if (letter === 'ruf') { s.up = 1; to.t.up = R.miraLasts; } else if (letter === 'heavy') { s.heavy = 1; if (to.side === 'e') to.t.slow = 2; } else if (letter === 'sil') { if (to.side === 'e' && !to.d.boss) to.t.bind = 1; } else if (letter === 'gran') to.size = Math.max(to.size, 2); else if (letter === 'small') to.size = 0;
+    keepOf(b, letter, to, s0, t0, n0);
     if (to.d.onCopy) to.d.onCopy(to, b, letter, h); if (!to.gone && to.side === 'e' && to.d.calm && to.d.calm(to, b)) { to.gone = 'calm'; h.calm = 1; h.note = to.d.calmText; } return h; };
   // ロッタの のばし歌：効いている状態を 一巡のばす。ニルスの 名のり：つぎの一撃を ひきうけて、かならず かわす
   R.sing = b => foes(b).map(e => { const h = []; if (e.s.sleep) { e.t.sleep = (e.t.sleep || 1) + 1; h.push('sleep'); } if (e.t.blind) { e.t.blind++; h.push('blind'); } if (e.t.bind) { e.t.bind++; h.push('bind'); } if (e.s.wet && !e.s.ice) h.push('wet'); return { id: e.id, long: h }; }).filter(h => h.long.length);
