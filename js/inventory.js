@@ -180,8 +180,7 @@
   }
   function draw(c,k){
     if(H.S?.ch===2 && window.WinterIcons?.list.some(q=>q.id===k)){
-      const n=H.S.mods?.[k];
-      window.WinterIcons.draw(c,k,0,n?'forge'+n:'idle');
+      window.WinterIcons.draw(c,k,0,'idle');
       return;
     }
     const slot=H.gear.EQ[k]?.slot;

@@ -20,7 +20,7 @@
    *   coach       … お手本。しるべの「お手本を見る」を押した時だけ見せる。自分からは出さない
    *   fight       … intro のあとに始まる戦いの組（C.fights）。終われば c.kind は 'fight' */
   C.scene = o => {
-    o.parts.forEach((p, i) => { p.id = o.id + (i ? 'abcdefgh'[i] : ''); p.scene = o.id; });
+    o.parts.forEach((p, i) => { p.id ||= o.id + (i ? 'abcdefgh'[i] : ''); p.scene = o.id; p.ph ||= o.ph; });
     C.scenes.push(o);
   };
   C.part = id => { for (const s of C.scenes) for (const p of s.parts) if (p.id === id) return p; return null; };
@@ -40,9 +40,10 @@
    *   has:名札  knows:語  left:影の忘れもの（第一章で あらわさなかった）  bag:持っている 落としもの
    *   ほかは 保存の印 F(名前)。名前つきの条件は C.cond に足す */
   C.FREE = ['errand', 'eve', 'thaw', 'after'];
-  /* 夜の区間。第一の夜は はじめから、第二の夜は 三層へ のぼってから、冬至は 夜が明けるまで。
-   * 外の 時刻・背景・置く物・行ける所は、進行の名を ならべず、これ一つで きめる */
-  C.night = w => w.ph === 'night1' || w.ph === 'night2' && (w.step !== 'q1' || !!w.F('in_q1')) || w.ph === 'solstice' && !w.F('dawn');
+  // 時刻と行ける場所を切り離す。日を送るのは台本だけ。
+  C.night = w => ['tagging','night2','thaw'].includes(w.ph) ||
+    w.ph==='night1'&&!['o1','o1b'].includes(w.step) ||
+    w.ph==='solstice'&&!['j1','j1b'].includes(w.step)&&!w.F('dawn');
   const atom = (w, k) => {
     if (k[0] === '!') return !atom(w, k.slice(1));
     let m = k.match(/^step(>=|=|>)(\w+)$/);
@@ -60,12 +61,11 @@
   C.when = (w, x) => !x ? true : typeof x === 'function' ? !!x(w) : x.split('|').some(q => q.split('&').every(k => atom(w, k.trim())));
   Object.assign(C.cond, {
     has: (w, id) => w.has(id), knows: (w, id) => w.knows(id), phase: (w, p) => w.ph === p, at: (w, p) => w.place === p, later: (w, k) => !!w.later(k), shown: (w, id) => !!w.g(id) && !w.s(id).hid,
-    stands: (w, id) => !w.F('f_' + id) || !!w.F('w_' + id) && !w.F('c_' + id) && !!w.later('f_' + id),
+    stands: (w, id) => !w.F('f_' + id) || !!w.F('w_' + id) && !w.F('c_' + id) && (!!w.later('f_' + id) || w.step==='xx'),
     left: (w, id) => !(w.F('ch1') || {}).shade?.[id] && !w.F('shade_' + id), bag: (w, id) => w.F('took') && !w.F('back_' + id)
   });
 
-  // 談話室の 暖炉で ひと晩 休めるか。冬の さいごの日（x1）は、毛布で 春へ 進む
-  C.canRest = w => C.FREE.includes(w.ph) && w.step !== 'x1';
+  C.canRest = w => C.FREE.includes(w.ph);
 
   // 台本を一行ずつに。続きの行は改行でつなぐ（第一章の ST.play と同じ）
   C.lines = txt => {

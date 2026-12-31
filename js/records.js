@@ -49,7 +49,15 @@
       const f = JSON.parse(text);
       if (!keys(f,k=>['game','version','date','rows'].includes(k)) || f.game !== game ||
           f.version !== 1 || typeof f.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(f.date) ||
-          !Number.isFinite(Date.parse(f.date)) || !map(f.rows) || !verify(f.rows.now)) return null;
+          !Number.isFinite(Date.parse(f.date)) || !map(f.rows)) return null;
+      // 冬の旧版のひかえに同封された秋は独立した原本。秋だけを通常の検査に通す。
+      if (S.oldWinter?.(f.rows.now)) {
+        if (!verify(f.rows.ch1)) return null;
+        const a=S.decode(f.rows.ch1).state;
+        if (a.ch!==1 || a.step!=='zz') return null;
+        return {...f, rows:{now:f.rows.ch1}, autumnOnly:true};
+      }
+      if (!verify(f.rows.now)) return null;
       const state = S.decode(f.rows.now).state;
       for (const [slot,raw] of Object.entries(f.rows)) {
         if (slot === 'now') continue;
@@ -125,7 +133,7 @@
     if (r.kind === 'blocked') return confirm('はじめから','記録を のこさずに、はじめから あそびますか？','はじめから はじめる',()=>start(r));
     const plan = S.plan(r, true);
     if (!plan) return failed();
-    const text = plan.village ? '村での記録を まっさらにします。まえの冒険は、そのままです。' :
+    const text = r.kind==='empty' && r.face ? '前の版の冬を終えて、村から はじめます。' : plan.village ? '村での記録を まっさらにします。まえの冒険は、そのままです。' :
       r.face ? 'いまの冒険は、まえの冒険として のこります。' : 'もとの記録は、そのまま のこります。';
     confirm('はじめから',text,'はじめから はじめる',()=>{
       if (!S.same(r,S.read())) return H.title();
@@ -151,7 +159,7 @@
     if (!button.isConnected) return;
     if (f && r.invalid) return choose(r,f);
     if (!f || !plan) return message('この ファイルからは もどせません。いまの冒険は、そのままです。');
-    const text = 'ひかえ　'+label(S.decode(f.rows.now).state)+'　'+f.date+'<br>いまの冒険　'+(r.kind==='empty'?'なし':label(r.state));
+    const text = (f.autumnOnly?'古い冬のひかえです。第一章だけ もどします。<br>':'')+'ひかえ　'+label(S.decode(f.rows.now).state)+'　'+f.date+'<br>いまの冒険　'+(r.kind==='empty'?'なし':label(r.state));
     confirm('ひかえから もどす',text,'もどす',()=>replace(plan,f.rows,H.title));
   }
   R.settings = (o, title) => {

@@ -8,10 +8,10 @@
   C.START = { ph: 'snow', step: 'w1', place: 'lounge' };
   // 二章の はじまりの保存。s1 は 第一章を おえた時の保存
   C.carry = s1 => {
-    const f1 = s1.f || {}, s = { v: 1, ch: 2, phase: C.START.ph, step: C.START.step, place: C.START.place, f: {}, ents: {}, white: {}, shade: {}, notes: {}, roam: {}, side: {}, time: 0 };
+    const f1 = s1.f || {}, s = { v: 1, ch: 2, phase: C.START.ph, step: C.START.step, place: C.START.place, f: {winter: 6}, ents: {}, white: {}, shade: {}, notes: {}, roam: {}, side: {}, time: 0 };
     KEEP.forEach(k => { s[k] = copy(s1[k]); }); GIFTS.forEach(k => { if (f1[k] !== undefined) s.f[k] = copy(f1[k]); });
     s.sel = s1.sel || f1.sel || 0; s.words = [...new Set([...(s.words || []), ...C.MUST])]; // 必須の十語は、かならず 持っている
-    s.tags = []; s.slots = []; s.mods = {}; s.charms = {}; s.tagLines = {}; s.ink = {}; s.items = Object.assign({ pan: 0, drop: 0, kona: 0, toji: 0, ringo: 0, cookie: 0, hoshi: 0 }, s.items);
+    s.tags = []; s.tagLines = {}; s.ink = {}; s.items = Object.assign({ pan: 0, drop: 0, kona: 0, toji: 0, ringo: 0 }, s.items);
     // 前の章の 事実。二章の台本と会話は、ここだけを 見る
     const b = s1.beasts && s1.beasts.kage || {}, won = !!(b.w || f1.g_kage && !b.c);
     s.f.ch1 = { white: Object.keys(s1.white || {}), shade: copy(s1.shade || {}), side: copy(s1.side || {}), duelN: f1.duelN || 0, kage: b.c ? 'calm' : won ? 'won' : '', kindw: C.KIND[f1.kindw] ? f1.kindw : '' };
@@ -21,7 +21,7 @@
   C.KIND = { sana: 'サナ', ami: 'アミ', som: 'ソム', sil: 'シル', lumi: 'ルミ', ig: 'イグ', ruf: 'ルフ' };
   C.kindWord = w => C.KIND[(w.F('ch1') || {}).kindw] || '';
   const L = C.SHADES = ['brooch', 'chair', 'duck', 'easel', 'gravestone', 'nameplate'];
-  C.cond.ch1 = (w, k) => { const c = w.F('ch1') || {}; return { leftshade: () => L.some(i => !(c.shade || {})[i]), duel: () => c.duelN > 0, kagecalm: () => c.kage === 'calm', kagewon: () => c.kage === 'won', kagemet: () => !!c.kage, kindw: () => !!C.KIND[c.kindw], lion: () => !!(c.side && c.side.lion === 2), windmill: () => (c.white || []).includes('windmill') || !!(c.side && c.side.windmill === 2) }[k](); };
+  C.cond.ch1 = (w, k) => { const c = w.F('ch1') || {}; return { music: () => (c.white || []).includes('musicbox'), leftshade: () => L.some(i => !(c.shade || {})[i]), duel: () => c.duelN > 0, kagecalm: () => c.kage === 'calm', kagewon: () => c.kage === 'won', kagemet: () => !!c.kage, kindw: () => !!C.KIND[c.kindw], lion: () => !!(c.side && c.side.lion === 2), windmill: () => (c.white || []).includes('windmill') || !!(c.side && c.side.windmill === 2) }[k](); };
   /* 第一章の やりのこし。物語は 止まらず、装備は なくならない。前に もらっていれば、二度は わたさない */
   C.leftover = {
     shade: { all: L, at: 'tw1', if: 'step>=m1', give: 'seven', txt: `

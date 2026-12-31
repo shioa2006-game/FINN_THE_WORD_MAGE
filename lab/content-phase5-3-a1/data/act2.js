@@ -1,146 +1,123 @@
-/* 二　第一の夜（o1〜o4） */
+/* 名の塔　なくしたもの、言えなかった言葉 */
 (function (root) {
   'use strict';
-  const C = root.Ch2 || (typeof require !== 'undefined' && require('./ch2.js'));
-  const LOST = C.LOST = ['lostsock', 'lostglove', 'lostcrown', 'lostflute', 'lostlens', 'losthammer', 'lostreel', 'lostspoon'];
-
-  /* 扉に見せる名札。tags は持っている名札の一枚ずつへの返事、opts はそのほかの手 */
-  C.asks.door = { by: 'towerdoor', tagsOf: (w, id) => ({
-    fin: { set: 'door_fin', txt: 'towerdoor:calm|「フィン。……おはいり」' },
-    lotta: { set: 'door_lotta', txt: 'towerdoor:calm|「ロッタ。……げんきな字だねえ。おはいり」' }
-  })[id] || { txt: 'towerdoor:calm|「そのひとは、いま そこに いないねえ」' },
-  opts: [
-    { k: 'voice', t: 'もう一度、ニルスが 言う', if: 'step=o1b', again: 1, txt: `
-      nils:calm|……ニルス。
-      towerdoor:calm|「……え？」` },
-    { k: 'three', t: '三人で 言う', if: 'step=o1b', set: 'door_nils', txt: '' }] };
-  C.scene({ id: 'o1', ph: 'night1', at: 'court', title: '名前を聞く扉', cap: 22, parts: [{
-    goal: '扉に、名前を こたえる', hints: ['扉に さわると、名札を 見せられる。', '名札帳に、フィンと ロッタの 名札が ある。'],
-    intro: `
+  const C = root.Ch2 || require('./ch2.js');
+  C.LOST=['lostsock','lostglove','lostcrown','lostflute','lostlens','losthammer','lostreel','lostspoon'];
+  C.backs=w=>C.LOST.filter(i=>w.F('back_'+i)).length;
+  C.vials={
+    vialbread:{to:'pupilB',flag:'v_bread',voice:'寝たふりして、ぼくにも パンを一つ 残してくれたね。ありがとう。'},
+    vialseven:{to:'lotta',flag:'v_seven',voice:'朝いちばんの 大声で、ぼくまで 寝ぼうしないで すんでるよ。ありがとう。'},
+    vialsea:{to:'fin',flag:'v_sea',voice:'ぼくの「平民」に、いつも「アクセル」って 返してくれて。……ありがとう。'},
+    vialhush:{to:'nils',flag:'v_hush',voice:'入学式の日。……これは、ぼくが じかに 渡す。'}
+  };
+  C.scene({id:'o1',ph:'night1',at:'lounge',title:'名前を聞く扉',parts:[{
+    goal:'当番表の印を 確かめよう',test:()=>true,
+    intro:`-|次の朝。
+      pupilB:normal|おれたちの印だろ。……もう一つの窓って、どこだっけ。
+      lotta:think|あんなに高いとこ、ほかに ないよ。……リヴも、アクセルも、覚えてないの？
+      nils:think|校長先生に 聞いてみよう。当番表も 持って。`
+  },{at:'hall',go:'大広間で 校長に 当番表を見せよう',goal:'校長に 昨夜の話をしよう',test:()=>true,
+    intro:`-|昼になっても 塔を覚えていたのは、三人と モルテン先生と 校長だけだった。
+      odile:think|窓が、きみたちと 同じ形に……。
+      odile:normal|「影を数えるな」は、うちに伝わる 言いつけでね。守らなかったら 何が起きるか、わたしにも 怖かった。
+      odile:think|あの文箱の中に、続きが残っていないか、調べてみよう。
+      fin:think|先生は、だれが あそこにいるか、ごぞんじですか？
+      odile:normal|わたしは、あの塔に だれもいないと思っていた。……返事が あったのなら、確かめに行こう。`
+  },{at:'court',goto:true,goal:'三人で 名の塔の扉に 名前を告げよう',
+    hints:['扉にあるのは、ゆうべの印だ。','三人とも そろってる。札のない子も 一緒に。','「三人で名のる」を押そう。'],
+    intro:`-|日暮れ。校長が 手を当てても、石の扉は 動かなかった。
       @cue door_night
-      -|七つ目の塔。扉には 取っ手が ない。かわりに、耳のような まるい もようが 一つ。
-      towerdoor:calm|「……だれ？」
-      lotta:wow|しゃべった！
-      fin:think|名前を 聞いてるんだ。……名札を、見せれば いいのかな。`,
-    ask: 'door', test: w => w.F('door_fin') && w.F('door_lotta'),
-    outro: '' }, {
-    goal: 'ニルスの 名前を、扉に とどける', hints: ['ニルスには、名札が まだ ない。一人の声では、とどかなかった。', '一人で だめなら。……三本の ひもを、見てみよう。'],
-    intro: `
-      lotta:happy|つぎ、ニルス！
-      nils:worry|……ぼくの名札、ない。……ニルス。
-      towerdoor:calm|「……え？」
-      nils:calm|……ニルス、です。
-      towerdoor:think|「いま、風が なにか 言った？」
-      lotta:laugh|あはは、耳が とおいんだ！ ニルス、もっと 大きく！
-      nils:brave|……ニルス！
-      @wait 600
-      towerdoor:calm|「……だれも、いないねえ」
-      -|ニルスは、小さく わらった。「……いいよ。二人で——」`,
-    ask: 'door', test: w => w.F('door_nils'),
-    outro: `
-      -|ロッタが 右手を、フィンが 左手を とった。三本の ひもが、かさなる。
-      lotta:brave:三人|せーの。……ニルス！！
-      @shake 6
-      @wait 500
-      towerdoor:smile|「……ああ。いた」
-      -|扉が、音もなく ひらいた。
-      @se open` }] });
-
-  C.scene({ id: 'o2', ph: 'night1', at: 'tw1', title: 'なくしたもの', cap: 18, parts: [{
-    goal: w => `影だけの 落としものを、あらわす（あと ${LOST.filter(i => (w.s(i) || {}).hid).length}）`,
-    hints: ['影が ある。でも、ものが 見えない。「ニル」の字が 書いてある。', '秋に 七つ目の塔を あらわした時と、おなじ言葉。こんどは、八つ まとめて。', '「言葉で えらぶ」で ニル。「どうする」に ノン・ニル。'],
-    intro: `
-      -|らせんの棚が、上へ 上へと つづいている。棚は からっぽ。……なのに、影だけが ならんでいた。
-      lotta:wow|影だけ！ 七つ目の塔と、おなじだ！
-      nils:think|……八つ、ある。かくれてる だけ。`,
-    test: w => LOST.every(i => !(w.s(i) || {}).hid),
-    near: (w, c) => { const n = LOST.filter(i => w.s(i).hid).length; return C.isCast(c) && c.R.some(r => LOST.includes(r.e.id)) ? n < 8 ? ['nils', 'calm', `……あと ${n}つ。「かくれている もの」、ぜんぶに。`] : ['fin', 'think', '（かくれているものを、もとに もどす。……『ニル』を、うらがえす？）'] : null; },
-    outro: `
-      @cue shelf_color
-      -|棚いっぱいに、色が もどった。くつ下。笛。スプーン。……だれかの、なくしたもの。
-      lotta:wow|あれ？ あの手袋たち、いま うごいた？` }, {
-    goal: '片方だけの 手袋たちを、しずめる', fight: 'katappo', hints: ['二つの大技が かさなる番は、「息をつく」。', '片方が、片方を さがしている。近づけてあげたら？', '「どれを」かたっぽ、「どうする」ヴェル、「どこへ」もう一つの かたっぽ。'],
-    test: w => w.F('f_katappo'),
-    outro: `
-      -|手袋は 二つ、指を からめて、ふわふわと 棚の おくへ 帰っていった。
-      nils:smile|……相棒、さがしてたんだ。` }, {
-    goal: 'くつ下を、持ち主の ほうへ 飛ばす',
-    hints: ['はき口に、書きかけの「オ」。名札帳に、「オ」の人は いるだろうか。', '『ヴェル』の 行き先には、名札も 置ける。合っていれば、ものが そちらへ 引かれる。', '「どれを」片方の くつ下、「どうする」ヴェル、「どこへ」オーケ。'],
-    coach: { title: '名札を、行き先に', demo: [{ who: { id: 'lostsock' }, words: 'vel', to: { name: 'fin' }, ev: 'undrawn' }, { who: { id: 'lostsock' }, words: 'vel', to: { name: 'pupilB' }, ev: 'drawn' }], lines: ['ためしに、フィンの名札を。……うごかない。フィンのでは ないらしい。', 'オーケの名札を 置くと、くつ下が くいっと 引かれる。'] },
-    intro: `
-      lotta:think|このくつ下も、片方だね。だれのだろ。
-      fin:think|はき口に、字が ある。「オ」……書きかけだ。
-      nils:think|……「持ち主の ところへ」って、言えたら いいのに。`,
-    test: (w, c) => C.isCast(c) && c.R.some(r => r.e.id === 'lostsock' && r.ev === 'drawn'),
-    near: (w, c) => C.isCast(c) && c.R.some(r => r.e.id === 'lostsock' && r.ev === 'undrawn') ? c.to.name === 'odile' ? ['lotta', 'laugh', '校長先生の くつ下！？ ……ちがう みたい。ちょっと ざんねん。'] : ['nils', 'calm', '……うごかない。ちがう人だ。'] : null,
-    outro: `
-      -|くつ下が、窓のほうへ くいっと 引かれた。学院の、談話室の ほうだ。
-      lotta:laugh|オーケのだ！ そういえば、いつも 片足 はだし！
-      fin:happy|返して あげよう。……ほかの 七つも。
+      -:normal:石の扉|……名前を。
+      fin:brave|フィン！
+      lotta:happy|ロッタ！
+      nils:normal|……ニルス。
+      -:normal:石の扉|……もう一度。
+      lotta:happy|ティルダちゃんの ひも、三本そろった！　ここ、重ねよう！`,
+    test:w=>w.F('doorOpen'),
+    outro:`-:normal:三人|フィン！　ロッタ！　ニルス！
+      @se open
+      -|三つの手形が 石に残った。いったん外に出て、もう一度。今度は そっと押すだけで 開いた。
+      odile:normal|ここで 帰り道を 見ているよ。夕ごはんの合図が ともったら、呼びに来た子と 一緒に もどるんだよ。
+      odile:happy|会えたら 聞いておくれ。何か、足りないものはないか、と。`
+  }]});
+  C.scene({id:'o2',ph:'night1',at:'tw1',title:'なくしたもの',parts:[{
+    goto:true,goal:'棚に並んだ 八つの影の 持ち主をあらわそう',
+    hints:['棚の上。影だけあるのは、秋の塔と 同じだ。','一つずつでも 同じ性質で まとめてもいい。','「言葉で えらぶ」で ニル → ノン・ニル。'],
+    intro:`nils:think|……棚に 影が八つ。上に乗ってるはずのものは、どこだろう。`,
+    test:w=>C.LOST.every(id=>w.g(id)&&!w.s(id).hid),
+    near:(w,c)=>C.isCast(c)?['fin','think','棚に残った影は、あと '+C.LOST.filter(id=>w.s(id).hid).length+'つだ。']:null,
+    outro:`@cue shelf_color
+      lotta:wow|笛、片眼鏡、花のスプーン……うわっ、左右の手袋だけ 飛びだした！`
+  },{goal:'離ればなれの 手袋を 止めよう',fight:'katappo',test:w=>w.F('f_katappo')},
+  {goal:'「オ」のくつ下を 送るか、かごで 持ち帰ろう',
+    hints:['緑の大きな手袋は 別の品。くつ下の刺しゅうは「オ」。','くつ下に ヴェル。「どこへ」に 名札を置くと、つま先が 動くかも。','オーケの札へ 飛ばすか、「かごに入れる」で 後で手渡そう。'],
+    intro:`nils:normal|片方だけの くつ下。つま先に「オ」って 縫ってある。
+      fin:think|ヴェルの 行き先に、あの子の札を 置いてみようか。`,
+    test:w=>w.F('packed')||w.F('sentSock'),
+    outro:`@if sentSock
+      @set back_lostsock
+      -|くつ下が、つま先を ぴんと伸ばして、寮のほうへ 飛んでいった。
+      @end
       @cue basket
-      -|八つの 落としものは、三人の かごに おさまった。
       @set took
-      @if ch1:leftshade
-      lotta:pout|高い棚にも なにか あるのに、とどかなーい！
-      @end
-      nils:calm|……階段、まだ 上に つづいてる。` }] });
-
-  const OPEN = ['vialbread', 'vialseven', 'vialsea'];
-  C.scene({ id: 'o3', ph: 'night1', at: 'tw2', title: '言いそびれた言葉', cap: 24, parts: [{
-    goal: '小びんを 一本、言いたかった相手に とどける',
-    hints: ['札には、つづきが 書いていない。手がかりは、びんの ほうに ついている。', '粉のついた 小びん。……ふたに、パン粉。名札帳の だれかに、にあわないだろうか。', '「どれを」粉のついた 小びん、「どうする」ヴェル、「どこへ」モルテン先生。'],
-    intro: `
-      -|二つ目の層は、小びんの棚だった。ふたをすると、中に 声が のこる びんらしい。
-      fin:think|札は どれも「ほんとうは、」で 止まってる。……だれに 言うはずだったんだろう。
-      nils:calm|……あて先が 分かれば、とどくのに。`,
-    test: (w, c) => OPEN.some(i => w.F('v_' + i.slice(4))) || C.hitBy(c, 'vialrow'),
-    near: (w, c) => C.isCast(c) && c.R.some(r => OPEN.includes(r.e.id)) ? c.R.some(r => r.ev === 'undrawn') ? ['lotta', 'think', 'ふたが あかない。この人あて じゃ ないんだ。'] : ['fin', 'think', '（びんを こわしたいんじゃ なくて、だれかに とどけたいんだ）'] : null,
-    outro: `
-      axel:angry|見るなーーー！！
-      -|階段を かけあがってきた アクセルが、いちばん長い列の まえに 立った。ぜんぶ、おなじ字の 札。前髪の しるし。
-      lotta:happy|アクセル！ 塔のこと、おぼえてるの？
-      axel:pout|夜だけ だ。昼には わすれる。……いや、それより。これは ぼくの では ない。
-      nils:calm|……二十六本 ぜんぶ、「アクセル」って 書いてある。
-      @se crack
-      @shake 12
-      @set vialfall
-      -|あっ、と ふりむいた ひじが 当たった。二十六本が、いっせいに 落ちた。` }, {
-    goal: 'もごもごした 声の かたまりを、しずめる', fight: 'mogomogo', hints: ['予告が、とちゅうで 切れている。だれに 言いたいのかが 分かれば……。', '「どれを」もごもご、「どうする」ヴェル、「どこへ」に 名札。あて先が合えば、つづきが 読める。', 'アクセルが、となりで 雷を 落としてくれる。まとめて ぬらすと、よく効く。'],
-    intro: `
+      -|花のスプーンを いちばん上に、かごに おさめた。
+      -:normal:上の階から|……ありが……。`
+  }]});
+  C.scene({id:'o3',ph:'night1',at:'tw2',title:'二十六本のありがとう',parts:[{
+    go:'声をたどって 塔の二層へ',goal:'びんから逃げた 声を つかまえよう',fight:'mogomogo',
+    intro:`fin:wow|小びんが しゃべってる。金色の前髪の印だけで……二十六本！
       @cue thanks26
-      axel:shy:小びんの声|ハンカチ……ありがとう。
-      axel:shy:小びんの声|ノートを、ひろってくれて……ありがとう。
-      @if ch1:duel
-      axel:shy:小びんの声|決闘、たのしかった。ありがとう。ありがとう。ありがとう……。
-      @else
-      axel:shy:小びんの声|名前で 呼んでくれて、ありがとう。ありがとう。ありがとう……。
-      @end
-      -|アクセルは、耳まで まっ赤に なった。「わ、わすれたまえ！！」
-      -|割れたびんから あふれた声が、もこもこと かたまって、こちらを 向いた。
-      axel:brave|……下がるな。ぼくの となりに、立ちたまえ。`,
-    test: w => w.F('f_mogomogo'),
-    outro: `
-      axel:calm|……朝になれば、ぼくは これを ぜんぶ わすれる。
-      lotta:worry|言ったほうが、いい？ ……あした。
-      axel:pout|しらん。昼の ぼくに 聞きたまえ。……それから、これ。あつめて いるんだろう。
-      @tag axel
-      @set help_axel
-      fin:smile|（名札だ。うらに、小さな字で「借りは 返す」）` }] });
-
-  C.scene({ id: 'o4', ph: 'night1', at: 'tw3', title: '夜明けまでに', cap: 8, parts: [{
-    any: 1, go: '階段を、もう少しだけ のぼる', goal: '塔を 出て、学院へ 帰る', hints: ['地図をひらいて、中庭へ。'],
-    intro: `
-      -|三つ目の層は、鐘の階段。足を のせるたび、段が 鳴る。……ぴー。ぼー。ひー。
-      fin:worry|泣いてる みたいだ。
-      lotta:think|ううん。……この階段、歌いたいんだ。
-      nils:sleepy|……空、明るくなってきた。
+      axel:angry|見るなーーーーっ！！
+      lotta:wow|アクセル！　朝は、塔のこと 忘れてたのに！
+      axel:normal|暗くなったら 思い出したんだ。先生に、夕食に呼びにいくって……おい、そのふた！`,
+    test:w=>w.F('f_mogomogo')
+  },{goal:'声を聞いて、言えなかった お礼を一つ 送ろう',
+    intro:w=>w.F('voice_sent')?'':`axel:think|一本だけ……ふたが ゆるんでる。聞いてしまったなら、きみに 頼む。`,
+    hints:['小びんの 声を聞いてみよう。','パンを残して 寝たふりをする子。朝に 大声で呼ぶ子。平民と呼ばれる子。','一つ選んで ヴェル。パンなら「どこへ」に オーケの名札を。'],
+    test:w=>w.F('voice_sent'),
+    outro:`axel:normal|あとは ぼくが 書いて渡す。二十六本とも、ぼくが 言いそびれた「ありがとう」だから。
+      @set v_bread
+      @set v_seven
+      @set v_sea
+      axel:think|でも、最後の一本は……ニルス、受け取れ。
+      -:normal:びんの声|入学式の日。ロッタが きみの名前を 呼んだだろう。ぼくにも、ちゃんと聞こえていたんだ。きみの返事。
+      -:normal:びんの声|……黙っていて、悪かった。ぼくの名前を 覚えていてくれて、ありがとう。
+      nils:wow|……アクセル。
+      axel:normal|なんだ。
+      nils:happy|……どういたしまして。
+      @set v_hush
+      -|ニルスは 名札帳の空欄を 指でなぞって、閉じた。
+      lotta:brave|三層の戸に、鍵穴が四つ。……よし、この金具の型、取れた！
+      @set towermap
       @cue towermap
-      -|外から見えた 窓を たよりに、フィンは 塔の形を 地図のすみに 書いた。一つ、二つ、三つ……。
-      fin:think|（五つ目と 七つ目の あいだだけ、ずいぶん 広い）
-      @set inkMira
-      @set towermap`,
-    test: (w, c) => c.kind === 'enter' && !C.places[c.place].tower,
-    outro: `
-      -|外は、もう 朝だった。どこかの窓で、だれかが 大きな くしゃみを した。` }] });
-  if (typeof module !== 'undefined') module.exports = C;
+      axel:wow|寮の窓だ！　食事の合図！　急げ！
+      -|最後に ニルスが、赤い革を巻いた ハンマーを ひょいと拾った。`
+  }]});
+  C.scene({id:'o4',ph:'night1',at:'lounge',title:'スープを三回あたためた',parts:[{
+    goto:true,goal:'四人で 晩ごはん',test:()=>true,
+    intro:`@if sentSock
+      pupilB:happy|ほら。ちゃんと、届いたぞ。
+      @else
+      @set back_lostsock
+      fin:happy|オーケ、はい。これ、きみの くつ下だろ。
+      @end
+      pupilB:normal|おまえら、おそい。スープ、三回 あっためたぞ。
+      lotta:wow|まだ こっち見てないのに、なんで わかったの？
+      pupilB:normal|廊下の最後で 走るのが ロッタ。戸の前で 靴の雪を落とすのが フィン。
+      pupilB:normal|一度 通り過ぎて、二人の忘れものを 取りに戻るのが、ニルス。
+      nils:normal|……きょうは、忘れてないよ。
+      lotta:wow|あっ。ハンマー。
+      nils:happy|……はい。
+      pupilB:happy|ほらな。
+      @cue soup
+      fin:think|オーケ、腕の名前、最後の線が……。
+      pupilB:normal|寝る前に、いつも ここに 名前を書くんだ。……今日は、消えるの 早いな。
+      -|書き足したオーケが 食卓に戻る。片づけながら、ロッタが 四つの音を 口ずさんだ。
+      @if ch1:music
+      -|秋に直した オルゴールも、同じ節で 歌いだした。
+      @end
+      @cue tune
+      nils:think|塔の窓、まだ明るい。……上の人は、いつ寝るんだろう。
+      -|ロッタが ふたつきの器を、一つ 余分に出した。`
+  }]});
 })(typeof window !== 'undefined' ? window : globalThis);

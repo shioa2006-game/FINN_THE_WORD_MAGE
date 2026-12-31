@@ -14,7 +14,7 @@
   let warn = ''; const WARN = { lotta: ['ちょっと！ それ、わたしも 入ってる！', 'ねえねえ、わたしまで まきこまれちゃう！'], nils: ['あの……ぼくも 入ってるよ。たぶん。', '……それ、ぼくにも かかるね。'], brun: ['ほう。わたしに かけるつもりかい。'], morten: ['おや、先生も 当てはまっているね？'], hegel: ['……しーっ。わたくしを ふくめないで いただきたい。'], tilda: ['おにいちゃん、わたしも？'], odile: ['ひとり、ふたり……わたしも 数に入っているのかね？'], mogo: ['わしも 入っとるぞ。'], uncle: ['お、おい、おれも 入ってねえか？'], yorn: ['わしもかい。それは たのしみじゃ。'] };
   const ROUGH = new Set(['ig', 'ak', 'tera', 'tor', 'som', 'vel', 'nil', 'ig-', 'tera-', 'sana-', 'ruf-', 'gran-', 'gran', 'ruf']);
   Y.preview = () => {
-    const T = Q.who ? U.targets() : []; Q.marks = T.filter(e=>!e.in && W.ents.includes(e)); if (!Q.who || !(Q.who.sel||Q.who.ids) || !Q.fx.length || !(HV.lang.read(Q.fx).list.some(k => ROUGH.has(k.w + (k.neg ? '-' : ''))))) return; const p = T.filter(e => e.d.person && e.id !== 'fin' && (!W.fighting || e.side === 'a')); if (!p.length) { warn = ''; return; } const e = p[HV.S.casts % p.length], key = (Q.who.sel||Q.who.ids).join() + e.id; if (warn === key) return; warn = key; const l = WARN[e.id] || ['あ、わたしも 入ってる！']; U.say(e, l[HV.S.casts % l.length], 2600);
+    const T = Q.who ? U.targets() : []; Q.marks = T.filter(e=>!e.in && W.ents.includes(e)); if (!Q.who || !(Q.who.sel||Q.who.ids) || !Q.fx.length || !(HV.lang.read(Q.fx).list.some(k => ROUGH.has(k.w + (k.neg ? '-' : ''))))) return; const p = T.filter(e => e.d.person && e.id !== 'fin' && !(HV.S.ch===2 && e.id==='pupilB' && ['x2','xx'].includes(HV.S.step)) && (!W.fighting || e.side === 'a')); if (!p.length) { warn = ''; return; } const e = p[HV.S.casts % p.length], key = (Q.who.sel||Q.who.ids).join() + e.id; if (warn === key) return; warn = key; const l = WARN[e.id] || ['あ、わたしも 入ってる！']; U.say(e, l[HV.S.casts % l.length], 2600);
   };
 
   // 味方まで まきこむ 痛い呪文か（ボタンに 出し、戦いでは もう一度たしかめる）
@@ -117,7 +117,7 @@
     return out;
   };
   Y.tell = R => { const g = {}; R.forEach(r => { const k = r.ev + (r.ev === 'regain' ? r.e.id : ''); (g[k] = g[k] || []).push(r); }); const l = Object.values(g).map(a => { const n = [...new Set(a.map(r => r.e.name))], e = { name: kan(n) }; return { t: L.text(a[0].ev, e, a[0].tok), bad: (L.EV[a[0].ev] || {}).bad, n: a.length }; }).sort((a, b) => (a.bad || 0) - (b.bad || 0) || b.n - a.n).slice(0, 3); U.log(l.map(q => q.t)); };
-  Y.record = R => { const S = HV.S; [...new Set(R.map(r => r.ev))].forEach(ev => { const c = L.REC.find(q => q[0] === ev) || (S.ch===2 && Ch2.records.find(q=>q[0]===ev)); if (c && !S.rec[ev]) { S.rec[ev] = 1; const n = Object.keys(S.rec).length; HV.gain(2, 1); HV.later(() => { se('find'); U.toast(`じっけん記録 ${n}<br><b>「${c[1]}」</b>`); }, 700 / HV.speed); } }); if(S.ch===2)S.ink=Ch2.ink.of(S.rec); };
+  Y.record = R => { const S = HV.S; [...new Set(R.map(r => r.ev))].forEach(ev => { const c = L.REC.find(q => q[0] === ev) || (S.ch===2 && Ch2.records.find(q=>q[0]===ev)); if (c && !S.rec[ev]) { S.rec[ev] = 1; const n = Object.keys(S.rec).length; HV.gain(2, 1); HV.later(() => { se('find'); U.toast(`じっけん記録 ${n}<br><b>「${c[1]}」</b>`); }, 700 / HV.speed); } }); if(S.ch===2)Ch2.ink.record(S,R); };
   Y.remember = sp => { const S = HV.S, k = JSON.stringify([sp.who.sel || 0, sp.fx]); S.hist = S.hist.filter(h => JSON.stringify([h.sel || 0, h.fx]) !== k); S.hist.unshift({ sel: sp.who.sel || 0, fx: sp.fx }); S.hist.length = Math.min(S.hist.length, 14); };
 
   Y.cast = async () => {

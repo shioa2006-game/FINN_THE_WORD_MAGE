@@ -72,10 +72,11 @@
       r.pending ? '' : `<button type="button" class="btn ${primary ? '' : 'gold'}" data-g="new">はじめから</button>`;
     $('#fade').classList.remove('on');
     const note = r.pending ? '記録を うつせません。いまは 記録を のこせません。' : sv ? `${sv.ch===2?'第二章':'第一章'}　Lv${H.gear.lvOf(sv.exp,sv.ch)}　おぼえた言葉 ${sv.words.length}　${H.chapters.get(sv.ch).scenes[sv.place]?.name || ''}` :
+      r.kind==='empty' && r.face ? '古い冬の記録です。第一章から 始められます。' :
       r.invalid ? 'どの記録を ひらくか、たしかめてください。' : messages[r.kind] || '音が 出ます。イヤホンも おすすめ。';
     const archive = past ? '<button type="button" class="btn" data-g="past">これまでの冒険</button>' : '';
     const options = r.kind === 'unavailable' ? '' : '<button type="button" class="btn" data-g="opt">設定</button>';
-    ttl = H.el('div', past ? 'ttl has-past' : 'ttl', `<div class="binding">${H.coverLogo}<nav>${primary}${archive}${fresh}${options}</nav></div><div class="m">${note}</div><small class="version">BEYOND 09　v0.5.1</small>`);
+    ttl = H.el('div', past ? 'ttl has-past' : 'ttl', `<div class="binding">${H.coverLogo}<nav>${primary}${archive}${fresh}${options}</nav></div><div class="m">${note}</div><small class="version">BEYOND 09　v0.6.0</small>`);
     if (current?.ch === 2) $('.chapter',ttl).textContent = '第二章　名の塔';
     if (r.kind === 'unavailable') $('.chapter',ttl).textContent = 'つづきの 物語';
     app.appendChild(ttl);

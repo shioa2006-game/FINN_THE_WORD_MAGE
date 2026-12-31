@@ -227,6 +227,9 @@
           continue;
         }
         const foot=pos(e),dx=x-foot.x,dy=y-foot.y;
+        // 五層の壁は影が二重になる継ぎ目からも調べられる。
+        if(e.kind==='wall5'&&H.S.ch===2&&Math.abs(dx)<=108+r&&dy<=38+r&&
+            (dy>=-96-r||Math.hypot(dx,dy+96)<=106+r)){hit.unshift(e);continue;}
         if(Math.abs(dx)<Math.max(23,b.w*.52)&&Math.abs(dy)<Math.max(7,b.w*.11))hit.unshift(e);
         else if(owns(e)){
           // ghost() で斜めに投影した影も、輪郭に沿って押せる。

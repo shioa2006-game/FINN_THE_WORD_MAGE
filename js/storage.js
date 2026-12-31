@@ -95,6 +95,7 @@
       }
       const r = decode(get(key(face,slot)));
       if (slot === 'now' && r.kind === 'empty') r.kind = 'broken';
+      if (slot === 'now' && oldWinter(r.raw)) return {kind:'empty',raw:r.raw,face,slot};
       return { ...r, face, slot };
     } catch { return { kind: 'blocked' }; }
   }
@@ -128,8 +129,45 @@
     } catch { /* 読取拒否は read で扱う */ }
     return false;
   }
+  // v0.5系の冬だけを除外。各面の秋そのものを now に戻し、旧冬から
+  // 秋のクリアを推定しない。旧鍵や設定、無関係な面、未来版には書かない。
+  function oldWinter(raw) {
+      if(!H.flow?.ready()) return false;
+      if (!raw) return false;
+      let s;
+      try { s = JSON.parse(raw); } catch { return false; }
+      return s?.v===1 && s.ch===2 && dict(s.f) && !Object.hasOwn(s.f,'winter')
+        && Array.isArray(s.slots) && dict(s.mods) && dict(s.charms);
+  }
+  store.oldWinter = oldWinter;
+  function retireWinter() {
+    if (H.noSave || !H.flow?.ready()) return;
+    for (const face of ['a','b']) {
+      const rows=snapshot(face), changes=[];
+      const obsolete=oldWinter(rows.now);
+      if (!obsolete && !oldWinter(rows.bak) && !oldWinter(rows.ch2)) continue;
+      if (obsolete) {
+        const autumn=[rows.ch1,rows.bak].find(raw=>raw&&decode(raw).state?.ch===1);
+        if (autumn) changes.push([key(face,'now'),autumn]);
+        // 秋のないときは旧本文を読込対象から外すだけ。別面や旧鍵に切り替えない。
+      }
+      for (const k of ['bak','ch2']) if(oldWinter(rows[k]))changes.push([key(face,k),null]);
+      if (rows.col && (obsolete || decode(rows.now??null).state?.ch===1)) {
+        let col;
+        try { col=JSON.parse(rows.col); } catch { col=null; }
+        if(dict(col)){
+          for(const group of Object.values(col))if(dict(group))
+            for(const k of Object.keys(group))if(group[k]===2)delete group[k];
+          if(dict(col.charms)&&!Object.keys(col.charms).length)delete col.charms;
+          changes.push([key(face,'col'),JSON.stringify(col)]);
+        }
+      }
+      if(JSON.stringify(snapshot(face))===JSON.stringify(rows))write(changes);
+    }
+  }
   store.title = () => {
     if (unavailable()) return {kind:'unavailable'};
+    try { retireWinter(); } catch { /* 読取拒否は read で扱う */ }
     const r = read();
     if (r.invalid) {
       // 別面に控えや過去章だけ残っている時も、どちらかを勝手に選ばない。
@@ -162,11 +200,11 @@
     if (r.invalid && (restart || !['a','b'].includes(chosen))) return null;
     if (r.kind === 'blocked' || r.kind === 'future' || (!r.face && r.state)) return null;
     const village = restart && r.state?.ch === 1 && r.state.phase === 'village';
-    const target = r.invalid ? chosen : !r.face ? 'a' : village ? r.face : other(r.face);
+    const target = r.invalid ? chosen : !r.face ? 'a' : village || r.kind === 'empty' ? r.face : other(r.face);
     try {
       const before = r.invalid ? r.faces[target] : snapshot(target);
       if (Object.entries(before).some(([k,v])=>k !== 'col' && decode(v).kind === 'future')) return null;
-      return { r, target, before, village, previous: !village && Object.keys(before).length ? decode(before.now ?? null) : null };
+      return { r, target, before, village, previous: !village && r.kind !== 'empty' && Object.keys(before).length ? decode(before.now ?? null) : null };
     } catch { return null; }
   };
   store.replace = (plan, rows) => {

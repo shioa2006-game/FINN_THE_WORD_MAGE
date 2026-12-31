@@ -17,7 +17,7 @@
       }
       more.onclick=next;box.append(more);next();o.querySelector('.opts').after(box);
     }
-    if(step.fight && step.at===H.world.place && !H.F('f_'+step.fight)){
+    if(step?.fight && step.at===H.world.place && !H.F('f_'+step.fight)){
       const retry=H.el('button','btn gold','もう一度 いどむ');
       retry.onclick=()=>{o.close();B.after(B.event('retry'));};o.querySelector('.opts').append(retry);
     }
@@ -35,23 +35,20 @@
   B.pages=(tab,b,o)=>{
     const S=H.S, w=B.world(), col=H.flow.collection(), past=S.f.ch1;
     if(tab==='word'){
-      const stages=C.ink.count(S.rec), nums=S.ink;
+      const stages=C.ink.count(C.ink.seen(S)), nums=S.ink;
       const found=H.WORD_ORDER.filter(k=>S.words.includes(k)||S.sight[k]?.length);
       b.querySelectorAll('.wc').forEach((box,i)=>{
         const k=found[i];
         if(!S.words.includes(k)||!stages[k])return;
-        const mood=C.ink.names[nums[k]||0];
-        box.insertAdjacentHTML('beforeend','<p class="ink-level">字の濃さ　<b>'+mood+'</b>　できごと '+stages[k]+'</p>');
+        const stage=nums[k]||0, mood=C.ink.names[stage], extra=C.ink.effect(stage);
+        box.insertAdjacentHTML('beforeend','<p class="ink-level">字の濃さ　<b>'+mood+'</b>　できごと '+stages[k]+(extra?'<br>'+extra:'')+'</p>');
       });
       if(S.tags.length||H.F('tagbook')){
-        const btn=H.el('button','btn gold','名札帳　'+S.tags.length+'枚');
+        const borrowed=w.has('petterbro') && !w.F('q_reel2'), blank=!!w.F('white_pupilB');
+        const btn=H.el('button','btn gold','名札帳　'+(S.tags.length-Number(borrowed))+'枚'+
+          (borrowed?'（ほかに 一枚 かりている）':'')+(blank?'（白い紙 一枚）':''));
         btn.onclick=()=>{o.close();H.winterMagic.tags('manage');};b.prepend(btn);
       }
-      const chars=keys(C.charms).filter(k=>S.charms[k]).map(k=>{
-        const m=C.charms[k];
-        return item(m.name+'　'+m.words.map(s=>(s.endsWith('-')?'ノン・':'')+H.WORDS[s.replace('-','')].kana).join('・'),m.t);
-      });
-      if(chars.length)b.insertAdjacentHTML('beforeend',section('まじない',chars));
     }
     if(tab==='rec'){
       const records=H.laws.REC.concat(C.records);
@@ -70,21 +67,37 @@
     }
     if(tab==='mono'){
       const sides=H.sides.list(), ownShade={...past.shade,...S.shade};
-      let html=section('たのまれごと',sides.map(s=>item((s.done?'✓ ':'')+s.name,s.t)),sides.filter(s=>s.done).length+' ／ '+sides.length);
+      let html=section('たのまれごと',sides.map(s=>item((s.done?'✓ ':'')+s.name,s.t)),sides.filter(s=>s.done).length+' ／ '+(w.step==='xx'?keys(C.sides).length:sides.length));
+      if(!sides.length)html+='<p>まだ、だれからも たのまれていない。</p>';
+      if(w.step==='xx'){
+        const missing=[];
+        for(const [id,s] of Object.entries(C.sides)){
+          if(w.F('q_'+id))continue;
+          const who=id==='memo'?'かみきれ':C.tags[s.who]?.label;
+          const lead=id==='crown'&&!w.F('back_lostcrown')?'髪かざりの 落としもの':who;
+          missing.push(item(H.scenes[s.at].name,lead));
+        }
+        if(missing.length)html+=section('まだ 見つけていない たのまれごと',missing);
+      }
+      if(w.F('snowtitle'))html+=section('雪像くらべ',[item(w.F('snowtitle'),'最高点　'+(w.F('snowscore')||0)+'点')]);
       const show=(title,table,pick)=>{
         const rows=keys(table).map(k=>pick(k,table[k])).filter(Boolean);
         if(rows.length)html+=section(title,rows,rows.length+' ／ '+keys(table).length);
       };
-      show('落としもの',C.lost,(id,q)=>{
-        if(!w.F('took'))return;
-        const found=w.F('back_'+id)||id==='lostspoon'&&w.F('spoon_kept');
-        const owner=w.F('own_'+id)&&C.tags[q.owner]?.label;
-        return item(H.things[id].name,found?(q.owner?'✓ 返した':'手もとに のこした'):owner?owner+'のもの':q.note||'かごの中');
-      });
-      show('小びん',C.vials,(id,q)=>w.F(q.flag)&&item(H.things[id].name,q.voice));
+      if(w.F('took')){
+        const lost=keys(C.lost).map(id=>{
+          const q=C.lost[id], owner=w.F('own_'+id)&&C.tags[q.owner]?.label;
+          const status=w.F('back_'+id)?'✓ 返した':owner?owner+'のもの':
+            id==='lostspoon'&&w.F('spoon_kept')?'じいちゃんから 預かった':q.note||'かごの中';
+          return item(H.things[id].name,status);
+        });
+        html+=section('落としもの',lost,'返したもの '+C.lostCount(w)+' ／ 7');
+      }
+      show('アクセルの 紙きれ',C.memo,(id,t)=>w.F('memo'+id)&&item(id+'枚目',typeof t==='function'?t(w):t));
+      show('小びん',C.vials,(id,q)=>w.F(q.flag)&&item(H.things[id]?.name||'小びん',q.voice));
       show('うつりもの',C.mirages,(id,q)=>w.F(q.flag||id)&&item(q.what,H.scenes[q.at].name));
       const pages=keys(C.reads).filter(k=>w.F('read_'+k));
-      if(pages.length)html+=section('読みもの',pages.map(k=>item(H.things[k]?.name||({broletter:'トマスの 手紙',marenletter:'ニルスへの 手紙',winterbook:'冬至の席の したく',noticeboard:'掲示板'})[k]||'紙きれ',C.readOf(w,k).t)));
+      if(pages.length)html+=section('読みもの',pages.map(k=>item(H.things[k]?.name||({tildaletter:'ティルダの 手紙',broletter:'トマスの 手紙',marenletter:'ニルスへの 手紙',winterbook:'冬至の席の したく',noticeboard:'掲示板'})[k]||'紙きれ',C.readOf(w,k).t)));
       html+=section('影だけの忘れもの',keys(col.shade).map(k=>item(H.things[k].name,ownShade[k]?H.things[k].t:'この冬では、まだ。',!ownShade[k])),count(6,ownShade,col.shade));
       if(keys(col.white).length)html+=section('白ぬけ',keys(col.white).map(k=>item(H.chapters.get(1).sides.nameOf(k),'「'+H.WORDS[col.white[k].word].kana+'」を もどした。',!past.white.includes(k))));
       b.innerHTML=html;

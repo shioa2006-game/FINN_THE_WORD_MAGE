@@ -27,7 +27,7 @@
 #app.small.fight .boxes:has([data-names]) .to{flex:.91}
 .letters,.conditions,.signatures{display:grid;gap:.6em;grid-template-columns:repeat(2,minmax(0,1fr))}
 .confirm,.magicOptions{display:flex;align-items:center;justify-content:center;gap:1em;margin:.7em 0;flex-wrap:wrap}
-.magicOptions:empty,.ribbons:empty{display:none}
+.magicOptions:empty{display:none}
 .sheet:has(.letters) h2 small{display:block;margin:.5em 0}
 .sheet .letters .btn{min-height:56px}
 .conditions{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -42,7 +42,7 @@
 #app:is(.small,.mid) .sheet.names>.x{margin-right:-46px}
 .sheet.names h3{font-size:1.05em;margin:.4em 0}
 .sheet.names h3 small{margin-left:1.2em;font-size:.82em;color:#855555}
-.signatures,.ribbons>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(14.6em,1fr));gap:.6em}
+.signatures{display:grid;grid-template-columns:repeat(auto-fit,minmax(14.6em,1fr));gap:.6em}
 .signature{display:flex;min-width:0;background:var(--satin);box-shadow:var(--gild);border-radius:.65em;overflow:hidden;min-height:3.4em}
 .signature button{padding:.42em;color:#563334;display:flex;align-items:center;justify-content:center;gap:.36em}
 .signature [data-tag]{flex:1;position:relative;overflow-wrap:anywhere}
@@ -54,12 +54,9 @@
 .signature [data-tag=nils] b{font-weight:600;transform:none;letter-spacing:.14em}
 .signature [data-tag] small{color:#8a5534;font-weight:800;font-size:.72em}
 .signature [data-tag]:disabled{color:#796d6c;opacity:.68}
-.signature [data-slot],.signature [data-note]{width:2.5em;color:#31596e;border-left:1px solid #ab7b5444}
-.signature [data-slot][aria-pressed=true]{background:var(--oath);color:#fff0a5}
-.signature svg,.ribbons svg,.demoRibbon svg,.tagNote svg{width:1.4em;height:1.4em;vertical-align:middle;flex:none}
+.signature [data-note]{width:2.5em;color:#31596e;border-left:1px solid #ab7b5444}
+.signature svg,.tagNote svg{width:1.4em;height:1.4em;vertical-align:middle;flex:none}
 .signature [data-tag] svg{color:#387778}
-.names .ribbons>div .btn{font-size:1em;padding:.64em}
-.ribbons button small{display:block;font-weight:600;color:#b9fcf3;margin-top:.4em}
 .names .magicOptions{justify-content:flex-start;color:#824634}
 .blankPage{padding:.75em 1.2em;border:1px dashed #9a7756;border-radius:.4em;text-align:center;color:#845941}
 .tagNote{background:#fff8e6;padding:1.25em;border:1px solid #c29461;border-radius:.65em;line-height:1.8}
@@ -75,13 +72,21 @@
 #app .winterAtlas .pin[data-p=home]{background:var(--oath);color:#fff7d4}
 #app .winterAtlas .pin[data-p^=tw] small{display:inline;margin-left:.5em}
 #app .winterAtlas .pin[data-p=compass]{font-size:max(11px,1.55cqw)}
-#app .winterLesson,#app .demoRibbon{position:absolute;z-index:30;border-radius:.65em;background:var(--lapis);color:#fff5dc;box-shadow:var(--rim);display:flex;align-items:center;
+#app .winterLesson{position:absolute;z-index:30;border-radius:.65em;background:var(--lapis);color:#fff5dc;box-shadow:var(--rim);display:flex;align-items:center;
   gap:1em;padding:.5em 1em;top:1.2em;left:50%;transform:translateX(-50%);font-weight:700;width:max-content;max-width:94%;font-size:var(--size)}
 #app .winterLesson :is(b,button){white-space:nowrap}
 #app .winterLesson b{color:#fff0a5}
-#app .demoRibbon{top:32%;font-size:1.16em}
 #app.showingWinter :is(#where,#tools){visibility:hidden}
 #app.showingWinter #panel :is(.tiles,.cast,.boxes){opacity:1}
 .lessonPoint{outline:4px solid #ffea72;outline-offset:2px;box-shadow:0 0 7px 7px #e38b26aa!important;z-index:9}
 #app.small .sheet .conditions{gap:.4em}
 #app.small .sheet .conditions .btn{padding:.25em;font-size:11px}
+
+#hud:not(.away) #winterAction{pointer-events:auto}
+#winterAction{position:absolute;right:var(--pad);top:102%;font-size:var(--size);box-shadow:0 3px 8px #150d32a0,var(--gild)}
+#winterAction[hidden]{display:none}
+.signatures:has(.lesson){grid-template-columns:1fr;max-width:26em;margin:auto}
+.signature.lesson [data-owner]{min-width:45%;border-radius:0}
+.signature.lesson [data-tag]{justify-content:flex-start;padding-inline:1.2em}
+.winterAtlas .pin:disabled{opacity:.86;filter:saturate(.5)}
+#app:has(#winterAction:not([hidden])) #toast{top:calc(155 * var(--u))}

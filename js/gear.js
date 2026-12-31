@@ -38,11 +38,6 @@
   // 実際に戦うときの数字
   G.hero = S => { if (winter(S.ch)) return root.Ch2.hero(S, G.EQ); const lv = G.lvOf(S.exp, 1), b = G.base(lv), g = {}; ['staff', 'robe', 'charm'].forEach(k => { const e = G.EQ[S.eq[k]]; if (!e) return; ['hp', 'voice', 'breath', 'power'].forEach(q => { b[q] += e[q] || 0; }); Object.keys(e).forEach(q => { if (q[0] === '+') g[q] = (g[q] || 0) + e[q]; }); if (e.regen) g.regen = (g.regen || 0) + e.regen; }); return Object.assign({ lv, gear: g }, b); };
   G.stock = () => Object.keys(G.ITEMS).filter(k => HV.S.ch === 2 || !root.Ch2?.items?.[k]);
-  G.desc = k => {
-    const n = HV.S.mods?.[k], t = G.EQ[k].t;
-    if (!n || HV.S.ch !== 2) return t;
-    const best = root.Ch2.forge.best[k].map(w => HV.WORDS[w].kana).join('・');
-    return t + '　鍛え ' + n + '回　力 +' + n + (n === 2 ? '　' + best + ' +2' : '');
-  };
+  G.desc = k => G.EQ[k].t;
   if (typeof module !== 'undefined') module.exports = HV;
 })(typeof window !== 'undefined' ? window : globalThis);

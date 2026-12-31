@@ -29,7 +29,7 @@
   /* cfg: { hero:{lv,hp,voice,breath,power,gear:{}}, lotta:{hp,atk}, nils:{hp,atk}, foes:[bestId…], env:[def…], opt:{} } */
   B.create = cfg => {
     const b = { turn: 1, ents: [], power: cfg.hero.power, lv: cfg.hero.lv, voice: cfg.hero.voice, maxVoice: cfg.hero.voice, breath: cfg.hero.breath, gear: cfg.hero.gear || {}, eaten: {}, gold: [], used: {}, last: null, seen: {}, ev: {}, stance: 'fight', opt: cfg.opt || {}, over: null, dmgDealt: 0, casts: 0 };
-    if (b.opt.winter) Object.assign(b, { ink: cfg.hero.ink || {}, slots: (cfg.slots || []).slice(), tags: {}, away: {}, charms: true });
+    if (b.opt.winter) b.ink = cfg.hero.ink || {};
     const P = (id, name, hp, atk, x, y) => { const u = unit({ kind: id, name, tags: 'vita' + (id === 'fin' ? '' : cfg.palKnown ? ' ami' : ''), person: 1, hp, atk }, id, 'a', x, y); if (cfg.tags && cfg.tags[id]) cfg.tags[id].forEach(t => (u.s[L.TAG[t]] = 1)); b.ents.push(u); };
     P('fin', 'フィン', cfg.hero.hp, 3, 455, 560); if (cfg.lotta) P('lotta', 'ロッタ', cfg.lotta.hp, cfg.lotta.atk, 318, 505); if (cfg.nils) P('nils', 'ニルス', cfg.nils.hp, cfg.nils.atk, 178, 580);
     const n = cfg.foes.length, seat = B.seats(n), cnt = {};
@@ -49,6 +49,7 @@
     o = o || {}; if (!u.max || u.gone || u.down) return 0;
     let n = base, k = 1; const s = u.s, d = u.d;
     if (o.w && d.weak && d.weak[o.w]) k *= d.weak[o.w];
+    if (o.w && u.kind==='kagami' && u.m?.open) k *= 1.35;
     if (s.ice && o.phys) { k *= 2; s.ice = 0; s.wet = 0; o.shatter = 1; }
     if (s.stone && !o.pierce) k *= (o.phys && o.hammer) ? 1 : .45;
     if (s.soft || s.hurt || s.burnt) k *= 1.25;
@@ -56,7 +57,6 @@
     if (u.side === 'e') { if (u.size < u.size0) k *= 1.2; if (u.size > u.size0) k *= .85; }
     if (b.stale && u.side === 'e') k *= K.stale[Math.min(b.stale, K.stale.length - 1)]; if (s.hid && u.side === 'e') k *= K.hidden;
     if (u.t.guard) k *= K.guard; if (u.t.brace) k *= K.brace; if (u.side === 'a' && o.mine) k *= .4;
-    if (b.doubled && !o.enemy) k *= 2;
     n = Math.max(base > 0 ? 1 : 0, Math.round(n * k));
     // 敵からの一撃だけが対象。戦闘不能を判定する前に、実際に失うHPを確定する。
     if (o.enemy && K.grit && u.id === 'fin' && u.hp >= u.max * K.grit && n >= u.hp) {
@@ -156,7 +156,9 @@
   function fling(b, e, destId, h) {
     const pw = b.power + (b.gear['+vel'] || 0), to = B.get(b, destId), dim = Math.pow(.45, b.flung || 0); if (!to || to === e) { h.ev = 'nowhere'; return h; }
     const ev = L.apply(e, { w: 'vel', neg: false }, { dest: destId, hit: 1 }); h.ev = ev; if (ev !== 'crash') return h;
-    h.to = destId; const hits = h.chain = [];
+    h.to = destId;
+    if (b.opt.winter && e.d.pair === 'katappo' && to.d.pair === 'katappo') return h;
+    const hits = h.chain = [];
     const base = (K.fling[e.size] + pw) * (1 - K.wear * (e.uses || 0)) + (e.s.stone ? 3 : 0) + (e.side === 'a' && !e.summoned ? (e.id === 'lotta' ? Math.round(e.atk * 1.2) : 0) : 0);
     const T = e.d.wave ? b.ents.filter(q => q.side === to.side && alive(q) && q.max) : [to];
     b.flung = (b.flung || 0) + 1; const n0 = Math.max(1, Math.round((e.d.wave ? 4 + Math.round(pw / 2) : base) * dim)), carry = L.touch(e, to);
@@ -173,7 +175,7 @@
 
   // ---- フィンの番 ----
   B.cost = spell => (spell.who?.sel?.length || 0) + spell.fx.length + (spell.to?.sel?.length || 0);
-  B.voiceCost = (b, spell) => !B.cost(spell) || b.freeCast ? 0 : b.opt?.winter ? root.Ch2.rules.cost(spell, b) : B.cost(spell);
+  B.voiceCost = (b, spell) => !B.cost(spell) ? 0 : b.opt?.winter ? root.Ch2.rules.cost(spell, b) : B.cost(spell);
   B.check = (b, spell) => {
     const n = B.cost(spell), all = spell.fx.concat(spell.who && spell.who.sel || []);
     if (n > b.breath) return 'breath'; if (B.voiceCost(b, spell) > b.voice) return 'voice'; if (all.concat(spell.to?.sel || []).some(w => b.eaten[w])) return 'eaten'; return '';
@@ -216,7 +218,6 @@
     const pick = f => F.filter(f || (() => 1)).sort((p, q) => (q.id === b.focus) - (p.id === b.focus) || p.hp - q.hp)[0], might = (u.t.might ? 1.4 : 1) * (u.size > 1 ? 1.5 : u.size < 1 ? .6 : 1);
     const gap = f => (f.s.ice || f.s.soft || f.t.stun || f.t.bind || f.t.blind || (f.s.up && !f.d.flyer) || f.m && f.m.open) ? K.gap : 1;
     if (u.s.sleep || u.s.ice) { st.act = 'skip'; st.note = u.s.ice ? '{n}は 凍りついて うごけない！' : '{n}は ぐうぐう 眠っている…'; if (u.s.ice) { u.s.ice = 0; u.t.ice = 0; } return st; }
-    if (u.t.still) return null;
     if (act === 'look') return st;
     if (act === 'sing') { st.hits = root.Ch2.rules.sing(b); return st; }
     if (act === 'nanori') return Object.assign(st, root.Ch2.rules.nanori(b));
@@ -231,6 +232,12 @@
     }
     if (act === 'heal') { const g = B.party(b).sort((p, q) => p.hp / p.max - q.hp / q.max)[0]; g.s.hurt = 0; if (K.healRest) u.t.rest = K.healRest + 1; st.hits.push({ id: g.id, ev: 'heal', heal: mend(g, K.heal[0] + b.lv * K.heal[1]) }); return st; }
     if (!F.length) return null;
+    if (b.opt.winter==='snowball') {
+      const f = pick(q=>!q.s.sleep) || pick();
+      st.act='snow';
+      st.hits.push({id:f.id,dmg:strike(b,f,Math.round(u.atk*might*gap(f)),{phys:1}),ko:f.gone==='ko'});
+      return st;
+    }
     if (act === 'fire') { const f = pick(q => !q.s.sleep && !q.d.fireBody && !q.s.wet) || pick(q => !q.d.fireBody) || pick(); const pw = b.power; b.power = Math.round((u.atk - 1) * might * gap(f)); st.hits.push(hitOne(b, f, { w: 'ig', neg: false })); b.power = pw; return st; }
     const smash = act === 'smash', any = () => pick(q => !q.s.sleep) || pick(), f = smash ? (pick(q => q.s.ice) || pick(q => q.s.stone) || any()) : any(), h = { id: f.id, ev: smash ? 'smash' : 'sneak' };
     if (smash && f.s.up && !f.d.flyer) { f.s.up = 0; f.t.up = 0; h.down1 = 1; }
@@ -265,7 +272,7 @@
     if (u.gone || !B.party(b).length) return null; const why = B.blocked(b, u), it = u.intent, st = { type: 'foe', by: u.id, k: it ? it.k : 'idle', hits: [] };
     if (why === 'idle') { st.note = u.d.idleText || '{n}は 様子を うかがっている。'; return st; }
     if (why) {
-      const t = u.t; st.k = 'skip'; st.why = why; st.note = BLOCK[why]; if (why === 'ice') { u.s.ice = 0; t.ice = 0; } if (why === 'blind') t.blind = Math.max(0, t.blind - 1); if (why === 'stun') t.stun = 0; if (why === 'bind') t.bind = 0;
+      const t = u.t; st.k = 'skip'; st.why = why; st.note = u.d.blockText?.[why] || BLOCK[why]; if (why === 'ice') { u.s.ice = 0; t.ice = 0; } if (why === 'blind') t.blind = Math.max(0, t.blind - 1); if (why === 'stun') t.stun = 0; if (why === 'bind') t.bind = 0;
       if (it && it.k === 'hit' && u.m) u.m.charge = 0;
       if (it && it.k === 'charge') {
         // 眠り、角の放電は例外。動きだけを封じても、大技の巡は先送りしない。
@@ -274,18 +281,15 @@
         else u.m.lag = (u.m.lag || 0) + 1;
       }
       if (KIND[why]) t['used_' + KIND[why]] = K.used + 1; if (why !== 'fizzle') t.held = (t.held || 0) + 1;
-      if (KIND[why] && t.held >= K.hold) { t.held = 0; t.firm = K.firm + 1; st.note += '　……でも、目の色が かわった。しばらくは、止められそうにない！'; }
+      if (KIND[why] && t.held >= K.hold) { t.held = 0; t.firm = K.firm + 1; st.note += u.d.pair==='yubikiri'?'　……指に 力が もどった。しばらくは、止められそうにない！':'　……でも、目の色が かわった。しばらくは、止められそうにない！'; }
       if (st.kept) st.note += '　……それでも、力は たまっていく！';
       return st;
     }
-    const br = B.strains(b, u); u.t.held = 0; if (br.length) { st.broke = br[0]; st.pre = BREAK[br[0]]; u.t.stun = 0; u.t.bind = 0; if (u.s.ice) { u.s.ice = 0; u.t.ice = 0; } if (br.includes('blind')) u.t.blind = Math.max(0, u.t.blind - 1); }
-    // ボルグの守りは全体攻撃一回ぶん。全員を守ってから消す。
-    const shield = b.shield && it.k === 'breath';
-    if (shield) { st.shield = 1; b.shield = 0; }
+    const br = B.strains(b, u); u.t.held = 0; if (br.length) { st.broke = br[0]; st.pre = u.d.breakText?.[br[0]] || BREAK[br[0]]; u.t.stun = 0; u.t.bind = 0; if (u.s.ice) { u.s.ice = 0; u.t.ice = 0; } if (br.includes('blind')) u.t.blind = Math.max(0, u.t.blind - 1); }
     const hurt = (g, n, w) => {
       const h = { id: g.id, ev: 'hit' }, o = { enemy: true };
       if (g.t.dodge) { g.t.dodge = 0; return { id: g.id, ev: 'dodge', note: '{n}は ひらりと かわした！' }; }
-      h.dmg = strike(b, g, B.atkOf(u, n) * (shield ? .5 : 1), o);
+      h.dmg = strike(b, g, B.atkOf(u, n), o);
       if (o.grit) h.grit = 1;
       if (g.down || g.gone) { h.down = 1; return h; }
       if (h.dmg) {
@@ -323,7 +327,6 @@
       t.guard = 0; t.brace = 0; t.zapped = 0; if (t.lure) t.lure = 0;
     });
     Object.keys(b.eaten).forEach(w => { if (--b.eaten[w] <= 0) { delete b.eaten[w]; st.notes.push(w); } });
-    if (b.link && !--b.link.t) b.link = null;
     b.voice = Math.min(b.maxVoice, b.voice + K.regen + (b.gear.regen || 0)); b.turn++; B.plan(b); return st;
   };
   B.outcome = b => { if (!B.party(b).some(u => u.id === 'fin')) return 'lose'; if (!B.foes(b).length) return 'win'; return null; };

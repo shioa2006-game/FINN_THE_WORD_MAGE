@@ -465,12 +465,8 @@ HV.castArt = (() => {
   const staves={none:'none',plain:'mebae',oak:'kashi',fire:'hiuchi',wind:'kazakiri',bolt:'inazuma',shade:'kage',ice:'tsurara',mirror:'mizukagami'};
   function drawStaff(c,o) {
     if (o.staff!=='tsurara' && o.staff!=='mizukagami') return false;
-    WinterIcons.staff(c,o.staff,HV.S.mods?.[o.staff]||0);
+    WinterIcons.staff(c,o.staff,0);
     return true;
-  }
-  function drawBands(c,o) {
-    const n=HV.S.mods?.[o.staff];
-    if (n) WinterIcons.forge(c,n,o.staff==='mebae');
   }
   const robes={cape:'seifuku',tabi:'tabi',moss:'koke',seven:'seven',sail:'hofu',snow:'yukiwatari'};
   // 屋内の肩布と屋外の外套の色を、もちものの原画とそろえる。
@@ -481,11 +477,14 @@ HV.castArt = (() => {
     if (a && !a.trio) return HV.winter.draw(c,e,a,t,pose);
     const id=key(e), h=dim(e)[1], o=performanceOf(e,id,t), previous=Uniform.gear;
     if (a?.trio && HV.winter.cloaked()) o.outfit = WinterPeople.coat;
+    if (a?.trio && id==='lotta' && HV.world.get('lottaHat')?.s.returned) Uniform.gear={...previous,hat:false};
+    if (a?.trio && HV.S.step==='j7b' && HV.F('dawn') && id!=='nils' && !e.talk)
+      Object.assign(o,{state:'sleep',action:'idle',amount:1,blink:1,mood:'sleepy',manual:true});
     // 入学前の村でだけ、杖とローブの両方が明示的に「なし」になる。
     if (id==='fin' && e.robe==='none' && e.staff==='none') o.outfit=Uniform.villageFin;
     if (id==='fin') {
       Uniform.gear={...previous,staff:staves[e.staff]||previous.staff,robe:robes[e.robe]||previous.robe};
-      if (HV.S?.ch===2 && window.WinterIcons) Object.assign(Uniform.gear,{drawStaff,drawBands});
+      if (HV.S?.ch===2 && window.WinterIcons) Object.assign(Uniform.gear,{drawStaff});
     }
     try {
       if (a?.trio && e.winterPose) return HV.winter.draw(c,e,a,t,pose);
@@ -493,6 +492,7 @@ HV.castArt = (() => {
         heroes.has(id) ? supporting(c,id,h,o) : companion(c,e,id,h,o);
       // 魔法が避ける位置は帽子の先ではなく、姿勢を反映した両目の中心。
       if (pose) pose.eyes=pts.eyes;
+      if (a?.trio && !HV.world.fighting) HV.winter.art.cord(c,id,pts);
       if (id==='fin' && e.staff==='shade' && pts.tip) {
         const {x,y}=pts.tip;
         HV.pen.glow(c,x,y,11,'#8363ff',.62);
@@ -502,7 +502,7 @@ HV.castArt = (() => {
       if (o.trunk || o.tether) memory.get(e).hand=pts.hand;
       return pts.tip || pts.hand || pts.grip || pts.mouth || null;
     } finally {
-      if (id==='fin') Uniform.gear=previous;
+      Uniform.gear=previous;
     }
   }
   const faces=new Map();

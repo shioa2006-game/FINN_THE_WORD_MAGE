@@ -10,16 +10,15 @@
   const name = e => e.s.hid ? '影' : e.name;
   const place = id => window.WinterMaps.places[id]?.[0] || H.scenes[id]?.name || '';
   const tagLabel = id => C.tags[id]?.label || C.names[id]?.label || C.callable(world()).find(t=>t.name===id)?.label || '名札';
-  const called = q => q?.name ? tagLabel(q.name) : q?.map ? '羅針盤' : q?.gap ? '断面のすきま' :
-    q?.place ? place(q.place) : q?.bag ? H.things[q.bag].name : '';
+  const called = q => q?.owner ? tagLabel(q.owner)+'の持ち物（'+M.targets(q).length+'）' : q?.name ? tagLabel(q.name) : q?.map ? '羅針盤' :
+    q?.bag ? H.things[q.bag].name : '';
   const letterWord = w => ({ice:'ak',heavy:'ruf',small:'gran'})[w] || w;
   const letterName = w => ({name:'名前',ice:'氷',heavy:'重さ',small:'小ささ'})[w] || words[w]?.kana || '';
   const positive = tok => tok.w === 'mira' && !tok.neg;
-  const paired = () => W.fighting && C.asCharm(lang.read(Q.fx).list)==='futatsu' && U.targets()[0]?.side==='a';
-  M.copies = () => lang.read(Q.fx).list.some(positive) && !paired();
-  M.remote = q => !!(q?.name || q?.place || q?.map || q?.gap || q?.bag);
+  M.copies = () => lang.read(Q.fx).list.some(positive);
+  M.remote = q => !!(q?.name || q?.owner || q?.map || q?.bag);
   M.needTo = list => !!Q.who && (list.some(positive) || Q.who.bag && list.some(t=>t.w==='vel'&&!t.neg));
-  M.targets = who => !who?.name ? [] : W.fighting ? C.rules.find(H,H.bt,who) : C.callee(H,world(),who.name);
+  M.targets = who => who?.owner ? (C.lesson(world()) ? C.clothes(world(),who.owner) : []) : !who?.name ? [] : W.fighting ? C.rules.find(H,H.bt,who) : C.callee(H,world(),who.name);
   const source = () => U.targets().length===1 ? U.targets()[0] : null;
   const letters = () => {
     const e=source();
@@ -40,11 +39,12 @@
     }
     return {who:Q.who&&{...Q.who},fx:Q.fx.slice(),to,letter:Q.letter};
   };
-  const hasTags = () => H.S.tags?.length || H.F('tagbook');
+  const hasTags = () => H.S.tags?.length || H.F('tagbook') || C.lesson(world());
   const listed = id => C.callable(world()).some(q=>q.name===id);
   // 入れ直しや時間切れで元の字が変わる。前の文の字・宛先をそのまま使わない。
   let lastSource;
   M.validate = () => {
+    if(Q.who?.owner && !C.lesson(world())) Q.who=null;
     if(Q.who?.name && !listed(Q.who.name) || Q.who?.bag && !C.bagged(world()).includes(Q.who.bag)) Q.who=null;
     if(Q.to?.name && !listed(Q.to.name)) Q.to=null;
     if(!M.copies()){
@@ -67,54 +67,39 @@
   }
   const button = (label, attr) => '<button type="button" class="sw extra" '+attr+'>'+label+'</button>';
   M.reviewLabels=()=>({who:called(Q.who),to:called(Q.to),letter:letterName(Q.letter)});
-  // 地図の札に答えるのは街灯や時計塔。届かない語や複合文は結果を断定しない。
-  const farText={
-    town:{ig:'ソルベリの街灯に、火をともす',lumi:'ソルベリの町の灯りを、明るくする'},
-    village:{vel:'ミルデ村の時計塔の針を、進める','-vel':'ミルデ村の時計塔の針を、休ませる'},
-    court:{ig:'中庭の噴水を、あたためる',som:'中庭の噴水を、眠らせる'},
-    library:{som:'大図書館の大辞典を、静かに眠らせる',ami:'大図書館の大辞典に、よびかける'},
-    hill:{vel:'風車の丘の風車を、回す',ak:'風車の羽根の霜を、水で流す'},
-    forest:{som:'シダルの森の大木を、眠らせる',lumi:'シダルの森の奥に、光を送る'}
-  };
-  function distant(who){
-    const {list,dangling}=lang.read(Q.fx), id=Q.who.place, t=list[0];
-    if(dangling)return who+'へ、'+lang.kana(Q.fx)+'・……';
-    if(!list.length)return who+'に、……';
-    if(id && list.length===1 && C.farHit(world(),id,t)==='far:ok'){
-      const text=farText[id]?.[(t.neg?'-':'')+t.w];
-      if(text)return text;
-    }
-    return who+'へ、'+lang.kana(Q.fx)+'と 呼びかける';
-  }
   M.panel = (pn,T,need) => {
+    const prompt=H.$('#winterAction');
+    const action=!H.busy()&&!W.fighting&&W.place&&H.story.cur()?.at===W.place&&C.prompt(world());
+    prompt.hidden=!action;
+    if(action)prompt.textContent=action[0]+' ›';
     const copy=M.copies(), from=called(Q.who), w=Q.letter;
     const dest=Q.to?.sel ? lang.phrase(Q.to.sel)+'（'+M.destinations().length+'）' : called(Q.to);
     if(hasTags()){
-      const text=W.fighting&&H.bt.slots?.length ? '名札・しおり' : '名札帳';
+      const text=C.lesson(world())?'授業の札':'名札帳';
       $('.who label',pn).insertAdjacentHTML('beforeend',button(text,'data-names="who"'));
-      if(need) $('.to label',pn).insertAdjacentHTML('beforeend',button('名札帳','data-names="to"'));
+      if(need) $('.to label',pn).insertAdjacentHTML('beforeend',button(text,'data-names="to"'));
     }
     if(from) $('.who .in',pn).innerHTML='<button class="pt" data-drop="">'+(Q.who.name?'名札・':'')+esc(from)+' ×</button>';
     if(dest) $('.to .in',pn).textContent=(Q.to?.name?'名札・':'')+dest.replace(/すべて（(\d+)）$/,' ×$1');
     const line=$('.tr .ln',pn), who=from || (Q.who?.sel ? lang.phrase(Q.who.sel) : T.map(name).join('、'));
     const to=dest || (Q.to&&W.get(Q.to)?name(W.get(Q.to)):'');
-    if(from||dest||copy||paired()){
+    if(from||dest||copy){
       const action=lang.deed(Q.fx,to,{fly:need,spin:T.some(e=>e.d.wheel)});
-      const far=Q.who?.place || (!W.fighting && Q.who?.name && !T.length);
-      line.textContent='「'+(far?distant(who):(who||'……')+'を、'+(action||'……'))+'」';
-      if(paired()) line.textContent='「'+who+'と、'+(to||'……')+'を結ぶ」';
+      line.textContent='「'+(who||'……')+'を、'+(action||'……')+'」';
+      if(!W.fighting && Q.who?.name&&!T.length) line.textContent=who+'は ここにはいない。返事だけなら 聞こえるかも。';
+      if(!W.fighting && T.some(e=>e.id==='lostsock') && Q.to?.name==='pupilB')
+        line.textContent+='　つま先が くいっと 引かれた！';
       if(copy && Q.who){
         $('.to label',pn).insertAdjacentHTML('beforeend',button('条件','data-condition'));
         $('.fx .in',pn).insertAdjacentHTML('beforeend',button(w?'写す字・'+letterName(w):'字をえらぶ','data-select'));
         $('.fx .in',pn).scrollLeft=$('.fx .in',pn).scrollWidth;
         const msg=why();
-        const aim=Q.to?.place==='town' && C.farHit(world(),'town',{w},true)==='far:ok'?'ソルベリの街灯':to;
+        const aim=to;
         const deed=action.replace(/写す|写して|うつす|うつして/g,m=>(aim||'どこか')+'へ'+m);
         line.textContent=msg || '「'+who+'の'+letterName(w)+'を、'+deed+'」';
         return msg;
       }
     }
-    if(W.fighting && [Q.who?.name,Q.to?.name].some(id=>id&&H.bt.away?.[id]>0)) return 'その札は、カラスが くわえている。';
     return '';
   };
   function accept(slot,q){
@@ -187,7 +172,6 @@
     };
     if(hasTags())entry('名札帳',()=>M.tags(slot));
     if(!W.fighting && !to && C.bagged(world()).length)entry('落としものの かご',()=>M.basket());
-    if(!W.fighting && H.F('tagbook') && (!to||M.copies()))entry('地図で えらぶ',()=>M.map('spell'));
     if(to && M.copies())entry('言葉で えらぶ',conditions);
     $('.picker',o).before(menu);
   };
@@ -224,77 +208,47 @@
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="'+signs[id]+'"/></svg>';
   }
   const borrowed=id=>id==='johanna'&&!H.F('tagbook') || id==='petterbro'&&!H.F('q_reel2');
-  const reply=id=>{
-    const t=C.tags[id]?.battle;
-    return t&&C.when(world(),t.open) ? t.t : '「がんばれー！」 声が 三つ もどる。';
-  };
   M.tags=(slot='who',layer='')=>new Promise(resolve=>{
     const S=H.S, w=world(), battle=W.fighting&&slot!=='manage', manage=slot==='manage';
-    const slots=battle?H.bt.slots||[]:S.slots;
-    const cap=H.winter.capacity();
     const visible=C.callable(w);
     const white=H.F('white_pupilB');
-    const marks=C.when(w,'step>=m2') && (H.F('in_m2')||C.done(w,'m2'));
     // 呪文の相手を選ぶだけなら、まだ帳面の中の頁を読んでいない。
     function openBook(){
       if(H.F('tagbook')&&!H.F('openedbook')){ H.setF('openedbook'); if(!battle&&!H.busy()) H.save(); }
     }
     if(manage)openBook();
     if(white) visible.unshift({name:'pupilB',label:'白い名札'});
-    const title=manage?(marks?'読む・しおりを はさむ':'名前を 読む'):slot==='who'?'どれを':'どこへ';
+    const title=manage?'名前を 読む':slot==='who'?'どれを':'どこへ ・ 送り先の本人';
     const total=S.tags.filter(id=>C.tags[id]&&!borrowed(id)).length;
     const o=U.modal('<h2>'+(H.F('tagbook')?'名札帳':'授業の札')+'<small>'+title+
-      (H.F('tagbook')?'　'+total+' / '+C.TAGS.length:'')+'</small></h2><div class="ribbons"></div>'+
+      (H.F('tagbook')?'　'+total+' / '+C.TAGS.length:'')+'</small></h2>'+
       '<div class="magicOptions"></div><div class="signatures"></div><div class="tagNote" hidden></div>'+
       (H.F('tagbook')?'<p class="blankPage">'+C.lastPage+'</p>':''),'big names',layer,resolve);
-    const rack=$('.ribbons',o), grid=$('.signatures',o), note=$('.tagNote',o);
+    const grid=$('.signatures',o), note=$('.tagNote',o);
     function paint(){
-      if(marks){
-        const rule=battle?'声 ２　手番はそのまま。一巡に一人、一戦で一度ずつ。':'戦いで呼ぶ人　'+slots.length+' / '+cap+'　しおりを押すと、つけ外しできる。';
-        rack.innerHTML='<h3>しおり<small>'+rule+'</small></h3><div>'+slots.map(id=>{
-          const why=battle?H.winterFight.tagWhy(id):'';
-          return '<button class="btn" data-call="'+id+'" '+(why?'disabled':'')+'>'+H.inlay.icon('bookmark')+
-            esc(tagLabel(id))+(battle?'を 呼ぶ':' ×')+'<small>'+esc(why||reply(id))+'</small></button>';
-        }).join('')+'</div>';
-        if(!slots.length) rack.insertAdjacentHTML('beforeend','<p>しおりの名札は まだないよ。</p>');
-        for(const b of rack.querySelectorAll('[data-call]')) b.onclick=ev=>{
-          ev.stopPropagation(); const id=b.dataset.call;
-          if(!battle)return toggle(id);
-          o.close();H.winterFight.tag(id);
-        };
-      }
       grid.innerHTML=visible.map(({name:id,label})=>{
-        const blank=id==='pupilB'&&white, stolen=battle&&H.bt.away?.[id]>0;
-        const has=S.tags.includes(id), canMark=has&&!blank&&!borrowed(id)&&C.tags[id]&&marks&&!battle;
-        const disabled=blank||stolen||manage;
-        const mark=canMark?'<button data-slot="'+id+'" aria-label="'+esc(label)+'のしおり" aria-pressed="'+slots.includes(id)+'">'+H.inlay.icon('bookmark')+'</button>':'';
-        const note=stolen?'あと '+H.bt.away[id]+' 巡':borrowed(id)?'借りた札':blank?'……':C.names[id]?.t?'紙きれ':!has?'仮の名':'';
-        return '<div class="signature"><button data-tag="'+id+'" '+(disabled&&!manage?'disabled':'')+'>'+
-          (blank?'':signature(id))+'<b>'+esc(label)+'</b>'+(note?'<small>'+note+'</small>':'')+'</button>'+
-          '<button data-note="'+id+'" aria-label="'+esc(label)+'の頁">'+H.inlay.icon('book')+'</button>'+mark+'</div>';
+        const blank=id==='pupilB'&&white;
+        const lesson=C.lesson(w), has=S.tags.includes(id);
+        const note=lesson||borrowed(id)?'借りた札':blank?'……':!has?'仮の名':'';
+        const option=lesson&&slot==='who'?'<button class="btn gold" data-owner="'+id+'">持ち物 3つ</button>':
+          '<button data-note="'+id+'" aria-label="'+esc(label)+'の頁">'+H.inlay.icon('book')+'</button>';
+        return '<div class="signature'+(lesson?' lesson':'')+'"><button data-tag="'+id+'" '+(blank&&!manage?'disabled':'')+'>'+
+          (blank?'':signature(id))+'<b>'+esc(label)+(lesson?' 本人':'')+'</b>'+(note?'<small>'+note+'</small>':'')+'</button>'+option+'</div>';
       }).join('');
-    }
-    function toggle(id){
-      const at=slots.indexOf(id);
-      if(at>=0)slots.splice(at,1);
-      else if(slots.length>=cap){$('h3 small',rack).textContent='いっぱいだ。上のしおりを一枚はずしてから、はさもう。';rack.scrollIntoView({block:'nearest'});se('ng');return;}
-      else slots.push(id);
-      se('page');paint();if(!H.busy())H.save();
     }
     function detail(id){
       openBook();
-      const d=C.tags[id], intro=C.names[id]?.t, blank=id==='pupilB'&&white;
+      const d=C.tags[id], blank=id==='pupilB'&&white;
       const found=d&&S.tags.includes(id)&&!borrowed(id);
       const here=found&&!blank?C.where(w,id):[];
-      const text=blank?'……':intro||(!found&&!borrowed(id)?'聞いた名前を、書きとめておいた。':d.hand+'。　'+d.sign);
+      const text=blank?'……':!found?'聞いた名前を、書きとめておいた。':d.hand+'。　'+d.sign;
       const n=1+(w.n('t_'+id)||0);
       const notes=found&&!blank?d.notes.slice(0,n).map(t=>'<p>'+esc(t)+'</p>').join(''):'';
-      const lines=found&&!blank?Object.keys(S.tagLines[id]||{}).filter(k=>d.say[k]).map(k=>'<p>'+words[k].kana+'　「'+esc(d.say[k])+'」</p>').join(''):'';
+      const lines=found&&!blank?Object.keys(S.tagLines[id]||{}).filter(k=>d.say[k]).map(k=>'<p>'+esc(words[k.replace('-','')]?.kana||'')+'　「'+esc(d.say[k])+'」</p>').join(''):'';
       grid.hidden=true;note.hidden=false;
       note.innerHTML='<button class="btn" data-all>← 一覧</button><h3>'+(blank?'白い名札':signature(id)+esc(tagLabel(id)))+'</h3>'+
         '<p>'+esc(text)+'</p>'+notes+lines+
-        (here.length?'<p>いまいる所　'+here.map(place).map(esc).join('、')+'</p>':'')+
-        (marks&&found&&!blank?'<p>戦いの返事　'+esc(reply(id))+'</p>':'');
+        (here.length?'<p>いまいる所　'+here.map(place).map(esc).join('、')+'</p>':'');
       $('[data-all]',note).onclick=()=>{grid.hidden=false;note.hidden=true;$('[data-note="'+id+'"]',grid)?.focus();};
       $('[data-all]',note).focus();
     }
@@ -315,7 +269,7 @@
     grid.onclick=ev=>{
       const b=ev.target.closest('button');if(!b||b.disabled)return;
       ev.stopPropagation();
-      if(b.dataset.slot)return toggle(b.dataset.slot);
+      if(b.dataset.owner){o.close();accept(slot,{owner:b.dataset.owner});return;}
       if(b.dataset.note||manage)return detail(b.dataset.note||b.dataset.tag);
       o.close();accept(slot,{name:b.dataset.tag});
     };
@@ -332,16 +286,16 @@
     }
   };
 
-  // 地図は一枚。移動と詠唱では選べる札が異なる。塔の窓には登った層だけを描く。
+  // 地図から現地へ移動する。魔法を試せる絵は、湖を探す羅針盤。
   function mapState(){
     const w=world();
     const open=Object.keys(window.WinterMaps.places).filter(id=>id==='tower'?
       Object.keys(window.WinterMaps.rooms).some(k=>C.openNow(w,k)):C.openNow(w,id));
     return {
       nameplates:false, current:W.place, goal:H.story.where(), open,
-      night:['night1','solstice'].includes(w.ph) || ['o1','o1b'].includes(w.step),
-      travellers:w.step==='j2', lamps:C.done(w,'j2') || w.step!=='j2'&&H.F('far_town'),
-      lake:H.F('lake'), drifts:w.ph==='morrow', end:w.step==='xx', dawn:H.F('dawn'),
+      night:C.night(w),
+      travellers:w.step==='j2', lamps:C.when(w,'step>=j1'),
+      lake:H.F('lake'), drifts:false, end:w.step==='xx', dawn:w.step==='y1',
       returned:Object.keys(window.WinterMaps.windows).filter(k=>H.F('back_'+k)),
       visited:Object.keys(window.WinterMaps.rooms).filter(k=>H.F('tower_'+k)||W.place===k),
       landing:H.F('tower_landing')||C.openNow(w,'landing')
@@ -373,13 +327,8 @@
   }
   M.map=forced=>new Promise(resolve=>{
     const A=window.WinterMaps,w=world(),here=W.place, step=H.story.cur(), opt=mapState();
-    const story=here===step.at && ['j2','j5','y1'].includes(w.step);
-    const lookForGap=w.step==='j5'&&here==='tw5';
-    const to=!!(M.copies()&&(!Q.to||Q.focus==='to'));
-    const known=H.F('tagbook') || story;
-    const fixed=!!step.stay&&here===step.at || H.busy();
-    let spell=!!(forced==='spell' || story || to), tower=lookForGap;
-    const canVisit=id=>H.places[id]?.open() && !(id==='tw6'&&w.step==='j5');
+    let tower=false;
+    const canVisit=id=>H.places[id]?.open();
     const area=id=>C.places[id]?.tower?'tower':id==='home'?'village':id;
     const goal=H.story.where();
     const o=U.modal('<h2></h2><div class="mapw"></div>','atlas winterAtlas','',resolve);
@@ -388,19 +337,8 @@
     };
     function select(id){
       if(id==='tower'){tower=true;se('page');paint();return;}
-      if(spell){
-        const choice=id==='gap'?{gap:6}:id==='compass'?{map:id}:{place:id};
-        o.close();accept(to?'to':'who',choice);return;
-      }
-      if(here===id)return;
-      if(fixed||!canVisit(id))return;
-      if(id==='tw5'&&w.step==='j1'&&!H.F('in_j1')){
-        const msg=C.part('j1').confirm;
-        const ask=U.modal('<h2>五層へ のぼる？</h2><p>'+esc(msg)+'</p><div class="opts">'+
-          '<button class="btn gold" data-ascent>のぼる</button><button class="btn" data-x>あとで</button></div>','','top');
-        $('[data-ascent]',ask).onclick=ev=>{ev.stopPropagation();ask.close();finish(id);};
-        return;
-      }
+      if(id==='compass'){o.close();accept('who',{map:id});return;}
+      if(here===id||!canVisit(id))return;
       finish(id);
     }
     function paint(){
@@ -413,22 +351,21 @@
         b.onclick=ev=>{ev.stopPropagation();se('page');fn();paint();};title.append(b);
       };
       if(tower)mode('← 地図','region',false,()=>tower=false);
-      if(!fixed)mode('移動','move',!spell,()=>spell=false);
-      if(known)mode('遠よび','spell',spell,()=>spell=true);
-      title.append(H.el('small','',esc(spell?(to?'「どこへ」写す場所をえらぶ':'「どれを」呼びたい絵をえらぶ'):H.story.goal()||'行きたい場所を えらぶ')));
+      title.append(H.el('small','',esc(H.story.goal()||'行きたい場所を えらぶ')));
       sheetMap(o,tower,opt)(1.4);
       const put=(id,data)=>{
         const current=tower?here:area(here), next=tower?goal:area(goal);
-        const badge=!spell&&id!=='tower'&&H.sides.badge(id)?'たのみごと':'';
-        pin(o,id,data,!spell&&current===id,!spell&&next===id,badge,select);
+        const badge=id!=='tower'&&H.sides.badge(id)?'たのみごと':'';
+        const reason=C.reason(w,id);
+        pin(o,id,data,current===id,next===id,reason||badge,select);
+        if(!canVisit(id)&&reason) H.$('#map-'+id,o).disabled=true;
       };
       if(tower){
         for(const [id,[label,y]] of Object.entries(A.rooms)){
-          if(!canVisit(id) || spell&&!opt.visited.includes(id))continue;
+          if(!canVisit(id)&&!C.reason(w,id))continue;
           put(id,[opt.visited.includes(id)?H.scenes[id].name:'第'+C.places[id].tower+'層へ',703,y,366,y,236,45]);
         }
         if(canVisit('landing'))put('landing',A.landing);
-        if(lookForGap&&spell&&!to)put('gap',['すきま',703,161,366,161,224,49]);
         return;
       }
       const showTower=Object.keys(A.rooms).some(canVisit)||canVisit('landing');
@@ -438,24 +375,18 @@
         if(id==='hall'&&showTower)data[1]=397;
         put(id,data);
       }
-      if(here==='village'&&canVisit('home')&&!spell)put('home',['家に入る',108,480]);
-      if(spell&&!to&&!opt.lake)put('compass',['羅針盤',92,260,92,190,108,112]);
+      if(canVisit('home'))put('home',['フィンの家',108,484]);
+      if(canVisit('west'))put('west',['町の西口',350,337]);
+      if(!opt.lake&&C.when(w,'step>='+C.mapArt.compass.from))put('compass',['羅針盤',92,260,92,190,108,112]);
     }
     paint();
   });
-  // 呼ばれた場所の変化だけを描く。離れた場所の実体や移動判定には触れない。
-  M.answer=c=>new Promise(resolve=>{
-    const town=C.townLit(c), id=town?'town':c.who.place;
-    const compass=c.who.map==='compass'&&c.ok;
-    if(!compass&&!C.far[id])return resolve();
-    const opt=mapState();
-    if(compass){opt.lake=true;opt.drifts=true;}
-    else opt.call=id==='village'&&c.words.some(t=>t.w==='vel'&&t.neg)?'rest':id;
-    if(id==='town') opt.lamps=false;
-    const title=compass?'羅針盤の下':place(id);
-    const o=U.modal('<h2>'+esc(title)+'</h2><div class="mapw"></div>','atlas','',resolve);
+  // 羅針盤そのものにかけた魔法で湖を発見する。
+  M.answer=()=>new Promise(resolve=>{
+    const opt={...mapState(),lake:true};
+    const o=U.modal('<h2>羅針盤の下</h2><div class="mapw"></div>','atlas','',resolve);
     const draw=sheetMap(o,false,opt), start=performance.now(), done=o.close;
-    const duration=(id==='town'?2700:1550)/(H.speed*(H.opts.fast?2:1));
+    const duration=1550/(H.speed*(H.opts.fast?2:1));
     let last=-100;
     function tick(now){
       if(o.close!==done||!o.classList.contains('on'))return;
@@ -523,14 +454,6 @@
         for(const [i,row] of q.demo.entries()){
           if(stop)break;
           Object.assign(Q,empty);
-          if(row.battle){
-            await show('「どれを」の名札帳を ひらく。','[data-names=who]');
-            const sample=H.el('div','demoRibbon',H.inlay.icon('bookmark')+tagLabel(row.call)+'を 呼ぶ　声 ２');
-            note.after(sample);
-            for(const line of q.lines)await show(line,'.demoRibbon',1900);
-            sample.remove();
-            continue;
-          }
           const label=called(row.who)||W.get(row.who.id)?.name;
           await show('「どれを」に '+label+'。',row.who.name?'[data-names=who]':'.box.who');
           Q.who=row.who;

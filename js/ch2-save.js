@@ -4,25 +4,27 @@
   const U = H.ui, S = H.store, F = H.flow = {}, $ = H.$;
   const names = {rec:'じっけん記録', beasts:'いきもの', calmed:'おだやかに', white:'白いもの',
     shade:'影だけの忘れもの', side:'たのまれごと', words:'出会ったことば', tags:'名札',
-    lost:'落としもの', vials:'小びん', mirages:'うつりもの', charms:'まじない'};
+    lost:'落としもの', vials:'小びん', mirages:'うつりもの'};
   const keys = Object.keys, size = x => keys(x).length, dict = o => !!o && typeof o === 'object' && !Array.isArray(o);
   const has = (o,k) => typeof k === 'string' && !!o && Object.hasOwn(o,k);
   const list = (a,ok) => Array.isArray(a) && a.every(ok) && a.length === new Set(a).size;
   const word = k => has(H.WORDS,k), tag = k => has(C?.tags,k);
   const first = H.chapters.get(1);
   // 一部の台本だけが通信失敗しても、読めない記録や段飛ばしとして扱わない。
-  F.ready = () => !!(H.chapters.get(2)?.steps.length === 49 && H.winter?.ready && H.winter.season &&
-    H.winter.cast && H.winter.guide && H.winterFight?.setup && H.winterMagic?.tags && H.WORDS.mira &&
-    C?.carry && C.MUST && C.react && C.records && C.tags && C.talk && C.reply && C.fights && C.sides);
-  F.fields = ['tags','slots','mods','charms','tagLines','ink'];
+  F.ready = () => !!(H.chapters.get(2)?.steps.length === 46 && H.winter?.ready && H.winter.season &&
+    H.winter.art && H.winter.sideMark && H.winter.cast && H.winter.guide && H.winterFight?.setup && H.winterMagic?.tags && H.WORDS.mira &&
+    C?.carry && C.prompt && C.cast && C.MUST && C.react && C.records && C.tags && C.talk && C.reply && C.fights && C.sides);
+  F.fields = ['tags','tagLines','ink'];
   F.validState = s => {
     const a = s.f.ch1;
     const ranks = (o,ok) => dict(o) && keys(o).every(k => ok(k) && [0,1,2].includes(o[k]));
-    return list(s.tags,tag) && list(s.slots,k => s.tags.includes(k)) && s.slots.length <= 3 &&
-      ranks(s.ink,word) && ranks(s.mods,k => has(H.gear.EQ,k)) &&
+    return list(s.tags,tag) && s.f.winter===6 &&
+      (!has(s.f,'signal') || Number.isInteger(s.f.signal) && s.f.signal>=1 && s.f.signal<=7) &&
+      (!has(s.f,'stars') || Array.isArray(s.f.stars) && s.f.stars.length===3 &&
+        s.f.stars.every(t=>dict(t) && [0,1].includes(t.light) && [0,1].includes(t.fly))) &&
+      ranks(s.ink,word) &&
       dict(s.tagLines) && keys(s.tagLines).every(k => tag(k) && dict(s.tagLines[k]) &&
         keys(s.tagLines[k]).every(id => has(C.tags[k].say,id) && s.tagLines[k][id] === 1)) &&
-      dict(s.charms) && keys(s.charms).every(k => has(C.charms,k)) &&
       dict(a) && keys(a).every(k => ['white','shade','side','duelN','kage','kindw'].includes(k)) &&
       list(a.white,k=>typeof k === 'string') && dict(a.shade) && dict(a.side) &&
       Number.isInteger(a.duelN) && a.duelN >= 0 && ['','won','calm'].includes(a.kage) &&
@@ -77,7 +79,6 @@
       for (const k of C.SHADES) if (s.f['shade_'+k]) add('shade',k);
       for (const k of keys(C.sides)) if (s.f['q_'+k+'2']) add('side',k);
       for (const k of keys(C.lost)) if (s.f['back_'+k]) add('lost',k);
-      for (const k of keys(C.charms)) if (s.charms[k] || s.f['charm_'+k]) add('charms',k);
       for (const kind of ['vials','mirages']) for (const [k,q] of Object.entries(C[kind]))
         if (s.f[q.flag || k]) add(kind,k);
     }
@@ -199,7 +200,6 @@
         case 'white': return first.sides.nameOf(k)+'（'+H.WORDS[col.white[k].word].kana+'）';
         case 'beasts': case 'calmed': return H.beasts[k].name;
         case 'mirages': return C.mirages[k].what;
-        case 'charms': return C.charms[k].name;
         default: return H.things[k]?.name;
       }
     };

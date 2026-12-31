@@ -68,12 +68,7 @@
     gear: (b, o) => { const S = HV.S, h = HV.gear.hero(S), E = HV.gear.EQ, sl = { staff: '杖', robe: 'ローブ', charm: 'おまもり' }; b.innerHTML = `<h2>もちもの<small>Lv${h.lv}　HP ${h.hp}　声 ${h.voice}　息 ${h.breath}語　魔法の力 ${h.power}　${S.coin}コイン</small></h2>${Object.keys(sl).map(s => `<p style="font-weight:800;margin-top:10px">${sl[s]}</p><div class="list">${S.bag.concat(s === 'charm' ? ['none'] : []).filter(k => E[k].slot === s).map(k => `<button type="button" class="it ${S.eq[s] === k ? 'eqd' : ''}" data-e="${k}"><b>${E[k].name}</b>${HV.gear.desc(k)}</button>`).join('')}</div>`).join('')}<p style="font-weight:800;margin-top:10px">どうぐ（戦いで つかう）</p><div class="list">${HV.gear.stock().map(k => `<div class="it" data-stock="${k}"><b>${HV.gear.ITEMS[k].name} ×${S.items[k] || 0}</b>${HV.gear.ITEMS[k].t}</div>`).join('')}</div>`; HV.paintItems(b); b.querySelectorAll('[data-e]').forEach(q => { q.onclick = e => { e.stopPropagation(); const k = q.dataset.e; S.eq[E[k].slot] = k; se('item'); K.wear(); PG.gear(b, o); b.querySelector('[data-e="' + k + '"]')?.focus({preventScroll:true}); HV.save(); }; }); },
   };
   K.wear = () => { const f = W.get('fin'), S = HV.S, E = HV.gear.EQ; if (f && !HV.ph('village')) { f.staff = (E[S.eq.staff] || {}).look; f.robe = (E[S.eq.robe] || {}).look; } U.refresh(); };
-  K.gearModal = () => new Promise(r => { const o = U.modal('<div class="bd"></div><div class="opts"><button type="button" class="btn" data-ribbons hidden>しおりを はさみなおす</button><button type="button" class="btn gold" data-x>これで いく</button></div>', 'big', '', () => r()); PG.gear(o.querySelector('.bd'), o);
-    if (HV.S.ch === 2 && HV.F('in_m2')) {
-      const btn = o.querySelector('[data-ribbons]');
-      btn.hidden = false;
-      btn.onclick = e => { e.stopPropagation(); HV.winterMagic.tags('manage','top'); };
-    }
+  K.gearModal = () => new Promise(r => { const o = U.modal('<div class="bd"></div><div class="opts"><button type="button" class="btn gold" data-x>これで いく</button></div>', 'big', '', () => r()); PG.gear(o.querySelector('.bd'), o);
   });
   HV.give = (k, quiet) => { const S = HV.S, e = HV.gear.EQ[k]; if (S.bag.includes(k)) return; S.bag.push(k); se('item'); U.toast(`<b>${e.name}</b>を 手に入れた！<br>${e.t}`, 'gold', 4200); const cur = HV.gear.EQ[S.eq[e.slot]], v = q => (q.power || 0) * 6 + (q.hp || 0) * .5 + (q.voice || 0) + (q.breath || 0) * 8 + (q.regen || 0) * 5; if (!quiet && v(e) > v(cur)) { S.eq[e.slot] = k; K.wear(); HV.later(() => U.toast(`さっそく 身につけた。（かえるときは 魔法書の「もちもの」）`), 900 / HV.speed); } };
   // ---- 店 ----

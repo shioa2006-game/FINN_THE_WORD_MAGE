@@ -11,7 +11,6 @@
   };
   Object.assign(G.NEED, C.level.need);
   const kana = k => H.WORDS[k]?.kana || ({ice:'氷', heavy:'重さ', small:'小ささ'})[k] || '字';
-  const label = k => C.tags[k]?.label || H.things[k]?.name;
   const itemCount = k => H.S.items[k] || 0;
 
   // 三つの声と十四の文は戦いの前に選ぶ。やり直しても同じ相手。
@@ -33,6 +32,7 @@
     if (result === 'flee') return result;
     const win = result === 'win', resolved = win || f.anyEnd;
     const calm = win && (H.fight.last.every(e => e.g === 'calm' || e.g === 'flee') || f.command && H.F(f.command.set));
+    if (win && id==='mogomogo' && H.fight.last.some(e=>e.sent)) H.setF('voice_sent');
     if (resolved) H.setF('f_'+id, H.S.f['f_'+id] || today());
     H.setF((win ? (calm && !f.soft ? 'c_' : 'w_') : 'l_')+id, today());
     if (!cfg.guestHit) await say(win ? f.win : f.lose);
@@ -45,7 +45,7 @@
         else s.beasts[k].w++;
       });
     }
-    // 二章は力で倒してもしずめても、同じ経験。教室と雪合戦は負けても同じ。
+    // 力で倒してもしずめても、同じ経験。雪合戦は負けても同じ。
     if (!won) {
       const xp = C.expOf(id,H.beasts), coins = f.foes.reduce((a,k) => a + H.beasts[k].coin,0);
       s.coin += coins; H.gain(xp,1);
@@ -66,44 +66,61 @@
     for (const u of b.ents) {
       if (u.side === 'e') {
         const d = H.things[u.d.art], art = window.WinterCreatures?.list.find(q => q.id === u.d.art);
+        // 反射は杖を使わず鏡面中央から放つ。人間の腕の補間を通さない。
+        if(u.kind==='kagami')u._tip={x:0,y:-171};
         u.d = { ...u.d, w:art?.w || d?.w || 142, h:art?.h || d?.h || 170 };
       } else if (u.side === 'o') {
         Object.assign(u.s, u.d.st);
         if (u.kind === 'candle') { u.s.fire = 1; u.s.light = 1; }
         if (cfg.winter === 'snowball') {
-          if (u.kind === 'icefountain') { u.x = 700; u.y = 540; }
-          else { u.x = 858; u.y = 601; }
+          u.x = 727; u.y = 434;
         }
       }
     }
-    if (cfg.helper) addPerson(b,cfg.helper.who,[610,535],true);
+    if (cfg.winter==='snowball') {
+      B.foes(b).forEach((u,i)=>{u.x=[1055,1196,1345][i];u.y=[548,480,586][i];});
+      R.snowRound(H,b);
+    }
+    if (cfg.winter==='mogomogo') {
+      B.foes(b).forEach((u,i)=>{u.x=962+191*i;u.y=i===1?477:592;});
+      B.get(b,'env1').y=558;
+    }
+    if (cfg.winter==='katappo') B.foes(b).forEach((u,i)=>{u.x=982+290*i;u.y=563;});
+    if (cfg.winter==='yubikiri') B.foes(b).forEach((u,i)=>{u.x=1033+185*i;u.y=560;});
+    if (cfg.winter==='tsurara') B.foes(b).forEach((u,i)=>{
+      u.x=908+182*i;u.y=i%2?611:443;
+      u._h=u.s.perch?0:56;
+    });
+    if (cfg.helper) addPerson(b,cfg.helper.who,[594,568],true);
   };
   function addPerson(b,k,at,ghost=false) {
     const u = H.laws.make(H.things[k],k);
     Object.assign(u,{side:'o',x:at[0],y:at[1],t:{},ghost});
     b.ents.push(u);
   }
-  async function face(b, name, back) {
-    const f = C.fights.kagami.faces[name], u = b.ents.find(q => q.kind === 'kagami');
-    u.winterPose = back ? '' : f.pose;
-    await say(back ? f.back : f.txt);
+  // 上段の声・コウモリも、着地したときは塔の床まで下りる。
+  function landing(b) {
+    for(const u of B.foes(b)) {
+      if (u.kind==='mogomogo' && u.no===2) u.y=u.s.heavy?558:477;
+      if (u.kind==='tsurara' && u.no%2) u.y=u.s.heavy?568:443;
+    }
   }
   async function turn(b) {
-    // 返事は一手を使わない。二度目の入力で写しや休みの巡を進めない。
-    if (b.seenTurn === b.turn) return;
-    b.seenTurn = b.turn;
-    const f = C.fights[b.opt.winter], stolen = Object.keys(b.away);
-    const v = R.turn(H,b);
-    for (const q of stolen) if (!b.away[q]) U.log(label(q)+'の 名札が もどってきた。');
+    const f = C.fights[b.opt.winter];
+    R.turn(H,b);
+    landing(b);
     for (const q of b.faded) U.log(B.get(b,q.id).name+'に 写した「'+q.letters.map(kana).join('・')+'」が うすれた。');
     if (b.faded.length) H.play.record([{ev:'fade'}]);
-    if (f.guest && b.turn === f.guest.from) addPerson(b,f.guest.kind,f.guest.at);
-    if (b.face && !B.get(b,b.face)?.t.still) {
-      if (b.face === 'fin') await face(b,b.face,true);
-      b.ents.find(q => q.kind === 'kagami').winterPose = '';
-      b.face = '';
+    if (f.guest && b.turn === f.guest.from) {
+      addPerson(b,f.guest.kind,[1580,f.guest.at[1]-40]);
+      const teacher=B.get(b,f.guest.kind);
+      await H.stage.move(teacher,...f.guest.at,870,0,1);
+      U.say(teacher,'そろそろ 授業の……',2200);
     }
-    if (v) { b.face = v.face; await face(b,v.face,false); }
+    if (b.opt.winter==='snowball' && b.turn===2) {
+      const u=B.get(b,'bigSnow');
+      if (u) { H.audio.se('charge'); U.say('lotta','今度は ごろごろ 来た！',2800); }
+    }
     if (f.command?.when(b) && !b.offered) {
       b.offered = true;
       await say(f.onHalf);
@@ -131,96 +148,28 @@
     return { id:target.id, dmg:B.strike(b,target,a.dmg(b),{w:'tor'}), ev:'zap' };
   };
 
-  // 名札の返事と、名ざしの文は別。しおりを使う返事だけは手番を消費しない。
-  A.tagWhy = name => {
-    const b = H.bt;
-    if (!b?.slots?.includes(name)) return '戦いの前に、しおりを はさもう。';
-    if (name === 'pupilB' && H.F('white_pupilB')) return '白いままの 名札だ。';
-    if (b.away[name]) return 'その名札は、カラスが くわえている。';
-    return ({once:'もう この戦いで 呼んだ。',turn:'この巡は、もう 一人 呼んだ。',voice:'声が 二つ いる。',none:'名札が ない。'})[R.canTag(b,name)] || '';
-  };
-  A.tag = name => {
-    const why = A.tagWhy(name);
-    if (why) { U.tip(why); return false; }
-    return H.fight.special({k:'tag',name});
-  };
-  A.reply = (b,name) => {
-    const q = C.tags[name].battle, open = q && C.when(world(),q.open);
-    const r = R.tag(H,b,name,open);
-    if (r.why) return [];
-    H.audio.se('pal');
-    U.log(label(name)+'「'+r.say+'」');
-    U.tip(open ? q.t : 'がんばれの声で、声が 三つ もどる。');
-    return A.link(b,r.hits);
-  };
-
-  // 二人の間で手当てを一回だけ分ける。もらった側からは跳ね返さない。
-  A.link = (b,hits) => {
-    if (!b.link) return hits;
-    const {a,z} = b.link;
-    for (const h of hits.slice()) {
-      if (!h.heal || (h.id !== a && h.id !== z)) continue;
-      const t = B.get(b,h.id === a ? z : a);
-      if (!t || t.gone || t.down) continue;
-      const n = Math.min(t.max - t.hp,h.heal); t.hp += n;
-      if (n) hits.push({id:t.id,heal:n,ev:'heal'});
-    }
-    return hits;
-  };
-  A.act = (b,id,work) => {
-    if (b.twice !== id) return work();
-    const u = B.get(b,id);
-    if (u.down || u.t.still || u.s.sleep || u.s.ice) return work();
-    b.twice = null; b.doubled = 1; u.t.might = 0;
-    try { return work(); } finally { b.doubled = 0; }
-  };
   A.cast = function* (b,sp) {
-    const src = R.find(H,b,sp.who), before = B.foes(b);
-    yield {type:'aim',targets:src.map(e=>e.id)};
-    const charm = C.asCharm(H.lang.read(sp.fx).list), dest = typeof sp.to === 'string' ? {id:sp.to} : sp.to;
-    const copied = src[0]?.copies?.[sp.letter];
-    // 名ざしした本人がそこにいれば、通常の文の処理に渡す。A-1 の再帰で使用回数が二重になるのを避ける。
-    if (sp.who.name && src[0] && !src[0].t.still && !before.some(e=>e.d.onCall)) sp = {...sp,who:{id:src[0].id}};
-    if (charm && C.charms[charm].to) {
-      const z = dest && R.find(H,b,dest)[0];
-      b.charms = !!z && z !== src[0] && z.side === (C.charms[charm].to === 'pal' ? 'a' : 'e');
-    }
-    const out = A.act(b,'fin',()=>R.run(H,b,sp));
-    b.charms = true;
-    if (out.charm) {
-      H.S.charms[charm] = 1; H.setF('charm_'+charm);
-      H.play.record([{ev:charm}]); U.log('まじない「'+C.charms[charm].name+'」！');
-    }
-    const hits = out.steps.flatMap(q=>q.hits);
-    for (const u of before.filter(q=>q.gone === 'calm')) {
-      // 言葉が重なった時は、おさまった語のところで知らせる。
-      const h = hits.filter(q=>q.id === u.id).at(-1);
-      if (h) { h.calm = 1; if (u.d.calmText) h.note = u.d.calmText; }
-      else (out.steps.filter(q=>q.hits.length).at(-1) || out.steps.at(-1))?.hits.push({id:u.id,calm:1,note:u.d.calmText});
-    }
-    if (hits.some(h=>h.ev === 'copy')) {
-      const ev = C.recOf('copy',sp.letter,copied);
-      if (ev) H.play.record([{ev}]);
-    }
-    for (const step of out.steps) {
-      if (step.far && !step.hits.length) U.log('返事は とおい。ここには いないようだ。');
-      for (const h of step.hits) {
-        if (h.ev === 'copy' && !h.note) h.note = '{n}に「'+kana(h.letter)+'」が 写った。もとの字は、消えていない。';
+    const copied=R.find(H,b,sp.who)[0]?.copies?.[sp.letter];
+    for (const step of R.castSteps(H,b,sp)) {
+      landing(b);
+      if (step.far) U.log('返事は とおい。ここには いないようだ。');
+      for (const h of step.hits || []) {
+        if (h.ev === 'copy') {
+          const ev = C.recOf('copy',sp.letter,copied);
+          if (ev) H.play.record([{ev}]);
+          if (!h.note) h.note = '{n}に「'+kana(h.letter)+'」が 写った。もとの字は、消えていない。';
+        }
         if (h.ev === 'renew') h.note = '{n}の「'+kana(h.letter)+'」の写しが、また 濃くなった。';
       }
-      A.link(b,step.hits);
       yield step;
     }
   };
   A.afterCast = async (b,sp,hits,cfg) => {
-    if (cfg.guest && sp.to === cfg.guest.kind && hits.some(h=>h.to === cfg.guest.kind)) {
+    if (cfg.guest && hits.some(h=>h.to === cfg.guest.kind && B.get(b,h.id)?.d.snowShot)) {
       cfg.guestHit = true;
       H.setF('snowball_odile',today());
       await say(cfg.guest.hit.txt);
       return cfg.guest.hit.end;
-    }
-    if (b.face && hits.some(h=>h.ev==='called' && h.id===b.face)) {
-      await face(b,b.face,true); b.face = '';
     }
   };
   A.showReading = async h => {
@@ -237,19 +186,17 @@
   A.friend = (b,k) => {
     const pick = b.request?.[k];
     if (pick) delete b.request[k];
-    const st = A.act(b,k,()=>B.friendAct(b,k,pick || B.autoFriend(b,k)));
-    if (st) A.link(b,st.hits);
-    return st;
+    return B.friendAct(b,k,pick || B.autoFriend(b,k));
   };
   A.orders = b => {
     const opts = [];
     const cmd = C.fights[b.opt.winter].command;
     if (cmd?.when(b)) opts.push(['command',cmd.label,'ふるえている 小指に、思い出してほしい。']);
-    if (H.F('skill_nobashi')) opts.push(['lotta','ロッタ　のばし歌','この巡に、相手の ねむり・ぬれ・くらみを 一巡 のばす。']);
+    if (H.F('skill_nobashi')) opts.push(['lotta','ロッタ　のばし歌','この巡に、相手の ねむり・つる・くらみを 一巡 のばす。']);
     if (H.F('skill_nanori')) opts.push(['nils','ニルス　名のり','この巡に、相手の目を ひきつけ、つぎの 一撃を かわす。']);
     return opts.map(([k,title,t])=>{
-      const u = B.get(b,k), off = u && (u.down || u.t.still || u.s.ice || u.s.sleep);
-      return '<button type="button" class="it '+(k==='command' || b.request?.[k] ? 'eqd':'')+'" data-i="'+k+'" '+(off?'disabled':'')+'><b>'+title+(b.request?.[k]?'（よやく）':'')+'</b>'+t+'</button>';
+      const u = B.get(b,k), off = u && (u.down || u.s.ice || u.s.sleep);
+      return '<button type="button" class="it '+(k==='command' || b.request?.[k] ? 'eqd2':'')+'" data-i="'+k+'" '+(off?'disabled':'')+'><b>'+title+(b.request?.[k]?'（よやく）':'')+'</b>'+t+'</button>';
     }).join('');
   };
   A.order = (b,k) => {
@@ -259,32 +206,183 @@
     else b.request[k] = k === 'lotta' ? 'sing' : 'nanori';
     U.tip(B.get(b,k).name+'への おねがいを '+(b.request[k]?'決めた。フィンの あとに 動く。':'とりけした。'));
   };
-  A.item = (b,k,again) => {
+  A.item = (b,k) => {
     const info = C.items[k], hits = [];
     if (info.heal) {
       for (const u of info.heal === 8 ? [B.get(b,'fin')] : B.party(b)) {
         const heal = Math.min(info.heal,u.max - u.hp); u.hp += heal;
         hits.push({id:u.id,heal,ev:'heal'});
       }
-      A.link(b,hits);
     } else if (info.voice) {
       b.voice = Math.min(b.maxVoice,b.voice + info.voice);
-    } else if (info.again) delete b.tags[again];
-    U.log(info.name+'！ '+(info.again ? label(again)+'を また 呼べる。' : info.t));
+    }
+    U.log(info.name+'！ '+info.t);
     return hits;
   };
-  A.cookie = (b,done) => {
-    const o = U.modal('<h2>もう一度 呼びたい人</h2><div class="list">'+Object.keys(b.tags).filter(k=>b.tags[k]).map(k=>'<button type="button" class="it" data-again="'+k+'">'+label(k)+'</button>').join('')+'</div>');
-    o.querySelectorAll('[data-again]').forEach(q=>q.onclick=e=>{
-      e.stopPropagation(); o.close(); done({k:'item',i:'cookie',again:q.dataset.again});
-    });
+
+  // 雪をはらう、手をつなぐ、指をほどく。選べる間は本体と同じ行列で描く。
+  const P=H.pen;
+  A.animate=async (b,st)=>{
+    if(b.opt.winter==='snowball'){
+      await Promise.all(st.hits.map(async h=>{
+        const q=B.get(b,h.id);
+        if(!q?.d.snowShot || !h.to)return;
+        [q.x,q.y]=H.fight.pos[q.id];
+        await A.throwBall(q,B.get(b,h.to));
+      }));
+    }
+    if(b.opt.winter==='mogomogo' && st.hits.some(h=>h.say)){
+      const axel=B.get(b,'axel');
+      await Promise.all(b.ents.filter(e=>e.m?.collected || e.m?.read).map(e=>{
+        e.fade=3;
+        if(e.m.read) { e.winterPose='say'; return; }
+        return H.stage.move(e,axel.x+42,axel.y-37,470,78);
+      }));
+      H.audio.se('pal');
+    }
+    if(b.opt.winter==='katappo' && st.hits.some(h=>h.to&&h.calm)){
+      const pair=b.ents.filter(e=>e.d.pair==='katappo');
+      await Promise.all(pair.map((e,i)=>{
+        e.fade=3; e.flip=!!i; e.winterPose='pair';
+        return H.stage.move(e,1093+i*78,560,500,48);
+      }));
+      H.audio.se('pal');
+    }
+  };
+  A.toss=async (b,u,target)=>{
+    const q=H.laws.make({kind:'winterBall',snowShot:1,size:1,w:54,h:54},'ourSnow');
+    Object.assign(q,{x:u.x+52,y:u.y-79,side:'o',t:{},ghost:true});
+    b.ents.push(q);
+    H.castArt.cue(u,'joy',.78,'happy');
+    try { await A.throwBall(q,target); }
+    finally { b.ents.splice(b.ents.indexOf(q),1); }
+  };
+  A.throwBall=async (ball,target)=>{
+    const principal=target.kind==='odile';
+    ball.fade=3;
+    H.audio.se('whoosh');
+    const roll=ball.size0===3 && !ball.s.up;
+    await H.stage.move(ball,target.x,target.y-(principal?222:roll?0:42),roll?510:355,roll?12:76);
+    const q=H.stage.body(ball);
+    ball.gone='used'; ball.fade=0;
+    if(principal)target.snowHat=1;
+    H.fx.burst('smoke',q.cx,q.cy,roll?17:9,{v:185,r:18,col:['#fff','#d3f2ff','#f4fdff']});
+  };
+  A.paint=(c,e,t,probe)=>{
+    if(e.d.snowShot){
+      const r=e.d.w/2, calm=H.opts.calm;
+      if(!probe && !e.hold && e.s.move) {
+        P.at(c,0,-r,r/34,0,()=>{
+          P.p(c,'M18 -14Q56 -14 76 -6M12 -4Q46 -4 66 3M15 6L52 11',null,'#f7ffffcc',3.2);
+          for(let j=0;j<6;j++){
+            const k=calm?j/6:(t*1.7+j/6)%1;
+            P.e(c,28+56*k,5+12*Math.sin(j*7.9),3-k*2,2.8-k*2,'#fff');
+          }
+        });
+      }
+      P.at(c,0,-r,r/34,e.s.up||calm?0:-t*1.4,()=>{
+        P.p(c,'M-32 -1Q-33 -20 -17 -26Q-8 -35 8 -32Q29 -29 31 -10Q36 4 27 19Q13 37 -5 32Q-29 28 -32 8Z',
+          P.rg(c,-6,-12,1,50,'#fffef5','#f1fcff','#b9e5ff','#7094d2'),'#354472',2.7);
+        P.p(c,'M-27 1Q-21 23 5 20L0 25Q12 25 24 18Q9 35 -7 29Q-25 24 -27 1Z','#6893d777');
+        P.p(c,'M-23 -10Q-18 -27 2 -26L14 -21Q-6 -25 -23 -10Z','#fff');
+        for(const [x,y,d] of [[9,13,2.6],[-5,17,2],[18,5,1.6],[22,11,1.9],[-20,1,2.1]]){
+          P.e(c,x,y,d,d*.7,'#7599d2aa');P.e(c,x,y+1,d*.9,d*.5,'#fff');
+        }
+        P.star(c,-17,-16,7,'#fff');
+      });
+      return true;
+    }
+    if(e.snowHat){
+      H.castArt.draw(c,e,t,{});
+      P.at(c,0,-H.stage.dim(e)[1]+19,1,.1,()=>{
+        P.p(c,'M-45 5Q-44 -9 -30 -8Q-29 -28 -5 -24Q7 -31 21 -17Q38 -18 38 -5Q54 -1 43 8Q28 15 15 8L9 18Q0 24 -4 11Q-37 17 -45 5Z',
+          P.lg(c,0,-26,0,17,'#fffefa','#f1ffff','#a1cef8'),'#384672',2.6);
+        P.star(c,11,-19,6,'white');
+      });
+      return true;
+    }
+    if(e.kind==='katappo' && e.winterPose==='pair'){
+      WinterCreatures.draw(c,'katappo',t,'pair',{single:true});
+      return true;
+    }
+    if(e.kind==='mogomogo' && e.winterPose==='say'){
+      WinterCreatures.draw(c,'mogomogo',t,'say');
+      return true;
+    }
+    if(e.kind==='kagami'){
+      const word=e.m?.copy?.at(-1);
+      const action=e.s.ice?'ice':e.s.sleep?'sleep':word?'copy':e.m?.open?'warp':e.hit?'hit':'idle';
+      WinterCreatures.draw(c,'kagami',t,action,{word,ice:!!e.s.ice});
+      return true;
+    }
+    if(e.kind==='karasu'){
+      const action=e.gone?'finish':e.winterPose || (e.act?'attack':e.s.sleep?'sleep':'idle');
+      WinterCreatures.draw(c,'karasu',t,action,{airborne:!!e.s.up,ice:!!e.s.ice,word:e.m?.ate});
+      return true;
+    }
+    if(e.d.pair==='yubikiri'){
+      const action=e.winterPose || (e.hit?'hit':e.s.sleep?'sleep':'idle');
+      WinterCreatures.draw(c,'yubikiri',t,action,{left:e.kind==='yubikiriL',ice:!!e.s.ice});
+      return true;
+    }
+    if(e.kind==='tsurara' && (e.s.perch || e.s.heavy)){
+      // 爪の支点を氷柱の下端に。地面に落とされた個体も翼を畳む。
+      const roof=e.s.perch&&!e.s.heavy;
+      P.at(c,0,roof?-148:11,1,roof?Math.PI:0,()=>{
+        WinterCreatures.draw(c,'tsurara',t,'fold',{ice:!!e.s.ice});
+      });
+      return true;
+    }
+    return false;
+  };
+  A.behind=(c,t)=>{
+    const b=H.bt;
+    if(b.opt.winter==='snowball'){
+      const teacher=B.get(b,'odile');
+      if(!teacher)return;
+      for(let i=0;i<8;i++){
+        const x=1595-i*15,y=490+4.35*i+5*(i%2);
+        if(x<teacher.x)break;
+        P.e(c,x,y,7,4,'#6886b978','#e5f7ff',1.5,-.2);
+      }
+    } else if(b.opt.winter==='tsurara'){
+      for(const u of b.ents)if(u.kind==='tsurara' && u.no%2){
+        const y=u.y-131*H.stage.scaleOf(u);
+        P.at(c,u.x,y,1,0,()=>{
+          P.p(c,'M-50 -360L-24 -117L-11 -68L-13 -46L0 2L23 -123L38 -161L62 -360Z',
+            P.lg(c,-35,0,32,0,'#508cd9','#c2fcff','#5981c6','#93e7fe'),'#313767',2.4);
+          P.p(c,'M-13 -129L-7 -54L1 -18L9 -141L-5 -229Z','#dbffffac');
+          P.p(c,'M-20 -281L-13 -147L-5 -97M22 -154L3 -49',null,'#fffaf5',2.2);
+        });
+      }
+    } else if(b.opt.winter==='yubikiri'){
+      // 紙は指の下に残る。倒した手は判定・予告・体力から外し、台座に描く。
+      const x=1125,y=561;
+      P.at(c,x,y,1,0,()=>{
+        P.e(c,0,17,241,46,'#170d3266');
+        P.rr(c,-212,-9,424,43,14,P.lg(c,-208,0,208,0,'#38304e','#695f7a','#958680','#48345c'),'#282044',3);
+        P.rr(c,-209,13,418,5,2,'#b98751');
+        P.rr(c,-219,-18,438,31,13,P.lg(c,0,-18,0,13,'#5c5276','#bea68d','#716080'),'#342548',2);
+        P.p(c,'M-99 -242Q-46 -227 42 -239L98 -234L84 -96L3 -101L-70 -89Z',
+          P.lg(c,0,-236,0,-96,'#ab7944','#fff4d1','#e6bb82'),'#612f43',2.5);
+        c.textAlign='center';c.font=P.font(22);c.fillStyle='#442238';c.fillText('お客の間',0,-197);
+      });
+      for(const u of b.ents)if(u.d.pair==='yubikiri'){
+        if(u.gone) P.at(c,u.x,560,H.stage.scaleOf(u),0,()=>{
+          WinterCreatures.draw(c,'yubikiri',t,'open',{left:u.kind==='yubikiriL'});
+        });
+        else if(u.s.hid) P.at(c,u.x,H.stage.box(u).y,H.stage.scaleOf(u),0,()=>{
+          c.globalAlpha=.3;
+          WinterCreatures.draw(c,'yubikiri',t,'idle',{left:u.kind==='yubikiriL'});
+        });
+      }
+    }
   };
 
-  // 装備の変更は魔法書の既存画面を使用。店に並べる品だけ場所・時期で分ける。
-  // 日どりは台本が進める。端末の時計や読み直しでは品切れを解除しない。
+  // 装備の変更は魔法書の既存画面で。商店ごとに品を分け、用意済みの装備は除外。
   const today = () => H.S.f.day || 1;
   A.shop = (who='borg') => {
-    const w = world(), s = H.S, forge = who === 'uncle', plan = C.forge;
+    const w = world(), s = H.S;
     const stall = {borg:'ボルグの どうぐ屋',hanne:'ハンネの パン屋',uncle:'バルドルの 鍛冶場'}[who];
     const gear = Object.keys(G.EQ).filter(k=>{
       const e = G.EQ[k];
@@ -292,58 +390,27 @@
     });
     const items = G.stock().filter(k=>{
       const i = G.ITEMS[k];
-      if (i.daily && w.step === 'j3b') return who === i.shop;
-      return (i.shop || 'borg') === who && (i.price || i.daily) && C.when(w,i.open);
+      return (i.shop || 'borg') === who && i.price && C.when(w,i.open);
     });
     const offer = (k,slot) => {
-      const e = (slot ? G.EQ : G.ITEMS)[k], have = !slot && itemCount(k);
-      const got = e.daily && s.f.cookieDay === today();
-      return '<button type="button" class="it" '+(slot?'data-e':'data-i')+'="'+k+'" '+(got || s.coin<e.price?'disabled':'')+'><b>'+e.name+'　'+(e.daily ? got?'今日は もらった':'日に ひとつ' : e.price+'コイン')+'</b>'+e.t+(slot?'':'（いま '+have+'こ）')+'</button>';
+      const e = (slot ? G.EQ : G.ITEMS)[k];
+      return '<button type="button" class="it" '+(slot?'data-e':'data-i')+'="'+k+'" '+(s.coin<e.price?'disabled':'')+'><b>'+e.name+'　'+e.price+'コイン</b>'+e.t+(slot?'':'（いま '+itemCount(k)+'こ）')+'</button>';
     };
-    const smith = forge && C.when(w,plan.open);
-    const cost = H.F(plan.free) ? '金づちの お礼で 一回無料' : '星鉄を 一つつかう';
     const menu = gear.map(k=>offer(k,true)).concat(items.map(k=>offer(k,false))).join('');
-    const staffs = s.bag.filter(k=>G.EQ[k].slot==='staff').map(k=>{
-      const n = s.mods[k] || 0;
-      return '<button type="button" class="it" data-forge="'+k+'" data-e="'+k+'"><b>'+G.EQ[k].name+'　'+n+' / '+plan.per+'</b>'+G.desc(k)+'</button>';
-    }).join('');
-    const o = U.modal('<h2>'+stall+'<small>'+s.coin+' コイン</small></h2><div class="list">'+menu+'</div>'+
-      (smith?'<h2>鍛えなおす<small>星鉄 ×'+itemCount('hoshi')+'　'+cost+'</small></h2><p>一回で 力 +1。二回目は 得意な 言葉も +2。</p><div class="list">'+staffs+'</div>':menu?'':'<p>いまは 品切れだ。</p>'),'wide');
+    const o = U.modal('<h2>'+stall+'<small>'+s.coin+' コイン</small></h2><div class="list">'+(menu||'<p>いまは 品切れだ。</p>')+'</div>','wide');
     H.paintItems(o);
-    o.querySelectorAll('[data-e],[data-i]').forEach(btn=>btn.onclick=async ev=>{
+    o.querySelectorAll('[data-e],[data-i]').forEach(btn=>btn.onclick=ev=>{
       ev.stopPropagation();
-      if (btn.disabled) return;
-      if (btn.dataset.forge) return forgeStaff(btn.dataset.forge,o);
       const k = btn.dataset.e || btn.dataset.i, d = (btn.dataset.e ? G.EQ : G.ITEMS)[k];
-      if (s.coin < d.price || (d.daily && s.f.cookieDay === today())) return;
+      if (btn.disabled || s.coin < d.price || btn.dataset.e && s.bag.includes(k)) return;
       s.coin -= d.price;
       if (btn.dataset.e) H.give(k);
       else {
         H.audio.se('item'); s.items[k] = itemCount(k) + 1;
-        if (d.daily) H.setF('cookieDay',today());
       }
-      const quest = d.bought && !H.F(d.bought.set);
-      if (quest) H.setF(d.bought.set);
-      U.refresh(); H.save();
-      if (quest) { o.close(); await H.hold(()=>say(d.bought.txt)); }
-      else A.shop(who);
+      U.refresh(); H.save(); A.shop(who);
     });
   };
-  function forgeStaff(k,o) {
-    const f = C.forge, s = H.S, n = s.mods[k] || 0, free = H.F(f.free);
-    const reason = n >= f.per ? 'full' : !free && itemCount('hoshi') < f.cost.hoshi ? 'none' : '';
-    if (reason) { o.close(); return H.hold(()=>say(f.say[reason].join('\n'))); }
-    const price = free ? '金づちの お礼を 使う' : '星鉄を 一つ 使う';
-    const q = U.modal('<h2>'+G.EQ[k].name+'を 鍛えなおす？</h2><p>'+price+'。魔法の力 +1。'+
-      (n?'さらに '+f.best[k].map(kana).join('・')+' +2。':'')+'</p><div class="opts"><button class="btn gold" type="button" data-do>鍛えなおす</button><button class="btn" type="button" data-x>もどる</button></div>','','top');
-    q.querySelector('[data-do]').onclick = ev=>{
-      ev.stopPropagation(); q.close(); o.close();
-      s.mods[k] = n+1;
-      if (free) H.setF(f.free,0); else s.items.hoshi -= f.cost.hoshi;
-      H.audio.se('item'); H.book.wear(); H.save();
-      H.hold(()=>say((f.say[k] || f.say['']).join('\n')));
-    };
-  }
 
   // 物語や戦闘で会話中のときは区切りまで待つ。別の記録に移った時は H.later が止める。
   A.levelUp = (a,b) => {
@@ -356,7 +423,7 @@
       await H.hold(async()=>{
         for (const n of levels) {
           const r = C.level.up[n];
-          if (r.t) U.toast('<b>Lv '+n+'</b><br>'+r.t,'gold',4500);
+          if (r.t || r.ink) U.toast('<b>Lv '+n+'</b><br>'+(r.ink?C.ink.note(H):r.t),'gold',4500);
           if (r.talk) await say(r.talk);
         }
       });

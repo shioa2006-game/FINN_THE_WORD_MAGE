@@ -83,7 +83,7 @@ window.WinterCreatures = (() => {
         l('M5-1Q22-31 27-14','#ffb28a',2);
         l('M10 12L18 1M9 7L12 3','#8d2b4e',1.2);
       });
-      const sl=m.close||m.finish;
+      const sl=m.close||joined;
       eye(-18,-5,.69,sl);eye(7,-5,.69,sl);
       l('M-10 4Q-6 8-2 4',ink,1.7);
       e(-25,3,5,2,'#ffc2ab');e(14,3,5,2,'#ffc2ab');
@@ -95,7 +95,7 @@ window.WinterCreatures = (() => {
       l('M-35 25Q-11 33 34 27','#9e2c49',3.2);
       l('M-34 42Q-11 49 33 43','#9e2c49',3.2);
     }
-    if(joined)for(const side of [-1,1])at(side*(35-5*grip),-56,[side*-.66,.66],side*.12,one);
+    if(joined&&!o.single)for(const side of [-1,1])at(side*(35-5*grip),-56,[side*-.66,.66],side*.12,one);
     else at(-3-16*m.attack+6*m.prep+10*m.hit,-64+m.bob*4,[(o.left?-1:1)*(1+.06*m.prep),1-.1*m.prep],.12*m.bob-.68*m.attack+.36*m.hit,one);
   }
   add('katappo','かたっぽ',116,139,['pair'],'片方だけになった、雪柄の手袋。',mitten);
@@ -220,9 +220,10 @@ window.WinterCreatures = (() => {
       });
     }
     const fly=m.attack>.01||m.prep>.01;
-    const drift=fly?m.pulse(.065,.39,.8):0;
+    // 戦いでは、宙にいるあいだ爪を寄せて羽ばたき、降りると翼を畳む。
+    const drift=fly?m.pulse(.065,.39,.8):o.airborne && !m.sleep ? .68+.31*flap : 0;
     at(-16*m.attack+5*m.hit,-drift*16,1,0,()=>{
-      for(const s of [-1,1])at(s*14,-32,1,-.25*drift,()=>{
+      for(const s of [-1,1])at(s*14,-32,1,-.8*drift,()=>{
         l('M0-7L6 18L1 26',deep,7);l('M0-7L6 18L1 26','#836084',3.4);
         for(let i=0;i<3;i++)at(0,25,1,.14*i,()=>{
           const d=`M3 0q${-6-i*4} ${-8+i*2} ${-10-i*5} ${4+i*2}`;
@@ -838,9 +839,10 @@ window.WinterCreatures = (() => {
         const action=m.a==='hit'?'hit':m.a==='attack'?(id==='lotta'?'raise':'cast'):m.finish?(id==='nils'?'smile':'joy'):m.rest?'idle':ready;
         c.save();
         c.globalAlpha*=1-.59*m.end;
-        Motion.draw(c,id,0,0,h,{raw:true,shadow:false,action,
+        const motion=Motion.draw(c,id,0,0,h,{raw:true,shadow:false,action,
           clock:m.t,t:6*m.u,amount:1,state:m.sleep?'sleep':'none',lod:o.lod??2,face:id==='nils'?1:0});
         c.restore();
+        return motion; // 戦いでは鏡のフィンの杖先と両目も使う
       });
   }
 
@@ -871,7 +873,7 @@ window.WinterCreatures = (() => {
       out.globalCompositeOperation='source-over';out.fillStyle=sheen;out.fillRect(0,0,W,H);
     }
     out.globalCompositeOperation='destination-in';out.drawImage(src.canvas,0,0,W,H,0,0,W,H);
-    if(maskData&&!ice){
+    if(maskData?.stencil&&!ice){
       out.save();
       out.setTransform(maskData.stencil);
       const jewel=P.path('M-101-411Q-109-369-109-292L-116-281L-104-262L-80-247L-53-268L-55-291Q-75-353-101-411Z');
@@ -886,6 +888,7 @@ window.WinterCreatures = (() => {
     }
     out.restore();
     c.drawImage(out.canvas,0,0,W,H,-x/k,-y/k,W/k,H/k);
+    if(maskData?.pts)return maskData;
   }
   function draw(c,id,t=0,action='idle',options={}){
     if(id==='kitten')id='kitten'+(1+(options.index??((options.look??1)-1)));
@@ -900,8 +903,8 @@ window.WinterCreatures = (() => {
     }
     c.save();
     try{
-      if(hue)tint(c,d,hue,ice,paint);
-      else paint(c);
+      if(hue)return tint(c,d,hue,ice,paint);
+      return paint(c);
     }finally{c.restore();}
   }
   return {list,draw};

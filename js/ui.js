@@ -293,6 +293,7 @@
     if(Q.pop && !(Q.pop.m==='who' ? Q.who?.sel : Q.fx)?.[Q.pop.i])Q.pop=null;
     if(Q.who?.id)Q.who=source(ids().filter(id=>pool().some(e=>e.id===id)));
     const extra=winter();
+    if(!extra&&$('#winterAction'))$('#winterAction').hidden=true;
     if(Q.to && typeof Q.to==='string' && !there(Q.to))Q.to=null;
     if(extra)extra.validate();
     if(Q.focus==='who'&&!Q.who?.sel)Q.focus='fx';

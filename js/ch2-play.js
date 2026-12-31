@@ -8,126 +8,58 @@
     if(!H.knows(k) && H.things[id]) Y.see({id,kind:id,d:H.things[id]},k);
   };
   const marks = {
-    seen_frost:'frostpane', seen_ice:'icefountain'
+    seen_frost:'frostpane', seen_ice:'icefountain', inkMira:'classpane'
   };
   B.sight=()=>{
     for(const [flag,k] of Object.entries(marks)) if(w.F(flag)) giveClue('mira',k);
   };
   B.visit = async () => {
-    const thanks=C.farNext(w,w.place);
-    if(thanks){ set('heard_far_'+w.place); await scene(thanks); }
-    if(w.place==='class' && w.later('snowball_odile') && !w.F('desk')) {
-      set('desk'); await scene(C.secrets.snowball_odile.later.txt);
-    }
-    if(w.place==='tw7' && C.done(w,'j7b') && !w.F('windowsill') && H.S.side && Object.values(H.S.side).includes(2)){
-      set('windowsill'); await scene(C.secrets.windowsill.txt);
-    }
-    // 夜明け前に届かなかった高い棚。前の表示差分があっても、未回収の影を残す。
+    H.$('#log').replaceChildren();
+    if(w.place==='lounge'&&w.step==='x1'&&!w.F('in_x1'))C.lamps.forEach((k,i)=>{
+      const e=w.g(k);if(e)e.s.light=+(!!(w.F('signal')&(1<<i)));
+    });
     if(w.place==='tw1')for(const id of C.SHADES)if(w.g(id)&&C.cond.left(w,id))w.g(id).s.hid=1;
     if(B.cloaked()) H.audio.se('snowstep');
   };
+  const actions=B.acts, act=B.act;
   B.acts = e => {
-    const a=[], id=e.id, put=(key,n,c='')=>a.push({a:key,n,c});
-    if(id==='towerdoor' && ['o1','o1b'].includes(w.step))put('door',w.step==='o1'?'名札を 見せる':'名前を 言う','gold');
-    if(id==='bed')put('bed','毛布に くるまる','gold');
-    if(id==='feastseat' && w.step==='j3b')put('seat','すわる','gold');
-    if(id==='yorn' && w.step==='y2c')put('show','かごのものを 見せる','gold');
-    if(e.d.read || C.reads[id])put('paper',id==='guestbook'?'名前を 書く':'読む','gold');
-    if(e.d.memo)put('memo','拾って 読む','gold');
-    if(C.vials[id]) {
-      put('voice','ふたを 開ける');
-      if(id==='vialhush')put('hush',C.vials[id].only);
-    }
-    if(id==='snowwork' && w.F('q_snow')){
-      put('judge','雪像を 見せる','gold');put('remake','雪を つみなおす');
-    }
-    if(!e.d.person && (C.talk[id] || C.tags[id] || Object.values(C.sides).some(s=>s.who===id)))
-      put('talk','話す','gold');
-    if(id==='mike'&&H.S.items.fluff)put('fluff','ふわふわを 見せる');
-    if(['borg','hanne','uncle'].includes(id))put('store',id==='uncle'?'鍛えなおす':'買いもの');
-    if(w.place==='village' && id==='fin')put('home','家に 入る','gold');
-    if(id==='fin')put('look','考える');
-    if(id==='fireplace' && C.canRest(w))put('rest','ひと晩 休む');
-    if(e.d.bell)put('ring','鳴らす');
-    for(const [k,s] of Object.entries(C.starts)) if((id===s.who||e.kind===s.who) && s.at===w.place && C.when(w,s.if) && !w.F('f_'+k))
-      put('fight_'+k,s.t||'たたかう','red');
+    const a=actions(e),id=e.id;
+    const offer=(key,n)=>a.unshift({a:key,n,c:'gold'});
+    if(C.vials[id])offer('voice','声を聞く');
+    if(id==='vialrow'&&w.step==='o3b')offer('voices','まとめて開ける');
+    if(id==='laundry'&&!w.F('found'))offer('blanket','毛布をめくる');
+    if(id==='watchChair'&&C.night(w))offer('sea','海を眺める');
+    if(id==='pupilB'&&w.step==='xx')offer('sit','そばに座る');
+    if(C.reason(w,'tw5')&&id==='oldmirror')offer('door5','五層の戸を見る');
+    if(w.place===H.story.cur().at && ['towerdoor','guestbook','lostsock'].includes(id)&&C.prompt(w))
+      offer('continue',C.prompt(w)[0]);
     return a;
   };
-  B.clue = id => H.hold(async()=>{
-    if(!C.bagged(w).includes(id))return;
-    await scene(C.lost[id].clue); set('clue_'+id); H.save();
-  });
-  B.talk = e => H.hold(async()=>{
-    const id=e.id;
-    const duo=C.duo.find(d=>d.at===w.place && d.near===id && C.when(w,d.if) && !w.F('duo_'+d.id));
-    if(duo){await scene(duo.txt);set('duo_'+duo.id);}
-    const p=C.talkPlan(w,id);
-    if(p?.txt) await scene(p.txt);
-    else if(!p && !['kagebito','morten','pupilB','einar','greta'].includes(id))
-      U.say(e, C.noTag[id] || '……。');
-    if(p?.tag)B.tag(p.tag);
-    if(p?.set){ set(p.set);Y.undo.length=0; }
-    if(p?.exp) H.gain(p.exp);
-    set('n_t_'+id,1+w.n('t_'+id)); B.sync();
-    await B.after(event('talk',{who:id}));
-  });
-  async function show() {
-    const bag=await new Promise(resolve=>{
-      const o=U.modal('<h2>かごの中から 見せる</h2><div class="opts">'+C.bagged(w).map(id=>
-        `<button type="button" class="btn" data-show="${id}">${H.things[id].name}</button>`).join('')+'</div>','','',()=>resolve(null));
-      for(const b of o.querySelectorAll('[data-show]'))b.onclick=()=>{o.close(false);resolve(b.dataset.show);};
-    });
-    if(!bag)return;
-    if(bag!=='lostspoon')await scene(C.lost[bag].clue[0]);
-    await B.after(event('show',{who:'yorn',bag}));
+  B.choose = () => {
+    const q=C.prompt(w);
+    if(!q||H.busy()||W.fighting||H.story.cur().at!==w.place)return;
+    U.closeCard(); U.hush(); H.audio.se('page');
+    set(q[1],q[2]??1);
+    Y.undo.length=0;
+    return B.after(event('choice'));
+  };
+  H.$('#winterAction').onclick=e=>{e.stopPropagation();B.choose();};
+  async function findBoy(){
+    await B.cue('oke_found');set('found');B.sync();
+    await scene('lotta:happy|いた！　せっかくだから、札でも 呼んでみようよ。\npupilB:sleepy|……もう一回、寝てていい？');
   }
-  async function judge(e) {
-    const show=C.snowshow, result=show.judge(e,{hard:e.s.hard||0});
-    await U.show(async()=>{
-      await U.line('','normal',show.title(e));
-      for(const [id,n] of Object.entries(result.by)){
-        const j=show.judges[id];await U.line(id,n>=show.like?'happy':'think',(n>=show.like?j.good:j.so)+'　'+n+'点');
-      }
-    });
-    if(w.step==='j3b')await scene(C.sides.snow.family);
-    if(result.liked===3 && C.owes(H.S,'yukidama'))await scene(C.sides.snow.perfect);
-    set('snowbest',Math.max(w.F('snowbest')||0,result.liked));
-    U.toast('合計 '+result.sum+'点　気に入った人 '+result.liked+'人');
-    await B.complete(event('seen',{who:e.id}));
-  }
-  B.act = (a,e) => H.hold(async()=>{
-    const id=e.id;
-    if(a.startsWith('fight_'))return B.fight(a.slice(6));
-    switch(a) {
-      case 'home': return Y.enter('home');
-      case 'store': return H.winterFight.shop(id);
-      case 'look': return scene(C.look.fin[H.S.casts%2]);
-      case 'rest': set('day',(w.F('day')||1)+1);await U.fade(1,480);await U.fade(0,460);break;
-      case 'show': return show();
-      case 'fluff': await scene(C.secrets.fluff_cat.txt);break;
-      case 'door': case 'bed': await U.show(()=>B.ask(a));break;
-      case 'seat': {
-        const ans=await U.show(()=>U.ask('','normal',C.part(w.step).confirm,['すわる','もう少し まわる']));
-        if(ans!==0)return;
-        return B.after(event('talk',{who:id}));
-      }
-      case 'paper': await U.show(()=>B.read(e.d.read||id));break;
-      case 'memo': {
-        const t=C.memo[e.d.memo];await U.show(()=>U.line('','normal',typeof t==='function'?t(w):t));
-        set(id);Y.undo.length=0;break;
-      }
-      case 'voice': e.open=1;await U.show(()=>U.line('','normal',C.vials[id].voice));break;
-      case 'hush': set('v_hush');await scene(C.vials[id].after);break;
-      case 'judge': await judge(e);break;
-      case 'remake': W.drop(id);W.add(e.d);Y.undo.length=0;break;
-      case 'ring': await ring(e);break;
+  B.act=(key,e)=>{
+    switch(key){
+      case 'continue':return B.choose();
+      case 'voice':e.open=1; return H.hold(()=>U.show(()=>U.line('','normal',C.vials[e.id].voice)));
+      case 'voices':return H.hold(()=>scene(Object.values(C.vials).slice(0,3).map(q=>'-:normal:びんの声|'+q.voice)));
+      case 'blanket':return H.hold(async()=>{await findBoy();H.save();});
+      case 'sea':return H.hold(async()=>{await B.cue('sea');set('sea');H.save();});
+      case 'sit':return H.hold(()=>scene('nils:normal|……ここ、あいてるよ。\n-|三人で、あたたかいスープの 湯気を 眺めた。'));
+      case 'door5':return H.hold(()=>scene('-|'+C.reason(w,'tw5')));
+      default:return act(key,e);
     }
-    await B.after(event('seen',{who:id}));
-  });
-  async function ring(e) {
-    H.audio.se('bell'+H.clamp(1+Math.round(C.pitch(e)),1,5));
-    e.s.ring=1;await H.wait(480);delete e.s.ring;
-  }
+  };
   B.seen = e => {
     if(!e||W.fighting||H.busy())return;
     if(/^pole\d$/.test(e.id)){
@@ -141,6 +73,15 @@
   };
   B.examine = (e,info) => {
     const k=e.id;
+    if(C.vials[k])info.text='「'+C.vials[k].voice+'」';
+    if(e.d.owner) info.note=C.tags[e.d.owner].label+'の縫い取り　'+(e.s.returned?'返した':e.s.wet?'ぬれている':'乾いている');
+    if(k==='wall5'&&e.s.hid)info.text='石の壁に、扉の形をした影が 重なっている。';
+    if(k==='nils'&&w.step==='j4'&&e.s.hid){
+      info.text='二歩ぶんの足跡。秋に結んだ 仲間の印が ここにも。';
+      info.words.push({w:'ami',k:1});
+    }
+    if(e.d.house)info.text=(e.s.light?'窓の金具が 光を留めている。':'窓は暗い。油皿は ついていない。')+(e.s.burnt?' 屋根の端が 焦げている。':'');
+
     const clue = C.miraSeen[k] ? 'mira' : Object.keys(C.sightOf).find(x=>C.sightOf[x].includes(k));
     if(clue && !info.words.some(x=>x.w===clue)) {
       const n=H.knows(clue);
@@ -163,14 +104,9 @@
   };
   function reply(c) {
     const k=c.who.name, last=c.words.at(-1), key=(last.neg?'-':'')+last.w;
-    if(c.who.place || c.to?.place){
-      const id=c.who.place||c.to.place;
-      const msg=C.react.far[id]?.[c.letter?'copy':key];
-      U.log(c.far==='noname'?C.EV.noname.t:msg||C.EV.far.t);
-      if(c.far==='noname')Y.record([{ev:'noname'}]);
-      return;
-    }
-    if(c.who.map&&!c.ok)U.log(C.mapArt[c.who.map]?.else||C.EV.far.t);
+    if(c.who.map&&!c.ok)U.log(C.mapArt[c.who.map].else);
+    if(['xx','x2'].includes(w.step)&&c.R.some(r=>r.e.id==='pupilB'))return;
+    if(c.who.owner||w.step==='w4'&&k==='pupilB')return;
     if(k && !c.named && !(w.step==='x2' && k==='pupilB')){
       const card=C.tags[k], e=c.R[0]?.e, actor=e?.in||w.g(k);
       if(!card && !e)return;
@@ -193,6 +129,10 @@
   }
   B.cast = (sp,T,toks) => H.hold(async()=>{
     const S=H.S, f=w.g('fin'), src=T[0], letter=sp.letter;
+    if(w.step==='x2'&&w.place==='class'&&sp.who.name==='pupilB'){
+      U.closeCard();U.clearSpell();Y.undo.length=0;
+      set('white_pupilB');await B.after(event('call'));return;
+    }
     const snow=w.g('snowwork');
     const sculpt=snow && (sp.letter && sp.to?.sel ? L.targets(w.ents,sp.to).includes(snow) :
       sp.letter ? (sp.to?.id||sp.to)==='snowwork' : T.includes(snow));
@@ -208,10 +148,7 @@
     const before=new Map(W.ents.map(e=>[e,[e.x,e.y]]));
     const high=w.place==='tw1'&&!C.when(w,C.leftover.shade.if);
     const sourceWorld=high?Object.create(w,{ents:{value:w.ents.filter(e=>!e.d.high)}}):w;
-    // 最後の点呼は二度とも無言。通常の返事も「遠い返事」の発見も起こさない。
-    const c=w.step==='x2' && sp.who.name==='pupilB'
-      ? event('cast',{who:sp.who,words:toks})
-      : C.cast(H,sourceWorld,{...sp,lasts:S.ink[letter]===2?75:C.LASTS});
+    const c=C.cast(H,sourceWorld,{...sp,lasts:S.ink[letter]===2?75:C.LASTS});
     if(high && !c.R.length)U.log('高い棚には、まだ 手が とどかない。');
     const copies=Array.from(new Set(c.R.filter(r=>r.ev==='copy'&&before.has(r.e)).map(r=>r.e)));
     if(copies.length && src && before.has(src))await Y.fly('mira',copies,false,src);
@@ -229,7 +166,7 @@
       events.push({ev:C.recOf(ev,copied,copying)});
       if(before.has(e)){
         G.poke(e,.08,L.EV[ev]?.bad?5:0);H.fx.ev(ev,H.objects.impact(e));
-        if(e.d.bell)moving.push(ring(e));
+        if(e.d.bell)moving.push(B.ring(e));
         if(C.SHADES.includes(e.id)&&ev==='reveal'&&C.when(w,C.leftover.shade.if)){
           set('shade_'+e.id);S.shade[e.id]=1;
         }
@@ -247,18 +184,26 @@
       snow.s.hard=(snow.s.hard||0)+c.R.filter(r=>r.e===snow&&C.snowshow.hard.includes(r.ev==='copy'?'copy:'+(letter==='ak'&&src?.s.ice?'ice':letter):r.ev)).length;
     }
     await Promise.all(moving);
+    if(c.R.some(r=>r.ev==='returned')){
+      await Promise.all(c.R.filter(r=>r.ev==='returned').map(async({e})=>{
+        const z=w.g(c.to.name||c.to.id);
+        if(!z)return;
+        const x=e.x,y=e.y;
+        await G.move(e,z.x,z.y-30,300,80);await G.move(e,x,y,350,70);
+      }));
+    }
     if(f){f.cast=0;H.castArt.result(f,c.R);}
     if(msgs.size) U.log([...msgs].slice(0,3));
     reply(c);
     await H.wait(350);
     const marks=C.marks(w,c);
     for(const m of marks){
-      set(m.set);
-      if(m.set.startsWith('charm_')){events.push({ev:m.set.slice(6)});U.toast('まじないを 見つけた！','gold');}
+      set(m.set); B.sideMark(m.set);
       if(m.txt)await scene(m.txt);
     }
     if(marks.length || c.R.some(r=>C.SHADES.includes(r.e.id)&&r.ev==='reveal'))Y.undo.length=0;
-    if((c.ok&&(c.who.place||c.who.map))||w.step==='j2'&&C.townLit(c))await H.winterMagic.answer(c);
+    if(c.ok&&c.who.map)await H.winterMagic.answer(c);
+    await mainReaction(c);
     if(w.place==='tw1' && C.shadeDone(w) && C.owes(S,'seven') && C.when(w,C.leftover.shade.if))await scene(C.leftover.shade.txt);
     Y.record(events);
     await H.chapters.get(1).sides.gifts(true);
@@ -267,6 +212,124 @@
     if(!Q.who?.id||!w.g(Q.who.id)) Q.who=null;
     B.sync(); await B.after(c);
   });
+  // 写しそのものの寿命と、作品・金具・同行者が引き継いだ結果を分ける。
+  function retain(e,key){
+    if(!e.copies?.[key])return;
+    delete e.copies[key];
+    if(!Object.keys(e.copies).length){e.copies=null;delete e.s.mira;}
+  }
+  async function mainReaction(c){
+    const hit=id=>C.hitBy(c,id),has=ev=>c.R.find(r=>r.ev===ev);
+    const commit=(k,v)=>{set(k,v);Y.undo.length=0;};
+    if(w.place==='tw3'&&C.pitch(w.g('bell5'))===2.5&&!w.F('fifth')){
+      commit('fifth');H.audio.se('bell5');U.say('lotta','あっ、その続き！　それだよ！');
+    }
+    if(w.place==='lounge'&&w.F('notice5')&&!w.F('silhouette')&&C.lamps.some(hit)){
+      set('silhouette');await B.cue('shadow');
+    }
+    if(H.story.cur().at!==w.place)return;
+    if(C.lesson(w)){
+      const fire=w.ents.filter(e=>e.d.owner&&e.s.fire);
+      if(fire.length){
+        await scene('morten:wow|あっ、乾いた毛糸に火が！　水差し、水差し！');
+        for(const e of fire){e.s.fire=e.s.burnt=0;e.s.wet=1;H.fx.ev('wet',H.objects.impact(e));}
+      }
+      if(w.step==='w3c'&&!w.F('sorted')&&C.part('w3c').sorted(w,c)){
+        commit('sorted');await scene('morten:happy|うん。その三つ、同じ印だ。配ってみるかい？　今日は ここまででも いいよ。');
+      }
+    }
+    switch(w.step){
+      case 'w4':
+        if(C.named(c,'pupilB')){
+          if(!w.F('found'))await B.cue('oke_found');
+          commit('found');commit('okeReply');B.sync();
+          const t=c.words.at(-1);
+          const answer=t.neg?'……毛布、返して。':({ruf:'……さむい。',ig:'……こたつに なってるぞ。',ak:'……雨もり、ここ。',tor:'……いまので 起きた。',sana:'……肩、らく。',som:'……すう。',lumi:'……まぶし。',gran:'……毛布、足りない。'})[t.w]||'……ここ。ソファの すみ。';
+          await scene('pupilB:sleepy|'+answer);
+        }else if(!w.F('found')&&hit('laundry'))await findBoy();
+        break;
+      case 'o2c':
+        if(c.R.some(r=>r.e.id==='lostsock'&&r.ev==='drawn'))commit('sentSock');
+        else if(has('undrawn'))U.say('nils','……戻ってきた。刺しゅうの「オ」は、だれの字だろう。');
+        break;
+      case 'o3b':
+        for(const {e,ev} of c.R){
+          const vial=C.vials[e.id];
+          if(!vial||e.id==='vialhush')continue;
+          if(ev==='drawn'){commit('voice_sent');await scene('axel:happy|……届いた。「どういたしまして」だって。');break;}
+          if(ev==='undrawn'){
+            const id=c.to.name;
+            await scene(id+':think|'+(({pupilB:'……それ、おれじゃないぞ。',fin:'ぼくじゃないみたいだ。',lotta:'ちがうよ！　もう一度 聞いてみて！'})[id] || '人ちがいみたいだよ。'));
+            break;
+          }
+        }
+        break;
+      case 'm1': {
+        for(const id of C.stars){
+          const e=w.g(id);
+          if(e?.s.light||e?.s.up){retain(e,'lumi');retain(e,'ruf');}
+        }
+        if(has('scorched'))U.say('lotta','そこ、こげちゃった！　光だけ 借りられないかな。');
+        if(!w.F('starLit')&&C.stars.some(id=>w.s(id).light)){
+          commit('starLit');
+          await scene('nils:happy|こっちの本も、ちゃんと 読めるよ。\nlotta:happy|羽根みたいに 浮かべてみる？　気に入った形で、わたしが 仕上げるよ。');
+        }
+        if(c.who.id==='lotta'&&c.letter==='ruf'&&C.stars.some(hit))set('lottaStar');
+        if(w.F('lottaStar')&&!w.s('lotta').up&&C.stars.some(id=>w.s(id).up)&&hit('lotta'))U.say('lotta','わたし、もう降りてるのに！');
+        break;
+      }
+      case 'q2':
+        if(has('singe'))U.say('lotta','そこ、わたしんち！！　火だと 屋根が こげちゃう！');
+        else if(has('nooil'))U.say('nils','……油皿が ない。火以外で 明るくできる？');
+        for(const id of C.HOMES){
+          const e=w.g(id);
+          if(!e?.s.light)continue;
+          retain(e,'lumi');
+          if(!w.F('catchLight')){set('catchLight');await scene('-|かちり。窓の金具が 光を留めた。写しが薄れても、光は ここに残る！');}
+        }
+        break;
+      case 'j2': {
+        const snow=w.g('roadSnow');
+        if(!snow||!snow.s.ice||snow.s.up||snow.s.hid||C.moved(snow)||snow.size<snow.size0)commit('snowclear');
+        for(const n of [1,2]){
+          if(w.F('passed'+n))continue;
+          const r=C.arrive(w,n);
+          if(r==='blocked'){
+            if(!w.F('blocked')){set('blocked');await B.cue('low');}
+            U.say('nils','……そりからだと、雪のむこうが ぼんやり明るいだけだ。');
+          }else if(r==='pass'){
+            await B.cue(n===1?'cart':'sleigh');commit('passed'+n);
+            U.say('lamper','こっちは わしが守るぞ！');
+          }
+        }
+        if(has('spare'))U.say('lamper','氷だからなあ！　予備なら まだあるぞ。');
+        else if(hit('wintercart')||hit('sledge'))U.say('fin','顔が見えた！　あとは、曲がる向きが 分かれば……。');
+        B.sync();
+        break;
+      }
+      case 'j3': {
+        const r=c.R.find(r=>!r.e.gone&&W.ents.includes(r.e)&&!L.EV[r.ev]?.bad);
+        if(!r){U.say('greta','あら、うまく いかなかった？　何度でも 見るわよ。');break;}
+        commit('shownMagic');
+        const e=r.e,s=e.s;
+        const line=s.up?'ほんとに浮いた！　船も ひょいと 持ち上がりそうだ。':
+          s.light?'あっ、あの曲がり角と 同じ光！':s.ice?'氷だ。港の魚を 新鮮なまま 運べるね。':
+          s.hid?'あれっ、どこだ？　……影だけ 残ってるぞ。':s.wet?'しぶきが ここまで 来たぞ！':s.fire?'あったかい！　船のかまども 頼もうか。':L.text(r.ev,e,r.tok);
+        await scene('einar:happy|'+line);
+        break;
+      }
+      case 'j6b':
+        if(c.letter==='name'&&c.who.name==='nils'&&c.R.some(r=>r.e.id==='greatmirror'&&r.ev==='copy'))commit('mirror3');
+        break;
+      case 'j7':
+        for(const id of C.lamps){
+          const e=w.g(id);
+          if(e.copies?.lumi){retain(e,'lumi');e.s.borrowed=1;}
+          else if(hit(id)&&!e.s.light)e.s.borrowed=0;
+        }
+        break;
+    }
+  }
   B.tick = dt => {
     if(W.fighting || H.busy() || document.hidden || H.$('#over.on,#top.on') || Q.fx.length || Q.pop)return;
     B.clock+=dt;

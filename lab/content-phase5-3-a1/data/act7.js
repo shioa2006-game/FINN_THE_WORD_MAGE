@@ -1,53 +1,66 @@
-/* 七　冬の終わり（x1〜x2、章末のあと xx） */
+/* 名の塔　場面をつなぐ判定 */
 (function (root) {
   'use strict';
-  const C = root.Ch2 || (typeof require !== 'undefined' && require('./ch2.js'));
-  C.asks.bed = { by: '', opts: [{ k: 'sleep', t: '眠る', set: 'slept', txt: '' }, { k: 'awake', t: 'まだ 起きている', again: 1, txt: '' }] };
-  C.scene({ id: 'x1', ph: 'thaw', at: 'class', title: '春休みの前の日', cap: 10, parts: [{
-    any: 1, go: '地図から「ウル語教室」へ 行く', goal: 'したいことを して、談話室の 毛布で 眠る', hints: ['談話室に、自分の 毛布が ある。', '眠ると、学年の さいごの朝に なる。のこした 寄り道は、そのあとも 遊べる。'],
-    intro: `
-      -|雪が、ゆるみはじめた。あしたは、学年の さいごの日。
-      morten:normal|ニルス君。
-      nils:smile|はい。
-      -|その声は、いちばん うしろの席まで とどいた。
-      pupilB:sleepy|フィン。うでの字、書いてくれよ。おまえの字の ほうが、消えなそうだから。
-      -|フィンは、大きく 書いた。「オーケ」。
-      -|ろうかを 行く ロッタの鼻歌に、ブリュン先生の 足が 止まった。
-      brun:think|……その歌、どこで 覚えた。
-      -|答えを 待たずに、先生は 行ってしまった。`,
-    test: w => w.F('slept'), outro: '' }] });
-
-  C.scene({ id: 'x2', ph: 'spring', at: 'class', title: '返事', cap: 16, parts: [{
-    goal: 'オーケを、呼ぶ', hints: ['名札帳の、一枚目。', '「どれを」に オーケの名札。言葉は、なんでも いい。'],
-    intro: `
-      -|学年の、さいごの朝。窓の霜が とけて、すじに なっている。
-      morten:happy|では、さいごの 点呼だ。……オーケ君。
-      -|返事が ない。
-      pupilA:laugh|もう、また 寝てる！ オーケ、ほら！
-      -|リヴが 肩を ゆすった。……オーケは、起きていた。
-      pupilB:blank|……おれ、だれだっけ。
-      -|きのう フィンが 書いた、うでの字が、消えていた。
-      @if !openedbook
-      nils:worry|（だまって、名札帳の 一枚目を ひらいてくれた）
-      @end
-      @open tagbook`,
-    calls: ['-|……返事が、ない。', '-|もう一度、呼んだ。……返事が、ない。'],
-    test: w => w.F('call2'),
-    outro: `
-      @cue tag_white
-      -|名札の字が、フィンの手の中で うすくなって……白く なった。
-      @set white_pupilB
-      @bookmark -pupilB
-      pupilB:sleepy|……ねむいな。
-      -|オーケは、いつものように 眠ってしまった。
-      -|戸口に、校長先生が 立っていた。なにも、言わなかった。
-      -|モルテン先生は、そっと 出席簿を 閉じた。
-      @cue curtain` }] });
-
-  // 章末のあと。同じ日の午後。必ず通る場面には数えない
-  C.asks.next = { by: '', opts: [{ k: 'go', t: '第三章『うたう砂丘』へ 進む', set: 'go3', txt: '' }, { k: 'stay', t: 'もう少し、学院に いる', again: 1, txt: '' }] };
-  C.scene({ id: 'xx', ph: 'after', at: 'lounge', title: 'おなじ日の午後', cap: 0, extra: 1, parts: [{
-    goal: 'もう少し、学院に いる', hints: ['のこした 寄り道は、いつでも 遊べる。', '第三章へは、しるべから いつでも 進める。'],
-    intro: '@ask next', test: () => false, outro: '' }] });
-  if (typeof module !== 'undefined') module.exports = C;
+  const C = root.Ch2 || require('./ch2.js');
+  // 本筋でプレイヤーの判断を待つところ。札を閉じても同じボタンから続きを選べる。
+  C.prompt = w => {
+    switch(w.step){
+      case 'w3c':return w.F('sorted')&&['授業を終える','lessonDone'];
+      case 'w5d':return C.lights(w)&&['この印に決める ・ '+C.shape(C.lights(w)),'signal',C.lights(w)];
+      case 'o1c':return ['三人で名のる','doorOpen'];
+      case 'o2c':return ['かごに入れる','packed'];
+      case 'm1':return w.F('starLit')&&['三つの星を仕上げる','stars',C.stars.map(id=>({light:+!!w.s(id).light,fly:+!!w.s(id).up}))];
+      case 'j3b':return ['三人で塔へ','depart'];
+      case 'j5b':return ['三人で署名する','signed'];
+      case 'y2':return ['学院へ戻る','leaveHome'];
+      case 'x1':return ['春休み前の最後の登校日へ','lastDay'];
+      case 'x1b':return ['腕に名前を書く','wroteArm'];
+    }
+  };
+  C.arrive = (w,n) => {
+    const id=n===1?'arrowNear':'arrowFar', arrow=w.g(id);
+    if(!arrow||arrow.s.hid||!arrow.s.ice)return '';
+    const marker=w.ents.some(e=>e.id!==id&&!e.s.hid&&!e.gone&&(e.s.light||e.s.fire)&&e.s.stand===id);
+    if(!arrow.s.light&&!marker)return '';
+    if(n===2&&!arrow.s.up&&!w.F('snowclear'))return 'blocked';
+    return 'pass';
+  };
+  Object.assign(C.EV,{
+    deliver:{t:'{n}が、ぴったり 持ち主のところへ！'},
+    returned:{t:'「それ、ぼくのじゃないよ！」　{n}が 飛んで戻った。'},
+    shutter:{t:'{n}の 小戸を閉めた。'},
+    scorched:{t:'{n}の端が ちりっと 焦げた。火は 熱すぎるみたい。'},
+    wickWet:{t:'ぬれた芯から 湯気が出た。まだ 火はつかない。'},
+    spare:{t:'氷の矢印が なくなった！　オーレが 予備を取りつけた。'}
+  });
+  const standard=C.special;
+  C.special=(e,t,ctx)=>{
+    const s=e.s, id=e.id, k=(t.neg?'-':'')+t.w, z=ctx.to;
+    if(C.lamps.includes(id)){
+      if(k==='ruf'||k==='lumi'||k==='ig'&&ctx.place==='lounge'){
+        s.light=1;s.fire=+(k==='ig');
+        return 'shine';
+      }
+      if(['-ruf','-ig','-lumi','ak'].includes(k)){
+        s.light=s.fire=0;
+        return 'shutter';
+      }
+    }
+    if(e.d.owner&&k==='vel'&&ctx.dest){
+      if(ctx.dest===e.d.owner){
+        [e.x,e.y]=e.d.dest;
+        s.up=0;s.returned=1;
+        return 'deliver';
+      }
+      if(C.owners.includes(ctx.dest))return 'returned';
+    }
+    if(e.kind==='starPaper'&&k==='ig'&&!s.wet){s.burnt=1;return 'scorched';}
+    if((id==='arrowNear'||id==='arrowFar')&&k==='ig'){s.ice=s.wet=1;s.light=s.up=0;return 'spare';}
+    if(id==='westPole'&&s.wet&&k==='ig')return 'wickWet';
+    if(ctx.place==='west'&&k==='vel'&&z&&['arrowNear','arrowFar'].includes(z.id)&&e.id!==z.id&&!e.d.fixed&&!e.d.person){
+      e.x=z.x-86;e.y=z.y+8;e.s.stand=z.id;
+      return 'drawn';
+    }
+    return standard(e,t,ctx);
+  };
 })(typeof window !== 'undefined' ? window : globalThis);

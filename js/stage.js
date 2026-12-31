@@ -77,6 +77,7 @@
 
   // ---- 絵をえらぶ ----
   function art(g, e, t,probe=false,view,pose) {
+    if(W.fighting && HV.bt?.opt.winter && HV.winterFight.paint(g,e,t,probe))return;
     if(HV.castArt?.has(e)){
       const tip=HV.castArt.draw(g,e,t,pose); if(!probe)e._tip=tip;
       return;
@@ -104,6 +105,10 @@
     g.fillStyle = `rgba(30,28,80,${(.42 + sin(t * 2 + e.x) * .1).toFixed(2)})`; g.beginPath(); g.ellipse(b.x, O.pos(e).y + 2, Math.max(16, b.w * .46 * k), Math.max(5, b.w * .11 * k), 0, 0, 7); g.fill(); }
   // 影だけのもの：地面に のびた すがた
   function ghost(g, e, t) {
+    // 中庭のかくれんぼだけは、長い人影の代わりに雪に残る二歩を冬の舞台で描く。
+    if (HV.S.ch === 2 && !W.fighting && W.place === 'court' && HV.S.step === 'j4' && e.id === 'nils') return;
+    if (HV.S.ch === 2 && !W.fighting && W.place === 'tw1' && (e.d.lostItem || e.d.high))
+      return HV.winter.art.shelfShadow(g,e,t,art);
     const k = e._k;
     sg.setTransform(1, 0, 0, 1, 0, 0); sg.clearRect(0, 0, 760, 760);
     // 拡大した街灯や古木の影も、支点から先端まで作業用の画布に収める。
@@ -137,6 +142,12 @@
     }
     // Phase 4.3：状態の見た目は MagicArt が、体の奥・体の面・体の手前に分けて一度に描く。
     const K=window.MagicArt, kit=!!K?.on&&K.takes(e);
+    // 氷の道標は氷の輪郭まで、毛糸は水滴とぬれ色まで専用の絵で表現済み。
+    // 毛糸を浮かせたり燃やしたりしたときは通常の演出を使う。
+    if(HV.S.ch===2 && (e.d.iceArrow && e.s.ice ||
+        e.d.owner && s.wet && Object.keys(s).every(k=>!s[k]||k==='wet'||k==='returned'))){
+      art(g,e,t); HV.magic.anchor(g,e); g.restore(); return;
+    }
     if(kit){
       K.wear(g,e,{view,t,w:b[0],h:b[1],k,lift:(e._h||0)/k,paint:(q,pose)=>art(q,e,t,false,view,pose)});
       HV.magic.anchor(g,e);
@@ -165,7 +176,7 @@
     const response = 1 - Math.exp(-dt*28);
     e._cast = (e._cast || 0) + ((e.cast || 0) - (e._cast || 0))*response;
     e._act = (e._act || 0) + ((e.act || 0) - (e._act || 0))*response;
-    const s = e.s, up = s.up && !e.down && !e.d.flyer ? (s.up > 1 ? 150 : 74) + (e.kind==='hedge'?76:e.size > 2 ? -20 : 0) + (e.lift || 0) : e.d.flyer && !s.heavy && !e.down ? 56 : e.hang || 0, w = up && !e.hang ? sin(G.t * 1.7 + (e.x || 0) * .01) * 9 : 0, kk = 1 - Math.exp(-dt * 7); if (e._h === undefined) e._h = up; if (!Number.isFinite(e._k)) e._k = G.scaleOf(e); e._h += (up + w - e._h) * (up ? kk * .7 : Math.min(1, kk * 2.6)); e._k += (G.scaleOf(e) - e._k) * kk * 1.4; e._r = up && !e.d.flyer ? sin(G.t * 1.2 + e.x) * .07 : e.tilt !== undefined && !(up && !e.tilt) ? (e._r || 0) + (e.tilt - (e._r || 0)) * .3 : (e._r || 0) * .85; if (e.tilt && up) e._r = e.tilt; if (e.down) e._r=0; e._sq = (e._sq || 0) * Math.pow(.0025, dt); if (s.heavy) e._sq = Math.max(e._sq, .09); e._sh = Math.max(0, (e._sh || 0) - dt * 26); if (e._tw) { const q = e._tw; q.a += dt * HV.speed; const u = clamp(q.a / q.d, 0, 1), m = HV.ease(u); e.x = HV.lerp(q.x0, q.x1, m); e.y = HV.lerp(q.y0, q.y1, m); e._dy = -sin(u * Math.PI) * (q.arc || 0); e._walk = q.walk ? 1 : 0; if (u >= 1) { e._tw = null; e._dy = 0; e._walk = 0; q.r(); } } }
+    const s = e.s, up = s.up && !e.down && !e.d.flyer ? (s.up > 1 ? 150 : 74) + (e.kind==='hedge'?76:e.size > 2 ? -20 : 0) + (e.lift || 0) : e.d.flyer && !s.heavy && !s.perch && !e.down ? 56 : e.hang || 0, w = up && !e.hang ? sin(G.t * 1.7 + (e.x || 0) * .01) * 9 : 0, kk = 1 - Math.exp(-dt * 7); if (e._h === undefined) e._h = up; if (!Number.isFinite(e._k)) e._k = G.scaleOf(e); e._h += (up + w - e._h) * (up ? kk * .7 : Math.min(1, kk * 2.6)); e._k += (G.scaleOf(e) - e._k) * kk * 1.4; e._r = up && !e.d.flyer ? sin(G.t * 1.2 + e.x) * .07 : e.tilt !== undefined && !(up && !e.tilt) ? (e._r || 0) + (e.tilt - (e._r || 0)) * .3 : (e._r || 0) * .85; if (e.tilt && up) e._r = e.tilt; if (e.down) e._r=0; e._sq = (e._sq || 0) * Math.pow(.0025, dt); if (s.heavy) e._sq = Math.max(e._sq, .09); e._sh = Math.max(0, (e._sh || 0) - dt * 26); if (e._tw) { const q = e._tw; q.a += dt * HV.speed; const u = clamp(q.a / q.d, 0, 1), m = HV.ease(u); e.x = HV.lerp(q.x0, q.x1, m); e.y = HV.lerp(q.y0, q.y1, m); e._dy = -sin(u * Math.PI) * (q.arc || 0); e._walk = q.walk ? 1 : 0; if (u >= 1) { e._tw = null; e._dy = 0; e._walk = 0; q.r(); } } }
   // 動かす（終わるまで待てる）
   G.move = (e, x, y, ms, arc, walk) => new Promise(r => { if (!e) return r(); e._tw = { x0: e.x, y0: e.y, x1: x, y1: y, a: 0, d: Math.max(.01, ms / 1000 * (HV.opts.fast ? .5 : 1)), arc, walk, r }; });
   G.poke = (e, sq, sh) => { e._sq = sq || 0; e._sh = sh || 0; };
@@ -212,6 +223,7 @@
     const winter = HV.S.ch === 2 && HV.winter;
     const ground = winter && winter.background(c,t,dt);
     if (!ground) HV.plates.paint(c,Math.round(1600*z),false);
+    if(W.fighting && HV.bt?.opt.winter) HV.winterFight.behind(c,t);
     if (G.behind) G.behind(c, t); const E = W.ents.filter(e => !e.gone || e.fade > 0).sort((a, b) => low(a) - low(b)); G.order=E; E.forEach(e => shadow(c, e, t)); if (HV.ui && HV.ui.under) HV.ui.under(c, t); E.forEach(e => { if (e.gone && e.fade !== undefined) { e.fade -= dt * 1.6; c.save(); c.globalAlpha = Math.max(0, e.fade); drawEnt(c, e, t); c.restore(); } else drawEnt(c, e, t); });
     HV.castArt.links?.(c);
     const rb = HV.fx.rainbow; if (rb) { rb.a += dt; if (rb.a > 2.4) HV.fx.rainbow = null; else { c.save(); c.globalAlpha = sin(rb.a / 2.4 * Math.PI) * .7; ['#ff7a7a', '#ffb45e', '#ffe87a', '#8ae08a', '#7ab8ff', '#b08aff'].forEach((q2, i) => { c.beginPath(); c.arc(rb.x, rb.y + 30, rb.r - i * 8, Math.PI, 0); c.strokeStyle = q2; c.lineWidth = 8; c.stroke(); }); c.restore(); } }

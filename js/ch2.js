@@ -16,7 +16,6 @@
   const set = B.set = (k, v = w.F(k) || day()) => {
     if (!k) return;
     H.setF(k, v);
-    if (k.startsWith('charm_')) H.S.charms[k.slice(6)] = 1;
     if (k.startsWith('q_')) H.S.side[k.slice(2).replace(/2$/, '')] = k.endsWith('2') ? 2 : 1;
   };
   const access = {
@@ -42,7 +41,7 @@
   function tag(id, mode) {
     const S = state();
     if (mode === 'return') {
-      S.tags = S.tags.filter(k => k !== id); S.slots = S.slots.filter(k => k !== id); return;
+      S.tags = S.tags.filter(k => k !== id); return;
     }
     if (C.names[id] || S.tags.includes(id)) return;
     S.tags.push(id);
@@ -56,48 +55,7 @@
     if (!r) return;
     await U.line('', 'normal', value(r.t));
     set(r.set);
-    if (r.charm) await charm(r.charm);
   };
-  async function charm(id) {
-    const q = C.charms[id];
-    if (H.F('charm_' + id)) { if (!H.F('taught_' + id) && q.early) await run(q.early); }
-    else {
-      set('charm_' + id); H.audio.se('learn'); U.toast('まじない　<b>' + q.name + '</b>', 'gold');
-    }
-    set('taught_' + id);
-  }
-  async function ask(key) {
-    if (key === 'next') return; // 次章の配信前は、同じ日の午後に残る。
-    const q = C.asks[key], opts = q.opts.filter(o => C.when(w,o.if));
-    let choice;
-    if (key === 'door' && w.step === 'o1') {
-      U.talkClose();
-      const id = await new Promise(resolve => {
-        const o = U.modal('<h2>扉に 名札を 見せる</h2><div class="opts">' +
-          H.S.tags.map(k => `<button class="btn" data-offer="${k}">${C.tags[k].label}${w.F('door_' + k) ? '　✓' : ''}</button>`).join('') + '</div>', '', '', () => resolve(null));
-        o.querySelectorAll('[data-offer]').forEach(b => b.onclick = () => { o.close(false); resolve(b.dataset.offer); });
-      });
-      if (!id) return;
-      choice = q.tagsOf(w, id);
-    } else {
-      const i = await U.ask(q.by,'normal', key === 'bed' ? '毛布に くるまる？' : 'どうする？', opts.map(o => o.t));
-      choice = opts[i];
-    }
-    if (choice.txt) await run(choice.txt);
-    set(choice.set);
-    // 校長と冬至の相談では、選ばなかった話も同じ場で順に聞ける。
-    if (key === 'w5' || key === 'j4') {
-      const rest = opts.filter(o => o !== choice);
-      while (rest.length) {
-        const i = await U.ask(q.by,'normal','ほかにも 聞いてみる？',[...rest.map(o => o.t),'先へ 進む']);
-        if (i >= rest.length) break;
-        const more = rest.splice(i,1)[0];
-        await run(more.txt);
-      }
-    }
-    if (q.need && !choice.again) set('asked_' + key);
-  }
-  B.ask = ask;
   async function run(txt) {
     const lines = Array.isArray(txt) ? txt : C.flow(value(txt), w);
     for (const line of lines) {
@@ -106,11 +64,8 @@
         case 'look': if(id && !H.opts.calm) G.look(+id,+arg-382,+q.a[2]); else G.look(); break;
         case 'set': set(id); B.sight(); break;
         case 'tag': tag(id,arg); break;
-        case 'bookmark': S.slots = id.startsWith('-') ? S.slots.filter(k => k !== id.slice(1)) : [id,...S.slots.filter(k => k !== id)].slice(0,B.capacity()); break;
-        case 'ask': await ask(id); break;
         case 'coin': S.coin += +id; U.toast('コイン ＋' + id); break;
         case 'read': await B.read(id); break;
-        case 'charm': await charm(id); break;
         case 'cue': await B.cue(id); break;
         case 'map': case 'open': B.paper = q.cmd; break;
         case 'heal': H.audio.se('heal'); break; // 戦闘終了時に全快する
@@ -122,7 +77,6 @@
     }
   }
   B.run = run;
-  B.capacity = () => C.level.slots(C.level.of(H.S.exp));
   B.scene = txt => U.show(() => run(txt));
   const context = (kind,extra) => ({kind, place:w.place, R:[], words:[], who:{}, to:null, ...extra});
   B.event = context;
@@ -172,6 +126,7 @@
     const result = await H.winterFight.start(id);
     if (result === 'win' || C.fights[id].anyEnd) set('f_' + id);
     await H.chapters.get(1).sides.gifts?.(true);
+    H.$('#log').replaceChildren();
     sync(); H.save(); return context('fight',{id});
   }
   B.fight = id => H.hold(async () => progress(await battle(id)));
@@ -179,7 +134,10 @@
     const S = state(), next = ST.steps[ST.steps.indexOf(step)+1];
     if (!next) return;
     set('ok_' + step.id);
-    if (S.phase !== next.ph) set('day',day()+1);
+    const exp={w1:8,w3c:12,w4:10,w5d:10,o2:15,o3b:15,m1:20,q1:25,q2:25,q4:15,j2:30,j4:15,j5b:15,j6b:15,j7:10};
+    if(exp[step.id])H.gain(exp[step.id]);
+    if(step.fight)H.$('#log').replaceChildren();
+    if (['o1','m1','e1','j1','y1','x1','x1b','x2'].includes(next.id)) set('day',day()+1);
     S.step = next.id; S.phase = next.ph;
     if (next.id === 'xx') set('cleared');
     U.clearSpell(); H.sp.marks = []; Y.undo.length = 0; sync(); U.refresh();
@@ -199,12 +157,14 @@
       if (p.id === 'xx' && !fresh) break;
       if (p.at && W.place !== p.at) {
         if (fresh && (C.part(p.id).goto || !C.openNow(w,W.place) || p.id === 'xx')) {
-          await Y.enter(p.at,{noStory:1}); c = enter(); continue;
+          if(C.places[p.at].tower)set('tower_'+p.at);
+          await Y.enter(p.at,{noStory:1}); await B.visit(); c = enter(); continue;
         }
         U.badge('map',1); break;
       }
       if (fresh) {
         set('in_' + p.id);
+        if(p.id==='j7')set('staffWorn',+(H.S.eq.staff==='kage'));
         sync(p.reset);
         if (p.intro) await U.show(p.intro);
         sync(); Y.undo.length = 0; U.refresh(); H.save();
@@ -250,7 +210,7 @@
   route('where', () => w.step === 'xx' ? undefined : first.where());
   route('goal', () => w.step === 'xx' ? ST.cur().goal() : ST.cur()?.fight && W.place === ST.cur().at && H.F('l_' + ST.cur().fight) && !H.F('f_' + ST.cur().fight)
     ? 'しるべから もう一度 いどむ' : first.goal());
-  const port = {world:B.world, run, ask, access, sides, coach: q => H.winterMagic.coach(q)};
+  const port = {world:B.world, run, access, sides, coach: q => H.winterMagic.coach(q)};
   if (!C?.build || !window.WinterPeople || !window.WinterGrounds || !window.WinterMaps ||
       !window.WinterCreatures || !window.WinterIcons || !window.ObjectArt?.tower) return;
   H.WORDS.mira = {
@@ -271,19 +231,12 @@
   }
 
   for (const [k,d] of Object.entries(C.things)) H.things[k] = {kind:k,...d};
+  // 絵は寮と共通。発見記録では教室の窓を三つ目として数える。
+  H.things.classpane={...H.things.frostpane,name:'教室の霜の窓'};
   H.autumnBeasts = new Set(Object.keys(H.beasts));
   Object.assign(H.beasts,C.beasts(H)); Object.assign(H.gear.EQ,C.gear);
   Object.assign(H.gear.ITEMS,C.items); Object.assign(H.laws.EV,C.EV);
   const table = C.build(H,port);
-  // 五つの標本を箱に入れた授業中は、机の竜の骨を重ねない。
-  table.places.greenhouse.points = {...table.places.greenhouse.points,seedling:[1028,656]};
-  const classroom = table.places.class.ents;
-  table.places.class.ents = () => {
-    const room = classroom().filter(e => e.id !== 'dragonbone' || !['w3','w3b','w4c'].includes(w.step));
-    // 点呼の朝だけ、いつもの談話室から教室の先生のそばへ。
-    if (w.step === 'x2') room.push(H.thing('pupilB','pupilB',1090,616,{mood:'blank'}));
-    return room;
-  };
   for (const [id,sc] of Object.entries(table.scenes)) sc.bgm = C.places[id].bgm || sc.bgm || 'winter';
   H.chapters.register(2,table);
   B.ready = !!H.chapters.get(2);

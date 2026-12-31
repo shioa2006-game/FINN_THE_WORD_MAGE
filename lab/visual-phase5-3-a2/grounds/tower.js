@@ -235,13 +235,13 @@
       else shaft(465,238,'#6fbeff');
     }
     function beacon(){
-      const dawn=state==='dawn',day=state==='morning',mirrorRoom=state==='mirror';
+      const dawn=state==='dawn'||state==='watch',day=state==='morning',mirrorRoom=state==='mirror';
       sky(!day&&!dawn,dawn);
       if(dawn) {
         fill(0,270,1600,157,vert(270,152,'#fff9be','#e6979a','#3c558d'));
         for(let i=0;i<488;i++)fill(rand()*1600,270+rand()*154,5+rand()*89,1+rand()*2,i%7?'#ffd99979':'#bd78ac73');
-        // 夜明けにだけ海と反転した遠い街並み。映画用の都の造形は確定しない。
-        for(let i=0;i<88;i++){
+        // 旧図版の夜明けには反転した街。本編の交代明けには出さず、後日の夜にだけ見せる。
+        if(state==='dawn')for(let i=0;i<88;i++){
           const x=420+rand()*766,z=.3+rand()*.97;
           at(c,x,78+40*Math.cos(x*.007),[z,-z],0,()=>{
             const h=28+rand()*83,w=4+rand()*9;
