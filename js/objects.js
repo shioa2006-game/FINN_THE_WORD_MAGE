@@ -26,7 +26,7 @@
     const w=H.world;
     if(w.fighting)return;
     // 同じ中庭でも第一章の足元補正を持ち越さない。未指定なら元の座標。
-    if(!first())return H.places[w.place]?.points?.[e.id];
+    if(!first())return H.winter?.point?.(e) || H.places[w.place]?.points?.[e.id];
     if(w.place==='court'){
       if(e.kind==='shadow7')return H.stage.tower7?[800,276]:[890,657];
       if(H.ph('arrive')&&e.id==='lotta')return [580,591];
@@ -72,6 +72,7 @@
     const {k,seed,o}=view;
     if(A.vivid?.kinds.includes(k))return A.vivid.shift(c,e,view,t);
     A.paint(c,k,seed,o);
+    if(H.S.ch===2 && !H.world.fighting && (k==='greatmirror'||k==='oldmirror'))H.winter?.mirror?.(c,e,t);
     A.live(c,k,seed,{...o,t});
   }
   // 飛行中、古木といばらの次の絵を1コマ1枚まで。結果を本編に適用するのは着弾時だけ。

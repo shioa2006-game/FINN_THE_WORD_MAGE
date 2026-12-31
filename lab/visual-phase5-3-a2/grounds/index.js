@@ -55,7 +55,7 @@ window.WinterGrounds = ((N,P) => {
     if(cache.has(k))return take(id,action);
     if(!files.has(k))return take(id,action);
     if(!pending.has(k)){
-      const img=new Image();img.src=new URL(k+'.webp',root);
+      const img=new Image();img.src=new URL(k+'.webp'+(id==='court'?'?roof=2':''),root);
       pending.set(k,img.decode().then(()=>{
         const c=canvas();c.drawImage(img,0,0,1600,900);
         return keep(k,c.canvas);
@@ -64,7 +64,7 @@ window.WinterGrounds = ((N,P) => {
     return pending.get(k);
   }
   function draw(c,id,t=0,action=byId.get(id).entry.actions[0],options={}){
-    c.drawImage(take(id,action),0,0);
+    c.drawImage(options.plate || take(id,action),0,0);
     if(id==='tw5'&&action==='storm'){
       for(let j=0;j<2;j++){
         const theta=2*Math.PI*t/6+1.63*j;

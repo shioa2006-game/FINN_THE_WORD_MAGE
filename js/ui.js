@@ -229,7 +229,7 @@
     if(U.cardOf)U.closeCard();
     const command=e.target.closest('[data-s]')?.dataset.s;
     if(winter()&&winter().button(e))return;
-    if(command==='translation'){U.modal('<h2>言葉の意味</h2><p>'+esc($('.tr').innerText)+'</p><p>'+targets().map(e=>esc(nameOf(e))).join('、')+'</p>');return;}
+    if(command==='translation'){reviewSpell();return;}
     if(command==='guide'){HV.book.guide();return;}
     if(command==='pick'||command==='destination'){Q.focus=command==='pick'?'fx':'to';U.candidates([]);return;}
     if(command==='repeat'){repeat();return;}
@@ -361,6 +361,7 @@
       tile.classList.toggle('used',n>0);tile.dataset.count=n||'';
     }
     const issue=extra?extra.panel(pn,T,need):'';
+    if(cost>=4 || $('.tr .ln',pn).textContent.length>=22)$('.tr',pn).insertAdjacentHTML('beforeend','<span class="full">全文</span>');
     const cb = $('.cast', pn), er = f ? HV.battle.check(b,Q) : cost>max?'breath':''; const no = !who ? '「どれを」が まだ 決まっていない。ものを さわろう。' : !Q.fx.length ? '「どうする」に、言葉を ならべよう。' : action.dangling ? '「ノン」は、つぎの 一語を 裏がえす。あとに もう一語 つづけよう。' : issue ? issue : need && !Q.to ? '「どこへ」を きめよう。行き先を さわって。' : !T.length && !(extra&&extra.remote(who)) ? '当てはまるものが、ここには ない。' : er ? ER[er](max) : ''; const ready = !no; cb.disabled = busy; cb.dataset.no = no; cb.classList.toggle('ready', ready && !busy); const hm = ready && !busy ? HV.play.harm() : []; cb.classList.toggle('warn', hm.length > 0); if (!hm.length) Q.sure = ''; $('small', cb).textContent = hm.length ? hm.length > 1 ? `${hm.length}人も 入る！` : `${hm[0].name.length > 4 ? 'ひと' : hm[0].name}も 入る！` : busy ? '…' : ready ? '詠唱できる' : !who ? '相手をえらぶ' : !Q.fx.length ? '言葉をえらぶ' : need && !Q.to ? '行き先をえらぶ' : '文をたしかめる';
     $('.side',pn).innerHTML=sb('del','1字けす',ICON.del)+sb('clear','文を消す',icon('erase'),!cost)+
       sb('hist','まえの呪文',ICON.hist,!S.hist.length)+(f ?
@@ -407,7 +408,10 @@
 
   // ---- ふきだし（話の流れを 止めない ひとこと） ----
   let bubs = []; U.say = (e, text, ms) => { e = typeof e === 'string' ? W.get(e) : e; if (!e || e.gone) return; bubs = bubs.filter(b => { if (b.e === e) { b.d.remove(); return false; } return true; }); while (bubs.length > 2) bubs.shift().d.remove(); const d = el('div', 'bub', esc(text)); $('#bubs').appendChild(d); entry(e.name, text); bubs.push({ e, d, t: performance.now() + (ms || 2200 + text.length * 70) / (HV.speed > 1 ? 3 : 1) }); };
-  U.hush = () => { bubs.forEach(b => b.d.remove()); bubs = []; };
+  U.hush = reason => {
+    bubs.forEach(b => b.d.remove()); bubs = [];
+    if(reason==='move')$('#toast .arrival')?.remove();
+  };
   U.frame = () => {
     if(!bubs.length)return;
     const now=performance.now(),v=G.view;
@@ -803,4 +807,20 @@
     // 移動先がないとき、地図に新着の印は出さない。
     if (k === 'map' && on) on = Object.keys(HV.places).some(id => id !== W.place && HV.places[id].open());
     const b = $(`.tool[data-k=${k}] i`); if (b) b.hidden = !on; };
+  // 入力中の札と訳を一緒に読み直す。押しても文・照準・手番は変えない。
+  function reviewSpell(){
+    const line=$('#panel .tr .ln').textContent, coach=$('#panel .tr .co')?.textContent;
+    const labels=winter()?.reviewLabels?.() || {};
+    const row=(label,body)=>body?'<dt>'+label+'</dt><dd>'+body+'</dd>':'';
+    const chips=a=>a?.length?'<div class="chips">'+a.map(HV.play.chipS).join('')+'</div>':'';
+    const names=targets().map(e=>nameOf(e)).join('、');
+    const condition=Q.who?.sel;
+    const to=labels.to || (typeof Q.to==='string' && W.get(Q.to) ? nameOf(W.get(Q.to)) : '');
+    const rows=row('どれを',condition?chips(condition)||'なにもかも':esc(labels.who||names))+
+      row('どうする',chips(Q.fx))+row('写す字',esc(labels.letter||''))+
+      row('どこへ',Q.to?.sel?chips(Q.to.sel)||'なにもかも':esc(to))+
+      row('当てはまるもの',condition?esc(names||'なし'):'');
+    U.modal('<h2>言葉の意味</h2>'+(coach?'<p>'+esc(coach)+'</p>':'')+(rows?'<dl>'+rows+'</dl>':'')+
+      (line?'<p class="meaning">'+esc(line)+'</p>':'')+'<div class="opts"><button class="btn" data-x>文に もどる</button></div>','spell-review');
+  }
 })();

@@ -247,6 +247,15 @@ window.WinterPeople = ((P,U,M,F,A)=>{
          'M-160 0H160V217H106L111 291L101 311L75 334L48 332L20 319L30 295L22 268Q0 281-22 268L-31 288L-17 319L-53 334L-76 335L-104 316L-111 283L-88 263L-109 210H-160Z'
        ][kind];
        clip(c,mask,()=>F.data[id].draw(c,{lod:2,gear:index<3},()=>{}));
+       // リヴと同じ青髪の一年生。手袋とおそろいのリボンを、二人で逆の側に結ぶ。
+       if(kind===0)at(c,index?82:-82,110,.9,index ? .52 : -.52,()=>{
+         const [edge,base,lit,thread]=wool[index];
+         pair(c,()=>{
+           p(c,'M4 0Q54 -48 52 -22Q63 50 6 9Z',lg(c,4,0,56,8,base,lit,base),edge,4);
+           line(c,'M9 3L41 -11L35 -2',thread,3);
+         });
+         e(c,0,1,14,15,thread,edge,4);
+       });
      });
      arms('front');
    });

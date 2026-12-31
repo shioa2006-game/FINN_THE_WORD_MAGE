@@ -24,17 +24,16 @@
     const {width:w,height:h}=c.canvas,im=c.getImageData(0,0,w,h),d=im.data;
     const forest=id==='forest',hill=id==='hill',gorge=id==='gorge';
     const street={town:428,court:516,village:415}[id];
+    const green=id==='court'?1.035:.95; // 学院の淡い黄土色の外壁を植え込みと区別する。
     for(let y=0;y<h;y++){
       const v=y*900/h;
       for(let x=0;x<w;x++){
         const u=x*1600/w,i=(y*w+x)*4;
         const r=d[i],g=d[i+1],b=d[i+2],m=(r+g*2+b)/4;
-        const leaf=g>r*.95&&g>b*.96&&g>36, hedge=(id==='village'||id==='town')&&v>630&&abs(u-800)>460;
+        const leaf=g>r*green&&g>b*.96&&g>36, hedge=(id==='village'||id==='town')&&v>630&&abs(u-800)>460;
         const ground=street&&v>street+(id==='court'?0:abs(u-800)*.04);
         const slope=hill&&v>272+sin(u*.015)*11||gorge&&v>444&&(r>b*.84||g>b*1.14);
         const floor=forest&&v>418+6*sin(u*.018)&&m>47;
-        const hidden=id==='court'&&v<300&&abs(u-800)<51;
-        if(hidden)continue;
         let f=0;
         if(ground)f=.71;
         if(leaf||hedge)f=.81;
@@ -141,14 +140,44 @@
       }
     }
     if(id==='court'){
-      // 名の塔は一本だけ、雪が積もらない。六基の屋根の形はそのまま残す。
-      for(const [x,y,w,h] of [[233,193,29,65],[352,117,36,112],[474,110,40,102],[1114,111,44,101],[1235,121,39,101],[1358,186,30,74]]){
-        poly(c,[[x,y+7],[x-w*.65,y+h*.63],[x-w*.41,y+h*.57],[x-w*.23,y+h*.75],[x+4,y+h*.55],[x+w*.43,y+h*.75],[x+w*.66,y+h*.62]],vert(y,h,white,'#d7f3ff','#79aeeb'),blue,1);
-        bank(x-w-2,y+h+6,2*w+4,6,true);
+      // 空・瓦の色替えは全面。積雪だけを学院の原図（academy.js の turrets・cone）に
+      // 合わせて六基に載せ、中央の名の塔は青い瓦のままにする。
+      const scale=1600/1672;
+      for(const [x,y,r,h] of [[245,197,34,70],[368,166,40,82],[494,120,44,98],
+                              [1162,120,44,98],[1292,166,40,82],[1419,197,34,70]]){
+        at(c,x*scale,(y+5)*scale,scale,0,()=>{
+          const tile=(a,t)=>[(2+t*(r+3)+3*t**11)*sin(a),(h+6-12*cos(a))*t];
+          // 陶器の色が残るよう、円錐に沿って手前に回り込む雪の裾を波打たせる。
+          const snow=[],rim=[],phase=x*.21;
+          for(let j=-36;j<=36;j++){
+            const a=j*PI/72;
+            const t=.68+.074*sin(4*a+phase)+.045*sin(10*a+phase)+.019*cos(22*a);
+            snow.push(tile(a,t));
+            rim.push(tile(a,.95+.013*sin(8*a+phase)+.01*sin(19*a)));
+          }
+          line(c,snow,'#354671ae',4.2);
+          poly(c,[[-5,6],...snow,[5,6]],horiz(-r*.7,r*1.4,'#b1d9f6','#fffef8','#e7f7ff','#b7d7f8','#7d9dd2'),blue,1);
+          line(c,snow,'#ebfaff',1.65);
+          line(c,[[-3,7],tile(-1.55,.45)],white,1.5);
+          // すそから落ちた雪が瓦の下端に残り、軒先のつららは窓の両側に。
+          for(let j=0;j<6;j++){
+            const a=-1.25+j*.44+rand()*.18,t=.84+rand()*.045;
+            line(c,[tile(a,t),tile(a+.15,t-.008),tile(a+.27,t+.014)],'#edfbffe6',1.4+rand());
+          }
+          line(c,rim,'#6484ad',6);
+          line(c,rim,'#c0dffa',5);
+          line(c,rim.map(([u,v])=>[u,v-1.4]),white,2.4);
+          for(const i of [6,9,58,64]){
+            const [u,v]=rim[i],len=4+rand()*12;
+            poly(c,[[u-2,v],[u+1.8,v],[u+.7,v+len]],vert(v,len,'#d2eaff','#7eb8e7',white),'#ebf8ff',.7);
+          }
+        });
       }
       mirror(()=>{
-        roof(-11,202,207,98,14);roof(421,305,323,-9,12);roof(698,344,102,-41,10);
-        bank(6,391,380,9,true);bank(416,505,263,20);
+        // 回廊の軒先と窓台は消失線が違う。講堂の棟は水平で、破風だけ傾く。
+        roof(-6,210,282,137,10);roof(-2,341,281,61,7);
+        bank(280,404,133,8,true);bank(416,505,263,20);
+        roof(419,345,111,-51,6);roof(527,294,258,0,11);roof(688,341,112,-56,7);
         bank(0,551,222,16);bank(222,540,123,13);
       });
       drifts(531,236);
@@ -218,7 +247,12 @@
     if(night){
       // 先に石と雪を藍に染めてから、建物の中の光を戻す。
       fill(0,0,1600,900,vert(0,900,'#030d37e8','#170e40b7','#192569a5','#151d54a6'));
-      for(let i=0;i<196;i++)star(c,rand()*1600,rand()*(id==='court'?126:70),rand()**2*3+.5,'#fff0d8');
+      for(let i=0;i<196;i++){
+        const x=rand()*1600,y=rand()*(id==='court'?126:70),r=rand()**2*3+.5;
+        // 空の手前にある尖塔の瓦に星が透けないようにする。
+        if(id==='court'&&y>13&&abs(x-800)<(y-13)*.47+6)continue;
+        star(c,x,y,r,'#fff0d8');
+      }
       const glint=(x,y,r)=>{
         e(c,x,y,r*.25,r*.45,'#fff6c1ae');
         glow(c,x,y,r*2.5,'#ff9b33',.83);glow(c,x,y,r*.75,'#fff699',.61);

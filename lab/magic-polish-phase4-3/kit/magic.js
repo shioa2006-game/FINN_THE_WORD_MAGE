@@ -275,7 +275,13 @@
       // 顔のまわりの塗りを薄くする。keep … 残す濃さ
       spare(c, keep = 0) { for (const [x, y, r] of job.faces) { c.save(); c.globalCompositeOperation = 'destination-out'; const p = c.createRadialGradient(x, y, r * .5, x, y, r * 1.3); p.addColorStop(0, `rgba(0,0,0,${1 - keep})`); p.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = p; c.fillRect(x - r * 1.4, y - r * 1.4, r * 2.8, r * 2.8); c.restore(); } }
     };
-    layers.forEach(f => f(S));
+    // destination-in / source-in は描く矩形の外にも作用する。版ごとに760角の全域を
+    // 合成せず、この体を貼り戻す画素だけを処理する。解像度・重ね順・縁の数は同じ。
+    for (const c of [b, d]) {
+      c.save(); c.resetTransform(); c.beginPath(); c.rect(0, 0, W, H); c.clip();
+    }
+    try { layers.forEach(f => f(S)); }
+    finally { b.restore(); d.restore(); }
   };
   K.skin.drop = () => { sheets.forEach(c => { c.canvas.width = c.canvas.height = 0; }); sheets.length = 0; };
 })(MagicArt);

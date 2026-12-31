@@ -8,8 +8,16 @@
   const grounds = WinterGrounds, roles = new Map();
   for(const art of [WinterPeople,WinterCreatures]) for(const a of art.list)
     roles.set(a.id,{...a,art,trio:['fin','lotta','nils'].includes(a.id)});
+  // 接地点の補正。物語の座標や移動したあとの位置は変えない。
+  const feet={bed:[148,618],pupilA:[684,562],hiding:[735,637],hidekids:[1158,645]};
+  B.point = e => {
+    if(W.place==='lounge' && e.id==='bed' && e.d.x===300 && e.d.y===600)return feet.bed;
+    if(W.place!=='court')return;
+    if(e.id==='pupilA' && e.d.x===1000 && e.d.y===560 && W.get('brun'))return W.get('hk3')?feet.hiding:feet.pupilA;
+    if(e.id==='hidekids' && e.d.x===1120 && e.d.y===620)return feet.hidekids;
+  };
   B.actor = e => {
-    const id = e.kind==='hidekids' ? (/^hk[1-6]$/.test(e.id)?'hide'+e.id.slice(2):'hide1') :
+    const id = e.kind==='hidekids' ? (/^hk[1-6]$/.test(e.id)?'hide'+e.id.slice(2):'hide5') :
       e.kind==='kitten' ? 'kitten'+(e.d?.look||1) : e.d?.art || e.kind;
     return roles.get(id);
   };
@@ -23,25 +31,90 @@
     } else if (!e.winterPose && a.id==='pupilB' && w.step==='x2') action=w.F('call2')?'fade':'awake';
     if(!a.actions.includes(action)) action='idle';
     const sec=e.winterStart!=null?Math.min(5.9,(t-e.winterStart)*H.speed):t;
-    const pts=a.art.draw(c,a.id,sec,action,{indoor:!B.cloaked(),ice:e.s?.ice})?.pts;
+    const pts=a.art.draw(c,a.id,sec,action,{indoor:!B.cloaked(),ice:e.s?.ice,left:a.id==='katappo'&&e.no===2})?.pts;
     if(pose&&pts) pose.eyes=pts.eyes;
     return pts?.tip || pts?.hand || null;
   };
-  let view,previous,cueGround,curtain;
+  // 大鏡の反射は台詞を読んでいる間も残す。反転・銀色化した人物を人数が変わった時だけ合成。
+  let reflection,staffStart;
+  function reflect(three) {
+    if(reflection?.three===three)return reflection.img;
+    const img=P.canvas(376,558), c=img.getContext('2d');
+    c.scale(2,2);c.translate(94,305);
+    c.fillStyle='rgba(16,19,54,.47)';c.fillRect(-94,-305,188,279);
+    const stand=(id,x,y,k)=>P.at(c,x,y,k,0,()=>WinterCreatures.draw(c,id,1,'idle'));
+    stand('mirrorLotta',-58,-52,.58);
+    stand('mirrorFin',0,-36,.62);
+    if(three){
+      P.glow(c,57,-162,76,'#83e6ff',.6);
+      stand('mirrorNils',57,-48,.63);
+    }
+    P.p(c,'M-90 -80L44 -305H70L-90 -42Z M-24 -26L94 -225V-211L-15 -26Z','#e5fbff19');
+    reflection={three,img};return img;
+  }
+  B.mirror = (c,e,t) => {
+    if(e.kind==='greatmirror' && (w.F('f_kagami')||w.step==='j6b') &&
+        !e.s.dim && !e.s.hid && !e.s.dawn && !w.F('dawn') && cueGround!=='dawn'){
+      c.save();c.clip(ObjectArt.tower.GLASS.greatmirror);
+      c.drawImage(reflect(!!w.F('mirror3')),-94,-305,188,279);
+      if(e.s.ripple && w.F('mirror3'))P.glow(c,54,-158,112,'#c0edff',.36);
+      c.restore();
+    }
+    if(e.kind==='oldmirror' && staffStart!=null){
+      const u=H.opts.calm?1:H.ease(H.clamp((t-staffStart)*H.speed*2,0,1));
+      const x=-66*u, y=-90+40*u;
+      P.e(c,x,30,22,5,'rgba(39,24,54,'+(.5*u)+')');
+      P.glow(c,x,y,114,'#ffd675',.5);
+      P.at(c,x,y,[1.14,1.56],0,()=>{c.rotate(-Math.PI+2.36);Uniform.staffIcon(c,'kage');});
+      P.star(c,x+14,y-59,5,'#fff7be',.2);
+    }
+  };
+  function water(c,e){
+    const {x,y}=G.box(e), level=e.s.level||0;
+    P.at(c,x,y+20,1,0,()=>{
+      P.rr(c,-47,-16,94,32,12,'#172844f5','#edce8a',2);
+      if(e.s.ice)P.p(c,'M-31 -11V11M-40 -5L-22 5M-40 5L-22 -5',null,'#deffff',3);
+      else P.p(c,'M-31 -11Q-46 9 -31 10Q-16 9 -31 -11Z',level?'#78e7ff':null,'#dfffff',2);
+      for(let i=0;i<3;i++)P.rr(c,-16+19*i,-8,15,16,3,i<level?'#6bebff':'#11213b',i<level?'#efffff':'#7b90a6',1.8);
+    });
+  }
+  let view,shown,pending,cueGround,curtain;
   const variant = id => cueGround || (id==='landing' && C.done(w,'q4')?'dawn':C.view(w,id));
+  // 塔や家などの差分はコードで描く。上限三面の範囲で、暗転中に次の絵を用意。
+  const nextPlates={tw4:{dark:['lit']},landing:{idle:['dawn']},home:{evening:['morning']},
+    tw5:{idle:['storm','road'],storm:['road']},tw7:{night:['mirror','dawn'],mirror:['dawn']}};
   B.prepare = async id => {
-    cueGround=null; B.clock=0; previous=null;
-    if(!id.startsWith('ruin')) await grounds.prepare(id,variant(id));
+    cueGround=null; B.clock=0; pending=null; staffStart=null;
+    const style=variant(id);
+    shown=id.startsWith('ruin')?null:{id,style,plate:await grounds.prepare(id,style)};
+    for(const next of nextPlates[id]?.[style]||[])await grounds.prepare(id,next);
+    if(id==='lake' && (w.step==='y1'||w.step==='y1b'))await grounds.prepare(id,style==='morning'?'reflection':'morning');
+    view=style;
   };
   B.background = (c,t,dt) => {
     B.tick?.(dt);
     if(!W.place) return true;
     if(W.place.startsWith('ruin')) return false;
-    view=variant(W.place);
-    if(view!==previous){ previous=view; grounds.prepare(W.place,view); }
-    grounds.draw(c,W.place,t,view,{snow:false}); return true;
+    // 同じ場所の絵替わりでは復号中も直前の一枚を描く。遅れて届いた古い絵には戻らない。
+    const id=W.place, style=variant(id);
+    if(shown?.id===id && shown.style===style) pending=null;
+    else if(pending?.id!==id || pending.style!==style) {
+      const request=pending={id,style};
+      grounds.prepare(id,style).then(plate=>{
+        if(request!==pending)return;
+        pending=null;
+        if(W.place===id && variant(id)===style)shown={id,style,plate};
+      });
+    }
+    if(shown){
+      view=shown.style;
+      grounds.draw(c,shown.id,t,view,{snow:false,plate:shown.plate});
+    }
+    return true;
   };
   B.foreground = (c,t) => {
+    if(W.place==='tw3' && w.step==='q1' && !W.fighting)
+      for(const e of W.ents)if(e.d.bell && !e.gone && !e.s.hid)water(c,e);
     if(B.cloaked() && !H.opts.calm) NorthPaint.flakes(c,t,view==='night'||view==='lit'||view==='festival');
     if(curtain) curtain(c,t);
   };
@@ -101,8 +174,8 @@
     bells4:async()=>{for(let i=1;i<=4;i++){se('bell'+i);await pulse('bell'+i,'ring',420);}},
     lotta_fifth:async()=>{se('bell5'); await pose('lotta','sing',1550);},
     village_lit:async()=>{await spread(C.HOMES);await light('tw4','lit');},
-    staff_real:()=>focus('oldmirror'),
-    field_gold:()=>light('landing','dawn'),
+    staff_real:async()=>{staffStart=G.t;await focus('oldmirror');staffStart=0;},
+    field_gold:()=>{staffStart=null;return light('landing','dawn');},
     halfpaper:()=>focus('halfpaper'),
     blizzard:()=>light('tw5','storm'),
     town_lights:()=>light('tw5','road'),

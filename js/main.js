@@ -128,7 +128,8 @@
   requestAnimationFrame(() => $('#prelude')?.remove());
   document.addEventListener('visibilitychange', () => {
     if (W.place && !H.noSave) {
-      if (document.hidden && !H.busy()) H.save();
+      // 第二章の任意戦は勝った時だけ道具を消費する。手番待ちでも戦闘前の記録を保つ。
+      if (document.hidden && !H.busy() && !(W.fighting && H.bt?.opt.optional)) H.save();
       else if (!document.hidden && store.check() === 'conflict') store.notify('conflict');
     }
     H.audio.hide?.(document.hidden);
