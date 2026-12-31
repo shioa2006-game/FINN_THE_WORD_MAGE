@@ -934,7 +934,7 @@
 | <a id="ch02-02614"></a>[ch02-02614](../../../lab/content-phase5-3-a1/data/tags.js#L42) | グレタ | フィンの 友だち？ じゃあ、うちの子ね！ | say.greta<br>ami |
 | <a id="ch02-02615"></a>[ch02-02615](../../../lab/content-phase5-3-a1/data/tags.js#L47) | リヴ | さっきの火、見た？ ……わたしだった！ | say.pupilA<br>ig |
 | <a id="ch02-02616"></a>[ch02-02616](../../../lab/content-phase5-3-a1/data/tags.js#L47) | リヴ | きゃあ！ 髪どめが すべる！ | say.pupilA<br>ak |
-| <a id="ch02-02617"></a>[ch02-02617](../../../lab/content-phase5-3-a1/data/tags.js#L47) | リヴ | ねえ、あの雲！ ちかい！ | say.pupilA<br>ruf |
+| <a id="ch02-02617"></a>[ch02-02617](../../../lab/content-phase5-3-a1/data/tags.js#L47) | リヴ | わっ、みんなの つむじが見える！ | say.pupilA<br>ruf |
 | <a id="ch02-02618"></a>[ch02-02618](../../../lab/content-phase5-3-a1/data/tags.js#L47) | リヴ | まだ……話の とちゅう……。 | say.pupilA<br>som |
 | <a id="ch02-02619"></a>[ch02-02619](../../../lab/content-phase5-3-a1/data/tags.js#L47) | リヴ | すごい、おさげまで つやつや！ | say.pupilA<br>sana |
 | <a id="ch02-02620"></a>[ch02-02620](../../../lab/content-phase5-3-a1/data/tags.js#L47) | リヴ | 親友ね！ きょうから！ | say.pupilA<br>ami |

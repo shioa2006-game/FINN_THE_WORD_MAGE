@@ -2418,7 +2418,7 @@
 {"id":"ch02-02614","part":"REACTIONS","group":"say","tag":"say.greta","kind":"グレタ","who":"","mood":"","alias":"","text":"フィンの 友だち？ じゃあ、うちの子ね！","when":"ami","file":"tags","line":42}
 {"id":"ch02-02615","part":"REACTIONS","group":"say","tag":"say.pupilA","kind":"リヴ","who":"","mood":"","alias":"","text":"さっきの火、見た？ ……わたしだった！","when":"ig","file":"tags","line":47}
 {"id":"ch02-02616","part":"REACTIONS","group":"say","tag":"say.pupilA","kind":"リヴ","who":"","mood":"","alias":"","text":"きゃあ！ 髪どめが すべる！","when":"ak","file":"tags","line":47}
-{"id":"ch02-02617","part":"REACTIONS","group":"say","tag":"say.pupilA","kind":"リヴ","who":"","mood":"","alias":"","text":"ねえ、あの雲！ ちかい！","when":"ruf","file":"tags","line":47}
+{"id":"ch02-02617","part":"REACTIONS","group":"say","tag":"say.pupilA","kind":"リヴ","who":"","mood":"","alias":"","text":"わっ、みんなの つむじが見える！","when":"ruf","file":"tags","line":47}
 {"id":"ch02-02618","part":"REACTIONS","group":"say","tag":"say.pupilA","kind":"リヴ","who":"","mood":"","alias":"","text":"まだ……話の とちゅう……。","when":"som","file":"tags","line":47}
 {"id":"ch02-02619","part":"REACTIONS","group":"say","tag":"say.pupilA","kind":"リヴ","who":"","mood":"","alias":"","text":"すごい、おさげまで つやつや！","when":"sana","file":"tags","line":47}
 {"id":"ch02-02620","part":"REACTIONS","group":"say","tag":"say.pupilA","kind":"リヴ","who":"","mood":"","alias":"","text":"親友ね！ きょうから！","when":"ami","file":"tags","line":47}
