@@ -477,6 +477,16 @@ HV.castArt = (() => {
     if (a && !a.trio) return HV.winter.draw(c,e,a,t,pose);
     const id=key(e), h=dim(e)[1], o=performanceOf(e,id,t), previous=Uniform.gear;
     if (a?.trio && HV.winter.cloaked()) o.outfit = WinterPeople.coat;
+    if (a?.trio && HV.world.place==='lounge' && HV.S.step==='o4') o.gear=false;
+    if ((a?.trio||id==='pupilA') && HV.S.step==='x2' && (HV.F('awake')||HV.F('white_pupilB')) && !e.talk) {
+      const mood=id==='lotta'?'sad':'worry';
+      o.mood=mood;
+      if(id==='pupilA'&&!HV.F('white_pupilB'))
+        o.steady=e._tw?HV.ease(HV.clamp((e._tw.a/e._tw.d-.6)*2.5,0,1)):1;
+      o.expression={from:mood,to:mood,weight:1};
+      const l=HV.world.get('pupilB')?.x;
+      if(l)o.look=HV.clamp((l-e.x)/240,-1,1)*(o.face?-1:1)*(e.flip?-1:1);
+    }
     if (a?.trio && id==='lotta' && HV.world.get('lottaHat')?.s.returned) Uniform.gear={...previous,hat:false};
     if (a?.trio && HV.S.step==='j7b' && HV.F('dawn') && id!=='nils' && !e.talk)
       Object.assign(o,{state:'sleep',action:'idle',amount:1,blink:1,mood:'sleepy',manual:true});

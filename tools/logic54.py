@@ -1,3 +1,4 @@
+# v0.5.x の旧第二章専用。v0.6.2 の手順は docs/phase5-8/BATTLE-TESTS.md を参照。
 """第二章の進行・依頼・夜の区間・複合魔法を、本編の画面で確かめる（Phase 5.4-D-1）。専用Edgeで、保存は無効。
   python -B tools/logic54.py [項目…] [--url 別の版の index.html] [--shots 出力先]
 node の検査（tools/check54logic.cjs）が見る規則を、本編の進行・画面・戦いを通しても同じ結果になるかで見る。"""

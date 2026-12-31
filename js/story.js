@@ -9,6 +9,7 @@
   // ---- 台本の よみかた ----
   // 「名前:表情|せりふ」「-|地の文」「@命令 …」
   const C = {
+    rope: () => HV.illustrations?.rope(),
     bowdeer: () => HV.castArt.cue(g('shika'),'lower',2.2),
     healdeer: () => HV.castArt.cue(g('shika'),'calm',1.85),
     wait: a => HV.wait(+a[0]), se: a => se(a[0]), shake: a => { G.shake = +a[0]; }, flash: a => { G.flash = +(a[0] || .6); }, mood: a => { const e = g(a[0]); if (e) e.mood = a[1]; }, move: a => G.move(g(a[0]), +a[1], +a[2], +a[3] || 700, +a[4] || 0, 1), go: a => { G.move(g(a[0]), +a[1], +a[2], +a[3] || 700, +a[4] || 0, 1); },
@@ -31,7 +32,11 @@
   }
   const D = ST.play = async txt => {
     for (const ln of lines(txt)) {
-      if (ln[0] !== '@') { await U.line(...dialogue(ln)); continue; }
+      if (ln[0] !== '@') {
+        try { await U.line(...dialogue(ln)); }
+        finally { if (HV.illustrations) HV.illustrations.lineFrame=null; }
+        continue;
+      }
       const a = ln.slice(1).split(' '), f = C[a.shift()];
       if (!f) throw new Error('台本：' + ln);
       await f(a);
@@ -102,6 +107,7 @@
         yorn:wow|ほう。いま、なんと 言うた？
         fin:shy|わかんない。でも、そう書いてあった気がして。……つい、声に出しちゃった。
         @se whoosh
+        @rope
         -|そのとき、荷車のほうで、綱の切れる音がした。
         @poke barrels 0 20
         @shake 7`);

@@ -7,7 +7,9 @@
   C.hitBy = (c,id) => C.isCast(c) && c.R.some(r=>r.e.id===id);
   C.named = (c,id) => C.isCast(c) && c.who?.name===id;
   C.lamps = ['lampRound','lampMoon','lampStar'];
-  C.lights = w => C.lamps.reduce((n,id,i)=>w.s(id).light&&!w.s(id).hid?n|(1<<i):n,0);
+  // 以前の冬でイグを受け、火だけが残った小窓も同じように数える。
+  C.lit = s => (s.light || s.fire) && !s.hid;
+  C.lights = w => C.lamps.reduce((n,id,i)=>C.lit(w.s(id))?n|(1<<i):n,0);
   C.shape = n => ['丸','月','星'].filter((s,i)=>n&(1<<i)).join('と')||'なし';
   C.lesson = w => w.place==='class' && ['w3','w3b','w3c'].includes(w.step);
   C.owners = ['pupilA','axel','lotta'];
@@ -70,10 +72,16 @@
       @st pupilA up 0
       morten:happy|おっと。同じ札でもう一度。今度は「持ち物」で。`
   },{
-    goal:'リヴの 持ち物だけを 浮かせよう',
+    goal:'リヴの札で 持ち物三つを 一度に浮かせよう',
     hints:['縫い取りに 印をつけた品なら、札で まとめて選べる。','「授業の札」の リヴの横。本人と 持ち物を 切り替えて、光る枠を 見てみよう。','リヴの「持ち物 3つ」に ルフ。'],
-    test:(w,c)=>c.who?.owner==='pupilA'&&C.clothes(w,'pupilA').every(e=>e.s.up),
-    near:(w,c)=>C.isCast(c)?['pupilA','think',c.who?.name==='pupilA'?'また わたし！？　札の となりを 見て！':'左と右と、もう一つ。帽子も お願い！']:null,
+    test:(w,c)=>c.who?.owner==='pupilA'&&c.words.some(t=>t.w==='ruf'&&!t.neg)&&C.clothes(w,'pupilA').every(e=>e.s.up),
+    near:(w,c)=>{
+      if(!C.isCast(c))return null;
+      if(C.hitBy(c,'pupilA'))return ['pupilA','wow',w.s('pupilA').up?'また わたし！？　札のとなりの「持ち物」だよ！':'本人は こっち！　持ち物は、札の となりだよ。'];
+      const up=C.clothes(w,'pupilA').filter(e=>e.s.up).length;
+      if(up===3)return ['pupilA','happy','三つとも 浮いた！　このまま わたしの札で「持ち物」を選んで、一度に もう一回！'];
+      return ['pupilA','think',['手袋と帽子、まとめて 呼んでみて！','一つ 浮いたね！　札なら 三つまとめて 呼べるよ。','二つ 浮いた！　わたしの札の「持ち物」なら、三つ いっぺんだよ。'][up]];
+    },
     outro:`pupilA:happy|両手と 帽子！　あっ、三つとも 同じ縫い取りだ！`
   },{
     goal:w=>w.F('sorted')?'返して遊ぶか「授業を終える」':'別のひとりの分を、選り分けよう',
@@ -91,6 +99,7 @@
     intro:`lotta:think|市の飾り当番、フィンと わたしと ニルスと……あと一人は？
       pupilA:happy|オーケなら 先に来てるはずよ。当番の名札、あずかってきたの。
       @tag pupilB
+      @cue firstTag
       fin:happy|最後の線、紙の端まで 来てる。まさか、書きながら……。`,
     test:w=>w.F('okeReply'),
     outro:`pupilB:sleepy|おれ、夜の係がいい。
@@ -98,7 +107,11 @@
       pupilB:normal|朝よりは、起きてる。
       @tag fin
       @tag lotta
-      -|フィンと ロッタも 名前を書いた。ニルスが 三枚を とじてくれた。自分の欄は、そっと 空けて。
+      @cue sleeve
+      -|三枚の札を とじたニルスが、自分の欄で 手を止めた。袖の先が、すうっと 透けた。
+      fin:think|ニルス、手が……。
+      nils:normal|……あ。隠れたくなると、ここから 消えちゃうんだ。ぼくのとこ、空けといて。
+      @cue sleeveEnd
       @set evening`
   }]});
   const lampHints=['形のついた 灯具を さわろう。','増やすことも、減らすこともできる。','イグで つけて、ノン・イグで 消せる。'];

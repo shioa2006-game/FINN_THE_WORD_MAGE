@@ -332,7 +332,8 @@
   };
   const ticks=Array.from({length:6},(_,i)=>step(i));
   const n=ticks.reduce((v,a)=>a+v,0),read=(n/3-1)*hands;
-  const side=read+scan*sin(beat)+.69*hello*sin(beat*1.21)+.67*send*cos(beat*1.5);
+  const reach=o.doorReach||0; // 名の塔の石扉にだけ、向かって左の手と視線を向ける。
+  const side=read+scan*sin(beat)+.69*hello*sin(beat*1.21)+.67*send*cos(beat*1.5)-.93*reach;
   const nod=.6*hit('speech',.17,.4)+hit('speech',.61,.83)+.85*hit('farewell',.46,.74)+.47*hit('talk',.22,.6);
   const turn=energy*(.009*sin(phase*2)*amp+.046*side+.178*tilt+.093*hush-.061*flame-.084*flinch-.156*blink+.026*wet);
   const y=2*breath+8*nod-5*flinch-6*flame+6*hush+8*sleep;
@@ -349,7 +350,7 @@
     const right=s>0;
     const count=right?hands:hands*(.23+.77*smooth((n-4.4)/.88));
     const lift=clamp(count+.88*flame*(right?1:0)+.48*hush+.4*petal*(right?0:1));
-    const open=Math.min(1-lift,wide+.76*hello+.78*send+.74*flinch+(.89+.09*s*sin(phase*3))*up+.27*wet);
+    const open=Math.min(1-lift,wide+.76*hello+.78*send+.74*flinch+(.89+.09*s*sin(phase*3))*up+.27*wet+(right?0:.85*reach));
     const ex=112+60*lift+100*open,ey=442-59*lift-48*open;
     const x=39+161*lift+269*open;
     const y=443-146*lift-118*open+8*side+4*nod+2*breath+open*sin(phase*3)*7;

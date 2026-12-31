@@ -8,7 +8,7 @@
 
 | 資料 | 件数 | 内訳 |
 |---|---:|---|
-| [SCRIPT](../SCRIPT.md) | 952 | 操作 145、地の文 84、演出 186、幕間 4、台詞 416、指示 52、助言 38、開戦 5、読解 2、選択肢 3、誤答 2、敗北 2、吹き出し 2、案内 1、手紙 7、終幕 3 |
+| [SCRIPT](../SCRIPT.md) | 953 | 操作 145、地の文 84、演出 186、幕間 4、台詞 416、指示 53、助言 38、開戦 5、読解 2、選択肢 3、誤答 2、敗北 2、吹き出し 2、案内 1、手紙 7、終幕 3 |
 | [REACTIONS](../REACTIONS.md) | 815 | 案内 4、演出 2、吹き出し 375、通知 19、名称 14、戦闘 198、説明 14、助言 62、行動 10、魔法結果 117 |
 | [OPTIONAL](../OPTIONAL.md) | 659 | 台詞 135、地の文 19、吹き出し 18、案内 13、名称 188、説明 190、指示 7、選択肢 2、演出 1、開戦 1、敗北 2、贈り物 5、白抜け 12、語彙 30、店頭 1、調査 18、読解 17 |
 
@@ -282,7 +282,7 @@
 
 | 出典 | 理由・場所 | 冒頭 |
 |---|---|---|
-| [story 36](../../../../js/story.js#L36) | 内部エラー / D | 台本： |
+| [story 41](../../../../js/story.js#L41) | 内部エラー / D | 台本： |
 | [sides 135](../../../../js/sides.js#L135) | 表示部品 / SD.acts / n | 買いもの |
 | [sides 135](../../../../js/sides.js#L135) | 表示部品 / SD.acts / n | 話す |
 | [sides 135](../../../../js/sides.js#L135) | 表示部品 / SD.acts / n | あける |
@@ -536,18 +536,18 @@
 
 改行を LF に揃えた UTF-8 の SHA-256。抽出に現れない分岐・呼び出しの変更も検査対象。
 
-- [story.js](../../../../js/story.js)　36f848746ff2fc8bd40a2035ce25f277df9b592916587e0c28996b933fd8584a
+- [story.js](../../../../js/story.js)　7a72c28acc76205921c572cceef468c022ba96ccfdfde9786a1d88b5343772ed
 - [sides.js](../../../../js/sides.js)　da73d44ef903c08850e6263f25f0389a61e3291bd662c85770285b2f337d4006
 - [things.js](../../../../js/things.js)　5724fa86ba23bf70ba1b07efa40693c6819dfe13959e74cc15a45b68ffd9b299
 - [places.js](../../../../js/places.js)　9b51bfa03bea187afae7a17d678630f8dc4c9bc3da56f9f34a3667fd1270d904
 - [gear.js](../../../../js/gear.js)　b6a9eabd64ada038b52a1ab5882811d0846fdd7e7c73717e5984c23cd8e0a275
 - [lexicon.js](../../../../js/lexicon.js)　31ed5348691a5d9628efdef55a316cf046ab341b9ae9528ea60eedde037d5536
 - [book.js](../../../../js/book.js)　3c1ba35e0eb916f8e3dfa7a52166ded18e16edeb3f005587e5d62412219f8ec5
-- [play.js](../../../../js/play.js)　29c32f202e8a5912ea1fd8f551859ac24db1f37f7479b6b7e726549252cc4f9d
+- [play.js](../../../../js/play.js)　9bdaf7051e69849260fa207b5fd37e630f8f16c59c2be188532ada2b91daaa0c
 - [react.js](../../../../js/react.js)　6f443e384ee657eac3068848fba689afa4a1af10fdce6fb0a267709592a53200
 - [bestiary.js](../../../../js/bestiary.js)　28ae358948e0095078b0b17c1f1bdf88cd8ebffb31f5f99189b59662f80e9973
 - [fight.js](../../../../js/fight.js)　04b45d05b7ffb9491f0a0d6f806c64c2fd60ced70a2f4666880f35fa8727e5c6
-- [battle.js](../../../../js/battle.js)　137eb17d681cd42d1ab9153dcbb9ed6aed1e327a690497d5b7a9a87f45770264
+- [battle.js](../../../../js/battle.js)　6a344297a665d96956c81684b40485adaeb98a41690e116d8c7065ff84a154ed
 - [laws.js](../../../../js/laws.js)　74c2450e5b14cd3221e44319db63a4fffaf319d1a32a90039f0e0e66a593c908
 - [scenes/indoor.js](../../../../js/scenes/indoor.js)　6b238bcb1e4a82ae6198216d2692fcdded1e9714d7644cbe7f1dc76513574913
 - [scenes/outdoor.js](../../../../js/scenes/outdoor.js)　f11a39ef879a607f0843aa2633ecc31872a6e051fe16b7b8bc7c464f5aae8e74

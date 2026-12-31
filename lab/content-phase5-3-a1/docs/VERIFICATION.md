@@ -1,5 +1,7 @@
 # 検証記録と、設計からの変更
 
+> Phase 5.3-A-1 時点の記録。v0.6.2 では進行検査3本を更新した。現在の条件と結果は[戦闘・進行検査](../../../docs/phase5-8/BATTLE-TESTS.md)を参照。
+
 [制作室の説明](../README.md) ・ [統合実装ガイド](INTEGRATION.md) ・ [素材・データ一覧](CATALOG.md) ・ [設計の入口](../../../story/chapters/ch02/README.md)
 
 2026-12-31、原作者（Claude Opus 5.6）。基準は本編 v0.4.0、設計は `story/chapters/ch02/`。**機械の検査と、画像を見ての確認まで。人が遊んだ結果ではない。**

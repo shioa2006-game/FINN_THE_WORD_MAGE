@@ -8,7 +8,7 @@ const join = parts => parts.filter(Boolean).join(' / ');
 // 共通コードにある第二章だけの行動・印。第一章でも立つ noFlee 等は残す。
 const winterBattle = new Set([
   'b.opt.winter','cfg.winter','fin.t.still','e.t.still','u.t.still','h.linked','e.m?.pop',
-  'g.t.dodge','st.shield','it?.sign','reflection','st.snow',
+  "g.t.dodge===b.turn&&it.k==='hit'&&it.mirror!=='back'",'st.shield','it?.sign','reflection','st.snow',
   "b.opt.winter==='snowball'","u.d.pair==='yubikiri'","e.d.pair==='yubikiri'","act==='snow'",
   "act.k==='command'","act.k==='tag'","st.act==='sing'","st.act==='nanori'","act==='sing'","act==='nanori'"
 ]);

@@ -193,9 +193,10 @@ window.WinterPeople = ((P,U,M,F,A)=>{
      e(c,0,-2,4,4,'#66b6b0',seam,1.6);e(c,-1,-4,1.5,1.5,'#fff7c1');
    });
  }
- function odile(c,t,action,h){
+ function odile(c,t,action,h,doorReach){
    const mood=['normal','calm','sad','think'].includes(action)?action:null;
    const o=M.sample('odile',{clock:t,t:t%6,action:mood?'idle':action,mood,level:2,gear:true});
+   if(doorReach)o.doorReach=doorReach;
    at(c,0,0,h/1000,0,()=>M.rigs.odile(c,o,k=>{if(k==='crown')pin(c);}));
  }
  // 手袋は親指と手首の軸を指先までひと続きにする。左右の腕で一緒に反転。
@@ -634,7 +635,7 @@ window.WinterPeople = ((P,U,M,F,A)=>{
    try{
      const h=asset.h;
      if(crew.includes(id))return trio(c,id,t,action,h,options);
-     if(id==='odile')return odile(c,t,action,h);
+     if(id==='odile')return odile(c,t,action,h,options.doorReach);
      if(id==='pupilB')return ake(c,t,action,h);
      if(id==='hidekids'){
        const dx=action==='link'?159.5:action==='idle'?114:153;

@@ -15,9 +15,7 @@
   };
   B.visit = async () => {
     H.$('#log').replaceChildren();
-    if(w.place==='lounge'&&w.step==='x1'&&!w.F('in_x1'))C.lamps.forEach((k,i)=>{
-      const e=w.g(k);if(e)e.s.light=+(!!(w.F('signal')&(1<<i)));
-    });
+    if(w.place==='lounge'&&w.step==='x1'&&!w.F('in_x1'))B.showSignal();
     if(w.place==='tw1')for(const id of C.SHADES)if(w.g(id)&&C.cond.left(w,id))w.g(id).s.hid=1;
     if(B.cloaked()) H.audio.se('snowstep');
   };
@@ -76,6 +74,7 @@
     if(C.vials[k])info.text='「'+C.vials[k].voice+'」';
     if(e.d.owner) info.note=C.tags[e.d.owner].label+'の縫い取り　'+(e.s.returned?'返した':e.s.wet?'ぬれている':'乾いている');
     if(k==='wall5'&&e.s.hid)info.text='石の壁に、扉の形をした影が 重なっている。';
+    if(k==='greatmirror'&&w.step==='j6b')info.text=e.s.dim?'暗い鏡。来客帳と同じ 銀の留め金が 光っている。':'フィンと ロッタの顔。その横に、一人ぶんのすきま。来客帳と同じ 銀の留め金が 光っている。';
     if(k==='nils'&&w.step==='j4'&&e.s.hid){
       info.text='二歩ぶんの足跡。秋に結んだ 仲間の印が ここにも。';
       info.words.push({w:'ami',k:1});
@@ -93,6 +92,9 @@
       if(!n && count===3 && Y.readable(clue))info.acts.unshift({a:'read',w:clue,n:'この字を よみとく',c:'gold'});
     }
     if(e.copies)info.note=Object.entries(e.copies).map(([k,p])=>H.WORDS[k].kana+'　あと '+Math.ceil(p.until-w.now)+'秒').join('　');
+    if(C.lamps.includes(k))info.note=C.lit(e.s)?'同じ形の光が 窓から もれている。':'小戸が閉じて、暗い。';
+    if(k==='westPole')info.text=e.s.ice?'芯が 凍りついている。':e.s.wet?'芯が ぐっしょり ぬれている。まずは 乾かさなくちゃ。':e.s.fire?'芯に火がともった。雪に ふたすじの轍が 見える。':'芯は 乾いている。火をともせば、轍を照らせそうだ。';
+    if(e.d.iceArrow&&e.s.spare)info.note='銅の留め具が目印。オーレの 予備の氷だ。';
     if(e.d.bell)info.note='水 '+e.s.level+'　音の ひくさ '+C.pitch(e);
     if(k==='snowwork')info.note='かけた言葉 '+(e.s.works||0)+'／3';
     return info;
@@ -109,7 +111,7 @@
     if(c.who.map&&!c.ok)U.log(C.mapArt[c.who.map].else);
     if(['xx','x2'].includes(w.step)&&c.R.some(r=>r.e.id==='pupilB'))return;
     if(c.who.owner||w.step==='w4'&&k==='pupilB')return;
-    if(k && !c.named && !(w.step==='x2' && k==='pupilB')){
+    if(k){
       const card=C.tags[k], e=c.R[0]?.e, actor=e?.in||w.g(k);
       if(!card && !e)return;
       const group=k==='johanna'?'box':e?.d?.person?'person':'beast';
@@ -135,6 +137,19 @@
       U.closeCard();U.clearSpell();Y.undo.length=0;
       set('white_pupilB');await B.after(event('call'));return;
     }
+    const quiet=e=>C.quietBoy(w,e);
+    const to=sp.to;
+    const hush=T.some(quiet) || (letter && to && L.targets(w.ents,to.sel?to:{id:to.id||to.name||to}).some(quiet));
+    const answer=()=>{
+      if(w.step==='x2') U.say('nils','……フィン。名札帳の、一枚目で 呼んでみて。',3500);
+      else U.log('彼は 窓のほうを 見たまま、静かに 息をしている。');
+    };
+    if(hush){
+      T=T.filter(e=>!quiet(e));
+      if(!T.length || (letter && !to?.sel)){
+        U.closeCard(); U.clearSpell(); U.refresh(); answer(); return;
+      }
+    }
     const snow=w.g('snowwork');
     const sculpt=snow && (sp.letter && sp.to?.sel ? L.targets(w.ents,sp.to).includes(snow) :
       sp.letter ? (sp.to?.id||sp.to)==='snowwork' : T.includes(snow));
@@ -143,6 +158,10 @@
     }
     U.closeCard(); U.remember(sp); Y.remember(sp); S.casts++;
     Y.undo.push(W.snap());if(Y.undo.length>20)Y.undo.shift();
+    // 詠唱先は確定済み。響いている間に触れた鐘は、次の文にだけ渡す。
+    let next;
+    if(w.place==='tw3' && w.step==='q1' && T.some(e=>e.d.bell))
+      B.nextBell=e=>{if(!e.s.hid && !U.multi)next=e;};
     if(f)f.cast=1;
     const copying=src?.copies?.[letter], target=T.filter(e=>W.ents.includes(e)&&!e.in);
     if(target.length) for(const t of toks)await Y.fly(t.w,target,t.neg);
@@ -158,7 +177,7 @@
     for(const r of c.R.slice()){
       const {e,ev}=r;
       if(ev==='bigzap')for(const z of W.ents){
-        if(z!==e&&!z.gone&&!z.s.hid&&z.s.wet&&!z.s.ice&&!T.includes(z)){
+        if(z!==e&&!quiet(z)&&!z.gone&&!z.s.hid&&z.s.wet&&!z.s.ice&&!T.includes(z)){
           z.s.shock=1; C.syncCopies(H,z);c.R.push({e:z,ev:'zap',tok:r.tok});
           H.fx.ev('zap',H.objects.impact(z),1);
         }
@@ -168,7 +187,8 @@
       events.push({ev:C.recOf(ev,copied,copying)});
       if(before.has(e)){
         G.poke(e,.08,L.EV[ev]?.bad?5:0);H.fx.ev(ev,H.objects.impact(e));
-        if(e.d.bell)moving.push(B.ring(e));
+        if(e.d.bell&&!e.s.hid)moving.push(B.ring(e));
+        if(ev==='spare'&&e.replacing==null)moving.push(B.art.replaceArrow(e));
         if(C.SHADES.includes(e.id)&&ev==='reveal'&&C.when(w,C.leftover.shade.if)){
           set('shade_'+e.id);S.shade[e.id]=1;
         }
@@ -196,7 +216,7 @@
     }
     if(f){f.cast=0;H.castArt.result(f,c.R);}
     if(msgs.size) U.log([...msgs].slice(0,3));
-    reply(c);
+    if(hush)answer();else reply(c);
     await H.wait(350);
     const marks=C.marks(w,c);
     for(const m of marks){
@@ -212,6 +232,10 @@
     await B.complete(c);
     Q.fx=[];Q.to=null;Q.letter=null;Q.focus='fx';Q.marks=[];
     if(!Q.who?.id||!w.g(Q.who.id)) Q.who=null;
+    B.nextBell=null;
+    if(next && w.g(next.id)===next && !next.s.hid){
+      Q.who={id:next.id}; Q.marks=[next];
+    }
     B.sync(); await B.after(c);
   });
   // 写しそのものの寿命と、作品・金具・同行者が引き継いだ結果を分ける。
@@ -280,16 +304,20 @@
         if(w.F('lottaStar')&&!w.s('lotta').up&&C.stars.some(id=>w.s(id).up)&&hit('lotta'))U.say('lotta','わたし、もう降りてるのに！');
         break;
       }
-      case 'q2':
+      case 'q2': {
         if(has('singe'))U.say('lotta','そこ、わたしんち！！　火だと 屋根が こげちゃう！');
         else if(has('nooil'))U.say('nils','……油皿が ない。火以外で 明るくできる？');
-        for(const id of C.HOMES){
-          const e=w.g(id);
-          if(!e?.s.light)continue;
-          retain(e,'lumi');
-          if(!w.F('catchLight')){set('catchLight');await scene('-|かちり。窓の金具が 光を留めた。写しが薄れても、光は ここに残る！');}
+        const lit=C.HOMES.map(id=>w.g(id)).filter(e=>e?.s.light);
+        for(const e of lit)retain(e,'lumi');
+        if(!w.F('copiedLight')&&c.letter==='lumi'&&c.R.some(r=>r.ev==='copy'&&lit.includes(r.e))){
+          commit('copiedLight');set('catchLight');
+          await scene('-|かちり。窓の金具が 光を留めた。写しが薄れても、光は ここに残る！');
+        }else if(!w.F('catchLight')&&lit.some(e=>hit(e.id))){
+          set('catchLight');
+          await scene(lit.length===1?'-|一軒目の窓に、光が ともった！':'-|いっぺんに '+lit.length+'軒の窓が 明るくなった！');
         }
         break;
+      }
       case 'j2': {
         const snow=w.g('roadSnow');
         if(!snow||!snow.s.ice||snow.s.up||snow.s.hid||C.moved(snow)||snow.size<snow.size0)commit('snowclear');
@@ -321,7 +349,11 @@
         break;
       }
       case 'j6b':
-        if(c.letter==='name'&&c.who.name==='nils'&&c.R.some(r=>r.e.id==='greatmirror'&&r.ev==='copy'))commit('mirror3');
+        if(c.letter==='name'&&c.who.name==='nils'&&c.R.some(r=>r.e.id==='greatmirror'&&r.ev==='copy')){
+          // ノン・ルミで暗くしたあとでも、留め金が光ると三人の顔が見える。
+          w.s('greatmirror').dim=0;
+          commit('mirror3');
+        }
         break;
       case 'j7':
         for(const id of C.lamps){

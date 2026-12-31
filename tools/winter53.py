@@ -1,3 +1,4 @@
+# v0.5.x の旧第二章専用。v0.6.2 の手順は docs/phase5-8/BATTLE-TESTS.md を参照。
 """第一章クリアの固定資料から名の塔の章末へ。専用Edgeで実際の本編を操作する。"""
 import argparse
 import json

@@ -220,7 +220,10 @@
     if (u.s.sleep || u.s.ice) { st.act = 'skip'; st.note = u.s.ice ? '{n}は 凍りついて うごけない！' : '{n}は ぐうぐう 眠っている…'; if (u.s.ice) { u.s.ice = 0; u.t.ice = 0; } return st; }
     if (act === 'look') return st;
     if (act === 'sing') { st.hits = root.Ch2.rules.sing(b); return st; }
-    if (act === 'nanori') return Object.assign(st, root.Ch2.rules.nanori(b));
+    if (act === 'nanori') {
+      const r = root.Ch2.rules.nanori(b);
+      return r ? Object.assign(st,r) : B.friendAct(b,id,B.autoFriend(b,id));
+    }
     if (act === 'cheer') { const n = Math.min(K.cheer, b.maxVoice - b.voice); b.voice += n; st.voice = n; return st; }
     if (act === 'guard') {
       const tg = F.filter(f => f.intent && f.intent.t).sort((p, q) => B.threat(q) - B.threat(p))[0];
@@ -288,7 +291,7 @@
     const br = B.strains(b, u); u.t.held = 0; if (br.length) { st.broke = br[0]; st.pre = u.d.breakText?.[br[0]] || BREAK[br[0]]; u.t.stun = 0; u.t.bind = 0; if (u.s.ice) { u.s.ice = 0; u.t.ice = 0; } if (br.includes('blind')) u.t.blind = Math.max(0, u.t.blind - 1); }
     const hurt = (g, n, w) => {
       const h = { id: g.id, ev: 'hit' }, o = { enemy: true };
-      if (g.t.dodge) { g.t.dodge = 0; return { id: g.id, ev: 'dodge', note: '{n}は ひらりと かわした！' }; }
+      if (g.t.dodge === b.turn && it.k === 'hit' && it.mirror !== 'back') { g.t.dodge = 0; return { id: g.id, ev: 'dodge', note: '{n}は ひらりと かわした！' }; }
       h.dmg = strike(b, g, B.atkOf(u, n), o);
       if (o.grit) h.grit = 1;
       if (g.down || g.gone) { h.down = 1; return h; }

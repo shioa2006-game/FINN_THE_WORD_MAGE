@@ -4,22 +4,25 @@
   const C = root.Ch2 || require('./ch2.js');
   C.HOMES=Array.from({length:9},(_,i)=>'house'+(i+1));
   C.stars=['star1','star2','star3'];
+  // 授業の品物と、市の当番で預かった星だけ。持ち主を探す忘れ物は含めない。
+  C.belongings=(w,k)=>C.lesson(w)?C.clothes(w,k):
+    w.place==='class'&&w.step==='m1'&&k==='fin'&&w.has(k)&&!w.F('stars')?C.stars.map(id=>w.g(id)).filter(Boolean):[];
   C.scene({id:'m1',ph:'errand',at:'class',title:'火を使わずに、星を光らせる',parts:[{
     go:'放課後、教室で 市の飾りを 作ろう',goal:w=>w.F('starLit')?'三つの星を 飾って「仕上げる」':'火を使わずに 紙の星を 光らせよう',
     intro:`-|翌朝の中庭は、アクセルの お礼の手紙の話で もちきりだった。
       -|それから数日。放課後の教室。
-      lotta:happy|鍵は 四つとも できたよ！　あとは、市の星を 仕上げなきゃ。
+      lotta:happy|鍵は 四つとも できたよ！　フィン、市の星を 三つ あずかって。仕上げは いっしょにね！
       fin:wow|この窓にも……寮の霜、噴水の氷と 同じ字。どれにも、向こうの灯りが 写ってる。
       @set inkMira
       @word mira
       fin:happy|ミラ。写す。……光だけだって、借りられるのかな。
       nils:normal|読書ランプ、使っていいよ。ぼく、本を読んでるけど。`,
-    hints:['紙は燃える。ほしいのは、明るさだけだね。','「どれを」は 明るいもの。そこから 一つ、字を借りよう。','読書ランプ → ミラで 光を選んで → 紙の星へ。ルミで直接でも。浮く高さも 写せるよ。'],
-    coach:{title:'光を借りる',demo:[{who:{id:'readLamp'},words:'mira',letter:'lumi',to:{id:'star1'}}],lines:['光の字を 一つ 選ぶ。','星が 光っても、ランプの光は 残る。']},
+    hints:['紙は燃える。ほしいのは、明るさだけだね。','「どれを」は 明るいもの。三つまとめるなら、フィンの札の「持ち物」も使える。','読書ランプ → ミラ → 紙の星へ。ルミで直接でも。浮く高さも 写せるよ。'],
+    coach:{title:'光を借りる',demo:[{who:{id:'readLamp'},words:'mira',letter:'lumi',to:{id:'star1'}}],lines:['写せる字が一つなら、そのまま行き先へ。','星が 光っても、ランプの光は 残る。']},
     test:w=>w.F('stars'),
     outro:`lotta:brave|そのまま、そのまま！　針金で 高さを 合わせて……灯芯は これくらい。
       -|魔法が とけても、三つの星は 選んだとおり。市の飾りが できた。
-      nils:happy|じゃ、塔に行こう。今夜は どこまで のぼれるかな。`
+      nils:happy|……鍵、試しに行こう。あの窓まで、あと何階かな。`
   }]});
   const sorted=w=>[1,2,3,4].map(i=>w.g('bell'+i)).sort((a,b)=>a.x-b.x);
   C.scene({id:'q1',ph:'night2',at:'tw3',title:'歌われなくなった歌',parts:[{
@@ -30,7 +33,7 @@
       fin:think|水が入ってる鐘ほど、低い音がする。`,
     hints:['階段に沿って、左から 順番に 低く。','鐘の水を 足すか 減らすか。鐘を 入れ替えてもいい。','左から 水を 0、1、2、3 に。アクで一つ足し、ノン・アクで一つ減らす。'],
     test:w=>sorted(w).every((e,i,a)=>!e.s.ice&&!e.s.hid&&(!i||C.pitch(e)>C.pitch(a[i-1]))),
-    near:(w,c)=>C.isCast(c)?['lotta','think',sorted(w).some(e=>e.s.ice)?'凍ってると 鳴らないよ！':'耳で たどってみて。途中で 音が 高くなってるとこがある。']:null,
+    near:(w,c)=>C.isCast(c)?['lotta','think',sorted(w).some(e=>e.s.hid)?'あれ、鐘が 足りない！　影だけのところ、見える？':sorted(w).some(e=>e.s.ice)?'凍ってると 鳴らないよ！':'耳で たどってみて。途中で 音が 高くなってるとこがある。']:null,
     outro:`@cue bells4
       fin:wow|あの夜、スープを飲んだときの 歌だ！
       @cue lotta_fifth
@@ -43,7 +46,7 @@
     intro:`lotta:happy|見て、机の上に 村がある！　わたし、あの赤い屋根の家がいい！
       nils:happy|……じゃあ、ぼく、となり。
       fin:think|窓が暗いところで 道が切れてる。あの一本の ろうそくから、みんなに 分けられないかな。`,
-    hints:['家に油皿はない。紙の星に 借りたものは？','一軒ずつでも、「どこへ」の「条件」で 一度にでも。','ろうそく → ミラ → 光を選ぶ。行き先を「条件」で ノン・イグに。ルミも使える。'],
+    hints:['家に油皿はない。紙の星に 借りたものは？','一軒ずつでも、「どこへ」の「まとめて」で 一度にでも。','ろうそく → ミラ → 光を選ぶ。「まとめて」の条件を ノン・イグに。ルミも使える。'],
     test:w=>C.HOMES.every(id=>w.s(id).light&&!w.s(id).hid),
     outro:`@set village_lit
       @cue village_lit
@@ -55,7 +58,8 @@
     goal:'光を集める カラスを 止めよう',fight:'karasu',test:w=>w.F('f_karasu')
   },{id:'q4',at:'landing',
     goto:true,goal:'鏡にしかない 杖を 本物にしよう',
-    intro:`nils:think|鏡には 杖が立ってる。……こっちには 何もないのに。`,
+    intro:`-|カラスを追って 階段を上がると、踊り場に 古い鏡があった。
+      nils:think|鏡には 杖が立ってる。……こっちには 何もないのに。`,
     hints:['魔法でできた 写しには 字がついている。','ミラを打ち消すと、写しだけのものは どうなるだろう。','踊り場の鏡に ノン・ミラ。'],
     test:w=>w.s('oldmirror').real||w.F('staff_real'),
     outro:`@cue staff_real

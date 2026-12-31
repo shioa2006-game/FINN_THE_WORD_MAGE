@@ -1,3 +1,4 @@
+# v0.5.x の旧第二章専用。v0.6.2 の手順は docs/phase5-8/BATTLE-TESTS.md を参照。
 """本編で 15 / 16 枚の全表記・中央の押し分け、名札帳・地図・写しを検査する。
 専用の Edge プロファイルで保存なし。 python -B tools/check53magic.py [--url URL]
 """

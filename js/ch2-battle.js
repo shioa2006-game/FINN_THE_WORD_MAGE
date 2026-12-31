@@ -193,14 +193,18 @@
     const cmd = C.fights[b.opt.winter].command;
     if (cmd?.when(b)) opts.push(['command',cmd.label,'ふるえている 小指に、思い出してほしい。']);
     if (H.F('skill_nobashi')) opts.push(['lotta','ロッタ　のばし歌','この巡に、相手の ねむり・つる・くらみを 一巡 のばす。']);
-    if (H.F('skill_nanori')) opts.push(['nils','ニルス　名のり','この巡に、相手の目を ひきつけ、つぎの 一撃を かわす。']);
-    return opts.map(([k,title,t])=>{
-      const u = B.get(b,k), off = u && (u.down || u.s.ice || u.s.sleep);
+    if (H.F('skill_nanori')) {
+      const reason=R.nanoriBlock(b);
+      opts.push(['nils','ニルス　名のり',reason || '一人を ねらう攻撃を 引きつけ、最初の一撃を かわす。次の２巡は おやすみ。',reason]);
+    }
+    return opts.map(([k,title,t,reason])=>{
+      const u = B.get(b,k), off = reason || u && (u.down || u.s.ice || u.s.sleep);
       return '<button type="button" class="it '+(k==='command' || b.request?.[k] ? 'eqd2':'')+'" data-i="'+k+'" '+(off?'disabled':'')+'><b>'+title+(b.request?.[k]?'（よやく）':'')+'</b>'+t+'</button>';
     }).join('');
   };
   A.order = (b,k) => {
     if (k === 'command') return H.fight.special({k});
+    if (k === 'nils' && (!H.F('skill_nanori') || R.nanoriBlock(b))) return;
     b.request ||= {};
     if (b.request[k]) delete b.request[k];
     else b.request[k] = k === 'lotta' ? 'sing' : 'nanori';

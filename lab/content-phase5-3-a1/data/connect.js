@@ -75,9 +75,9 @@
     C.settle(HV, w); const L = HV.laws, words = HV.lang.read(typeof sp.fx === 'string' ? sp.fx.split(' ') : sp.fx).list, last = words[words.length - 1] || {}, who = sp.who || {}, c = { kind: 'cast', R: [], who, to: sp.to || null, letter: sp.letter, words, place: w.place };
     const put = (e, ev, tok) => {
       // 氷の矢印は写した火、破砕、水の打消しでも失われ得る。次の一語の前に取り替える。
-      if(e.d.iceArrow && !e.s.ice) {
+      if(e.d.iceArrow && (!e.s.ice || ev==='spare')) {
         C.uncopy(HV,e);
-        Object.assign(e.s,{wet:1,ice:1,hurt:0,up:0,light:0,fire:0});
+        Object.assign(e.s,{wet:1,ice:1,hurt:0,up:0,light:0,fire:0,spare:1});
         e.size=e.d.size;
         ev='spare';
       }
@@ -88,14 +88,17 @@
       return c;
     }
     const Y = who.bag ? [L.make(HV.thing(who.bag, who.bag, 0, 0), who.bag)] : null; // かごの中の 落としもの。その場に 出して、言葉を かける
-    let T; if (who.owner) T=C.lesson(w)?C.clothes(w,who.owner):[]; else if (Y) T = Y; else if (who.name) { if (C.names[who.name]) { c.named = 1; return c; } T = C.callee(HV, w, who.name); if (!T.length) { c.faint = w.has(who.name); put({ id: who.name, d: HV.things[who.name] || {}, s: {} }, c.faint ? 'faint' : 'noname', last); return c; } } else if (who.ids) T = w.ents.filter(e => !e.gone && who.ids.includes(e.id));
+    let T; if (who.owner) T=C.belongings(w,who.owner); else if (Y) T = Y; else if (who.name) { T = C.callee(HV, w, who.name); if (!T.length) { c.faint = w.has(who.name); put({ id: who.name, d: HV.things[who.name] || {}, s: {} }, c.faint ? 'faint' : 'noname', last); return c; } } else if (who.ids) T = w.ents.filter(e => !e.gone && who.ids.includes(e.id));
     else T = L.targets(w.ents.filter(e => !e.gone), who.sel ? { sel: who.sel } : { id: who.id });
-    const Z = !sp.to || sp.to.name || sp.to.place ? [] : L.targets(w.ents.filter(e => !e.gone), sp.to.sel ? { sel: sp.to.sel } : { id: sp.to.id });
+    // 点呼の名札の一回だけは本編の進行で扱う。複数指定のほかの相手は通常どおり。
+    T = T.filter(e=>!C.quietBoy(w,e));
+    const Z = !sp.to || sp.to.name || sp.to.place ? [] : sp.to.owner ? C.belongings(w,sp.to.owner) :
+      L.targets(w.ents.filter(e => !e.gone && !C.quietBoy(w,e)), sp.to.sel ? { sel: sp.to.sel } : { id: sp.to.id });
     words.forEach(tok => T.forEach(e => {
       if (e.gone) return;
       if (isMira(tok)) {
         if (tok.neg) { if (C.lamps.includes(e.id)&&e.s.borrowed) {
-          e.s.borrowed=e.s.light=0; put(e,'clear',tok);return;
+          e.s.borrowed=e.s.light=e.s.fire=0; put(e,'clear',tok);return;
         } if (C.ghost(e)) { e.s.mira = 0; e.s.real = 1; put(e, 'real', tok); } else put(e, C.uncopy(HV, e).length ? 'clear' : 'already', tok); return; }
         if (!C.letters(HV, e, !!who.name).includes(sp.letter)) { put(e, 'nocopy', tok); return; }
         Z.filter(z => z !== e).forEach(z => { if (sp.letter === 'name') { put(z, z.id === 'greatmirror' ? 'copy' : 'nocopy', tok); return; } const ev = C.copyTo(HV, e, z, sp.letter, w.now, sp.lasts), q = ev === 'copy' && z.copies && z.copies[sp.letter]; put(z, ev, tok); if (q && q.by) c.R[c.R.length - 1].by = q.by; }); return;

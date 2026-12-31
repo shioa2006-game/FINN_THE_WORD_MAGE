@@ -1,6 +1,6 @@
 # 第二章　名の塔　詳細設計
 
-**v0.6.0　制作担当向け。以下は結末を含む。**　[物語の索引](../../README.md) ・ [第一章の終わり](../ch01/END_STATE.md) ・ [原稿 v0.3](../../../docs/phase5-6/FINN_Phase5.5-E_Chapter2_Storyline_v0.3.md) ・ [決定記録](../../07_DECISIONS.md#winter56)
+**v0.6.2　制作担当向け。以下は結末を含む。**　[物語の索引](../../README.md) ・ [第一章の終わり](../ch01/END_STATE.md) ・ [原稿 v0.3](../../../docs/phase5-6/FINN_Phase5.5-E_Chapter2_Storyline_v0.3.md) ・ [決定記録](../../07_DECISIONS.md#winter56) ・ [改善の範囲](../../07_DECISIONS.md#winter58)
 
 ## ひと晩、灯り番を代わる
 

@@ -14,22 +14,46 @@
   const near={fin:[421,604],lotta:[151,562],nils:[282,606]};
   const family={fin:[806,631],lotta:[278,581],nils:[434,617],lamper:[119,561],handLamp:[119,437]};
   const recess={lotta:[104,549],fin:[242,597],nils:[381,591],pupilB:[502,594],pupilA:[649,572],memo5:[1256,655]};
+  const supper={nils:[543,590],lotta:[697,590],fin:[862,594],pupilB:[1017,598],lcup:[346,572]};
   B.point = e => {
+    if(W.place==='lounge'&&w.step==='o4')return supper[e.id];
     if(W.place==='class'&&['w3','w3b','w3c'].includes(w.step))return lesson[e.id];
     if(W.place==='class'&&w.step==='x2'&&e.id==='broom')return [55,531,1.24];
+    if(W.place==='class'&&w.step==='x2'&&e.id==='pupilA'&&w.F('awake')&&!e._tw)return [876,581];
     if(W.place==='class'&&w.step==='xx'&&recess[e.id])return recess[e.id];
     if(W.place==='court'&&w.step==='j4')return near[e.id];
+    if(W.place==='court'&&e.id==='hidekids')return [554,562];
+    if(W.place==='court'&&e.id==='axel'&&w.step==='xx'&&!w.F('q_hide'))return [1118,585];
     if(W.place==='west'&&w.step==='j2'&&w.F('passed1')&&w.F('passed2'))return family[e.id];
     if(W.place==='tw7'&&w.step==='j7b')return {fin:[695,624],lotta:[445,627],nils:[896,617]}[e.id];
     if(W.place==='tw1'&&e.id==='lostsock'&&H.sp.to?.name==='pupilB'&&H.sp.who?.id==='lostsock')
       return [e.d.x+14+7*Math.sin(G.t*6),e.d.y-6];
   };
   B.actor = e => {
+    if(A.dusk&&e.id==='towerdoor')return A.dusk;
     const id = e.kind==='hidekids' ? (/^hk[1-6]$/.test(e.id)?'hide'+e.id.slice(2):'hide5') :
       e.kind==='kitten' ? 'kitten'+(e.d?.look||1) : e.d?.art || e.kind;
     return A.props.get(id)||roles.get(id);
   };
+  // 署名の空欄でだけ、ニルスを一枚に描いてから手首の周囲を透かす。
+  // 背景や、隣の生徒の絵を削らない。手首はその瞬間の姿勢から取る。
+  let sleeve;
   B.draw = (c,e,a,t,pose) => {
+    if(e.winterPose==='listen' && a.id==='nils' && sleeve){
+      const s=sleeve;
+      s.clearRect(-180,-410,360,450);
+      const pts=a.art.draw(s,'nils',1.9+.25*Math.sin(t*1.7),'listen',{indoor:!B.cloaked()}).pts;
+      A.cord(s,e.id,pts);
+      const {x,y}=pts.wrist;
+      const fade=s.createRadialGradient(x,y,8,x,y,57);
+      fade.addColorStop(0,'#000e');fade.addColorStop(1,'#0000');
+      s.save();s.globalCompositeOperation='destination-out';s.fillStyle=fade;
+      s.globalAlpha=H.opts.calm?1:H.ease(H.clamp((t-e.winterStart)*H.speed*1.8,0,1));
+      s.fillRect(x-58,y-58,116,116);s.restore();
+      c.drawImage(s.canvas,-180,-410,360,450);
+      if(pose)pose.eyes=pts.eyes;
+      return pts.hand;
+    }
     if(a.draw){a.draw(c,e,t);return null;}
     let action=e.winterPose || e.temp || e.mood || 'idle';
     if (a.art===WinterCreatures) {
@@ -40,9 +64,11 @@
     } else if (!e.winterPose && a.id==='pupilB' && w.step==='x2') action=w.F('awake')||w.F('white_pupilB')?'blank':'sleep';
     if(!a.actions.includes(action)) action='idle';
     const sec=e.winterStart!=null?Math.min(5.9,(t-e.winterStart)*H.speed):t;
+    const doorReach=e.doorReach?H.ease(H.clamp(((A.dusk?.u??1)-.58)*3,0,1)):0;
     const sitting=a.id==='kagebito'&&w.step==='j7b'&&e.x<=1190;
     if(sitting){c.save();c.translate(-7,0);c.scale(1,.81);c.transform(1,0,-.12,1,0,0);}
-    const pts=a.art.draw(c,a.id,sec,action,{indoor:!B.cloaked(),ice:e.s?.ice,left:a.id==='katappo'&&e.no===2})?.pts;
+    const pts=a.art.draw(c,a.id,sec,action,{indoor:!B.cloaked(),ice:e.s?.ice,left:a.id==='katappo'&&e.no===2,
+      doorReach,gear:W.place!=='lounge'||w.step!=='o4'})?.pts;
     if(sitting)c.restore();
     if(a.trio&&pts&&!W.fighting)A.cord(c,e.id,pts);
     if(pose&&pts) pose.eyes=pts.eyes;
@@ -98,7 +124,19 @@
     }
   };
   function water(c,e){
-    const {x,y}=G.box(e), level=e.s.level||0;
+    const {x,y,w:width,h}=G.box(e), level=e.s.level||0;
+    const chosen=H.sp.marks?.includes(e) || H.sp.who?.id===e.id;
+    if(chosen){
+      const r=Math.max(51,width/2+6);
+      P.rr(c,x-r,y-h-6,2*r,h+10,16,null,'#422946',7);
+      P.rr(c,x-r,y-h-6,2*r,h+10,16,null,'#ffe180',4);
+    }
+    P.at(c,x-51,y-18,1,0,()=>{
+      P.rr(c,-19,-18,38,36,10,chosen?'#ffdc78':'#16294a','#482f34',5);
+      P.rr(c,-19,-18,38,36,10,null,chosen?'#fffbe2':'#f1cc87',2);
+      c.font=P.font(22);c.textAlign='center';c.textBaseline='middle';
+      c.fillStyle=chosen?'#291b32':'#fff5da';c.fillText('一二三四五'[e.d.bell-1],0,0);
+    });
     P.at(c,x,y+20,1,0,()=>{
       P.rr(c,-47,-16,94,32,12,'#172844f5','#edce8a',2);
       if(e.s.ice)P.p(c,'M-31 -11V11M-40 -5L-22 5M-40 5L-22 -5',null,'#deffff',3);
@@ -115,9 +153,11 @@
     tw5:{idle:['storm','road'],storm:['road']},tw7:{night:['mirror','dawn'],mirror:['dawn']}};
   B.prepare = async id => {
     A.clearRoom();
-    cueGround=null; B.clock=0; pending=null; staffStart=null; A.seated=false;
+    cueGround=null; B.clock=0; pending=null; staffStart=null; sleeve=null; A.seated=false;
     const style=variant(id);
     shown=id.startsWith('ruin')?null:{id,style,plate:await A.plate(id,style)};
+    A.dusk=null;
+    if(id==='court'&&w.step==='o1c'&&!w.F('in_o1c'))A.dusk=await A.twilight();
     for(const next of nextPlates[id]?.[style]||[])await A.plate(id,next);
     view=style;
   };
@@ -184,10 +224,12 @@
     await G.move(e,-242,335,940,4);
     if(!prev)W.drop(id);
   }
-  async function vignette(id,ms){
-    const then=G.t;
-    curtain=(g,t)=>A.cut(g,id,H.clamp((t-then)*H.speed*(H.opts.fast?2:1)*1000/ms,0,1));
+  async function vignette(id,ms,hold=false){
+    // 待機と同じ実時間を使う。低いフレームレートでも「消え切る前に終わる」を避ける。
+    const then=performance.now(), duration=ms/H.speed*(H.opts.fast?.45:1);
+    curtain=g=>A.cut(g,id,H.clamp((performance.now()-then)/duration,0,1));
     try{await wait(ms);}finally{curtain=null;}
+    if(hold)H.illustrations.lineFrame=g=>A.cut(g,id,1);
   }
   const cues={
     reel_fly:async()=>{
@@ -202,6 +244,17 @@
     },
     white:()=>B.season(),
     winterdorm:()=>U.fade(0,950,'#fffcf2'),
+    firstTag:()=>{H.illustrations.lineFrame=g=>A.cut(g,'firstTag',1);},
+    dusk:async()=>{
+      A.dusk ||= await A.twilight();
+      A.dusk.start=performance.now();
+      const e=get('odile');
+      try{
+        await wait(580);
+        if(e){e.winterPose='think';e.doorReach=true;}
+        await Promise.all([G.move(e,962,569,780,2,true),wait(1040)]);
+      }finally{A.dusk=null;}
+    },
     oke_found:async()=>{
       const old=get('pupilB'), duvet=get('laundry');
       if(duvet){await pulse('laundry','up',360);duvet.gone=1;}
@@ -209,7 +262,11 @@
       await G.move(boy,1096,584,760,84); await pose('pupilB','wake',1490);
       if(!old)W.drop('pupilB');
     },
-    door_night:()=>Promise.all([pulse('towerdoor','life',1450),focus('towerdoor',1400)]),
+    door_night:()=>{
+      const e=get('odile');
+      if(e){delete e.winterPose;delete e.doorReach;}
+      return Promise.all([pulse('towerdoor','life',1450),focus('towerdoor',1400),e&&G.move(e,e.d.x,e.d.y,850,2,true)]);
+    },
     shelf_color:()=>spread(C.LOST),
     basket:async()=>{
       se('item');const list=C.LOST.filter(k=>k!=='lostsock'||!w.F('sentSock'));
@@ -240,10 +297,22 @@
       await Promise.all([G.move(e,567,632,1450,5,1),pose('maren','run',2450),pose('nils','beam',2110)]);
     },
     room6:async()=>{se('open');await U.fade(1,650);},
+    sleeve:()=>{
+      const e=get('nils');if(!e)return;
+      const canvas=document.createElement('canvas');
+      canvas.width=720;canvas.height=900;
+      sleeve=canvas.getContext('2d');sleeve.setTransform(2,0,0,2,360,820);
+      e.winterPose='listen';e.winterStart=G.t;
+    },
+    sleeveEnd:()=>{
+      const e=get('nils');if(e){delete e.winterPose;delete e.winterStart;}
+      sleeve=null;
+    },
     nils_tag:()=>pose('nils','name',2110),
     mirror3:async()=>{se('light');await Promise.all([pulse('greatmirror','ripple',1450),pose('nils','beam',1500)]);},
-    soup:()=>Promise.all([pose('pupilB','ink',2010),vignette('soup',2060)]),
+    soup:()=>{A.handed=true;return Promise.all([pose('pupilB','fade',2010),vignette('soup',2060,true)]);},
     tune:async()=>{
+      if(w.step==='o4')A.served=true;
       await Promise.all([vignette('tune',2140),pose('lotta','sing',1850),(async()=>{
         for(const i of [1,2,3,4]){se('bell'+i);await wait(438);}
       })()]);
@@ -271,8 +340,15 @@
     sunrise:async()=>{
       await light('tw7','dawn');await wait(1190);
     },
-    sea:()=>vignette('sea',1980),writeArm:()=>Promise.all([vignette('writeArm',2060),pose('pupilB','ink',2090)]),
-    awake:async()=>{B.set('awake');await vignette('awake',2290);},
+    sea:()=>vignette('sea',1980),
+    writeArm:()=>Promise.all([vignette('writeArm',2060,true),pose('pupilB','ink',2090),
+      G.move(get('fin'),958,587,860,4,true)]),
+    awake:async()=>{
+      B.set('awake');
+      await Promise.all([vignette('awake',2290,true),G.move(get('pupilA'),876,581,710,2,true).then(()=>{
+        const e=get('pupilB');if(e&&!H.opts.calm)G.poke(e,.015,5);
+      })]);
+    },
     tag_white:()=>B.bleach(),
     seat:async()=>{
       const e=get('nils');
@@ -292,7 +368,7 @@
     await wait(1630); curtain=null;
   };
   B.bleach = async () => {
-    H.audio.stop();await vignette('bleach',2720);B.sync();
+    H.audio.stop();await vignette('bleach',2720,true);B.sync();
   };
   // FLOW-007。窓は同じ原点で描き、章題へはどこからでも進める。
   B.season = async () => {

@@ -150,13 +150,13 @@ def paths():
     print('星の高さ、火の写し、模型で80秒ずつの時間経過と通常の写しの消滅 OK',flush=True)
     start('j2')
     check("""await cast('westPole','ig');
-      ok(!w.s('westPole').fire,'濡れた芯');
-      await cast('westPole','non ak ig');
+      ok(!w.s('westPole').fire&&!w.s('westPole').wet,'乾いた芯');
+      await cast('westPole','ig');
       ok(w.s('westPole').fire && !w.F('passed1'),'街灯');
       await cast('westPole','mira','arrowNear','ig');
       await cast('arrowFar','ig');
       await cast('arrowFar','non ak');
-      ok(w.s('arrowNear').ice&&w.s('arrowFar').ice,'予備');
+      ok(['arrowNear','arrowFar'].every(k=>w.s(k).ice&&w.s(k).spare),'予備');
       await cast('handLamp','vel','arrowNear');
       ok(w.F('passed1')&&!w.F('passed2'),'台のランプ');
       B.clock+=100;C.fade(H,w);ok(w.F('passed1'),'荷車の記録');""")
@@ -176,8 +176,8 @@ def paths():
         B.set('signal',i);
         ok(H.save()==='ok','塔の保存');
         H.S.f.signal=S.read().state.f.signal;
-        for(let mask=0;mask<8;mask++){
-          for(let j=0;j<3;j++)C.cast(H,w,{who:{id:C.lamps[j]},fx:mask&(1<<j)?'ruf':'non ruf'});
+        for(const word of ['ig','lumi','ruf'])for(let mask=0;mask<8;mask++){
+          for(let j=0;j<3;j++)C.cast(H,w,{who:{id:C.lamps[j]},fx:mask&(1<<j)?word:'non '+word});
           ok(C.lights(w)===mask && !!C.part('j7').test(w)===(i===mask),'左右・過不足');
         }
       }
@@ -194,7 +194,7 @@ def paths():
        await B.visit();B.set('in_x1');
        ok(C.lights(w)===i&&H.save()==='ok'&&S.title().state.f.signal===i,'寮');
     }""")
-    print('七通りの保存・再読込、塔で七通り×八状態、余分な一灯の修正と寮の返事 OK',flush=True)
+    print('七通りの保存・再読込、塔で七通り×八状態×三語、余分な一灯の修正と寮の返事 OK',flush=True)
 
 
 with sync_playwright() as pw, pw.chromium.launch(channel='msedge') as browser:

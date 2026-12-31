@@ -29,7 +29,12 @@
 | `node tools/check.cjs` | 表記、語句、参照、台本の行数 |
 | `node tools/build_test.cjs` | 進行、各場所の配置と登録 |
 | `node tools/copy_test.cjs` | ミラ単体の解除、時間切れ、写し直し、重なり、戦闘の写し |
+| `node tools/walk_test.cjs` | v0.6.2 の秋の引継ぎから章末まで。十語と十五語、雪合戦の勝敗、必須7戦の進行 |
+| `node tools/gate_test.cjs` | 名ざしと別解、鐘、四層の初点灯と転写、西口、七層の合図7通り、昼夜と点呼 |
+| `node tools/sides_test.cjs` | 章末から依頼10件、落とし物7件、名札31枚、任意戦、秋の贈り物と再訪 |
 | `node tools/story.cjs --check`、`python -B tools/catalog.py --check` | 台本と目録の生成結果を照合 |
 | `python -B tools/studio_check.py` | 制作室の全画面、狭幅表示、動きを減らす設定、保存の有無 |
 
-本編を通す検査はルートの [winter56.py](../../tools/winter56.py)、[paths56.py](../../tools/paths56.py)、[side56.py](../../tools/side56.py)、[visual56.py](../../tools/visual56.py) を使う。旧進行を前提にした `walk_test.cjs`、`sides_test.cjs`、`gate_test.cjs`、`crowd.cjs` は刷新前の検査。旧版での結果は[当時の記録](docs/VERIFICATION.md)を参照。
+進行の検査3本は本編の制御と台本を Node で読み、戦闘の勝敗は指定する。描画、実時間、保存媒体を使わない。[比較結果と再現手順](../../docs/phase5-8/BATTLE-TESTS.md)に検証範囲をまとめた。
+
+本編の操作と描画はルートの [winter56.py](../../tools/winter56.py)、[paths56.py](../../tools/paths56.py)、[side56.py](../../tools/side56.py)、[side58.py](../../tools/side58.py)、[visual56.py](../../tools/visual56.py) を使う。刷新前の検査結果は[当時の記録](docs/VERIFICATION.md)を参照。

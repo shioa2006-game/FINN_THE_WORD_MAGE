@@ -1,3 +1,4 @@
+# v0.5.x の旧第二章専用。v0.6.2 の手順は docs/phase5-8/BATTLE-TESTS.md を参照。
 """D-2 舞台の見比べ。状態は専用のブラウザ内だけに用意し、本編の詠唱・台詞・描画・選択を使う。"""
 import argparse
 import os

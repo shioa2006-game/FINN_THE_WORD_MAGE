@@ -28,81 +28,81 @@
 
 | ID・出典 | 区分／話者 | 原文・指示 | 呼出箇所・条件 |
 |---|---|---|---|
-| <a id="ch01-00905"></a>[ch01-00905](../../../js/story.js#L1033) | フィン / fin / think | （……自分と 話しても しかたないか） | fin |
-| <a id="ch01-00906"></a>[ch01-00906](../../../js/story.js#L1034) | ロッタ / lotta / laugh | 朗読係、二回目やったよ！ みんな、しーんとして 聞いてた！ ……寝てたのは オーケだけ！ | lotta<br>HV.at('free') |
-| <a id="ch01-00907"></a>[ch01-00907](../../../js/story.js#L1034) | ロッタ / lotta / think | 「イグ」しか言えないの、もう はずかしくないんだ。だって わたし、ぜんぶ 知ってるもん。 | 同上 |
-| <a id="ch01-00908"></a>[ch01-00908](../../../js/story.js#L1034) | ロッタ / lotta / happy | ねえ、いろんなものに「ルフ」したら、いくつまで 浮くかな？ | 同上 |
-| <a id="ch01-00909"></a>[ch01-00909](../../../js/story.js#L1034) | ロッタ / lotta / brave | こわいけど、こわいって言うと もっとこわいから、おなかすいたって 言うことにした。……おなかすいた！ | lotta<br>!(HV.at('free')) / HV.at('depart') |
-| <a id="ch01-00910"></a>[ch01-00910](../../../js/story.js#L1034) | ロッタ / lotta / smile | 字は フィン。耳は わたし。手は ニルス。……さいきょうじゃない？ | 同上 |
-| <a id="ch01-00911"></a>[ch01-00911](../../../js/story.js#L1034) | ロッタ / lotta / shy | ……読めないこと、言っちゃった。へへ。すっきりした。 | lotta<br>!(HV.at('free')) / !(HV.at('depart')) / HV.at('lounge') |
-| <a id="ch01-00912"></a>[ch01-00912](../../../js/story.js#L1034) | ロッタ / lotta / smile | ニルスの名前、あしたの朝 さけぶからね！ | 同上 |
-| <a id="ch01-00913"></a>[ch01-00913](../../../js/story.js#L1034) | ロッタ / lotta / laugh | ハンマーは、うらぎらない！ | lotta<br>!(HV.at('free')) / !(HV.at('depart')) / !(HV.at('lounge')) |
-| <a id="ch01-00914"></a>[ch01-00914](../../../js/story.js#L1034) | ロッタ / lotta / smile | モルテン先生の声って、おぼえやすいんだ。一回聞いたら ぜったい わすれないの、わたし。 | 同上 |
-| <a id="ch01-00915"></a>[ch01-00915](../../../js/story.js#L1034) | ロッタ / lotta / happy | わたしに かけても いいよ！ なんでも！ 火でも！ | 同上 |
-| <a id="ch01-00916"></a>[ch01-00916](../../../js/story.js#L1035) | ニルス / nils / smile | ……けさ、母さんから 手紙が来た。名札のことは、なにも 書いてなかった。……書くのを、わすれたんだって。わすれなかったから。 | nils<br>HV.at('free') |
-| <a id="ch01-00917"></a>[ch01-00917](../../../js/story.js#L1035) | ニルス / nils / calm | あの塔の窓、夜になると まだ ともるんだ。……よばれてる 気がする。 | 同上 |
-| <a id="ch01-00918"></a>[ch01-00918](../../../js/story.js#L1035) | ニルス / nils / think | ……ぼくの『ニル』、裏がえしたら どうなるのかな。……まだ、いいや。もうすこし、このままで。 | 同上 |
-| <a id="ch01-00919"></a>[ch01-00919](../../../js/story.js#L1035) | ニルス / nils / calm | ……ぼくの札、読んで。 | nils<br>!(HV.at('free')) / HV.at('dusk') |
-| <a id="ch01-00920"></a>[ch01-00920](../../../js/story.js#L1035) | ニルス / nils / calm | ……敵にも、わすれられるんだ。便利だよ。……ちょっとだけ、さびしいけど。 | nils<br>!(HV.at('free')) / !(HV.at('dusk')) / HV.at('depart') |
-| <a id="ch01-00921"></a>[ch01-00921](../../../js/story.js#L1035) | ニルス / nils / smile | 毎朝 さけばれるの、思ったより……わるくない。 | 同上 |
-| <a id="ch01-00922"></a>[ch01-00922](../../../js/story.js#L1035) | ニルス / nils / calm | ……うん。さっきから いるよ。 | nils<br>!(HV.at('free')) / !(HV.at('dusk')) / !(HV.at('depart')) |
-| <a id="ch01-00923"></a>[ch01-00923](../../../js/story.js#L1035) | ニルス / nils / think | ……札に、読めない字？ ……ふうん。 | 同上 |
-| <a id="ch01-00924"></a>[ch01-00924](../../../js/story.js#L1035) | ニルス / nils / smile | ……話しかけられるの、きょう 二回目だ。わるくない日。 | 同上 |
-| <a id="ch01-00925"></a>[ch01-00925](../../../js/story.js#L1036) | モルテン先生 / morten / happy | 食べているかね！ パンは 飲みものだよ。 | morten<br>HV.ph('feast') |
-| <a id="ch01-00926"></a>[ch01-00926](../../../js/story.js#L1036) | モルテン先生 / morten / think | リブラに「頼んだ」のが 六人……。ふむ。この学院で 六人といえば……いや、まさかな。 | 同上 |
-| <a id="ch01-00927"></a>[ch01-00927](../../../js/story.js#L1036) | モルテン先生 / morten / smile | 塔が ひとつ ふえた朝、校長は なにも 言わなかった。……ただ、数えるのを やめたんだ。 | morten<br>!(HV.ph('feast')) / HV.at('free') |
-| <a id="ch01-00928"></a>[ch01-00928](../../../js/story.js#L1036) | モルテン先生 / morten / happy | じっけん記録は どこまで うまったかな。「言葉がない」ものほど、組み立てがいが ある。 | 同上 |
-| <a id="ch01-00929"></a>[ch01-00929](../../../js/story.js#L1036) | モルテン先生 / morten / happy | もぐもぐ……質問かね？ | morten<br>!(HV.ph('feast')) / !(HV.at('free')) |
-| <a id="ch01-00930"></a>[ch01-00930](../../../js/story.js#L1036) | モルテン先生 / morten / think | 「なぜ効かないか」を 考えるのは、「どうすれば効くか」を 考えるのと おなじことだよ。 | 同上 |
-| <a id="ch01-00931"></a>[ch01-00931](../../../js/story.js#L1036) | モルテン先生 / morten / smile | 「どれを」に なにも 言わなければ、「なにもかも」だ。……先生にも かかるからね。先に 言っておくよ。 | 同上 |
-| <a id="ch01-00932"></a>[ch01-00932](../../../js/story.js#L1037) | ブリュン先生 / brun / normal | 相手の 頭の上を見な。つぎに なにを するか、書いてある。 | brun |
-| <a id="ch01-00933"></a>[ch01-00933](../../../js/story.js#L1037) | ブリュン先生 / brun / smug | 声が切れたら「息をつく」。身がまえるから、痛みも すこし へる。ただし、つづけると 身がまえる ひまが ないぞ。 | 同上 |
-| <a id="ch01-00934"></a>[ch01-00934](../../../js/story.js#L1037) | ブリュン先生 / brun / calm | まわりの石や 水たまりも、おまえの 味方だよ。飛ばしな。焼きな。凍らせな。 | 同上 |
-| <a id="ch01-00935"></a>[ch01-00935](../../../js/story.js#L1038) | オーディル校長 / odile / sad | ……わたしの 祖父の、そのまた祖父から 言いつけられていた。「塔は六つと、毎日 数えよ」と。……なぜかは、だれも 知らんのだ。 | odile<br>HV.at('free') |
-| <a id="ch01-00936"></a>[ch01-00936](../../../js/story.js#L1038) | オーディル校長 / odile / calm | ……もう、数えるのは やめた。……かわりに、こんどは おぼえておくことにするよ。 | 同上 |
-| <a id="ch01-00937"></a>[ch01-00937](../../../js/story.js#L1038) | オーディル校長 / odile / smile | スープは、おかわりが ある。六杯までにしなさい。 | odile<br>!(HV.at('free')) / HV.ph('feast') |
-| <a id="ch01-00938"></a>[ch01-00938](../../../js/story.js#L1038) | オーディル校長 / odile / calm | 一、二、三、四、五、六。よろしい。 | odile<br>!(HV.at('free')) / !(HV.ph('feast')) |
-| <a id="ch01-00939"></a>[ch01-00939](../../../js/story.js#L1038) | オーディル校長 / odile / normal | 廊下を 走るときは、曲がり角を 数えなさい。 | 同上 |
-| <a id="ch01-00940"></a>[ch01-00940](../../../js/story.js#L1039) | ヘーゲル司書 / hegel / wow | 目録の 白いページに……線が 一本、出てきたのです。まだ、読めませんが。 | hegel<br>HV.at('free') |
-| <a id="ch01-00941"></a>[ch01-00941](../../../js/story.js#L1039) | ヘーゲル司書 / hegel / calm | ……しーっ。本が、すこしずつ 目をさましています。 | 同上 |
-| <a id="ch01-02407"></a>[ch01-02407](../../../js/story.js#L1040) | ヘーゲル司書 / hegel / smile | 大辞典の「〜でない もの」、二千項目。……ひとつずつ、おかえりと 言っているところです。 | hegel<br>!(HV.at('free')) / HV.at('greenhouse') / HV.S.white.dict |
-| <a id="ch01-00942"></a>[ch01-00942](../../../js/story.js#L1041) | ヘーゲル司書 / hegel / calm | 大辞典は 白いままです。……ひとつだけ、ぬけた言葉が あるはずなのですが。 | hegel<br>!(HV.at('free')) / HV.at('greenhouse') / !(HV.S.white.dict) |
-| <a id="ch01-00943"></a>[ch01-00943](../../../js/story.js#L1042) | ヘーゲル司書 / hegel / think | くさりで しばられた あの本ですか。わたくしの 前任の、その前任のころから 眠っています。……起こしても、責任は もちませんよ。 | hegel<br>!(HV.at('free')) / HV.at('greenhouse') |
-| <a id="ch01-00944"></a>[ch01-00944](../../../js/story.js#L1043) | ヘーゲル司書 / hegel / calm | ………………しーっ。 | hegel<br>!(HV.at('free')) / !(HV.at('greenhouse')) |
-| <a id="ch01-00945"></a>[ch01-00945](../../../js/story.js#L1044) | モグ翁 / mogo / laugh | 大カブさまが もどって、毎晩 スープじゃ！ ……食うとらん、食うとらん。葉っぱだけじゃ。 | mogo<br>HV.S.white.bigkabu |
-| <a id="ch01-00946"></a>[ch01-00946](../../../js/story.js#L1044) | モグ翁 / mogo / sad | 大カブさまはな、見上げるほど……ほれ、なんというか……「大き」……うう、出てこん。 | mogo<br>!(HV.S.white.bigkabu) |
-| <a id="ch01-00947"></a>[ch01-00947](../../../js/story.js#L1044) | モグ翁 / mogo / smile | 一本の世話は 手で。畑の世話は 言葉で。じゃ。 | 同上 |
-| <a id="ch01-00948"></a>[ch01-00948](../../../js/story.js#L1045) | アクセル / axel / smug | ふん。前髪に 注目したまえ。 | axel |
-| <a id="ch01-00949"></a>[ch01-00949](../../../js/story.js#L1046) | 同級生のリヴ / pupilA / happy | さっきの火、見た？ 校長先生、まばたきも しなかった！ | pupilA |
-| <a id="ch01-00950"></a>[ch01-00950](../../../js/story.js#L1046) | 同級生のオーケ / pupilB / sleepy | 自分の名前、わすれかけてさ……。もう、うでに書いて 寝てる。オーケ。 | pupilB<br>HV.at('free') |
-| <a id="ch01-00951"></a>[ch01-00951](../../../js/story.js#L1046) | 同級生のオーケ / pupilB / sleepy | ……ふぁ。おれの家の言葉？ 『ソム』。……言うと、自分が 寝ちゃうんだ。 | pupilB<br>!(HV.at('free')) |
-| <a id="ch01-00952"></a>[ch01-00952](../../../js/story.js#L1046) | 同級生のシグネ / pupilC / smug | あの石の獅子、三百年 あのままなんですって。……ときどき 寝息が 聞こえるって うわさよ。 | pupilC |
-| <a id="ch01-00953"></a>[ch01-00953](../../../js/story.js#L1046) | 同級生のシグネ / pupilC / smile | ケープの すそは、二センチ 短くするのが 今年ふうよ。 | 同上 |
-| <a id="ch01-00954"></a>[ch01-00954](../../../js/story.js#L1047) | ヨルンじいちゃん / yorn / happy | おお、フィン！ ……ほれ、これ。スプーン。スプーンじゃ。ほっほっほ！ | yorn<br>HV.at('free') |
-| <a id="ch01-00955"></a>[ch01-00955](../../../js/story.js#L1047) | ヨルンじいちゃん / yorn / smile | まだ、うちの家の言葉は 出てこんのう。……さがしとるのか。そうか。急がんでええ。わしは、待つのは 得意じゃ。 | 同上 |
-| <a id="ch01-00956"></a>[ch01-00956](../../../js/story.js#L1047) | ヨルンじいちゃん / yorn / smile | きょうは ええ天気じゃ。……これは、言える。 | yorn<br>!(HV.at('free')) |
-| <a id="ch01-00957"></a>[ch01-00957](../../../js/story.js#L1048) | ティルダ / tilda / happy | おにいちゃん、「ルフ」して！ 「ルフ」！ 村じゅう、また やって！ | tilda<br>HV.at('free') |
-| <a id="ch01-00958"></a>[ch01-00958](../../../js/story.js#L1048) | ティルダ / tilda / laugh | ひも、ちゃんと つけてる？ みせて！ ……よし！ | 同上 |
-| <a id="ch01-00959"></a>[ch01-00959](../../../js/story.js#L1048) | ティルダ / tilda / happy | おにいちゃん、あれ なんて書いてあるの？ | tilda<br>!(HV.at('free')) |
-| <a id="ch01-00960"></a>[ch01-00960](../../../js/story.js#L1049) | 粉ひきのインガ / inga / laugh | 聞こえるかい、この音！ ごうん、ごうん！ これがなきゃ、朝が 来ないよ！ | inga<br>HV.S.white.windmill |
-| <a id="ch01-00961"></a>[ch01-00961](../../../js/story.js#L1049) | 粉ひきのインガ / inga / sad | 風車の言葉……毎朝 言ってたのにねえ。「まわ……」うう。もどせたら、うちの とっておきを あげるんだけど。 | inga<br>!(HV.S.white.windmill) / HV.S.white.pond |
-| <a id="ch01-00962"></a>[ch01-00962](../../../js/story.js#L1049) | 粉ひきのインガ / inga / cry | カエルも 気の毒でねえ。肌が ひびわれちまって。 | inga<br>!(HV.S.white.windmill) / !(HV.S.white.pond) |
-| <a id="ch01-00963"></a>[ch01-00963](../../../js/story.js#L1050) | バルドルおじさん / uncle / laugh | わはは！ 炉が もえてりゃ、なんでも なおる！ | uncle |
-| <a id="ch01-00964"></a>[ch01-00964](../../../js/story.js#L1050) | バルドルおじさん / uncle / happy | ロッタはな、字は にがてだが、うちの じいさまの歌を ぜんぶ 歌えるんだ。三百番まで あるやつを。 | 同上 |
-| <a id="ch01-00965"></a>[ch01-00965](../../../js/story.js#L1051) | ボルグ / borg / shy | ……いらっしゃい……（とても ちいさい声） | borg |
-| <a id="ch01-00966"></a>[ch01-00966](../../../js/story.js#L1051) | ボルグ / borg / smile | ……おばあちゃんが……苔で……編んでくれたの……ローブ……売りもの…… | 同上 |
-| <a id="ch01-00967"></a>[ch01-00967](../../../js/story.js#L1052) | パン屋のハンネ / hanne / laugh | ふっくら！ 見てちょうだい、この ふっくら！ 町いちばんよ！ | hanne<br>HV.S.side.dough === 2 |
-| <a id="ch01-00968"></a>[ch01-00968](../../../js/story.js#L1052) | パン屋のハンネ / hanne / sad | 家の言葉が 出てこなくて、生地が ぺたんこなの。「ふく……ふくら……」って、ここまで 来てるのに！ | hanne<br>!(HV.S.side.dough === 2) |
-| <a id="ch01-00969"></a>[ch01-00969](../../../js/story.js#L1053) | ペッテル / petter / laugh | すっげー！ いま、あの雲より 高い！ | petter<br>HV.S.side.kite === 2 |
-| <a id="ch01-00970"></a>[ch01-00970](../../../js/story.js#L1053) | ペッテル / petter / cry | おれの凧……。屋根に ひっかかって、とれないんだ。風が、ふいに 止んじゃってさ。 | petter<br>!(HV.S.side.kite === 2) |
-| <a id="ch01-00971"></a>[ch01-00971](../../../js/story.js#L1054) | 点灯夫のオーレ / lamper / happy | 見たまえ、六つとも ともっている。こういう晩は、だれも 道に まよわない。 | lamper<br>HV.S.side.lamps === 2 |
-| <a id="ch01-00972"></a>[ch01-00972](../../../js/story.js#L1054) | 点灯夫のオーレ / lamper / sad | 点灯夫の オーレだ。……面目ない。火の言葉が 出てこんのだ。六つの街灯が、もう 二晩 暗いまま。子どもたちが、夜道を こわがってね。 | lamper<br>!(HV.S.side.lamps === 2) |
-| <a id="ch01-00973"></a>[ch01-00973](../../../js/story.js#L1056) | 地の文 | ぷいっ、と そっぽを向いた。……でも、逃げない。 | PALTALK.usagi |
-| <a id="ch01-00974"></a>[ch01-00974](../../../js/story.js#L1056) | 地の文 | けろ〜ん♪ | PALTALK.kaeru |
-| <a id="ch01-00975"></a>[ch01-00975](../../../js/story.js#L1058) | 吹き出し<br>e | ……すう……すう…… | ST.talk<br>e.s.sleep |
-| <a id="ch01-00976"></a>[ch01-00976](../../../js/story.js#L1058) | 吹き出し<br>e | …………（石なので、しゃべれない） | ST.talk<br>!(e.s.sleep) / e.s.stone |
-| <a id="ch01-00977"></a>[ch01-00977](../../../js/story.js#L1058) | 吹き出し<br>e | …………（かちこちだ） | ST.talk<br>!(e.s.sleep) / !(e.s.stone) / e.s.ice |
-| <a id="ch01-00978"></a>[ch01-00978](../../../js/story.js#L1058) | 地の文 | ……。 | ST.talk<br>!(e.s.sleep) / !(e.s.stone) / !(e.s.ice) / !(st.talk &amp;&amp; st.talk\[id\] &amp;&amp; (!st.at &#124;&#124; st.at === W.place)) / !(await HV.sides.talk(e)) / !(TALK\[e.kind\]) / !(PALTALK\[e.kind\]) |
+| <a id="ch01-00905"></a>[ch01-00905](../../../js/story.js#L1039) | フィン / fin / think | （……自分と 話しても しかたないか） | fin |
+| <a id="ch01-00906"></a>[ch01-00906](../../../js/story.js#L1040) | ロッタ / lotta / laugh | 朗読係、二回目やったよ！ みんな、しーんとして 聞いてた！ ……寝てたのは オーケだけ！ | lotta<br>HV.at('free') |
+| <a id="ch01-00907"></a>[ch01-00907](../../../js/story.js#L1040) | ロッタ / lotta / think | 「イグ」しか言えないの、もう はずかしくないんだ。だって わたし、ぜんぶ 知ってるもん。 | 同上 |
+| <a id="ch01-00908"></a>[ch01-00908](../../../js/story.js#L1040) | ロッタ / lotta / happy | ねえ、いろんなものに「ルフ」したら、いくつまで 浮くかな？ | 同上 |
+| <a id="ch01-00909"></a>[ch01-00909](../../../js/story.js#L1040) | ロッタ / lotta / brave | こわいけど、こわいって言うと もっとこわいから、おなかすいたって 言うことにした。……おなかすいた！ | lotta<br>!(HV.at('free')) / HV.at('depart') |
+| <a id="ch01-00910"></a>[ch01-00910](../../../js/story.js#L1040) | ロッタ / lotta / smile | 字は フィン。耳は わたし。手は ニルス。……さいきょうじゃない？ | 同上 |
+| <a id="ch01-00911"></a>[ch01-00911](../../../js/story.js#L1040) | ロッタ / lotta / shy | ……読めないこと、言っちゃった。へへ。すっきりした。 | lotta<br>!(HV.at('free')) / !(HV.at('depart')) / HV.at('lounge') |
+| <a id="ch01-00912"></a>[ch01-00912](../../../js/story.js#L1040) | ロッタ / lotta / smile | ニルスの名前、あしたの朝 さけぶからね！ | 同上 |
+| <a id="ch01-00913"></a>[ch01-00913](../../../js/story.js#L1040) | ロッタ / lotta / laugh | ハンマーは、うらぎらない！ | lotta<br>!(HV.at('free')) / !(HV.at('depart')) / !(HV.at('lounge')) |
+| <a id="ch01-00914"></a>[ch01-00914](../../../js/story.js#L1040) | ロッタ / lotta / smile | モルテン先生の声って、おぼえやすいんだ。一回聞いたら ぜったい わすれないの、わたし。 | 同上 |
+| <a id="ch01-00915"></a>[ch01-00915](../../../js/story.js#L1040) | ロッタ / lotta / happy | わたしに かけても いいよ！ なんでも！ 火でも！ | 同上 |
+| <a id="ch01-00916"></a>[ch01-00916](../../../js/story.js#L1041) | ニルス / nils / smile | ……けさ、母さんから 手紙が来た。名札のことは、なにも 書いてなかった。……書くのを、わすれたんだって。わすれなかったから。 | nils<br>HV.at('free') |
+| <a id="ch01-00917"></a>[ch01-00917](../../../js/story.js#L1041) | ニルス / nils / calm | あの塔の窓、夜になると まだ ともるんだ。……よばれてる 気がする。 | 同上 |
+| <a id="ch01-00918"></a>[ch01-00918](../../../js/story.js#L1041) | ニルス / nils / think | ……ぼくの『ニル』、裏がえしたら どうなるのかな。……まだ、いいや。もうすこし、このままで。 | 同上 |
+| <a id="ch01-00919"></a>[ch01-00919](../../../js/story.js#L1041) | ニルス / nils / calm | ……ぼくの札、読んで。 | nils<br>!(HV.at('free')) / HV.at('dusk') |
+| <a id="ch01-00920"></a>[ch01-00920](../../../js/story.js#L1041) | ニルス / nils / calm | ……敵にも、わすれられるんだ。便利だよ。……ちょっとだけ、さびしいけど。 | nils<br>!(HV.at('free')) / !(HV.at('dusk')) / HV.at('depart') |
+| <a id="ch01-00921"></a>[ch01-00921](../../../js/story.js#L1041) | ニルス / nils / smile | 毎朝 さけばれるの、思ったより……わるくない。 | 同上 |
+| <a id="ch01-00922"></a>[ch01-00922](../../../js/story.js#L1041) | ニルス / nils / calm | ……うん。さっきから いるよ。 | nils<br>!(HV.at('free')) / !(HV.at('dusk')) / !(HV.at('depart')) |
+| <a id="ch01-00923"></a>[ch01-00923](../../../js/story.js#L1041) | ニルス / nils / think | ……札に、読めない字？ ……ふうん。 | 同上 |
+| <a id="ch01-00924"></a>[ch01-00924](../../../js/story.js#L1041) | ニルス / nils / smile | ……話しかけられるの、きょう 二回目だ。わるくない日。 | 同上 |
+| <a id="ch01-00925"></a>[ch01-00925](../../../js/story.js#L1042) | モルテン先生 / morten / happy | 食べているかね！ パンは 飲みものだよ。 | morten<br>HV.ph('feast') |
+| <a id="ch01-00926"></a>[ch01-00926](../../../js/story.js#L1042) | モルテン先生 / morten / think | リブラに「頼んだ」のが 六人……。ふむ。この学院で 六人といえば……いや、まさかな。 | 同上 |
+| <a id="ch01-00927"></a>[ch01-00927](../../../js/story.js#L1042) | モルテン先生 / morten / smile | 塔が ひとつ ふえた朝、校長は なにも 言わなかった。……ただ、数えるのを やめたんだ。 | morten<br>!(HV.ph('feast')) / HV.at('free') |
+| <a id="ch01-00928"></a>[ch01-00928](../../../js/story.js#L1042) | モルテン先生 / morten / happy | じっけん記録は どこまで うまったかな。「言葉がない」ものほど、組み立てがいが ある。 | 同上 |
+| <a id="ch01-00929"></a>[ch01-00929](../../../js/story.js#L1042) | モルテン先生 / morten / happy | もぐもぐ……質問かね？ | morten<br>!(HV.ph('feast')) / !(HV.at('free')) |
+| <a id="ch01-00930"></a>[ch01-00930](../../../js/story.js#L1042) | モルテン先生 / morten / think | 「なぜ効かないか」を 考えるのは、「どうすれば効くか」を 考えるのと おなじことだよ。 | 同上 |
+| <a id="ch01-00931"></a>[ch01-00931](../../../js/story.js#L1042) | モルテン先生 / morten / smile | 「どれを」に なにも 言わなければ、「なにもかも」だ。……先生にも かかるからね。先に 言っておくよ。 | 同上 |
+| <a id="ch01-00932"></a>[ch01-00932](../../../js/story.js#L1043) | ブリュン先生 / brun / normal | 相手の 頭の上を見な。つぎに なにを するか、書いてある。 | brun |
+| <a id="ch01-00933"></a>[ch01-00933](../../../js/story.js#L1043) | ブリュン先生 / brun / smug | 声が切れたら「息をつく」。身がまえるから、痛みも すこし へる。ただし、つづけると 身がまえる ひまが ないぞ。 | 同上 |
+| <a id="ch01-00934"></a>[ch01-00934](../../../js/story.js#L1043) | ブリュン先生 / brun / calm | まわりの石や 水たまりも、おまえの 味方だよ。飛ばしな。焼きな。凍らせな。 | 同上 |
+| <a id="ch01-00935"></a>[ch01-00935](../../../js/story.js#L1044) | オーディル校長 / odile / sad | ……わたしの 祖父の、そのまた祖父から 言いつけられていた。「塔は六つと、毎日 数えよ」と。……なぜかは、だれも 知らんのだ。 | odile<br>HV.at('free') |
+| <a id="ch01-00936"></a>[ch01-00936](../../../js/story.js#L1044) | オーディル校長 / odile / calm | ……もう、数えるのは やめた。……かわりに、こんどは おぼえておくことにするよ。 | 同上 |
+| <a id="ch01-00937"></a>[ch01-00937](../../../js/story.js#L1044) | オーディル校長 / odile / smile | スープは、おかわりが ある。六杯までにしなさい。 | odile<br>!(HV.at('free')) / HV.ph('feast') |
+| <a id="ch01-00938"></a>[ch01-00938](../../../js/story.js#L1044) | オーディル校長 / odile / calm | 一、二、三、四、五、六。よろしい。 | odile<br>!(HV.at('free')) / !(HV.ph('feast')) |
+| <a id="ch01-00939"></a>[ch01-00939](../../../js/story.js#L1044) | オーディル校長 / odile / normal | 廊下を 走るときは、曲がり角を 数えなさい。 | 同上 |
+| <a id="ch01-00940"></a>[ch01-00940](../../../js/story.js#L1045) | ヘーゲル司書 / hegel / wow | 目録の 白いページに……線が 一本、出てきたのです。まだ、読めませんが。 | hegel<br>HV.at('free') |
+| <a id="ch01-00941"></a>[ch01-00941](../../../js/story.js#L1045) | ヘーゲル司書 / hegel / calm | ……しーっ。本が、すこしずつ 目をさましています。 | 同上 |
+| <a id="ch01-02407"></a>[ch01-02407](../../../js/story.js#L1046) | ヘーゲル司書 / hegel / smile | 大辞典の「〜でない もの」、二千項目。……ひとつずつ、おかえりと 言っているところです。 | hegel<br>!(HV.at('free')) / HV.at('greenhouse') / HV.S.white.dict |
+| <a id="ch01-00942"></a>[ch01-00942](../../../js/story.js#L1047) | ヘーゲル司書 / hegel / calm | 大辞典は 白いままです。……ひとつだけ、ぬけた言葉が あるはずなのですが。 | hegel<br>!(HV.at('free')) / HV.at('greenhouse') / !(HV.S.white.dict) |
+| <a id="ch01-00943"></a>[ch01-00943](../../../js/story.js#L1048) | ヘーゲル司書 / hegel / think | くさりで しばられた あの本ですか。わたくしの 前任の、その前任のころから 眠っています。……起こしても、責任は もちませんよ。 | hegel<br>!(HV.at('free')) / HV.at('greenhouse') |
+| <a id="ch01-00944"></a>[ch01-00944](../../../js/story.js#L1049) | ヘーゲル司書 / hegel / calm | ………………しーっ。 | hegel<br>!(HV.at('free')) / !(HV.at('greenhouse')) |
+| <a id="ch01-00945"></a>[ch01-00945](../../../js/story.js#L1050) | モグ翁 / mogo / laugh | 大カブさまが もどって、毎晩 スープじゃ！ ……食うとらん、食うとらん。葉っぱだけじゃ。 | mogo<br>HV.S.white.bigkabu |
+| <a id="ch01-00946"></a>[ch01-00946](../../../js/story.js#L1050) | モグ翁 / mogo / sad | 大カブさまはな、見上げるほど……ほれ、なんというか……「大き」……うう、出てこん。 | mogo<br>!(HV.S.white.bigkabu) |
+| <a id="ch01-00947"></a>[ch01-00947](../../../js/story.js#L1050) | モグ翁 / mogo / smile | 一本の世話は 手で。畑の世話は 言葉で。じゃ。 | 同上 |
+| <a id="ch01-00948"></a>[ch01-00948](../../../js/story.js#L1051) | アクセル / axel / smug | ふん。前髪に 注目したまえ。 | axel |
+| <a id="ch01-00949"></a>[ch01-00949](../../../js/story.js#L1052) | 同級生のリヴ / pupilA / happy | さっきの火、見た？ 校長先生、まばたきも しなかった！ | pupilA |
+| <a id="ch01-00950"></a>[ch01-00950](../../../js/story.js#L1052) | 同級生のオーケ / pupilB / sleepy | 自分の名前、わすれかけてさ……。もう、うでに書いて 寝てる。オーケ。 | pupilB<br>HV.at('free') |
+| <a id="ch01-00951"></a>[ch01-00951](../../../js/story.js#L1052) | 同級生のオーケ / pupilB / sleepy | ……ふぁ。おれの家の言葉？ 『ソム』。……言うと、自分が 寝ちゃうんだ。 | pupilB<br>!(HV.at('free')) |
+| <a id="ch01-00952"></a>[ch01-00952](../../../js/story.js#L1052) | 同級生のシグネ / pupilC / smug | あの石の獅子、三百年 あのままなんですって。……ときどき 寝息が 聞こえるって うわさよ。 | pupilC |
+| <a id="ch01-00953"></a>[ch01-00953](../../../js/story.js#L1052) | 同級生のシグネ / pupilC / smile | ケープの すそは、二センチ 短くするのが 今年ふうよ。 | 同上 |
+| <a id="ch01-00954"></a>[ch01-00954](../../../js/story.js#L1053) | ヨルンじいちゃん / yorn / happy | おお、フィン！ ……ほれ、これ。スプーン。スプーンじゃ。ほっほっほ！ | yorn<br>HV.at('free') |
+| <a id="ch01-00955"></a>[ch01-00955](../../../js/story.js#L1053) | ヨルンじいちゃん / yorn / smile | まだ、うちの家の言葉は 出てこんのう。……さがしとるのか。そうか。急がんでええ。わしは、待つのは 得意じゃ。 | 同上 |
+| <a id="ch01-00956"></a>[ch01-00956](../../../js/story.js#L1053) | ヨルンじいちゃん / yorn / smile | きょうは ええ天気じゃ。……これは、言える。 | yorn<br>!(HV.at('free')) |
+| <a id="ch01-00957"></a>[ch01-00957](../../../js/story.js#L1054) | ティルダ / tilda / happy | おにいちゃん、「ルフ」して！ 「ルフ」！ 村じゅう、また やって！ | tilda<br>HV.at('free') |
+| <a id="ch01-00958"></a>[ch01-00958](../../../js/story.js#L1054) | ティルダ / tilda / laugh | ひも、ちゃんと つけてる？ みせて！ ……よし！ | 同上 |
+| <a id="ch01-00959"></a>[ch01-00959](../../../js/story.js#L1054) | ティルダ / tilda / happy | おにいちゃん、あれ なんて書いてあるの？ | tilda<br>!(HV.at('free')) |
+| <a id="ch01-00960"></a>[ch01-00960](../../../js/story.js#L1055) | 粉ひきのインガ / inga / laugh | 聞こえるかい、この音！ ごうん、ごうん！ これがなきゃ、朝が 来ないよ！ | inga<br>HV.S.white.windmill |
+| <a id="ch01-00961"></a>[ch01-00961](../../../js/story.js#L1055) | 粉ひきのインガ / inga / sad | 風車の言葉……毎朝 言ってたのにねえ。「まわ……」うう。もどせたら、うちの とっておきを あげるんだけど。 | inga<br>!(HV.S.white.windmill) / HV.S.white.pond |
+| <a id="ch01-00962"></a>[ch01-00962](../../../js/story.js#L1055) | 粉ひきのインガ / inga / cry | カエルも 気の毒でねえ。肌が ひびわれちまって。 | inga<br>!(HV.S.white.windmill) / !(HV.S.white.pond) |
+| <a id="ch01-00963"></a>[ch01-00963](../../../js/story.js#L1056) | バルドルおじさん / uncle / laugh | わはは！ 炉が もえてりゃ、なんでも なおる！ | uncle |
+| <a id="ch01-00964"></a>[ch01-00964](../../../js/story.js#L1056) | バルドルおじさん / uncle / happy | ロッタはな、字は にがてだが、うちの じいさまの歌を ぜんぶ 歌えるんだ。三百番まで あるやつを。 | 同上 |
+| <a id="ch01-00965"></a>[ch01-00965](../../../js/story.js#L1057) | ボルグ / borg / shy | ……いらっしゃい……（とても ちいさい声） | borg |
+| <a id="ch01-00966"></a>[ch01-00966](../../../js/story.js#L1057) | ボルグ / borg / smile | ……おばあちゃんが……苔で……編んでくれたの……ローブ……売りもの…… | 同上 |
+| <a id="ch01-00967"></a>[ch01-00967](../../../js/story.js#L1058) | パン屋のハンネ / hanne / laugh | ふっくら！ 見てちょうだい、この ふっくら！ 町いちばんよ！ | hanne<br>HV.S.side.dough === 2 |
+| <a id="ch01-00968"></a>[ch01-00968](../../../js/story.js#L1058) | パン屋のハンネ / hanne / sad | 家の言葉が 出てこなくて、生地が ぺたんこなの。「ふく……ふくら……」って、ここまで 来てるのに！ | hanne<br>!(HV.S.side.dough === 2) |
+| <a id="ch01-00969"></a>[ch01-00969](../../../js/story.js#L1059) | ペッテル / petter / laugh | すっげー！ いま、あの雲より 高い！ | petter<br>HV.S.side.kite === 2 |
+| <a id="ch01-00970"></a>[ch01-00970](../../../js/story.js#L1059) | ペッテル / petter / cry | おれの凧……。屋根に ひっかかって、とれないんだ。風が、ふいに 止んじゃってさ。 | petter<br>!(HV.S.side.kite === 2) |
+| <a id="ch01-00971"></a>[ch01-00971](../../../js/story.js#L1060) | 点灯夫のオーレ / lamper / happy | 見たまえ、六つとも ともっている。こういう晩は、だれも 道に まよわない。 | lamper<br>HV.S.side.lamps === 2 |
+| <a id="ch01-00972"></a>[ch01-00972](../../../js/story.js#L1060) | 点灯夫のオーレ / lamper / sad | 点灯夫の オーレだ。……面目ない。火の言葉が 出てこんのだ。六つの街灯が、もう 二晩 暗いまま。子どもたちが、夜道を こわがってね。 | lamper<br>!(HV.S.side.lamps === 2) |
+| <a id="ch01-00973"></a>[ch01-00973](../../../js/story.js#L1062) | 地の文 | ぷいっ、と そっぽを向いた。……でも、逃げない。 | PALTALK.usagi |
+| <a id="ch01-00974"></a>[ch01-00974](../../../js/story.js#L1062) | 地の文 | けろ〜ん♪ | PALTALK.kaeru |
+| <a id="ch01-00975"></a>[ch01-00975](../../../js/story.js#L1064) | 吹き出し<br>e | ……すう……すう…… | ST.talk<br>e.s.sleep |
+| <a id="ch01-00976"></a>[ch01-00976](../../../js/story.js#L1064) | 吹き出し<br>e | …………（石なので、しゃべれない） | ST.talk<br>!(e.s.sleep) / e.s.stone |
+| <a id="ch01-00977"></a>[ch01-00977](../../../js/story.js#L1064) | 吹き出し<br>e | …………（かちこちだ） | ST.talk<br>!(e.s.sleep) / !(e.s.stone) / e.s.ice |
+| <a id="ch01-00978"></a>[ch01-00978](../../../js/story.js#L1064) | 地の文 | ……。 | ST.talk<br>!(e.s.sleep) / !(e.s.stone) / !(e.s.ice) / !(st.talk &amp;&amp; st.talk\[id\] &amp;&amp; (!st.at &#124;&#124; st.at === W.place)) / !(await HV.sides.talk(e)) / !(TALK\[e.kind\]) / !(PALTALK\[e.kind\]) |
 
 <a id="quest"></a>
 
@@ -568,59 +568,59 @@
 
 | ID・出典 | 区分／話者 | 原文・指示 | 呼出箇所・条件 |
 |---|---|---|---|
-| <a id="ch01-01443"></a>[ch01-01443](../../../js/play.js#L40) | 説明 | 入学を いわう花……なのだが、水が たりなくて、しおれている。 | NOW / flowerbed<br>e =&gt; !e.s.wet &amp;&amp; !e.s.flower &amp;&amp; !e.s.burnt |
-| <a id="ch01-01444"></a>[ch01-01444](../../../js/play.js#L41) | 説明 | 灯の ともった街灯。足もとまで、やわらかく 明るい。 | NOW / pole<br>lit |
-| <a id="ch01-01445"></a>[ch01-01445](../../../js/play.js#L41) | 説明 | 小さな火が、ゆらゆら ゆれている。 | NOW / candle<br>lit |
-| <a id="ch01-01446"></a>[ch01-01446](../../../js/play.js#L41) | 説明 | あかあかと 燃える松明。壁の影が おどっている。 | NOW / torch<br>lit |
-| <a id="ch01-01447"></a>[ch01-01447](../../../js/play.js#L41) | 説明 | 火が 消えている。薪だけが、つんである。 | NOW / fireplace<br>e =&gt; !lit(e) |
-| <a id="ch01-01448"></a>[ch01-01448](../../../js/play.js#L41) | 説明 | 火の消えた炉。炭が 黒い。 | NOW / forge<br>e =&gt; !lit(e) |
-| <a id="ch01-01449"></a>[ch01-01449](../../../js/play.js#L42) | 説明 | もこもこ。目を ぱちくりさせている。 | NOW / sheep<br>e =&gt; !e.s.sleep |
-| <a id="ch01-01450"></a>[ch01-01450](../../../js/play.js#L42) | 説明 | のびを して、こちらを 見ている。 | NOW / cat<br>e =&gt; !e.s.sleep |
-| <a id="ch01-01451"></a>[ch01-01451](../../../js/play.js#L42) | 説明 | びんの中で、けろっと 目をあけている。 | NOW / jarfrog<br>e =&gt; !e.s.sleep |
-| <a id="ch01-01452"></a>[ch01-01452](../../../js/play.js#L42) | 説明 | くさりで しばられた本。もう、寝息は 聞こえない。 | NOW / chainbook<br>e =&gt; !e.s.sleep |
-| <a id="ch01-01453"></a>[ch01-01453](../../../js/play.js#L42) | 説明 | 石の獅子。目をあけて、たてがみを ふるわせている。 | NOW / lion<br>e =&gt; !e.s.sleep |
-| <a id="ch01-01454"></a>[ch01-01454](../../../js/play.js#L42) | 説明 | 石の扉。寝息が 止まっている。 | NOW / door<br>e =&gt; !e.s.sleep |
-| <a id="ch01-01455"></a>[ch01-01455](../../../js/play.js#L43) | 説明 | ふっくら！ ふとんみたいに ふくらんだ生地。 | NOW / dough<br>e =&gt; e.size &gt; e.size0 |
-| <a id="ch01-01456"></a>[ch01-01456](../../../js/play.js#L43) | 説明 | 風をうけて、ゆらゆら 上がっている。 | NOW / roofkite<br>e =&gt; e.s.up |
-| <a id="ch01-01457"></a>[ch01-01457](../../../js/play.js#L43) | 説明 | 流れが、ぴたりと 止まっている。 | NOW / river<br>e =&gt; !e.s.move |
-| <a id="ch01-01458"></a>[ch01-01458](../../../js/play.js#L43) | 説明 | 踊り子が、つま先立ちのまま 止まっている。 | NOW / musicbox<br>e =&gt; !e.s.move |
-| <a id="ch01-01459"></a>[ch01-01459](../../../js/play.js#L43) | 説明 | 羽根が 止まっている。粉ひきは お休みだ。 | NOW / windmill<br>e =&gt; !e.s.move |
-| <a id="ch01-01460"></a>[ch01-01460](../../../js/play.js#L43) | 説明 | あの重さが うそみたいに、ふわふわ うかんでいる。 | NOW / trunk<br>e =&gt; e.s.up |
-| <a id="ch01-01461"></a>[ch01-01461](../../../js/play.js#L47) | 調査 | 地面に、影だけが ある。……影の もちぬしは、どこにも いない。 | Y.info / text<br>e.s.hid |
-| <a id="ch01-01462"></a>[ch01-01462](../../../js/play.js#L47) | 調査 | かすれて 読めない | Y.info / words.n<br>e.s.hid / !(S.words.includes('nil')) / !(Y.readable('nil')) |
-| <a id="ch01-01463"></a>[ch01-01463](../../../js/play.js#L48) | 調査 | まっしろだ。${e.d.lostText &#124;&#124; ''} | Y.info<br>!(e.s.hid) / e.lost.length |
-| <a id="ch01-01464"></a>[ch01-01464](../../../js/play.js#L48) | 調査 | 言葉が ひとつ ぬけている。ぬけた言葉を かけ直せば、色が もどるかもしれない。 | 同上 |
-| <a id="ch01-01465"></a>[ch01-01465](../../../js/play.js#L49) | 調査 | かちこちの 石になっている。 | Y.info<br>!(e.s.hid) / !(e.lost.length) / e.s.stone &amp;&amp; !/tera/.test(e.d.tags &#124;&#124; '') |
-| <a id="ch01-01466"></a>[ch01-01466](../../../js/play.js#L49) | 調査 | ぼうぼうと 燃えている。 | Y.info<br>!(e.s.hid) / !(e.lost.length) / !(e.s.stone &amp;&amp; !/tera/.test(e.d.tags &#124;&#124; '')) / e.s.burnt / e.s.fire |
-| <a id="ch01-01467"></a>[ch01-01467](../../../js/play.js#L49) | 調査 | かさかさに かれて、ちぢれている。……ちょっと かわいそう。 | Y.info<br>!(e.s.hid) / !(e.lost.length) / !(e.s.stone &amp;&amp; !/tera/.test(e.d.tags &#124;&#124; '')) / e.s.burnt / !(e.s.fire) |
-| <a id="ch01-01468"></a>[ch01-01468](../../../js/play.js#L49) | 調査 | ひんやり 凍っている。 | Y.info<br>!(e.s.hid) / !(e.lost.length) / !(e.s.stone &amp;&amp; !/tera/.test(e.d.tags &#124;&#124; '')) / !(e.s.burnt) / e.s.ice |
-| <a id="ch01-01469"></a>[ch01-01469](../../../js/play.js#L50) | 調査 | かすれて 読めない | Y.info / n<br>!(e.s.hid) / !(S.words.includes(w)) / !((w === 'vita' &#124;&#124; w === 'ami') &amp;&amp; !Y.readable(w)) / !(e.d.person &amp;&amp; e.id !== 'nils' &amp;&amp; !\['ami', 'gran', 'vita'\].includes(w)) / !(Y.readable(w)) |
-| <a id="ch01-01470"></a>[ch01-01470](../../../js/play.js#L51) | 調査 | かすれて 読めない | Y.info / n<br>!(e.s.hid) / e.kind === 'nils' &amp;&amp; !S.words.includes('nil') &amp;&amp; !words.some(q =&gt; q.w === 'nil') / !(Y.readable('nil')) |
-| <a id="ch01-01471"></a>[ch01-01471](../../../js/play.js#L53) | 調査 | わけ： | Y.info<br>!(e.s.hid) / isFoe(e) &#124;&#124; W.fighting &amp;&amp; e.side === 'e' / S.beasts\[e.kind\] |
-| <a id="ch01-01472"></a>[ch01-01472](../../../js/play.js#L53) | 調査 | たたかう | Y.info / n<br>!(e.s.hid) / isFoe(e) &#124;&#124; W.fighting &amp;&amp; e.side === 'e' / !W.fighting |
-| <a id="ch01-01473"></a>[ch01-01473](../../../js/play.js#L54) | 調査 |  もう おこっていない。 | Y.info<br>!(e.s.hid) / !(isFoe(e) &#124;&#124; W.fighting &amp;&amp; e.side === 'e') / e.calmed |
-| <a id="ch01-01474"></a>[ch01-01474](../../../js/play.js#L55) | 調査 | 話す | Y.info / n<br>!(e.s.hid) / !W.fighting / e.d.person / e.id !== 'fin' |
-| <a id="ch01-01475"></a>[ch01-01475](../../../js/play.js#L56) | 調査 | おなじ字を もつものを 3つ見つければ、意味が 読めそうだ。 | Y.info<br>!(e.s.hid) / !(rd.length) / un.length &amp;&amp; un.some(w =&gt; Y.readable(w)) &amp;&amp; !note |
-| <a id="ch01-01477"></a>[ch01-01477](../../../js/play.js#L66) | 読解 | うかんでいる | TR / ruf |
-| <a id="ch01-01478"></a>[ch01-01478](../../../js/play.js#L66) | 読解 | 火をもつ | TR / ig |
-| <a id="ch01-01479"></a>[ch01-01479](../../../js/play.js#L66) | 読解 | 水をもつ | TR / ak |
-| <a id="ch01-01480"></a>[ch01-01480](../../../js/play.js#L66) | 読解 | 大きい | TR / gran |
-| <a id="ch01-01481"></a>[ch01-01481](../../../js/play.js#L66) | 読解 | 眠っている | TR / som |
-| <a id="ch01-01482"></a>[ch01-01482](../../../js/play.js#L66) | 読解 | 草木である | TR / sil |
-| <a id="ch01-01483"></a>[ch01-01483](../../../js/play.js#L66) | 読解 | 石で できている | TR / tera |
-| <a id="ch01-01484"></a>[ch01-01484](../../../js/play.js#L66) | 読解 | 光っている | TR / lumi |
-| <a id="ch01-01485"></a>[ch01-01485](../../../js/play.js#L66) | 読解 | 動きつづけている | TR / vel |
-| <a id="ch01-01486"></a>[ch01-01486](../../../js/play.js#L66) | 読解 | なかまである | TR / ami |
-| <a id="ch01-01487"></a>[ch01-01487](../../../js/play.js#L66) | 読解 | 雷をおびている | TR / tor |
-| <a id="ch01-01488"></a>[ch01-01488](../../../js/play.js#L66) | 読解 | 生きている | TR / vita |
-| <a id="ch01-01489"></a>[ch01-01489](../../../js/play.js#L66) | 読解 | かくれて、わすれられている | TR / nil |
-| <a id="ch01-01490"></a>[ch01-01490](../../../js/play.js#L66) | 読解 | ひとである | TR / hito |
-| <a id="ch01-01491"></a>[ch01-01491](../../../js/play.js#L67) | 読解 | 人が つくった ものである | TR / made |
-| <a id="ch01-01492"></a>[ch01-01492](../../../js/play.js#L67) | 読解 | おいしく 食べられる | TR / food |
-| <a id="ch01-01493"></a>[ch01-01493](../../../js/play.js#L67) | 読解 | ふわふわ している | TR / fluffy |
-| <a id="ch01-01494"></a>[ch01-01494](../../../js/play.js#L74) | 調査 | &lt;h2&gt;字を よみとく&lt;small&gt;三つに 共通する性質は？&lt;/small&gt;&lt;/h2&gt;&lt;div class="learn" style="--h:${WD\[w\].hue}"&gt;&lt;div class="g" style="width:84px;height:84px"&gt;${P.svg(w)}&lt;/div&gt;&lt;/div&gt;&lt;div class="read3"&gt;${kinds.map((k, i) =&gt; \`&lt;figure&gt;&lt;canvas width="296" height="248" data-k="${k}"&gt;&lt;/canvas&gt;${U.esc((HV.things\[k\] &#124;&#124; HV.beasts\[k\]).name)}&lt;/figure&gt;\`).join('')}&lt;/div&gt;&lt;div class="opts"&gt;${ord.map(i =&gt; \`&lt;button type="button" class="btn" data-i="${i}"&gt;${TR\[c\[i\]\]\[0\]}&lt;/button&gt;\`).join('')}&lt;/div&gt;&lt;p class="hintx" style="text-align:center;min-height:1.6em"&gt;&lt;/p&gt; | Y.read |
-| <a id="ch01-01495"></a>[ch01-01495](../../../js/play.js#L75) | 調査 | ……ちがう。「${defOf(x\[0\]).name}」には 当てはまらない。${miss &gt; 1 ? 'なら、のこりは……。' : ''} | Y.read<br>!(+b.dataset.i === 0) |
-| <a id="ch01-01496"></a>[ch01-01496](../../../js/play.js#L92) | 調査 | &lt;div class="learn" style="--h:${o.hue}"&gt;&lt;p&gt;${self ? '自分で よみといた！' : 'あたらしい 言葉'}&lt;/p&gt;&lt;div class="g"&gt;${P.svg(w)}&lt;/div&gt;&lt;h2&gt;${o.kana}&lt;/h2&gt;&lt;div class="faces"&gt;${w === 'non' ? \`&lt;div style="grid-column:1/-1"&gt;&lt;small&gt;直後の 一語を、裏がえす&lt;/small&gt;&lt;b&gt;〜で ない&lt;/b&gt;&lt;/div&gt;\` : \`&lt;div&gt;&lt;small&gt;「どれを」に おくと&lt;/small&gt;&lt;b&gt;${o.adj}もの&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;small&gt;「どうする」に おくと&lt;/small&gt;&lt;b&gt;${o.do}&lt;/b&gt;&lt;/div&gt;\`}&lt;/div&gt;&lt;p&gt;${o.gloss}&lt;/p&gt;&lt;button type="button" class="btn gold" data-x&gt;おぼえた！&lt;/button&gt;&lt;/div&gt; | Y.learn<br>!(S.words.includes(w)) |
+| <a id="ch01-01443"></a>[ch01-01443](../../../js/play.js#L42) | 説明 | 入学を いわう花……なのだが、水が たりなくて、しおれている。 | NOW / flowerbed<br>e =&gt; !e.s.wet &amp;&amp; !e.s.flower &amp;&amp; !e.s.burnt |
+| <a id="ch01-01444"></a>[ch01-01444](../../../js/play.js#L43) | 説明 | 灯の ともった街灯。足もとまで、やわらかく 明るい。 | NOW / pole<br>lit |
+| <a id="ch01-01445"></a>[ch01-01445](../../../js/play.js#L43) | 説明 | 小さな火が、ゆらゆら ゆれている。 | NOW / candle<br>lit |
+| <a id="ch01-01446"></a>[ch01-01446](../../../js/play.js#L43) | 説明 | あかあかと 燃える松明。壁の影が おどっている。 | NOW / torch<br>lit |
+| <a id="ch01-01447"></a>[ch01-01447](../../../js/play.js#L43) | 説明 | 火が 消えている。薪だけが、つんである。 | NOW / fireplace<br>e =&gt; !lit(e) |
+| <a id="ch01-01448"></a>[ch01-01448](../../../js/play.js#L43) | 説明 | 火の消えた炉。炭が 黒い。 | NOW / forge<br>e =&gt; !lit(e) |
+| <a id="ch01-01449"></a>[ch01-01449](../../../js/play.js#L44) | 説明 | もこもこ。目を ぱちくりさせている。 | NOW / sheep<br>e =&gt; !e.s.sleep |
+| <a id="ch01-01450"></a>[ch01-01450](../../../js/play.js#L44) | 説明 | のびを して、こちらを 見ている。 | NOW / cat<br>e =&gt; !e.s.sleep |
+| <a id="ch01-01451"></a>[ch01-01451](../../../js/play.js#L44) | 説明 | びんの中で、けろっと 目をあけている。 | NOW / jarfrog<br>e =&gt; !e.s.sleep |
+| <a id="ch01-01452"></a>[ch01-01452](../../../js/play.js#L44) | 説明 | くさりで しばられた本。もう、寝息は 聞こえない。 | NOW / chainbook<br>e =&gt; !e.s.sleep |
+| <a id="ch01-01453"></a>[ch01-01453](../../../js/play.js#L44) | 説明 | 石の獅子。目をあけて、たてがみを ふるわせている。 | NOW / lion<br>e =&gt; !e.s.sleep |
+| <a id="ch01-01454"></a>[ch01-01454](../../../js/play.js#L44) | 説明 | 石の扉。寝息が 止まっている。 | NOW / door<br>e =&gt; !e.s.sleep |
+| <a id="ch01-01455"></a>[ch01-01455](../../../js/play.js#L45) | 説明 | ふっくら！ ふとんみたいに ふくらんだ生地。 | NOW / dough<br>e =&gt; e.size &gt; e.size0 |
+| <a id="ch01-01456"></a>[ch01-01456](../../../js/play.js#L45) | 説明 | 風をうけて、ゆらゆら 上がっている。 | NOW / roofkite<br>e =&gt; e.s.up |
+| <a id="ch01-01457"></a>[ch01-01457](../../../js/play.js#L45) | 説明 | 流れが、ぴたりと 止まっている。 | NOW / river<br>e =&gt; !e.s.move |
+| <a id="ch01-01458"></a>[ch01-01458](../../../js/play.js#L45) | 説明 | 踊り子が、つま先立ちのまま 止まっている。 | NOW / musicbox<br>e =&gt; !e.s.move |
+| <a id="ch01-01459"></a>[ch01-01459](../../../js/play.js#L45) | 説明 | 羽根が 止まっている。粉ひきは お休みだ。 | NOW / windmill<br>e =&gt; !e.s.move |
+| <a id="ch01-01460"></a>[ch01-01460](../../../js/play.js#L45) | 説明 | あの重さが うそみたいに、ふわふわ うかんでいる。 | NOW / trunk<br>e =&gt; e.s.up |
+| <a id="ch01-01461"></a>[ch01-01461](../../../js/play.js#L49) | 調査 | 地面に、影だけが ある。……影の もちぬしは、どこにも いない。 | Y.info / text<br>e.s.hid |
+| <a id="ch01-01462"></a>[ch01-01462](../../../js/play.js#L49) | 調査 | かすれて 読めない | Y.info / words.n<br>e.s.hid / !(S.words.includes('nil')) / !(Y.readable('nil')) |
+| <a id="ch01-01463"></a>[ch01-01463](../../../js/play.js#L50) | 調査 | まっしろだ。${e.d.lostText &#124;&#124; ''} | Y.info<br>!(e.s.hid) / e.lost.length |
+| <a id="ch01-01464"></a>[ch01-01464](../../../js/play.js#L50) | 調査 | 言葉が ひとつ ぬけている。ぬけた言葉を かけ直せば、色が もどるかもしれない。 | 同上 |
+| <a id="ch01-01465"></a>[ch01-01465](../../../js/play.js#L51) | 調査 | かちこちの 石になっている。 | Y.info<br>!(e.s.hid) / !(e.lost.length) / e.s.stone &amp;&amp; !/tera/.test(e.d.tags &#124;&#124; '') |
+| <a id="ch01-01466"></a>[ch01-01466](../../../js/play.js#L51) | 調査 | ぼうぼうと 燃えている。 | Y.info<br>!(e.s.hid) / !(e.lost.length) / !(e.s.stone &amp;&amp; !/tera/.test(e.d.tags &#124;&#124; '')) / e.s.burnt / e.s.fire |
+| <a id="ch01-01467"></a>[ch01-01467](../../../js/play.js#L51) | 調査 | かさかさに かれて、ちぢれている。……ちょっと かわいそう。 | Y.info<br>!(e.s.hid) / !(e.lost.length) / !(e.s.stone &amp;&amp; !/tera/.test(e.d.tags &#124;&#124; '')) / e.s.burnt / !(e.s.fire) |
+| <a id="ch01-01468"></a>[ch01-01468](../../../js/play.js#L51) | 調査 | ひんやり 凍っている。 | Y.info<br>!(e.s.hid) / !(e.lost.length) / !(e.s.stone &amp;&amp; !/tera/.test(e.d.tags &#124;&#124; '')) / !(e.s.burnt) / e.s.ice |
+| <a id="ch01-01469"></a>[ch01-01469](../../../js/play.js#L52) | 調査 | かすれて 読めない | Y.info / n<br>!(e.s.hid) / !(S.words.includes(w)) / !((w === 'vita' &#124;&#124; w === 'ami') &amp;&amp; !Y.readable(w)) / !(e.d.person &amp;&amp; e.id !== 'nils' &amp;&amp; !\['ami', 'gran', 'vita'\].includes(w)) / !(Y.readable(w)) |
+| <a id="ch01-01470"></a>[ch01-01470](../../../js/play.js#L53) | 調査 | かすれて 読めない | Y.info / n<br>!(e.s.hid) / e.kind === 'nils' &amp;&amp; !S.words.includes('nil') &amp;&amp; !words.some(q =&gt; q.w === 'nil') / !(Y.readable('nil')) |
+| <a id="ch01-01471"></a>[ch01-01471](../../../js/play.js#L55) | 調査 | わけ： | Y.info<br>!(e.s.hid) / isFoe(e) &#124;&#124; W.fighting &amp;&amp; e.side === 'e' / S.beasts\[e.kind\] |
+| <a id="ch01-01472"></a>[ch01-01472](../../../js/play.js#L55) | 調査 | たたかう | Y.info / n<br>!(e.s.hid) / isFoe(e) &#124;&#124; W.fighting &amp;&amp; e.side === 'e' / !W.fighting |
+| <a id="ch01-01473"></a>[ch01-01473](../../../js/play.js#L56) | 調査 |  もう おこっていない。 | Y.info<br>!(e.s.hid) / !(isFoe(e) &#124;&#124; W.fighting &amp;&amp; e.side === 'e') / e.calmed |
+| <a id="ch01-01474"></a>[ch01-01474](../../../js/play.js#L57) | 調査 | 話す | Y.info / n<br>!(e.s.hid) / !W.fighting / e.d.person / e.id !== 'fin' |
+| <a id="ch01-01475"></a>[ch01-01475](../../../js/play.js#L58) | 調査 | おなじ字を もつものを 3つ見つければ、意味が 読めそうだ。 | Y.info<br>!(e.s.hid) / !(rd.length) / un.length &amp;&amp; un.some(w =&gt; Y.readable(w)) &amp;&amp; !note |
+| <a id="ch01-01477"></a>[ch01-01477](../../../js/play.js#L68) | 読解 | うかんでいる | TR / ruf |
+| <a id="ch01-01478"></a>[ch01-01478](../../../js/play.js#L68) | 読解 | 火をもつ | TR / ig |
+| <a id="ch01-01479"></a>[ch01-01479](../../../js/play.js#L68) | 読解 | 水をもつ | TR / ak |
+| <a id="ch01-01480"></a>[ch01-01480](../../../js/play.js#L68) | 読解 | 大きい | TR / gran |
+| <a id="ch01-01481"></a>[ch01-01481](../../../js/play.js#L68) | 読解 | 眠っている | TR / som |
+| <a id="ch01-01482"></a>[ch01-01482](../../../js/play.js#L68) | 読解 | 草木である | TR / sil |
+| <a id="ch01-01483"></a>[ch01-01483](../../../js/play.js#L68) | 読解 | 石で できている | TR / tera |
+| <a id="ch01-01484"></a>[ch01-01484](../../../js/play.js#L68) | 読解 | 光っている | TR / lumi |
+| <a id="ch01-01485"></a>[ch01-01485](../../../js/play.js#L68) | 読解 | 動きつづけている | TR / vel |
+| <a id="ch01-01486"></a>[ch01-01486](../../../js/play.js#L68) | 読解 | なかまである | TR / ami |
+| <a id="ch01-01487"></a>[ch01-01487](../../../js/play.js#L68) | 読解 | 雷をおびている | TR / tor |
+| <a id="ch01-01488"></a>[ch01-01488](../../../js/play.js#L68) | 読解 | 生きている | TR / vita |
+| <a id="ch01-01489"></a>[ch01-01489](../../../js/play.js#L68) | 読解 | かくれて、わすれられている | TR / nil |
+| <a id="ch01-01490"></a>[ch01-01490](../../../js/play.js#L68) | 読解 | ひとである | TR / hito |
+| <a id="ch01-01491"></a>[ch01-01491](../../../js/play.js#L69) | 読解 | 人が つくった ものである | TR / made |
+| <a id="ch01-01492"></a>[ch01-01492](../../../js/play.js#L69) | 読解 | おいしく 食べられる | TR / food |
+| <a id="ch01-01493"></a>[ch01-01493](../../../js/play.js#L69) | 読解 | ふわふわ している | TR / fluffy |
+| <a id="ch01-01494"></a>[ch01-01494](../../../js/play.js#L76) | 調査 | &lt;h2&gt;字を よみとく&lt;small&gt;三つに 共通する性質は？&lt;/small&gt;&lt;/h2&gt;&lt;div class="learn" style="--h:${WD\[w\].hue}"&gt;&lt;div class="g" style="width:84px;height:84px"&gt;${P.svg(w)}&lt;/div&gt;&lt;/div&gt;&lt;div class="read3"&gt;${kinds.map((k, i) =&gt; \`&lt;figure&gt;&lt;canvas width="296" height="248" data-k="${k}"&gt;&lt;/canvas&gt;${U.esc((HV.things\[k\] &#124;&#124; HV.beasts\[k\]).name)}&lt;/figure&gt;\`).join('')}&lt;/div&gt;&lt;div class="opts"&gt;${ord.map(i =&gt; \`&lt;button type="button" class="btn" data-i="${i}"&gt;${TR\[c\[i\]\]\[0\]}&lt;/button&gt;\`).join('')}&lt;/div&gt;&lt;p class="hintx" style="text-align:center;min-height:1.6em"&gt;&lt;/p&gt; | Y.read |
+| <a id="ch01-01495"></a>[ch01-01495](../../../js/play.js#L77) | 調査 | ……ちがう。「${defOf(x\[0\]).name}」には 当てはまらない。${miss &gt; 1 ? 'なら、のこりは……。' : ''} | Y.read<br>!(+b.dataset.i === 0) |
+| <a id="ch01-01496"></a>[ch01-01496](../../../js/play.js#L94) | 調査 | &lt;div class="learn" style="--h:${o.hue}"&gt;&lt;p&gt;${self ? '自分で よみといた！' : 'あたらしい 言葉'}&lt;/p&gt;&lt;div class="g"&gt;${P.svg(w)}&lt;/div&gt;&lt;h2&gt;${o.kana}&lt;/h2&gt;&lt;div class="faces"&gt;${w === 'non' ? \`&lt;div style="grid-column:1/-1"&gt;&lt;small&gt;直後の 一語を、裏がえす&lt;/small&gt;&lt;b&gt;〜で ない&lt;/b&gt;&lt;/div&gt;\` : \`&lt;div&gt;&lt;small&gt;「どれを」に おくと&lt;/small&gt;&lt;b&gt;${o.adj}もの&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;small&gt;「どうする」に おくと&lt;/small&gt;&lt;b&gt;${o.do}&lt;/b&gt;&lt;/div&gt;\`}&lt;/div&gt;&lt;p&gt;${o.gloss}&lt;/p&gt;&lt;button type="button" class="btn gold" data-x&gt;おぼえた！&lt;/button&gt;&lt;/div&gt; | Y.learn<br>!(S.words.includes(w)) |
 
 <a id="gear"></a>
 

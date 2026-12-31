@@ -76,7 +76,7 @@
       r.invalid ? 'どの記録を ひらくか、たしかめてください。' : messages[r.kind] || '音が 出ます。イヤホンも おすすめ。';
     const archive = past ? '<button type="button" class="btn" data-g="past">これまでの冒険</button>' : '';
     const options = r.kind === 'unavailable' ? '' : '<button type="button" class="btn" data-g="opt">設定</button>';
-    ttl = H.el('div', past ? 'ttl has-past' : 'ttl', `<div class="binding">${H.coverLogo}<nav>${primary}${archive}${fresh}${options}</nav></div><div class="m">${note}</div><small class="version">BEYOND 09　v0.6.1</small>`);
+    ttl = H.el('div', past ? 'ttl has-past' : 'ttl', `<div class="binding">${H.coverLogo}<nav>${primary}${archive}${fresh}${options}</nav></div><div class="m">${note}</div><small class="version">BEYOND 09　v0.6.2</small>`);
     if (current?.ch === 2) $('.chapter',ttl).textContent = '第二章　名の塔';
     if (r.kind === 'unavailable') $('.chapter',ttl).textContent = 'つづきの 物語';
     app.appendChild(ttl);

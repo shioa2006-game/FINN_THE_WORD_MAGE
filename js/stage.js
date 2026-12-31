@@ -92,7 +92,8 @@
   }
   const tintOf = (e,view) => { const s = view?view.r.veil:e.s, own = ' ' + (e.d.tags || '') + ' '; if (e.lost.length&&!O.owns(e)) return ['rgba(246,246,255,.86)', 1]; if (s.stone && !own.includes(' tera ')) return ['rgba(150,146,164,.86)']; if (s.burnt) return ['rgba(48,34,40,.72)']; if (s.stone && s.fire) return ['rgba(255,96,36,.5)']; if (s.ice) return ['rgba(150,214,246,.42)']; if (s.dim) return ['rgba(30,24,64,.6)']; if (s.cold) return ['rgba(130,180,235,.36)']; if (s.shock) return [`rgba(255,240,150,${(.2 + .2 * Math.abs(sin(G.t * 16))).toFixed(2)})`]; if (s.wet && !/\bak\b/.test(e.d.tags || '') && !e.d.water) return ['rgba(70,130,210,.22)']; if (s.light && !/lumi/.test(own)) return ['rgba(255,244,170,.42)']; return null; };
   const low = e => e.d.z ?? (e.kind==='bigtree'?e.y-150:O.pos(e).y - (e.kind === 'puddle' || e.kind === 'pond' ? 400 : 0)); // 地面の水は、人の足もとより 下に描く
-  function shadow(g, e, t) { if ((e.kind==='roofkite'&&e.y<=405) || e.d.art === 'none' || e.kind === 'pond' || e.d.noShadow) return; const b = G.box(e), h = e._h || 0, k = clamp(1 - h / 420, .4, 1), hid = e.s.hid; if (!hid) {
+  function shadow(g, e, t) { if ((e.kind==='roofkite'&&e.y<=405) || e.d.art === 'none' || e.kind === 'pond' || e.d.noShadow ||
+      e.id==='towerdoor'&&HV.S.ch===2&&HV.winter?.art?.dusk) return; const b = G.box(e), h = e._h || 0, k = clamp(1 - h / 420, .4, 1), hid = e.s.hid; if (!hid) {
       // 遠くの影は広く薄く、接地部だけくっきり。光を持つものは床にも色を写す。
       const ground = Math.max(12,b.w*.56*k);
       const light = O.owns(e) ? null : e.s.fire ? '#ff8737' : e.s.light ? '#ffdc6c' : e.s.shock ? '#ecd363' : null;
@@ -229,6 +230,7 @@
     const rb = HV.fx.rainbow; if (rb) { rb.a += dt; if (rb.a > 2.4) HV.fx.rainbow = null; else { c.save(); c.globalAlpha = sin(rb.a / 2.4 * Math.PI) * .7; ['#ff7a7a', '#ffb45e', '#ffe87a', '#8ae08a', '#7ab8ff', '#b08aff'].forEach((q2, i) => { c.beginPath(); c.arc(rb.x, rb.y + 30, rb.r - i * 8, Math.PI, 0); c.strokeStyle = q2; c.lineWidth = 8; c.stroke(); }); c.restore(); } }
     if (!ground && lightmap(t)) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'multiply'; c.imageSmoothingEnabled = true; c.drawImage(lm, 0, 0, 200, 200 * vh / vw, 0, 0, cv.width, cv.height); c.restore(); E.forEach(e => { if (e.gone||e.s.hid||lights.has(e)) return; if (e.s.fire || e.s.light) { const b = G.body(e); P.glow(c, b.cx, b.cy, 70 + b.w * .3, e.s.fire ? '#ff9040' : '#ffeaa0', .34); } }); if (W.place === 'court' && G.time !== 'day') night(c, t); }
     c.setTransform(z * m.z, 0, 0, z * m.z, (m.x - ox) * z, (m.y - oy) * z); if (ground) winter.foreground(c,t); else HV.plates.finish(c); HV.fx.draw(c); if (HV.ui && HV.ui.over) HV.ui.over(c, t);
+    HV.illustrations?.lineFrame?.(c);
     if (G.flash > 0) { c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = `rgba(255,253,240,${Math.min(HV.opts.calm ? .12 : .75, G.flash).toFixed(2)})`; c.fillRect(0, 0, cv.width, cv.height); G.flash -= dt * 2.4; } if (HV.ui && HV.ui.frame) HV.ui.frame(t);
   };
   const night = (g, t) => { if (G.win7 && G.tower7) P.glow(g,800,156,58,'#ffe68b',.72); [[630, 372], [890, 372], [680, 372], [842, 372]].forEach(q => P.glow(g, q[0], q[1] - 26, 44, '#ffcf70', .7)); if (G.time === 'night') for (let i = 0; i < 40; i++) P.star(g, HV.hash(i * 3) * 1600, HV.hash(i * 7) * 190, 3 + HV.hash(i) * 4 * (1 + sin(t * 2 + i) * .4), 'rgba(255,250,220,.8)'); };

@@ -4,6 +4,11 @@
   if (!B?.ready) return;
   const W=H.world, U=H.ui, Y=H.play, w=B.world(), {set,event,scene}=B;
   const speaker = e => e.id === 'boxj' ? 'johanna' : e.id;
+  // 帰着の夜と、暖炉で昼から夜へ移ったときに、四人で決めた印を出す。
+  B.showSignal=()=>C.lamps.forEach((id,i)=>{
+    const e=w.g(id);
+    if(e){e.s.fire=0;e.s.light=+!!(w.F('signal')&(1<<i));}
+  });
   // 戦いに入る前に作った人へ送ったときも、鎮めた記録と同額の報酬を残す。
   B.sideMark = k => {
     if(k!=='c_korobi')return;
@@ -35,7 +40,7 @@
     if(['borg','hanne','uncle'].includes(id)) put('store','買いもの');
     if(w.place==='village' && id==='fin') put('home','家に 入る','gold');
     if(id==='fin') put('look','考える');
-    if(id==='fireplace') put('rest','少し 休む');
+    if(id==='fireplace') put('rest',C.canRest(w)?(C.night(w)?'昼まで 休む':'夜まで 休む'):'少し 休む');
     if(e.d.bell) put('ring','鳴らす');
     for(const [k,s] of Object.entries(C.starts)){
       if((id===s.who||e.kind===s.who) && s.at===w.place && C.when(w,s.if) && !w.F('f_'+k))
@@ -115,12 +120,24 @@
       case 'home': return Y.enter('home');
       case 'store': return H.winterFight.shop(id);
       case 'look': return scene(C.look.fin[H.S.casts%2]);
-      case 'rest':
+      case 'rest': {
+        const change=C.canRest(w);
         await U.fade(1,260);
         H.audio.se('heal');
+        if(change){
+          set('thawDay',+C.night(w));
+          Y.undo.length=0;
+          U.clearSpell();
+          B.sync();
+          if(C.night(w))B.showSignal();
+          const clock=B.clock;
+          await B.prepare(w.place);
+          B.clock=clock;
+        }
         await U.fade(0,350);
-        U.toast('火のそばで ひと休み。手の先まで あたたまった。');
+        U.toast(change?(C.night(w)?'夜になった。灯りの向こうに、七つ目の塔。':'昼になった。中庭から みんなの声がする。'):'暖炉のそばで ひと休み。ぐっと 背のびをした。');
         break;
+      }
       case 'fluff': await scene(C.secrets.fluff_cat.txt); break;
       case 'paper': await U.show(()=>B.read(e.d.read||id)); break;
       case 'memo': {

@@ -1,3 +1,4 @@
+# v0.5.x の旧第二章専用。v0.6.2 の手順は docs/phase5-8/BATTLE-TESTS.md を参照。
 """5.4-D-2。第一章と冬の選択肢、連続移動、遠よび、鏡戦の長文を本編で確認する。"""
 import argparse
 import json

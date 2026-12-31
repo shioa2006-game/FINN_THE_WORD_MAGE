@@ -118,6 +118,24 @@
     if (to.d.onCopy) to.d.onCopy(to, b, letter, h); if (!to.gone && to.side === 'e' && to.d.calm && to.d.calm(to, b)) { to.gone = 'calm'; h.calm = 1; h.note = to.d.calmText; } return h; };
   // ロッタの のばし歌：効いている状態を 一巡のばす。ニルスの 名のり：つぎの一撃を ひきうけて、かならず かわす
   R.sing = b => foes(b).map(e => { const h = []; if (e.s.sleep) { e.t.sleep = (e.t.sleep || 1) + 1; h.push('sleep'); } if (e.t.blind) { e.t.blind++; h.push('blind'); } if (e.t.bind) { e.t.bind++; h.push('bind'); } return { id: e.id, long: h }; }).filter(h => h.long.length);
-  R.nanori = b => { const n = b.ents.find(e => e.id === 'nils'); if (!n || n.down) return null; n.t.dodge = 1; foes(b).forEach(e => { if (e.intent && e.intent.k === 'hit') e.intent = Object.assign({}, e.intent, { t: 'nils' }); }); return { by: 'nils', say: '……ぼくは、ここだ。' }; };
+  // 反射は唱えた本人へ。鏡の体あたりや「ゆがむ」は、ほかの一人ねらいと同じ。
+  const lurable = e => e.intent?.k === 'hit' && e.intent.mirror !== 'back';
+  R.nanoriBlock = b => {
+    const wait = (b.nextNanori || 0) - b.turn;
+    if (wait > 0) return '息を ととのえている。あと ' + wait + '巡 おやすみ。';
+    const targets = foes(b);
+    if (targets.some(lurable)) return '';
+    return targets.some(e => e.intent?.mirror === 'back') ?
+      '鏡の言葉は、唱えた本人に 返る。' :
+      'この巡は、一人を ねらう攻撃が ない。';
+  };
+  R.nanori = b => {
+    const n = b.ents.find(e => e.id === 'nils');
+    if (!n || n.down || n.s.sleep || n.s.ice || R.nanoriBlock(b)) return null;
+    b.nextNanori = b.turn + 3;
+    n.t.dodge = b.turn;
+    for (const e of foes(b).filter(lurable)) e.intent = { ...e.intent, t: 'nils' };
+    return { by: 'nils', say: '……ぼくは、ここだ。' };
+  };
   if (typeof module !== 'undefined') module.exports = C;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -14,6 +14,7 @@ A.add_argument('--rich',action='store_true')
 A.add_argument('--hands',choices=['peace','left','right','both'],default='peace')
 A.add_argument('--meter',action='store_true')
 A.add_argument('--other',action='store_true',help='雪合戦の敗北、配達しない勝利、つかまりと飛行、反射解除も試す')
+A.add_argument('--nanori',action='store_true',help='中庭で手本を見た状態で、名のりの予約・取消・再使用と反射を検査')
 A.add_argument('--url',default=(ROOT/'index.html').as_uri())
 args = A.parse_args()
 out = Path(tempfile.gettempdir())/'winter-battle'
@@ -22,13 +23,14 @@ width,height = map(int,args.size.split('x'))
 touch = width <= 1180
 
 # 入口・報酬は本編のまま。対戦を独立に再現し、通しプレイとは区別する。
-START = """async ([id,rich,other])=>{
+START = """async ([id,rich,other,nanori])=>{
  const H=HV,C=Ch2,f=C.fights[id],s=C.carry(H.newState());
  const i=Object.keys(C.fights).indexOf(id);
  s.exp=([500,545,615,699,787,887,1047][i]||2190)+(rich?432:0);
  s.eq={staff:i>=5?'kage':'inazuma',robe:i>=6?'hofu':rich?'koke':'seifuku',charm:'ring'};
  s.bag=['mebae','seifuku','ring','kage','inazuma','hofu'];
  s.coin=200;
+ if(nanori) s.f.skill_nanori=s.f.skill_nobashi=1;
  s.words=(rich?H.WORD_ORDER.filter(k=>k!=='mira'):C.MUST.slice()).concat(i<3?[]:['mira']);
  s.tags=i?(i>=7?C.TAGS.slice():['pupilB','lotta','fin'].concat(i>=6?['nils']:[])):[];
  s.hist=other?[{sel:0,fx:Array(9).fill('tor')},{sel:0,fx:['ig']}]:[{sel:0,fx:['sana']},{sel:0,fx:['ami']}];
@@ -62,7 +64,7 @@ def shot(key):
         p.screenshot(path=out/(args.size+'-'+key+'.png'))
 
 def play(key):
-    p.evaluate(START,[key,args.rich,args.other])
+    p.evaluate(START,[key,args.rich,args.other,args.nanori])
     tried=0
     opened=False
     for num in range(75):
@@ -112,6 +114,26 @@ def play(key):
             if args.shots: p.wait_for_timeout(950)
             shot('open'+args.hands)
             opened=True
+        if args.nanori and not tried and ((key=='brun2' and old<=4) or (key=='kagami' and old==2)):
+            tap('[data-s="party"]')
+            button=p.locator('[data-i="nils"]')
+            shot('nanori-'+key+'-'+str(old))
+            if key=='brun2' and old in (1,4):
+                assert button.is_enabled()
+                tap('[data-i="nils"]')
+                if old==1:
+                    tap('[data-s="party"]')
+                    assert 'よやく' in button.inner_text()
+                    tap('[data-i="nils"]')
+                    assert p.evaluate('!HV.bt.request.nils && !HV.bt.nextNanori')
+                    tap('[data-s="party"]')
+                    tap('[data-i="nils"]')
+                assert p.evaluate('HV.bt.request.nils==="nanori"')
+            else:
+                assert button.is_disabled()
+                expected='唱えた本人' if key=='kagami' else f'あと {4-old}巡'
+                assert expected in button.inner_text(),button.inner_text()
+                tap('[data-i="fight"]')
         if args.other and key=='snowball':
             if old==1:
                 tap('[data-s="party"]');tap('[data-i="watch"]')

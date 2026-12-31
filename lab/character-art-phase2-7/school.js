@@ -331,6 +331,13 @@
    if(d===liv){a.x+=a.s>0?10:4;a.roll=-.27;}
    if(d===ake){a.x-=8;a.ex+=6;a.y+=7;a.roll=.08;}
    if(pose)gesture(a,pose,d);
+   // 点呼で隣の子に手を添える。ひじを先に浮かせ、カフスを肩の高さまで運ぶ。
+   if(d===liv&&a.s>0&&o.acting?.steady){
+    const u=o.acting.steady;
+    a.ex+=(227-a.ex)*u;a.ey+=(376-a.ey)*u;
+    a.x+=(338-a.x)*u;a.y+=(347-a.y)*u;a.roll+=(-1.92-a.roll)*u;
+    a.hand='open';a.front=true;
+   }
   }
   // 頭の後ろから制服の襟まで続く髪の影。
   if(d===signe)at(c,0,eye,1,tilt,()=>p(c,'M-64 40H66L50 117Q8 93-57 116Z',lg(c,-50,77,58,77,'#8d3152','#511f36','#8d3152'),d.hair[0],1.6));

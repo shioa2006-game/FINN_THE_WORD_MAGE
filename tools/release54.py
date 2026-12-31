@@ -35,7 +35,7 @@ def check(browser, url):
     version = page.locator('meta[name=version]').get_attribute('content')
     title = page.locator('.ttl .version').text_content()
     print(browser.version, page.url, version, title, flush=True)
-    assert version == '0.6.1' and title.endswith('v' + version)
+    assert version == '0.6.2' and title.endswith('v' + version)
     assert page.evaluate('HV.flow.ready() && Ch2.scenes.length===23 && Ch2.parts().length===46')
     page.screenshot(path=out / 'title.jpg')
     paths = page.evaluate("""() => [...document.querySelectorAll('script[src],link[rel=stylesheet]')]

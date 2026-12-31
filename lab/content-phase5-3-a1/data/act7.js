@@ -30,19 +30,18 @@
     returned:{t:'「それ、ぼくのじゃないよ！」　{n}が 飛んで戻った。'},
     shutter:{t:'{n}の 小戸を閉めた。'},
     scorched:{t:'{n}の端が ちりっと 焦げた。火は 熱すぎるみたい。'},
-    wickWet:{t:'ぬれた芯から 湯気が出た。まだ 火はつかない。'},
     spare:{t:'氷の矢印が なくなった！　オーレが 予備を取りつけた。'}
   });
   const standard=C.special;
   C.special=(e,t,ctx)=>{
     const s=e.s, id=e.id, k=(t.neg?'-':'')+t.w, z=ctx.to;
     if(C.lamps.includes(id)){
-      if(k==='ruf'||k==='lumi'||k==='ig'&&ctx.place==='lounge'){
-        s.light=1;s.fire=+(k==='ig');
+      if(k==='ruf'||k==='lumi'||k==='ig'){
+        s.light=1;s.fire=+(k==='ig');s.borrowed=0;
         return 'shine';
       }
       if(['-ruf','-ig','-lumi','ak'].includes(k)){
-        s.light=s.fire=0;
+        s.light=s.fire=s.borrowed=0;
         return 'shutter';
       }
     }
@@ -55,8 +54,7 @@
       if(C.owners.includes(ctx.dest))return 'returned';
     }
     if(e.kind==='starPaper'&&k==='ig'&&!s.wet){s.burnt=1;return 'scorched';}
-    if((id==='arrowNear'||id==='arrowFar')&&k==='ig'){s.ice=s.wet=1;s.light=s.up=0;return 'spare';}
-    if(id==='westPole'&&s.wet&&k==='ig')return 'wickWet';
+    if(e.d.iceArrow&&k==='ig')return 'spare';
     if(ctx.place==='west'&&k==='vel'&&z&&['arrowNear','arrowFar'].includes(z.id)&&e.id!==z.id&&!e.d.fixed&&!e.d.person){
       e.x=z.x-86;e.y=z.y+8;e.s.stand=z.id;
       return 'drawn';

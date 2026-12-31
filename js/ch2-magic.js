@@ -9,8 +9,8 @@
   const se = k => H.audio.se(k), hint = t => { se('ng'); U.tip(t); };
   const name = e => e.s.hid ? '影' : e.name;
   const place = id => window.WinterMaps.places[id]?.[0] || H.scenes[id]?.name || '';
-  const tagLabel = id => C.tags[id]?.label || C.names[id]?.label || C.callable(world()).find(t=>t.name===id)?.label || '名札';
-  const called = q => q?.owner ? tagLabel(q.owner)+'の持ち物（'+M.targets(q).length+'）' : q?.name ? tagLabel(q.name) : q?.map ? '羅針盤' :
+  const tagLabel = id => C.tags[id]?.label || C.callable(world()).find(t=>t.name===id)?.label || '名札';
+  const called = q => q?.owner ? tagLabel(q.owner)+'の持ち物（'+(q===Q.to?M.destinations():M.targets(q)).length+'）' : q?.name ? tagLabel(q.name) : q?.map ? '羅針盤' :
     q?.bag ? H.things[q.bag].name : '';
   const letterWord = w => ({ice:'ak',heavy:'ruf',small:'gran'})[w] || w;
   const letterName = w => ({name:'名前',ice:'氷',heavy:'重さ',small:'小ささ'})[w] || words[w]?.kana || '';
@@ -18,7 +18,7 @@
   M.copies = () => lang.read(Q.fx).list.some(positive);
   M.remote = q => !!(q?.name || q?.owner || q?.map || q?.bag);
   M.needTo = list => !!Q.who && (list.some(positive) || Q.who.bag && list.some(t=>t.w==='vel'&&!t.neg));
-  M.targets = who => who?.owner ? (C.lesson(world()) ? C.clothes(world(),who.owner) : []) : !who?.name ? [] : W.fighting ? C.rules.find(H,H.bt,who) : C.callee(H,world(),who.name);
+  M.targets = who => who?.owner ? (W.fighting?[]:C.belongings(world(),who.owner)) : !who?.name ? [] : W.fighting ? C.rules.find(H,H.bt,who) : C.callee(H,world(),who.name);
   const source = () => U.targets().length===1 ? U.targets()[0] : null;
   const letters = () => {
     const e=source();
@@ -27,7 +27,7 @@
   M.destinations = (to=Q.to) => {
     if(!to || to.place) return [];
     if(typeof to==='string') return [W.get(to)].filter(Boolean);
-    const targets=to.name ? M.targets(to) : W.fighting ? C.rules.find(H,H.bt,to) : L.targets(U.pool(),to);
+    const targets=to.name||to.owner ? M.targets(to) : W.fighting ? C.rules.find(H,H.bt,to) : L.targets(U.pool(),to);
     const e=source();
     return targets.filter(q=>q!==e&&!q.in);
   };
@@ -44,7 +44,8 @@
   // 入れ直しや時間切れで元の字が変わる。前の文の字・宛先をそのまま使わない。
   let lastSource;
   M.validate = () => {
-    if(Q.who?.owner && !C.lesson(world())) Q.who=null;
+    if(Q.who?.owner && !M.targets(Q.who).length) Q.who=null;
+    if(Q.to?.owner && (!M.copies()||!M.targets(Q.to).length)) Q.to=null;
     if(Q.who?.name && !listed(Q.who.name) || Q.who?.bag && !C.bagged(world()).includes(Q.who.bag)) Q.who=null;
     if(Q.to?.name && !listed(Q.to.name)) Q.to=null;
     if(!M.copies()){
@@ -61,7 +62,7 @@
     if(!source()) return '「どれを」で、写すもとを一つえらぼう。';
     if(!letters().length) return 'いまは写せる字がないよ。いのちや、ぬけている字は写せない。';
     if(!Q.letter) return '「字をえらぶ」で、写す字を一つ決めよう。';
-    if(Q.to?.sel && lang.read(Q.fx).list.some(t=>t.w==='vel'&&!t.neg)) return 'ヴェルの行き先は一つ。別々の文で試そう。';
+    if((Q.to?.sel||Q.to?.owner) && lang.read(Q.fx).list.some(t=>t.w==='vel'&&!t.neg)) return 'ヴェルの行き先は一つ。別々の文で試そう。';
     if(Q.to && !Q.to.place && !M.destinations().length) return 'その字は、ここにいる別の相手に写そう。';
     return '';
   }
@@ -90,7 +91,7 @@
       if(!W.fighting && T.some(e=>e.id==='lostsock') && Q.to?.name==='pupilB')
         line.textContent+='　つま先が くいっと 引かれた！';
       if(copy && Q.who){
-        $('.to label',pn).insertAdjacentHTML('beforeend',button('条件','data-condition'));
+        $('.to label',pn).insertAdjacentHTML('beforeend',button('まとめて','data-condition'));
         $('.fx .in',pn).insertAdjacentHTML('beforeend',button(w?'写す字・'+letterName(w):'字をえらぶ','data-select'));
         $('.fx .in',pn).scrollLeft=$('.fx .in',pn).scrollWidth;
         const msg=why();
@@ -116,7 +117,7 @@
     const options=letters();
     const choose = w => {
       Q.letter=w; Q.focus=Q.to?'fx':'to'; U.refresh();
-      if(!Q.to) U.tip(letterName(w)+'を写すよ。「どこへ」に相手をえらぼう。');
+      if(!Q.to) U.tip(letterName(w)+'を写すよ。行き先をさわるか「まとめて」で条件を選ぼう。');
     };
     if(options.length===1&&!force)return choose(options[0]);
     const o=U.modal('<h2>'+esc(called(Q.who)||name(source()))+'から、どの字を写す？<small>一つだけ。もとの字は消えないよ。</small></h2>'+
@@ -132,7 +133,7 @@
   function conditions(){
     const a=Q.to?.sel?.slice()||[];
     const base=U.cost()-(Q.to?.sel?.length||0), max=W.fighting?H.bt.breath:H.gear.hero(H.S).breath;
-    const o=U.modal('<h2>どこへ　言葉でえらぶ<small>写すもとを除いて、当てはまるものへ</small></h2>'+
+    const o=U.modal('<h2>どこへ　条件でまとめて写す<small>写すもとを除いて、当てはまるものへ</small></h2>'+
       '<p class="result"></p><div class="conditions"></div><div class="confirm">'+
       '<button class="btn" data-back>１字けす</button><button class="btn gold" data-accept>行き先を決める</button></div>','wide');
     function paint(){
@@ -172,7 +173,7 @@
     };
     if(hasTags())entry('名札帳',()=>M.tags(slot));
     if(!W.fighting && !to && C.bagged(world()).length)entry('落としものの かご',()=>M.basket());
-    if(to && M.copies())entry('言葉で えらぶ',conditions);
+    if(to && M.copies())entry('条件で まとめて写す',conditions);
     $('.picker',o).before(menu);
   };
 
@@ -218,7 +219,7 @@
     }
     if(manage)openBook();
     if(white) visible.unshift({name:'pupilB',label:'白い名札'});
-    const title=manage?'名前を 読む':slot==='who'?'どれを':'どこへ ・ 送り先の本人';
+    const title=manage?'名前を 読む':slot==='who'?'どれを':M.copies()?'どこへ ・ 写す相手':'どこへ ・ 送り先の本人';
     const total=S.tags.filter(id=>C.tags[id]&&!borrowed(id)).length;
     const o=U.modal('<h2>'+(H.F('tagbook')?'名札帳':'授業の札')+'<small>'+title+
       (H.F('tagbook')?'　'+total+' / '+C.TAGS.length:'')+'</small></h2>'+
@@ -230,8 +231,10 @@
         const blank=id==='pupilB'&&white;
         const lesson=C.lesson(w), has=S.tags.includes(id);
         const note=lesson||borrowed(id)?'借りた札':blank?'……':!has?'仮の名':'';
-        const option=lesson&&slot==='who'?'<button class="btn gold" data-owner="'+id+'">持ち物 3つ</button>':
-          '<button data-note="'+id+'" aria-label="'+esc(label)+'の頁">'+H.inlay.icon('book')+'</button>';
+        const count=slot==='who'?M.targets({owner:id}).length:
+          slot==='to'&&!lesson&&M.copies()?M.destinations({owner:id}).length:0;
+        const option=(count?'<button class="btn gold" data-owner="'+id+'">持ち物 '+count+'つ</button>':'')+
+          (lesson&&count?'':'<button data-note="'+id+'" aria-label="'+esc(label)+'の頁">'+H.inlay.icon('book')+'</button>');
         return '<div class="signature'+(lesson?' lesson':'')+'"><button data-tag="'+id+'" '+(blank&&!manage?'disabled':'')+'>'+
           (blank?'':signature(id))+'<b>'+esc(label)+(lesson?' 本人':'')+'</b>'+(note?'<small>'+note+'</small>':'')+'</button>'+option+'</div>';
       }).join('');
@@ -328,6 +331,10 @@
   M.map=forced=>new Promise(resolve=>{
     const A=window.WinterMaps,w=world(),here=W.place, step=H.story.cur(), opt=mapState();
     let tower=false;
+    if(w.step==='x2' && here==='class'){
+      U.say('lotta','点呼の途中だよ。フィン、一枚目の札を……。');
+      return resolve();
+    }
     const canVisit=id=>H.places[id]?.open();
     const area=id=>C.places[id]?.tower?'tower':id==='home'?'village':id;
     const goal=H.story.where();

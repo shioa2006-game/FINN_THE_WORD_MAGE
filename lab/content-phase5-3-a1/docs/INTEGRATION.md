@@ -1,5 +1,7 @@
 # 6.3 Astra への統合実装ガイド
 
+> Phase 5.3-A-1 当時の記録。末尾の検査手順も当時のもの。v0.6.2 は[制作室の説明](../README.md)と[戦闘・進行検査](../../../docs/phase5-8/BATTLE-TESTS.md)を参照。
+
 [制作室の説明](../README.md) ・ [データの書式](FORMAT.md) ・ [素材・データ一覧](CATALOG.md) ・ [検証記録](VERIFICATION.md) ・ [A-2 の受け渡し](../../visual-phase5-3-a2/INTEGRATION.md)
 
 Phase 5.3-B で本編につなぐ時の手引き。**第二章の結末をふくむ制作資料。** 本編のコードと A-2 の成果物には手を入れていない。つなぎ口は Node だけで最後まで動くので、[tools/walk.cjs](../tools/walk.cjs)（探索）と [tools/battle.cjs](../tools/battle.cjs)（戦い）を、動く見本として読める。

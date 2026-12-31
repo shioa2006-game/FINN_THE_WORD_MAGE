@@ -87,8 +87,6 @@
 
   C.TAGS = Object.keys(N);
   C.tagCount = w => C.TAGS.filter(w.has).length;
-  // お客の間の名は、戦いの作戦だけで扱う。
-  C.names = {};
   // 書いてもらえない二人
   C.noTag = {
     lion: 'lion:calm:石の獅子|名前か。……ない。わしは、獅子だ。それで 三百年、こまっとらん。',

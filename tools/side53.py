@@ -1,3 +1,4 @@
+# v0.5.x の旧第二章専用。v0.6.2 の手順は docs/phase5-8/BATTLE-TESTS.md を参照。
 """第二章の自由探索から、実際の本編で寄り道・再訪・収集を検査。専用Edgeで保存は無効。"""
 import argparse
 from pathlib import Path

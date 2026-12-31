@@ -80,14 +80,14 @@
   // 前からある場所の冬。keep は秋から残す配置、ents は冬の配置。
   const winter = (id, o) => { P[id] = Object.assign({ id, winter: 1, time, keep: [], ents: [] }, o); };
   const principal = '学院の校長先生。ひとりずつ、顔を 見ている。';
-  const signalTime='step>=w5&!step>=o1|step>=e1&!step>=j1|step>=j4&!step>=y1|step>=x1&!step>=x1b';
+  const signalTime='step>=w5&!step>=o1|step>=e1&!step>=j1|step>=j4&!step>=y1|step=x1&night';
   winter('lounge',{open:'',bgm:'lounge',party:[542,592],keep:['fireplace','musicbox','lcup','lcan'],ents:[
     ['snowdoor','snowdoor',1090,478,{if:'step=w1&!snowout'}],['frostpane','frostpane',300,330],
     ['scroll','tildaletter',895,625,{if:'step=w1',name:'ティルダの手紙',t:'おとうさんと おかあさん、ことしも とうじに かえってくるって！　にいちゃんの まほう、たのしみだって！'}],
     ['scroll','memo2',796,617,{if:'step>=m1&!memo2',name:'アクセルの字の紙きれ',memo:2}],
     ['laundry','laundry',1366,427,{if:'step=w4&!found',inside:'pupilB',z:480,noShadow:1}],
     ['pupilA','pupilA',899,567,{if:'step=w4'}],
-    ['pupilB','pupilB',1096,584,{if:'step=w4&found|step=o1|step=o4|step>=m1&!step>=e1|step=x1b',mood:'sleepy'}],
+    ['pupilB','pupilB',1096,584,{if:'step=w4&found|step=o1|step=o4|step>=m1&!step>=e1|step=x1&!night|step=x1b',mood:'sleepy'}],
     ['pupilB','pupilB',748,571,{if:signalTime,mood:'sleepy'}],
     ...lamps(signalTime,960,557,159)
   ] });
@@ -123,7 +123,7 @@
     ['axel','axel',1066,553,{if:lesson}], ['pupilA','pupilA',831,553,{if:lesson}], ...pile,
     ['frostpane','classpane',270,314,{if:'step=m1'}],
     ['rlamp','readLamp',770,430,{if:handwork}],['featherPen','featherPen',1111,429,{if:handwork}],
-    ...[658,868,1078].map((x,i)=>['starPaper','star'+(i+1),x,617,{if:handwork,name:['左','中央','右'][i]+'の星'}]),
+    ...[658,868,1078].map((x,i)=>['starPaper','star'+(i+1),x,617,{if:handwork,name:['左','中央','右'][i]+'の星',t:'フィンが あずかった 市の星。留め具のスプーンは 名札と同じ印だ。銀紙の下は、火に弱い 厚紙だ。'}]),
     ['pupilA','pupilA',634,565,{if:recess}],['bowl','classbowl',919,610,{if:recess,name:'実演用の水鉢',t:'こちらはただの水。星の型はもうできている。'}],
     ['teacup','teacup',1001,429,{if:recess}],['dragonbone','dragonbone',898,427,{if:recess}],
     ['jarfrog','jarfrog',1112,429,{if:recess}],['globe','globe',781,428,{if:recess}],

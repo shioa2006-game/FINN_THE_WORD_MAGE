@@ -42,7 +42,7 @@ function table(ids, n, extra) {
   }
   return rows;
 }
-module.exports = { game, fight, table, STAGE, ALL, LATE };
+module.exports = { game, fight, table, STAGE, ALL, LATE, gearOf };
 // 相手ごとに 別の子プロセスで 同時に進める（一分ほどで 終わるように）
 const show = r => [r.id.padEnd(9), r.p.padEnd(10), r.rich ? '十五語' : '十語　', r.v.padEnd(8), String(r.win).padStart(4) + '%', '〈' + r.low + '〉', r.turns + '巡', r.cap ? '上限' + r.cap : ''].join(' ');
 async function main() {

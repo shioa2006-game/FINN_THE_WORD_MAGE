@@ -1,5 +1,7 @@
 # データの書式
 
+> Phase 5.3-A-1 当時の制作資料。v0.6.2 の実行手順は[制作室の説明](../README.md)を参照。同名の `walk_test.cjs`、`gate_test.cjs`、`sides_test.cjs` は刷新後の本編に合わせて書き直した。
+
 [制作室の説明](../README.md) ・ [統合実装ガイド](INTEGRATION.md) ・ [素材・データ一覧](CATALOG.md) ・ [検証記録](VERIFICATION.md)
 
 `data/` の二十本は、描画にも本編にも依存しない。ブラウザーでは `window.Ch2`、Node では `require('./tools/load.cjs').C` で同じものになる。以下 `C` と書く。
@@ -133,7 +135,7 @@
 
 `C.talk[人物] = [[条件, [会話, …]], …]`。上から見てはじめに合った組を使い、話すたびに次へ、最後まで行ったら先頭へもどる。話しかけた時に何が起きるかは `C.talkPlan(w, 人物)` が一つに決める（場面 → 返す → 寄り道の途中 → 名札 → たのみ → いつもの会話）。
 
-## 直したあと
+## 直したあと（Phase 5.3-A-1 当時）
 
 ```powershell
 node tools/check.cjs

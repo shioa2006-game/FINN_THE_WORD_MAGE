@@ -42,10 +42,22 @@
       const d='M-10-3Q-2 0 7-3Q13-12 15-7Q17-3 6-2L13 7M8-2L16 3';
       p(g,d,null,ink,5.8);p(g,d,null,ribbons[id],3.4);e(g,7,-2,2.6,2.6,gold);
     });
+    // ニルスが拾った小槌。立ち位置からの固定差ではなく袖口の先へ。
+    if(id==='nils'&&W.place==='tw2'&&w.step==='o3b'&&w.F('towermap')||
+      id===(A.handed?'lotta':'nils')&&W.place==='lounge'&&w.step==='o4'&&!A.served){
+      at(g,a.x,a.y+9,.87,.59,()=>{
+        rr(g,-7,-46,14,78,4,metal(g,-7,14),rim,2);
+        rr(g,-7,-19,14,44,3,'#aa3647',rim,2);
+        for(let i=-17;i<23;i+=7)line(g,[[-6,i],[6,i+3]],'#ff9473',1.8);
+        rr(g,-27,-63,56,21,4,low(g,-63,22,'#ddf5ff','#7689b5','#273455'),ink,2);
+        bead(g,0,-52,5,honey);
+        for(let i=-1;i<=1;i++)e(g,1,i*5,8-i,3.6,'#ffc491','#914a42',1);
+      });
+    }
   };
   // 同じ編み目を選択判定のたびに描き直さず、水滴だけを手前に動かす。
   const pieces=new Map(),shades=new Map();
-  A.clearRoom=()=>{pieces.clear();shades.clear();};
+  A.clearRoom=()=>{pieces.clear();shades.clear();A.served=A.handed=false;};
   function knit(g,q,t){
     const key=q.kind+'/'+q.d.owner+'/'+!!q.s.wet;
     let tile=pieces.get(key);
@@ -143,15 +155,24 @@
       if(on)glowAt(g,0,0,112,.67);
     });
   }
-  define('starPaper',(g,q,t)=>paper(g,q.s,t));
+  define('starPaper',(g,q,t)=>{
+    paper(g,q.s,t);
+    // 預かった三つに、フィンの名札と同じスプーンの留め具。
+    if(C.stars.includes(q.id))at(g,0,-51,1,0,()=>{
+      e(g,0,0,14,14,q.s.light?gold:ice,rim,2.1);
+      e(g,0,-4,4,5,null,'#26546b',2.6);
+      p(g,'M0 1V9',null,'#26546b',3);
+    });
+  });
   define('featherPen',g=>{
     p(g,'M-25 -2C-24 -41-6 -83 25 -88Q24-59 11-44L21-48Q19-29 1-24L9-24Q0 -8-25-2Z',low(g,-88,83,'#f2fdff','#c2e9ff','#4899bf'),ink,2.8);
     p(g,'M-29 7L15-76M-8-30L-7-56M-12-21L9-37',null,'#2b5285',2.6);
     p(g,'M-27 8L17-77',null,'#ffe7a0',2);
     P.glyph(g,'ruf',3,-53,22,ink,2);
   });
+  const shining=q=>C.lit(q.s) && !(A.shadow && Math.abs(q.x-A.shadow.x)<85);
   function station(g,q,t){
-    const index=q.d.bit>>1,on=q.s.light&&!(A.shadow&&Math.abs(q.x-A.shadow.x)<85);
+    const index=q.d.bit>>1,on=shining(q);
     const d='M-52-14V-61A52 52 0 1 1 52-61V-14Q2 1 -52-14Z';
     p(g,d,low(g,-115,110,'#246188','#18284d','#40254e'),ink,5);
     p(g,d,null,gilt,2);
@@ -159,7 +180,16 @@
     shape(g,index,0,-60,34,on);
     rr(g,-53,-14,106,14,6,metal(g,-50,100),rim,3);
     for(const x of [-43,43])bead(g,x,-10,4);
-    if(on)glowAt(g,0,-53,110,.44+.06*sin(t*3));
+    if(on){
+      glowAt(g,0,-53,110,.44+.06*sin(t*3));
+      if(q.s.fire){
+        // 外枠は燃やさず、ガラスの奥の芯を見せる。
+        at(g,0,-18,[1,1+.14*sin(t*7)],0,()=>{
+          p(g,'M0 4Q-8 1-4 -6L-2-3L1-11Q10 1 0 4Z','#ffe67d','#c65222',1.5);
+          e(g,0,0,2,3,white);
+        });
+      }
+    }
     else p(g,'M-39-87L-16-105M22-22L41-47',null,'#ecfaff8a',2.9);
   }
   for(const k of ['lampRound','lampMoon','lampStar'])define(k,station);
@@ -195,7 +225,37 @@
     e(g,0,-1,13,3,'#8f553a',white,1.5);
     bead(g,0,2,3.8,honey);star(g,-5,-17,5,white);
   });
+  // 先に台を空けてから、銅の帯が付いた予備を台の溝に落とす。
+  A.replaceArrow=async q=>{
+    if(H.opts.calm)return;
+    q.replacing=performance.now();
+    try{await H.wait(1120);}finally{delete q.replacing;}
+  };
   const arrow=(g,q,t)=>{
+    if(q.replacing==null)return iceSign(g,q,t);
+    const u=H.clamp((performance.now()-q.replacing)*H.speed/(1120*(H.opts.fast ? .45 : 1)),0,1);
+    if(u<.28){
+      const f=u/.28;
+      at(g,0,0,[1-f*.14,1-f*f],0,()=>{g.globalAlpha*=1-f;iceSign(g,q,t,true);});
+    }
+    if(u<.59)for(let i=0;i<9;i++){
+      const v=(u-.018*i)/.44;
+      if(v<=0||v>=1)continue;
+      const x=-66+i*16,y=-48+v*v*64+6*cos(i*2);
+      at(g,x,y,1,.14*sin(i),()=>{
+        g.globalAlpha*=1-v*v;
+        p(g,'M0-13Q11 4 0 6Q-10 4 0-13Z','#56bdf4','#edffff',2);
+        e(g,-2,-1,1.6,3,white);
+      });
+    }
+    if(u>.56){
+      const f=(u-.56)/.44, fall=1-f;
+      at(g,-42*fall,-92*fall*fall-8*Math.abs(sin(PI*f*2))*fall,.98+.02*f,-.18*fall,()=>{
+        g.globalAlpha*=Math.min(f*4,1);iceSign(g,q,t);
+      });
+    }
+  };
+  const iceSign=(g,q,t,melting=false)=>{
     const on=q.s.light||q.s.fire,far=q.id==='arrowFar',light=on?gold:ice;
     const d='M-81-47L-23 -94V-72L73-69L81-59V-28L73-22L-23-21V-1Z';
     p(g,d,low(g,-94,94,...(on?['#ffcf65','#fff9c3','#fffef8','#eda541']:['#86c1ef','#f6fafc','#59aeda','#599acc','#274277'])),ink,4);
@@ -203,6 +263,13 @@
     p(g,'M-40-49L-21-61V-54H58V-40H-21V-33Z',on?'#ce6f29':'#244879',on?white:'#70d6ff',2.3);
     for(let i=0;i<3;i++)star(g,-35+i*53,-63+sin(i*9)*7,4+2*sin(5*t+i),white);
     if(on)glowAt(g,0,-48,127,.51);
+    if(q.s.spare&&!melting){
+      p(g,'M-24-71L72-69L81-59V-28L73-22H-22',null,'#82372a',5);
+      p(g,'M-24-71L72-69L81-59V-28L73-22H-22',null,'#ffbe66',2.5);
+      rr(g,14,-77,19,61,5,shine(g,14,19,'#83392c','#ffc984','#da703c','#8c3929'),rim,2);
+      for(const y of [-68,-26])bead(g,23,y,4,gold);
+      p(g,'M23-56L31-46L23-36L15-46Z',ice,rim,2);
+    }
     if(far)for(const dx of [40,61])yoke(g,dx,-11,.66,t);
     else p(g,'M47-78H69L56-37L51-46L38-38Z','#cd3639',rim,2.2);
   };
@@ -323,6 +390,7 @@
     }
     b.finish();
   }
+  const nearWindow=290;
   function dorm(g,dark){
     const b=NorthPaint.brush(g,406), d=b.arch(1197,35,257,404);
     mask(g,d,()=>{
@@ -331,7 +399,7 @@
       village(g,1102,395,.46,dark);
       for(let i=0;i<14;i++)b.pine(813+b.rand()*640,410,.33+b.rand()*.44);
       // 廊下の向こうの窓と、さらに高い塔の窓。天窓の明かりは独立。
-      at(g,1058,354,1,0,()=>{
+      at(g,1058,nearWindow+9,1,0,()=>{
         p(g,'M-142 128V-47L0-90 123-52V127Z',b.horiz(-133,240,'#172544','#48335a','#172442'),ink,4);
         p(g,'M-147-48L0-93 128-51',null,ice,11);
         rr(g,-77,-42,154,65,9,'#172038',gilt,4);
@@ -395,8 +463,18 @@
       g.restore();
     }
     if(on)at(g,750,553,[1,.35],0,()=>glowAt(g,0,0,315,.51));
+    // 轍とは別に、奥の矢印の光はそりに届く前に雪の左斜面で止まる。
+    const snow=w.g('roadSnow'),arrow=w.g('arrowFar');
+    if(snow&&!snow.s.hid&&arrow&&!w.F('passed2')&&C.arrive(w,2)==='blocked'){
+      const x=arrow.x+51,y=arrow.y-36,dx=snow.x-x-28,dy=snow.y-y-50;
+      at(g,x,y,1,0,()=>{
+        p(g,`M0 -8L${dx+6} ${dy-18}l-17 34L0 8Z`,lg(g,0,0,dx,dy,'#ffba591c','#ffdc72c0'));
+        glowAt(g,dx-2,dy-2,37,.83);
+        p(g,`M${dx-11} ${dy+12}q8-19 21-25`,null,'#fffaac',5);
+      });
+    }
   }
-  // 雪面の反射は、寮から見える順に置く。点灯する小窓は逆順。
+  // 遠くの寮は丸・月・星。足元の光は、それぞれの小窓から落ちる。
   function lens(g,t){
     const signal=w.F('signal')||0, dark=C.night(w);
     const start=w.F('answered');
@@ -425,10 +503,11 @@
       p(g,'M-207 112Q-183 98-98 109T45 106T171 103L188 122H-210Z',low(g,96,29,'#f3fbff','#92a4ce','#7488bf70'));
       if(start)group(g,w.F('stars'),0,111,.37,t);
     });
-    const n=C.lights(w);
-    for(let i=0;i<3;i++)at(g,644+i*180,603,[1.45,.48],-.04,()=>{
-      if((n&(1<<i))&&!(A.shadow&&Math.abs(w.g(C.lamps[i]).x-A.shadow.x)<85))shape(g,i,0,0,38,true);
-    });
+    for(const id of C.lamps){
+      const q=w.g(id);
+      if(!q || !shining(q))continue;
+      at(g,q.x,q.y+36,[1.45,.48],-.04,()=>shape(g,q.d.bit>>1,0,0,38,true));
+    }
   }
   function table(g,x,y,z){
     const b=NorthPaint.brush(g,125);
@@ -446,12 +525,31 @@
       p(g,'M-43-28Q-32 5 0 2Q34 5 43-28Z',low(g,-28,32,'#fff4cc','#dbc594','#866d77'),ink,3);
       p(g,'M-36-14Q0 0 36-14',null,'#187289',4);
       e(g,0,-27,44,11,'#fffcdf',rim,3);
-      e(g,0,-27,37,7,'#ffa139');
+      e(g,0,-27,37,7,low(g,-34,14,'#ba501f','#f69941','#ffd076'));
+      for(const [x,y] of [[-24,-26],[-3,-30],[8,-25],[23,-29]]){
+        e(g,x,y,5,2.4,'#ffe890');e(g,x+4,y-1,3,1.7,'#667e30');
+      }
       if(lid){
         e(g,0,-33,38,15,'#ffecad',rim,2);
         bead(g,0,-49,7);
       }else steam(g,0,-41,t);
     });
+  }
+  function supper(g,t){
+    // 奥の四人の足を卓の向こうへ。五つ目の器はロッタが用意してから置く。
+    e(g,800,604,407,34,'#170e264d');
+    at(g,800,548,[1.75,1.15],0,()=>table(g,0,0,1));
+    for(const x of [543,697,862,1017]){
+      e(g,x,536,65,11,'#47192980');
+      e(g,x,533,57,10,'#fee5a6',rim,2);
+      bowl(g,x,530,.92,t+x);
+      at(g,x+54,542,.9,-1,()=>{
+        p(g,'M0-3L11-37',null,ink,5);
+        p(g,'M0-3L11-37',null,'#eec185',3);
+        e(g,11,-37,5,8,'#c5834a',rim,1.9,.34);
+      });
+    }
+    if(A.served)bowl(g,1121,540,.91,t,true);
   }
   function steam(g,x,y,t){
     for(let i=0;i<4;i++){
@@ -462,12 +560,35 @@
   function shop(g,t){
     const b=NorthPaint.brush(g,229),festival=w.step!=='e1'&&w.step!=='e1b'&&w.step!=='e1c';
     at(g,w.step==='j3'?741:1169,188,1,0,()=>{
-      b.pillar(-143,-10,18,308,true);b.pillar(151,-10,18,308,true);
-      b.beam(-163,-12,326,22);
+      e(g,0,303,201,21,'#100d297a');
+      for(const s of [-1,1]){
+        b.pillar(s*151,-32,20,334,true);
+        rr(g,s*151-16,282,32,20,3,metal(g,s*151-16,31),ink,2);
+        rr(g,s*151-13,-31,26,117,5,low(g,-32,120,'#170e2de8','#110e2100'));
+      }
+      b.beam(-173,-12,346,29);
+      p(g,'M-174 -33L-124 -80H131L178 -33L157 19H-150Z',low(g,-47,62,'#19112e','#6d3d48'),ink,3);
+      // ひさしの垂れ布。裏地、折り目、縁取りの順で夜の灯りを拾う。
+      p(g,'M-168 7H168L155 34Q0 16-155 34Z','#110d2b90');
       for(let i=-4;i<=4;i++)at(g,35*i,0,1,0,()=>{
-        p(g,'M-18-53H18V8Q0 34-18 8Z',i%2?'#af3841':'#ffe8ae',rim,1.8);
+        const col=i%2?['#591f36','#ca4642','#9b2639','#541736']:['#96554a','#ffe0a2','#ecb068','#9b5f53'];
+        p(g,'M-18-47H18V8Q0 34-18 8Z',shine(g,-18,36,...col),rim,1.8);
+        p(g,'M-15 6Q0 27 15 6M-12-24V1',null,i%2?'#e78f66':'#fff2b9',1.6);
       });
-      p(g,'M-174-27L-121-72L135-72L177-27Q141-12 119-28Q95-40 80-27Q48-13 28-28Q-89-49-174-27Z',ice,ink,3);
+      const hem='M-175-27Q-129-44-76-32Q-18-42 39-26Q70-16 94-28Q124-35 144-22Q163-16 176-26';
+      p(g,hem+'L157-6Q122-20 96-13Q50-7 8-16Q-71-27-159-11Z','#1e173371');
+      p(g,hem+'L174-15Q151-7 129-19Q113-26 95-18Q55-2 23-17Q-20-26-76-23Q-121-31-173-16Z',
+        low(g,-38,29,'#456a9f','#799ac9','#e2edf9'),ink,2.2);
+      p(g,hem+'Q172-44 146-56Q131-85 108-82Q78-90 35-83Q6-91-53-81Q-137-94-154-54Q-177-45-175-27Z',
+        low(g,-89,74,'#d7eeff','#96b7db','#9db7e4','#dae9fc'),ink,2.6);
+      p(g,'M-157-46Q-130-90-52-72Q3-86 43-74Q130-93 159-43Q116-61 75-45Q8-36-60-53Q-132-61-157-46Z',
+        low(g,-90,51,'#fffdf1','#daedff','#a5c2e000'));
+      p(g,hem,null,'#e6f8ff',2.4);
+      for(const x of [-147,-123,-67,-14,114,138]){
+        const y=-29+6*cos(x*.05);
+        p(g,'M'+x+' '+y+'l6 0 -3 '+(13+16*H.hash(x+187))+'Z',ice,'#426388',1);
+      }
+      if(festival)glowAt(g,0,24,186,.27);
       group(g,w.F('stars'),0,129,.71,t);
       if(!festival)return;
       table(g,0,262,.7);
@@ -489,6 +610,54 @@
       if(lit)line(g,pts,'#fffad6',2);
     }
   }
+  // 初めての夕暮れ。昼夜を同じ円形の石畳に重ねる。昼の噴水は絵だけで選択対象には加えない。
+  A.twilight=async()=>{
+    const day=await A.plate('court','day');
+    const d=H.thing('icefountain','icefountain',800,502);
+    const fountain=H.laws.make(d,d.id);Object.assign(fountain.s,d.st);
+    return {day,w:170,h:250,u:0,draw(g,door,t){
+      const v=this.u, progress=H.ease(H.clamp((v-.22)*2.05,0,1));
+      const shine=sin(PI*progress);
+      if(progress<1){
+        const info=H.objects.info(fountain);
+        info.o.dark=v>.38;
+        g.save();g.globalAlpha*=1-progress;
+        at(g,0,-46,.968,0,()=>H.objects.draw(g,fountain,t,info));
+        g.restore();
+      }
+      if(progress>0){
+        g.save();g.globalAlpha*=progress;
+        H.objects.draw(g,door,t);g.restore();
+      }
+      if(shine>0&&!H.opts.calm){
+        glow(g,0,-108,204,'#a3ceff',shine*.84);
+        for(let i=0;i<24;i++){
+          const u=(H.hash(i+204)+progress*.77)%1;
+          const x=cos(i+u*2)*92,y=-20-249*u;
+          star(g,x,y,(4+4*H.hash(i))*shine*sin(u*PI),i%2?gold:white,u);
+        }
+      }
+    }};
+  };
+  function paving(g,style){
+    const q=A.dusk;
+    if(q){
+      q.u=q.start?H.clamp((performance.now()-q.start)*H.speed/(1620*(H.opts.fast?.45:1)),0,1):0;
+      g.save();
+      g.globalAlpha*=1-H.ease(H.clamp(q.u*1.25,0,1));g.drawImage(q.day,0,0);
+      g.restore();
+      g.fillStyle=low(g,0,470,'#dc647113','#fc945c53','#ffd19900');
+      g.save();g.globalAlpha*=sin(q.u*PI);g.fillRect(0,0,1600,470);g.restore();
+    }
+    const a=q?q.u:style==='day'?0:1;
+    at(g,800,507+14*a,[1,.295],0,()=>{
+      e(g,0,13,137,135,P.a('#23315c',.19+.32*a));
+      e(g,0,0,134,134,P.mix('#d8e5ec','#3e4b74',a),'#546188',3.4);
+      e(g,0,0,120,120,null,P.mix('#91acc0','#ddb581',a),3.6);
+      for(let i=0;i<18;i++)at(g,0,0,1,PI*i/9,()=>line(g,[[0,119],[0,132]],'#46507d',2.8));
+      for(const x of [-94,0,94]) star(g,x,x?82:124,11,P.mix('#7f94af',gold,a));
+    });
+  }
   // 会話中も世界の状態を直接読む。点灯予告や別の場面で保存した印とは分けている。
   let echo=0,replied=0,since=-1,firstTime=0;
   A.under=(g,t,style)=>{
@@ -498,22 +667,20 @@
       if(id==='lounge')glowAt(g,801,428,472,.47);
     }
     if(W.fighting)return;
+    if(id==='court')paving(g,style);
     if(id==='west')corner(g,w.g('westPole'));
     if(style?.startsWith('signal')){
       const current=C.lights(w);
       if(current!==echo){echo=current;since=t;}
       const delta=(t-since)*H.speed;
       if(delta>.52||H.opts.calm)replied=echo;
-      strip(g,delta>.17?echo:replied,1058,345,137);
+      strip(g,delta>.17?echo:replied,1058,nearWindow,137);
       strip(g,replied,1309,241,140);
       if(step!=='o4')table(g,1118,545,1.04);
     }else{since=t;echo=replied=0;}
     if(id==='lounge'){
+      if(step==='o4'&&!B.actor)supper(g,t); // 背景だけを見る制作室
       if(['x1','x1b','x2','xx'].includes(step))group(g,w.F('stars'),552,236,.65,t);
-      if(step==='o4'){
-        table(g,785,563,1.04);
-        for(let i=0;i<5;i++)bowl(g,655+i*72,554,.72,t+i,i===4);
-      }
     }
     if(id==='class'&&w.F('q_reading2')){
       rr(g,557,152,499,185,10,low(g,152,185,'#19473e','#28574d','#113435'),'#c9ebd5',2);
@@ -583,6 +750,22 @@
   A.over=(g,t,style)=>{
     if(W.fighting)return;
     const id=W.place,step=w.step;
+    if(id==='west'&&step==='j2'){
+      const pole=w.g('westPole');
+      if(G.box && pole && !pole.s.hid && pole.s.wet && !pole.s.ice){
+        const b=G.box(pole);
+        at(g,b.x,b.y-b.h*.69,1,0,()=>{
+          for(let i=0;i<3;i++){
+            const u=H.opts.calm ? .21*i : (t*.72+i*.38)%1;
+            at(g,(i-1)*17,36*u*u-3,1-.38*u,0,()=>{
+              g.globalAlpha*=1-u*u;
+              p(g,'M0-12Q-14 5 0 7Q14 5 0-12Z','#55bbec','#13385c',2);
+              p(g,'M-3-4Q-7 2-3 3',null,white,2);
+            });
+          }
+        });
+      }
+    }
     if(id==='west'&&step==='j2'||id==='court'&&step==='j3b'){
       const elapsed=H.opts.calm?1.2:t;
       g.save();
@@ -610,16 +793,7 @@
       const b=G.box(w.g('classbowl'));
       at(g,b.x,b.y-b.h*.5,.64,.14,()=>p(g,points[2],ice,'#3869ac',4));
     }
-    if((id==='tw2'&&step==='o3b'&&w.F('towermap'))||(id==='lounge'&&step==='o4')){
-      const b=G.box(w.g('nils'));
-      at(g,b.x+54,b.y-98,.87,.56,()=>{
-        rr(g,-7,-46,14,78,4,metal(g,-7,14),rim,2);
-        rr(g,-7,-19,14,44,3,'#aa3647',rim,2);
-        for(let i=-17;i<23;i+=7)line(g,[[-6,i],[6,i+3]],'#ff9473',1.8);
-        rr(g,-27,-63,56,21,4,low(g,-63,22,'#ddf5ff','#7689b5','#273455'),ink,2);
-        bead(g,0,-52,5,honey);
-      });
-    }
+    if(id==='lounge'&&step==='o4')supper(g,t);
     if(id==='court'&&step==='j4'){
       for(const e of W.ents.filter(e=>['fin','lotta','nils'].includes(e.id)&&e.s.pal)){
         const b=G.box(e);
@@ -629,7 +803,7 @@
       }
     }
     const door=w.g('towerdoor');
-    if(door&&!door.s.hid){
+    if(door&&!door.s.hid&&(!A.dusk||A.dusk.u>.73)){
       const b=G.box(door);
       strip(g,w.F('signal')||0,b.x,b.y-b.h*.73,132);
       if(w.F('doorOpen'))for(const x of [-31,0,31]){
@@ -673,12 +847,107 @@
     }
   };
   // 物語の途中の手元。持ち上げた袖の筆跡は、書くときも消えるときも同じ線をたどる。
-  const strokes=['M-95 -14L-41 -19M-65-34L-62 31L-78 19M-63-14L-98 20',
-    'M-27-1L19-6','M43-26L31-5M44-18L94-24','M76-19Q71 13 48 29'];
-  function writing(g,n=1,last=1){
-    g.save();g.beginPath();g.rect(-103,-46,n*210,94);g.clip();
-    for(let i=0;i<4;i++)p(g,strokes[i],null,i===3?P.a(rim,last):rim,5.4);
-    g.restore();
+  // 一画ずつ、実際に筆先が通った所だけにインクを置く。
+  const strokes=[
+    [[-97,-12],[-67,-14],[-41,-16]], [[-66,-34],[-63,0],[-61,30],[-73,22]],
+    [[-64,-12],[-78,6],[-99,18]], [[-27,-2],[-5,-3],[14,-6]],
+    [[48,-32],[42,-15],[30,-4]], [[42,-17],[65,-19],[94,-23]],
+    [[76,-19],[72,1],[63,19],[47,31]]
+  ];
+  function writing(g,n=1,last=1,card=false){
+    const step=n*strokes.length;
+    let tip;
+    for(const [i,base] of strokes.entries()){
+      const final=i===strokes.length-1;
+      const points=!card&&final?base.concat([[38,40],[39,46],[60,47],[128,35]]):base;
+      const count=points.length-1, f=H.clamp((step-i)*1.12,0,1)*count;
+      const j=Math.min(Math.floor(f),count-1), a=points[j],b=points[j+1];
+      tip=[H.lerp(a[0],b[0],f-j),H.lerp(a[1],b[1],f-j)];
+      const path=points.slice(0,j+1).concat([tip]);
+      if(final&&card)path.push([39,48],[42,59],[35,72],[38,93]);
+      if(f)line(g,path,P.a('#41203e',final?last:1),i===2?5.4:6.1);
+      if(step<i+1)break;
+    }
+    return tip;
+  }
+  // ペン軸を人差し指と親指で挟む。原点はペン先と肌の接点。
+  function penHand(g){
+    const shade='#8b4139';
+    e(g,7,5,11,3,'#5423334c');
+    p(g,'M65-103Q78-127 119-158L208-238L272-171L185-77Q159-26 110-25L80-17Q53-29 62-47Z',
+      low(g,-142,126,'#ea936f','#ffd8a3','#d07453'),shade,4);
+    for(let i=0;i<3;i++)at(g,60+27*i,-33-i*4,1-.1*i,-.37-.22*i,()=>{
+      p(g,'M-11-32Q-18 23 6 30Q25 36 34 9L32-16',
+        low(g,-29,55,'#b25641','#ffbd81','#e5835f'),shade,3);
+    });
+    p(g,'M0 0L13-43L34-27Z',low(g,-42,43,'#713443','#ffc359','#482639'),rim,2);
+    p(g,'M16-14L0 0',null,rim,2);
+    e(g,15,-15,3,3,rim);
+    at(g,23,-34,1,.62,()=>{
+      rr(g,-10,-283,20,284,6,shine(g,-10,20,'#44213b','#996151','#c48248','#482239'),rim,3);
+      for(const h of [-116,-53,-18,-8])rr(g,-11,h,22,6,2,metal(g,-11,22),rim,1.3);
+    });
+    p(g,'M136-151Q119-156 79-136L38-105Q25-94 15-74Q13-58 27-51Q41-48 53-67L69-84L109-101',
+      low(g,-144,91,'#eda270','#ffe0b1','#e29166'),shade,3.6);
+    p(g,'M18-67Q16-72 25-83L37-78Q37-65 25-60Z','#ffdbb2','#b35a48',2);
+    p(g,'M186-105Q157-104 139-92Q107-76 80-68Q58-65 41-47Q32-37 43-25Q55-12 86-27L107-37Q134-27 153-47',
+      low(g,-84,65,'#ffbc84','#ffdeaf','#da7e51'),shade,3.4);
+    p(g,'M43-40Q52-54 65-54Q73-49 70-37Q59-25 48-28Q42-30 43-40Z','#ffe0bf','#c27454',2);
+    p(g,'M95-62L103-52M91-61L96-54M59-112L68-106',null,'#b56049',2);
+  }
+  // 名札帳の一枚目。紙の縁まで続いた最後の線と手首の黄色いひもを点呼でも使う。
+  function card(g,erase,u){
+    const fade=erase?H.ease(H.clamp((u-.13)*2,0,1)):0;
+    const grip=erase?H.ease(H.clamp((u-.59)*3.25,0,1)):0;
+    for(const s of [-1,1])at(g,215*s,75,[s,1],0,()=>{
+      p(g,'M155 85L100 15L59-44Q52-83 5-100Q-35-121-56-75L-53 60Q-33 82 39 88Z',
+        low(g,-85,161,'#eda477','#fbb17e','#ca6b4a'),rim,4);
+      for(let j=0;j<4;j++)at(g,-19-grip*13,-105+j*34,1-.07*j,-.07-.11*j,()=>{
+        p(g,'M5-17Q58-17 58 14Q55 33 40 30L-33 12Q-63-28 5-17Z',
+          low(g,-14,46,'#ffe5bc','#f4b284','#b75a45'),rim,3);
+      });
+      p(g,'M57-11Q19 27 1 94L131 191L220 85L144 34Z',
+        shine(g,44,129,'#17132e','#32466c','#132548'),ink,4);
+      p(g,'M69-21Q24 13 7 81L54 100Q59 63 119 9Z',low(g,0,98,'#fff7d5','#db9c6f','#7c4754'),rim,4);
+      p(g,'M82-11Q53 9 22 82M128 17Q80 58 72 102',null,gilt,3);
+      bead(g,94,33,10,honey);
+      if(s<0)at(g,65,25,1,-.34,()=>{
+        const tie='M-47 53Q-17-6 20-16Q47-51 55-27Q56-17 20-16Q67-9 49 4Q37 11 20-16L12-42M23-14L67-8';
+        p(g,tie,null,rim,12);p(g,tie,null,ribbons.fin,8);p(g,tie,null,gold,2.5);
+      });
+    });
+    at(g,-3,1,[1-.105*grip,1],-.063+.035*grip,()=>{
+      const sheet='M-220-108Q-220-124-198-124H201Q222-124 222-104L222 98Q222 120 201 120H-199Q-220 119-220 101Z';
+      at(g,3,9,1,0,()=>p(g,sheet,'#32193285'));
+      p(g,sheet,lg(g,-205,20,204,-60,'#bf8463','#fff6d6','#fffbec','#fff5db','#d8aa7a'),rim,5);
+      g.save();g.clip(P.path(sheet));g.globalAlpha*=fade;
+      p(g,sheet,shine(g,-218,440,'#dbdaeb','#ffffff','#f7f8ff','#ffffff','#d5d3e5'));
+      g.restore();
+      rr(g,-203,-108,408,212,11,null,P.mix('#a86643','#a3a3bf',fade),2.5);
+      for(const s of [-1,1])for(const y of [-92,89])star(g,s*188,y,8,'#c69260',.3);
+      // 指に力が入るにつれて、紙にしわが寄る。
+      g.save();g.globalAlpha*=grip*.5;
+      for(const s of [-1,1])at(g,s*158,43,[s,1],0,()=>{
+        p(g,'M8 14L-72-11L12 24L-23-51L21 18L40-21L29 21L-21 71Z','#b5a7b0');
+        p(g,'M18 17L-41-83L20 8L64-51L37 23L-52 72Z','#ece8f0');
+      });
+      g.restore();
+      g.save();g.globalAlpha*=1-fade;
+      at(g,0,-77,.9,0,()=>{
+        p(g,'M-35-17Q0-10 36-17Q26 0 36 17Q0 9-35 17Q-27 0-35-17Z','#eddec4','#a1674b',3);
+        p(g,'M-22-5H-10L-21 5H-8',null,'#884b48',3);
+      });
+      at(g,1,-4,1.31,.013,()=>writing(g,1,1,true));
+      g.restore();
+    });
+    for(const s of [-1,1])at(g,(207-38*grip)*s,41-9*grip,[s,1],-.08-grip*.17,()=>{
+      p(g,'M33 36Q11 71-46 53Q-102 29-77-7Q-56-29-19-5Z','#6b3e554a');
+      p(g,'M68-10Q44-44 15-31L-16-18Q-68-8-72 13Q-77 45-34 47L-2 45Q21 69 49 68Q47 32 68-10Z',
+        low(g,-29,96,'#ea9f70','#ffdfa9','#ffba84','#bf5a43'),'#8c443b',4);
+      p(g,'M-63 18Q-56-3-30 0Q-22 13-28 28Q-53 35-61 26Z','#ffdfbf','#c47256',2.3);
+      p(g,'M-53 14Q-49 7-39 7',null,white,3.6);
+      p(g,'M-5-15Q3-7 2 13M0-18L7-5M18 40Q32 53 47 49',null,'#c37552',2);
+    });
   }
   // ふたつの場所で、名前も読みも出さずに同じ輪郭を一度ずつ見せる。
   function sign(g,color){
@@ -692,7 +961,7 @@
       p(g,'M-454-112L-185-92C-110-85 96-67 149-49Q176-46 209-68Q244-94 263-91L345-82Q363-79 365-53Q387-36 376-9Q390 8 370 37Q368 73 339 78L259 98Q215 104 172 66L113 62Q-95 80-184 89L-457 114Z',
         skin,rim,5);
       p(g,'M152-36Q134-5 150 15M169-34Q164-17 169-8M188 31Q210 63 240 62',null,'#b96b47',3);
-      p(g,'M257 66Q282 8 294-41L339-58L367-45L370 36Q361 77 293 76Z','#a2493d');
+      p(g,'M257 66Q282 8 294-41L339-58L367-45L370 36Q361 77 293 76Z','#bf6644');
       for(let i=0;i<4;i++)at(g,305-9*i,-52+36*i,1-.06*i,-.11,()=>{
         p(g,'M4-17Q57-30 73-7Q88 20 54 22L4 19Q-25 6 4-17Z',
           low(g,-20,42,'#eea777','#ffddab','#d37956'),rim,3.7);
@@ -707,11 +976,11 @@
         p(g,'M-6-81Q-24-6-7 80M65-112Q54-8 69 120',null,white,4);
         bead(g,12,42,13,honey);
       });
-      if(id!=='awake')writing(g,t,id==='soup'?1-H.ease(H.clamp((u-.2)*2.4,0,1))*.85:1);
-      if(isWriting&&u<.86)at(g,-102+207*t,23-24*sin(23*u),1.08,.31,()=>{
-        p(g,'M0 0L36-221L57-218L16-12Z',metal(g,0,52),ink,2.5);
-        p(g,'M-2 3L4-29L19-24Z',rim);
-      });
+      if(id!=='awake'){
+        const tip=writing(g,t,id==='soup'?1-H.ease(H.clamp((u-.2)*2.4,0,1))*.92:1);
+        const lift=H.ease(H.clamp((u-.77)*5,0,1));
+        if(isWriting&&lift<1)at(g,tip[0]+lift*72,tip[1]-lift*200,1.09,-.03,()=>penHand(g));
+      }
     });
   }
   function paperFrame(g,x,y,z,angle,fn){
@@ -812,11 +1081,6 @@
         rr(g,-131,-22,262,100,16,'#17284d',rim,3);strip(g,w.F('signal')||0,0,28,230);
       });
     }
-    if(['soup','writeArm','awake'].includes(id))armView(g,id,u);
-    if(id==='bleach')paperFrame(g,0,0,1.09,-.034,()=>{
-      g.globalAlpha*=1-H.ease(H.clamp((u-.17)*1.9,0,1));
-      writing(g);p(g,'M49 28L42 50L55 75L37 114L38 122',null,rim,4);
-    });
     if(id==='chest'||id==='wick')token(g,id,u);
     if(id==='low'||id==='blizzard')road(g,u,id==='low');
     if(id==='meal'){
@@ -843,6 +1107,14 @@
     for(const s of [-1,1])b.rosette(s*384,-1,22,6);
   }
   A.cut=(g,id,t)=>{
+    if(['firstTag','bleach','soup','writeArm','awake'].includes(id)){
+      const u=H.opts.calm?(t>.56?1:0):t;
+      H.illustrations.window(g,Math.min(1,t*9),()=>{
+        if(id==='firstTag'||id==='bleach')card(g,id==='bleach',u);
+        else armView(g,id,u);
+      });
+      return;
+    }
     const u=H.opts.calm&&id!=='tune'?.68:t;
     if(id==='panes'){
       mask(g,'M1234 205H1384V272H1234Z',()=>at(g,1207+204*u,310,.47,0,()=>WinterPeople.draw(g,'kagebito',t,'idle')));

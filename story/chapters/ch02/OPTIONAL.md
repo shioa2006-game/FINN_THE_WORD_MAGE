@@ -446,9 +446,9 @@
 | <a id="ch02-01177"></a>[ch02-01177](../../../lab/content-phase5-3-a1/data/ch2.js#L1) | 字の様子 | 小さな 肉球の あとが、三つ | tag.kitten3 |
 | <a id="ch02-01178"></a>[ch02-01178](../../../lab/content-phase5-3-a1/data/tags.js#L85) | しるし | （とても 小さな 肉球） | 同上 |
 | <a id="ch02-01179"></a>[ch02-01179](../../../lab/content-phase5-3-a1/data/tags.js#L85) | おぼえ書き | コショウ。呼ぶと、返事の かわりに くしゃみを する。 | 同上 |
-| <a id="ch02-01188"></a>[ch02-01188](../../../lab/content-phase5-3-a1/data/tags.js#L98) | 名札帳 | （なにも 書いていない。ここだけ、紙が すこし 新しい） | lastPage<br>さいごのページ |
-| <a id="ch02-01189"></a>[ch02-01189](../../../lab/content-phase5-3-a1/data/tags.js#L94) | 石の獅子 / lion / calm | 名前か。……ない。わしは、獅子だ。それで 三百年、こまっとらん。 | noTag.lion<br>名札の ないもの |
-| <a id="ch02-01190"></a>[ch02-01190](../../../lab/content-phase5-3-a1/data/tags.js#L95) | 地の文 | カゲヒョウは、さしだした紙を くわえて、うれしそうに どこかへ 行ってしまった。……書いては、くれないらしい。 | noTag.kage<br>名札の ないもの |
+| <a id="ch02-01188"></a>[ch02-01188](../../../lab/content-phase5-3-a1/data/tags.js#L96) | 名札帳 | （なにも 書いていない。ここだけ、紙が すこし 新しい） | lastPage<br>さいごのページ |
+| <a id="ch02-01189"></a>[ch02-01189](../../../lab/content-phase5-3-a1/data/tags.js#L92) | 石の獅子 / lion / calm | 名前か。……ない。わしは、獅子だ。それで 三百年、こまっとらん。 | noTag.lion<br>名札の ないもの |
+| <a id="ch02-01190"></a>[ch02-01190](../../../lab/content-phase5-3-a1/data/tags.js#L93) | 地の文 | カゲヒョウは、さしだした紙を くわえて、うれしそうに どこかへ 行ってしまった。……書いては、くれないらしい。 | noTag.kage<br>名札の ないもの |
 
 <a id="sides"></a>
 
@@ -1045,8 +1045,11 @@
 | <a id="ch02-01692"></a>[ch02-01692](../../../lab/content-phase5-3-a1/data/places.js#L112) | 名 | 石の腰かけ | place.hall.coldseat |
 | <a id="ch02-01693"></a>[ch02-01693](../../../lab/content-phase5-3-a1/data/places.js#L112) | 説明 | すきま風の通り道。先生たちが、だれもすわりたがらない。 | 同上 |
 | <a id="ch02-03721"></a>[ch02-03721](../../../lab/content-phase5-3-a1/data/ch2.js#L1) | 名 | 左の星 | place.class.star1<br>step=m1&amp;!stars |
+| <a id="ch02-03784"></a>[ch02-03784](../../../lab/content-phase5-3-a1/data/places.js#L126) | 説明 | フィンが あずかった 市の星。留め具のスプーンは 名札と同じ印だ。銀紙の下は、火に弱い 厚紙だ。 | 同上 |
 | <a id="ch02-03722"></a>[ch02-03722](../../../lab/content-phase5-3-a1/data/ch2.js#L1) | 名 | 中央の星 | place.class.star2<br>step=m1&amp;!stars |
+| <a id="ch02-03785"></a>[ch02-03785](../../../lab/content-phase5-3-a1/data/places.js#L126) | 説明 | フィンが あずかった 市の星。留め具のスプーンは 名札と同じ印だ。銀紙の下は、火に弱い 厚紙だ。 | 同上 |
 | <a id="ch02-03723"></a>[ch02-03723](../../../lab/content-phase5-3-a1/data/ch2.js#L1) | 名 | 右の星 | place.class.star3<br>step=m1&amp;!stars |
+| <a id="ch02-03786"></a>[ch02-03786](../../../lab/content-phase5-3-a1/data/places.js#L126) | 説明 | フィンが あずかった 市の星。留め具のスプーンは 名札と同じ印だ。銀紙の下は、火に弱い 厚紙だ。 | 同上 |
 | <a id="ch02-03724"></a>[ch02-03724](../../../lab/content-phase5-3-a1/data/places.js#L127) | 名 | 実演用の水鉢 | place.class.classbowl<br>step&gt;=m1&amp;stars&amp;!step=x2 |
 | <a id="ch02-03725"></a>[ch02-03725](../../../lab/content-phase5-3-a1/data/places.js#L127) | 説明 | こちらはただの水。星の型はもうできている。 | 同上 |
 | <a id="ch02-01699"></a>[ch02-01699](../../../lab/content-phase5-3-a1/data/places.js#L130) | 名 | ヨハンナの箱 | place.class.boxj<br>step&gt;=m1&amp;stars&amp;!step=x2 |

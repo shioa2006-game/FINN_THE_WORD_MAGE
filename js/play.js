@@ -6,7 +6,9 @@
 
   // ---- さわる ----
   HV.onStage = e => {
-    HV.audio.start(); if (HV.busy() || U.point(e)) return; if (!e) { U.closeCard(); if (Q.pop) { Q.pop = null; U.refresh(); } return; }
+    HV.audio.start();
+    if (HV.busy()) { if (e?.d.bell && HV.S.ch===2) HV.winter.nextBell?.(e); return; }
+    if (U.point(e)) return; if (!e) { U.closeCard(); if (Q.pop) { Q.pop = null; U.refresh(); } return; }
     if (Q.focus === 'to' || (U.needTo() && !Q.to)) { if (Q.who && Q.who.id === e.id && !W.fighting) { se('ng'); return; } Q.to = e.id; Q.focus = 'fx'; se('tap'); U.refresh(); Y.preview(); return; }
     if (!W.fighting && e.mark === '!' && !e.d.plan && (!Q.who || !Q.fx.length)) { se('tap'); HV.story.talk(e); return; }
     se('tap'); if (HV.S.words.length) { if (Q.who && Q.who.sel) { if (Q.who.sel.length || Q.fx.length) { Y.showCard(e); return; } } Q.who = { id: e.id }; if (Q.focus === 'who') Q.focus = 'fx'; U.refresh(); Y.preview(); } Y.showCard(e);

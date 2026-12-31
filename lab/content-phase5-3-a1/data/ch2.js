@@ -41,7 +41,8 @@
    *   ほかは 保存の印 F(名前)。名前つきの条件は C.cond に足す */
   C.FREE = ['errand', 'eve', 'thaw', 'after'];
   // 時刻と行ける場所を切り離す。日を送るのは台本だけ。
-  C.night = w => ['tagging','night2','thaw'].includes(w.ph) ||
+  C.night = w => ['tagging','night2'].includes(w.ph) ||
+    w.ph==='thaw' && !(w.step==='x1' && w.F('thawDay')) ||
     w.ph==='night1'&&!['o1','o1b'].includes(w.step) ||
     w.ph==='solstice'&&!['j1','j1b'].includes(w.step)&&!w.F('dawn');
   const atom = (w, k) => {
@@ -65,7 +66,8 @@
     left: (w, id) => !(w.F('ch1') || {}).shade?.[id] && !w.F('shade_' + id), bag: (w, id) => w.F('took') && !w.F('back_' + id)
   });
 
-  C.canRest = w => C.FREE.includes(w.ph);
+  // 窓の合図を見たあとだけ、暖炉で昼夜を行き来する。点呼の前夜は固定。
+  C.canRest = w => w.step==='x1' && w.place==='lounge' && !!w.F('in_x1') && !w.F('lastDay');
 
   // 台本を一行ずつに。続きの行は改行でつなぐ（第一章の ST.play と同じ）
   C.lines = txt => {

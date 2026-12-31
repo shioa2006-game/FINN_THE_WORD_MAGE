@@ -1,40 +1,126 @@
-/* 寄り道・収集が 取り逃しなく そろうか。章末のあと（xx）から はじめて ぜんぶ おわることを 確かめる。node tools/sides_test.cjs */
+/* node tools/sides_test.cjs。実際に章末まで進めてから受注し、再訪と受け取り済みの贈り物も検査する。 */
 'use strict';
-const { C, HV, BASE1 } = require('./walk.cjs'), { walk } = require('./walk_test.cjs'), assert = require('node:assert/strict'), all = a => Array.isArray(a) ? a : [a], t = id => ({ talk: id }), on = (id, fx, to, letter) => ({ who: { id }, fx, to, letter }), nm = (n, fx, to, letter) => ({ who: { name: n }, fx, to, letter });
-const v0 = { w1: 0, w4: 0, o1: 0, o2: 0, o3: 0, q1: 0, q2: 0, j1: 0, j2: 0, j5: 0, j6: 0, y1: 0, y1b: 0, j3: 0 };
-const five = { ...BASE1, words: C.MUST.concat('gran', 'som', 'tera', 'lumi', 'vita') };
-const PLAN = {
-  crown: [{ go: 'hall' }, { clue: 'lostcrown' }, t('odile'), { go: 'tw2' }, on('vialseven', 'vel', { name: 'odile' }), { go: 'hall' }, t('odile')],
-  memo: [{ go: 'court' }, { memo: 1 }, { go: 'lounge' }, { memo: 2 }, { go: 'library' }, { memo: 3 }, { go: 'hall' }, { memo: 4 }, { go: 'class' }, { memo: 5 }, { go: 'court' }, t('axel')],
-  kittens: [{ go: 'town' }, t('borg'), nm('kitten1', 'ruf'), nm('kitten2', 'ruf'), nm('kittenX', 'ruf'), t('borg'), nm('kitten3', 'ruf')],
-  hide: [{ go: 'court' }, t('hidekids'), nm('hidekids', 'ig'), on('hk7', 'non nil')],
-  libra: [{ go: 'library' }, t('libra'), on('bowl', 'mira', { id: 'pale1' }, 'ak'), on('rl1', 'mira', { id: 'pale2' }, 'lumi'), on('nils', 'mira', { id: 'pale3' }, 'nil')],
-  reel: [{ go: 'hill' }, t('petter'), { who: { bag: 'lostreel' }, fx: 'vel', to: { name: 'petterbro' } }, { wait: 1 }, t('petter')],
-  korobi: [{ go: 'hill' }, t('inga'), on('korobi', 'vel', { name: 'pupilA' })],
-  snow: [{ go: 'town' }, t('lamper'), { snow: 1 }]
-};
-function sides(save, order) {
-  const W = walk({ ...v0, save }), w = W.w, done = [];
-  const run = acts => acts.forEach(a => { if (a.snow) { W.set('snowbest', 1); W.sides({ kind: 'snow', R: [], words: [], who: null, to: null }); return; } W.act(a); });
-  for (const k of order || Object.keys(PLAN)) { const s = C.sides[k]; let acts = PLAN[k]; for (let g = 0; g < 6 && !w.F('q_' + k); g++) { W.go(s.at); if (s.auto) W.auto(); else W.act(t(s.who)); } assert(w.F('q_' + k), '寄り道が はじまらない ' + k); run(k === 'crown' && w.F('v_seven') ? acts.filter(a => !(a.who && a.who.id)) : acts.filter(a => !(a.talk === s.who && !['crown', 'memo', 'reel'].includes(k) && k !== 'kittens'))); assert(w.F('q_' + k + '2'), '寄り道が おわらない ' + k + ' ' + (W.last ? W.last.R.map(r => r.e.id + ':' + r.ev).join(' ') : '')); done.push(k); }
-  return W;
+const assert=require('node:assert/strict');
+const {C,BASE1}=require('./walk.cjs');
+const {walk,fullWords}=require('./walk_test.cjs');
+
+async function check(full){
+  const presents=['tategami','muffler','seven'];
+  const save=full?{...BASE1,words:fullWords,bag:[...BASE1.bag,...presents],white:{windmill:'vel'},
+    shade:Object.fromEntries(C.SHADES.map(k=>[k,1])),side:{windmill:2,lion:2},f:{kindw:'ami',duelN:12}}:BASE1;
+  const {B,S,w,cast,act,talk,enter,fights}=await walk({save,full});
+  const go=place=>{if(place!==w.place)return enter(place);};
+  const meet=id=>{
+    const [at]=C.where(w,id);
+    assert(at,'行き先がない '+id);
+    return go(at);
+  };
+  const until=async(id,k)=>{
+    for(let i=0;i<6&&!w.F(k);i++)await talk(id);
+    assert(w.F(k),id+'の会話 '+k);
+  };
+  async function tag(k){
+    if(S.tags.includes(k))return;
+    const id=k==='johanna'?'boxj':k;
+    await meet(id);await act('signature',id);
+    assert(S.tags.includes(k),'名札 '+k);
+  }
+  const jobs={
+    reading:async()=>{
+      await cast('classbowl','ig');assert(!w.F('q_reading2'));
+      await cast('classbowl','non ig');
+      if(!w.F('q_reading2'))await cast('classbowl','non ig');
+    },
+    homework:async()=>{
+      await act('spoon','yorn');assert(w.F('spoon_kept'));
+      await cast('taggedpot','non ak');
+    },
+    crown:async()=>{
+      await go('court');await cast('m_star','non mira');
+      assert(w.F('m_star'));await go('hall');await talk('odile');
+      assert(S.bag.includes('rousoku'));
+    },
+    memo:async()=>{
+      let i=1;
+      for(const p of ['lounge','library','hall','class']){await go(p);await act('memo','memo'+(++i));}
+      await go('court');await until('axel','duel2_open');
+    },
+    kittens:async()=>{
+      for(const name of ['kitten1','kitten2','kittenX'])await cast({name},'ruf');
+      await until('borg','kit_right');await cast({name:'kitten3'},'ruf');
+      assert(S.bag.includes('suzu')&&['mike','kitten1','kitten2','kitten3'].every(w.has));
+    },
+    hide:async()=>{
+      await cast({name:'hidekids'},'ruf');await cast(['nil'],'non nil');assert(w.F('kage_friend'));
+    },
+    libra:async()=>{
+      await cast('bowl','mira','pale1','ak');
+      await cast('rl1','mira','pale2','lumi');
+      await cast('nils','mira','pale3','nil');assert(w.has('libra'));
+    },
+    reel:async()=>{
+      const n=S.items.ringo;
+      await cast({bag:'lostreel'},'vel',{name:'petterbro'});await talk('petter');
+      assert(w.F('back_lostreel')&&w.F('read_broletter')&&S.items.ringo===n+1);
+    },
+    korobi:async()=>{
+      const n=S.items.toji;
+      if(full){
+        await act('fight_korobi','korobi');
+        assert(w.F('f_korobi')&&!w.F('c_korobi'));
+      }
+      await cast('korobi','vel',{name:'pupilA'});
+      assert(w.F('c_korobi')&&w.F('f_korobi')&&S.items.toji===n+2);
+    },
+    snow:async()=>{
+      const n=S.items.ringo;
+      if(full)await cast('snowwork','lumi gran tera');
+      else {await cast('snowwork','ruf non ig');await cast('pole1','mira','snowwork','lumi');}
+      await act('judge','snowwork');await act('judge','snowwork');
+      assert(w.F('snowbest')===3&&S.items.ringo===n+1&&S.bag.filter(id=>id==='yukidama').length===1);
+    }
+  };
+  assert.deepEqual(Object.keys(jobs).sort(),Object.keys(C.sides).sort());
+  for(const [k,job] of Object.entries(jobs)){
+    const q=C.sides[k],done=()=>w.F('q_'+k+'2')&&S.side[k]===2;
+    if(k==='korobi')await tag('pupilA');
+    await go(q.at);
+    if(k==='crown'){await B.clue('lostcrown');await until('odile','back_lostcrown');}
+    if(!q.auto)await until(q.who,'q_'+k);
+    if(k==='memo')await act('memo','memo1');
+    assert(w.F('q_'+k),'受注 '+k);
+    const before=S.exp;await job();
+    assert(done()&&S.exp>=before+q.exp,'達成 '+k);
+    const earned=S.exp;await go('lounge');await go(q.at);
+    assert(done()&&S.exp===earned,'再訪 '+k);
+  }
+  await cast({map:'compass'},'ruf');
+  assert(w.F('lake'));
+  for(const [person,id] of [['borg','lostglove'],['uncle','losthammer'],['morten','lostflute'],['hegel','lostlens']]){
+    await meet(person);await B.clue(id);await until(person,'back_'+id);
+  }
+  assert.equal(C.lostCount(w),7);
+  await go('court');await act('lesson','brun');
+  assert(w.F('skill_nanori')&&w.F('skill_nobashi'));
+  for(const [k,m] of Object.entries(C.mirages)){
+    if(!w.F(m.flag||k)){await go(m.at);await cast(k,'non mira');}
+    assert(w.F(m.flag||k),'うつりもの '+k);
+  }
+  for(const [k,q] of Object.entries(C.starts)){
+    if(w.F('f_'+k))continue;
+    await go(q.at);
+    const e=w.ents.find(e=>B.acts(e).some(a=>a.a==='fight_'+k));
+    assert(e,'任意戦の入口 '+k);
+    await act('fight_'+k,e.id);assert(w.F('f_'+k),'決着 '+k);
+  }
+  for(const k of C.TAGS)await tag(k);
+  assert(S.tags.length===C.TAGS.length&&w.F('white_pupilB')&&!w.has('pupilB'));
+  for(let i=1;i<=5;i++){await go(C.heaps['heap'+i]);await cast('heap'+i,'ig');assert(w.F('dug'+i));}
+  await go('tw1');
+  if(!full)for(const k of C.SHADES)await cast(k,'non nil');
+  assert(C.shadeDone(w));
+  for(const id of ['lion','inga']){await meet(id);for(let i=0;i<5;i++)await talk(id);}
+  for(const k of presents)assert.equal(S.bag.filter(id=>id===k).length,1,'秋の贈り物 '+k);
+  console.log(full?'十五語':'十語','依頼'+Object.keys(jobs).length+'件、落とし物7件、名札'+S.tags.length+'枚、戦闘'+fights.length+'戦、収集・再訪・贈り物 OK');
 }
-const W = sides(five), w = W.w; console.log('章末のあとから、寄り道 八つ：', Object.keys(C.sides).filter(k => w.F('q_' + k + '2')).length);
-// 順ばんを さかさまにしても
-const W2 = sides({ ...BASE1 }, Object.keys(PLAN).reverse()); console.log('必須の語だけ・さかさまの順でも：', Object.keys(C.sides).filter(k => W2.w.F('q_' + k + '2')).length);
-// 落としもの、名札
-for (const [who, lost] of [['borg', 'lostglove'], ['uncle', 'losthammer'], ['morten', 'lostflute'], ['hegel', 'lostlens']]) { W.go(C.where(w, who)[0]); W.act({ clue: lost }); for (let i = 0; i < 5 && !w.F('back_' + lost); i++) W.act(t(who)); assert(w.F('back_' + lost), '返せない ' + lost); }
-for (const id of C.TAGS) if (!w.has(id)) { const x = C.tags[id]; if (!x.at || x.earned && id !== 'brun') continue; const p = C.where(w, id); assert(p.length, '会えない人 ' + id); W.go(p[0]); if (id === 'brun') { W.act({ fight: 'ko', id: 'brun2' }); if (!w.has('brun')) W.play(C.fights.brun2.win || '', 'fight'); continue; } for (let i = 0; i < 7 && !w.has(id); i++) W.act(t(id)); }
-const miss = C.TAGS.filter(k => !w.has(k)); console.log('名札', C.TAGS.filter(w.has).length, '/', C.TAGS.length, miss.length ? '足りない ' + miss.join(' ') : ''); console.log('落としもの', C.lostCount(w), '/ 7（スプーンは 物語で あずかる：', !!w.F('spoon_kept'), '）');
-W.go('lounge'); W.act({ seen: 'marenletter', read: 'marenletter' }); W.go('court'); W.act({ seen: 'noticeboard', read: 'noticeboard' }); assert(Object.keys(C.charms).every(k => w.F('charm_' + k)), 'まじないが そろわない');
-// うつりもの、雪かき
-for (const k in C.mirages) { const m = C.mirages[k]; W.go(m.at); W.act(on(k, 'non mira')); assert(w.F(m.flag || k), 'うつりもの ' + k); }
-for (let i = 1; i <= 5; i++) { W.go(C.heaps['heap' + i]); W.act(on('heap' + i, 'ig')); assert(w.F('dug' + i), '雪かき ' + i); } console.log('うつりもの', Object.keys(C.mirages).length, ' 雪かき 5  コイン', W.S.coin, ' 装備', W.S.bag.join(' '), ' まじない', Object.keys(C.charms).filter(k => w.F('charm_' + k)).join(' '));
-// 任意の 戦い
-for (const id of ['usagi3', 'korobi', 'axel2', 'brun2', 'nushi', 'fubuki', 'three']) if (!w.F('f_' + id)) { W.go(C.fights[id].at); const q = C.starts[id]; assert(q.at === C.fights[id].at && C.when(w, q.if), 'はじめられない ' + id); assert(w.ents.some(e => e.id === q.who || e.kind === q.who || e.d.kind === q.who), '相手が いない ' + id); W.act({ fight: 'ko', id }); } console.log('Lv', C.level.of(W.S.exp).lv ?? C.level.of(W.S.exp), '経験', W.S.exp, ' 装備', W.S.bag.filter(k => C.gear[k]).join(' '), `${W.S.bag.filter(k => C.gear[k]).length}/${Object.keys(C.gear).length}`);
-// 影の忘れもの（第一章で のこした分）
-W.go('tw1'); for (const k of C.SHADES) { const e = w.g(k); assert(e, '影が ない ' + k); W.act(on(k, 'non nil')); W.set('shade_' + k); W.dress(); } assert(C.shadeDone(w)); console.log('影の忘れもの：第一章で 一つも あらわしていなくても そろう');
-assert.equal(miss.length, 0); assert.equal(C.lostCount(w), 7);
-// 第一章で 取りのこした装備。獅子と インガに 話せば、一度だけ もらえる。すでに持っていれば、二つ目は 出ない
-for (const [save, name] of [[{ ...BASE1 }, 'やりのこし'], [{ ...BASE1, bag: [...BASE1.bag, 'tategami', 'muffler'], side: { lion: 2, windmill: 2 } }, 'もらいずみ']]) { const Z = sides(save), z = Z.w; for (const [pl, who] of [['court', 'lion'], ['hill', 'inga']]) { Z.go(pl); for (let i = 0; i < 8; i++) Z.act(t(who)); } const n = k => Z.S.bag.filter(q => q === k).length, gave = Z.log.filter(l => /@give (tategami|muffler)/.test(l)).length; assert(n('tategami') === 1 && n('muffler') === 1 && gave === (name === 'やりのこし' ? 2 : 0), `${name} ${n('tategami')} ${n('muffler')} ${gave}`); }
-console.log('第一章で取りのこした装備：一度だけ もらえる');
+(async()=>{await check(false);await check(true);})().catch(e=>{console.error(e);process.exitCode=1;});

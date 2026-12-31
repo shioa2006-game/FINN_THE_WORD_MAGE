@@ -43,10 +43,10 @@
     if (mode === 'return') {
       S.tags = S.tags.filter(k => k !== id); return;
     }
-    if (C.names[id] || S.tags.includes(id)) return;
+    if (S.tags.includes(id)) return;
     S.tags.push(id);
     H.audio.se('page');
-    U.toast('名札帳に　<b>' + U.esc((C.tags[id] || C.names[id]).label) + '</b>' + (mode === 'lend' ? '　を かりた' : ''), 'gold');
+    U.toast('名札帳に　<b>' + U.esc(C.tags[id].label) + '</b>' + (mode === 'lend' ? '　を かりた' : ''), 'gold');
   }
   B.tag = tag;
   const value = v => typeof v === 'function' ? v(w) : v;

@@ -180,8 +180,41 @@ async function main(){
   assert.equal(B.cost(field),3); assert.equal(B.voiceCost(b,field),1);
   H.S.eq.charm='rousoku';b=battle('brun2');get('fin').hp=1;
   B.strike(b,get('fin'),100);assert.equal(get('fin').hp,1);B.strike(b,get('fin'),100);assert(get('fin').down);
-  b=battle('brun2');b.request={nils:'nanori'};A.friend(b,'nils');
+  H.setF('skill_nanori');
+  b=battle('brun2');A.order(b,'nils');assert.match(A.orders(b),/よやく/);
+  A.order(b,'nils');assert(!b.request.nils && !b.nextNanori);
+  A.order(b,'nils');A.friend(b,'nils');
   assert.equal(get('brun21').intent.t,'nils');assert.equal(B.enemyAct(b,get('brun21')).hits[0].ev,'dodge');
+  for(const left of [2,1]){
+    B.endRound(b);
+    assert.match(A.orders(b),/data-i="nils" disabled/);
+    assert(A.orders(b).includes('あと '+left+'巡'));
+    A.order(b,'nils');assert(!b.request.nils);assert.equal(C.rules.nanori(b),null);
+  }
+  B.endRound(b); A.order(b,'nils'); assert.equal(b.request.nils,'nanori');
+  get('nils').s.sleep=1;
+  assert.equal(A.friend(b,'nils').act,'skip');
+  assert.equal(b.nextNanori,4,'眠って動けなければ消費しない');
+  b=battle('brun2'); A.order(b,'nils'); A.friend(b,'nils');
+  // 不発だった回避は次の全体攻撃へ持ち越さない。
+  B.endRound(b);
+  assert(B.enemyAct(b,get('brun21')).hits.every(h=>h.dmg>0));
+  b=battle('yubikiri');
+  const right=get('yubikiriR1'),left=get('yubikiriL1');
+  right.m=left.m={weak:1}; B.endRound(b); B.endRound(b);
+  assert.equal(right.intent.k,'breath'); assert.equal(left.intent.k,'hit');
+  A.order(b,'nils'); A.friend(b,'nils');
+  assert(B.enemyAct(b,right).hits.every(h=>h.dmg>0));
+  assert.equal(B.enemyAct(b,left).hits[0].ev,'dodge');
+  b=battle('kagami'); const glass=get('kagami1');
+  cast(b,glass.id,'tor tor tor'); B.enemyAct(b,glass); B.endRound(b);
+  assert.equal(glass.intent.mirror,'back');
+  assert.match(A.orders(b),/data-i="nils" disabled.*唱えた本人/);
+  A.order(b,'nils');assert(!b.request?.nils);
+  assert.equal(C.rules.nanori(b),null);
+  assert.equal(glass.intent.t,'fin'); assert(B.enemyAct(b,glass).hits[0].dmg>0);
+  B.endRound(b); A.order(b,'nils'); A.friend(b,'nils');
+  assert.equal(B.enemyAct(b,glass).hits[0].ev,'dodge');
   b=battle('brun2');cast(b,'brun21','som som');assert.equal(get('brun21').t.sleep,2);
   b.request={lotta:'sing'};A.friend(b,'lotta');assert.equal(get('brun21').t.sleep,3);
   b=battle('karasu');const words=A.cast(b,{who:{id:'env0'},fx:['ak','mira'],letter:'ig',to:'karasu1'});
