@@ -107,3 +107,18 @@ python -B tools/world57.py --full $fullSave --short $shortSave
 | `python -B tools/release54.py` | 配信されるHTML・スクリプト・スタイル・中庭の画像3枚、計140件をローカルのファイルと照合。新規開始と再読込を確認。 |
 
 **未確認の範囲**　画面サイズ、タッチ、通常と早送りの比較はWindowsのEdgeによる。実機iPad、Safari、長時間の端末負荷、初見のプレイヤーが自然にミラを選ぶ割合、物語の理解や主観的難易度は測っていない。戦闘の比較は自動方策ごとの値で、人の勝率には換算しない。画像による確認はリンクした代表場面と各別紙に列挙した範囲。
+
+## 公開版の確認
+
+2026年12月31日、[本編コミット cb8b29e](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE/commit/cb8b29edbc49801a637dfaeeaf1a36c5a1a87daa) の [Pages 配信](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE/actions/runs/52958833207) が成功。[公開URL](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/) のタイトルとメタ情報は v0.6.2。Edge の新規ブラウザー環境で以下を実施した。
+
+- 本編の配信ファイル140件が手元と一致。第一章の村から始め、再読込して「つづきから」で再開した。
+- 十語の通し検証で作った記録を使い、1024×768のタッチ模擬で五つの場面群を再検査。七層の床8状態と影3位置、各魔法56判定と7種の応答、鐘の中央・縁・一覧と鳴動中の選択、点呼と午後、濡れた芯と氷の予備、二台の到着、二度の袖口の演出を確認した。例外、コンソールエラー、通信失敗は観測していない。
+- 全編の両経路はローカルで実施。公開環境では上記の再検査に絞った。プレイヤーのブラウザープロファイルは使用していない。
+
+```powershell
+$live = 'https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/'
+New-FinnCheckArea public
+python -B tools/release54.py --url $live
+python -B tools/signals58.py $ten --size 1024x768 --url $live --only tower bell roll west sleeve
+```
