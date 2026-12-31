@@ -1,6 +1,6 @@
 # 本編との接続
 
-[旅立ちの接続位置と復帰手順](DEPARTURE.md#phase-48-c) ・ [夜の絵コンテ](ART.md) ・ [再生部](../kit/player.js) ・ [本編の該当箇所](../../../js/story.js#L805-L834)
+[旅立ちの接続位置と復帰手順](DEPARTURE.md#phase-48-c) ・ [夜の絵コンテ](ART.md) ・ [再生部](../kit/player.js) ・ [本編の該当箇所](../../../js/story.js#L821-L850)
 
 v0.4.0で[本編に統合](../../../docs/phase4-8/README.md)。上映の入口は [js/movie.js](../../../js/movie.js)、ログと復帰先は [js/story.js](../../../js/story.js) の `movie`。登録順に依存せず、`departure` と `home` をIDで指定する。
 

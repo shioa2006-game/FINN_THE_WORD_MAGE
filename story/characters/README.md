@@ -43,7 +43,7 @@
 | `rinara` | [リナーラ](rinara.md) | 二（影）、三（名前） | 【原】 |
 | `founders` | [六人の創立者](founders.md) | 四・六（記録の声） | 【原】、人柄は【提】 |
 | `mirror` | [塔の番人の鏡](mirror.md) | 二 | 【原】 |
-| `parents` | [フィンの両親](parents.md) | 二 | 【提】 |
+| `parents` | [フィンの両親](parents.md) | 二。第一章では旅立ちの朝に語られる | 仕事と帰る時期、名前は【決】、ほかは【提】 |
 | `sora` | [ソラ](sora.md) | 三 | 歌の民は【原】、人物は【提】 |
 | `vilma` | [ヴィルマ（アクセルの母）](vilma.md) | 四 | アクセルの家は【原】、人物は【提】 |
 | `nameless` | [名のない字](nameless.md) | 五 | 【原】 |

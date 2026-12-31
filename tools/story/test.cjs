@@ -18,6 +18,16 @@ assert.deepEqual(dialogue('v2').filter(r=>r.tag==='outro').slice(-2).map(r=>[r.w
   ['yorn','smile','では、ほれ……スープを すくう、あれから 頼む。'],
   ['fin','happy','……うん！']
 ]);
+// 旅立ちの朝。題字と上映のあいだで、両親が港の船大工で 冬至に帰ることだけを伝える。
+{
+  const a1=inGroup('a1'), talk=['tilda','fin','yorn'].map(who=>a1.findIndex(r=>r.kind==='台詞'&&r.who===who));
+  const order=[a1.findIndex(r=>r.text.includes('旅立ちの朝')),...talk,a1.findIndex(r=>r.when.includes('上映 departure'))];
+  assert(order[0]>=0&&order.every((n,i)=>!i||n>order[i-1]),'旅立ちの朝の順');
+  const words=talk.map(i=>a1[i].text);
+  assert.deepEqual([/遠い港の おとうさんと おかあさん/,/冬至に 帰ってきたら/,/船大工が ふたり/].map((re,i)=>re.test(words[i])),[true,true,true]);
+  // 二章まで だれも言わないこと。
+  for(const r of rows) assert(!/エイナル|グレタ|誕生日/.test(r.text),r.id);
+}
 assert(inGroup('e1').some(r=>r.tag==='letter'&&r.text.includes('「スプーン」って いいました。')));
 assert(dialogue('talk').some(r=>r.who==='yorn'&&r.text.includes('スプーンじゃ。')));
 assert.equal(new Set(rows.map(r=>r.id)).size,rows.length);

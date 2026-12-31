@@ -6,7 +6,8 @@ const H = require('../load.cjs');
 global.window = global;
 require('../../js/core.js');
 const S = H.S, noop = () => {}, page = {querySelectorAll: () => []}, lines = [];
-const world = {ents: [], get: id => world.ents.find(e => e.id === id), stow: noop};
+const world = {ents: [], scene: {}, get: id => world.ents.find(e => e.id === id), stow: noop,
+  build, drop: id => { world.ents = world.ents.filter(e => e.id !== id); }};
 Object.assign(H, {
   noSave: true, world, scenes: {}, sp: {}, wait: noop, gain: noop,
   $: id => { assert.equal(id, '#fade'); return {classList: {contains: () => false}}; },
@@ -29,8 +30,12 @@ function step(id) {
   return st;
 }
 function enter(place) {
+  S.place = place;
+  build(place);
+}
+function build(place) {
   assert(H.places[place].open(), place);
-  S.place = world.place = place;
+  world.place = place;
   world.ents = H.places[place].ents().filter(Boolean).map(d => {
     const e = H.laws.make(d);
     Object.assign(e.s, d.st);
@@ -106,11 +111,12 @@ async function libra() {
 }
 async function cinema() {
   const {line, title, rememberLine} = H.ui, {movie, gain} = H;
-  const seen=[], log=[], calls=[], rewards=[];
+  const seen=[], log=[], calls=[], rewards=[], porch=[];
   H.ui.title = (...args) => calls.push(args);
   H.ui.rememberLine = (who,text) => log.push([who,text]);
   H.ui.line = (who,mood,text,{historyText}) => {
     seen.push(text);
+    if (world.place==='village') porch.push([who,S.phase,S.place,world.ents.some(e=>e.id==='kite')]);
     H.ui.rememberLine(who,historyText || text);
   };
   H.gain = n => rewards.push(n);
@@ -122,7 +128,7 @@ async function cinema() {
       let full;
       const prefix=home?'何千という字が、窓から、天井から、\n夜空へ 飛びたっていった。':'……行ってきます、じいちゃん。';
       for(const reason of ['error','end','skip','partial']) {
-        calls.length=log.length=seen.length=rewards.length=0;
+        calls.length=log.length=seen.length=rewards.length=porch.length=0;
         delete S.f.libraDone;
         H.movie={prepare:key=>assert.equal(key,id),show:key=>{
           assert.equal(key,id);
@@ -134,6 +140,9 @@ async function cinema() {
         assert.deepEqual(log,full,id+' '+reason);
         assert.deepEqual(calls,home?[]:[['それから ひと月','旅立ちの朝']]);
         assert.deepEqual(rewards,home?[30]:[]);
+        // 見送りは村の舞台で。居場所の記録は中庭のまま、上映の前に もとへ もどす。
+        assert.deepEqual(porch,home?[]:['tilda','fin','yorn'].map(who=>[who,'village','court',false]));
+        assert.deepEqual([world.place,S.place,S.phase],home?['ruin2','ruin2','ruin2']:['court','court','arrive']);
         assert.equal(!!S.f.libraDone,home);
         if (reason==='partial') {
           assert(!seen.some(t=>t.startsWith(prefix.replace('\n',''))));

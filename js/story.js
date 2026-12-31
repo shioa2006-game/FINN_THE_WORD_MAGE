@@ -58,6 +58,12 @@
   }
   const ask = (k, m, t, o) => U.ask(k, m, t, o);
   const go = (p, o) => { U.talkClose(); return Y.enter(p, Object.assign({ noStory: 1 }, o || {})); };
+  // 居場所の記録は かえずに、べつの場所の ひとこまを 借りる。暗いあいだに 組みかえ、おわったら もとへ もどす。
+  const visit = async (place, ph, f) => {
+    const S = HV.S, home = W.place, was = S.phase;
+    const build = p => { W.build(p); HV.sides.dress(); HV.audio.play(W.scene.bgm); };
+    try { S.phase = ph; build(place); await f(); } finally { S.phase = was; build(home); }
+  };
   const scene = f => HV.hold(async () => { U.closeCard(); await U.show(() => typeof f === 'string' ? D(f) : f()); });
   const up = id => { const e = g(id); if (e && !e.gone) { e.s.up = Math.max(1, e.s.up); X.ev('float', G.body(e), 1); } }, down = id => { const e = g(id); if (e) e.s.up = 0; };
   const left = grp => W.ents.filter(e => e.grp === grp && Y.isFoe(e) && !e.gone).length;
@@ -153,7 +159,17 @@
     before: () => go('court', { quick: 1, noTitle: 1, dark: 1 }),
     intro: async () => {
       HV.movie?.prepare('departure');
-      await U.title('それから ひと月', '旅立ちの朝');
+      await visit('village', 'village', async () => {
+        for (const id of ['kite', 'fluff', 'bubble']) W.drop(id); // 先月 うかべたものは、もう ない
+        G.look(640, -10, 1.16); G.snap();
+        await U.title('それから ひと月', '旅立ちの朝');
+        await U.fade(0, 700);
+        await D(`
+          tilda:happy|おにいちゃん！ 遠い港の おとうさんと おかあさんにも、お手紙 書いてね！
+          fin:happy|うん。冬至に 帰ってきたら、魔法を 見せてあげるんだ。
+          yorn:laugh|ほっほ。そりゃあ、船大工が ふたり そろって、腰を ぬかすぞ。`);
+        U.talkClose(); await U.fade(1, 700);
+      });
       await movie('departure', `
         fin:smile|……行ってきます、じいちゃん。
         -|ふりむくたびに、村の 時計塔が 小さくなった。
