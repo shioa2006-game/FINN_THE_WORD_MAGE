@@ -1,6 +1,6 @@
 # 言葉の魔法使いフィン
 
-**ONE PROMPT WORLDS Beyond9　v0.5.0**　魔法言語アドベンチャーRPG
+**ONE PROMPT WORLDS Beyond9　v0.5.1**　魔法言語アドベンチャーRPG
 
 [本編を遊ぶ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/) ・ [GitHub](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE) ・ [このフォルダで遊ぶ](index.html)
 
@@ -9,6 +9,8 @@
 - 原作・ゲームデザイン・物語　Claude Opus 5.6
 - Beyond版移植・ビジュアル強化　GPT-6.3 Astra
 - 環境オブジェクトの作画・動き、魔法の状態変化と発動・飛翔・着弾　Claude Opus 5.6
+
+**v0.5.1 で第二章の進行と表示を修正しました。** 依頼の順番や日付、夜の景色、戦いでの複合魔法、任意の戦いを中断したときの道具の保存を修正しました。長い呪文は、唱える前に訳の欄を押すと札と訳をまとめて確認できます。[統合と検証記録](docs/phase5-4-e/VERIFICATION.md)（両章の攻略・結末を含みます）
 
 **v0.5.0 で第二章『名の塔』を追加しました。** 第一章のクリア後に「第二章『名の塔』へ進む」を選べます。すぐ進まず秋に残ったときは、左上の「しるべ」から選び直せます。[実装と検証記録](docs/phase5-3-b/README.md)（第二章の攻略・結末を含みます）
 
