@@ -1,5 +1,7 @@
 # 進行、入手、取り逃し、セーブの点検表
 
+[本編 v0.5.0 の検証](../../../docs/phase5-3-b/VERIFICATION.md) ・ [章間の14項目](../../../docs/phase5-3-b/SAVE.md) ・ [魔法札と画面](../../../docs/phase5-3-b/MAGIC.md)
+
 [二章の入口](README.md) · [場面](SCENES.md) · [名札の手に入れかた](SIDE.md#names) · [第一章からの引きつぎ](END_STATE.md#carry) · [実装時の点検](#review-51)
 
 > 2026-12-30、Phase 5.0-C-2。設計を机の上で点検した記録。**実装したあとに、同じ表で実物を確かめる。** 制作したデータでの結果は[下](#data)。

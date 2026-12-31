@@ -9,6 +9,18 @@ const far = (place, fx) => ({ who: { place }, fx }), nm = (name, fx) => ({ who: 
 const ends = (id, acts, o) => { const M = at(id, o); acts.forEach(a => { if (M.w.step === id) M.act(a); }); return M.w.step !== id; };
 
 // ---- 一　冬至の夜。町の街灯が ともった時だけ ----
+{
+  const { w } = at('j2');
+  const c = C.cast(HV, w, far('town','ig'));
+  assert.equal(C.marks(w,c).filter(m => m.set === 'far_town').length, 1, '遠よびと進行で二重に記録しない');
+}
+{
+  const { w } = at('m1b', { place: 'hall', f: { q_kittens: 1 } });
+  for (const id of ['kitten1','kitten2','kittenX','kitten3']) {
+    const c = C.cast(HV,w,nm(id,'ruf'));
+    assert(!C.marks(w,c).some(m => m.set.startsWith('kit')), '別の場所で子ネコは見つからない ' + id);
+  }
+}
 const town = { ig: 1, lumi: 1, 'ig ruf': 1, 'ruf ig': 1, 'ig non ig': 1, 'ig nil': 0, 'nil ig': 0 }, ole = { ig: 1, lumi: 1, 'ig ruf': 1, 'ruf ig': 1, 'ig non ig': 1, tor: 1, 'non som': 1, 'ruf tor': 1, 'som tor': 1, 'tor som': 0, 'nil tor': 0, 'tor nil': 0 };
 for (const fx of new Set([...WORDS, ...Object.keys(town), ...Object.keys(ole)])) for (const f of [{}, { far_town: 1 }]) { assert.equal(ends('j2', [far('town', fx)], { f }), !!town[fx], 'j2 町に ' + fx); assert.equal(ends('j2', [nm('lamper', fx)], { f }), !!ole[fx], 'j2 オーレに ' + fx); }
 for (const [who, letter, ok] of [['fire5', 'ig', 1], ['nils', 'nil', 0], ['lotta', 'nil', 0]]) assert.equal(ends('j2', [on(who, 'mira', { place: 'town' }, letter)]), !!ok, `j2 町へ 写す ${who} ${letter}`);

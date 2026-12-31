@@ -19,6 +19,8 @@
     if (!dict(s)) return bad;
     const ch = s.ch === undefined ? 1 : s.ch;
     const chapter = H.chapters?.get(ch);
+    if (s.v === 1 && ch === 2 && H.chapters?.register && !H.flow?.ready())
+      return { kind:'unavailable', raw };
     if (s.v !== 1 || (!chapter && ch !== 1))
       return (number(s.v) && s.v > 1) || (number(ch) && ch > 1) ? { kind: 'future', raw } : bad;
     const step = (chapter?.steps || H.story.steps).find(q => q.id === s.step);
@@ -47,6 +49,7 @@
       state.sight[w] = ids.filter(k => Object.hasOwn(H.things,k) || Object.hasOwn(H.beasts,k));
     }
     for (const k of Object.keys(state.shade)) if (!Object.hasOwn(H.things,k)) delete state.shade[k];
+    if (ch === 2 && H.flow && !H.flow.validState(state)) return bad;
     return { kind: 'ok', state, raw };
   }
   function snapshot(face) {
@@ -85,7 +88,10 @@
         const faces = { a:snapshot('a'), b:snapshot('b') }, legacy = get(H.SAVE_KEY);
         if (face !== null || Object.keys(faces.a).length || Object.keys(faces.b).length)
           return { kind:'broken', invalid:true, marker:face, faces, legacy };
-        return { ...decode(slot === 'now' ? legacy : null), face, slot };
+        const old = decode(slot === 'now' ? legacy : null);
+        // 旧ページの保存先は第一章だけ。冬の記録を秋のものとして移さない。
+        if (old.state && old.state.ch !== 1) return { kind:'future', raw:legacy, face, slot };
+        return { ...old, face, slot };
       }
       const r = decode(get(key(face,slot)));
       if (slot === 'now' && r.kind === 'empty') r.kind = 'broken';
@@ -107,7 +113,23 @@
     }
     return write([[SET,face]]);
   };
+  // 表紙を出す前、両面（まえの冒険、控えも含む）の章番号だけを読む。
+  // 必要な静的スクリプトが欠けた時は、指定の修復や旧鍵からの取込よりも先に止める。
+  function unavailable() {
+    try {
+      for (const face of ['a','b']) {
+        for (const [slot,raw] of Object.entries(snapshot(face))) {
+          if (slot === 'col') continue;
+          let h;
+          try { h = JSON.parse(raw); } catch { continue; }
+          if (h?.v === 1 && h.ch === 2 && H.chapters?.register && !H.flow?.ready()) return true;
+        }
+      }
+    } catch { /* 読取拒否は read で扱う */ }
+    return false;
+  }
   store.title = () => {
+    if (unavailable()) return {kind:'unavailable'};
     const r = read();
     if (r.invalid) {
       // 別面に控えや過去章だけ残っている時も、どちらかを勝手に選ばない。
@@ -136,6 +158,7 @@
 
   // 「前の冒険」を消す確認中に、別タブでどちらの面が変わっても中止する。
   store.plan = (r, restart = false, chosen) => {
+    if (unavailable() || r.kind === 'unavailable') return null;
     if (r.invalid && (restart || !['a','b'].includes(chosen))) return null;
     if (r.kind === 'blocked' || r.kind === 'future' || (!r.face && r.state)) return null;
     const village = restart && r.state?.ch === 1 && r.state.phase === 'village';
@@ -172,20 +195,56 @@
     return !!(p && prev && p.raw === prev.raw && p.saved === prev.saved && p.face === prev.face && store.same(r,read()) && write([[SET,p.face]]));
   };
 
-  // 章の写しと現在地を別の鍵で扱う。次章へ進む操作自体はまだ用意しない。
+  // 先に秋の写しを照合。冬の now を書き終えるまで写しは下書き。
   store.archive = r => {
     const n = r.state?.ch;
     if (!r.face || r.slot !== 'now' || !(n >= 1 && n <= 6) || !store.same(r,read())) return false;
+    if (H.noSave || ['future','unavailable'].includes(read('ch'+n).kind)) return false;
     return write([[key(r.face,'ch'+n),r.raw]]);
   };
   store.past = n => {
     const now = read(), s = now.state || read('bak').state;
     if (!Number.isInteger(n) || n < 1 || !(n < s?.ch)) return null;
     const r = read('ch'+n);
-    return r.face === now.face && r.state?.ch === n ? r : null;
+    return r.face === now.face && r.state?.ch === n && (n !== 1 || r.state.step === 'zz') ? r : null;
   };
-  let opened = {face:null, slot:'now', raw:null}, stale = false;
-  store.open = r => { opened = r; stale = false; };
+  let opened = {face:null, slot:'now', raw:null}, stale = false, lastRows;
+  store.open = r => {
+    opened = r; stale = false; lastRows = null;
+    // 途中で読取り自体が拒否されても、もう一方の章を含む控えを作る。
+    if (r.face && (r.slot === 'ch1' || r.state?.ch === 2)) {
+      try { lastRows = snapshot(r.face); } catch { /* 遊んでいる章の原文は手元にある */ }
+    }
+  };
+  store.inPast = () => opened.slot === 'ch1';
+  store.advance = (r, winter) => {
+    if (H.noSave || r.slot !== 'now' || r.state?.ch !== 1 || r.state.step !== 'zz' ||
+        !r.face || !store.same(r,read()) || store.check() !== 'ok' || store.inPast() ||
+        ['future','unavailable'].includes(read('bak').kind)) return null;
+    const raw = JSON.stringify(winter);
+    if (decode(raw).state?.ch !== 2 || !store.archive(r)) return null;
+    const col = H.flow.collect(null,r.state,winter);
+    if (!store.same(r,read()) || read('ch1').raw !== r.raw ||
+        !write([[key(r.face,'now'),raw],[key(r.face,'bak'),raw],[key(r.face,'col'),JSON.stringify(col)]])) return null;
+    const result = {face:r.face,slot:'now',raw,state:winter,kind:'ok'};
+    // 演出中の visibilitychange が、移行前の状態を書き戻すのを防ぐ。
+    stale = true;
+    return result;
+  };
+  function gather(face, now, past) {
+    const raw = get(key(face,'col'));
+    return H.flow.collect(raw,past,now);
+  }
+  store.collection = (r = read(), repair = false) => {
+    const latest = r.state || read('bak').state;
+    if (latest?.ch !== 2) return H.flow.collect(null,latest);
+    const past = store.past(1)?.state;
+    try {
+      const col = gather(r.face,latest,past);
+      if (repair && !H.noSave && r.state && store.same(r,read())) write([[key(r.face,'col'),JSON.stringify(col)]]);
+      return col;
+    } catch { return H.flow.collect(null,past,latest); }
+  };
   store.current = () => read(opened.slot);
   store.check = () => {
     if (stale) return 'conflict';
@@ -207,11 +266,19 @@
       H.world?.stow?.();
       const raw = JSON.stringify(H.S);
       result = store.check();
+      if (result === 'ok' && H.S.ch === 2 && H.flow && decode(raw).kind !== 'ok') result = 'failed';
       if (result === 'ok') {
         const face = opened.face || 'a', slot = opened.slot || 'now';
         if (slot !== 'now' && slot !== 'ch'+H.S.ch) throw Error('章の不一致');
         if (get(SET) === null) {
           if (!write([[key(face,slot), raw], [SET,face]])) throw Error('面を作れません');
+        } else if (H.flow && (H.S.ch === 2 || slot === 'ch1')) {
+          // 別画面の秋と冬のどちらの印も拾う。各章の財布や達成判定には使わない。
+          const now = slot === 'now' ? H.S : read().state;
+          const past = slot === 'ch1' ? H.S : read('ch1').state;
+          if (slot === 'ch1' && now && now.ch !== 2) throw Error('過去の章ではありません');
+          const col = gather(face,now,past);
+          if (!write([[key(face,slot),raw],[key(face,'col'),JSON.stringify(col)]])) throw Error('記録をのこせません');
         } else put(key(face,slot), raw);
         opened = {face,slot,raw,kind:'ok'};
       }
@@ -224,6 +291,7 @@
   store.exportRows = playing => {
     let rows = {};
     if (playing) {
+      if (lastRows) rows = { ...lastRows };
       if (opened.face && store.check() === 'ok') rows = snapshot(opened.face);
       H.world.stow();
       rows[opened.slot || 'now'] = JSON.stringify(H.S);
@@ -235,6 +303,7 @@
     delete rows.bak;
     const n = decode(rows.now).state?.ch;
     for (const slot of slots) if (slot.startsWith('ch') && +slot.slice(2) >= n) delete rows[slot];
+    if (n === 2 && H.flow) rows.col = JSON.stringify(H.flow.collect(rows.col,decode(rows.ch1 ?? null).state,decode(rows.now).state));
     return rows;
   };
   store.decode = decode;

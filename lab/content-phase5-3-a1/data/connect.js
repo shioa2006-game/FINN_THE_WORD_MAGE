@@ -75,7 +75,8 @@
       const k = words.map(t => (t.neg ? '-' : '') + t.w).join('+'); if (who.place) { const l = words.map(t => C.farHit(w, who.place, t)), f = C.far[who.place]; c.far = f && f.stop && f.stop(w, words) ? 'far' : l.includes('far:ok') ? 'far:ok' : l[l.length - 1]; if (c.far === 'far:ok') c.ok = 1; } if (who.map) c.ok = C.mapHit(w, who.map, k); return c;
     }
     const Y = who.bag ? [L.make(HV.thing(who.bag, who.bag, 0, 0), who.bag)] : null; // かごの中の 落としもの。その場に 出して、言葉を かける
-    let T; if (Y) T = Y; else if (who.name) { if (C.names[who.name]) { c.named = 1; return c; } T = C.callee(HV, w, who.name); if (!T.length) { c.faint = w.has(who.name); put({ id: who.name, d: HV.things[who.name] || {}, s: {} }, c.faint ? 'faint' : 'noname', last); return c; } } else T = L.targets(w.ents.filter(e => !e.gone), who.sel ? { sel: who.sel } : { id: who.id });
+    let T; if (Y) T = Y; else if (who.name) { if (C.names[who.name]) { c.named = 1; return c; } T = C.callee(HV, w, who.name); if (!T.length) { c.faint = w.has(who.name); put({ id: who.name, d: HV.things[who.name] || {}, s: {} }, c.faint ? 'faint' : 'noname', last); return c; } } else if (who.ids) T = w.ents.filter(e => !e.gone && who.ids.includes(e.id));
+    else T = L.targets(w.ents.filter(e => !e.gone), who.sel ? { sel: who.sel } : { id: who.id });
     const Z = !sp.to || sp.to.name || sp.to.place ? [] : L.targets(w.ents.filter(e => !e.gone), sp.to.sel ? { sel: sp.to.sel } : { id: sp.to.id });
     words.forEach(tok => T.forEach(e => {
       if (e.gone) return;
@@ -95,7 +96,7 @@
     return c;
   };
   C.marks = (w, c) => {
-    const o = [], add = (set, txt) => { if (!w.F(set)) o.push({ set, txt: txt || '' }); }; if (c.kind !== 'cast') return o; const hit = (id, ev) => c.R.some(r => r.e.id === id && (!ev || r.ev === ev));
+    const o = [], add = (set, txt) => { if (!w.F(set) && !o.some(q => q.set === set)) o.push({ set, txt: txt || '' }); }; if (c.kind !== 'cast') return o; const hit = (id, ev) => c.R.some(r => r.e.id === id && (!ev || r.ev === ev));
     if (c.ok && c.who.place) add('far_' + c.who.place); if (w.step === 'j2' && C.townLit(c)) add('far_town'); if (c.ok && c.who.map === 'compass') add('lake');
     if (w.step === 'x2' && c.who.name === 'pupilB') { const n = w.F('call1') ? 2 : 1; add('call' + n, C.part('x2').calls[n - 1]); }
     if (C.order(w.step) >= C.order('j6b') && c.letter === 'name' && c.who.name === 'nils' && hit('greatmirror', 'copy')) add('mirror3');

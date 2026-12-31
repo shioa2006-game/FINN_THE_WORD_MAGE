@@ -170,11 +170,25 @@
     star(c,-31,-21,10,cream);star(c,31,-24,6,cream);e(c,-35,-9,2,2,'#fff');
   }
   const ornaments={tategami:mane,muffler,ame:honey,ring:cords,pan:bread,drop,kona:powder};
+  // 冬毛のふわふわ。兎の耳の先と同じ青みの白に、抜けた毛を二本。
+  function fluff(c){
+    p(c,'M-32 13Q-51-4-30-18Q-31-32-13-31Q-6-45 9-33Q25-39 27-22Q44-18 36-2Q48 15 26 23Q18 39 4 33Q-13 46-21 29Q-41 29-32 13Z',
+      lg(c,-14,-26,16,33,'#fffde9','#edfbff','#b5d5ef','#83a6d6'),ink,3);
+    p(c,'M-28 1Q-24-14-12-10Q-8-25 3-20M-12 25Q-6 30 2 20Q12 24 17 15M19-9Q27-12 26 0',null,'#fffef2',4);
+    p(c,'M-10-23Q-19-45-37-36M10 26Q19 45 39 35',null,'#d1edff',2.4);
+    star(c,36,-32,8,cream); star(c,-38,29,5,'white');
+  }
   function draw(c,k){
+    if(H.S?.ch===2 && window.WinterIcons?.list.some(q=>q.id===k)){
+      const n=H.S.mods?.[k];
+      window.WinterIcons.draw(c,k,0,n?'forge'+n:'idle');
+      return;
+    }
     const slot=H.gear.EQ[k]?.slot;
     c.translate(64,64);
     frame(c,slot==='robe');
-    if(slot==='staff')U.staffIcon(c,k);
+    if(k==='fluff')fluff(c);
+    else if(slot==='staff')U.staffIcon(c,k);
     else if(slot==='robe')robe(c,k);
     else ornaments[k]?.(c);
   }

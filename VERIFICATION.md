@@ -1,5 +1,7 @@
 # 検証記録　言葉の魔法使いフィン v0.1.0
 
+[v0.5.0 第二章の本編検証](docs/phase5-3-b/VERIFICATION.md)（攻略と結末を含む）。以下は独立時の記録。
+
 2026-12-28　ONE PROMPT WORLDS Beyond9　第一章「塔は六つ、影は七つ」
 
 この文書は v0.1.0 の記録。戦闘の数字は v0.3.1 で変わったため、下の戦闘シミュレーションの結果は今の本編とは一致しない（[v0.3.1 の検証記録](docs/phase4-5/VERIFICATION.md)、`node tools/battle_test.cjs`）。

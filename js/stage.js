@@ -90,7 +90,7 @@
     const A = HV.beastArt[k] || HV.propArt[k]; o.mood = s.sleep ? 'sleep' : (e.t && (e.t.blind || e.t.stun)) ? 'daze' : (e.calmed || e.d.noHurt || e.gone === 'calm') ? 'calm' : e.mood || 'mad'; o.act = e._act || 0; o.charge = e.m && e.m.charge; o.noNil = e.noNil; if (s.stone && !/tera/.test(d.tags || '')) o.t = 0; if (s.up && HV.beastArt[k] && o.mood === 'calm') o.mood = 'open'; A && A(g, o);
   }
   const tintOf = (e,view) => { const s = view?view.r.veil:e.s, own = ' ' + (e.d.tags || '') + ' '; if (e.lost.length&&!O.owns(e)) return ['rgba(246,246,255,.86)', 1]; if (s.stone && !own.includes(' tera ')) return ['rgba(150,146,164,.86)']; if (s.burnt) return ['rgba(48,34,40,.72)']; if (s.stone && s.fire) return ['rgba(255,96,36,.5)']; if (s.ice) return ['rgba(150,214,246,.42)']; if (s.dim) return ['rgba(30,24,64,.6)']; if (s.cold) return ['rgba(130,180,235,.36)']; if (s.shock) return [`rgba(255,240,150,${(.2 + .2 * Math.abs(sin(G.t * 16))).toFixed(2)})`]; if (s.wet && !/\bak\b/.test(e.d.tags || '') && !e.d.water) return ['rgba(70,130,210,.22)']; if (s.light && !/lumi/.test(own)) return ['rgba(255,244,170,.42)']; return null; };
-  const low = e => e.kind==='bigtree'?e.y-150:O.pos(e).y - (e.kind === 'puddle' || e.kind === 'pond' ? 400 : 0); // 地面の水は、人の足もとより 下に描く
+  const low = e => e.d.z ?? (e.kind==='bigtree'?e.y-150:O.pos(e).y - (e.kind === 'puddle' || e.kind === 'pond' ? 400 : 0)); // 地面の水は、人の足もとより 下に描く
   function shadow(g, e, t) { if ((e.kind==='roofkite'&&e.y<=405) || e.d.art === 'none' || e.kind === 'pond' || e.d.noShadow) return; const b = G.box(e), h = e._h || 0, k = clamp(1 - h / 420, .4, 1), hid = e.s.hid; if (!hid) {
       // 遠くの影は広く薄く、接地部だけくっきり。光を持つものは床にも色を写す。
       const ground = Math.max(12,b.w*.56*k);
@@ -114,7 +114,7 @@
   function drawEnt(g, e, t) {
     if(e.kind==='shadow7')return;
     const view=O.owns(e)?O.info(e):null;
-    const b = G.dim(e), k = e._k; if (e.s.hid) { ghost(g, e, t); return; }
+    const b = G.dim(e), k = e._k; if (e.s.hid && e.kind !== 'greatmirror') { ghost(g, e, t); return; }
     // 谷の湯気・水草・橋の花は川と橋の輪郭に沿って描く。
     const gorge=(e.kind==='river'||e.kind==='bridge') && window.ObjectArt?.vivid?.gorge;
     const s=view ? view.r.rest : gorge && (e.s.flower||e.s.fire) ? {...e.s,flower:0,fire:0} : e.s;
@@ -209,12 +209,14 @@
     }
     c.setTransform(z*m.z,0,0,z*m.z,(m.x-ox)*z,(m.y-oy)*z);
     G.matrix=c.getTransform();
-    HV.plates.paint(c,Math.round(1600*z),false);
+    const winter = HV.S.ch === 2 && HV.winter;
+    const ground = winter && winter.background(c,t,dt);
+    if (!ground) HV.plates.paint(c,Math.round(1600*z),false);
     if (G.behind) G.behind(c, t); const E = W.ents.filter(e => !e.gone || e.fade > 0).sort((a, b) => low(a) - low(b)); G.order=E; E.forEach(e => shadow(c, e, t)); if (HV.ui && HV.ui.under) HV.ui.under(c, t); E.forEach(e => { if (e.gone && e.fade !== undefined) { e.fade -= dt * 1.6; c.save(); c.globalAlpha = Math.max(0, e.fade); drawEnt(c, e, t); c.restore(); } else drawEnt(c, e, t); });
     HV.castArt.links?.(c);
     const rb = HV.fx.rainbow; if (rb) { rb.a += dt; if (rb.a > 2.4) HV.fx.rainbow = null; else { c.save(); c.globalAlpha = sin(rb.a / 2.4 * Math.PI) * .7; ['#ff7a7a', '#ffb45e', '#ffe87a', '#8ae08a', '#7ab8ff', '#b08aff'].forEach((q2, i) => { c.beginPath(); c.arc(rb.x, rb.y + 30, rb.r - i * 8, Math.PI, 0); c.strokeStyle = q2; c.lineWidth = 8; c.stroke(); }); c.restore(); } }
-    if (lightmap(t)) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'multiply'; c.imageSmoothingEnabled = true; c.drawImage(lm, 0, 0, 200, 200 * vh / vw, 0, 0, cv.width, cv.height); c.restore(); E.forEach(e => { if (e.gone||e.s.hid||lights.has(e)) return; if (e.s.fire || e.s.light) { const b = G.body(e); P.glow(c, b.cx, b.cy, 70 + b.w * .3, e.s.fire ? '#ff9040' : '#ffeaa0', .34); } }); if (W.place === 'court' && G.time !== 'day') night(c, t); }
-    c.setTransform(z * m.z, 0, 0, z * m.z, (m.x - ox) * z, (m.y - oy) * z); HV.plates.finish(c); HV.fx.draw(c); if (HV.ui && HV.ui.over) HV.ui.over(c, t);
+    if (!ground && lightmap(t)) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'multiply'; c.imageSmoothingEnabled = true; c.drawImage(lm, 0, 0, 200, 200 * vh / vw, 0, 0, cv.width, cv.height); c.restore(); E.forEach(e => { if (e.gone||e.s.hid||lights.has(e)) return; if (e.s.fire || e.s.light) { const b = G.body(e); P.glow(c, b.cx, b.cy, 70 + b.w * .3, e.s.fire ? '#ff9040' : '#ffeaa0', .34); } }); if (W.place === 'court' && G.time !== 'day') night(c, t); }
+    c.setTransform(z * m.z, 0, 0, z * m.z, (m.x - ox) * z, (m.y - oy) * z); if (ground) winter.foreground(c,t); else HV.plates.finish(c); HV.fx.draw(c); if (HV.ui && HV.ui.over) HV.ui.over(c, t);
     if (G.flash > 0) { c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = `rgba(255,253,240,${Math.min(HV.opts.calm ? .12 : .75, G.flash).toFixed(2)})`; c.fillRect(0, 0, cv.width, cv.height); G.flash -= dt * 2.4; } if (HV.ui && HV.ui.frame) HV.ui.frame(t);
   };
   const night = (g, t) => { if (G.win7 && G.tower7) P.glow(g,800,156,58,'#ffe68b',.72); [[630, 372], [890, 372], [680, 372], [842, 372]].forEach(q => P.glow(g, q[0], q[1] - 26, 44, '#ffcf70', .7)); if (G.time === 'night') for (let i = 0; i < 40; i++) P.star(g, HV.hash(i * 3) * 1600, HV.hash(i * 7) * 190, 3 + HV.hash(i) * 4 * (1 + sin(t * 2 + i) * .4), 'rgba(255,250,220,.8)'); };
@@ -224,9 +226,11 @@
   W.add = def => { const e = L.make(def, def.id); e.x = def.x; e.y = def.y; ['flip', 'mood', 'seed', 'noPick', 'open', 'staff', 'robe', 'grp', 'talkTo', 'lift', 'noNil', 'noBun', 'tone', 'wander', 'calmed', 'hang', 'tilt', 'mark'].forEach(k => { if (def[k] !== undefined) e[k] = def[k]; }); if (def.st) Object.assign(e.s, def.st); if (def.init && def.plan) { e.m = {}; def.init(e, {}); } W.ents.push(e); return e; };
   W.drop = id => { W.ents = W.ents.filter(e => e.id !== id); };
   const PERSIST = ['s', 'size', 'lost', 'x', 'y', 'open', 'gone', 'calmed'];
-  W.stow = () => { if (!W.place || W.fighting) return; const o = {}; W.ents.forEach(e => { if (e.d.person || e.d.temp || e.kind === 'libra' || e.kind === 'shika') return; const q = {}; let ch = 0; const z = L.make(e.d, e.id); Object.keys(z.s).forEach(k => { if (e.s[k] !== z.s[k]) { (q.s = q.s || {})[k] = e.s[k]; ch = 1; } }); if (e.size !== z.size) { q.size = e.size; ch = 1; } if (e.lost.length !== z.lost.length) { q.lost = e.lost; ch = 1; } const X = e._tw ? e._tw.x1 : e.x, Y = e._tw ? e._tw.y1 : e.y; if (Math.abs(X - e.d.x) > 2 || Math.abs(Y - e.d.y) > 2) { q.x = X; q.y = Y; ch = 1; } if (e.open) { q.open = 1; ch = 1; } if (e.gone) { q.gone = e.gone; ch = 1; } if (e.calmed) { q.calmed = 1; ch = 1; } if (ch) o[e.id] = q; }); HV.S.ents[W.place] = o; };
+  W.stow = () => HV.S.ch === 2 ? Ch2.withoutCopies(HV,W.ents,stow) : stow();
+  const stow = () => { if (!W.place || W.fighting) return; const o = {}; W.ents.forEach(e => { if (e.d.person || e.d.temp || e.kind === 'libra' || e.kind === 'shika') return; const q = {}; let ch = 0; const z = L.make(e.d, e.id); if (HV.S.ch === 2) Object.assign(z.s,e.d.st);
+      Object.keys(HV.S.ch === 2 ? e.s : z.s).forEach(k => { if (e.s[k] !== z.s[k]) { (q.s = q.s || {})[k] = e.s[k]; ch = 1; } }); if (e.size !== z.size) { q.size = e.size; ch = 1; } if (e.lost.length !== z.lost.length) { q.lost = e.lost; ch = 1; } const X = e._tw ? e._tw.x1 : e.x, Y = e._tw ? e._tw.y1 : e.y; if (Math.abs(X - e.d.x) > 2 || Math.abs(Y - e.d.y) > 2) { q.x = X; q.y = Y; ch = 1; } if (e.open && !e.d.open) { q.open = 1; ch = 1; } if (e.gone) { q.gone = e.gone; ch = 1; } if (e.calmed) { q.calmed = 1; ch = 1; } if (ch) o[e.id] = q; }); HV.S.ents[W.place] = o; };
   W.build = place => { const def = HV.places[place], sv = HV.S.ents[place] || {}; W.place = place; G.order=[];G.hot=null; W.scene = HV.scenes[place]; W.ents = []; W.fighting = 0; G.amb = null; HV.fx.clear(); G.time = def.time ? def.time(HV.S) : 'day'; def.ents(HV.S).filter(Boolean).forEach(d => { const e = W.add(d), q = sv[e.id]; if (q && !d.temp && !d.person) { Object.keys(q).forEach(k => { if (k === 's') Object.assign(e.s, q.s); else e[k] = Array.isArray(q[k]) ? q[k].slice() : q[k]; }); } }); W.ents = W.ents.filter(e => !e.gone); G.look(); G.snap(); G.tower7 = G.win7 = def.tower7?.() ? 1 : 0; };
   // ひとつ前へ もどすための 写し
-  W.snap = () => W.ents.map(e => ({ e, s: Object.assign({}, e.s), size: e.size, lost: e.lost.slice(), x: e._tw ? e._tw.x1 : e.x, y: e._tw ? e._tw.y1 : e.y, gone: e.gone, open: e.open, calmed: e.calmed }));
-  W.back = z => { W.ents = z.map(q => { const e = q.e; e.s = Object.assign({}, q.s); e.size = q.size; e.lost = q.lost.slice(); e._tw = null; e._dy = 0; e.x = q.x; e.y = q.y; e.gone = q.gone; e.fade = undefined; e.open = q.open; e.calmed = q.calmed; return e; }); };
+  W.snap = () => W.ents.map(e => ({ e, copies:e.copies && JSON.parse(JSON.stringify(e.copies)), s: Object.assign({}, e.s), size: e.size, lost: e.lost.slice(), x: e._tw ? e._tw.x1 : e.x, y: e._tw ? e._tw.y1 : e.y, gone: e.gone, open: e.open, calmed: e.calmed }));
+  W.back = z => { W.ents = z.map(q => { const e = q.e; e.copies = q.copies && JSON.parse(JSON.stringify(q.copies)); e.s = Object.assign({}, q.s); e.size = q.size; e.lost = q.lost.slice(); e._tw = null; e._dy = 0; e.x = q.x; e.y = q.y; e.gone = q.gone; e.fade = undefined; e.open = q.open; e.calmed = q.calmed; return e; }); };
 })();

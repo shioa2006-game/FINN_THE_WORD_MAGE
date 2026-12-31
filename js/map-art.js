@@ -201,13 +201,14 @@
 
   // 最後の絵を一枚だけ持つ。札と残数は開くたびに更新し、絵に関わる状態が変わった時だけ描き直す。
   let plate, last;
-  art.clear = () => { if (plate) plate.width = 0; plate = last = null; };
+  art.clear = () => { if (plate) plate.width = 0; plate = last = null; window.WinterMaps?.clear(); };
   art.paint = w => {
     const restored = HV.S.white;
     const state = {
       wet: !HV.at('depart') || !!restored.fountain,
       fire: !HV.at('depart') || !!restored.fireplace,
-      crossed: HV.F('crossed'), inner: !!HV.places.ruin2?.open(), tower7: !!HV.places.court?.tower7?.()
+      crossed: HV.F('crossed'), inner: !!HV.places.ruin2?.open(), tower7: !!HV.places.court?.tower7?.(),
+      cleared: HV.S.step === 'zz'
     };
     const key = JSON.stringify(state);
     if (!plate || key !== last) {
@@ -220,7 +221,11 @@
       c.setTransform(2, 0, 0, 2, 0, 0);
       c.lineCap = c.lineJoin = 'round';
       hills(c); fields(c); woods(c); roads(c);
-      art.campus(c, state); art.gorge(c, state); art.country(c, state);
+      // DEC-126。大広間の星を七本目の塔に置き換える。札は冬の地図から。
+      const seventh = state.tower7 && state.cleared && window.WinterMaps?.seventh;
+      art.campus(c, seventh ? {...state, tower7:false} : state);
+      if (seventh) seventh(c);
+      art.gorge(c, state); art.country(c, state);
       compass(c); border(c);
       last = key;
     }

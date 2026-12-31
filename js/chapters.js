@@ -67,13 +67,19 @@
           d[k] = v;
         }
       }
-      d.scenes = { ...d.scenes, title: first.scenes.title };
-      check(d);
-      ready.set(id, d);
-      return d;
+      return register(id, d);
     })();
     loading.set(id, work);
     try { return await work; } finally { loading.delete(id); }
+  }
+
+  // 本編から同期で読んだ章も、分割して読んだ章と同じ検査を通す。
+  function register(id, tables) {
+    if (!Number.isInteger(id) || id < 2 || ready.has(id)) throw Error('章番号が不正または重複しています');
+    const d = { ...tables, id, scenes: { ...tables.scenes, title:first.scenes.title } };
+    check(d);
+    ready.set(id, d);
+    return d;
   }
 
   // 旧舞台を退避・切離し後、状態と舞台を載せる直前に同期的に呼ぶ。
@@ -85,5 +91,5 @@
     H.plates.clear(); H.objects.clear(); H.mapArt.clear();
     current = next;
   }
-  H.chapters = { get current() { return current; }, get: id => ready.get(id), load, provide, select };
+  H.chapters = { get current() { return current; }, get: id => ready.get(id), load, provide, register, select };
 })(window.HV);

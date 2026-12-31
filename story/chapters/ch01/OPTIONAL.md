@@ -318,7 +318,7 @@
 | <a id="ch01-01133"></a>[ch01-01133](../../../js/sides.js#L165) | 案内 | 地図の 場所の下に「白」「影」の数が 出ている。のこっている数だ。 | SD.freeHints |
 | <a id="ch01-01134"></a>[ch01-01134](../../../js/sides.js#L165) | 案内 | 白いもの：もとは どんなものだったかを 読んで、ぬけた言葉を ひとつ かけ直す。 | 同上 |
 | <a id="ch01-01135"></a>[ch01-01135](../../../js/sides.js#L165) | 案内 | 影だけの忘れもの：地面の 青い影を さわって「ノン・ニル」。中庭と 丘をのぞく、六つの場所に ひとつずつ。 | 同上 |
-| <a id="ch01-01429"></a>[ch01-01429](../../../js/book.js#L74) | 店頭 | 「……いらっしゃい……（とても ちいさい声）」 | K.shop |
+| <a id="ch01-01429"></a>[ch01-01429](../../../js/book.js#L80) | 店頭 | 「……いらっしゃい……（とても ちいさい声）」 | K.shop |
 
 <a id="things"></a>
 
@@ -618,9 +618,9 @@
 | <a id="ch01-01491"></a>[ch01-01491](../../../js/play.js#L67) | 読解 | 人が つくった ものである | TR / made |
 | <a id="ch01-01492"></a>[ch01-01492](../../../js/play.js#L67) | 読解 | おいしく 食べられる | TR / food |
 | <a id="ch01-01493"></a>[ch01-01493](../../../js/play.js#L67) | 読解 | ふわふわ している | TR / fluffy |
-| <a id="ch01-01494"></a>[ch01-01494](../../../js/play.js#L73) | 調査 | &lt;h2&gt;字を よみとく&lt;small&gt;三つに 共通する性質は？&lt;/small&gt;&lt;/h2&gt;&lt;div class="learn" style="--h:${WD\[w\].hue}"&gt;&lt;div class="g" style="width:84px;height:84px"&gt;${P.svg(w)}&lt;/div&gt;&lt;/div&gt;&lt;div class="read3"&gt;${kinds.map((k, i) =&gt; \`&lt;figure&gt;&lt;canvas width="296" height="248" data-k="${k}"&gt;&lt;/canvas&gt;${U.esc((HV.things\[k\] &#124;&#124; HV.beasts\[k\]).name)}&lt;/figure&gt;\`).join('')}&lt;/div&gt;&lt;div class="opts"&gt;${ord.map(i =&gt; \`&lt;button type="button" class="btn" data-i="${i}"&gt;${TR\[c\[i\]\]\[0\]}&lt;/button&gt;\`).join('')}&lt;/div&gt;&lt;p class="hintx" style="text-align:center;min-height:1.6em"&gt;&lt;/p&gt; | Y.read |
-| <a id="ch01-01495"></a>[ch01-01495](../../../js/play.js#L74) | 調査 | ……ちがう。「${defOf(x\[0\]).name}」には 当てはまらない。${miss &gt; 1 ? 'なら、のこりは……。' : ''} | Y.read<br>!(+b.dataset.i === 0) |
-| <a id="ch01-01496"></a>[ch01-01496](../../../js/play.js#L91) | 調査 | &lt;div class="learn" style="--h:${o.hue}"&gt;&lt;p&gt;${self ? '自分で よみといた！' : 'あたらしい 言葉'}&lt;/p&gt;&lt;div class="g"&gt;${P.svg(w)}&lt;/div&gt;&lt;h2&gt;${o.kana}&lt;/h2&gt;&lt;div class="faces"&gt;${w === 'non' ? \`&lt;div style="grid-column:1/-1"&gt;&lt;small&gt;直後の 一語を、裏がえす&lt;/small&gt;&lt;b&gt;〜で ない&lt;/b&gt;&lt;/div&gt;\` : \`&lt;div&gt;&lt;small&gt;「どれを」に おくと&lt;/small&gt;&lt;b&gt;${o.adj}もの&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;small&gt;「どうする」に おくと&lt;/small&gt;&lt;b&gt;${o.do}&lt;/b&gt;&lt;/div&gt;\`}&lt;/div&gt;&lt;p&gt;${o.gloss}&lt;/p&gt;&lt;button type="button" class="btn gold" data-x&gt;おぼえた！&lt;/button&gt;&lt;/div&gt; | Y.learn<br>!(S.words.includes(w)) |
+| <a id="ch01-01494"></a>[ch01-01494](../../../js/play.js#L74) | 調査 | &lt;h2&gt;字を よみとく&lt;small&gt;三つに 共通する性質は？&lt;/small&gt;&lt;/h2&gt;&lt;div class="learn" style="--h:${WD\[w\].hue}"&gt;&lt;div class="g" style="width:84px;height:84px"&gt;${P.svg(w)}&lt;/div&gt;&lt;/div&gt;&lt;div class="read3"&gt;${kinds.map((k, i) =&gt; \`&lt;figure&gt;&lt;canvas width="296" height="248" data-k="${k}"&gt;&lt;/canvas&gt;${U.esc((HV.things\[k\] &#124;&#124; HV.beasts\[k\]).name)}&lt;/figure&gt;\`).join('')}&lt;/div&gt;&lt;div class="opts"&gt;${ord.map(i =&gt; \`&lt;button type="button" class="btn" data-i="${i}"&gt;${TR\[c\[i\]\]\[0\]}&lt;/button&gt;\`).join('')}&lt;/div&gt;&lt;p class="hintx" style="text-align:center;min-height:1.6em"&gt;&lt;/p&gt; | Y.read |
+| <a id="ch01-01495"></a>[ch01-01495](../../../js/play.js#L75) | 調査 | ……ちがう。「${defOf(x\[0\]).name}」には 当てはまらない。${miss &gt; 1 ? 'なら、のこりは……。' : ''} | Y.read<br>!(+b.dataset.i === 0) |
+| <a id="ch01-01496"></a>[ch01-01496](../../../js/play.js#L92) | 調査 | &lt;div class="learn" style="--h:${o.hue}"&gt;&lt;p&gt;${self ? '自分で よみといた！' : 'あたらしい 言葉'}&lt;/p&gt;&lt;div class="g"&gt;${P.svg(w)}&lt;/div&gt;&lt;h2&gt;${o.kana}&lt;/h2&gt;&lt;div class="faces"&gt;${w === 'non' ? \`&lt;div style="grid-column:1/-1"&gt;&lt;small&gt;直後の 一語を、裏がえす&lt;/small&gt;&lt;b&gt;〜で ない&lt;/b&gt;&lt;/div&gt;\` : \`&lt;div&gt;&lt;small&gt;「どれを」に おくと&lt;/small&gt;&lt;b&gt;${o.adj}もの&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;small&gt;「どうする」に おくと&lt;/small&gt;&lt;b&gt;${o.do}&lt;/b&gt;&lt;/div&gt;\`}&lt;/div&gt;&lt;p&gt;${o.gloss}&lt;/p&gt;&lt;button type="button" class="btn gold" data-x&gt;おぼえた！&lt;/button&gt;&lt;/div&gt; | Y.learn<br>!(S.words.includes(w)) |
 
 <a id="gear"></a>
 
@@ -628,41 +628,41 @@
 
 | ID・出典 | 区分／話者 | 原文・指示 | 呼出箇所・条件 |
 |---|---|---|---|
-| <a id="ch01-01364"></a>[ch01-01364](../../../js/gear.js#L12) | 名称 | 見習いの杖 | G.EQ / mebae |
-| <a id="ch01-01365"></a>[ch01-01365](../../../js/gear.js#L12) | 説明 | だれもが はじめに もらう、まっすぐな枝。 | 同上 |
-| <a id="ch01-01366"></a>[ch01-01366](../../../js/gear.js#L13) | 名称 | 樫の杖 | G.EQ / kashi |
-| <a id="ch01-01367"></a>[ch01-01367](../../../js/gear.js#L13) | 説明 | 魔法の力 +1。ずっしりと たのもしい。 | 同上 |
-| <a id="ch01-01368"></a>[ch01-01368](../../../js/gear.js#L14) | 名称 | 火打ちの杖 | G.EQ / hiuchi |
-| <a id="ch01-01369"></a>[ch01-01369](../../../js/gear.js#L14) | 説明 | 魔法の力 +1。「イグ」は さらに +2。鍛冶場の仕事のあじ。 | 同上 |
-| <a id="ch01-01370"></a>[ch01-01370](../../../js/gear.js#L15) | 名称 | 風切りの杖 | G.EQ / kazakiri |
-| <a id="ch01-01371"></a>[ch01-01371](../../../js/gear.js#L15) | 説明 | 魔法の力 +2。「ヴェル」は さらに +3。 | 同上 |
-| <a id="ch01-01372"></a>[ch01-01372](../../../js/gear.js#L16) | 名称 | いかずちの枝 | G.EQ / inazuma |
-| <a id="ch01-01373"></a>[ch01-01373](../../../js/gear.js#L16) | 説明 | 魔法の力 +3。「トール」は さらに +3。カミナリジカの 落とし角。 | 同上 |
-| <a id="ch01-01374"></a>[ch01-01374](../../../js/gear.js#L17) | 名称 | 影ぼうしの杖 | G.EQ / kage |
-| <a id="ch01-01375"></a>[ch01-01375](../../../js/gear.js#L17) | 説明 | 魔法の力 +4。だれのものだったのか、だれも おぼえていない杖。 | 同上 |
-| <a id="ch01-01376"></a>[ch01-01376](../../../js/gear.js#L18) | 名称 | 制服のケープ | G.EQ / seifuku |
-| <a id="ch01-01377"></a>[ch01-01377](../../../js/gear.js#L18) | 説明 | ハルヴェルン魔法学院の、ぶどう色のケープ。 | 同上 |
-| <a id="ch01-01378"></a>[ch01-01378](../../../js/gear.js#L19) | 名称 | 旅人のマント | G.EQ / tabi |
-| <a id="ch01-01379"></a>[ch01-01379](../../../js/gear.js#L19) | 説明 | HP +12。雨にも風にも まけない。 | 同上 |
-| <a id="ch01-01380"></a>[ch01-01380](../../../js/gear.js#L20) | 名称 | 苔のローブ | G.EQ / koke |
-| <a id="ch01-01381"></a>[ch01-01381](../../../js/gear.js#L20) | 説明 | HP +20。トロルの おばあちゃんの 手編み。 | 同上 |
-| <a id="ch01-01382"></a>[ch01-01382](../../../js/gear.js#L21) | 名称 | 七番目のケープ | G.EQ / seven |
-| <a id="ch01-01383"></a>[ch01-01383](../../../js/gear.js#L21) | 説明 | HP +26、声 +6。校章の塔が、なぜか 七本。 | 同上 |
-| <a id="ch01-01384"></a>[ch01-01384](../../../js/gear.js#L22) | 名称 | （なし） | G.EQ / none |
-| <a id="ch01-01385"></a>[ch01-01385](../../../js/gear.js#L23) | 名称 | 獅子の たてがみ | G.EQ / tategami |
-| <a id="ch01-01386"></a>[ch01-01386](../../../js/gear.js#L23) | 説明 | HP +8、声 +4。にぎると、どうどうと した気分になる。 | 同上 |
-| <a id="ch01-01387"></a>[ch01-01387](../../../js/gear.js#L24) | 名称 | ながい ながい マフラー | G.EQ / muffler |
-| <a id="ch01-01388"></a>[ch01-01388](../../../js/gear.js#L24) | 説明 | 息 +1。ひと息で 唱えられる言葉が、ひとつ ふえる。 | 同上 |
-| <a id="ch01-01389"></a>[ch01-01389](../../../js/gear.js#L25) | 名称 | はちみつの こびん | G.EQ / ame |
-| <a id="ch01-01390"></a>[ch01-01390](../../../js/gear.js#L25) | 説明 | 毎回の 声のもどりが +1。 | 同上 |
-| <a id="ch01-01391"></a>[ch01-01391](../../../js/gear.js#L26) | 名称 | なかよしの ひも | G.EQ / ring |
-| <a id="ch01-01392"></a>[ch01-01392](../../../js/gear.js#L26) | 説明 | HP +6、息 +1、声のもどり +1。三人で おそろい。 | 同上 |
-| <a id="ch01-01393"></a>[ch01-01393](../../../js/gear.js#L29) | 名称 | 焼きたてパン | G.ITEMS / pan |
-| <a id="ch01-01394"></a>[ch01-01394](../../../js/gear.js#L29) | 説明 | みんなのHPを 18 回復 | 同上 |
-| <a id="ch01-01395"></a>[ch01-01395](../../../js/gear.js#L30) | 名称 | 声の ドロップ | G.ITEMS / drop |
-| <a id="ch01-01396"></a>[ch01-01396](../../../js/gear.js#L30) | 説明 | 声を 12 回復 | 同上 |
-| <a id="ch01-01397"></a>[ch01-01397](../../../js/gear.js#L31) | 名称 | めくらまし粉 | G.ITEMS / kona |
-| <a id="ch01-01398"></a>[ch01-01398](../../../js/gear.js#L31) | 説明 | 相手すべての目を くらませ、ねらいを はずさせる（ぜんいんへの 大技には きかない） | 同上 |
+| <a id="ch01-01364"></a>[ch01-01364](../../../js/gear.js#L17) | 名称 | 見習いの杖 | G.EQ / mebae |
+| <a id="ch01-01365"></a>[ch01-01365](../../../js/gear.js#L17) | 説明 | だれもが はじめに もらう、まっすぐな枝。 | 同上 |
+| <a id="ch01-01366"></a>[ch01-01366](../../../js/gear.js#L18) | 名称 | 樫の杖 | G.EQ / kashi |
+| <a id="ch01-01367"></a>[ch01-01367](../../../js/gear.js#L18) | 説明 | 魔法の力 +1。ずっしりと たのもしい。 | 同上 |
+| <a id="ch01-01368"></a>[ch01-01368](../../../js/gear.js#L19) | 名称 | 火打ちの杖 | G.EQ / hiuchi |
+| <a id="ch01-01369"></a>[ch01-01369](../../../js/gear.js#L19) | 説明 | 魔法の力 +1。「イグ」は さらに +2。鍛冶場の仕事のあじ。 | 同上 |
+| <a id="ch01-01370"></a>[ch01-01370](../../../js/gear.js#L20) | 名称 | 風切りの杖 | G.EQ / kazakiri |
+| <a id="ch01-01371"></a>[ch01-01371](../../../js/gear.js#L20) | 説明 | 魔法の力 +2。「ヴェル」は さらに +3。 | 同上 |
+| <a id="ch01-01372"></a>[ch01-01372](../../../js/gear.js#L21) | 名称 | いかずちの枝 | G.EQ / inazuma |
+| <a id="ch01-01373"></a>[ch01-01373](../../../js/gear.js#L21) | 説明 | 魔法の力 +3。「トール」は さらに +3。カミナリジカの 落とし角。 | 同上 |
+| <a id="ch01-01374"></a>[ch01-01374](../../../js/gear.js#L22) | 名称 | 影ぼうしの杖 | G.EQ / kage |
+| <a id="ch01-01375"></a>[ch01-01375](../../../js/gear.js#L22) | 説明 | 魔法の力 +4。だれのものだったのか、だれも おぼえていない杖。 | 同上 |
+| <a id="ch01-01376"></a>[ch01-01376](../../../js/gear.js#L23) | 名称 | 制服のケープ | G.EQ / seifuku |
+| <a id="ch01-01377"></a>[ch01-01377](../../../js/gear.js#L23) | 説明 | ハルヴェルン魔法学院の、ぶどう色のケープ。 | 同上 |
+| <a id="ch01-01378"></a>[ch01-01378](../../../js/gear.js#L24) | 名称 | 旅人のマント | G.EQ / tabi |
+| <a id="ch01-01379"></a>[ch01-01379](../../../js/gear.js#L24) | 説明 | HP +12。雨にも風にも まけない。 | 同上 |
+| <a id="ch01-01380"></a>[ch01-01380](../../../js/gear.js#L25) | 名称 | 苔のローブ | G.EQ / koke |
+| <a id="ch01-01381"></a>[ch01-01381](../../../js/gear.js#L25) | 説明 | HP +20。トロルの おばあちゃんの 手編み。 | 同上 |
+| <a id="ch01-01382"></a>[ch01-01382](../../../js/gear.js#L26) | 名称 | 七番目のケープ | G.EQ / seven |
+| <a id="ch01-01383"></a>[ch01-01383](../../../js/gear.js#L26) | 説明 | HP +26、声 +6。校章の塔が、なぜか 七本。 | 同上 |
+| <a id="ch01-01384"></a>[ch01-01384](../../../js/gear.js#L27) | 名称 | （なし） | G.EQ / none |
+| <a id="ch01-01385"></a>[ch01-01385](../../../js/gear.js#L28) | 名称 | 獅子の たてがみ | G.EQ / tategami |
+| <a id="ch01-01386"></a>[ch01-01386](../../../js/gear.js#L28) | 説明 | HP +8、声 +4。にぎると、どうどうと した気分になる。 | 同上 |
+| <a id="ch01-01387"></a>[ch01-01387](../../../js/gear.js#L29) | 名称 | ながい ながい マフラー | G.EQ / muffler |
+| <a id="ch01-01388"></a>[ch01-01388](../../../js/gear.js#L29) | 説明 | 息 +1。ひと息で 唱えられる言葉が、ひとつ ふえる。 | 同上 |
+| <a id="ch01-01389"></a>[ch01-01389](../../../js/gear.js#L30) | 名称 | はちみつの こびん | G.EQ / ame |
+| <a id="ch01-01390"></a>[ch01-01390](../../../js/gear.js#L30) | 説明 | 毎回の 声のもどりが +1。 | 同上 |
+| <a id="ch01-01391"></a>[ch01-01391](../../../js/gear.js#L31) | 名称 | なかよしの ひも | G.EQ / ring |
+| <a id="ch01-01392"></a>[ch01-01392](../../../js/gear.js#L31) | 説明 | HP +6、息 +1、声のもどり +1。三人で おそろい。 | 同上 |
+| <a id="ch01-01393"></a>[ch01-01393](../../../js/gear.js#L34) | 名称 | 焼きたてパン | G.ITEMS / pan |
+| <a id="ch01-01394"></a>[ch01-01394](../../../js/gear.js#L34) | 説明 | みんなのHPを 18 回復 | 同上 |
+| <a id="ch01-01395"></a>[ch01-01395](../../../js/gear.js#L35) | 名称 | 声の ドロップ | G.ITEMS / drop |
+| <a id="ch01-01396"></a>[ch01-01396](../../../js/gear.js#L35) | 説明 | 声を 12 回復 | 同上 |
+| <a id="ch01-01397"></a>[ch01-01397](../../../js/gear.js#L36) | 名称 | めくらまし粉 | G.ITEMS / kona |
+| <a id="ch01-01398"></a>[ch01-01398](../../../js/gear.js#L36) | 説明 | 相手すべての目を くらませ、ねらいを はずさせる（ぜんいんへの 大技には きかない） | 同上 |
 
 <a id="words"></a>
 

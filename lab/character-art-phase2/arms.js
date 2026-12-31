@@ -19,6 +19,12 @@
  };
  function staff(c,o,pin){
   const {staff:s,lod:q,icon}=o;
+  // 握りと親指の間で差し込む。杖頭と詠唱の起点は同じ変換の中に置く。
+  if(!icon&&o.drawStaff?.(c,o)){
+    if(pin)pin(0,125);
+    if(o.cast+o.ready>0)glow(c,0,125,51,'#cbfaff',.67*(o.cast+o.ready));
+    return;
+  }
   const timber=wood[s]||wood.mebae, paint=stones[s];
   at(c,0,0,[icon?1.32:1,icon?1:(length[s]||129)/125],0,()=>{
    p(c,'M-5-21Q-9-24-3-28L5-27Q9-26 6-12L5 50L8 81H-7L-5 47Z',lg(c,-6,0,7,0,...timber),ink,2);
@@ -58,6 +64,7 @@
    }
    rr(c,-9,71,18,11,4,U.gold(c,-8,70,17,5),rim,1.8);
    p(c,'M-7 77L7 77',null,'#ffe097',1.5);
+   if(!icon)o.drawBands?.(c,o);
    if(pin)pin(0,125);
    if(o.cast+o.ready>0)glow(c,0,125,51,(paint||['#fff4ab'])[0],.67*(o.cast+o.ready));
   });

@@ -1,5 +1,7 @@
 # Phase 5.1-E　5.1-B〜D の独立コードレビュー
 
+第二章での追跡結果は [C1・C2・C3・C5](../phase5-3-b/SAVE.md) と [C4](../phase5-3-b/MAGIC.md) に記録した。以下は統合前のレビュー。
+
 [改修と検証](RESULTS.md) ／ [保護の改修](PROTECTION.md) ／ [保存の設計](STORAGE.md) ／ [改修計画](PLAN.md) ／ [章間設計](../../story/09_CHAPTER_FLOW.md)
 
 - 比べた範囲　`0c80851`（改修前）から `8702457`（5.1-D）まで。行番号は `8702457` のもの。

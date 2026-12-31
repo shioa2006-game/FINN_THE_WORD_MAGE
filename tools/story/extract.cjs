@@ -5,10 +5,22 @@ const jp = /[ぁ-ゖァ-ヺ一-龠々…！？。]/;
 const helpers = {drill:'d1',decodeNon:'l1',libfight:'l2',kabu:'g1',letter:'e1',credits:'s2',libra:'b1'};
 const cue = /^(go|up|down|se|W\.(add|drop)|G\.(look|move|poke)|X\.(add|ev|burst)|HV\.(give|gain|wait|audio\.(play|stop)|castArt\.cue)|U\.(fade|title)|Y\.(battle|learn)|drill|libfight|kabu|letter|decodeNon|credits)$/;
 const join = parts => parts.filter(Boolean).join(' / ');
+// 共通コードにある第二章だけの行動・印。第一章でも立つ noFlee 等は残す。
+const winterBattle = new Set([
+  'b.opt.winter','cfg.winter','fin.t.still','e.t.still','u.t.still','h.linked','e.m?.pop',
+  'g.t.dodge','st.shield','it?.sign','HV.bt.away?.[sp.who?.name]','HV.bt.away?.[sp.to?.name]',
+  "act.k==='command'","act.k==='tag'","st.act==='sing'","st.act==='nanori'","act==='sing'","act==='nanori'"
+]);
+const autumn = file => expr => {
+  const key=expr.replace(/\s+/g,'');
+  if (key==='HV.S.ch===2') return false;
+  if (key==='HV.S.ch!==2') return true;
+  if ((file==='fight' || file==='battle') && winterBattle.has(key)) return false;
+};
 function extract(read) {
   const rows=[], steps=[], review=[], names={}, places={};
   for (const file of files) {
-    const {ast,raw,compact,context,parts} = source(read(file).replace(/\r\n?/g,'\n'));
+    const {ast,raw,compact,context,parts} = source(read(file).replace(/\r\n?/g,'\n'),autumn(file));
     if (file.startsWith('scenes/')) {
       visit(ast,n=>{
         if (n.type!=='AssignmentExpression' || !raw(n.left).startsWith('S.')) return;
@@ -42,7 +54,8 @@ function extract(read) {
       if (!(isString || file==='story' && (assignment || isCall && cue.test(raw(n.callee))))) return;
       const music = ['story','sides'].includes(file) && string(n) && path.at(-1)?.key?.name==='bgm';
       if (isString && !music && !jp.test(raw(n)) && !/(?:^|[\x60'"\s\\]|\\n)@\w|[a-z-]\||\$\{/.test(raw(n))) return;
-      const {scope,keys,calls,cond,group,array} = context(n,path);
+      const {scope,keys,calls,cond,group,array,visible} = context(n,path);
+      if (!visible || file==='play' && scope==='TR.mira') return false;
       const [a,b] = keys, last=keys.at(-1), av=vals(array);
       const helper = scope==='ST.fightCfg' && a==='shika' ? 'shika' : Object.hasOwn(helpers,scope) ? scope : '';
       const id = group || (helper==='shika'?'r3':helpers[helper]);

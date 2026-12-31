@@ -4,9 +4,14 @@
   const HV = root.HV = root.HV || {};
   const G = HV.gear = {};
   G.NEED = [0, 0, 20, 80, 150, 215, 330, 470, 640, 840, 1080]; // その段になるのに必要な 経験の合計
-  G.MAXLV = 10;
-  G.lvOf = exp => { let l = 1; while (l < G.MAXLV && exp >= G.NEED[l + 1]) l++; return l; };
-  G.base = lv => ({ hp: 26 + 6 * (lv - 1), voice: 10 + 3 * (lv - 1), breath: [3, 4, 5, 5, 6, 7, 7, 8, 8, 9][lv - 1], power: 3 + Math.floor((lv - 1) * .75) });
+  // 経験の余りは第一章でも保存する。表紙の履歴など、今遊んでいる章と違うときだけ章番号を渡す。
+  const winter = ch => ch === 2 && root.Ch2?.level;
+  Object.defineProperty(G, 'MAXLV', { get: () => winter(HV.S?.ch)?.max || 10 });
+  G.lvOf = (exp, ch = HV.S?.ch) => {
+    if (winter(ch)) return root.Ch2.level.of(exp);
+    let l = 1; while (l < 10 && exp >= G.NEED[l + 1]) l++; return l;
+  };
+  G.base = lv => lv > 10 && root.Ch2?.level ? root.Ch2.level.base(lv) : ({ hp: 26 + 6 * (lv - 1), voice: 10 + 3 * (lv - 1), breath: [3, 4, 5, 5, 6, 7, 7, 8, 8, 9][lv - 1], power: 3 + Math.floor((lv - 1) * .75) });
   G.lotta = lv => ({ hp: 34 + 7 * (lv - 1), atk: Math.round(3.5 + 0.7 * lv) }); G.nils = lv => ({ hp: 28 + 6 * (lv - 1), atk: Math.round(2.4 + 0.75 * lv) });
   G.EQ = {
     mebae:   { slot: 'staff', name: '見習いの杖', t: 'だれもが はじめに もらう、まっすぐな枝。', look: 'plain' },
@@ -31,6 +36,13 @@
     kona:  { name: 'めくらまし粉', t: '相手すべての目を くらませ、ねらいを はずさせる（ぜんいんへの 大技には きかない）', price: 12 },
   };
   // 実際に戦うときの数字
-  G.hero = S => { const lv = G.lvOf(S.exp), b = G.base(lv), g = {}; ['staff', 'robe', 'charm'].forEach(k => { const e = G.EQ[S.eq[k]]; if (!e) return; ['hp', 'voice', 'breath', 'power'].forEach(q => { b[q] += e[q] || 0; }); Object.keys(e).forEach(q => { if (q[0] === '+') g[q] = (g[q] || 0) + e[q]; }); if (e.regen) g.regen = (g.regen || 0) + e.regen; }); return Object.assign({ lv, gear: g }, b); };
+  G.hero = S => { if (winter(S.ch)) return root.Ch2.hero(S, G.EQ); const lv = G.lvOf(S.exp, 1), b = G.base(lv), g = {}; ['staff', 'robe', 'charm'].forEach(k => { const e = G.EQ[S.eq[k]]; if (!e) return; ['hp', 'voice', 'breath', 'power'].forEach(q => { b[q] += e[q] || 0; }); Object.keys(e).forEach(q => { if (q[0] === '+') g[q] = (g[q] || 0) + e[q]; }); if (e.regen) g.regen = (g.regen || 0) + e.regen; }); return Object.assign({ lv, gear: g }, b); };
+  G.stock = () => Object.keys(G.ITEMS).filter(k => HV.S.ch === 2 || !root.Ch2?.items?.[k]);
+  G.desc = k => {
+    const n = HV.S.mods?.[k], t = G.EQ[k].t;
+    if (!n || HV.S.ch !== 2) return t;
+    const best = root.Ch2.forge.best[k].map(w => HV.WORDS[w].kana).join('・');
+    return t + '　鍛え ' + n + '回　力 +' + n + (n === 2 ? '　' + best + ' +2' : '');
+  };
   if (typeof module !== 'undefined') module.exports = HV;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -8,34 +8,39 @@
   const SPOT = [[720, 590], [810, 500], [650, 490], [850, 610]];
 
   F.start = async cfg => {
-    const S = HV.S, keep = { ents: W.ents, bgm: HV.audio.now }; W.stow(); await swirl(); W.fighting = 1; U.talkClose(); const sc0 = W.scene; if (HV.scenes[W.place + 'B']) W.scene = HV.scenes[W.place + 'B']; let res;
+    const S = HV.S, initialItems = { ...S.items }, keep = { ents: W.ents, bgm: HV.audio.now }; W.stow(); await swirl(); W.fighting = 1; U.talkClose(); const sc0 = W.scene; if (!cfg.winter && HV.scenes[W.place + 'B']) W.scene = HV.scenes[W.place + 'B']; let res;
     // 手助けの選択はこの挑戦だけ。台本の設定やセーブに持ち越さない。
     let help = false;
     for (;;) {
       res = await round(cfg, help);
-      if (res !== 'lose') break;
+      if (res !== 'lose' || cfg.anyEnd) break;
+      if (cfg.winter && !cfg.must) S.items = { ...initialItems };
       const choice = await lost(cfg);
       if (choice === 2) break;
       help = choice === 3;
       if (choice === 1) await HV.book.gearModal();
     }
+    if (cfg.winter && !cfg.must && res !== 'win') S.items = { ...initialItems };
     // タブ非表示などで最後の手が描画されなくても、今回の戦いの結果を一度だけ集計する。
     F.last = HV.bt.ents.filter(e => e.side === 'e').map(e => ({ k:e.kind, g:e.gone }));
-    await U.fade(1, 260); W.fighting = 0; W.scene = sc0; HV.bt = null; W.ents = keep.ents; W.ents.forEach(e => { if (e.d.person) { e.s = L.make(e.d, e.id).s; e.size = e.size0; } }); G.look(); G.snap(); X.clear(); U.clearSpell(); Q.marks = []; HV.audio.play(cfg.after || keep.bgm); U.hush(); await U.fade(0, 300);
+    await U.fade(1, 260); W.fighting = 0; W.scene = sc0; HV.bt = null; W.ents = keep.ents; W.ents.forEach(e => { if (!cfg.winter && e.d.person) { e.s = L.make(e.d, e.id).s; e.size = e.size0; } }); G.look(); G.snap(); X.clear(); U.clearSpell(); Q.marks = []; HV.audio.play(cfg.after || keep.bgm); U.hush(); await U.fade(0, 300);
     // 報酬だけの保存はしない。呼び出し元で群れ・授業・決闘の完了印をそろえて保存する。
     if (res === 'win' && !cfg.noReward) { reward(); await HV.wait(500); }
     HV.play.hud(); return res;
   };
   const swirl = async () => { se('charge'); G.look(800, 0, 1.16); await U.fade(1, 340, '#fff8e8'); };
-  const defs = cfg => (cfg.env || ['stone']).map((k, i) => { const e = envDef[k] || [k, HV.things[k].name]; return HV.thing(e[0], 'env' + i, SPOT[i][0], SPOT[i][1], k === 'puddle' ? { size: 1 } : {}); });
+  const defs = cfg => (cfg.env || ['stone']).map((k, i) => { const e = (cfg.winter && k === 'lamp' ? null : envDef[k]) || [k, HV.things[k].name]; return HV.thing(e[0], 'env' + i, SPOT[i][0], SPOT[i][1], k === 'puddle' ? { size: 1 } : {}); });
   async function round(cfg, help) {
-    const S = HV.S, hero = HV.gear.hero(S), solo = cfg.solo, lv = hero.lv, fresh = [...new Set(cfg.foes)].filter(k => HV.beasts[k].see && !((S.beasts[k] || {}).w || (S.beasts[k] || {}).c)); const b = HV.bt = B.create({ hero, lotta: solo ? null : HV.gear.lotta(lv), nils: solo ? null : HV.gear.nils(lv), foes: cfg.foes, env: defs(cfg), palKnown: HV.access.palKnown(), scale: cfg.scale, help, opt: { help, noFlee: cfg.noFlee, steal: cfg.steal, look: !solo && fresh.length, stale: S.words.length >= 4 }, tags: cfg.tags });
+    const S = HV.S, hero = HV.gear.hero(S), solo = cfg.solo, lv = hero.lv, fresh = [...new Set(cfg.foes)].filter(k => HV.beasts[k].see && !((S.beasts[k] || {}).w || (S.beasts[k] || {}).c)); const b = HV.bt = B.create({ hero, lotta: solo ? null : HV.gear.lotta(lv), nils: solo ? null : HV.gear.nils(lv), foes: cfg.foes, env: defs(cfg), palKnown: HV.access.palKnown(), scale: cfg.scale, help, slots:S.slots, opt: { ...cfg.opt, help, noFlee: cfg.noFlee, steal: cfg.steal, look: !solo && fresh.length, stale: S.words.length >= 4 }, tags: cfg.tags });
     b.first = cfg.foes; W.ents = b.ents; b.ents.forEach(e => { if (e.d.person && e.side === 'a') { const k = e.kind, d = HV.things[k]; e.d = Object.assign({}, d, { hp: e.max, noShadow: 0 }); const q = HV.gear.EQ; if (k === 'fin') { e.staff = (q[S.eq.staff] || {}).look; e.robe = (q[S.eq.robe] || {}).look; } } if (e.side === 'e' && e.d.person) { const d = HV.things[e.kind]; if (d) { e.d = Object.assign({}, e.d, { w: d.w, h: d.h }); } } if (e.side === 'e') e.d.flyer && (e._h = 60); });
-    (cfg.carry || []).forEach((q, i) => { const e = b.ents.filter(z => z.side === 'e')[i]; if (!e) return; Object.assign(e.s, q.s); e.size = Math.max(0, e.size0 + q.size); if (q.dmg) e.hp = Math.max(1, e.hp - q.dmg); if (e.s.up && !e.d.flyer) e.t.up = 2; if (e.s.fire && !e.d.fireBody) e.t.fire = 2; if (e.s.ice) e.t.ice = 1; if (e.s.sleep) e.t.sleep = 2; }); cfg.carry = null; B.plan(b);
+    (cfg.carry || []).forEach((q, i) => { const e = b.ents.filter(z => z.side === 'e')[i]; if (!e) return; Object.assign(e.s, q.s); e.size = Math.max(0, e.size0 + q.size); if (q.dmg) e.hp = Math.max(1, e.hp - q.dmg); if (e.s.up && !e.d.flyer) e.t.up = 2; if (e.s.fire && !e.d.fireBody) e.t.fire = 2; if (e.s.ice) e.t.ice = 1; if (e.s.sleep) e.t.sleep = 2; }); const carry = cfg.carry; cfg.carry = null;
+    if (cfg.winter) HV.winterFight.arrange(b,cfg);
+    if (!cfg.winter || carry) B.plan(b);
     HV.castArt.opening(b.ents);
     cfg.foes.forEach(k => { S.beasts[k] = S.beasts[k] || { w: 0, c: 0 }; }); X.clear(); U.clearSpell(); Q.marks = []; G.look(); G.snap(); HV.audio.play(cfg.bgm || 'battle'); U.refresh(); await U.fade(0, 320, '#fff8e8'); const names = [...new Set(cfg.foes.map(k => HV.beasts[k].name))]; U.log(cfg.open || `${names.join('と ')}が あらわれた！`); await HV.wait(500); if (cfg.intro && !cfg.seenIntro) { cfg.seenIntro = 1; await cfg.intro(b); U.talkClose(); }
     for (; ;) {
-      if (cfg.onTurn) { await cfg.onTurn(b); U.talkClose(); } await chat(b, fresh); const lk = HV.lock; HV.lock = 0; U.refresh(); const act = await new Promise(r => { turn = r; const fin = id('fin'); if (fin.s.sleep || fin.s.ice) { HV.lock++; setTimeout(async () => { U.log(fin.s.ice ? 'フィンは 凍りついて 声が出ない！' : 'フィンは 眠ってしまっている……'); if (fin.s.ice) { fin.s.ice = 0; fin.t.ice = 0; } await HV.wait(800); HV.lock--; go({ k: 'skip' }); }, 60); } });
+      if (cfg.onTurn) { await cfg.onTurn(b); U.talkClose(); }
+      if (!cfg.winter || b.chatTurn !== b.turn) { await chat(b, fresh); b.chatTurn=b.turn; } const lk = HV.lock; HV.lock = 0; U.refresh(); const act = await new Promise(r => { turn = r; const fin = id('fin'); if (fin.s.sleep || fin.s.ice || fin.t.still) { HV.lock++; setTimeout(async () => { U.log(fin.t.still ? 'フィンは 鏡に うつされて、動けない。' : fin.s.ice ? 'フィンは 凍りついて 声が出ない！' : 'フィンは 眠ってしまっている……'); if (fin.s.ice) { fin.s.ice = 0; fin.t.ice = 0; } await HV.wait(800); HV.lock--; go({ k: 'skip' }); }, 60); } });
       HV.lock = lk + 1; U.refresh(); let r = null; try { r = await play(b, cfg, act); } finally { HV.lock--; } U.refresh(); if (r) { b.over = r; return r; }
     }
   }
@@ -55,31 +60,60 @@
     if (!id('nils')) return; const toks = HV.lang.read(sp.fx).list, foe = T.filter(e => e.side === 'e'), F0 = foe.length ? foe : T.some(e => e.side === 'o') ? B.foes(b) : [];
     for (const e of F0) { if (e.gone || known(b, e.kind)) continue; const l = foe.length ? HV.nearLine(e.d, toks) : e.d.near && e.d.near.env; if (l && !said[l[1]]) { said[l[1]] = 1; await tell(l[0], l[1]); return; } }
   }
+  F.special = act => { if (!turn || HV.busy() || !HV.bt?.opt.winter) return false; go(act); return true; };
   const go = a => { if (turn) { const t = turn; turn = null; t(a); } };
-  F.cast = sp => { if (!turn) return; const er = B.check(HV.bt, sp); if (er) { se('ng'); U.tip({ breath: `ひと息で 唱えられるのは ${HV.bt.breath}語まで。`, voice: '声が 足りない。「息をつく」で ととのえよう。', eaten: '食べられた字が、まじっている！' }[er]); return; } go({ k: 'cast', sp }); };
-  F.side = k => { if (!turn || HV.busy()) return; if (k === 'del') { U.del(); return; } if (k === 'hist') { HV.play.hist(); return; } if (k === 'breath') go({ k: 'breath' }); else if (k === 'flee') { const o = U.modal('<h2>にげる？</h2><p>にげても、なにも失わない。相手は その場所に のこる。</p><div class="opts"><button type="button" class="btn" data-y>にげる</button><button type="button" class="btn gold" data-x>つづける</button></div>'); o.querySelector('[data-y]').onclick = e => { e.stopPropagation(); o.close(); go({ k: 'flee' }); }; } else if (k === 'item') items(); else if (k === 'party' && U.hasPartner(HV.bt)) party(); };
-  const items = () => { const S = HV.S, I = HV.gear.ITEMS, o = U.modal(`<h2>どうぐ<small>つかうと、フィンの番が おわる</small></h2><div class="list">${Object.keys(I).map(k => `<button type="button" class="it ${S.items[k] ? '' : 'no'}" data-i="${k}" ${S.items[k] ? '' : 'disabled'}><b>${I[k].name} ×${S.items[k] || 0}</b>${I[k].t}</button>`).join('')}</div>`); o.querySelectorAll('[data-i]').forEach(q => { q.onclick = e => { e.stopPropagation(); if (q.disabled) return; o.close(); go({ k: 'item', i: q.dataset.i }); }; }); };
-  const party = () => { const b = HV.bt, o = U.modal(`<h2>作戦<small>ロッタとニルスへ</small></h2><div class="list"><button type="button" class="it ${b.stance === 'fight' ? 'eqd2' : ''}" data-i="fight"><b>いっしょに たたかって！${b.stance === 'fight' ? '（いま）' : ''}</b>ロッタは 火とハンマー、ニルスは 守りと手当てと 不意打ち。</button><button type="button" class="it" data-i="watch"><b>手を出さないで。${b.stance === 'watch' ? '（いま）' : ''}</b>相手を きずつけず、声の はげましと 守りに まわる。相手の「わけ」を なんとかしたいときに。</button></div>`); o.querySelectorAll('[data-i]').forEach(q => { q.onclick = e => { e.stopPropagation(); b.stance = q.dataset.i; o.close(); se('ok'); if (id('lotta')) U.say('lotta', b.stance === 'watch' ? 'わかった。きみに まかせる！' : 'よーし、いくよ！'); }; }); };
+  F.cast = sp => { if (!turn) return; if (HV.bt.away?.[sp.who?.name] || HV.bt.away?.[sp.to?.name]) { U.tip('カラスが 名札を くわえている。'); return; } const er = B.check(HV.bt, sp); if (er) { se('ng'); U.tip({ breath: `ひと息で 唱えられるのは ${HV.bt.breath}語まで。`, voice: '声が 足りない。「息をつく」で ととのえよう。', eaten: '食べられた字が、まじっている！' }[er]); return; } go({ k: 'cast', sp }); };
+  F.side = k => { if (!turn || HV.busy()) return; if (k === 'del') { U.del(); return; } if (k === 'hist') { HV.play.hist(); return; } if (k === 'breath') go({ k: 'breath' }); else if (k === 'flee' && !HV.bt.opt.noFlee) { const o = U.modal('<h2>にげる？</h2><p>にげても、なにも失わない。相手は その場所に のこる。</p><div class="opts"><button type="button" class="btn" data-y>にげる</button><button type="button" class="btn gold" data-x>つづける</button></div>'); o.querySelector('[data-y]').onclick = e => { e.stopPropagation(); o.close(); go({ k: 'flee' }); }; } else if (k === 'item' && !HV.bt.opt.noItem) items(); else if (k === 'party' && U.hasPartner(HV.bt)) party(); };
+  const items = () => {
+    const S = HV.S, I = HV.gear.ITEMS;
+    const allowed = k => S.items[k] && (!I[k].again || Object.values(HV.bt.tags).some(Boolean));
+    const o = U.modal(`<h2>どうぐ<small>つかうと、フィンの番が おわる</small></h2><div class="list">${HV.gear.stock().filter(k=>!I[k].stuff).map(k => `<button type="button" class="it ${allowed(k) ? '' : 'no'}" data-i="${k}" ${allowed(k) ? '' : 'disabled'}><b>${I[k].name} ×${S.items[k] || 0}</b>${I[k].t}</button>`).join('')}</div>`); if (S.ch===2) HV.paintItems(o);
+    o.querySelectorAll('[data-i]').forEach(q => { q.onclick = e => { e.stopPropagation(); if (q.disabled) return; o.close(); if (I[q.dataset.i].again) HV.winterFight.cookie(HV.bt,go); else go({ k: 'item', i: q.dataset.i }); }; }); };
+  const party = () => { const b = HV.bt, o = U.modal(`<h2>作戦<small>ロッタとニルスへ</small></h2><div class="list">${b.opt.winter ? HV.winterFight.orders(b) : ''}<button type="button" class="it ${b.stance === 'fight' ? 'eqd2' : ''}" data-i="fight"><b>いっしょに たたかって！${b.stance === 'fight' ? '（いま）' : ''}</b>ロッタは 火とハンマー、ニルスは 守りと手当てと 不意打ち。</button><button type="button" class="it" data-i="watch"><b>手を出さないで。${b.stance === 'watch' ? '（いま）' : ''}</b>相手を きずつけず、声の はげましと 守りに まわる。相手の「わけ」を なんとかしたいときに。</button></div>`); o.querySelectorAll('[data-i]').forEach(q => { q.onclick = e => { e.stopPropagation(); o.close(); if (!['fight','watch'].includes(q.dataset.i)) return HV.winterFight.order(b,q.dataset.i); b.stance = q.dataset.i; b.request = {}; se('ok'); if (id('lotta')) U.say('lotta', b.stance === 'watch' ? 'わかった。きみに まかせる！' : 'よーし、いくよ！'); }; }); };
 
   // ---- 一巡 ----
   async function play(b, cfg, act) {
     let T0 = []; const fin = id('fin'), done = async () => { if (cfg.after1) { const r = await cfg.after1(b); if (r) return r; } fell(); const o = B.outcome(b); if (o) { await HV.wait(500); return o; } return null; }; let r;
     const fell = why => { const K = b.ko || []; b.ko = []; if (!K.length) return; const own = K[0].d.koText, N = K.map(e => e.name), n = N.length > 3 ? N[0] + 'たち' : N.join('と '); U.log(own ? own.replace('{n}', n) : `${n}は、${why || '目をまわして'} 逃げていった。`); };
+    if (act.k === 'command') return HV.winterFight.command(b);
+    if (act.k === 'tag') {
+      HV.winterFight.reply(b,act.name).forEach(h=>hit(b,h));
+      U.refresh(); await HV.wait(640); return done();
+    }
     if (act.k === 'flee') { se('whoosh'); U.log('うまく にげきった！'); await HV.wait(600); return 'flee'; }
     if (act.k === 'breath') { const q = B.breathe(b); if (q.brace) HV.magic.accent('guard',G.body(fin)); amount(fin, `声 +${q.n}`, '#a8dcff'); se('heal'); U.log('フィンは 大きく 息をすった。声が もどってくる。' + (q.brace ? '（身がまえて、痛みも すこし へる）' : '（つづけてなので、身がまえる ひまがない）')); await HV.wait(650); }
-    else if (act.k === 'item') await item(b, act.i);
+    else if (act.k === 'item') await item(b, act.i,act.again);
     else if (act.k === 'cast') {
-      fin.cast = 1; const it = B.castG(b, act.sp), effects=[]; let T = []; U.say(fin, HV.lang.kana((act.sp.who.sel || []).concat(act.sp.fx)) + '！', 1200);
-      let pos = {}; const mark = () => { pos = {}; b.ents.forEach(e => { pos[e.id] = [e.x, e.y]; }); F.pos = pos; }; mark(); for (const st of it) { if (st.type === 'aim') { T0 = T = st.targets.map(id).filter(Boolean); U.refresh(); const t0 = HV.lang.read(act.sp.fx).list[0]; if (t0) await HV.play.fly(t0.w, T, t0.neg); continue; } if (!st.hits.length) break; if (b.stale && !it.told && st.hits.some(h => h.dmg && (id(h.id) || {}).side === 'e')) { it.told = 1; U.log('おなじ呪文が つづいて、相手は 慣れてきたようだ。（痛みが 弱い）'); } effects.push(...st.hits); await show(b, st); const more = HV.lang.read(act.sp.fx).list; const nx = more[more.indexOf(more.find(q => q === st.tok)) + 1]; if (nx) await HV.wait(300); mark(); }
-      fin.cast = 0; HV.castArt.result(fin,effects); Q.fx = []; Q.to = null; Q.focus = 'fx'; if (Q.who && Q.who.id && (!id(Q.who.id) || id(Q.who.id).gone)) Q.who = null; if (Q.who && Q.who.sel) Q.who = null; Q.marks = []; U.refresh();
+      fin.cast = 1; const it = cfg.winter ? HV.winterFight.cast(b,act.sp) : B.castG(b, act.sp), effects=[]; let T = []; U.say(fin, HV.lang.kana((act.sp.who.sel || []).concat(act.sp.fx)) + '！', 1200);
+      let pos = {}; const mark = () => { pos = {}; b.ents.forEach(e => { pos[e.id] = [e.x, e.y]; }); F.pos = pos; }; mark(); for (const st of it) { if (st.type === 'aim') { T0 = T = st.targets.map(id).filter(Boolean); U.refresh(); const t0 = HV.lang.read(act.sp.fx).list[0]; if (t0 && T.length) await HV.play.fly(t0.w, T, t0.neg); continue; } if (!st.hits.length) break; if (b.stale && !it.told && st.hits.some(h => h.dmg && (id(h.id) || {}).side === 'e')) { it.told = 1; U.log('おなじ呪文が つづいて、相手は 慣れてきたようだ。（痛みが 弱い）'); } effects.push(...st.hits); await show(b, st); const more = HV.lang.read(act.sp.fx).list; const nx = more[more.indexOf(more.find(q => q === st.tok)) + 1]; if (nx) await HV.wait(300); mark(); }
+      fin.cast = 0; HV.castArt.result(fin,effects);
+      if (cfg.winter) {
+        const win = await HV.winterFight.afterCast(b,act.sp,effects,cfg);
+        if (win) return win;
+        U.clearSpell();
+      } Q.fx = []; Q.to = null; Q.focus = 'fx'; if (Q.who && Q.who.id && (!id(Q.who.id) || id(Q.who.id).gone)) Q.who = null; if (Q.who && Q.who.sel) Q.who = null; Q.marks = []; U.refresh();
     }
     if ((r = await done())) return r; if (act.k === 'cast') await near(b, act.sp, T0, b.said = b.said || {});
-    for (const k of ['lotta', 'nils']) { if (!id(k)) continue; const st = B.friendAct(b, k, B.autoFriend(b, k)); if (st) { await showAct(b, st); if ((r = await done())) return r; } }
+    for (const k of ['lotta', 'nils']) { if (!id(k)) continue; const st = cfg.winter ? HV.winterFight.friend(b,k) : B.friendAct(b, k, B.autoFriend(b, k)); if (st) { await showAct(b, st); if ((r = await done())) return r; } }
+    if (cfg.helper) {
+      const h = await HV.winterFight.helper(b,cfg);
+      if (h) { hit(b,h); U.refresh(); await HV.wait(450); if ((r = await done())) return r; }
+    }
     for (const st of B.allyActs(b)) { await showAct(b, st); } if ((r = await done())) return r;
-    for (const u of B.foes(b)) { if (u.gone) continue; const st = B.enemyAct(b, u); if (st) await showFoe(b, u, st); if (cfg.onFoe) await cfg.onFoe(b, u, st); U.refresh(); if ((r = await done())) return r; }
-    const tm = B.endRound(b); if (tm.hits.length) { for (const h of tm.hits) hit(b, h, null, 1); tm.hits.filter(h => h.calm && h.note).forEach(h => U.log(h.note.replace(/\{n\}/g, id(h.id).name))); const w = tm.hits.filter(h => h.ko); if (w.length) fell(w.every(h => h.ev === 'burning') ? '火の 熱さに 目をまわして' : w.every(h => h.ev === 'land') ? 'どすんと 落ちて、目をまわして' : ''); await HV.wait(420); } tm.notes.forEach(w => U.log(`「${WD[w].kana}」の字が もどってきた。`)); if ((r = await done())) return r; return null;
+    for (const u of B.foes(b)) { if (u.gone) continue; const st = B.enemyAct(b, u); if (st) {
+      const old = u.winterPose;
+      if (cfg.winter) { u.winterPose = HV.winterFight.pose(u) || old; HV.winterFight.link(b,st.hits); }
+      await showFoe(b, u, st);
+      if (cfg.winter) u.winterPose = old;
+    } if (cfg.onFoe) await cfg.onFoe(b, u, st); U.refresh(); if ((r = await done())) return r; }
+    const tm = B.endRound(b); if (tm.hits.length) { for (const h of tm.hits) { if(h.linked) U.log('小指を つたって、もう片方にも 字が うつった。'); hit(b,h,null,1); } tm.hits.filter(h => h.calm && h.note).forEach(h => U.log(h.note.replace(/\{n\}/g, id(h.id).name))); const w = tm.hits.filter(h => h.ko); if (w.length) fell(w.every(h => h.ev === 'burning') ? '火の 熱さに 目をまわして' : w.every(h => h.ev === 'land') ? 'どすんと 落ちて、目をまわして' : ''); await HV.wait(420); } tm.notes.forEach(w => U.log(`「${WD[w].kana}」の字が もどってきた。`)); if ((r = await done())) return r; return null;
   }
-  async function item(b, k) { HV.S.items[k]--; se('item'); if (k === 'pan') { B.party(b).forEach(u => { const n = Math.min(18, u.max - u.hp); u.hp += n; amount(u, '+' + n, '#a8f0a0'); X.ev('heal', G.body(u), 1); }); U.log('みんなで 焼きたてパンを ほおばった！'); } else if (k === 'drop') { const n = Math.min(12, b.maxVoice - b.voice); b.voice += n; const u = id('fin'); amount(u, `声 +${n}`, '#a8dcff'); U.log('のどが すうっとした。声が もどった！'); } else { B.foes(b).forEach(u => { u.t.blind = 1; X.ev('dazzle', G.body(u), 1); }); se('flash'); U.log('ぱっと 粉が ひろがった！ 相手は 目が くらんでいる。'); } await HV.wait(750); }
+  async function item(b, k, again) {
+    HV.S.items[k]--; se('item');
+    if (b.opt.winter && window.Ch2.items[k]) {
+      HV.winterFight.item(b,k,again).forEach(h=>hit(b,h));
+      U.refresh(); await HV.wait(750); return;
+    } if (k === 'pan') { B.party(b).forEach(u => { const n = Math.min(18, u.max - u.hp); u.hp += n; amount(u, '+' + n, '#a8f0a0'); X.ev('heal', G.body(u), 1); }); U.log('みんなで 焼きたてパンを ほおばった！'); } else if (k === 'drop') { const n = Math.min(12, b.maxVoice - b.voice); b.voice += n; const u = id('fin'); amount(u, `声 +${n}`, '#a8dcff'); U.log('のどが すうっとした。声が もどった！'); } else { B.foes(b).forEach(u => { u.t.blind = 1; X.ev('dazzle', G.body(u), 1); }); se('flash'); U.log('ぱっと 粉が ひろがった！ 相手は 目が くらんでいる。'); } await HV.wait(750); }
 
   // できごとを ひとつ 見せる
   const note = (e, h) => { const t = h.note || (L.EV[h.ev] ? L.text(h.ev, e, h.tok || { w: 'ruf' }) : ''); return t ? t.replace(/\{n\}/g, e.name) : ''; };
@@ -112,6 +146,8 @@
   }
   function hit(b, h, lines, quiet) {
     const e = id(h.id); if (!e) return; HV.castArt.react(e,h.carry || h.ev);
+    if (h.ev === 'dodge') { U.log(h.note.replace('{n}',e.name)); se('whoosh'); G.poke(e,.18,12); }
+    if (e.m?.pop) { h.dmg = (h.dmg || 0) + e.m.pop; e.m.pop = 0; U.log('つららが とけた！'); }
     const bd = HV.objects.impact(e), big = h.dmg >= 20; const sound = h.ev && X.has(h.ev) && X.ev(h.ev, bd, quiet); if (h.boom) { X.ev('crack', bd); X.ev('blaze', bd); } if (h.dmg) { if (sound !== 'hit' && (!quiet || h.dmg > 3)) se('hit'); amount(e, h.dmg, e.side === 'a' ? '#ff9a8a' : '#fff6c8', big ? 58 : h.dmg >= 10 ? 46 : 36); G.poke(e, .1, big ? 14 : 8); flash[e.id] = .25; } if (h.heal) amount(e, '+' + h.heal, '#a8f0a0', 34);
     if (h.chain) h.chain.forEach(q => { if (q.id !== h.id || q.dmg) hit(b, q, null, 1); }); if (e.gone) { e.fade = h.calm ? 1.9 : 1; if (h.calm || e.gone === 'calm') { HV.magic.accent('calm',bd); X.burst('spark', bd.cx, bd.cy, 16, { col: ['#ffcf8a', '#ff9ab4', '#fff'], v: 190, r: 12 }); se('pal'); X.text(e.x, G.head(e).y - 10, 'おだやかに なった', '#ffd8a0', 28, 1.7); } else if (e.gone === 'ko' && !e._ko) { e._ko = 1; (b.ko = b.ko || []).push(e); se('ko'); X.burst('smoke', bd.cx, bd.cy, 9, { col: ['#fff', '#e0d8f0'], v: 120, r: 20 }); } }
     if (h.grit) U.log('フィンは、ふみとどまった！');
@@ -120,11 +156,18 @@
   }
   // 効いたように見えても、もう なれている（すぐ ふりほどく）ことを、その場で 知らせる
   const firm = hits => { const h = hits.find(q => q.firm && !(id(q.id) || {}).gone); if (h) U.log(B.FIRM[h.firm].replace('{n}', id(h.id).name)); };
-  async function show(b, st) { const L1 = []; st.hits.forEach((h, i) => { const e = id(h.id); if (h.to) { const D = id(h.to), sx = e.x, sy = e.y, o = F.pos[e.id] || [sx, sy]; se('whoosh'); if (e.side !== 'o' && !e.gone) { G.move(e, D.x - 60, D.y, 230, 90).then(() => G.move(e, sx, sy, 300, 60)); } else if (D && !e.gone) { e.x = o[0]; e.y = o[1]; G.move(e, sx, sy, 260, 130); } } hit(b, h, L1, i > 2); });
+  async function show(b, st) {
+    for (const h of st.hits) if (h.say) await HV.winterFight.showReading(h);
+    const L1 = []; st.hits.forEach((h, i) => { const e = id(h.id); if (h.to) { const D = id(h.to), sx = e.x, sy = e.y, o = F.pos[e.id] || [sx, sy]; se('whoosh'); if (e.side !== 'o' && !e.gone) { G.move(e, D.x - 60, D.y, 230, 90).then(() => G.move(e, sx, sy, 300, 60)); } else if (D && !e.gone) { e.x = o[0]; e.y = o[1]; G.move(e, sx, sy, 260, 130); } } hit(b, h, L1, i > 2); });
     const g = {}; L1.forEach(q => { const k = q.k; (g[k] = g[k] || []).push(q); }); const out = Object.values(g).map(a => a.length > 1 && !a[0].h.note && L.EV[a[0].h.ev] ? L.text(a[0].h.ev, { name: a.length > 3 ? a[0].n + 'たち' : a.map(z => z.n).join('と ') }, st.tok) : a[0].t); U.log([...new Set(out)].slice(0, 3)); firm(st.hits); HV.play.record(st.hits.filter(h => h.ev).map(h => ({ ev: h.ev }))); U.refresh(); await HV.wait(640); }
   const LN = { look: ['「まずは、よーく 見よう！」ロッタは 身がまえた。'], fire: ['「イグ！」ロッタの炎が とぶ！', '「燃えろーっ、イグ！」'], smash: ['「ハンマーの 時間だよ！」', '「どっせーい！」'], cheer: ['「声、出てるよ！ がんばれ！」'], guard: ['ニルスが、そっと 前に出た。'], heal: ['「……じっとして。すぐ すむから」'], sneak: ['いつのまにか、ニルスが 後ろにいた。'], bump: ['{n}の たいあたり！'] };
   async function showAct(b, st) {
-    const u = id(st.by), h = st.hits[0], t = h && id(h.id); if (st.act === 'skip') { U.log(st.note.replace('{n}', u.name)); await HV.wait(500); return; } const ln = LN[st.act]; const soft = st.act === 'cheer' || st.act === 'guard'; b.did = b.did || {}; if (!soft || !b.did[st.act]) U.log(ln[b.turn % ln.length].replace('{n}', u.name)); b.did[st.act] = 1; const x = u.x, y = u.y; if (st.act === 'fire' && t) { u.mood = 'brave'; u.cast = 1; await HV.play.fly('ig', [t], false, u); u.cast = 0; } else if (t && ['smash', 'sneak', 'bump'].includes(st.act)) { if (st.act === 'sneak') u.alpha = .35; await G.move(u, t.x - 95, t.y + 6, 190, 40); u.alpha = undefined; } if (st.voice !== undefined) { const f = id('fin'); if (st.voice) HV.castArt.cue(u,u.kind==='lotta'?'joy':'smile',.78,'happy'); if (st.voice) amount(f, `声 +${st.voice}`, '#a8dcff'); u.mood = 'laugh'; se('pal'); }
+    const u = id(st.by), h = st.hits[0], t = h && id(h.id); if (st.act === 'skip') { U.log(st.note.replace('{n}', u.name)); await HV.wait(500); return; } if (st.act==='sing' || st.act==='nanori') {
+      u.winterPose = st.act==='sing' ? 'happy' : 'name';
+      U.log(st.say || (st.hits.length ? 'ロッタの のばし歌！ もう一巡、つづく。' : 'ロッタの のばし歌。……のばせるものが ない。'));
+      se('pal'); await HV.wait(900); u.winterPose = ''; return;
+    }
+    const ln = LN[st.act]; const soft = st.act === 'cheer' || st.act === 'guard'; b.did = b.did || {}; if (!soft || !b.did[st.act]) U.log(ln[b.turn % ln.length].replace('{n}', u.name)); b.did[st.act] = 1; const x = u.x, y = u.y; if (st.act === 'fire' && t) { u.mood = 'brave'; u.cast = 1; await HV.play.fly('ig', [t], false, u); u.cast = 0; } else if (t && ['smash', 'sneak', 'bump'].includes(st.act)) { if (st.act === 'sneak') u.alpha = .35; await G.move(u, t.x - 95, t.y + 6, 190, 40); u.alpha = undefined; } if (st.voice !== undefined) { const f = id('fin'); if (st.voice) HV.castArt.cue(u,u.kind==='lotta'?'joy':'smile',.78,'happy'); if (st.voice) amount(f, `声 +${st.voice}`, '#a8dcff'); u.mood = 'laugh'; se('pal'); }
     const L1 = []; st.hits.forEach(q => hit(b, q, q.note ? L1 : null)); L1.forEach(q => U.log(q.t)); firm(st.hits); U.refresh(); await HV.wait(st.act === 'cheer' || st.act === 'guard' ? 300 : 340); if (u.x !== x) await G.move(u, x, y, 190, 20); u.mood = 'normal'; if (st.steal) { const c = 2 + b.lv; HV.S.coin += c; U.log(`「……これ、落ちてた」ニルスが ${c}コイン ひろってきた。`); se('item'); }
   }
   // なれた相手が、氷を くだき、しびれや つるを ふりほどいて 動きだすところ
@@ -135,6 +178,7 @@
   }
   async function showFoe(b, u, st) {
     if (st.pre) await burst(u, st);
+    if (st.shield) U.log('ボルグの 手のひらが、みんなを まもった！');
     if (st.k==='skip' && u.kind==='yoroi' && st.why==='blind') HV.castArt.cue(u,'guard',.64);
     if (st.k==='skip' && u.kind==='axel') HV.castArt.cue(u,'panic',.76,'worry');
     if (st.k === 'skip' || (st.note && !st.hits.length)) { U.log([st.note, st.hungry].filter(Boolean).map(t => t.replace(/\{n\}/g, u.name))); if (st.k === 'charge' || st.kept) { se('charge'); G.poke(u, .16, 6); if (u.kind === 'shika') X.ev('zap', G.body(u), 1); } else if (st.k === 'skip') G.poke(u, 0, 6); if (st.k === 'eatfail') { se('tough'); G.poke(u, .1, 12); } if (st.hungry) { await HV.wait(360); se('charge'); G.poke(u, .16, 12); G.shake = 6; } await HV.wait(560); return; }
@@ -142,15 +186,18 @@
     if (st.k === 'hit' && t) {
       // 再戦の大技は、ぬれを与えるアクの字を杖から飛ばす。
       const water = u.kind === 'axel' && u.intent.big && u.intent.w === 'ak';
-      if (water) {
+      if (b.opt.winter && u.intent.fx) {
+        await HV.play.fly(u.intent.fx.at(-1),[t],false,u);
+      } else if (water) {
         U.log('アクセルの 水の一撃！');
         await HV.play.fly(u.intent.w, [t], false, u);
       } else await G.move(u, t.x + 100, t.y, 240, 30);
-      hit(b, st.hits[0]);
+      if (st.note) U.log(st.note.replace(/\{n\}/g,u.name));
+      st.hits.forEach(h=>hit(b,h));
       await HV.wait(180);
-      if (!water) await G.move(u, x, y, 260, 20);
+      if (!water && !(b.opt.winter && u.intent.fx)) await G.move(u, x, y, 260, 20);
     }
-    else if (st.k === 'breath') { const w = u.intent.w; se(w === 'tor' ? 'thunder' : w === 'ig' ? 'blaze' : 'whoosh'); G.shake = 10; if (w === 'tor') G.flash = .6; st.hits.forEach(h => { const e = id(h.id), bd = G.body(e); for (let i = 0; i < 7; i++) X.add(w === 'ig' ? 'ember' : 'leaf', HV.lerp(G.body(u).cx, bd.cx, i / 7), HV.lerp(G.body(u).cy, bd.cy, i / 7), { col: w === 'ig' ? '#ff9040' : '#eef0ff', r: 12, life: .7, vx: -300 }); if (w === 'tor') X.ev('zap', bd, 1); }); U.log(w === 'ig' ? `${u.name}が 炎を 吹いた！` : w === 'tor' ? `${u.name}の 落雷！` : `${u.name}が 無数の紙を 吹きつけた！`); await HV.wait(260); st.hits.forEach(h => hit(b, h, null, 1)); await HV.wait(330); }
+    else if (st.k === 'breath') { const w = u.intent.w; se(w === 'tor' ? 'thunder' : w === 'ig' ? 'blaze' : 'whoosh'); G.shake = 10; if (w === 'tor') G.flash = .6; st.hits.forEach(h => { const e = id(h.id), bd = G.body(e); for (let i = 0; i < 7; i++) X.add(w === 'ig' ? 'ember' : 'leaf', HV.lerp(G.body(u).cx, bd.cx, i / 7), HV.lerp(G.body(u).cy, bd.cy, i / 7), { col: w === 'ig' ? '#ff9040' : '#eef0ff', r: 12, life: .7, vx: -300 }); if (w === 'tor') X.ev('zap', bd, 1); }); U.log(b.opt.winter ? (st.note || u.name+'の '+(u.intent.sign || 'ぜんたいこうげき')+'！') : w === 'ig' ? `${u.name}が 炎を 吹いた！` : w === 'tor' ? `${u.name}の 落雷！` : `${u.name}が 無数の紙を 吹きつけた！`); await HV.wait(260); st.hits.forEach(h => hit(b, h, null, 1)); await HV.wait(330); }
     else if (st.k === 'eat') { u.mood = 'mad'; se('eat'); if (st.word) { X.add('glyph', G.body(u).cx - 70, G.body(u).cy, { w: st.word, r: 90, col: '#e2574c', life: 1.1 }); } if (st.note) U.log([st.note, st.hungry].filter(Boolean).map(t => t.replace(/\{n\}/g, u.name))); await HV.wait(500); st.hits.forEach(h => hit(b, h, null)); await HV.wait(500); }
     else { if (st.note) U.log(st.note.replace(/\{n\}/g, u.name)); if (st.k === 'spore') { X.burst('smoke', u.x - 200, u.y - 90, 26, { col: ['#c8f0e0', '#e0d0f8'], v: 260, r: 26, w: 400, h: 60, life: 1.4 }); se('sleep'); } st.hits.forEach(h => { hit(b, h, null, 1); const e = id(h.id); if (h.ev === 'drowsy') U.say(e, '……ふわあ', 900); }); await HV.wait(560); }
     u.act = 0; if (st.calm || u.gone === 'calm') { hit(b, { id: u.id, calm: 1 }); U.log((u.d.calmText || '').replace('{n}', u.name)); await HV.wait(700); }
@@ -199,6 +246,10 @@
   // ---- 頭の上の しるし ----
   const INT = (b, u) => { const it = u.intent, w = B.blocked(b, u);
     if (it?.k === 'breath' && u.d.stormBody && !u.s.shock && !w) return ['雷が ぬけている', '#8d86a0'];
+    if (it?.sign && !w) {
+      const n = B.threat(u), to = it.t && id(it.t);
+      return [it.sign+(n?' '+n:'')+(to?' → '+to.name:''), it.big?'#c92e2a':it.k==='charge'?'#9c6212':it.k==='hit'?'#b95139':'#644798'];
+    }
     if (w && w !== 'idle') return [{ sleep: 'ねむっている', ice: '凍っている', stun: 'くらくら', bind: 'うごけない', air: '空中で じたばた', fizzle: '火が でない', high: 'とどかない', lostsight: '見うしなった', blind: '目がくらんでいる' }[w] || '', '#8d86a0']; if (!it) return ['', '']; const g = it.t && id(it.t), n = B.threat(u) || ''; return { hit: [`${it.big ? '強い ' : ''}こうげき ${n} → ${g ? g.name : ''}`, it.big ? '#d8382e' : '#c8553a'], breath: [`ぜんいんに ${n}`, '#d8382e'], charge: ['力を ためている', '#c07a1e'], eat: ['言葉を 食べる', '#7a4ab0'], spore: ['眠りの 胞子', '#4a8a7a'], idle: ['ようすを 見ている', '#6a8a5a'] }[it.k] || ['', '']; };
   // 行動予告とHPを一組として積む。狭い時は左右へ少し離し、それでも重なる組だけ一段上げる。
   // 選択中はHPの左に星を置き、矢印が予告の文字を横切らないようにする。
@@ -215,7 +266,7 @@
     for(const {e,h} of units.sort((a,b)=>a.h.y-b.h.y)){
       const foe=e.side==='e', selected=Q.marks?.includes(e)&&!U.cine&&HV.$('#talk').hidden;
       const threat=foes.some(u=>u.intent?.t===e.id&&!B.blocked(b,u));
-      const [note,ink]=foe?INT(b,e):e.t.guard?['まもられている','#35668e']:threat?['ねらわれている','#a0373c']:[''];
+      const [note,ink]=foe?INT(b,e):e.t.still?['鏡の中','#614c94']:e.t.guard?['まもられている','#35668e']:threat?['ねらわれている','#a0373c']:[''];
       const hp=!foe||!e.d.boss||e.hp<e.max;
       const w=HV.clamp(G.box(e).w*.88,94,136), size=r*(foe ? .89 : .82);
       c.font=P.font(size);

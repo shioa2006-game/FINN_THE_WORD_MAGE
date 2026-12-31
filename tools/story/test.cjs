@@ -9,6 +9,17 @@ const read=f=>fs.readFileSync(path.join(root,'js',f+'.js'),'utf8').replace(/\r\n
 const base=build('ch01',dir,read);
 assert.deepEqual(base.changed,[],'先に --diff で資料を確認してください');
 const {rows,steps}=base.doc;
+// 共通 JS の冬の枝は原文・分岐・埋め込み式のいずれにも混ぜない。
+for (const r of rows) {
+  assert(!/HV\.winter|\.opt\.winter|cfg\.winter|HV\.S\.ch\s*(?:!==|===)\s*2/.test(r.text+r.when),r.id);
+  if (r.file==='fight' || r.file==='battle') {
+    assert(!/鏡に うつされて|カラスが 名札を|小指を つたって|つららが とけた|のばし歌|手のひらが、みんなを|ぜんたいこうげき|鏡の中|ひらりと かわした/.test(r.text),r.id);
+  }
+  assert(r.tag!=='TR.mira' && !(r.tag==='G.desc' && r.text.includes('鍛え')),r.id);
+}
+for (const test of ['fin.s.sleep || fin.s.ice','b.stance']) {
+  assert(rows.some(r=>r.file==='fight' && r.when.includes(test)),test);
+}
 const inGroup=k=>rows.filter(r=>r.group===k);
 const dialogue=k=>inGroup(k).filter(r=>r.kind==='台詞'||r.kind==='地の文');
 // v1 の地の文とフィンの内心には出ても、見送りのヨルンにはまだ呼べない。

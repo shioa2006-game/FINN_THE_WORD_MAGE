@@ -1,0 +1,29 @@
+/* 章を選ぶ時だけの見開き。左と右を同じ重みで並べる。 */
+.ttl.has-past .binding nav{margin-top:1.1em;gap:.65em;min-width:min(170px,100%)}
+.ttl.has-past .binding .btn{min-height:clamp(32px,6cqh,44px)}
+.ttl.has-past .m{right:4.5%;bottom:2.2%;padding:.22em .8em;background:#101a3cbf;border-radius:1em}
+.ttl.has-past .binding{font-size:min(1cqw,1.58cqh)}
+.season{width:min(94%,48em);text-align:center}
+.season h2{margin-bottom:.7em}
+.season dl{margin:.4em auto 1em;padding:.3em 1em .5em;border-radius:.75em;background:#fff9e9ad;border:1px solid #ad753f60}
+.season dl>div,.season .fork{display:flex;align-items:center;justify-content:space-between;gap:.45em}
+.season dl>div{padding:.32em 0;font-weight:700}
+.season dl>div+div{border-top:1px dashed #b2854c80}
+.season dd{display:flex;align-items:center;margin:0;color:#215761;white-space:nowrap}
+.season dd i{font-style:normal;color:#b65e1a;margin-right:.35em}
+.season dd svg{width:1.45em;height:1.45em}
+.season .fork{margin-top:1em;gap:1em}
+.season .fork .btn{flex:1;min-width:0;min-height:44px;font-size:1em;letter-spacing:0;padding-inline:.55em}
+.season p{line-height:1.6;font-weight:600}
+.season p+p{color:#673c27}
+.season.archive canvas{width:94%;height:clamp(100px,33vh,20em);object-fit:cover;object-position:50% 43%;border-radius:.45em;border:2px solid #a9844d}
+#where.past>*:first-child::before{content:"";display:inline-block;width:1em;height:1.1em;vertical-align:middle;margin-right:.4em;background:linear-gradient(135deg,#d37929 46%,#ffdc86 47% 54%,#da5227 55%);clip-path:polygon(96% 2%,93% 37%,98% 40%,77% 55%,84% 61%,50% 83%,23% 83%,8% 99%,2% 91%,17% 76%,13% 50%,31% 23%,38% 31%,46% 12%)}
+.small .season dl>div{padding:.13em 0}
+.small .season dl,.small .season h2,.small .season p{margin-block:.25em}
+.small .season .fork{margin-top:.5em}
+.small .season p{line-height:1.4}
+@media(max-height:480px){
+ .small .ttl.has-past .binding{font-size:min(1cqw,1.43cqh)}
+ .small .ttl.has-past .binding .btn{padding-block:.53em}
+ .small .season.archive .opts{margin-top:.35em}
+}

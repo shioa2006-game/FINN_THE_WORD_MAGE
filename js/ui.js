@@ -9,24 +9,27 @@
   const {icon,mark}=HV.inlay;
   const trim='<div class="binding4" aria-hidden="true">'+icon('trim').repeat(2)+'</div>';
   const Q=HV.sp={who:null, fx:[], to:null, focus:'fx'};
+  const winter=()=>HV.S?.ch===2 && HV.winterMagic;
   U.clearSpell=keep=>{
     if(!keep)Q.who=null;
-    Q.fx=[];Q.to=null;Q.focus='fx';Q.pop=null;
+    Q.fx=[];Q.to=null;Q.focus='fx';Q.pop=null;Q.letter=null;
     previous=null;U.multi=U.inspect=false;
     U.refresh();
   };
-  U.spell=()=>({who:Q.who && (Q.who.id ? source(ids().slice()) : {sel:Q.who.sel.slice()}),fx:Q.fx.slice(),to:Q.to});
+  U.spell=()=>winter()?winter().spell():{who:Q.who && (Q.who.id ? source(ids().slice()) : {sel:Q.who.sel.slice()}),fx:Q.fx.slice(),to:Q.to};
   // 条件もノンも一語。入力上限・予告と castG の消費は同じ数え方にそろえる。
   U.cost=()=>HV.battle.cost(Q);
   const allowance=hero=>W.fighting?HV.bt.breath:(hero||HV.gear.hero(HV.S)).breath;
   const pool=()=>W.ents.filter(e=>!e.gone&&!e.ghost&&!e.down&&!e.noPick);
   const targets=()=>{
     if(!Q.who)return [];
+    if(winter() && winter().remote(Q.who))return winter().targets(Q.who);
     const all=pool();
     return Q.who.ids ? ids().map(id=>all.find(e=>e.id===id)).filter(Boolean) : L.targets(all,Q.who);
   };
   // 翻訳と詠唱では、その時点で読み取った命令と候補だけで判定する。回転のみなら行き先不要。
-  U.needTo=(tokens=HV.lang.read(Q.fx).list,T)=>tokens.some(t=>t.w==='vel'&&!t.neg)&&(T||targets()).some(e=>!e.d.wheel);
+  U.needTo=(tokens=HV.lang.read(Q.fx).list,T)=>!!(winter()&&winter().needTo(tokens)) ||
+    tokens.some(t=>t.w==='vel'&&!t.neg)&&(T||targets()).some(e=>!e.d.wheel);
   U.targets=targets;U.pool=pool;
   const chip=(t,i,mode)=>'<button type="button" class="chip" data-m="'+mode+'" data-i="'+i+'" aria-label="'+WD[t].kana+'を編集">'+mark(t)+'<b>'+WD[t].kana+'</b></button>';
   // 複数の指名は性質を使う授業が終わってから。戦闘は従来どおり、一体か性質で指定する。
@@ -50,6 +53,7 @@
     Q.who=!e ? null : U.multi && mayGroup() ? source(list.includes(e.id) ? list.filter(x=>x!==e.id) : [...list,e.id]) : {id:e.id};
     if(!U.needTo() || ids().includes(Q.to))Q.to=null;
     U.closeCard(); U.refresh(); HV.play.preview();
+    if(e&&winter()&&Q.focus!=='who'&&winter().copies())winter().pickLetter();
   }
   const expandCard=()=>{
     $('#card').classList.remove('peek');
@@ -63,6 +67,7 @@
     }
     if(U.inspect){U.inspect=false;setMode();se('page');inspect(e);return true;}
     if(Q.focus==='to' || U.needTo() && !Q.to){
+      if(winter()&&winter().copies()&&!Q.letter){winter().pickLetter();return true;}
       if(!W.fighting && Q.who?.ids?.includes(e.id)){se('ng');U.tip('飛ばすものとは べつの場所を えらぼう。');return true;}
       return false;
     }
@@ -78,13 +83,14 @@
     const direct=list && list.length;
     const candidates=direct ? list.filter(e=>pool().includes(e)) : pool().filter(canSee);
     if(!candidates.length){U.tip('この場所には えらべるものがない。');return;}
-    const title=Q.focus==='to'?'どこへ 飛ばす？':direct?'ここに重なるもの':'どれを えらぶ？';
+    const title=Q.focus==='to'?(winter()&&winter().copies()?'どこへ 写す？':'どこへ 飛ばす？'):direct?'ここに重なるもの':'どれを えらぶ？';
     const buttons=candidates.map((e,i)=>{
       const twin=candidates.filter(o=>nameOf(o)===nameOf(e)).sort((a,b)=>a.x-b.x || a.y-b.y);
       const note=twin.length>1 ? ' ・左から'+(twin.indexOf(e)+1) : '';
       return '<button class="it" data-pick="'+i+'" aria-pressed="'+ids().includes(e.id)+'">'+esc(nameOf(e))+note+'</button>';
     });
     const modal=U.modal('<h2>'+title+'</h2><div class="list picker">'+buttons.join('')+'</div>');
+    if(!direct&&winter())winter().candidates(modal);
     for(const b of modal.querySelectorAll('[data-pick]'))b.onclick=ev=>{
       ev.stopPropagation();
       modal.close();HV.onStage(candidates[+b.dataset.pick]);
@@ -96,12 +102,13 @@
   function repeat(){
     if(!previous || W.fighting || HV.busy())return;
     if(!Q.who && previous.who.sel)Q.who={sel:previous.who.sel.slice()};
-    Q.fx=previous.fx.slice();Q.to=previous.to;
+    Q.fx=previous.fx.slice();Q.to=winter()?null:previous.to;
     Q.focus='fx';Q.pop=null;
     const need=U.needTo();
     if(!need || ids().includes(Q.to) || !pool().some(e=>e.id===Q.to))Q.to=null;
     if(need&&!Q.to)Q.focus='to';
     U.closeCard(); U.refresh(); HV.play.preview();se('tap');
+    if(winter()&&winter().copies()&&Q.who)winter().pickLetter();
   }
   function controls(k){
     if(k==='map')HV.book.map();
@@ -158,11 +165,14 @@
     if(window.ResizeObserver){
       const layout=new ResizeObserver(()=>{
         G.resize();
+        U.fitTiles();
         if(U.cardOf)placeCard();
       });
       layout.observe($('#panel'));
       layout.observe($('#app'));
+      layout.observe($('#panel .tiles'));
     }
+    document.fonts?.ready.then(()=>U.fitTiles());
   };
   const ICON = U.ICON = { del: '<svg viewBox="0 0 24 24"><path d="M9 6h11v12H9l-6-6zM12 9.500l5 5M17 9.500l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>',
     map: '<svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round"/></svg>', book: '<svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round"/></svg>', opt: '<svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="7" r="2.500" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="17" r="2.500" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
@@ -218,6 +228,7 @@
     // 対象を外す・履歴を選ぶ・状態を戻す操作でも、古い説明やボタンを残さない。
     if(U.cardOf)U.closeCard();
     const command=e.target.closest('[data-s]')?.dataset.s;
+    if(winter()&&winter().button(e))return;
     if(command==='translation'){U.modal('<h2>言葉の意味</h2><p>'+esc($('.tr').innerText)+'</p><p>'+targets().map(e=>esc(nameOf(e))).join('、')+'</p>');return;}
     if(command==='guide'){HV.book.guide();return;}
     if(command==='pick'||command==='destination'){Q.focus=command==='pick'?'fx':'to';U.candidates([]);return;}
@@ -237,14 +248,39 @@
     const max = allowance(); if (Q.focus === 'to') Q.focus = 'fx';
     if (U.cost() >= max) { se('ng'); U.tip(`ひと息で 唱えられるのは、${max}語まで。`); return; } if (W.fighting && HV.bt.eaten[w]) { se('ng'); U.tip(`「${WD[w].kana}」の字は、食べられている！`); return; }
     const a = Q.focus === 'who' && Q.who && Q.who.sel ? Q.who.sel : Q.fx; a.push(w); Q.pop = null; HV.audio.word(w, HV.lang.read(a).list.at(-1)?.neg || false); if (Q.focus !== 'who' && w === 'vel' && a[a.length - 2] !== 'non' && U.needTo() && !Q.to) { Q.focus = 'to'; U.tip('どこへ 飛ばす？ 行き先を さわって。'); } U.closeCard(); U.refresh(); HV.play.preview();
+    if(winter()&&w==='mira'&&Q.focus!=='who'&&winter().copies())winter().pickLetter();
   }
   const ER = { breath: m => `ひと息で 唱えられるのは ${m}語まで。`, voice: () => '声が 足りない。「息をつく」で ととのえよう。', eaten: () => '食べられた字が、まじっている！' };
   // 習得語の順序と配置の判定を分離。幅を測る時は4通りの表記に必要な最大幅を渡す。
-  // 本編の短い画面は従来のCSSで折り返す。新語用の列数は実際の表記を確認してから採用する。
   U.tileLayout=(n,{compact=false,width=Infinity,gap=0,minTile=0}={})=>{
     const full=n>8;
     const wrap=full&&(compact||n*minTile+(n-1)*gap>width);
     return {full,rows:wrap?2:1,columns:wrap?Math.max(8,Math.ceil(n/2)):Math.max(1,n)};
+  };
+  // 幅は回転前の CSS 座標で計る。通常・条件・各否定のどれに変えても列を動かさない。
+  U.fitTiles=()=>{
+    const tiles=$('#panel .tiles'), app=$('#app');
+    if(!tiles?.offsetWidth||!tiles.dataset.order)return;
+    const all=tiles.dataset.order.split(','), width=tiles.clientWidth;
+    const compact=app.classList.contains('mid')||app.classList.contains('small');
+    const gap=parseFloat(getComputedStyle(tiles).columnGap)||0;
+    let minTile=0;
+    if(all.length>8&&!compact){
+      const measure=el('div','tile');
+      measure.style.cssText='position:absolute;visibility:hidden;display:flex;width:max-content;padding:0;border:0;gap:0;pointer-events:none';
+      const captions=new Set();
+      for(const id of all){
+        const {cmd,ncmd,as,nas}=WD[id];
+        for(const word of [cmd,ncmd,as,nas])captions.add(word||'打ち消す');
+      }
+      measure.innerHTML=[...captions].map(s=>'<small class="'+(s.length>5?'lg':'')+'">'+esc(s)+'</small>').join('');
+      tiles.append(measure);
+      minTile=measure.offsetWidth+3;
+      measure.remove();
+    }
+    const layout=U.tileLayout(all.length,{compact,width,gap,minTile});
+    tiles.classList.toggle('wrapped',layout.rows===2);
+    tiles.style.setProperty('--n',layout.columns);
   };
   // ---- パネルを描きなおす ----
   // 作戦は参加者で決める。行動可能な味方だけを数えると、仲間が倒れたときにも消えてしまう。
@@ -256,7 +292,9 @@
     const f=W.fighting, b=HV.bt, busy=HV.busy();
     if(Q.pop && !(Q.pop.m==='who' ? Q.who?.sel : Q.fx)?.[Q.pop.i])Q.pop=null;
     if(Q.who?.id)Q.who=source(ids().filter(id=>pool().some(e=>e.id===id)));
-    if(Q.to && !there(Q.to))Q.to=null;
+    const extra=winter();
+    if(Q.to && typeof Q.to==='string' && !there(Q.to))Q.to=null;
+    if(extra)extra.validate();
     if(Q.focus==='who'&&!Q.who?.sel)Q.focus='fx';
     const T=targets(),action=HV.lang.read(Q.fx),need=U.needTo(action.list,T);
     if(!need){Q.to=null;if(Q.focus==='to')Q.focus='fx';}
@@ -266,7 +304,7 @@
     pn.classList.toggle('none',!S.words.length);
     setMode();
     const hero=f?null:HV.gear.hero(S),max=allowance(hero),cost=U.cost(),who=Q.who,sel=who?.sel;
-    if(!busy)Q.marks=T;
+    if(!busy)Q.marks=who?.name ? T.filter(e=>!e.in&&!e.s.hid) : T;
     const pop=m=>Q.pop && Q.pop.m===m ? '<span class="pop"><button data-p="l">◀ 左</button><button data-p="x">外す</button><button data-p="r">右 ▶</button></span>' : '';
     const canSel=HV.access.select();
     const subject=sel ? sel.length ? sel.map((t,i)=>chip(t,i,'who')).join('') : '<em>なにもかも</em>' :
@@ -292,19 +330,19 @@
       {fly:need,spin:T.some(e=>e.d.wheel)});
     const ln=w1||d1?'「'+esc(w1||'……')+'を、'+esc(d1||'……')+'」':'';
     const cnt=sel?'<i class="cnt">'+(T.length?T.length+'つに 当てはまる':'該当なし')+'</i>':'';
-    const coach=!busy&&HV.story?.coach ? HV.story.coach():'';
+    const coach=!extra&&!busy&&HV.story?.coach ? HV.story.coach():'';
     $('.tr',pn).innerHTML=icon('quill')+(coach?'<span class="co">'+esc(coach)+'</span>':'')+
       '<span class="ln">'+(ln||(coach?'':f?'フィンの番。だれに、どんな言葉を かける？':'相手をさわって、札をならべよう。'))+'</span>'+cnt;
     const mode=Q.focus==='who'&&sel?'who':'fx',arr=mode==='who'?sel:Q.fx;
     const neg=HV.lang.read(arr.concat('ruf')).list.at(-1).neg;
     const know=HV.WORD_ORDER.filter(HV.knows);
     const tiles=$('.tiles',pn);
-    const keys=know.join();
-    if(keys!==tiles.dataset.order){
+    const keys=know.join(), changed=keys!==tiles.dataset.order;
+    if(changed){
       tiles.dataset.order=keys;
-      const layout=U.tileLayout(know.length);
-      tiles.classList.toggle('two',layout.full);
-      tiles.style.setProperty('--n',layout.columns);
+      tiles.classList.toggle('two',know.length>8);
+      if(!know.length)tiles.classList.remove('wrapped');
+      tiles.style.setProperty('--n',Math.max(1,know.length));
     }
     const stamp=[keys,mode,neg,f && JSON.stringify([b.eaten,b.gold])].join('|');
     if(stamp!==tiles.dataset.stamp){
@@ -316,21 +354,24 @@
           (et===9?'':gd?SVOICE:mark(w))+'<b>'+o.kana+'</b><small class="'+(r.length>5?'lg':'')+'">'+r+'</small></button>';
       }).join('');
     }
+    if(changed)U.fitTiles();
     const words=[...(sel||[]),...Q.fx];
     for(const tile of tiles.children){
       const n=words.filter(w=>w===tile.dataset.w).length;
       tile.classList.toggle('used',n>0);tile.dataset.count=n||'';
     }
-    const cb = $('.cast', pn), er = f ? HV.battle.check(b,Q) : cost>max?'breath':''; const no = !who ? '「どれを」が まだ 決まっていない。ものを さわろう。' : !Q.fx.length ? '「どうする」に、言葉を ならべよう。' : action.dangling ? '「ノン」は、つぎの 一語を 裏がえす。あとに もう一語 つづけよう。' : need && !Q.to ? '「どこへ」を きめよう。行き先を さわって。' : !T.length ? '当てはまるものが、ここには ない。' : er ? ER[er](max) : ''; const ready = !no; cb.disabled = busy; cb.dataset.no = no; cb.classList.toggle('ready', ready && !busy); const hm = ready && !busy ? HV.play.harm() : []; cb.classList.toggle('warn', hm.length > 0); if (!hm.length) Q.sure = ''; $('small', cb).textContent = hm.length ? hm.length > 1 ? `${hm.length}人も 入る！` : `${hm[0].name.length > 4 ? 'ひと' : hm[0].name}も 入る！` : busy ? '…' : ready ? '詠唱できる' : !who ? '相手をえらぶ' : !Q.fx.length ? '言葉をえらぶ' : need && !Q.to ? '行き先をえらぶ' : '文をたしかめる';
+    const issue=extra?extra.panel(pn,T,need):'';
+    const cb = $('.cast', pn), er = f ? HV.battle.check(b,Q) : cost>max?'breath':''; const no = !who ? '「どれを」が まだ 決まっていない。ものを さわろう。' : !Q.fx.length ? '「どうする」に、言葉を ならべよう。' : action.dangling ? '「ノン」は、つぎの 一語を 裏がえす。あとに もう一語 つづけよう。' : issue ? issue : need && !Q.to ? '「どこへ」を きめよう。行き先を さわって。' : !T.length && !(extra&&extra.remote(who)) ? '当てはまるものが、ここには ない。' : er ? ER[er](max) : ''; const ready = !no; cb.disabled = busy; cb.dataset.no = no; cb.classList.toggle('ready', ready && !busy); const hm = ready && !busy ? HV.play.harm() : []; cb.classList.toggle('warn', hm.length > 0); if (!hm.length) Q.sure = ''; $('small', cb).textContent = hm.length ? hm.length > 1 ? `${hm.length}人も 入る！` : `${hm[0].name.length > 4 ? 'ひと' : hm[0].name}も 入る！` : busy ? '…' : ready ? '詠唱できる' : !who ? '相手をえらぶ' : !Q.fx.length ? '言葉をえらぶ' : need && !Q.to ? '行き先をえらぶ' : '文をたしかめる';
     $('.side',pn).innerHTML=sb('del','1字けす',ICON.del)+sb('clear','文を消す',icon('erase'),!cost)+
       sb('hist','まえの呪文',ICON.hist,!S.hist.length)+(f ?
-        sb('breath','息をつく',ICON.breath)+sb('item','どうぐ',ICON.bag)+
+        sb('breath','息をつく',ICON.breath)+(b.opt.noItem?'':sb('item','どうぐ',ICON.bag))+
         (U.hasPartner(b)?sb('party','作戦',ICON.flag):'')+(b.opt.noFlee?'':sb('flee','にげる',ICON.run)):
         sb('undo','もとに もどす',ICON.undo,!HV.play.undo.length));
     const stat=$('.stat',pn);
+    if(extra&&f&&b.canName)$('[data-s="party"]',pn)?.classList.add('callRoom');
     if(f){
       const u=HV.battle.get(b,'fin');
-      stat.innerHTML=bar('HP',u.hp,u.max,'#fe926a')+bar('声',b.voice,b.maxVoice,'#70deff',cost);
+      stat.innerHTML=bar('HP',u.hp,u.max,'#fe926a')+bar('声',b.voice,b.maxVoice,'#70deff',extra?HV.battle.voiceCost(b,Q):cost);
     }else{
       const lv=hero.lv,a=HV.gear.NEED[lv],z=HV.gear.NEED[lv+1]||a;
       stat.innerHTML='<b>Lv '+lv+'</b>'+(lv>=HV.gear.MAXLV ? '<b>★ 最高レベル</b>' : bar('経験',S.exp-a,z-a,'#f0c04e'))+'<span>'+S.coin+' コイン</span>';
@@ -651,7 +692,9 @@
       P.e(c,0,0,60,18,null,'#ffdb68',4);
       P.e(c,0,0,52,14,null,'#fff7ca',1.8);
       for (const side of [-1,1]) P.star(c,60*side,0,11,'#fff8cc');
-      c.restore(); }); if (Q.to) { const e = W.get(Q.to); if (e) { const b = G.box(e); c.save(); c.setLineDash([12, 8]); c.lineDashOffset = -t * 40; P.e(c, b.x, b.y + 2, Math.max(36, b.w * .66), Math.max(12, b.w * .18), null, '#4ad0d8', 5); c.restore(); } } };
+      c.restore(); }); if (Q.to) {
+      const destinations=winter()?winter().destinations():[W.get(Q.to)].filter(Boolean);
+      for(const e of destinations) { const b = G.box(e); c.save(); c.setLineDash([12, 8]); c.lineDashOffset = -t * 40; P.e(c, b.x, b.y + 2, Math.max(36, b.w * .66), Math.max(12, b.w * .18), null, '#4ad0d8', 5); c.restore(); } } };
   const arrow = (c, x, y, col, t) => { const h = Math.abs(Math.sin(t * 4)) * 8; P.at(c, x, y - 12 - h, 1, 0, () => {
     P.p(c,'M-16-21L0-16L16-21L0 0Z',col,INK,3);
     P.p(c,'M0-35L7-27L0-19L-7-27Z','#56e1d8',INK,2.8);
@@ -681,11 +724,12 @@
       c.fillStyle=INK; c.font=P.font(r*1.3,800); c.textAlign='center';
       c.fillText(e.mark==='!'?'!':'…',x,y+r*(e.mark==='!'?.47:.3));
     });
+    const timers=winter()&&!U.cine&&$('#talk').hidden&&winter().timers(c);
     if (W.fighting && HV.fight.over) HV.fight.over(c, t, fs);
     // HP・予告の今の位置が決まってから、名前札を置く。
     const hot = G.hot || (U.cardOf && !T.includes(U.cardOf) && $('#card').dataset.side==='free' && U.cardOf);
     if(hot&&!hot.gone&&W.ents.includes(hot)&&!HV.busy()&&!$('#over.on,#top.on')&&$('#talk').hidden)
-      nameTag(c,hot,T.includes(hot));
+      nameTag(c,hot,T.includes(hot),timers);
   };
   // DOMの実測を、縦持ちでも回転後の舞台と同じ横向きCSS座標にする。
   function stageRect(node){
@@ -695,7 +739,7 @@
   }
 
   // 名前札は足元が第一候補。頭上・側面でも置けないときは、手前のUIの縁も候補にする。
-  function nameTag(c,e,marked){
+  function nameTag(c,e,marked,timers){
     const v=G.view, r=fs(20), text=e.s.hid?'？？？':e.name;
     c.save();
     c.font=P.font(r);c.textAlign='center';c.textBaseline='alphabetic';
@@ -706,7 +750,7 @@
     const floor=panel.hidden?v.h-G.ph:stageRect(panel).t;
     const edge=point(v.w-5,floor-7);
     const left=origin.x+5*unit,top=origin.y+5*unit;
-    const bars=[], bodies=[];
+    const bars=timers||[], bodies=[];
     for(const node of document.querySelectorAll('#hud:not(.away) #where,#hud:not(.away) #tools,#card:not([hidden]),#log .ln:not(.out),#toast .tst:not(.out),#bubs .bub')){
       const d=stageRect(node);
       if(d.r<=d.l||d.b<=d.t)continue;

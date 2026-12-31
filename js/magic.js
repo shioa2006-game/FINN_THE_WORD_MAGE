@@ -9,7 +9,7 @@
   const pigment = {
     ruf:'#98fff0', ig:'#ff8b49', ak:'#81dfff', gran:'#e6a2ff', som:'#b3a7ff',
     sil:'#b9ed74', tera:'#f0cb9a', sana:'#ff9fbe', vel:'#83e8ff', lumi:'#fff9a8',
-    ami:'#ffb76d', tor:'#ffea51', vita:'#ffa6d4', nil:'#b6baff', non:'#e1d5ff'
+    ami:'#ffb76d', tor:'#ffea51', vita:'#ffa6d4', nil:'#b6baff', non:'#e1d5ff', mira:'#91fff7'
   };
   // 杖先で結んだ文字を対象へ。原作の10区間（新版42ms、従来26ms）内でためと放出を分ける。
   M.launch = async (who, w, targets, neg) => {
@@ -98,13 +98,13 @@
   };
   // できごとを材質別に描く。術者の言葉と実際に起きた現象が異なる場合にも追従。
   const brush = {
-    heal:'heal mend regrow refresh born lively pal warm regain',
+    heal:'heal mend regrow refresh born lively pal warm regain copy real',
     frost:'freeze chill icelight slick icy',
     surf:'wet drink splash wetwake sprout',
     gust:'float higher fly dreamfloat bigballoon unheavy spin',
     seed:'flowerhead moss bloom vines leafshade',
     shield:'guard', strike:'hit smash sneak', quiet:'calm', dust:'victory',
-    fail:'cannot resist toohot tooshock forbid coldseed notyet'
+    fail:'cannot resist toohot tooshock forbid coldseed notyet nocopy undrawn'
   };
   const paint = {};
   for(const [kind, names] of Object.entries(brush)) for(const n of names.split(' ')) paint[n]=kind;

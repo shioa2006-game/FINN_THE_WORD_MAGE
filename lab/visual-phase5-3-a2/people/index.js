@@ -60,10 +60,11 @@ window.WinterPeople = ((P,U,M,F,A)=>{
  function cape(c,o){
    U.cape(c,o);
    const col=wool[o.color??o.i];
+   const cloth=['hofu','yukiwatari'].includes(o.robe) && U.robes[o.robe];
    at(c,0,o.d.skirt?12:0,1,0,()=>{
      pair(c,()=>{
        p(c,'M5 320L87 286L133 329L170 415Q141 392 78 428L49 434L22 365Z',
-         lg(c,33,365,140,330,'#171e36','#393859','#554f71','#231e39'),ink,2.7);
+         lg(c,33,365,140,330,...(cloth?cloth.slice(0,4):['#171e36','#393859','#554f71','#231e39'])),ink,2.7);
        p(c,'M25 331L110 302L146 373L105 349L112 364L86 351L72 375L78 360L53 355L61 411Z','#160f30ac');
        line(c,'M24 357L53 426Q139 388 163 409',ink,10.5);
        line(c,'M24 357L53 426Q139 388 163 409',U.gold(c,32,359,129,402),6);
@@ -637,5 +638,5 @@ window.WinterPeople = ((P,U,M,F,A)=>{
      else adult(c,id,t,action);
    }finally{c.restore();}
  }
- return {list,draw};
+ return {list,draw,coat};
 })(HV.pen,Uniform,Motion,Folio,FamilyAct);

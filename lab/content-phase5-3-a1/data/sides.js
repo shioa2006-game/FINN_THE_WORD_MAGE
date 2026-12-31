@@ -3,7 +3,7 @@
 (function (root) {
   'use strict';
   const C = root.Ch2 || (typeof require !== 'undefined' && require('./ch2.js'));
-  const seenBy = (c, name) => C.isCast(c) && c.who && c.who.name === name && c.R.some(r => !['vanish', 'hidden', 'faint'].includes(r.ev));
+  const seenBy = (c, name) => C.isCast(c) && c.who && c.who.name === name && c.R.some(r => !['vanish', 'hidden', 'faint', 'noname'].includes(r.ev));
   C.vis = seenBy;
 
   // ================= 寄り道 八つ =================
@@ -21,7 +21,7 @@
     on: [
       { when: (w, c) => seenBy(c, 'kitten1') && !w.F('kit1'), set: 'kit1', txt: '-|屋根の雪が もこっと うごいて、苔玉みたいな 子ネコが 顔を 出した。' },
       { when: (w, c) => seenBy(c, 'kitten2') && !w.F('kit2'), set: 'kit2', txt: '-|空の樽の なかから「ミャ！」。小石もようの 子ネコが、ころんと 出てきた。' },
-      { when: (w, c) => C.isCast(c) && c.who && c.who.name === 'kittenX' && !w.F('kit_ask'), set: 'kit_ask', txt: `
+      { when: (w, c) => seenBy(c, 'kittenX') && !w.F('kit_ask'), set: 'kit_ask', txt: `
         -|「ミャ！」……返事をしたのは、さっきの コイシ だった。
         lotta:think|あれ？ この子、だれを 呼んでも 返事 する。
         nils:calm|……三びき目の 名前。もう一回、聞いてみよう。` },

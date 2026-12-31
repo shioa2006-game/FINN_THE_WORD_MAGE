@@ -1,5 +1,7 @@
 # 章のつながりとセーブ
 
+[本編での実装と検証](../docs/phase5-3-b/SAVE.md)　v0.5.0 で第一章・第二章間を接続した。以下は設計時点の記録。
+
 [資料の入口](README.md) · [決定記録](07_DECISIONS.md#adopted-flow) · [全体構想](01_MASTER_PLAN.md) · [地図](08_MAP_DESIGN.md) · [二章への引きつぎ](chapters/ch02/END_STATE.md#carry)
 
 > **制作担当向け。各章の結末にふれる。** 2026-12-30、Phase 5.0-C-3 で作成、5.0-C-4 で確定。原作者（Claude Opus 5.6）による、全七章に共通の設計。**まだ実装していない。**

@@ -76,6 +76,19 @@
       c.restore();
     }
   };
+  // 中庭が出てくる前に、屋根の雪の違いを扉絵で明かさない。
+  let winterPage;
+  H.coverSeason = async state => {
+    winterPage = null;
+    if (!state?.f?.in_w2 || state.ch !== 2 || !window.WinterGrounds) return;
+    const page = winterPage = {};
+    const image = await WinterGrounds.prepare('court','day');
+    if (page !== winterPage) return;
+    const c = P.canvas(1600,900).getContext('2d');
+    c.drawImage(image,0,0);
+    H.coverFrame(c);
+    page.image = c.canvas;
+  };
   const company=new Map();
   const friends = [
     ['lotta', 897, 771, 1.72, 'laugh', -.3, -1],
@@ -86,6 +99,7 @@
     const t = H.opts.calm ? 1.2 : time;
     c.save();
     const k = Math.min(1, aspect);
+    if (winterPage?.image) c.drawImage(winterPage.image,0,0);
     // 背景だけを縦に収める。足元を地面に合わせて頭身は固定。
     for (const [, x, y, s] of friends) {
       P.e(c, x, y + 5, s * 61, s * 13, 'rgba(21,13,50,.38)');
@@ -93,6 +107,11 @@
     }
     for (const [id, x, y, s, mood, look, flip] of friends) {
       P.at(c, x, y, [s * k * flip, s * k / aspect], 0, () => {
+        if (winterPage?.image) {
+          // 冬の原画は castArt と左右の初期向きが逆。杖、鞄、本を同じ手にそろえる。
+          c.scale(-1,1);
+          return WinterPeople.draw(c,id,t+x*.017,mood,{indoor:false});
+        }
         if(!company.has(id)){
           const actor=H.laws.make(H.thing(id,id,x,y),id);
           Object.assign(actor,{x,y,mood,look,robe:'cape',staff:'plain',cover:true});

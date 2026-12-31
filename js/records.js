@@ -22,6 +22,8 @@
     // 未登録の目撃先や影を除く前の原文にも、危険な名前・文字を許さない。
     if (!s || !safe(JSON.parse(raw))) return false;
     const allowed = new Set([...Object.keys(H.newState()),'seen','talk','heard','hint','pets','reads']);
+    if (s.ch === 1) for (const k of ['autumnChoice','autumnVisit']) allowed.add(k);
+    if (s.ch === 2 && H.flow) for (const k of H.flow.fields) allowed.add(k);
     const word = known(H.WORDS), place = known(H.chapters?.get(s.ch)?.places || H.places), gear = known(H.gear.EQ);
     if (!keys(s,k=>allowed.has(k)) || !list(s.words,word) || !list(s.bag,gear) ||
         !keys(s.items,known(H.gear.ITEMS)) || !Object.values(s.items).every(count) ||
@@ -53,9 +55,11 @@
         if (slot === 'now') continue;
         if (slot === 'col') {
           const col = JSON.parse(raw);
-          if (typeof raw !== 'string' || !safe(col) || !keys(col,k=>['rec','beasts','white','shade'].includes(k) && map(col[k]))) return null;
+          if (typeof raw !== 'string' || !safe(col)) return null;
+          if (H.flow ? !H.flow.validCollection(col,state.ch) :
+              !keys(col,k=>['rec','beasts','white','shade'].includes(k) && map(col[k]))) return null;
         } else if (!/^ch[1-6]$/.test(slot) || +slot.slice(2) >= state.ch || !verify(raw) ||
-            S.decode(raw).state.ch !== +slot.slice(2)) return null;
+            S.decode(raw).state.ch !== +slot.slice(2) || (slot === 'ch1' && S.decode(raw).state.step !== 'zz')) return null;
       }
       return f;
     } catch { return null; }
@@ -70,7 +74,7 @@
 
   const message = text => H.ui.modal('<h2>記録</h2><p>'+text+'</p><div class="opts"><button type="button" class="btn gold" data-x>とじる</button></div>');
   const failed = () => message('記録を のこせませんでした。いまの冒険は、そのままです。');
-  const label = s => s ? '第'+s.ch+'章　Lv'+H.gear.lvOf(s.exp) : '読めない記録';
+  const label = s => s ? '第'+s.ch+'章　Lv'+H.gear.lvOf(s.exp,s.ch) : '読めない記録';
   function confirm(title, text, action, yes) {
     const o = H.ui.modal(`<h2>${title}</h2><p>${text}</p><div class="opts"><button type="button" class="btn gold" data-x>やめる</button><button type="button" class="btn" data-y>${action}</button></div>`);
     const cancel = o.querySelector('.opts [data-x]');
@@ -85,7 +89,7 @@
       const s = now.state || S.decode(rows.bak ?? null).state;
       if (file ? !S.plan(r,false,face) : now.kind === 'future' || !s) continue;
       const what = !Object.keys(rows).length ? '空き' : !s ? '読めない記録' :
-        label(s)+'　'+H.scenes[s.place].name+'　'+s.coin+'コイン'+(now.state ? '' : '（前に ひらいた時）');
+        label(s)+'　'+H.chapters.get(s.ch).scenes[s.place].name+'　'+s.coin+'コイン'+(now.state ? '' : '（前に ひらいた時）');
       choices.push({ face, name:'記録 '+face.toUpperCase()+'　'+what });
     }
     const link = face => S.relink(r,face) ? H.title() : failed();

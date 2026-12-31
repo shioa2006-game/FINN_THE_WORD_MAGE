@@ -9,8 +9,9 @@ HV.castArt = (() => {
     cat:57, owl:82, birds:56, jarfrog:74, lion:162, portrait:159, chainbook:118,
     scarecrow:201, door:263, libra:384
   };
-  const key = e => e.kind === 'stonecat' ? 'cat' : e.kind;
-  const has = e => heroes.has(key(e)) || Object.hasOwn(height,key(e));
+  const key = e => e.kind === 'stonecat' ? 'cat' : (HV.S.ch === 2 && heroes.has(e.d?.art) ? e.d.art : e.kind);
+  const winter = e => HV.S.ch === 2 && HV.winter?.actor?.(e);
+  const has = e => !!winter(e) || heroes.has(key(e)) || Object.hasOwn(height,key(e));
   const {sin,cos,PI,abs,min,max} = Math;
   const {smooth,clamp} = Uniform;
   const memory = new WeakMap();
@@ -38,6 +39,7 @@ HV.castArt = (() => {
     }
   }
   function dim(e) {
+    const a = winter(e); if (a) return [a.w,a.h];
     const id = key(e);
     if (heroes.has(id)) {
       const d = Folio.data[id], h = 265 * d.scale;
@@ -460,14 +462,33 @@ HV.castArt = (() => {
     if (id==='hino' && state!=='cold' && charge) HV.pen.glow(c,-.47*h,-.38*h,h*.27,'#ff8130',.83*charge);
     return points;
   }
-  const staves={none:'none',plain:'mebae',oak:'kashi',fire:'hiuchi',wind:'kazakiri',bolt:'inazuma',shade:'kage'};
-  const robes={cape:'seifuku',tabi:'tabi',moss:'koke',seven:'seven'};
+  const staves={none:'none',plain:'mebae',oak:'kashi',fire:'hiuchi',wind:'kazakiri',bolt:'inazuma',shade:'kage',ice:'tsurara',mirror:'mizukagami'};
+  function drawStaff(c,o) {
+    if (o.staff!=='tsurara' && o.staff!=='mizukagami') return false;
+    WinterIcons.staff(c,o.staff,HV.S.mods?.[o.staff]||0);
+    return true;
+  }
+  function drawBands(c,o) {
+    const n=HV.S.mods?.[o.staff];
+    if (n) WinterIcons.forge(c,n,o.staff==='mebae');
+  }
+  const robes={cape:'seifuku',tabi:'tabi',moss:'koke',seven:'seven',sail:'hofu',snow:'yukiwatari'};
+  // 屋内の肩布と屋外の外套の色を、もちものの原画とそろえる。
+  Uniform.robes.hofu=['#fff1bb','#dfab6d','#ae603e','#78412f','#25325a'];
+  Uniform.robes.yukiwatari=['#82ced3','#58a6b0','#236b86','#223659','#e4f8ff'];
   function draw(c,e,t,pose) {
+    const a = winter(e);
+    if (a && !a.trio) return HV.winter.draw(c,e,a,t,pose);
     const id=key(e), h=dim(e)[1], o=performanceOf(e,id,t), previous=Uniform.gear;
+    if (a?.trio && HV.winter.cloaked()) o.outfit = WinterPeople.coat;
     // 入学前の村でだけ、杖とローブの両方が明示的に「なし」になる。
     if (id==='fin' && e.robe==='none' && e.staff==='none') o.outfit=Uniform.villageFin;
-    if (id==='fin') Uniform.gear={...previous,staff:staves[e.staff]||previous.staff,robe:robes[e.robe]||previous.robe};
+    if (id==='fin') {
+      Uniform.gear={...previous,staff:staves[e.staff]||previous.staff,robe:robes[e.robe]||previous.robe};
+      if (HV.S?.ch===2 && window.WinterIcons) Object.assign(Uniform.gear,{drawStaff,drawBands});
+    }
     try {
+      if (a?.trio && e.winterPose) return HV.winter.draw(c,e,a,t,pose);
       const pts=Motion.rigs[id] ? Motion.draw(c,id,0,0,h,o).pts :
         heroes.has(id) ? supporting(c,id,h,o) : companion(c,e,id,h,o);
       // 魔法が避ける位置は帽子の先ではなく、姿勢を反映した両目の中心。
@@ -494,14 +515,15 @@ HV.castArt = (() => {
   // 話者の小窓も同じ原画。呼び出し元が 100×100 の範囲を中心原点で切り抜く。
   function portrait(c,k,m,t,talk=false) {
     const who=HV.world?.get?.(k), id=who?.kind || k;
-    if (!heroes.has(id) && !Object.hasOwn(speakers,id)) return false;
+    const a = winter(who || {kind:id});
+    if (!heroes.has(id) && !Object.hasOwn(speakers,id) && !a) return false;
     const d=Folio.data[id];
     if (!faces.has(id)) faces.set(id,{kind:id,id});
     const model=faces.get(id);
     Object.assign(model,{mood:m,talk,s:who?.s || {},staff:who?.staff,robe:who?.robe,noBun:who?.noBun,
       d:who?.d,open:who?.open,calmed:who?.calmed,m:who?.m});
     c.save();
-    const [cx,cy,span]=speakers[id] || [0,(d.eye-1004)/1000,d.face*.00139];
+    const [cx,cy,span]=speakers[id] || (!d && a ? [0,-.803,.49] : null) || [0,(d.eye-1004)/1000,d.face*.00139];
     const scale=100/span/dim(model)[1];
     // 顔の位置をずらす前に円窓の中心で反転し、舞台の話者と向きをそろえる。
     if (who?.flip) c.scale(-1,1);

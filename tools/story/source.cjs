@@ -12,10 +12,25 @@ function visit(n, fn, path=[]) {
     else if (c?.type) visit(c,fn,path.concat(n));
   }
 }
-function source(src) {
+function source(src, known=()=>undefined) {
   const ast = acorn.parse(src, {ecmaVersion:'latest', locations:true});
   const raw = n => n ? src.slice(n.start,n.end) : '';
   const compact = n => raw(n).replace(/\s*\n\s*/g,' ');
+  // 章が確定した枝だけをたどる。未確定の式は本文と同様に実行しない。
+  function test(n) {
+    const text=compact(n), fixed=known(text);
+    if (typeof fixed==='boolean') return fixed;
+    if (n.type==='UnaryExpression' && n.operator==='!') {
+      const v=test(n.argument);
+      if (typeof v==='boolean') return !v;
+    }
+    if (n.type==='LogicalExpression' && n.operator!=='??') {
+      const a=test(n.left), b=test(n.right), and=n.operator==='&&';
+      if (typeof a==='boolean') return a===and ? b : a;
+      if (typeof b==='boolean') return b===and ? a : b;
+    }
+    return text;
+  }
   function context(n,path) {
     const top = path.find(v => ['VariableDeclarator','AssignmentExpression','FunctionDeclaration'].includes(v.type));
     const calls = path.filter(v => v.type === 'CallExpression');
@@ -23,28 +38,35 @@ function source(src) {
     const scope = raw(top?.id || top?.left);
     const keys = path.filter(v => v.type === 'Property').map(key);
     const cond = [];
+    let visible=true;
+    function requireBranch(n,positive) {
+      const v=test(n);
+      if (typeof v==='boolean') {
+        if (v!==positive) visible=false;
+      } else cond.push(positive?v:'!('+v+')');
+    }
     const nodes = path.concat(n);
     path.forEach((v,i) => {
       const child = nodes[i+1];
       if (v.type === 'IfStatement' || v.type === 'ConditionalExpression') {
-        if (child !== v.test) cond.push(child === v.consequent ? compact(v.test) : '!('+compact(v.test)+')');
+        if (child !== v.test) requireBranch(v.test,child===v.consequent);
       }
       if (v.type === 'LogicalExpression' && child === v.right && v.operator !== '??')
-        cond.push(v.operator === '&&' ? compact(v.left) : '!('+compact(v.left)+')');
+        requireBranch(v.left,v.operator==='&&');
       if (v.type === 'BlockStatement') {
         for (const prev of v.body) {
           if (prev === child) break;
           const end = prev.consequent;
           if (prev.type === 'IfStatement' && !prev.alternate &&
               (end.type === 'ReturnStatement' || end.body?.at?.(-1)?.type === 'ReturnStatement'))
-            cond.push('!('+compact(prev.test)+')');
+            requireBranch(prev.test,false);
         }
       }
       if (v.type === 'MemberExpression' && child.type === 'ObjectExpression')
         cond.push(compact(v.property)+' = '+key(nodes[i+2]));
     });
     const array = path.findLast(v => v.type === 'ArrayExpression');
-    return {top,scope,step,keys,calls,array,cond,group:get(step,'id')?.value};
+    return {top,scope,step,keys,calls,array,cond,visible,group:get(step,'id')?.value};
   }
   // 条件式と辞書参照のみ展開。その他の式を台本の | や改行と誤認しない。
   function variants(e) {
@@ -60,10 +82,17 @@ function source(src) {
     return [{text:'$'+'{'+raw(e)+'}',cond:[]}];
   }
   function parts(n, local={}) {
-    const data = [];
+    const data = [], expressions=[];
     const skeleton = string(n) ? n.value : n.quasis.map((q,i) => {
-      const e = n.expressions[i];
-      if (e) data.push(variants(Object.hasOwn(local,raw(e)) ? local[raw(e)] : e));
+      let e = n.expressions[i];
+      if (e?.type==='ConditionalExpression') {
+        const branch=test(e.test);
+        if (typeof branch==='boolean') e=branch?e.consequent:e.alternate;
+      }
+      if (e) {
+        expressions[i]=string(e) && e!==n.expressions[i] ? e.value : '$'+'{'+raw(e)+'}';
+        data[i]=variants(Object.hasOwn(local,raw(e)) ? local[raw(e)] : e);
+      }
       return q.value.cooked + (e ? '\uE000'+i+'\uE001' : '');
     }).join('');
     function expand(line) {
@@ -84,7 +113,7 @@ function source(src) {
       else rows.push({content:line,line:origins[i] ?? n.loc.start.line});
     });
     return {skeleton, rows:rows.flatMap(r => expand(r.content).map(v=>({...v,line:r.line}))),
-      text:skeleton.replace(/\uE000(\d+)\uE001/g,(_,i)=>'$'+'{'+raw(n.expressions[i])+'}')};
+      text:skeleton.replace(/\uE000(\d+)\uE001/g,(_,i)=>expressions[i])};
   }
   return {ast,raw,compact,context,parts};
 }

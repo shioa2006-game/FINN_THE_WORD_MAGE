@@ -52,11 +52,28 @@
     dusk: { bpm: 58, beats: 4, ch: 'Am7 FM7 CM7 G Am7 FM7 Dm7 E7', lead: 'celesta', m: 'E6:2 C6:1 A5:1 | C6:3 _:1 | G5:1 B5:1 E6:1 D6:1 | D6:3 _:1 | C6:1 B5:1 A5:1 E5:1 | F5:2 A5:2 | D5:1 F5:1 A5:1 C6:1 | B5:4', arp: 'harp', pad: 'strings', bass: 1 },
   };
   const DR = { folk: [['kick', 0], ['tamb', 1], ['kick', 2], ['tamb', 3], ['tamb', 3.5]], light: [['hat', .5], ['hat', 1.5], ['hat', 2.5], ['hat', 3.5]], waltz: [['kick', 0], ['tamb', 1], ['tamb', 2]], march: [['kick', 0], ['snare', 1], ['kick', 2], ['snare', 3], ['snare', 3.5]], rock: [['kick', 0], ['hat', .5], ['snare', 1], ['hat', 1.5], ['kick', 2], ['kick', 2.5], ['snare', 3], ['hat', 3.5]] };
+  // 第二章の譜面。塔は一層ごとに一声減らし、六層で旋律だけが残る。
+  SONG.winter = {...SONG.school,bpm:86,lead:'flute',arp:'harp',dr:null};
+  for(let n=1;n<=6;n++) SONG['tower'+n]={
+    bpm:74,beats:3,ch:'Dm7 C Gs Am Dm7 Am Gs Dm',
+    lead:'celesta',m:'A5:.5 D6:1 C6:.5 _:1 | G5:2 E5 | _:1 D5:.5 A5:1.5 | B5:1 A5:2 | F5:1.5 E5:.5 D5 | C5:2 E5 | G5 A5:.5 D6:1.5 | A5:1 _:2',
+    dr:n<2?'light':null,chop:n<3?'pizz':null,bass:n<4?1:0,pad:n<5?'strings':null,arp:n<6?'harp':null
+  };
+  SONG.market={bpm:123,beats:3,ch:'G D Em C Am G D7 G',lead:'flute',
+    m:'B5:.5 G5:.5 D6:2 | A5:1.5 F#5:.5 A5 | B5 G5 E5 | G5:1 _:1 E5 | A5:.5 B5:.5 C6:2 | D6 B5 G5 | F#5:.5 G5:.5 A5 C6 | B5:1 _:1 G5',
+    bass:1,chop:'pizz',arp:'harp',dr:'emptySeat'};
+  SONG.lampwindow={bpm:55,beats:4,ch:'FM7 Em7 Dm7 CM7',lead:'celesta',m:'_:16'};
+  SONG.mirror={...SONG.lounge,bpm:121,lead:'harp',bass:2,dr:'light'};
+  SONG.reunion={...SONG.lounge,bpm:80,once:true};
   Object.values(SONG).forEach(s => { s.C = chords(s.ch); s.M = mel(s.m); }); A.SONG = SONG;
+  DR.emptySeat=[['kick',0],['tamb',2]];
+  SONG.lampwindow.M.ev=SONG.lounge.M.ev.slice(0,4);
+  SONG.mirror.M.ev=SONG.lounge.M.ev.map(([at,m,d])=>[at,153-m,d]);
   let want = null, st = null;
-  A.play = k => { if (cur === k) return; if (!C) { want = k; cur = null; return; } cur = k; A.now = k; clearInterval(timer); const g = bgm; g.gain.cancelScheduledValues(C.currentTime); g.gain.setTargetAtTime(0, C.currentTime, .16); const s = SONG[k]; setTimeout(() => { if (cur !== k) return; g.gain.setTargetAtTime(HV.opts.bgm * .5, C.currentTime, .2); if (!s) return; st = { s, bar: 0, t: C.currentTime + .08 }; timer = setInterval(() => sched(k), 120); sched(k); }, 420); };
+  A.play = k => { if (HV.S.ch===2 && HV.bt?.opt?.winter==='kagami' && k==='boss') k='mirror'; if (cur === k) return; if (!C) { want = k; cur = null; return; } cur = k; A.now = k; clearInterval(timer); const g = bgm; g.gain.cancelScheduledValues(C.currentTime); g.gain.setTargetAtTime(0, C.currentTime, .16); const s = SONG[k]; setTimeout(() => { if (cur !== k) return; g.gain.setTargetAtTime(HV.opts.bgm * .5, C.currentTime, .2); if (!s) return; st = { s, bar: 0, t: C.currentTime + .08 }; timer = setInterval(() => sched(k), 120); sched(k); }, 420); };
   A.stop = () => { cur = null; want = null; if (C) { clearInterval(timer); bgm.gain.setTargetAtTime(0, C.currentTime, .3); } };
   function sched(k) { if (cur !== k || !st || C.state !== 'running') return; if (st.t < C.currentTime - .5) st.t = C.currentTime + .05; while (st.t < C.currentTime + .9) { const s = st.s, b = 60 / s.bpm, B = s.beats, n = s.C.length, i = st.bar % n, ch = s.C[i], t = st.t, loop = Math.floor(st.bar / n), root = 48 + ch.r, thin = loop % 3 === 2;
+      if (s.once && loop) { clearInterval(timer); return; }
       if (s.pad) ch.k.forEach((q, j) => I[s.pad](t, root + 12 + (q + ch.r > 14 ? q - 12 : q), B * b, .17)); if (s.bass) { const lo = root - 12 < 40 ? root : root - 12; if (s.bass === 2) for (let q = 0; q < B * 2; q++) I.bass(t + q * b / 2, lo + (q % 4 === 3 ? 12 : 0), b * .45, .32); else { I.bass(t, lo, b * 1.4, .34); if (B > 3) I.bass(t + 2 * b, lo + 7, b, .24); } }
       if (s.arp) for (let q = 0; q < B * 2; q++) { const a = ch.k[[0, 1, 2, 1, 0, 2, 1, 2][q % 8] % ch.k.length] + (q % 4 === 3 ? 12 : 0); I[s.arp](t + q * b / 2, root + 12 + a, b * .5, .13 + (q % 2 ? 0 : .04)); } if (s.chop) for (let q = 1; q < B; q += (B === 3 ? 1 : 2)) ch.k.forEach(a => I[s.chop](t + q * b, root + 12 + a, b * .35, .12)); if (s.dr) DR[s.dr].forEach(q => { if (q[1] < B) I[q[0]](t + q[1] * b, 45, .1, .3); }); if (s.hi && i % 4 === 3) I.celesta(t + 3 * b, root + 36, .3, .09);
       const p0 = i * B; if (!thin) s.M.ev.forEach(e => { if (e[0] >= p0 && e[0] < p0 + B) I[s.lead](t + (e[0] - p0) * b, e[1], e[2] * b, .3); }); else s.M.ev.forEach(e => { if (e[0] >= p0 && e[0] < p0 + B && e[2] >= 1) I.celesta(t + (e[0] - p0) * b, e[1], e[2] * b, .15); }); st.t += B * b; st.bar++; } }
@@ -69,6 +86,18 @@
     float: () => { T(60, .5, .14, { to: 2, a: .05, w: [['sine', 1, 1], ['triangle', 2, .2]] }); seq([72, 76, 79], .1, .08); }, land: () => { T({ f: 110 }, .12, .4, { pluck: 1, to: .5 }); Z(.1, .16, 'lowpass', 600); }, slam: () => { T({ f: 95 }, .35, .9, { pluck: 1, to: .34 }); Z(.35, .6, 'lowpass', 900, 120); }, heavy: () => T({ f: 140 }, .5, .5, { to: .4, w: [['sine', 1, 1], ['triangle', .5, .5]] }), boing: () => T(48, .4, .3, { to: 2.4, vib: .06, w: [['triangle', 1, 1]] }), grow: () => T(48, .45, .26, { to: 2.8, w: [['triangle', 1, 1], ['sine', 2, .4]] }), shrink: () => T(84, .35, .2, { to: .4, w: [['triangle', 1, 1]] }), sleep: () => seq([72, 67, 64, 60], .13, .13, { a: .03, r: .4 }), wake: () => seq([64, 72, 79], .06, .15), light: () => seq([79, 84, 88, 91], .05, .1, { pluck: 1, r: .8 }), flash: () => { Z(.5, .3, 'highpass', 2000, 9000); seq([84, 88, 91, 96], .025, .14, { pluck: 1, r: .9 }); }, heal: () => seq([67, 71, 74, 79], .07, .13, { pluck: 1, r: .7, w: [['sine', 1, 1], ['sine', 2, .3]] }), down: () => seq([67, 60], .1, .13), stone: () => { Z(.18, .4, 'lowpass', 700); T({ f: 180 }, .1, .4, { pluck: 1 }); }, bloom: () => seq([76, 79, 83, 88, 91], .05, .09, { pluck: 1, r: .5 }), whoosh: () => Z(.45, .5, 'bandpass', 500, 3800, 1.2), stop: () => { T(67, .06, .2, { w: [['square', 1, .5]], lp: 1500 }); }, tough: () => { T(43, .09, .24, { pluck: 1, w: [['triangle', 1, 1]] }); T(43, .09, .18, { pluck: 1, w: [['triangle', 1, 1]] }, .1); }, cannot: () => T(52, .5, .18, { to: .7, a: .06 }),
     zap: () => { Z(.18, .5, 'highpass', 1800); T({ f: 900 }, .14, .24, { to: .2, w: [['sawtooth', 1, .6]] }); }, thunder: () => { Z(.12, .8, 'highpass', 1500); Z(1.1, .9, 'lowpass', 900, 70, .7, .04); T({ f: 70 }, .8, .6, { to: .5, pluck: 1 }); }, born: () => seq([60, 64, 67, 72, 76], .09, .15, { a: .02, r: .5 }), pal: () => seq([72, 77, 76, 81], .08, .14, { pluck: 1, r: .5 }), vanish: () => T(79, .7, .13, { to: .3, a: .1, vib: .02 }), reveal: () => seq([60, 67, 74, 79, 86], .09, .13, { pluck: 1, r: 1.2 }), regain: () => { seq([60, 67, 72, 76, 79, 84, 88], .07, .15, { pluck: 1, r: 1.2 }); Z(1, .12, 'highpass', 3000, 9000); }, hit: () => { Z(.12, .55, 'lowpass', 2200, 400); T({ f: 170 }, .12, .5, { pluck: 1, to: .5 }); }, smash: () => { Z(.18, .7, 'lowpass', 2600, 300); T({ f: 130 }, .2, .7, { pluck: 1, to: .4 }); }, guard: () => T(79, .16, .2, { pluck: 1, w: [['square', 1, .4], ['sine', 2, .4]], lp: 3000 }), ko: () => { seq([72, 67, 60, 55], .05, .16); Z(.3, .2, 'bandpass', 1500, 300, 1); }, eat: () => { T(50, .12, .4, { to: 1.8, w: [['triangle', 1, 1]] }); T(47, .14, .4, { to: .6, w: [['triangle', 1, 1]] }, .16); }, charge: () => T(40, .7, .24, { to: 2, a: .2, w: [['sawtooth', 1, .5]], lp: 700 }),
     learn: () => { [60, 64, 67, 72, 76, 79, 84].forEach((m, i) => T(m, .3, .15, { pluck: 1, r: 1.4 }, i * .085)); T(48, 1.4, .14, { a: .3, r: .8 }); }, find: () => seq([76, 81, 84, 88], .07, .14), level: () => seq([67, 71, 74, 79, 74, 79, 83], .09, .17, { w: [['triangle', 1, 1], ['sine', 2, .3]], r: .2 }), win: () => [[60, 0], [64, 0], [67, 0], [67, .16], [67, .3], [72, .44], [76, .44], [79, .44], [84, .44]].forEach(q => T(q[0], .3, .13, { w: [['sawtooth', 1, .4], ['triangle', 1, .6]], lp: 2400, r: .3 }, q[1])), lose: () => seq([64, 60, 57, 52], .22, .16, { a: .03, r: .4 }), item: () => seq([79, 83, 86], .06, .14), quest: () => seq([67, 72, 76, 84], .1, .16, { pluck: 1, r: .8 }), bell: () => [0, .9, 1.8].forEach(d => T(60, .3, .3, { pluck: 1, r: 2.4, w: [['sine', 1, 1], ['sine', 2.4, .5], ['sine', 3.9, .2]] }, d)),
+  };
+  E.snowstep=()=>{Z(.18,.12,'lowpass',2000,520,.9);Z(.15,.08,'bandpass',3600,1200,.7,.24);};
+  E.slide=()=>Z(.72,.085,'bandpass',4100,680,1.3);
+  [76,72,69,65,62].forEach((n,i)=>{E['bell'+(i+1)]=()=>T(n,.35,.21,{pluck:1,r:1.65,wet:.6,w:[['sine',1,1],['sine',2.4,.3],['sine',3.92,.1]]});});
+  // 四つの声色、六つの呼び方。発話は本人の台詞欄に表示する。
+  const inflection={ig:[0,7,-2],ak:[4,-3,2],ruf:[0,5,9],som:[-2,-5,-8],sana:[0,2,5],ami:[5,7,5]};
+  A.reply=(key,id)=>{
+    if(!C || C.state!=='running'|| !HV.opts.se || !inflection[key])return;
+    const who=/^kitten|^mike$|johanna/.test(id)?3:/^(morten|uncle|yorn|borg|hegel|einar|lamper)$/.test(id)?2:
+      /^(pupilB|nils|fin|axel|petter|brun|odile)$/.test(id)?1:0;
+    const m=[70,65,53,81][who], d=[.075,.098,.11,.052][who];
+    inflection[key].forEach((v,i)=>T(m+v,d*.9,.105,{a:.012,r:.08,w:[['sine',1,1],['triangle',who+1,.19]]},i*d));
   };
   A.names = Object.keys(E); A.count = {}; A.se = n => { A.count[n] = (A.count[n] || 0) + 1; if (!C || C.state !== 'running' || !E[n] || !HV.opts.se) return; E[n](); };
   // 言葉の ひびき（ノンの後ろでは 下がる音に）
