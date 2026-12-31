@@ -77,3 +77,13 @@ python -B tools/storage.py
 ```
 
 起動比較は `bench53.py --baseline` に統合前のルートを渡す。各検査の追加条件は [保存](SAVE.md)、[画面](MAGIC.md)、[戦闘](BATTLE.md) にある。`winter53.py --url https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/` は公開ページに対して専用の一時ブラウザで実行する。実際のセーブを入れたプロファイルは使わない。
+
+## GitHub Pages 公開版
+
+[本編](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/)　[統合コミット 3252d09](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE/commit/3252d0973199442bce05fd490ae00d6111278426)　[配信結果](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE/actions/runs/52883730623)
+
+配信中は v0.4.0 の HTML が返ったため、配信成功後に新しいブラウザで確認し直した。v0.5.0 で章登録の確認が真、49段階。公開したファイルは制作資料・検査を含めて66件。統合前後の `git ls-tree -r --long` の原文合計は 347,669,585 → 347,921,039 バイト（＋251,454）。Git 履歴・作業用の一時出力は含めていない。
+
+- PC 1366×768 で通常速度の章間移行を確認。秋のふりかえりから進み、季節の移り変わり、章題、白地の第一声、冬の談話室を順に表示。再読込後は第二章の章題と「これまでの冒険」が出る。初回は loadEventEnd 約1.16秒、資源133件、HTML込みの転送量1,676,966バイト、展開後4,210,194バイト。1標本で、前掲のローカル計測後に入れた最終修正も含む。
+- 820×1180 のタッチ操作で、四層の記録から冬の表紙とコレクションを開き、秋の `zz`（15語）を経て冬の `q2d`（16語）へ復帰。章と語数、場所を照合した。表紙の背景は最初の中庭を見たあとから冬景色になる。
+- 1024×768 のタッチ操作で `python -B tools/winter53.py --url https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/ --size 1024x768 --full --alt --shots` を実行。秋のクリア記録から章間を越え、第四層で再読込し、冬至の町・断面図・羅針盤の別解を経て、章末の自由探索へ到達。`in_` が49件、`ok_` が48件、`cleared` と `in_xx` が成立。さらに再読込し、塔と談話室を往復、実験と魔法書の6頁を確認した。ページ例外・HTTP 400以上の応答はともに0件。
