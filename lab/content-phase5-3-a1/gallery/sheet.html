@@ -1,0 +1,13 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>作画の下見（検査用）</title><style>body{margin:0}</style><canvas></canvas>
+<script src="../../../js/core.js"></script><script src="../../../js/pen.js"></script><script src="../../object-art-phase3-0-h/kit/objects.js"></script><script src="../../visual-polish-phase4-2/kit/vivid.js"></script>
+<script src="../art/base.js"></script><script src="../art/lost.js"></script><script src="../art/tower.js"></script><script src="../art/bells.js"></script><script src="../art/homes.js"></script><script src="../art/mirrors.js"></script><script src="../art/table.js"></script><script src="../art/lake.js"></script><script src="../art/hearth.js"></script><script src="../art/winter.js"></script><script src="../art/mirage.js"></script>
+<script>
+/* tools/shot.py が開く画面。items は「種類:番号@姿@形」 */
+window.sheet = ({ items, k = 1.6, night, t = 1, width = 1600 }) => {
+  const A = ObjectArt, cv = document.querySelector('canvas'), rows = []; let x = 0, row = [], h = 0; A.bank.enter('下見'); A.bank.tick();
+  for (const s of items) { const [q, st = 'normal', form] = s.split('@'), [id, seed = 1] = q.split(':'); if (!A.kinds[id]) throw Error('ない：' + id); const o = { state: st.replace('up+', '').replace(/^up$/, 'normal'), up: /\bup\b/.test(st), role: 'target', lod: 2, mag: 1, form, dark: night }, T = A.kinds[id], b = T.box(T.shape(+seed, o), o), w = (b.x1 - b.x0) * k + 26, H = (b.y1 - b.y0) * k + 40; if (x + w > width && row.length) { rows.push([row, h]); row = []; x = 0; h = 0; } row.push({ id, seed: +seed, o, b, x, w, label: s }); x += w; h = Math.max(h, H); }
+  rows.push([row, h]); const H = rows.reduce((n, r) => n + r[1], 0); cv.width = width; cv.height = H; const c = cv.getContext('2d'); c.fillStyle = night ? '#232844' : '#d9cdb4'; c.fillRect(0, 0, width, H); c.font = '13px "Yu Gothic UI"'; let y = 0;
+  for (const [list, rh] of rows) { for (const q of list) { c.save(); c.translate(q.x + 13 - q.b.x0 * k, y + rh - 26 - Math.max(0, q.b.y1) * k); c.scale(k, k); A.paint(c, q.id, q.seed, q.o); A.live(c, q.id, q.seed, { ...q.o, t }); c.restore(); c.fillStyle = night ? '#cfd8ff' : '#3a2c40'; c.fillText(q.label, q.x + 13, y + rh - 8); } y += rh; }
+  return H;
+};
+</script></html>

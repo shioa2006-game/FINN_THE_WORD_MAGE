@@ -30,6 +30,7 @@
   bell(3, '三の鐘', 3, 92, 108, '三ばんめの段の 上に つってある。');
   bell(4, '四の鐘', 2, 94, 110, 'いちばん あつい段の 上に つってある。');
   bell(5, '五つ目の鐘', 0, 86, 102, '段の印が、すりきれて 読めない。……どの高さが 正しいのだろう。');
+  add('bellbeam', '鐘つり台', '', 1, 112, 104, 'ほってある。「息をするものには、はじめから書いてある」', { fixed: 1, noSize: 1 });
 
   // ---- 塔　四層 ----
   const home = (k, name, t) => add('house' + k, name, '', 0, 84, 78, t, { house: k });
@@ -103,6 +104,8 @@
   /* ふつうの法則（js/laws.js）より先に見る、もの別のきまり。
    * special(e, tok, ctx) が名前を返せば、それが結果。null なら laws.apply へ進む。 */
   const key = t => t.w + (t.neg ? '-' : '');
+  // うつっているだけで、まだ そこに ない物。本物に なったあとは real が立つ（写しの mira と まぎれない）
+  C.ghost = e => !!(e.d.mirage && e.s.mira && !e.s.real);
   C.special = (e, tok, ctx) => {
     const d = e.d, s = e.s, k = key(tok);
     if (d.bell) {
@@ -114,7 +117,7 @@
     }
     if (d.house && k === 'ig') { if (ctx && ctx.copy) { s.burnt = 1; s.fire = 0; return 'singe'; } return 'nooil'; }
     if (d.kind === 'everflame' && (k === 'ak' || k === 'ig-' || k === 'lumi-')) return 'unquenched';
-    if (d.mirage && s.mira && k !== 'mira-') return k === 'mira' ? null : 'already'; // うつっているだけのものには、さわれない
+    if (C.ghost(e) && k !== 'mira-') return k === 'mira' ? null : 'already'; // うつっているだけのものには、さわれない
     if (d.kind === 'greatmirror' && k === 'nil') return 'blackout'; // 大事な鏡は、かくれたままには ならない
     if (d.kind === 'wallclock' && k === 'vel') { if (s.move) return null; s.move = 1; return 'tick'; }
     return null;

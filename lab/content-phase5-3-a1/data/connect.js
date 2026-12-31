@@ -11,7 +11,7 @@
   C.letters = (HV, e, named) => { if (!e || e.gone) return []; const l = e.s.hid ? ['nil'] : HV.laws.wordsOf(e).filter(k => k !== 'vita' && k !== 'mira' && !(e.lost || []).includes(k)); if (e.id === 'nils' && !l.includes('nil')) l.push('nil'); return named ? l.concat('name') : l; };
   C.LASTS = 45; // 写した字の のこる秒数（濃い字は 75）
   C.copyTo = (HV, src, e, letter) => {
-    const L = HV.laws, s = e.s; if (e === src) return 'already'; if (e.d.mirage && s.mira) return 'already'; if (e.copies && e.copies[letter]) return 'renew';
+    const L = HV.laws, s = e.s; if (e === src) return 'already'; if (C.ghost(e)) return 'already'; if (e.copies && e.copies[letter]) return 'renew';
     if (e.d.want) return e.d.want === letter ? 'copy' : 'already'; // うすれた本。字が もどるだけで、本は ぬれたり かくれたり しない
     if (e.d.kind === 'greatmirror' && letter === 'nil') return 'blackout';
     if (e.d.house && letter === 'ig') { s.burnt = 1; return 'singe'; } if (L.has(e, letter)) return 'already';
@@ -45,7 +45,7 @@
     words.forEach(tok => T.forEach(e => {
       if (e.gone) return;
       if (isMira(tok)) {
-        if (tok.neg) { if (e.d.mirage && e.s.mira || e.id === 'oldmirror' && e.s.mira) { e.s.mira = 0; put(e, 'real', tok); } else if (e.copies) { Object.keys(e.copies).forEach(k => { if (k !== 'gran') e.s[L.TAG[k]] = 0; }); e.copies = null; put(e, 'clear', tok); } else put(e, 'already', tok); return; }
+        if (tok.neg) { if (C.ghost(e)) { e.s.mira = 0; e.s.real = 1; put(e, 'real', tok); } else if (e.copies) { Object.keys(e.copies).forEach(k => { if (k !== 'gran') e.s[L.TAG[k]] = 0; }); e.copies = null; put(e, 'clear', tok); } else put(e, 'already', tok); return; }
         if (!C.letters(HV, e, !!who.name).includes(sp.letter)) { put(e, 'nocopy', tok); return; }
         if (sp.to && sp.to.place) { c.far = C.farHit(w, sp.to.place, { w: sp.letter }, 1); if (c.far === 'far:ok') { c.ok = 1; c.who = Object.assign({ place: sp.to.place }, who); } put(e, 'copy', tok); return; }
         Z.filter(z => z !== e).forEach(z => { if (sp.letter === 'name') { put(z, z.id === 'greatmirror' ? 'copy' : 'nocopy', tok); return; } const ev = C.copyTo(HV, e, z, sp.letter); put(z, ev, tok); }); return;
@@ -89,7 +89,7 @@
     const steps = C.scenes.flatMap(s => s.parts.map(p => ({ id: p.id, ph: s.ph, get at() { return p.any && (!p.intro || port.world().F('in_' + p.id)) ? undefined : p.at || s.at; }, scene: s.id, title: s.title, goal: () => val(p.goal, port.world()) || '', go: p.go, hints: () => val(p.hints, port.world()) || [], coach: p.coach ? () => port.coach(p.coach) : undefined, intro: p.intro ? () => say(p.intro) : undefined, fight: p.fight, ask: p.ask, stay: p.stay ? () => 1 : undefined, reset: p.reset,
       skip: p.skip ? () => p.skip(port.world()) : undefined, test: (R, sp, c) => !!p.test && !!p.test(port.world(), c), near: (R, sp, c) => p.near ? p.near(port.world(), c) : null, outro: p.outro ? () => say(p.outro) : undefined })));
     const places = {}, scenes = {}; Object.keys(C.places).forEach(id => { const p = C.places[id], old = HV.places[id] || {}, at = p.tower ? C.towerMap(p.tower) : null;
-      places[id] = { map: p.map || old.map || at.map, landmark: p.landmark || old.landmark || at.landmark, open: () => C.openNow(port.world(), id), time: () => val(p.time, port.world()) || 'day', ents: () => HV.party3(...p.party).concat(old.ents && p.winter ? old.ents().filter(e => e && (p.keep || []).includes(e.id)) : [], C.entsOf(port.world(), id).map(e => HV.thing(e.kind, e.id, e.x, e.y, e.o))) }; scenes[id] = Object.assign({}, HV.scenes && HV.scenes[id], p.name ? { name: p.name } : {}); });
+      places[id] = { map: p.map || old.map || at.map, landmark: p.landmark || old.landmark || at.landmark, open: () => C.openNow(port.world(), id), time: () => val(p.time, port.world()) || 'day', points: p.points, ents: () => HV.party3(...p.party).concat(old.ents && p.winter ? old.ents().filter(e => e && (p.keep || []).includes(e.id)) : [], C.entsOf(port.world(), id).map(e => HV.thing(e.kind, e.id, e.x, e.y, e.o))) }; scenes[id] = Object.assign({}, HV.scenes && HV.scenes[id], p.name ? { name: p.name } : {}); });
     const TALK = {}; Object.keys(C.talk).forEach(k => { TALK[k] = () => { const w = port.world(), q = C.talk[k].find(([x]) => C.when(w, x)); return q ? q[1].map(t => t.replace('{kindw}', C.kindWord(w))) : []; }; });
     return { PH: C.PH, places, scenes, sides: port.sides, access: port.access, steps, talks: { TALK, PALTALK: port.palTalk || {} }, fightCfg: id => C.fights[id] || { env: ['stone'] } };
   };
