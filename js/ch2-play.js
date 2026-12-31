@@ -83,7 +83,9 @@
     if(e.d.house)info.text=(e.s.light?'窓の金具が 光を留めている。':'窓は暗い。油皿は ついていない。')+(e.s.burnt?' 屋根の端が 焦げている。':'');
 
     const clue = C.miraSeen[k] ? 'mira' : Object.keys(C.sightOf).find(x=>C.sightOf[x].includes(k));
-    if(clue && !info.words.some(x=>x.w===clue)) {
+    // 秋から続く物の札は、打ち消した字を発見用の一覧から補い直さない。
+    const kept=C.places[w.place]?.keep?.includes(k);
+    if(clue && (!kept || L.has(e,clue)) && !info.words.some(x=>x.w===clue)) {
       const n=H.knows(clue);
       if(!n) info.fresh=Y.see(e,clue)||info.fresh;
       const count=Math.min(3,H.S.sight[clue]?.length||0);

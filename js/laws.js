@@ -12,7 +12,7 @@
   // def … { kind, name, tags:'stone wet …', size, fixed, water, fluff, person, flyer, lost:[…], … }
   function make(def, id) {
     const e = { id: id || def.id, kind: def.kind, name: def.name, size: def.size === undefined ? 1 : def.size, s: Object.assign({}, ZERO), lost: (def.lost || []).slice(), x: def.x, y: def.y, d: def };
-    e.size0 = e.size;
+    e.size0 = def.baseSize ?? e.size; // 成長済みの配置は、描画と魔法に成長前の基準を使う
     (def.tags || '').split(' ').forEach(t => { if (t) e.s[TAG[t] || t] = 1; });
     e.lost.forEach(w => { if (TAG[w]) e.s[TAG[w]] = 0; });
     return e;

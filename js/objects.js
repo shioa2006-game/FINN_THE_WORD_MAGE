@@ -62,6 +62,7 @@
     const r=A.resolve(k,gap?{...e.s,hurt:1}:e.s,{pale:!!e.lost?.length,open:!!e.open,grown:e.size-e.size0,size:e.size});
     const dark=H.stage.time==='night'||H.world.place==='ruin1'&&!H.F('ruinlit');
     const o={state:r.state,up:r.up,role:'target',mag:1.46**(e.size-e.size0),lod:2,dark,small:H.stage.view?.S<.7};
+    if(e.d.noVane)o.noVane=true;
     if(k==='roofkite'&&e.y>405&&!r.up)o.form='land';
     return {k,seed,r,o};
   }

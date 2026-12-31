@@ -303,7 +303,7 @@
       }
       lights(c,opt,t);
     }
-    M.sails(c,{mill:autumn||opt.call==='hill'},.5+(autumn||opt.call==='hill'?t*.74:0));
+    M.sails(c,scene,.5+t*.74);
     if(!autumn||key!=='before'){
       c.save();
       if(!opt.night&&!autumn)c.globalAlpha*=.66;

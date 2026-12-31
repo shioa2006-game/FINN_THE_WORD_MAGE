@@ -52,7 +52,7 @@
     ['sevenchair','watchChair',1190,626,{if:'step>=j7b',z:602,look:'plain',name:'窓辺のいす',t:'ニルスが窓辺に寄せたいす。今度もここで話せる。'}]
   ] });
   place('landing', '影の踊り場', { tower: 4.5, time: 'day', bgm: 'tower', open: 'step>=q4', party: [360, 640], ents: [
-    ['oldmirror', 'oldmirror', 980, 540, { mira: 1, then: [['step>q4', { mira: 0, mirage: 0, st: { mira: 0 } }]] }], ['kage', 'kage', 720, 600, { plan: null, noHurt: 1 }]] });
+    ['oldmirror', 'oldmirror', 980, 540, { mira: 1, then: [['step>q4', { mira: 0, mirage: 0, st: { mira: 0 } }]] }], ['kage', 'kage', 720, 600, { plan: null, noHurt: 1, t: '影に かくれるのが じょうずな けもの。' }]] });
 
   // ---- 新しい屋外と家 ----
   place('lake', 'みずうみ', { map: [150, 210], landmark: [150, 170, 210, 120], open: 'lake', time: 'day', party: [330, 640], ice: 1, ents: [
@@ -77,9 +77,9 @@
     ['yorn','yorn',780,596],['tilda','tilda',590,621],
     ['einar','einar',1292,565,{if:'step=y2'}],['greta','greta',1450,596,{if:'step=y2'}],['maren','maren',1345,590,{if:'step=xx'}]
   ] });
-  /* ---- 前からある場所の冬 ----
-   * keep … 第一章の ents のうち残すもの。drop … 冬は片づけてあるもの。add … 足すもの */
+  // 前からある場所の冬。keep は秋から残す配置、ents は冬の配置。
   const winter = (id, o) => { P[id] = Object.assign({ id, winter: 1, time, keep: [], ents: [] }, o); };
+  const principal = '学院の校長先生。ひとりずつ、顔を 見ている。';
   const signalTime='step>=w5&!step>=o1|step>=e1&!step>=j1|step>=j4&!step>=y1|step>=x1&!step>=x1b';
   winter('lounge',{open:'',bgm:'lounge',party:[542,592],keep:['fireplace','musicbox','lcup','lcan'],ents:[
     ['snowdoor','snowdoor',1090,478,{if:'step=w1&!snowout'}],['frostpane','frostpane',300,330],
@@ -100,15 +100,15 @@
     ['pupilA','pupilA',999,583,{if:'step=w2|step>=w5&!step>=m1&!night'}],
     ['pupilC','pupilC',577,562,{if:'step=w2'}], ['axel','axel',1128,590,{if:'step=w2|step>=m1&!night&!step=x2&!step=xx'}],
     ['axel','axel',1501,586,{if:'step=xx'}],['morten','morten',1440,568,{if:'step=w2'}],
-    ['odile','odile',1100,576,{if:'step=o1c|step=j3b'}],
+    ['odile','odile',1100,576,{t:principal,if:'step=o1c|step=j3b'}],
     ['brun','brun',969,568,{if:'step>=m1&!night'}],['hidekids','hidekids',1156,645,{if:'free&!q_hide&!night'}],
     ...[[245,565],[503,625],[677,472],[1036,483],[1298,477],[1424,620]].map(([x,y],i)=>['hidekids','hk'+(i+1),x,y,{if:'q_hide&!q_hide2&!night',st:{hid:1},solo:i%3}]),
-    ['kage','hk7',1163,638,{if:'q_hide&!q_hide2&!night',st:{hid:1},plan:null,noHurt:1,name:'七つめの「もういいよ」'}],
+    ['kage','hk7',1163,638,{if:'q_hide&!q_hide2&!night',st:{hid:1},plan:null,noHurt:1,name:'七つめの「もういいよ」',t:'影に かくれるのが じょうずな けもの。'}],
     ['towerdoor','towerdoor',800,548,{if:'night&step>=o1c',then:[['doorOpen',{open:1}]]}],
     ['signpost','noticeboard',1521,500,{if:'step>w2',name:'掲示板',t:'学院の掲示板。紙が何枚も重なって、はってある。',read:'noticeboard'}]
   ] });
   winter('hall',{open:'step>=o1b',bgm:'school',party:[430,580],keep:['hooks','portrait','soup'],ents:[
-    ['pupilC','pupilC',1453,611,{if:'step>=m1'}],['odile','odile',800,564,{if:'!step=o1c&!step=j3b&!step=x2'}],['morten','morten',1038,561,{if:'step=o1b'}],
+    ['pupilC','pupilC',1453,611,{if:'step>=m1'}],['odile','odile',800,564,{t:principal,if:'!step=o1c&!step=j3b&!step=x2'}],['morten','morten',1038,561,{if:'step=o1b'}],
     ['fireplace','hallfire',1230,440,{st:{fire:1}}],['scroll','memo4',1320,640,{if:'step>=m1&!memo4',name:'アクセルの字の紙きれ',memo:4}],['stone','coldseat',1040,610,{name:'石の腰かけ',t:'すきま風の通り道。先生たちが、だれもすわりたがらない。'}]
   ] });
   const lesson='step>=w3&!step>=w4', handwork='step=m1&!stars', recess='step>=m1&stars&!step=x2';
@@ -129,10 +129,10 @@
     ['jarfrog','jarfrog',1112,429,{if:recess}],['globe','globe',781,428,{if:recess}],
     ['bonebox','boxj',1128,623,{if:recess,name:'ヨハンナの箱',inside:'johanna'}],['scroll','memo5',515,639,{if:'memo1&memo2&memo3&memo4&!memo5',name:'フィンへ、と書いた紙',memo:5}],
     ['axel','axel',561,567,{if:'step=x2'}],['pupilA','pupilA',738,579,{if:'step=x2'}],
-    ['pupilB','pupilB',1004,587,{if:'step=x2',mood:'blank'}],['pupilB','pupilB',786,595,{if:'step=xx',mood:'blank'}],['odile','odile',1480,611,{if:'step=x2&white_pupilB'}]
+    ['pupilB','pupilB',1004,587,{if:'step=x2',mood:'blank'}],['pupilB','pupilB',786,595,{if:'step=xx',mood:'blank'}],['odile','odile',1480,611,{t:principal,if:'step=x2&white_pupilB'}]
   ] });
   winter('library', { open: 'step>=w5', bgm: 'library', party: [400, 590], keep: ['dict', 'rl1', 'rl2', 'lpile', 'ladder', 'chainbook'], ents: [
-    ['hegel', 'hegel', 700, 500, { if: '!step>=y2' }], ['libra', 'libra', 1080, 560, { plan: null, noHurt: 1, mood: 'calm' }], ['reflection', 'm_book', 300, 320, { if: 'knows:mira&!m_book', name: '窓の中の 本', mirage: 'book' }],
+    ['hegel', 'hegel', 700, 500, { if: '!step>=y2' }], ['libra', 'libra', 1080, 560, { plan: null, noHurt: 1, mood: 'calm', tags: 'vita ruf ami', t: '本を なおす 見習い司書。紙の羽を そっと たたんでいる。' }], ['reflection', 'm_book', 300, 320, { if: 'knows:mira&!m_book', name: '窓の中の 本', mirage: 'book' }],
     ['book', 'pale1', 900, 620, { if: 'q_libra&!pale1', name: 'うすれた 水の本', t: '「　」の字だけ、うすれて ほとんど 見えない。となりの行は「みず」。', want: 'ak' }], ['book', 'pale2', 1210, 620, { if: 'q_libra&!pale2', name: 'うすれた 灯りの本', t: '見出しの一字が うすい。さし絵は、ランプ。', want: 'lumi' }], ['book', 'pale3', 1420, 610, { if: 'q_libra&!pale3', name: 'うすれた かくれんぼの本', t: '見出しの一字が ない。どの本にも、おなじ字が 残っていないという。', want: 'nil' }],
     ['bowl', 'bowl', 1032, 635], ['scroll', 'memo3', 560, 640, { if: 'step>=m1&!memo3', name: 'アクセルの字の 紙きれ', memo: 3 }]] });
   winter('greenhouse', { open: 'step>=w5', bgm: 'garden', party: [380, 590], keep: ['mogo', 'sunflower', 'tulip', 'fern', 'cactus', 'sack', 'can', 'bigkabu'], ents: [['pot', 'seedling', 1130, 620, { name: 'やせた 苗', t: 'ひょろりとした 苗。「ふとれ、ふとれ」と、モグ翁の 札。' }]] });
@@ -163,12 +163,12 @@
    * 秋とおなじ所に見えるように、残す物の分だけを写した。足した物は ents の x・y が そのまま 接地点（大きさも 決めたい物だけ、ここに書く） */
   const POINT = {
     class: { readLamp:[770,430,1.55], classbowl:[937,623,1.3], morten: [1314, 587], broom: [1490, 517, 1.44], dragonbone: [898, 427, .93], globe: [781, 428, 1.02], teacup: [1001, 429, 1.3], jarfrog: [1112, 429, .95] },
-    library: { hegel:[1280,572,.87], libra:[890,571,.61], ladder: [1496, 514, 1.66], dict: [805, 446, 1.54], rl1: [665, 451, 1.23], rl2: [944, 451, 1.23], lpile: [734, 631, 1.12], chainbook: [1150, 596, .92] },
+    library: { hegel:[1280,572,.87], libra:[1086,464,.45], ladder: [1496, 514, 1.66], dict: [805, 446, 1.54], rl1: [665, 451, 1.23], rl2: [944, 451, 1.23], lpile: [734, 631, 1.12], chainbook: [1150, 596, .92] },
     greenhouse: { seedling:[1028,656], mogo: [687, 557], sunflower: [540, 632], fern: [983, 588], tulip: [826, 632], cactus: [1132, 623], sack: [1493, 518], can: [705, 628], bigkabu: [1295, 583, .8] },
     hall: { hooks: [800, 273], portrait: [441, 270, .82], odile: [800, 564] }, court: { lion: [1270, 546] }, lounge: { musicbox: [1440, 612], lcan: [157, 593] },
     ruin1: { tor1: [273, 319], tor2: [628, 318], tor3: [972, 318], tor4: [1327, 319], door: [800, 451], oldlamp: [564, 621] }, ruin2: { nest: [1289, 573] }, village: { cow: [1230, 621], vcat: [1456, 621] },
     town: { readLamp:[762,636,1.25], uncle: [585, 487, .9], borg: [827, 527, .78], pole1: [190, 441], pole2: [392, 452], pole3: [655, 450], pole4: [905, 440], pole6: [1321, 457], well: [972, 513], hanne: [1454, 583], lamper: [704, 599, .91] },
-    forest: { mr2: [580, 467], owl: [1017, 360], bigtree: [1045, 489, .9] }, gorge: { gpillar: [439, 452, 1.3], gbush: [54, 494] }, hill: { inga: [1022, 568], scarecrow: [1431, 535] }, home: { taggedpot: [1120, 444, .86] }
+    forest: { mr2: [580, 467], owl: [1017, 360], bigtree: [1045, 489, .9] }, gorge: { gpillar: [439, 452, 1.3], gbush: [54, 494] }, hill: { fubuki: [622, 514], inga: [1022, 568], scarecrow: [1431, 535] }, home: { taggedpot: [1120, 444, .86] }
   };
   Object.keys(POINT).forEach(id => { P[id].points = POINT[id]; });
   /* 背景の絵（Phase 5.3-A-2 の grounds）の どの姿を出すか。C.view(w, 場所) → WinterGrounds の姿の名 */
@@ -196,5 +196,20 @@
     const add = ((o || {}).then || []).filter(([q]) => C.when(w, q)).map(q => q[1]), all = Object.assign({}, o, ...add), base = C.things[kind] || {}, st = Object.assign({}, base.st, (o || {}).st, ...add.map(q => q.st));
     delete all.then; if (all.mirage !== undefined ? all.mirage || all.mira : base.mirage || all.mira) st.mira = 1; if (Object.keys(st).length) all.st = st; return { kind, id: eid, x, y, o: all }; // うつりものは、はじめから st.mira を もつ
   });
+  // 秋から残すのは配置。白ぬけは解決済みで、本人が返した字の記録とは分ける。
+  // 生成時の基準だけを変え、冬にかけた魔法の差分は通常どおり上から読む。
+  C.kept = (place, old) => {
+    if (!place.keep?.length || !old?.ents) return [];
+    return old.ents().filter(e => e && place.keep.includes(e.id)).map(({lost, lostText, ...d}) => {
+      // 風車・柱・ランプは元のタグに戻る。ノンは性質を持たない。
+      if (lost?.includes('gran')) { d.baseSize = d.size; d.size += 1; }
+      if (lost?.includes('vita')) d.tags = 'vita';
+      if (d.id === 'lion') d.tags = 'tera';
+      if (d.id === 'owl') Object.assign(d, {tags:'vita som', mood:'calm', t:'木のうろで、羽に くちばしを うずめている。'});
+      if (d.id === 'mr1' || d.id === 'mr2') Object.assign(d, {tags:'sil', t:'木の根もとの ヒカリダケ。さわっても 熱くない。'});
+      if (d.id === 'windmill') d.noVane = true; // 冬の風見どりは池の中だけ
+      return d;
+    });
+  };
   if (typeof module !== 'undefined') module.exports = C;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -15,7 +15,7 @@ function make(s1) {
   W.set = set;
   // 場所の物。段階が かわるたびに if を 見なおす（もとからある物の 状態は のこす）
   W.dress = () => {
-    const p = C.places[S.place], keep = p.keep || []; const old = keep.length && HV.places[S.place] ? HV.places[S.place].ents().filter(e => e && keep.includes(e.id)) : [], want = old.map(d => ({ d, id: d.id })).concat(C.entsOf(w, S.place).map(e => ({ d: HV.thing(e.kind, e.id, e.x, e.y, e.o), id: e.id })));
+    const p = C.places[S.place], old = C.kept(p, HV.places[S.place]), want = old.map(d => ({ d, id: d.id })).concat(C.entsOf(w, S.place).map(e => ({ d: HV.thing(e.kind, e.id, e.x, e.y, e.o), id: e.id })));
     const have = W.rooms[S.place] || (W.rooms[S.place] = []); ['fin', 'lotta', 'nils'].forEach((k, i) => { if (!have.some(e => e.id === k)) have.push(L.make(HV.thing(k, k, p.party[0] - [0, 128, 250][i], p.party[1] - [0, 38, -12][i]), k)); });
     want.forEach(q => { if (have.some(e => e.id === q.id)) return; assert(q.d.name, `ものの定義がない：${S.place} ${q.id}`); const e = L.make(q.d, q.id); Object.assign(e.s, q.d.st || {}); e.kind = q.d.kind; have.push(e); });
     W.rooms[S.place] = have.filter(e => ['fin', 'lotta', 'nils'].includes(e.id) || want.some(q => q.id === e.id)); W.ents = W.rooms[S.place];

@@ -104,7 +104,7 @@
         const own = C.lost[e.id] ? C.lost[e.id].owner : C.vials[e.id] ? C.vials[e.id].to : null; put(e, own && own === sp.to.name || e.id === 'korobi' && sp.to.name === 'pupilA' ? 'drawn' : 'undrawn', tok); return;
       }
       const z = Z[0], m = alone(HV, e, tok), sv = C.special(e, tok, {to:z,place:w.place,dest:z?.id||sp.to?.name}); let ev = sv || L.apply(e, tok, z ? { dest: z.id } : {});
-      if (!sv && tok.w === 'vel' && !tok.neg && z && !['stuck', 'already', 'nowhere'].includes(ev)) { if (C.places[w.place].ice) ev = 'glide'; const i=T.indexOf(e);
+      if (!sv && tok.w === 'vel' && !tok.neg && z && ev === 'fly') { if (C.places[w.place].ice) ev = 'glide'; const i=T.indexOf(e);
         e.x = z.x + (z.x>800?-1:1)*(76+95*(i%4)); e.y = z.y + 20 - 82*Math.floor(i/4);
         delete e.s.stand; }
       C.syncCopies(HV, e, m); put(e, ev, tok);
@@ -127,7 +127,7 @@
     }
     const places = {}, scenes = {}; Object.keys(C.places).forEach(id => { const p = C.places[id], old = HV.places[id] || {}, at = p.tower ? C.towerMap(p.tower) : p.door ? HV.places[p.door] : null; // 戸口から入る所（家）は、地図では 戸口の場所と おなじ
 
-      places[id] = { map: p.map || old.map || at.map, landmark: p.landmark || old.landmark || at.landmark, open: () => C.openNow(port.world(), id), time: () => val(p.time, port.world()) || 'day', points: p.points, ents: () => party(p).concat(old.ents && p.winter ? old.ents().filter(e => e && (p.keep || []).includes(e.id)) : [], C.entsOf(port.world(), id).map(e => HV.thing(e.kind, e.id, e.x, e.y, Object.assign({}, e.o, art ? { seed: art.seedOf(e.kind, e.id, e.o) } : {})))) }; scenes[id] = Object.assign({}, HV.scenes && HV.scenes[id], p.name ? { name: p.name } : {}); });
+      places[id] = { map: p.map || old.map || at.map, landmark: p.landmark || old.landmark || at.landmark, open: () => C.openNow(port.world(), id), time: () => val(p.time, port.world()) || 'day', points: p.points, ents: () => party(p).concat(C.kept(p, old), C.entsOf(port.world(), id).map(e => HV.thing(e.kind, e.id, e.x, e.y, Object.assign({}, e.o, art ? { seed: art.seedOf(e.kind, e.id, e.o) } : {})))) }; scenes[id] = Object.assign({}, HV.scenes && HV.scenes[id], p.name ? { name: p.name } : {}); });
     const TALK = {}; Object.keys(C.talk).forEach(k => { TALK[k] = () => { const w = port.world(), q = C.talk[k].find(([x]) => C.when(w, x)); return q ? q[1].map(t => t.replace('{kindw}', C.kindWord(w))) : []; }; });
     return { PH: C.PH, places, scenes, sides: port.sides, access: port.access, steps, talks: { TALK, PALTALK: port.palTalk || {} }, fightCfg: id => C.fights[id] || { env: ['stone'] } };
   };

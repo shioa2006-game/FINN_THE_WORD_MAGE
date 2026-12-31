@@ -1,4 +1,4 @@
-{"chapter":"ch02","next":3744}
+{"chapter":"ch02","next":3750}
 {"id":"ch02-00001","part":"SCRIPT","group":"w1","tag":"w1.goal","kind":"めあて","who":"","mood":"","alias":"","text":"雪で ふさがった戸を 開けよう","when":"","file":"act1","line":22}
 {"id":"ch02-00002","part":"SCRIPT","group":"w1","tag":"w1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"戸の下から こぼれてくるものに ふれてみよう。","when":"一つめ","file":"act1","line":23}
 {"id":"ch02-00003","part":"SCRIPT","group":"w1","tag":"w1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"雪が 戸を押している。軽くする？　水にする？","when":"二つめ","file":"act1","line":23}
@@ -1463,6 +1463,7 @@
 {"id":"ch02-03708","part":"OPTIONAL","group":"things","tag":"place.tw7.watchChair","kind":"名","who":"","mood":"","alias":"","text":"窓辺のいす","when":"step>=j7b","file":"places","line":52}
 {"id":"ch02-03709","part":"OPTIONAL","group":"things","tag":"place.tw7.watchChair","kind":"説明","who":"","mood":"","alias":"","text":"ニルスが窓辺に寄せたいす。今度もここで話せる。","when":"step>=j7b","file":"places","line":52}
 {"id":"ch02-01675","part":"OPTIONAL","group":"things","tag":"place.landing","kind":"場所の名","who":"","mood":"","alias":"","text":"影の踊り場","when":"","file":"places","line":54}
+{"id":"ch02-03748","part":"OPTIONAL","group":"things","tag":"place.landing.kage","kind":"説明","who":"","mood":"","alias":"","text":"影に かくれるのが じょうずな けもの。","when":"","file":"places","line":55}
 {"id":"ch02-01676","part":"OPTIONAL","group":"things","tag":"place.lake","kind":"場所の名","who":"","mood":"","alias":"","text":"みずうみ","when":"","file":"places","line":58}
 {"id":"ch02-01677","part":"OPTIONAL","group":"things","tag":"place.lake.boat","kind":"名","who":"","mood":"","alias":"","text":"小舟","when":"m_boat","file":"places","line":59}
 {"id":"ch02-01678","part":"OPTIONAL","group":"things","tag":"place.lake.boat","kind":"説明","who":"","mood":"","alias":"","text":"氷の上でも、よく すべる 小舟。これなら、沖まで 行ける。","when":"m_boat","file":"places","line":59}
@@ -1482,9 +1483,12 @@
 {"id":"ch02-01685","part":"OPTIONAL","group":"things","tag":"place.court.memo1","kind":"名","who":"","mood":"","alias":"","text":"アクセルの字の紙きれ","when":"step>=m1&!memo1","file":"places","line":96}
 {"id":"ch02-01686","part":"OPTIONAL","group":"things","tag":"place.court.m_star","kind":"名","who":"","mood":"","alias":"","text":"氷の中の星","when":"!night&knows:mira&!m_star","file":"places","line":97}
 {"id":"ch02-01687","part":"OPTIONAL","group":"things","tag":"place.court.sm7","kind":"説明","who":"","mood":"","alias":"","text":"ほかの六つと、少し離れて立っている。胸に、指で「ニ」。","when":"step>w2","file":"places","line":98}
+{"id":"ch02-03744","part":"OPTIONAL","group":"things","tag":"place.court.odile","kind":"説明","who":"","mood":"","alias":"","text":"学院の校長先生。ひとりずつ、顔を 見ている。","when":"step=o1c|step=j3b","file":"places","line":82}
 {"id":"ch02-01688","part":"OPTIONAL","group":"things","tag":"place.court.hk7","kind":"名","who":"","mood":"","alias":"","text":"七つめの「もういいよ」","when":"q_hide&!q_hide2&!night","file":"places","line":106}
+{"id":"ch02-03749","part":"OPTIONAL","group":"things","tag":"place.court.hk7","kind":"説明","who":"","mood":"","alias":"","text":"影に かくれるのが じょうずな けもの。","when":"q_hide&!q_hide2&!night","file":"places","line":106}
 {"id":"ch02-01689","part":"OPTIONAL","group":"things","tag":"place.court.noticeboard","kind":"名","who":"","mood":"","alias":"","text":"掲示板","when":"step>w2","file":"places","line":108}
 {"id":"ch02-01690","part":"OPTIONAL","group":"things","tag":"place.court.noticeboard","kind":"説明","who":"","mood":"","alias":"","text":"学院の掲示板。紙が何枚も重なって、はってある。","when":"step>w2","file":"places","line":108}
+{"id":"ch02-03745","part":"OPTIONAL","group":"things","tag":"place.hall.odile","kind":"説明","who":"","mood":"","alias":"","text":"学院の校長先生。ひとりずつ、顔を 見ている。","when":"!step=o1c&!step=j3b&!step=x2","file":"places","line":82}
 {"id":"ch02-01691","part":"OPTIONAL","group":"things","tag":"place.hall.memo4","kind":"名","who":"","mood":"","alias":"","text":"アクセルの字の紙きれ","when":"step>=m1&!memo4","file":"places","line":112}
 {"id":"ch02-01692","part":"OPTIONAL","group":"things","tag":"place.hall.coldseat","kind":"名","who":"","mood":"","alias":"","text":"石の腰かけ","when":"","file":"places","line":112}
 {"id":"ch02-01693","part":"OPTIONAL","group":"things","tag":"place.hall.coldseat","kind":"説明","who":"","mood":"","alias":"","text":"すきま風の通り道。先生たちが、だれもすわりたがらない。","when":"","file":"places","line":112}
@@ -1495,6 +1499,8 @@
 {"id":"ch02-03725","part":"OPTIONAL","group":"things","tag":"place.class.classbowl","kind":"説明","who":"","mood":"","alias":"","text":"こちらはただの水。星の型はもうできている。","when":"step>=m1&stars&!step=x2","file":"places","line":127}
 {"id":"ch02-01699","part":"OPTIONAL","group":"things","tag":"place.class.boxj","kind":"名","who":"","mood":"","alias":"","text":"ヨハンナの箱","when":"step>=m1&stars&!step=x2","file":"places","line":130}
 {"id":"ch02-01700","part":"OPTIONAL","group":"things","tag":"place.class.memo5","kind":"名","who":"","mood":"","alias":"","text":"フィンへ、と書いた紙","when":"memo1&memo2&memo3&memo4&!memo5","file":"places","line":130}
+{"id":"ch02-03746","part":"OPTIONAL","group":"things","tag":"place.class.odile","kind":"説明","who":"","mood":"","alias":"","text":"学院の校長先生。ひとりずつ、顔を 見ている。","when":"step=x2&white_pupilB","file":"places","line":82}
+{"id":"ch02-03747","part":"OPTIONAL","group":"things","tag":"place.library.libra","kind":"説明","who":"","mood":"","alias":"","text":"本を なおす 見習い司書。紙の羽を そっと たたんでいる。","when":"","file":"places","line":135}
 {"id":"ch02-01701","part":"OPTIONAL","group":"things","tag":"place.library.m_book","kind":"名","who":"","mood":"","alias":"","text":"窓の中の 本","when":"knows:mira&!m_book","file":"places","line":135}
 {"id":"ch02-01702","part":"OPTIONAL","group":"things","tag":"place.library.pale1","kind":"名","who":"","mood":"","alias":"","text":"うすれた 水の本","when":"q_libra&!pale1","file":"places","line":136}
 {"id":"ch02-01703","part":"OPTIONAL","group":"things","tag":"place.library.pale1","kind":"説明","who":"","mood":"","alias":"","text":"「　」の字だけ、うすれて ほとんど 見えない。となりの行は「みず」。","when":"q_libra&!pale1","file":"places","line":136}

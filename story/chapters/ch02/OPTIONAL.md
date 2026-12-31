@@ -1015,6 +1015,7 @@
 | <a id="ch02-03708"></a>[ch02-03708](../../../lab/content-phase5-3-a1/data/places.js#L52) | 名 | 窓辺のいす | place.tw7.watchChair<br>step&gt;=j7b |
 | <a id="ch02-03709"></a>[ch02-03709](../../../lab/content-phase5-3-a1/data/places.js#L52) | 説明 | ニルスが窓辺に寄せたいす。今度もここで話せる。 | 同上 |
 | <a id="ch02-01675"></a>[ch02-01675](../../../lab/content-phase5-3-a1/data/places.js#L54) | 場所の名 | 影の踊り場 | place.landing |
+| <a id="ch02-03748"></a>[ch02-03748](../../../lab/content-phase5-3-a1/data/places.js#L55) | 説明 | 影に かくれるのが じょうずな けもの。 | place.landing.kage |
 | <a id="ch02-01676"></a>[ch02-01676](../../../lab/content-phase5-3-a1/data/places.js#L58) | 場所の名 | みずうみ | place.lake |
 | <a id="ch02-01677"></a>[ch02-01677](../../../lab/content-phase5-3-a1/data/places.js#L59) | 名 | 小舟 | place.lake.boat<br>m\_boat |
 | <a id="ch02-01678"></a>[ch02-01678](../../../lab/content-phase5-3-a1/data/places.js#L59) | 説明 | 氷の上でも、よく すべる 小舟。これなら、沖まで 行ける。 | 同上 |
@@ -1034,9 +1035,12 @@
 | <a id="ch02-01685"></a>[ch02-01685](../../../lab/content-phase5-3-a1/data/places.js#L96) | 名 | アクセルの字の紙きれ | place.court.memo1<br>step&gt;=m1&amp;!memo1 |
 | <a id="ch02-01686"></a>[ch02-01686](../../../lab/content-phase5-3-a1/data/places.js#L97) | 名 | 氷の中の星 | place.court.m\_star<br>!night&amp;knows:mira&amp;!m\_star |
 | <a id="ch02-01687"></a>[ch02-01687](../../../lab/content-phase5-3-a1/data/places.js#L98) | 説明 | ほかの六つと、少し離れて立っている。胸に、指で「ニ」。 | place.court.sm7<br>step&gt;w2 |
+| <a id="ch02-03744"></a>[ch02-03744](../../../lab/content-phase5-3-a1/data/places.js#L82) | 説明 | 学院の校長先生。ひとりずつ、顔を 見ている。 | place.court.odile<br>step=o1c&#124;step=j3b |
 | <a id="ch02-01688"></a>[ch02-01688](../../../lab/content-phase5-3-a1/data/places.js#L106) | 名 | 七つめの「もういいよ」 | place.court.hk7<br>q\_hide&amp;!q\_hide2&amp;!night |
+| <a id="ch02-03749"></a>[ch02-03749](../../../lab/content-phase5-3-a1/data/places.js#L106) | 説明 | 影に かくれるのが じょうずな けもの。 | 同上 |
 | <a id="ch02-01689"></a>[ch02-01689](../../../lab/content-phase5-3-a1/data/places.js#L108) | 名 | 掲示板 | place.court.noticeboard<br>step&gt;w2 |
 | <a id="ch02-01690"></a>[ch02-01690](../../../lab/content-phase5-3-a1/data/places.js#L108) | 説明 | 学院の掲示板。紙が何枚も重なって、はってある。 | 同上 |
+| <a id="ch02-03745"></a>[ch02-03745](../../../lab/content-phase5-3-a1/data/places.js#L82) | 説明 | 学院の校長先生。ひとりずつ、顔を 見ている。 | place.hall.odile<br>!step=o1c&amp;!step=j3b&amp;!step=x2 |
 | <a id="ch02-01691"></a>[ch02-01691](../../../lab/content-phase5-3-a1/data/places.js#L112) | 名 | アクセルの字の紙きれ | place.hall.memo4<br>step&gt;=m1&amp;!memo4 |
 | <a id="ch02-01692"></a>[ch02-01692](../../../lab/content-phase5-3-a1/data/places.js#L112) | 名 | 石の腰かけ | place.hall.coldseat |
 | <a id="ch02-01693"></a>[ch02-01693](../../../lab/content-phase5-3-a1/data/places.js#L112) | 説明 | すきま風の通り道。先生たちが、だれもすわりたがらない。 | 同上 |
@@ -1047,6 +1051,8 @@
 | <a id="ch02-03725"></a>[ch02-03725](../../../lab/content-phase5-3-a1/data/places.js#L127) | 説明 | こちらはただの水。星の型はもうできている。 | 同上 |
 | <a id="ch02-01699"></a>[ch02-01699](../../../lab/content-phase5-3-a1/data/places.js#L130) | 名 | ヨハンナの箱 | place.class.boxj<br>step&gt;=m1&amp;stars&amp;!step=x2 |
 | <a id="ch02-01700"></a>[ch02-01700](../../../lab/content-phase5-3-a1/data/places.js#L130) | 名 | フィンへ、と書いた紙 | place.class.memo5<br>memo1&amp;memo2&amp;memo3&amp;memo4&amp;!memo5 |
+| <a id="ch02-03746"></a>[ch02-03746](../../../lab/content-phase5-3-a1/data/places.js#L82) | 説明 | 学院の校長先生。ひとりずつ、顔を 見ている。 | place.class.odile<br>step=x2&amp;white\_pupilB |
+| <a id="ch02-03747"></a>[ch02-03747](../../../lab/content-phase5-3-a1/data/places.js#L135) | 説明 | 本を なおす 見習い司書。紙の羽を そっと たたんでいる。 | place.library.libra |
 | <a id="ch02-01701"></a>[ch02-01701](../../../lab/content-phase5-3-a1/data/places.js#L135) | 名 | 窓の中の 本 | place.library.m\_book<br>knows:mira&amp;!m\_book |
 | <a id="ch02-01702"></a>[ch02-01702](../../../lab/content-phase5-3-a1/data/places.js#L136) | 名 | うすれた 水の本 | place.library.pale1<br>q\_libra&amp;!pale1 |
 | <a id="ch02-01703"></a>[ch02-01703](../../../lab/content-phase5-3-a1/data/places.js#L136) | 説明 | 「　」の字だけ、うすれて ほとんど 見えない。となりの行は「みず」。 | 同上 |
