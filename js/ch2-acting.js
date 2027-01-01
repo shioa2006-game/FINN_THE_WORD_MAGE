@@ -20,10 +20,10 @@
       return ratio;
     };
   };
-  let parents,maren,principal,hammer;
+  let parents,maren,principal,hammer,handoff;
   A.resetActing=()=>{
     A.principalWaiting=false;
-    parents=maren=principal=hammer=A.footsteps=A.walkToSeat=A.seatMaster=A.settle=null;
+    parents=maren=principal=hammer=handoff=A.footsteps=A.walkToSeat=A.seatMaster=A.settle=null;
   };
   // 中庭に着いたフィンへの一球。雪玉は絵だけで、舞台の物には加えない（選択にも記録にも残らない）。
   const flakes=(c,x,y,f)=>{
@@ -142,7 +142,11 @@
       return [x,y];
     }
     if(W.place==='class'&&w.step==='x2'){
-      if(q.id==='odile'&&A.principalWaiting)return [1670-190*ease(principal?.()||0),611];
+      if(q.id==='odile'&&A.principalWaiting){
+        // 白い札を見ている間は、横長の端末でも校長を教室の外で待たせる。
+        const door=Math.max(1670,1600-G.view.ox+90);
+        return [H.lerp(door,1480,ease(principal?.()||0)),611];
+      }
       if(q.id==='nils'&&A.walkToSeat){
         const u=ease(A.walkToSeat());
         return [H.lerp(q.d.x,1158,u),H.lerp(q.d.y,608,u)-12*sin(PI*u)];
@@ -421,6 +425,10 @@
   B.stageLine=({text,who})=>{
     if(!text)return;
     switch(w.step){
+      case 'x1b':
+        // 二人目の台詞「最後の線」でも、同じ腕の静止画をそのまま残す。
+        if(A.hands&&who==='fin'&&w.F('wroteArm'))H.illustrations.lineFrame=g=>A.cut(g,'writeArm',1);
+        break;
       case 'x2':
         if(who==='odile'&&!principal)principal=A.beat(690);
         break;
@@ -441,7 +449,23 @@
         break;
       case 'o4':
         if(who==='lotta'&&text.includes('ハンマー'))hammer=true;
-        if(hammer&&who==='nils'){A.handed=true;hammer=false;insert(hammers);}
+        if(hammer&&who==='nils'){
+          hammer=false;
+          if(A.hands){
+            const clock=A.beat(A.hands.cuts.hammer.ms);
+            const show=g=>{
+              const t=clock();
+              if(t>=.5)A.handed=true;
+              A.hands.draw(g,'hammer',t);
+            };
+            handoff=()=>clock()<1?show:null;
+            H.illustrations.lineFrame=show;
+          }else{A.handed=true;insert(hammers);}
+        }else if(handoff){
+          // 「……はい。」が短いので、早く送られたら「ほらな。」まで同じ時計で続ける。
+          if(who==='pupilB')H.illustrations.lineFrame=handoff();
+          handoff=null;
+        }
         if(text.includes('余分に出した'))A.served=A.beat(520);
         break;
       case 'q2':

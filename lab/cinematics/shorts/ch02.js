@@ -138,8 +138,8 @@
   },{
     id:'2-o4-hammer', name:'ハンマーの受け渡し', place:'lounge', step:'o4', kind:'window',
     scene:'ニルスが拾っておいたロッタのハンマーを、手から手へ。',
-    run:{part:'intro'}, start:{line:'……はい。'}, dur:2.4, poster:.6,
-    art:[acting+'hammers('], call:[acting+'insert(hammers)',data+'act2.js#nils:happy|……はい。']
+    run:{part:'intro'}, start:{after:'あっ。ハンマー。'}, dur:2.4, poster:.82,
+    art:["lab/cinematics/study/hammer.js#register('043'",art+'A.hands='], call:[acting+'A.hands.draw',data+'act2.js#nils:happy|……はい。']
   },{
     id:'2-o4-soup', name:'スープと腕の名前', place:'lounge', step:'o4', kind:'window',
     scene:'スープを受けとるオーケの腕に、自分で書いた名前。最後の線だけが消えかけている。',
@@ -377,7 +377,7 @@
     id:'2-x1b-write', name:'腕への代筆', place:'lounge', step:'x1b', kind:'window',
     scene:'フィンが、名札をお手本にオーケの腕へ名前を書く。最後の線を手首までのばす。',
     run:{part:'outro'}, start:{cue:'writeArm'}, lines:2, dur:4.6, poster:1.8,
-    art:[art+'armView'], call:[data+'act6.js#@cue writeArm',cues+'writeArm:()=>']
+    art:["lab/cinematics/study/writing.js#register('087'",art+'A.hands='], call:[data+'act6.js#@cue writeArm',cues+'writeArm:()=>']
   },{
     id:'2-x2-wake', name:'肩をゆするリヴ', place:'class', step:'x2', kind:'stage', focus:[560,180,760,428],
     scene:'返事のないオーケに、リヴが歩みよって肩をゆする。',
@@ -392,7 +392,7 @@
     id:'2-x2-white', name:'白くなる名札', place:'class', step:'x2', kind:'window',
     scene:'呼びかけた名札から、オーケの字が抜けて白くなる。',
     run:{part:'outro'}, start:{cue:'tag_white'}, dur:4.2, poster:1.6,
-    art:[art+'function card('], call:[data+'act6.js#@cue tag_white',cues+'B.bleach = async']
+    art:["lab/cinematics/study/card.js#register('090'",art+'A.hands='], call:[data+'act6.js#@cue tag_white',cues+'B.bleach = async']
   },{
     id:'2-x2-principal', name:'教室へ入る校長', place:'class', step:'x2', kind:'stage', focus:[560,120,1000,562],
     scene:'廊下にいた校長が、教室へ踏みこむ。',

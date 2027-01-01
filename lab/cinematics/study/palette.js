@@ -1,4 +1,4 @@
-/* 手元の作画研究用。見本のピクセルは使わず、1024×512の座標から描く。 */
+/* 本編と制作室で共有する手元の原画。見本のピクセルは使わず、1024×512の座標から描く。 */
 (() => {
   'use strict';
   const painters = new Map();
@@ -131,5 +131,5 @@
     g.drawImage(flecks,0,0);
     g.restore();
   }
-  window.HandStudy = {path,line,ellipse,rect,at,clip,linear,radial,mix,clamp,ease,ramp,register,draw};
+  window.HandStudy = {path,line,ellipse,rect,at,clip,linear,radial,mix,clamp,ease,ramp,register,draw,has:id=>painters.has(id)};
 })();

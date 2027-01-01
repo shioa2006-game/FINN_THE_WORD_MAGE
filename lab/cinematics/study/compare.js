@@ -35,7 +35,7 @@
     $('status').classList.toggle('warn',warn);
   }
 
-  // 現行欄だけが既存の舞台を所有する。持ち出し版は同じ舞台から記録した連番を使う。
+  // 採用前の欄だけが既存の舞台を所有する。持ち出し版は同じ舞台から記録した連番を使う。
   let projector, sheet, opened, pending=false, busy=false, failure='';
   const cache=new Map();
   function still(key,f){
@@ -56,9 +56,9 @@
       return image;
     }
     if(!projector){
-      if(location.protocol==='file:')throw Error('現行版の試写には HTTP 配信または QA 版が必要です');
+      if(location.protocol==='file:')throw Error('採用前の絵の試写には HTTP 配信または QA 版が必要です');
       const reel=document.createElement('iframe');
-      reel.id='reel';reel.tabIndex=-1;reel.title='現行の試写舞台';
+      reel.id='reel';reel.tabIndex=-1;reel.title='採用前の試写舞台';
       reel.setAttribute('aria-hidden','true');
       reel.src='shorts/stage.html';
       const loaded=new Promise(resolve=>{reel.onload=resolve;});
@@ -66,6 +66,8 @@
       await loaded;
       projector=reel.contentWindow.Projector;
       await projector.boot();
+      // 左欄は採用前の v0.8.2 の描画。比較用の独立した舞台だけ旧経路を使う。
+      reel.contentWindow.HV.winter.art.hands=null;
       projector.mode='art';
       sheet=reel.contentDocument.getElementById('solo');
     }
@@ -91,7 +93,7 @@
         let image;
         if(!failure){
           try{image=await original(work,f);}
-          catch(e){failure='現行版を表示できません。'+e.message;console.error(e);}
+          catch(e){failure='採用前の絵を表示できません。'+e.message;console.error(e);}
         }
         if(work!==film||(!playing&&f!==frame))continue;
         if(image)old.drawImage(image,0,0,old.canvas.width,old.canvas.height);
@@ -151,7 +153,7 @@
     $('end').textContent=sec(work.last);
     old.clearRect(0,0,old.canvas.width,old.canvas.height);
     buttons();
-    status('現行版を準備しています…');
+    status('採用前の絵を準備しています…');
     const initial=clamp(Math.round(Number.isFinite(f)?f:work.poses[1].frame),0,work.last);
     showPose(closest(initial));
     draw(art,work.key,initial/work.last);

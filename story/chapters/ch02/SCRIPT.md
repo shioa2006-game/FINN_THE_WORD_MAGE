@@ -855,7 +855,7 @@
 | <a id="ch02-03532"></a>[ch02-03532](../../../lab/content-phase5-3-a1/data/act6.js#L55) | オーケ / pupilB / normal | ……なあ。オーケって、だれだっけ。 | 同上 |
 | <a id="ch02-03813"></a>[ch02-03813](../../../lab/content-phase5-3-a1/data/act6.js#L56) | 地の文 | ゆうべ フィンが 手首まで のばした線は、一本も 残っていなかった。 | 同上 |
 | <a id="ch02-03534"></a>[ch02-03534](../../../lab/content-phase5-3-a1/data/act6.js#L59) | 指示 | @cue tag\_white | x2.outro<br>できたあと |
-| <a id="ch02-03535"></a>[ch02-03535](../../../lab/content-phase5-3-a1/data/act6.js#L60) | 地の文 | フィンは、白くなった札を 握りしめた。 | 同上 |
+| <a id="ch02-03535"></a>[ch02-03535](../../../lab/content-phase5-3-a1/data/act6.js#L60) | 地の文 | フィンは、白くなった札を じっと 見つめた。 | 同上 |
 | <a id="ch02-03536"></a>[ch02-03536](../../../lab/content-phase5-3-a1/data/act6.js#L61) | オーディル / odile / normal | モルテン先生。医務室へ 連絡を。 | 同上 |
 | <a id="ch02-03814"></a>[ch02-03814](../../../lab/content-phase5-3-a1/data/act6.js#L62) | オーディル / odile / think | 「病も もどる」……。いや。まだ、決めつけては いけない。 | 同上 |
 | <a id="ch02-03815"></a>[ch02-03815](../../../lab/content-phase5-3-a1/data/act6.js#L63) | フィン / fin / think | （腕の字が うすくなったのは、冬至より 前だ。……でも） | 同上 |

@@ -289,9 +289,9 @@ def roll():
         start(step,reload=True)
         if step=='x2':
             assert run("""await cast({name:'pupilB'},'ami');
-               return w.F('white_pupilB')&&w.step==='xx'&&seen58.filter(x=>String(x).includes('握りしめた')).length===1""")
+               return w.F('white_pupilB')&&w.step==='xx'&&seen58.filter(x=>String(x).includes('白くなった札')).length===1""")
             start('xx',reload=True)
-            assert run("return !seen58.some(x=>String(x).includes('握りしめた'))")
+            assert run("return !seen58.some(x=>String(x).includes('白くなった札'))")
         else:
             tap('[data-k=map]')
             tap('[data-p=court]')

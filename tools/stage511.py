@@ -154,6 +154,8 @@ def tests():
         # 選択後の最初の台詞は統合前後で異なる。
         phrase=page.evaluate("Ch2.part('x1b').outro.includes('くっきり')?'くっきり':'最後の線'")
         dialogue('model',"Ch2.part('x1b').outro",phrase,cue='writeArm')
+        if not args.before:
+            dialogue('last-stroke',"Ch2.part('x1b').outro",'最後の線')
     if selected('x2'):
         land('x2','class')
         arm=page.evaluate("Ch2.part('x2').intro.includes('@cue bareArm')")
@@ -164,7 +166,7 @@ def tests():
             dialogue('forgot',"Ch2.part('x2').intro",'だれだっけ',insert=False)
         land('x2','class','awake','white_pupilB')
         page.evaluate("()=>HV.winter.cue('tag_white')")
-        dialogue('white', "Ch2.part('x2').outro", '握りしめた', 1)
+        dialogue('white', "Ch2.part('x2').outro", '白くなった札', 1)
         dialogue('principal', "Ch2.part('x2').outro", '医務室', 1, False, False)
         page.evaluate("()=>HV.winter.cue('seat')")
         dialogue('finger', "Ch2.part('x2').outro", 'オーケの指', .47, cue='finger' if arm else None)

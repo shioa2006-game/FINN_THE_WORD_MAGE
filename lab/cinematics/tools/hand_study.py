@@ -42,6 +42,7 @@ def capture(out):
             for name in page_scripts():
                 page.add_script_tag(url='/lab/cinematics/'+name)
             page.evaluate('Projector.boot()')
+            page.evaluate('HV.winter.art.hands=null')  # 比較欄は採用前の原画
             timings = {}
             for key, entry in IDS.items():
                 frames = out/'current'/key
