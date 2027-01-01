@@ -208,6 +208,9 @@
   const neighbor=n=>{const e=shown[clamp(shown.indexOf(entry)+n,0,shown.length-1)];if(e&&e!==entry)select(e);};
   function select(e,t=0,play=!options.calm){
     entry=e;
+    const study=['2-o4-hammer','2-x1b-write','2-x2-white'].includes(e.id);
+    $('studyLink').href='study.html'+(study?'?id='+e.id:'');
+    $('studyLink').textContent=study?'この作品を比較':'手元の作画比較';
     setMode(e.view||choice,false);
     $('time').max=e.dur;$('duration').textContent=e.dur.toFixed(2);
     $('name').textContent=e.name;$('scene').textContent=e.scene;

@@ -15,12 +15,12 @@ addEventListener('error',e=>{
 },true);
 </script>
 <link rel="stylesheet" href="studio/screen.css?v=0.8.2">
-<link rel="stylesheet" href="studio/shorts.css?v=0.8.2">
+<link rel="stylesheet" href="studio/shorts.css?v=0.8.2&amp;study=1">
 <script defer src="studio/parts.js?v=0.8.2"></script>
 <script defer src="shorts/index.js?v=0.8.2"></script>
 <script defer src="shorts/ch01.js?v=0.8.2"></script>
 <script defer src="shorts/ch02.js?v=0.8.2"></script>
-<script defer src="studio/shorts.js?v=0.8.2"></script>
+<script defer src="studio/shorts.js?v=0.8.2&amp;study=1"></script>
 </head>
 <body class="shorts">
 <header>
@@ -96,7 +96,7 @@ addEventListener('error',e=>{
     </article>
   </section>
   <aside>
-    <h2>作品一覧<span id="count"></span></h2>
+    <h2>作品一覧<a id="studyLink" href="study.html">手元の作画比較</a><span id="count"></span></h2>
     <nav id="cuts" aria-label="作品を選ぶ"></nav>
     <button id="share" data-icon="link">この作品・時刻のURLをコピー</button>
   </aside>

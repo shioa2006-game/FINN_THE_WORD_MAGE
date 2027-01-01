@@ -9,6 +9,8 @@
 - 通常ムービー　2作品 → [この下の一覧](#第一章ハルヴェルン魔法学院への旅立ち)
 - ショートムービー　第一章18作品・第二章92作品（計110作品） → [試写を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html) ・ [一覧・確かめかた・足しかた](docs/SHORTS.md)
 
+- 制作室内の作画研究　[手元3作品の比較](study.html) ・ [見本の選択、対応時刻と検証記録](docs/HAND_STUDY.md)。ショートの作品一覧からも開ける。
+
 ## はじめかた
 
 リポジトリの直下で配信を始める。

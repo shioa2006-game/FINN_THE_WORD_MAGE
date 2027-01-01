@@ -2,6 +2,8 @@
 .shorts{--rail:clamp(300px,27vw,500px);--notes:128px}
 .shorts main{width:min(calc(100% - 2 * var(--pad)),calc((100dvh - var(--bar) - 142px - var(--notes))*16/9 + var(--rail) + var(--gap)))}
 .shorts section{align-self:start}
+#studyLink{color:var(--gold);text-decoration:none;font-size:12px;letter-spacing:0;padding:4px 8px;border:1px solid #796548;border-radius:6px}
+#studyLink:hover,#studyLink:focus-visible{background:#f4cc9422}
 #find{min-width:0;flex:1;max-width:300px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:#111c2b;color:var(--ink)}
 #find:focus-visible,#glass:focus-visible{outline:2px solid #82e7ea;outline-offset:-2px}
 #stage{position:absolute;inset:0;overflow:hidden}
