@@ -1,6 +1,6 @@
 # 言葉の魔法使いフィン
 
-**ONE PROMPT WORLDS Beyond9　v0.8.1**　魔法言語アドベンチャーRPG
+**ONE PROMPT WORLDS Beyond9　v0.8.2**　魔法言語アドベンチャーRPG
 
 [本編を遊ぶ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/) ・ [GitHub](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE) ・ [このフォルダで遊ぶ](index.html)
 
@@ -11,6 +11,8 @@
 - 環境オブジェクトの作画・動き、魔法の状態変化と発動・飛翔・着弾　Claude Opus 5.6
 
 **v0.6.0 で第二章『名の塔』を作り直しました。** 雪の学院で友だちの名前を借りたり、一つの字を別のものに写したり。最初の十語だけでも、十五語を集めてからでも遊べます。第一章のクリア後、秋に残ったときは左上の「しるべ」から冬へ進めます。
+
+**v0.8.2** では、第二章の冬の朝から、窓辺で灯りをともす夜までを見直しました。仲間に声をかけて名札を集め、覚えた魔法をランタンにも試してみてください。これまでのセーブで続けられます。以前の灯りの合図を進めていた場合は、その晩の呼びかけから始まります。
 
 **v0.8.1** では、第二章の進め方を第一章とそろえました。仲間に話しかけたり、気になるものに触れたりして、次の行動を選べます。魔法をもう少し試したいときは、その場に残って、あとで選び直せます。v0.8.0 の記録から続けて遊べます。
 
@@ -131,10 +133,11 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ## 技術検証デモ
 
-左列は公開デモです。研究室の案内から比較画像、技術資料、撮影手順を参照できます。第一章の後半を含む資料があります。
+左列は公開デモです。研究室の案内から比較画像、技術資料、撮影手順を参照できます。両章の後半を含む資料があります。
 
 | 公開デモ | 試作内容と案内 | 設計・制作資料 | 検証記録 |
 |---|---|---|---|
+| [ムービー制作室](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/) | [通常2作品](lab/cinematics/README.md)・[ショート110作品](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html) | [作品一覧と試写手順](lab/cinematics/docs/SHORTS.md) | [統合検証](docs/phase5-13-b/README.md) |
 | [人物画](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art/) | [Phase 1　原画とコード描画の比較](lab/character-art/README.md) | [技術設計](lab/character-art/TECHNICAL_DESIGN.md) | [操作・計測](lab/character-art/VERIFICATION.md) |
 | [主人公3人](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2/) | [2・2.1　造形とポーズ](lab/character-art-phase2/README.md) | [人物画ガイド](lab/character-art-phase2/CHARACTER_ART_GUIDE.md) | [検証](lab/character-art-phase2/VERIFICATION.md) |
 | [新しい人物](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/character-art-phase2-5/) | [2.5・2.6　自律制作、表情と固有動作](lab/character-art-phase2-5/README.md) | [人物設計](lab/character-art-phase2-5/CHARACTER_DESIGN.md) | [検証](lab/character-art-phase2-5/VERIFICATION.md) |
@@ -158,4 +161,4 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ## 今後の制作候補
 
-初めて遊ぶ方が名札とミラをどう使うか、PC・iPad実機での操作感や戦いの手応えを確認します。第二章のムービー制作は後工程です。
+初めて遊ぶ方が名札とミラをどう使うか、PC・iPad実機での操作感や戦いの手応えを確認します。ショートムービーの作画の磨き込みと、第二章の通常ムービー制作は後工程です。
