@@ -66,8 +66,8 @@
     for (const u of b.ents) {
       if (u.side === 'e') {
         const d = H.things[u.d.art], art = window.WinterCreatures?.list.find(q => q.id === u.d.art);
-        // 反射は杖を使わず鏡面中央から放つ。人間の腕の補間を通さない。
-        if(u.kind==='kagami')u._tip={x:0,y:-171};
+        // 反射は、直前の文がはめ込まれた鏡縁から放つ。
+        if(u.kind==='kagami')u._tip={x:-99,y:-210};
         u.d = { ...u.d, w:art?.w || d?.w || 142, h:art?.h || d?.h || 170 };
       } else if (u.side === 'o') {
         Object.assign(u.s, u.d.st);
@@ -131,6 +131,7 @@
     const c = C.fights[b.opt.winter].command;
     if (!c?.when(b)) return;
     const result = c.run(b);
+    if(result==='win')b.showEnding=true;
     H.setF(c.set);
     H.audio.se('pal');
     await say(c.txt);
@@ -149,9 +150,24 @@
   };
 
   A.cast = function* (b,sp) {
-    const copied=R.find(H,b,sp.who)[0]?.copies?.[sp.letter];
+    const from=R.find(H,b,sp.who)[0], copied=from?.copies?.[sp.letter];
+    const to=typeof sp.to==='string'?{id:sp.to}:sp.to;
+    const dest=sp.letter&&to ? R.find(H,b,to).filter(e=>e!==from) : [];
+    const words=H.lang.read(sp.fx).list;
+    let index=0,previous;
     for (const step of R.castSteps(H,b,sp)) {
       landing(b);
+      // 直前の一語を表示してから、次の判定へ進む前に転写する。段数と消費は共通のまま。
+      if(step.type==='word'){
+        index++;
+        const stationary=step.hits.length && step.hits.every(h=>!h.to && !h.calm && !h.say && !B.get(b,h.id)?.gone);
+        const targets=stationary ? step.hits.map(h=>h.id).join(',') : '';
+        step.quick=!!targets && previous===targets && step.tok.w!=='mira';
+        previous=targets;
+      }
+      const next=words[index];
+      if(next?.w==='mira' && !next.neg && from && !from.gone && !from.down && R.letters(from).includes(sp.letter))
+        step.transfer=[from,dest.filter(e=>!e.gone&&!e.down),sp.letter];
       if (step.far) U.log('返事は とおい。ここには いないようだ。');
       for (const h of step.hits || []) {
         if (h.ev === 'copy') {
@@ -167,6 +183,7 @@
   A.afterCast = async (b,sp,hits,cfg) => {
     if (cfg.guest && hits.some(h=>h.to === cfg.guest.kind && B.get(b,h.id)?.d.snowShot)) {
       cfg.guestHit = true;
+      b.showEnding = true;
       H.setF('snowball_odile',today());
       await say(cfg.guest.hit.txt);
       return cfg.guest.hit.end;
@@ -266,12 +283,41 @@
     ball.fade=3;
     H.audio.se('whoosh');
     const roll=ball.size0===3 && !ball.s.up;
-    await H.stage.move(ball,target.x,target.y-(principal?222:roll?0:42),roll?510:355,roll?12:76);
+    // 中庭の奥行きと浮いた雪玉の高さを戻す。弾の中心を冠の上へ。
+    const head=H.stage.head(target),spot=H.objects.pos(target);
+    const delta=principal?(spot.y-head.y-H.stage.box(ball).h*.45-(ball._h||0))/.76:roll?0:42;
+    await H.stage.move(ball,target.x,target.y-delta,roll?510:355,roll?12:76);
     const q=H.stage.body(ball);
     ball.gone='used'; ball.fade=0;
     if(principal)target.snowHat=1;
-    H.fx.burst('smoke',q.cx,q.cy,roll?17:9,{v:185,r:18,col:['#fff','#d3f2ff','#f4fdff']});
+    H.fx.burst('smoke',q.cx,principal?head.y:q.cy,roll?17:9,{v:185,r:18,col:['#fff','#d3f2ff','#f4fdff']});
   };
+  function memory(c,e,fx){
+    // 予告と同じ文の末尾は大きく。長文は直前二語と、それより前の字数を縁に残す。
+    const all=H.lang.read(fx).list;
+    const recent=all.slice(-3).reverse();
+    P.at(c,e._tip.x,e._tip.y,1,0,()=>{
+      P.p(c,'M0 0Q-42 48 2 137',null,'#381934',7);
+      P.p(c,'M0 0Q-42 48 2 137',null,'#ebbf72',3);
+      for(const [i,tok] of recent.entries()){
+        const x=i?-21+i*5:0,y=i?21+42*i:0,r=i?20:33;
+        P.e(c,x,y,r+3,r+3,'#ffdd93','#39213d',2.8);
+        P.e(c,x,y,r,r,P.rg(c,x-6,y-16,3,r*1.6,'#645e96','#1d2244','#291641'),'#a16244',2);
+        P.glyph(c,tok.w,x,y,r*1.47,'#fff8ec',4);
+        P.glyph(c,tok.w,x,y,r*1.47,wordsColor(tok.w),2.45);
+        if(tok.neg){
+          P.e(c,x-r*.76,y-r*.78,r*.57,r*.57,'#43266c','#ffebac',2);
+          P.glyph(c,'non',x-r*.76,y-r*.78,r*.85,'#fffbe4',2.9);
+        }
+      }
+      if(all.length>3){
+        P.rr(c,-24,128,49,27,11,'#29204a','#ffdb89',2);
+        c.textAlign='center';c.font=P.font(19);c.fillStyle='#fffbe3';
+        c.fillText('+'+(all.length-3),0,148);
+      }
+    });
+  }
+  const wordsColor=k=>H.WORDS[k]?.hue||'#a0eeff';
   A.paint=(c,e,t,probe)=>{
     if(e.d.snowShot){
       const r=e.d.w/2, calm=H.opts.calm;
@@ -298,9 +344,14 @@
     }
     if(e.snowHat){
       H.castArt.draw(c,e,t,{});
-      P.at(c,0,-H.stage.dim(e)[1]+19,1,.1,()=>{
+      P.at(c,0,-H.stage.dim(e)[1]+4,.89,.08,()=>{
+        P.p(c,'M-31-3Q0-25 31-4L23 20Q0 26-23 20Z',P.lg(c,-29,0,30,0,'#392858','#645285','#34284f'),'#281939',2.6);
+        P.p(c,'M-28 11Q1 19 27 11L23 21Q0 26-23 21Z',P.lg(c,-26,17,26,16,'#965130','#ffdc73','#fff4c5','#bd6b30'),'#3d2342',2.1);
+        P.p(c,'M0 11L7 20L0 29L-7 20Z','#548ad5','#744229',2.2);
+        P.star(c,-1,18,3,'#fff8d5');
         P.p(c,'M-45 5Q-44 -9 -30 -8Q-29 -28 -5 -24Q7 -31 21 -17Q38 -18 38 -5Q54 -1 43 8Q28 15 15 8L9 18Q0 24 -4 11Q-37 17 -45 5Z',
           P.lg(c,0,-26,0,17,'#fffefa','#f1ffff','#a1cef8'),'#384672',2.6);
+        P.p(c,'M-33 0Q-30 6-17 4M15-6Q27-9 30-3',null,'#a3d1f5',2);
         P.star(c,11,-19,6,'white');
       });
       return true;
@@ -314,9 +365,10 @@
       return true;
     }
     if(e.kind==='kagami'){
-      const word=e.m?.copy?.at(-1);
-      const action=e.s.ice?'ice':e.s.sleep?'sleep':word?'copy':e.m?.open?'warp':e.hit?'hit':'idle';
-      WinterCreatures.draw(c,'kagami',t,action,{word,ice:!!e.s.ice});
+      const action=e.s.ice?'ice':e.s.sleep?'sleep':e.m?.open?'warp':e.hit?'hit':'idle';
+      WinterCreatures.draw(c,'kagami',t,action,{ice:!!e.s.ice});
+      H.winter.art.mirrorFrame(c,-298,-34,1.03);
+      if(e.m?.copy?.length&&!probe)memory(c,e,e.m.copy);
       return true;
     }
     if(e.kind==='karasu'){
@@ -326,7 +378,7 @@
     }
     if(e.d.pair==='yubikiri'){
       const action=e.winterPose || (e.hit?'hit':e.s.sleep?'sleep':'idle');
-      WinterCreatures.draw(c,'yubikiri',t,action,{left:e.kind==='yubikiriL',ice:!!e.s.ice});
+      WinterCreatures.draw(c,'yubikiri',t,action,{left:e.kind==='yubikiriL',ice:!!e.s.ice,promise:true});
       return true;
     }
     if(e.kind==='tsurara' && (e.s.perch || e.s.heavy)){
@@ -339,6 +391,14 @@
     }
     return false;
   };
+  const freed=new WeakMap();
+  function released(e,t){
+    if(!e.gone)return 0;
+    if(H.opts.calm)return 1;
+    if(!freed.has(e))freed.set(e,t);
+    const beat=(t-freed.get(e))*H.speed*(H.opts.fast?2:1);
+    return H.ease(H.clamp((beat-(e.kind==='yubikiriL' ? .23 : .07))/.52,0,1));
+  }
   A.behind=(c,t)=>{
     const b=H.bt;
     if(b.opt.winter==='snowball'){
@@ -367,13 +427,10 @@
         P.rr(c,-212,-9,424,43,14,P.lg(c,-208,0,208,0,'#38304e','#695f7a','#958680','#48345c'),'#282044',3);
         P.rr(c,-209,13,418,5,2,'#b98751');
         P.rr(c,-219,-18,438,31,13,P.lg(c,0,-18,0,13,'#5c5276','#bea68d','#716080'),'#342548',2);
-        P.p(c,'M-99 -242Q-46 -227 42 -239L98 -234L84 -96L3 -101L-70 -89Z',
-          P.lg(c,0,-236,0,-96,'#ab7944','#fff4d1','#e6bb82'),'#612f43',2.5);
-        c.textAlign='center';c.font=P.font(22);c.fillStyle='#442238';c.fillText('お客の間',0,-197);
       });
       for(const u of b.ents)if(u.d.pair==='yubikiri'){
         if(u.gone) P.at(c,u.x,560,H.stage.scaleOf(u),0,()=>{
-          WinterCreatures.draw(c,'yubikiri',t,'open',{left:u.kind==='yubikiriL'});
+          WinterCreatures.draw(c,'yubikiri',t,'open',{left:u.kind==='yubikiriL',promise:true,release:released(u,t)});
         });
         else if(u.s.hid) P.at(c,u.x,H.stage.box(u).y,H.stage.scaleOf(u),0,()=>{
           c.globalAlpha=.3;
@@ -381,6 +438,20 @@
         });
       }
     }
+  };
+  A.front=(c,t)=>{
+    if(H.bt?.opt.winter!=='yubikiri')return;
+    let fall=1;
+    const held=['yubikiriR','yubikiriL'].map((kind,i)=>{
+      const e=H.bt.ents.find(a=>a.kind===kind);
+      if(!e)return false;
+      const release=released(e,t);
+      fall=Math.min(fall,release);
+      if(release>.2||e.s.hid||e.s.ice||e.s.sleep||e.act)return false;
+      const b=H.stage.box(e);
+      return Math.abs(b.x-(1033+185*i))<8&&Math.abs(b.y-560)<12;
+    });
+    H.winter.art.promisePaper(c,1125,560+53*fall*fall,.89,t,held);
   };
 
   // 装備の変更は魔法書の既存画面で。商店ごとに品を分け、用意済みの装備は除外。

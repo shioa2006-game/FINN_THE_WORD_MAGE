@@ -16,6 +16,16 @@
   const recess={lotta:[104,549],fin:[242,597],nils:[381,591],pupilB:[502,594],pupilA:[649,572],memo5:[1256,655]};
   const supper={nils:[543,590],lotta:[697,590],fin:[862,594],pupilB:[1017,598],lcup:[346,572]};
   B.point = e => {
+    if(W.place==='hill'&&e.id==='korobi'&&!W.fighting)return B.depart?.(e);
+    const spot=A.stagePoint?.(e);
+    if(spot)return spot;
+    // 銀の輪郭と薔薇窓の縁を離し、返却する本と鎖付きの本を重ねない。
+    if(W.place==='library'){
+      if(e.id==='libra')return [1096,457,.397];
+      if(e.id==='pale2')return [1247,635,1.23];
+      if(e.id==='pale3')return [1420,621,1.23];
+      if(e.id==='pale1')return [883,621,1.23];
+    }
     if(W.place==='lounge'&&w.step==='o4')return supper[e.id];
     if(W.place==='class'&&['w3','w3b','w3c'].includes(w.step))return lesson[e.id];
     if(W.place==='class'&&w.step==='x2'&&e.id==='broom')return [55,531,1.24];
@@ -23,6 +33,7 @@
     if(W.place==='class'&&w.step==='xx'&&recess[e.id])return recess[e.id];
     if(W.place==='court'&&w.step==='j4')return near[e.id];
     if(W.place==='court'&&e.id==='hidekids')return [554,562];
+    if(W.place==='court'&&/^hk[1-7]$/.test(e.id))return B.seekSpot?.(e);
     if(W.place==='court'&&e.id==='axel'&&w.step==='xx'&&!w.F('q_hide'))return [1118,585];
     if(W.place==='west'&&w.step==='j2'&&w.F('passed1')&&w.F('passed2'))return family[e.id];
     if(W.place==='tw7'&&w.step==='j7b')return {fin:[695,624],lotta:[445,627],nils:[896,617]}[e.id];
@@ -39,17 +50,20 @@
   // 背景や、隣の生徒の絵を削らない。手首はその瞬間の姿勢から取る。
   let sleeve;
   B.draw = (c,e,a,t,pose) => {
+    if(!e.portrait&&!W.fighting&&A.perform?.(c,e,a,t,pose))return null;
     if(e.winterPose==='listen' && a.id==='nils' && sleeve){
       const s=sleeve;
       s.clearRect(-180,-410,360,450);
       const pts=a.art.draw(s,'nils',1.9+.25*Math.sin(t*1.7),'listen',{indoor:!B.cloaked()}).pts;
       A.cord(s,e.id,pts);
       const {x,y}=pts.wrist;
-      const fade=s.createRadialGradient(x,y,8,x,y,57);
+      const fade=s.createRadialGradient(x,y,7,x,y,26);
       fade.addColorStop(0,'#000e');fade.addColorStop(1,'#0000');
       s.save();s.globalCompositeOperation='destination-out';s.fillStyle=fade;
       s.globalAlpha=H.opts.calm?1:H.ease(H.clamp((t-e.winterStart)*H.speed*1.8,0,1));
-      s.fillRect(x-58,y-58,116,116);s.restore();
+      // 袖の端を中心に細長く抜き、抱えている本の背表紙を残す。
+      s.beginPath();s.ellipse(x,y,15,26,-.28,0,Math.PI*2);s.clip();
+      s.fillRect(x-26,y-26,52,52);s.restore();
       c.drawImage(s.canvas,-180,-410,360,450);
       if(pose)pose.eyes=pts.eyes;
       return pts.hand;
@@ -65,25 +79,44 @@
     if(!a.actions.includes(action)) action='idle';
     const sec=e.winterStart!=null?Math.min(5.9,(t-e.winterStart)*H.speed):t;
     const doorReach=e.doorReach?H.ease(H.clamp(((A.dusk?.u??1)-.58)*3,0,1)):0;
-    const sitting=a.id==='kagebito'&&w.step==='j7b'&&e.x<=1190;
-    if(sitting){c.save();c.translate(-7,0);c.scale(1,.81);c.transform(1,0,-.12,1,0,0);}
+    if(a.id==='kagebito'&&!e.portrait&&w.step==='j7'&&action==='idle')action='lamp';
     const pts=a.art.draw(c,a.id,sec,action,{indoor:!B.cloaked(),ice:e.s?.ice,left:a.id==='katappo'&&e.no===2,
       doorReach,gear:W.place!=='lounge'||w.step!=='o4'})?.pts;
-    if(sitting)c.restore();
     if(a.trio&&pts&&!W.fighting)A.cord(c,e.id,pts);
     if(pose&&pts) pose.eyes=pts.eyes;
     return pts?.tip || pts?.hand || null;
   };
-  // 大鏡の反射は台詞を読んでいる間も残す。反転・銀色化した人物を人数が変わった時だけ合成。
+  // 本人と鏡像は同じ手の軌道。銀幕の側だけ一拍遅らせ、戦後は人数・表情の変化点で描き直す。
+  const smiles=new WeakMap();
+  const beforeDuel=()=>w.step==='j6'&&!w.F('f_kagami');
+  const motionAt=t=>H.opts.calm?.44:((t+2.8)%2.8)/2.8;
+  const wand=id=>id==='lotta'?'raise':'cast';
+  const laugh={from:'laugh',to:'laugh',weight:1};
+  B.mirrorPose=(e,o,t)=>{
+    if(e.id==='nils'||e.id==='fin'||e.id==='lotta'){
+      if(beforeDuel()&&e.id!=='nils'){
+        o.action=wand(e.id);o.t=motionAt(t)*6;o.face=1;
+      }else if(w.step==='j6b'&&w.F('mirror3')&&t>=(smiles.get(w.g('greatmirror'))??0)){
+        o.expression=laugh;o.mood='laugh';
+      }
+    }
+  };
   let reflection,staffStart;
-  function reflect(three,trace) {
-    if(reflection?.three===three&&reflection.trace===trace)return reflection.img;
-    const img=P.canvas(376,558), c=img.getContext('2d');
-    c.scale(2,2);c.translate(94,305);
+  function reflect(three,trace,smiling,beat) {
+    if(reflection?.three===three&&reflection.trace===trace&&reflection.smiling===smiling&&reflection.beat===beat)return reflection.img;
+    const img=reflection?.img||P.canvas(376,558), c=img.getContext('2d');
+    c.setTransform(2,0,0,2,188,610);c.clearRect(-94,-305,188,279);
     c.fillStyle='rgba(16,19,54,.47)';c.fillRect(-94,-305,188,279);
-    const stand=(id,x,y,k)=>P.at(c,x,y,k,0,()=>WinterCreatures.draw(c,id,1,'idle'));
-    stand('mirrorLotta',-58,-52,.58);
-    stand('mirrorFin',0,-36,.62);
+    const stand=(id,x,y,k)=>P.at(c,x,y,k,0,()=>{
+      const wave=beat!=null,phase=wave?motionAt(beat/15):.43;
+      const pose=WinterCreatures.draw(c,id,1,wave?'attack':'idle',{phase,smiling});
+      if(wave&&pose?.pts?.tip){
+        const p=pose.pts.tip;
+        P.glow(c,p.x,p.y,35,'#87e3ff',.88);P.star(c,p.x,p.y,11,'#fffbd0');
+      }
+    });
+    stand('mirrorLotta',beat==null?-58:-36,-52,.58);
+    stand('mirrorFin',beat==null?0:43,-44,.62);
     if(three){
       P.glow(c,57,-162,76,'#83e6ff',.6);
       stand('mirrorNils',57,-48,.63);
@@ -104,16 +137,19 @@
       P.glow(c,0,-49,43,'#9bf8ff',.91);
     }
     P.p(c,'M-90 -80L44 -305H70L-90 -42Z M-24 -26L94 -225V-211L-15 -26Z','#e5fbff19');
-    reflection={three,trace,img};return img;
+    reflection={three,trace,img,smiling,beat};return img;
   }
   B.mirror = (c,e,t) => {
-    if(e.kind==='greatmirror' && (w.F('f_kagami')||w.step==='j6b') &&
+    if(e.kind==='greatmirror' && (beforeDuel()||w.F('f_kagami')||w.step==='j6b') &&
         !e.s.dim && !e.s.hid && !e.s.dawn && !w.F('dawn') && cueGround!=='dawn'){
       c.save();c.clip(ObjectArt.tower.GLASS.greatmirror);
-      c.drawImage(reflect(!!w.F('mirror3'),H.sp.who?.name==='nils'),-94,-305,188,279);
+      const beat=beforeDuel()?(H.opts.calm?0:Math.floor((t-.36)*15)):null;
+      const smiling=w.step==='j6b'&&!!w.F('mirror3')&&t>=(smiles.get(e)??-1)+(H.opts.fast ? .15 : .33);
+      c.drawImage(reflect(!!w.F('mirror3'),w.step==='j6b'&&H.sp.who?.name==='nils',smiling,beat),-94,-305,188,279);
       if(e.s.ripple && w.F('mirror3'))P.glow(c,54,-158,112,'#c0edff',.36);
       c.restore();
     }
+    if(e.kind==='greatmirror')A.mirrorFrame(c,-318,-50,.96);
     if(e.kind==='oldmirror' && staffStart!=null){
       const u=H.opts.calm?1:H.ease(H.clamp((t-staffStart)*H.speed*2,0,1));
       const x=-66*u, y=-90+40*u;
@@ -152,7 +188,7 @@
   const nextPlates={tw4:{dark:['lit']},landing:{idle:['dawn']},home:{evening:['morning']},
     tw5:{idle:['storm','road'],storm:['road']},tw7:{night:['mirror','dawn'],mirror:['dawn']}};
   B.prepare = async id => {
-    A.clearRoom();
+    A.clearRoom();A.resetActing?.();
     cueGround=null; B.clock=0; pending=null; staffStart=null; sleeve=null; A.seated=false;
     const style=variant(id);
     shown=id.startsWith('ruin')?null:{id,style,plate:await A.plate(id,style)};
@@ -189,6 +225,8 @@
       for(const e of W.ents)if(e.d.bell && !e.gone && !e.s.hid)water(c,e);
     if(B.cloaked() && !H.opts.calm && !['x1b','x2','xx'].includes(w.step)) NorthPaint.flakes(c,t,view==='night'||view==='lit'||view==='festival');
     A.over(c,t,view);
+    H.winterMagic?.foreground?.(c,t);
+    if(!W.fighting)B.details?.(c,t);
     if(curtain) curtain(c,t);
   };
   B.music = id => {
@@ -220,8 +258,9 @@
     const near=id==='wintercart',q=C.places.west.ents.find(e=>e[1]===id),prev=get(id);
     const e=prev||W.add(H.thing(q[0],id,q[2],q[3],q[4]));
     if(!near)se('bell3');
-    await G.move(e,near?712:640,near?431:356,1220,5);
-    await G.move(e,-242,335,940,4);
+    const [x,y]=A.stop[id];
+    await G.move(e,x,y,1060,near?9:6);
+    await wait(180);
     if(!prev)W.drop(id);
   }
   async function vignette(id,ms,hold=false){
@@ -233,14 +272,17 @@
   }
   const cues={
     reel_fly:async()=>{
-      const e=W.add(H.thing('lostreel','flyingThread',443,514,{temp:1,noPick:1}));
+      // かごの中身は舞台の個体にならない。帳面を開いた本人の手元を出発点にする。
+      const fin=get('fin'), start=performance.now(), ms=1730;
+      const duration=ms/H.speed*(H.opts.fast ? .45 : 1);
       se('whoosh');
       curtain=c=>{
-        c.save();c.strokeStyle='#ffe09a';c.lineWidth=2.5;
-        c.beginPath();c.moveTo(443,514);c.quadraticCurveTo(745,527,e.x,e.y-28);c.stroke();c.restore();
+        const b=G.box(fin),tip=fin._tip&&fin._inverse?.inverse().transformPoint(fin._tip);
+        const x=tip?.x??b.x+b.w*.32,y=tip?.y??b.y-b.h*.4;
+        H.winterMagic.reel(c,x,y,H.clamp((performance.now()-start)/duration,0,1));
       };
-      try {await G.move(e,1570,72,1650,92,0);}
-      finally {W.drop(e.id); curtain=null;}
+      try {await wait(ms);}
+      finally {curtain=null;}
     },
     white:()=>B.season(),
     winterdorm:()=>U.fade(0,950,'#fffcf2'),
@@ -271,13 +313,35 @@
     basket:async()=>{
       se('item');const list=C.LOST.filter(k=>k!=='lostsock'||!w.F('sentSock'));
       if(w.F('sentSock'))await G.move(get('lostsock'),1550,-128,730,145);
-      await Promise.all(list.map((k,i)=>G.move(get(k),537+i*14,603,580+i*55,54)));
+      // かごはこの場面の品といっしょに退場する。柄の花だけ一段高く。
+      const spoon=get('lostspoon');
+      if(spoon)spoon.basket=true;
+      const pack={
+        lostsock:[508,606,-.41], lostglove:[546,610,-.12], lostcrown:[585,606,.11],
+        lostflute:[593,598,.14], lostlens:[551,609,.37], losthammer:[651,599,.39],
+        lostreel:[642,608,-.09], lostspoon:[609,578,.24]
+      };
+      await Promise.all(list.map((k,i)=>{
+        const [x,y,tilt]=pack[k], e=get(k);
+        if(e)e.tilt=tilt;
+        return G.move(e,x,y,580+i*55,k==='lostspoon'?108:54);
+      }));
     },
     thanks26:()=>pulse('vialrow','down'),
     towermap:()=>B.atlas('tower','visited'),
 
-    bells4:async()=>{for(let i=1;i<=4;i++){se('bell'+i);await pulse('bell'+i,'ring',420);}},
-    lotta_fifth:async()=>{se('bell5'); glow('bell5'); await pose('lotta','sing',1550);},
+    bells4:async()=>{
+      // 判定と同じ四つを左から。交換しても音階と揺れる個体を分離しない。
+      const row=[1,2,3,4].map(i=>get('bell'+i)).sort((a,b)=>a.x-b.x);
+      for(const [i,e] of row.entries()){
+        se('bell'+(i+1));glow(e.id,'guard');
+        await pulse(e.id,'ring',420);
+      }
+    },
+    lotta_fifth:async()=>{
+      se('bell5');glow('bell5');
+      await Promise.all([pose('lotta','sing',1550),pulse('bell5','ring',550)]);
+    },
     village_lit:async()=>{await spread(C.HOMES);await light('tw4','lit');await vignette('meal',1890);},
     staff_real:async()=>{staffStart=G.t;await focus('oldmirror');staffStart=0;},
     field_gold:()=>{staffStart=null;return light('landing','dawn');},
@@ -285,17 +349,8 @@
     blizzard:async()=>{await light('tw5','storm');await vignette('blizzard',1900);},
     cart:()=>pass('wintercart'), sleigh:()=>pass('sledge'),
     low:()=>vignette('low',1950),
-    family:async()=>{
-      const father=get('einar'), mother=get('greta');
-      if(father&&mother){
-        father.x=1370;father.y=428;mother.x=1531;
-        await Promise.all([G.move(father,1160,578,1170,93),G.move(mother,948,627,1500,8,1),pose('greta','greet',2070)]);
-      }
-    },
-    maren_run:async()=>{
-      const e=get('maren');if(!e)return;
-      await Promise.all([G.move(e,567,632,1450,5,1),pose('maren','run',2450),pose('nils','beam',2110)]);
-    },
+    family:()=>A.welcome(pose),
+    maren_run:()=>A.meet(pose),
     room6:async()=>{se('open');await U.fade(1,650);},
     sleeve:()=>{
       const e=get('nils');if(!e)return;
@@ -307,12 +362,16 @@
     sleeveEnd:()=>{
       const e=get('nils');if(e){delete e.winterPose;delete e.winterStart;}
       sleeve=null;
+      if(w.step==='j4')A.footsteps=A.beat(620);
     },
     nils_tag:()=>pose('nils','name',2110),
-    mirror3:async()=>{se('light');await Promise.all([pulse('greatmirror','ripple',1450),pose('nils','beam',1500)]);},
+    mirror3:async()=>{
+      const mirror=get('greatmirror');
+      if(mirror)smiles.set(mirror,G.t+(H.opts.fast?.18:.42)/H.speed);
+      se('light');await pulse('greatmirror','ripple',1410);
+    },
     soup:()=>{A.handed=true;return Promise.all([pose('pupilB','fade',2010),vignette('soup',2060,true)]);},
     tune:async()=>{
-      if(w.step==='o4')A.served=true;
       await Promise.all([vignette('tune',2140),pose('lotta','sing',1850),(async()=>{
         for(const i of [1,2,3,4]){se('bell'+i);await wait(438);}
       })()]);
@@ -324,18 +383,20 @@
     shadow:async()=>{
       if(W.place==='lounge')return vignette('panes',1550);
       const e=get('kagebito');if(!e)return;
-      e.x=507;
+      await G.move(e,507,577,1170,0);
       const lights=C.lamps.map(k=>get(k).s);
       A.shadow=e;
       for(const s of lights)s.light=1;
-      try {await G.move(e,1409,599,2390,0);}
+      try {await G.move(e,e.d.x,e.d.y,2110,0);}
       finally {A.shadow=null;for(const s of lights)s.light=0;}
     },
     shift:async()=>{
       const e=get('kagebito'),chair=get('watchChair');
       if(!e||!chair)return;
-      chair.x=1466;await G.move(chair,1190,626,780,10);
-      e.flip=false;await Promise.all([G.move(e,1139,628,960,0),pose('kagebito','listen',1900)]);
+      A.seatMaster=A.beat(1810);
+      await Promise.all([pose('lotta','carry',1780),pose('nils','reach',1820)]);
+      A.settle=A.beat(990);
+      await pose('kagebito','listen',1250);
     },
     sunrise:async()=>{
       await light('tw7','dawn');await wait(1190);
@@ -351,9 +412,11 @@
     },
     tag_white:()=>B.bleach(),
     seat:async()=>{
-      const e=get('nils');
-      if(e)await G.move(e,1158,608,1200,4);
+      // 椅子を引く間だけ舞台の接地点を移す。世界座標は午後にもロードにも持ち越さない。
+      A.walkToSeat=A.beat(1180);
+      await pose('nils','walk',1180);
       A.seated=true;
+      await wait(240);
     },
     curtain:async()=>{U.talkClose();H.audio.stop();await U.fade(1,1100);await U.title('第二章','名の塔　おわり');}
   };
@@ -368,7 +431,7 @@
     await wait(1630); curtain=null;
   };
   B.bleach = async () => {
-    H.audio.stop();await vignette('bleach',2720,true);B.sync();
+    H.audio.stop();await vignette('bleach',2720,true);A.principalWaiting=true;B.sync();
   };
   // FLOW-007。窓は同じ原点で描き、章題へはどこからでも進める。
   B.season = async () => {

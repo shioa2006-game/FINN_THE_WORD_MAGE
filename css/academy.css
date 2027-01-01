@@ -192,6 +192,16 @@
 .nar .lines{max-width:87%;margin-inline:auto;text-align:center}
 .nar p{font:700 1.46em/1.8 var(--maru);letter-spacing:.082em;text-wrap:pretty}
 .nar .speaker{display:none}
+#where.waiting{visibility:hidden}
+#toast .tst.winter-win{pointer-events:auto;cursor:pointer;border-color:#f4bf66;color:#fff9e5;background:var(--lapis);line-height:1.6;text-align:right}
+#toast .winter-win b{color:#ffde86}
+/* 巻紙を進める印と、最終行・署名の重なりを避ける。 */
+#talk .lines{padding-inline-end:6.6em}
+#talk.nar .lines{max-width:100%;padding-inline:6.6em}
+#talk .nx{right:1.7em;font-size:.85em}
+#app.small #talk .lines{padding-inline-end:5.6em}
+#app.small #talk.nar .lines{padding-inline-start:2em}
+#app.small #talk .nx{font-size:.76em;right:1.35em}
 .nar mark{color:#ffde96}
 .tbt{position:absolute;right:var(--pad);top:var(--pad);display:flex;gap:8px}
 .tbt button{padding-inline:1em}

@@ -208,6 +208,159 @@
     if(!signs[id])return '';
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="'+signs[id]+'"/></svg>';
   }
+  // 名札帳と同じ署名。本人を名ざしした時と、送り先を指定した時で札の位置を分ける。
+  function tag(c,id,x,y,opacity=1){
+    const label=tagLabel(id);
+    c.save(); c.globalAlpha*=opacity; c.font=P.font(22,800); c.textBaseline='middle';c.textAlign='left';
+    const width=Math.max(116,c.measureText(label).width+57);
+    x=H.clamp(x,width*.5+16,1584-width*.5);
+    c.translate(x-width*.5,H.clamp(y,148,628));
+    P.rr(c,0,-19,width,43,10,'#351b39af');
+    P.rr(c,0,-21,width,42,9,P.lg(c,0,-21,0,21,'#fffdea','#ffe5ae'),'#4c2942',2.6);
+    P.rr(c,4,-17,width-8,34,6,null,'#cc9655',1.2);
+    if(signs[id]){
+      P.e(c,22,0,16,16,'#275784','#633344',2);
+      P.at(c,10,-12,1,0,()=>P.p(c,signs[id],null,'#fff6cf',2));
+    }else c.textAlign='center';
+    c.fillStyle='#3c2343';c.fillText(label,signs[id]?43:width*.5,1);
+    c.restore();
+  }
+  const pages=new WeakMap();
+  let tracing;
+  M.transfer=async (from,dest,letter)=>{
+    if(!dest.length)return;
+    const b=H.objects.impact(from), key=letterWord(letter), w=words[key]?key:'mira';
+    const origin={x:b.cx,y:b.cy};
+    const current=tracing={letter,from};
+    try{
+      se('page');
+      await H.magic.launch(from,w,dest,letter==='small'||letter==='heavy',{origin});
+    }finally{if(tracing===current)tracing=null;}
+  };
+  // 戻した字は返却の台詞が終わるまで紙に残す。次の場面に同じIDがあっても引き継がない。
+  M.restorePage=async(e,letter)=>{
+    pages.set(e,letter);
+    se('page');
+    await H.wait(610);
+  };
+  M.returnPage=async e=>{
+    const librarian=W.get('libra');
+    if(!librarian||!W.ents.includes(e))return;
+    // 完了した本だけ。返却先は本人の下、選択に使う座標は変えない。
+    const b=G.box(e),dst=G.box(librarian);
+    const x=dst.x-22,y=dst.y+17;
+    if(!H.opts.calm)for(let i=1;i<=14;i++){
+      const q=H.ease(i/14);
+      e._dx=(x-b.x)*q;
+      e._dy=(y-b.y)*q-58*Math.sin(q*Math.PI);
+      e.alpha=Math.min(1,(1-q)*5);
+      await H.wait(37);
+    }
+    H.fx.add('spark',x,y-32,{r:14,col:'#fff0bd',life:.54});
+  };
+  // 右頁の挿絵は、調べたときの説明と同じ手がかりだけを置く。
+  function page(c,b,w,letter){
+    const k=b.w/110;
+    P.at(c,b.x,b.y-b.h*.56,k,0,()=>{
+      P.p(c,'M-45-16Q-26-21-7-19L-6 16Q-27 14-49 20Z',
+        P.lg(c,-30,-16,-11,24,'#f6deb1','#fff3d8','#e4bc86'),'#ac7847',1.25);
+      P.p(c,'M-44-12Q-26-18-10-15M-44 14Q-24 10-10 12',null,'#d0a167',1);
+      P.p(c,'M4-15Q14-22 41-11L43 9Q23 2 4 10Z',
+        P.lg(c,6,-16,35,11,'#e9c796','#fff7df','#f7e3bd'));
+      if(w==='ak'){
+        P.p(c,'M23-16Q39-1 25 3Q8 2 23-16Z',P.lg(c,18,-11,29,4,'#8edef6','#3976bd'),'#46355b',1.6);
+        P.e(c,20,-4,1.8,2.3,'#fffced');
+        P.p(c,'M9 2Q15 5 23 4Q35 6 39 3',null,'#457fa4',1.6);
+      }else if(w==='lumi'){
+        P.p(c,'M15-6L11-9L20-11L23-16L27-11L35-8L31-6L29 3L33 6H14L17 3Z',
+          P.lg(c,15,-16,31,7,'#fde290','#a95234','#8c4939'),'#563450',1.5);
+        P.p(c,'M17-6H29L27 2L19 1Z','#fff087','#593456',1.5);
+        P.star(c,23,-2,5,'#fff');
+      }else{
+        P.p(c,'M11-3L13-15L21-10L29-10L36-14L37-3L32 4L16 3Z','#59395a','#3c304f',1.5);
+        for(const x of [18,29])P.e(c,x,-4,2,2.6,'#ffe69b');
+        P.p(c,'M11 6L7-1L16 3L23 0L31 4L38 0L36 7','#709576','#405653',1.5);
+      }
+      if(!letter)return;
+      P.glow(c,-26,0,46,'#ffed9b',.53);
+      P.glyph(c,letter,-26,0,30,words[letter].hue,3);
+      P.star(c,-9,-17,6,'#fff9c2');
+    });
+  }
+  function folded(c,start,t){
+    const u=H.opts.calm?1:H.ease(H.clamp((t-start)*H.speed*(H.opts.fast?2:1),0,1));
+    P.at(c,783,293,[.33+.67*u,1],-.22*(1-u),()=>{
+      P.glow(c,0,0,215,'#fce7c1',.67);
+      const edge='M-163 39L-132-17L-139-59L-40-47L18-73L82-53L154-63L132-29L152 15L90 45L31 37L-30 62L-92 41Z';
+      P.at(c,0,7,1,0,()=>P.p(c,edge,'#30183083'));
+      P.p(c,edge,P.lg(c,-12,-66,4,52,'#fffcdb','#fff9ea','#eab97a'),'#532750',3.7);
+      P.p(c,'M-139-59L-40-47L-92 41L-94-34ZM18-73L31 37L-40-47ZM90 45L82-53L154-63L97-41Z','#c6774938');
+      P.p(c,'M-91 39L-40-46L31 36L82-52M18-72L-40-46M90 44L82-52',null,'#ce955f',2);
+      P.at(c,-129,-17,1.5,0,()=>P.p(c,signs.libra,'#b9d4ee','#4b4d7c',1.9));
+      c.globalAlpha*=H.clamp((u-.55)/.45,0,1);
+      c.fillStyle='#443757';c.textAlign='center';c.font=P.font(47,800);
+      c.fillText('リブラ',6,14);
+      P.star(c,119,-24,9,'#faad57');
+    });
+  }
+  // 一筋の糸。始点は手、糸巻きの中心が終点。印を読み終えてからだけ、海の方へ伸ばす。
+  M.reel=(c,x,y,u)=>{
+    const t=H.ease(H.clamp((u-.22)/.61,0,1)), x0=x, y0=y;
+    const dx=1550-x0,dy=165-y0;
+    const line=Array.from({length:29},(_,i)=>{
+      const a=t*i/28;
+      return [x0+dx*a,y0+dy*a-Math.max(0,-dy)*4.1*a*(1-a)**2];
+    });
+    const [rx,ry]=line.at(-1),fade=H.clamp((1-u)*7,0,1);
+    c.save();c.globalAlpha*=fade;
+    if(t>0){
+      P.line(c,line,'#16346d',7);P.line(c,line,'#86e5ff',4);P.line(c,line,'#fffced',1.6);
+      for(const i of [4,13,21])P.star(c,...line[i],5,'#fff8c9');
+    }
+    tag(c,'petterbro',x0+54,y0-83);
+    P.glow(c,x0,y0,38,'#fff2ac',.73);P.star(c,x0,y0,11,'#fff3ac');
+    P.at(c,rx,ry,1.52-.69*t,H.opts.calm?0:t*Math.PI*4,()=>{
+      c.globalAlpha*=H.clamp((.92-u)*10,0,1);
+      P.glow(c,0,0,55,'#6ddaff',.68);
+      c.translate(0,25);
+      ObjectArt.paint(c,'lostreel',1,{state:'normal',role:'target',mag:1,lod:2,dark:false});
+    });
+    if(u>.77)P.star(c,rx,ry,Math.sin((u-.77)*Math.PI/.23)*24,'#fffcda');
+    c.restore();
+  };
+  function parcel(c,b){
+    const x=b.x-42,y=b.y-78;
+    P.at(c,x,y,1,-.09,()=>{
+      P.p(c,'M-31-8L-10-21L31-15L30 16L12 29L-31 22Z',
+        P.lg(c,-20,-21,7,29,'#ffefbd','#db9f60','#a85332'),'#422541',2.4);
+      P.p(c,'M-30-8L10-2L31-15L11-2L12 28L-30 22Z','#ecbf78','#6e3c36',1.4);
+      P.p(c,'M-26 14L-26 2L-14 3L-14 15Z','#fffae3','#6e3938',1.2);
+      P.p(c,'M-11 25V-5L10-18M-20-15L21-9V22M-31 8L11 13L31 1',null,'#17446a',4.1);
+      P.p(c,'M-11 25V-5L10-18M-20-15L21-9V22M-31 8L11 13L31 1',null,'#86d4e8',1.7);
+      P.e(c,-11,10,7,7,'#b53d41','#6d2b43',1.6);
+      P.star(c,-11,9,4,'#ffeea2');
+    });
+  }
+  M.foreground=(c,t)=>{
+    if(W.fighting)return;
+    const gift=H.winter.showGift;
+    if(gift?.id==='reel'&&W.get('petter'))parcel(c,G.box(W.get('petter')));
+    if(gift?.id==='libra')folded(c,gift.start,t);
+    if(W.place==='library')for(const e of W.ents){
+      if(!e.d.want||e.s.hid||e.gone)continue;
+      c.save();c.globalAlpha*=e.alpha??1;
+      page(c,G.box(e),e.d.want,pages.get(e));c.restore();
+    }
+    // 札は二本目の飛翔でも同じ位置に留め、顔にはかぶせない。
+    const name=Q.who?.name||(tracing?.letter==='name'&&tracing.from.id);
+    if(name&&!H.F('white_'+name)&&H.busy()&&(tracing||W.get('fin')?.cast)){
+      const e=W.get(name);
+      if(e){
+        const b=G.box(e),marked=Q.marks?.includes(e);
+        tag(c,name,b.x,b.y-b.h-(marked?88:30));
+      }
+    }
+  };
   const borrowed=id=>id==='johanna'&&!H.F('tagbook') || id==='petterbro'&&!H.F('q_reel2');
   M.tags=(slot='who',layer='')=>new Promise(resolve=>{
     const S=H.S, w=world(), battle=W.fighting&&slot!=='manage', manage=slot==='manage';
@@ -410,11 +563,12 @@
 
   // 重なった写しは残り時間の短い方を優先し、ほかの字は個数で知らせる。
   M.timers=c=>{
-    if(W.fighting&&!H.bt)return;
+    if(W.fighting&&(!H.bt||H.bt.showEnding))return;
     const now=W.fighting?H.bt.turn:world().now, boxes=[];
+    const lighting=!W.fighting&&W.place==='tw4'&&H.busy()&&W.ents.filter(e=>e.d.house&&e.copies?.lumi).length>2;
     for(const e of W.ents){
       if(!e.copies||e.gone||e.in||e.ghost||e.s.hid)continue;
-      const all=Object.entries(e.copies).sort((a,b)=>a[1].until-b[1].until);
+      const all=Object.entries(e.copies).filter(([k])=>!lighting||k!=='lumi').sort((a,b)=>a[1].until-b[1].until);
       if(!all.length)continue;
       const [k,p]=all[0], b=G.box(e);
       const txt=letterName(k)+' '+Math.max(0,Math.ceil(p.until-now))+(W.fighting?'巡':'秒')+(all.length>1?' ＋'+(all.length-1):'');
@@ -484,7 +638,7 @@
           if(stop)break;
           const from=target.in||target, end=row.to?.id&&W.get(row.to.id);
           await Y.fly(Q.fx[0],[from],false,W.get('morten')||W.get('fin'));
-          if(end&&row.letter)await Y.fly(row.letter,[end],false,from);
+          if(end&&row.letter)await M.transfer(from,[end],row.letter);
           const effect=end||from;
           const before=effect.s, x=effect.x;
           try{

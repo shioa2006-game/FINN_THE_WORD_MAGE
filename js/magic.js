@@ -12,12 +12,13 @@
     ami:'#ffb76d', tor:'#ffea51', vita:'#ffa6d4', nil:'#b6baff', non:'#e1d5ff', mira:'#91fff7'
   };
   // 杖先で結んだ文字を対象へ。原作の10区間（新版42ms、従来26ms）内でためと放出を分ける。
-  M.launch = async (who, w, targets, neg) => {
+  M.launch = async (who, w, targets, neg, options) => {
     const K = window.MagicArt?.on && window.MagicArt.trail && window.MagicArt;
-    const line = stroke = {who, w, targets, neg, u:0, t0:H.stage.t, at:H.stage.t};
+    const line = stroke = {who, w, targets, neg, origin:options?.origin, u:0, t0:H.stage.t, at:H.stage.t};
     const large = targets.filter(e=>e.kind==='bigtree'||e.kind==='hedge');
+    const tick = (H.castArt?42:26) * (options?.quick ? .56 : 1) * (H.S?.ch===2 && H.opts.fast ? .56 : 1);
     for (let i = 1; i <= 10; i++) {
-      await new Promise(resolve => setTimeout(resolve, (H.castArt?42:26) / H.speed));
+      await new Promise(resolve => setTimeout(resolve, tick / H.speed));
       if (stroke !== line) return;
       line.u = i / 10; line.step = H.stage.t - line.at; line.at = H.stage.t;
       if(large.length)H.objects?.warm(large.shift(),w,neg);
@@ -46,8 +47,9 @@
     const K = window.MagicArt?.on && window.MagicArt.trail && window.MagicArt;
     const b = who && G.box(who), k = who && who._k || 1;
     const tip = who && H.chars.tip ? who._tip||H.chars.tip(who) : { x:45,y:-175 };
-    const {x,y} = stroke.tip ? c.getTransform().inverse().transformPoint(stroke.tip) :
-      b ? {x:b.x + tip.x*k*(who.flip ? -1 : 1), y:b.y + tip.y*k} : {x:400,y:300};
+    // 写した字は、術者の杖ではなく直前にミラが触れた面から離れる。
+    const {x,y} = stroke.origin || (stroke.tip ? c.getTransform().inverse().transformPoint(stroke.tip) :
+      b ? {x:b.x + tip.x*k*(who.flip ? -1 : 1), y:b.y + tip.y*k} : {x:400,y:300});
     if (K) { K.trail(c, stroke, x, y, G.t); return; }
     const col = pigment[w], pulse = Math.min(1, u*5), a = H.opts.calm ? .35 : 1;
     c.save();

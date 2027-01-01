@@ -63,13 +63,13 @@ function stage(s1=BASE1,options={}) {
   const U={show:fn=>fn(),line:(...a)=>log.push(a.join(' ')),say:noop,toast:noop,log:noop,tip:noop,
     refresh:save,badge:noop,remember:noop,closeCard:noop,clearSpell:noop,hush:noop,fade:noop,talkClose:noop,esc:s=>s};
   const tables={1:{sides:{gifts:noop}}};
-  const H={...HV,S,world:W,play:Y,story:ST,ui:U,stage:{move:(e,x,y)=>Object.assign(e,{x,y}),look:noop,poke:noop},
+  const H={...HV,S,world:W,play:Y,story:ST,ui:U,stage:{move:(e,x,y)=>Object.assign(e,{x,y}),look:noop,poke:noop,body:e=>({cx:e.x,cy:e.y})},
     opts:{},sp:{fx:[]},save,hold:fn=>fn(),wait:noop,busy:()=>false,knows:k=>S.words.includes(k),
     gain:n=>{S.exp+=n;},setF:(k,v=1)=>{S.f[k]=v;},F:k=>!!S.f[k],
     $:s=>s==='#log'?{replaceChildren:noop}:s==='#winterAction'?{}:null,clamp:(x,a,b)=>Math.min(b,Math.max(a,x)),
-    audio:{se:noop,play:noop},fx:{ev:noop},objects:{impact:noop},castArt:{result:noop},
+    audio:{se:noop,play:noop},fx:{ev:noop,add:noop},objects:{impact:noop},castArt:{result:noop},
     chapters:{get:i=>tables[i],register:(i,d)=>{tables[i]=d;}},
-    winterMagic:{tags:noop,map:noop,answer:noop}};
+    magic:{launch:noop},winterMagic:{tags:noop,map:noop,answer:noop,transfer:noop,restorePage:noop,returnPage:noop}};
   // 各試走で登録表と章のフックを分離し、本編データを重複登録しない。
   H.WORD_ORDER=HV.WORD_ORDER.filter(k=>k!=='mira');
   const box=vm.createContext({HV:H,Ch2:C,document:{},WinterPeople:{},WinterGrounds:{},WinterMaps:{},

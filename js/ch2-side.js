@@ -61,7 +61,8 @@
       await scene(duo.txt);
       set('duo_'+duo.id);
     }else{
-      if(p?.txt) await scene(p.txt);
+      if(p?.txt&&p.kind==='sideEnd')await B.giftScene(p.side,p.txt);
+      else if(p?.txt) await scene(p.txt);
       else if(C.noTag[id]) await scene(C.noTag[id]);
       else U.say(e,'……。');
       if(p?.set){

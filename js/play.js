@@ -172,7 +172,7 @@
 
   // ---- 経験と段 ----
   HV.gain = (n, quiet) => { const S = HV.S, a = HV.gear.lvOf(S.exp); S.exp += n; const b = HV.gear.lvOf(S.exp); if (!quiet) U.toast(`経験 +${n}`); if (b > a) Y.lvup = (Y.lvup || a); U.refresh(); if (b > a && !W.fighting) HV.later(() => Y.showLv(), 900 / HV.speed); };
-  Y.showLv = () => { if (!Y.lvup) return; const a = Y.lvup, b = HV.gear.lvOf(HV.S.exp); Y.lvup = 0; if (b <= a) return; const p = HV.gear.base(a), q = HV.gear.base(b); se('level'); if (W.get('fin')) HV.magic.accent('victory',G.body(W.get('fin'))); U.toast(`<b>レベル ${b} に あがった！</b><br>HP ${p.hp}→${q.hp}　声 ${p.voice}→${q.voice}${q.breath > p.breath ? `<br>ひと息で <b>${HV.gear.hero(HV.S).breath}語</b> 唱えられる` : ''}${q.power > p.power ? `　魔法の力 +${q.power - p.power}` : ''}`, 'gold', 4600); if (HV.S.ch === 2) HV.winterFight?.levelUp(a,b); };
+  Y.showLv = () => { if (!Y.lvup) return; const a = Y.lvup, b = HV.gear.lvOf(HV.S.exp); Y.lvup = 0; if (b <= a) return; const p = HV.gear.base(a), q = HV.gear.base(b); const celebrate=()=>{se('level'); if (W.get('fin')) HV.magic.accent('victory',G.body(W.get('fin')));}; U.toast(`<b>レベル ${b} に あがった！</b><br>HP ${p.hp}→${q.hp}　声 ${p.voice}→${q.voice}${q.breath > p.breath ? `<br>ひと息で <b>${HV.gear.hero(HV.S).breath}語</b> 唱えられる` : ''}${q.power > p.power ? `　魔法の力 +${q.power - p.power}` : ''}`, 'gold', 4600, celebrate); if (HV.S.ch === 2) HV.winterFight?.levelUp(a,b); };
 
   // ---- 場所をかえる ----
   Y.enter = async (place, o) => {
