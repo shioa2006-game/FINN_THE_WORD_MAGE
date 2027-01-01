@@ -1,6 +1,6 @@
 # 言葉の魔法使いフィン　ムービー制作室
 
-**Phase 5.13-D / v0.8.3**　[制作室を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　・　[「旅立ち」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&view=1&play=1)　・　[「言葉が帰る夜」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&view=1&play=1)
+**Phase 5.13-E / 本編 v0.8.4**　[制作室を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　・　[「旅立ち」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&view=1&play=1)　・　[「言葉が帰る夜」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&view=1&play=1)
 
 > 「言葉が帰る夜」は第一章の終盤に触れる。v0.4.0 から2本とも[本編で上映](../../docs/phase4-8/README.md)。この制作室では引き続き任意のカットを試写できる。
 
@@ -8,6 +8,15 @@
 
 - 通常ムービー　2作品 → [この下の一覧](#第一章ハルヴェルン魔法学院への旅立ち)
 - ショートムービー　第一章18作品・第二章92作品（計110作品） → [試写を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html) ・ [一覧・確かめかた・足しかた](docs/SHORTS.md)
+
+## 制作と採用のルール
+
+- 制作・修正・確認はすべて `lab/cinematics/` で行う。通常・ショートとも一覧から選び、コードで再生する。動画の用意は不要。
+- 時刻バー右の「作画比較」を押す。作業ブランチに改善版があれば「改善版と比較」から現行版と同期再生できる。右側は初稿・固定したコマ・手元の参考画像にも切り替えられる。案のない作品では現在のコマを固定して始める。
+- **制作責任者（ユーザー）が確認し、採用を決めた案だけ**を本編に反映する。反映後は本編と制作室で原画を共有し、不要な比較用コードや登録を外す。過去版はGit履歴から確認する。
+- MP4、連番画像、大量のスクリーンショットは原則保存しない。必要な検査の中間出力は作業ごとの `tmp/` に置き、記録は再現手順と結果を文章で残す。QAフォルダは今後、全編プレイ録画の一時保管に限る。本編・制作室・通常の検証にQAは使わない。
+
+[同期比較・検証手順と採用記録](docs/COMPARISON.md) ・ [全110作品の原評価と改善候補](docs/REVIEW_513C.md) ・ [Opus 5.6へのQA整理申し送り](docs/QA_HANDOFF.md)
 
 ## はじめかた
 
@@ -28,10 +37,10 @@ python -m http.server 8000 --bind 127.0.0.1
 ### ショートムービーを直す・足す
 
 1. 一覧から作品を開き、「絵のコードと本編の呼び出し位置」で直すファイルを見る。
-2. 本編側の描画を直し、画面で **R** を押す。同じ時刻が直った絵で出る。
+2. 作業ブランチで [作画案](studio/drafts.js) を登録し、時刻付きURLで制作室を再読み込みする。変更前後を比較する。
 3. 新しい作品は `shorts/ch01.js`・`shorts/ch02.js` に一件足す。項目は[台帳の手引き](docs/SHORTS.md#足す)。
-4. `node lab/cinematics/tools/shorts_audit.cjs` と `python lab/cinematics/tools/shorts.py --images <管理ID>` を通す。
-5. 確かめ終えたものだけを本編へ正式に反映する。[制作の原則](docs/GUIDE.md#制作の原則)
+4. `node lab/cinematics/tools/shorts_audit.cjs` と `python -B lab/cinematics/tools/shorts.py <管理ID>` を通す。
+5. 採用決定後に本編へ反映し、必要な一覧画像だけ `--images <管理ID>` で更新する。[制作の原則](docs/GUIDE.md#制作の原則)
 
 ## 通常ムービーについて
 

@@ -6,6 +6,11 @@
   const frame=$('frame'),canvas=$('picture'), body=document.body, opts=$('inspect');
   let player,entry,opening=0,fade,timer,selected=-1,scale=1,x=0,y=0,drag;
   const viewing=()=>body.classList.contains('watching');
+  const compare=Studio.comparison({
+    read:()=>player&&entry&&({id:entry.id,source:canvas,time:player.time,duration:player.duration,
+      fps:30,mode:'film',options:player.options,transform:canvas.style.transform}),
+    resize:move
+  });
   function info(text,ms=1800){
     clearTimeout(timer); $('status').hidden=false;$('status').textContent=text;
     if(ms)timer=setTimeout(()=>$('status').hidden=true,ms);
@@ -18,6 +23,7 @@
     const s=msg?(msg.who||'')+msg.text:'';
     if($('spoken').textContent!==s)$('spoken').textContent=s;
     if(watch)return;
+    compare.show();
     const i=p.index;
     if(selected!==i){
       selected=i;
@@ -43,6 +49,7 @@
     x=Math.max(-w,Math.min(w,x));y=Math.max(-h,Math.min(h,y));
     canvas.style.transform='translate('+x+'px,'+y+'px) scale('+scale+')';
     canvas.style.touchAction=scale===1?'manipulation':'none';canvas.style.cursor=scale===1?'':'grab';
+    compare.show();
     $('zoom').value=scale;$('factor').value=scale.toFixed(1)+'×';
   }
   function shut(){opts.hidden=true;$('settings').setAttribute('aria-expanded','false');}
@@ -62,6 +69,7 @@
     });
   }
   function view(flag){
+    if(flag)compare.close();
     if(!flag)thumbnails();
     shut();scale=1;move();body.classList.toggle('watching',flag);
     $('guides').hidden=flag||!$('grid').checked;
@@ -90,7 +98,7 @@
   }
   async function open(f,query){
     const n=++opening;
-    player?.destroy();player=null;selected=-1;
+    player?.destroy();player=null;selected=-1;compare.show();
     shut();scale=1;drag=null;move();
     $('grid').checked=false;$('guides').hidden=true;
     info('原画を準備しています…',0);document.querySelector('main').inert=true;

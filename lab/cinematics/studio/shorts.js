@@ -12,6 +12,17 @@
   let playing=false,loop=q.get('loop')==='1',speed=+q.get('speed')||1,z=1,x=0,y=0;
   const options={calm:q.get('calm')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches,fast:q.get('fast')==='1',sound:false};
 
+  const compare=Studio.comparison({
+    read:active=>{
+      if(!entry||J?.entry!==entry||doing||goal)return null;
+      if(!active)return {id:entry.id};
+      // 拡大中も案の座標系は固定し、左右に同じ表示変換を与える。
+      const source=mode==='art'&&z===1?reel.contentDocument.getElementById('solo'):J.still(1600);
+      return {id:entry.id,source,time:J.time,duration:entry.dur,fps:60,mode,options,
+        transform:'translate('+100*x+'%,'+100*y+'%) scale('+z+')'};
+    },
+    resize:fit
+  });
   function info(text,ms=1800,wait=0){
     clearTimeout(timer);
     const show=()=>{$('status').hidden=false;$('status').textContent=text;if(ms)timer=setTimeout(hush,ms);};
@@ -125,6 +136,7 @@
   let written='',line=-1;
   function update(){
     if(!entry)return;
+    compare.show();
     const t=here();
     frame.setAttribute('aria-busy',String(!!(goal||doing)));
     $('now').textContent=t.toFixed(2);$('time').value=t;
@@ -280,6 +292,7 @@
     else view(true);
   }
   function view(flag){
+    if(flag)compare.close();
     shut();body.classList.toggle('watching',flag);
     $('guides').hidden=flag||!$('grid').checked;
     zoom(1);glass.focus({preventScroll:true});wake();
