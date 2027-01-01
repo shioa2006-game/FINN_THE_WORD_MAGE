@@ -190,22 +190,22 @@
 | `w2` | snow | court | **魔法使いの雪合戦** 飛んでくる 雪玉を なんとかしよう | 戦いが終わる（snowball） |
 | `w3` | snow | class | **名前を使う魔法** リヴが 書いた札で、リヴを 浮かせよう | `(w,c)=>C.named(c,'pupilA')&&w.s('pupilA').up` |
 | `w3b` | snow | class | リヴの札で 持ち物三つを 一度に浮かせよう | `(w,c)=>c.who?.owner==='pupilA'&&c.words.some(t=>t.w==='ruf'&&!t.neg)&&C.clothes(w,'pupilA').every(e=>e.s.up)` |
-| `w3c` | snow | class | （進みぐあいで かわる） | `w=>w.F('lessonDone')` |
+| `w3c` | snow | class | （進みぐあいで かわる） | morten「授業を終える」 `w=>w.F('lessonDone')` |
 | `w4` | snow | lounge | **一枚目の名札** （進みぐあいで かわる） | `w=>w.F('nilsBlank')&&w.has('fin')&&w.has('lotta')` |
 | `w5` | tagging | lounge | **月だけ、つけてみて** 丸を ともしてみよう | `w=>C.lights(w)===1` |
 | `w5b` | tagging | lounge | 丸と星で 合図しよう | `w=>C.lights(w)===5` |
 | `w5c` | tagging | lounge | 月だけ、つけてみよう | `w=>C.lights(w)===2` |
-| `w5d` | tagging | lounge | 好きな形を ともして、四人の印を 決めよう | `w=>!!w.F('signal')` |
+| `w5d` | tagging | lounge | 好きな形を ともして ロッタか ニルスと 話そう | lotta / nils「この印に決める」 `w=>!!w.F('signal')` |
 | `o1` | night1 | lounge | **名前を聞く扉** 当番表の印を 確かめよう | 到着して会話を読む |
 | `o1b` | night1 | hall | 校長に 昨夜の話をしよう | 到着して会話を読む |
-| `o1c` | night1 | court | 三人で 名の塔の扉に 名前を告げよう | `w=>w.F('doorOpen')` |
+| `o1c` | night1 | court | 塔の扉に さわって 三人で 名のろう | towerdoor「三人で名のる」 `w=>w.F('doorOpen')` |
 | `o2` | night1 | tw1 | **なくしたもの** 棚に並んだ 八つの影の 持ち主をあらわそう | `w=>C.LOST.every(id=>w.g(id)&&!w.s(id).hid)` |
 | `o2b` | night1 | tw1 | 離ればなれの 手袋を 止めよう | 戦いが終わる（katappo） |
-| `o2c` | night1 | tw1 | 「オ」のくつ下を 送るか、かごで 持ち帰ろう | `w=>w.F('packed')\|\|w.F('sentSock')` |
+| `o2c` | night1 | tw1 | 「オ」のくつ下を 送るか、かごに 入れよう | lostsock「かごに入れる」 `w=>w.F('packed')\|\|w.F('sentSock')` |
 | `o3` | night1 | tw2 | **二十六本のありがとう** びんから逃げた 声を つかまえよう | 戦いが終わる（mogomogo） |
 | `o3b` | night1 | tw2 | 声を聞いて、言えなかった お礼を一つ 送ろう | `w=>w.F('voice_sent')` |
 | `o4` | night1 | lounge | **スープを三回あたためた** 四人で 晩ごはん | 到着して会話を読む |
-| `m1` | errand | class | **火を使わずに、星を光らせる** （進みぐあいで かわる） | `w=>w.F('stars')` |
+| `m1` | errand | class | **火を使わずに、星を光らせる** （進みぐあいで かわる） | star1 / star2 / star3「三つの星を仕上げる」 `w=>w.F('stars')` |
 | `q1` | night2 | tw3 | **歌われなくなった歌** 段の順に 四つの鐘を 低くしよう | `w=>sorted(w).every((e,i,a)=>!e.s.ice&&!e.s.hid&&(!i\|\|C.pitch(e)>C.pitch(a[i-1])))` |
 | `q1b` | night2 | tw3 | コウモリを しずめよう | 戦いが終わる（tsurara） |
 | `q2` | night2 | tw4 | **灯りのない村** （進みぐあいで かわる） | `w=>C.HOMES.every(id=>w.s(id).light&&!w.s(id).hid)` |
@@ -218,18 +218,18 @@
 | `j1b` | solstice | tw5 | 紙を握っている 石の指を ほどこう | 戦いが終わる（yubikiri） |
 | `j2` | solstice | west | **灯りが、道になる夜** （進みぐあいで かわる） | `w=>w.F('passed1')&&w.F('passed2')` |
 | `j3` | solstice | town | **父さんと母さんに見せたい魔法** 家族に 見せたい魔法を 唱えよう | `w=>w.F('shownMagic')` |
-| `j3b` | solstice | court | 支度ができたら 中庭から 三人で塔へ | `w=>w.F('depart')` |
+| `j3b` | solstice | court | 中庭で ロッタか ニルスと 話して 塔へ | lotta / nils「三人で塔へ」 `w=>w.F('depart')` |
 | `j4` | solstice | court | **名札帳の空欄** ニルスの姿を 戻そう | `(w,c)=>C.hitBy(c,'nils')&&!w.s('nils').hid` |
 | `j5` | solstice | tw5 | **だれも来ない部屋** 五層の中に 隠れている部屋を あらわそう | `w=>w.g('wall5')&&!w.s('wall5').hid` |
-| `j5b` | solstice | tw6 | 三人で 来客帳に 名前を書こう | `w=>w.F('signed')` |
+| `j5b` | solstice | tw6 | 来客帳に さわって 三人で 名前を 書こう | guestbook「三人で署名する」 `w=>w.F('signed')` |
 | `j6` | solstice | tw7 | **大鏡** 大鏡が 写す番に 注意しよう | 戦いが終わる（kagami） |
 | `j6b` | solstice | tw7 | 大鏡に ニルスを 映そう | `w=>w.F('mirror3')` |
 | `j7` | solstice | tw7 | **影の人の、最初の冬** （進みぐあいで かわる） | `w=>C.lights(w)===w.F('signal')` |
 | `j7b` | solstice | tw7 | 今夜は 三人が 灯り番 | 到着して会話を読む |
 | `y1` | morrow | town | **ミルデ村から、雪どけまで** 店先で 家族と合流しよう | 到着して会話を読む |
-| `y2` | morrow | home | 家族と過ごして「学院へ戻る」 | `w=>w.F('leaveHome')` |
-| `x1` | thaw | lounge | （進みぐあいで かわる） | `w=>w.F('lastDay')` |
-| `x1b` | thaw | lounge | オーケの札を お手本に、腕へ 名前を 書こう | `w=>w.F('wroteArm')` |
+| `y2` | morrow | home | 学院へ 戻るときは 家で 家族と 話そう | einar / greta / yorn / tilda「学院へ戻る」 `w=>w.F('leaveHome')` |
+| `x1` | thaw | lounge | （進みぐあいで かわる） | fireplace「春休み前の最後の登校日へ」 `w=>w.F('lastDay')` |
+| `x1b` | thaw | lounge | オーケと 話して 名札帳から お手本を えらぼう | pupilB「ペンを 受け取る」 `w=>w.F('wroteArm')` |
 | `x2` | spring | class | **点呼** 名札帳の 一枚目で オーケを 呼ぼう | `w=>w.F('white_pupilB')` |
 | `xx` | after | class | 砂丘へ発つ 春休みまで、自由に 歩こう | クリア後の自由探索 |
 
@@ -479,6 +479,7 @@
 | `blocked` | 進行側 | act4 |
 | `ch1` | 進行側 | ch2 sides carry |
 | `dawn` | act5 | ch2 places |
+| `day` | 進行側 | act7 |
 | `depart` | 進行側 | act4 |
 | `doorOpen` | 進行側 | act2 |
 | `duel2_open` | sides | fights |

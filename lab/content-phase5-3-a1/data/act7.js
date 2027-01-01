@@ -2,20 +2,31 @@
 (function (root) {
   'use strict';
   const C = root.Ch2 || require('./ch2.js');
-  // 本筋でプレイヤーの判断を待つところ。札を閉じても同じボタンから続きを選べる。
-  C.prompt = w => {
-    switch(w.step){
-      case 'w3c':return w.F('sorted')&&['授業を終える','lessonDone'];
-      case 'w5d':return C.lights(w)&&['この印に決める ・ '+C.shape(C.lights(w)),'signal',C.lights(w)];
-      case 'o1c':return ['三人で名のる','doorOpen'];
-      case 'o2c':return ['かごに入れる','packed'];
-      case 'm1':return w.F('starLit')&&!C.pale(w)&&['三つの星を仕上げる','stars',C.stars.map(id=>({light:+!!w.s(id).light,fly:+!!w.s(id).up}))];
-      case 'j3b':return ['三人で塔へ','depart'];
-      case 'j5b':return ['三人で署名する','signed'];
-      case 'y2':return ['学院へ戻る','leaveHome'];
-      case 'x1':return ['春休み前の最後の登校日へ','lastDay'];
-      case 'x1b':return ['ペンを 受け取る','wroteArm'];
-    }
+  // 判断を待つ場面。対象・会話・確定条件を一緒に定義し、印や星は決めた瞬間に写し取る。
+  C.decisions = {
+    w3c:{people:['morten'], speaker:'morten', mood:'happy', flag:'lessonDone', ready:w=>w.F('sorted'),
+      ask:'同じ印の 三つが そろったね。もう少し、配ってみるかい？',
+      stay:'もう少し試す', label:'授業を終える'},
+    w5d:{people:['lotta','nils'], chat:true, flag:'signal', ready:C.lights, value:C.lights,
+      ask:w=>'いま 光っているのは、'+C.shape(C.lights(w))+'。この形を 四人の印に しようか？',
+      stay:'灯りを変えてみる', label:'この印に決める'},
+    o1c:{objects:['towerdoor'], flag:'doorOpen', label:'三人で名のる'},
+    o2c:{objects:['lostsock'], flag:'packed', label:'かごに入れる'},
+    m1:{objects:C.stars, flag:'stars', ready:w=>w.F('starLit')&&!C.pale(w),
+      value:w=>C.stars.map(id=>({light:+!!w.s(id).light,fly:+!!w.s(id).up})), label:'三つの星を仕上げる'},
+    j3b:{people:['lotta','nils'], chat:true, flag:'depart', ask:'二人とも、もう 塔へ 行けそう？',
+      stay:'もう少し支度をする', label:'三人で塔へ'},
+    j5b:{objects:['guestbook'], flag:'signed', label:'三人で署名する'},
+    y2:{people:['einar','greta','yorn','tilda'], chat:true, flag:'leaveHome', ask:'そろそろ 学院へ 戻ろうかな。',
+      stay:'もう少し家族と話す', label:'学院へ戻る'},
+    x1:{objects:['fireplace'], flag:'lastDay', ask:'暖炉の前で 過ごせるのも あと少し。最後の点呼の 前の晩まで 進める？',
+      stay:'自由時間を続ける', label:'春休み前の最後の登校日へ', accept:'進む'},
+    x1b:{people:['pupilB'], chat:true, speaker:'pupilB', flag:'wroteArm', value:w=>w.F('day')||1, ask:'……なあ、フィン。ペン、ここに あるぞ。',
+      stay:'もう少し話す', label:'ペンを 受け取る'}
+  };
+  C.decision = (w,id) => {
+    const d=C.decisions[w.step];
+    if(d && (d.people||d.objects).includes(id) && !w.F(d.flag) && (!d.ready||d.ready(w)))return d;
   };
   C.arrive = (w,n) => {
     const id=n===1?'arrowNear':'arrowFar', arrow=w.g(id);

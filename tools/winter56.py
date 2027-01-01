@@ -7,6 +7,7 @@ import time
 from pathlib import Path
 from urllib.parse import urljoin
 from playwright.sync_api import sync_playwright
+import world512 as world
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'lab/visual-phase5-3-a2/tools'))
 from room import local
@@ -19,6 +20,8 @@ opts.add_argument('--save',type=Path,help='第一章の実走で出力したク�
 opts.add_argument('--from-step')
 opts.add_argument('--stop')
 opts.add_argument('--shots',action='store_true')
+opts.add_argument('--recheck',action='store_true',help='10か所で進行を取り消し、保存から再開して選び直す')
+opts.add_argument('--mail-sock',action='store_true',help='靴下の札を閉じた後、かごの代わりにヴェルで届ける')
 opts.add_argument('--hands',choices=['peace','half','left'],help='石の手と大鏡の決着。省けば十語は peace、十五語は left')
 args=opts.parse_args()
 hands=args.hands or ('left' if args.full else 'peace')
@@ -110,15 +113,34 @@ def named(id,word='ruf'):
     hit('.tile[data-w="'+word+'"]')
     hit('#panel .cast')
 
-def choose():
-    hit('#winterAction')
-def group(id):
+def confirm(k, *, advance=True, who=None):
+    before=world.progress(p,k)
+    take=(lambda:shot(k+'-choice')) if args.shots and not advance else None
+    world.choose(p,k,a<=1180,advance=advance,who=who,shot=take)
+    if not advance:
+        ready()
+        assert world.progress(p,k)==before,(k,before,world.progress(p,k))
+        if args.recheck:
+            refresh()
+            assert world.progress(p,k)==before,(k,'再開',before,world.progress(p,k))
+            print('再開確認',k,flush=True)
+
+def choose(k,other=None):
+    confirm(k,advance=False,who=other)
+    confirm(k)
+
+def group(id,lesson=False):
     p.evaluate('HV.ui.clearSpell();HV.ui.refresh()')
     hit('.who [data-names=who]')
     hit('[data-owner="'+id+'"]')
     assert p.evaluate('HV.ui.targets().length')==3
     hit('.tile[data-w=ruf]')
-    hit('#panel .cast')
+    if lesson:
+        with world.manual(p):
+            hit('#panel .cast')
+            world.answer(p,False,a<=1180,(lambda:shot('w3c-first')) if args.shots else None)
+    else:
+        hit('#panel .cast')
     ready()
 def copy(src,dst):
     cast(src,'mira',dst,'lumi')
@@ -165,12 +187,14 @@ def play():
         elif k=='w3':named('pupilA')
         elif k=='w3b':group('pupilA')
         elif k=='w3c':
-            group('axel')
+            if not p.evaluate("HV.F('sorted')"):
+                group('axel',lesson=True)
+            assert step()==k and p.evaluate("!!HV.F('sorted')&&!HV.F('lessonDone')")
             if args.full:
                 cast(['ak'],'non ak');ready()
                 cast({'owner':'axel'}, 'vel',{'name':'axel'});ready()
                 assert p.evaluate("Ch2.clothes(HV.winter.world(),'axel').every(e=>e.s.returned)")
-            choose()
+            choose(k)
         elif k=='w4':
             if args.full:act('laundry','blanket');ready()
             named('pupilB');ready()
@@ -182,13 +206,21 @@ def play():
             cast(['ig'],'non ig');ready()
             cast('lampMoon','ig')
         elif k=='w5d':
+            if args.recheck:
+                # 確定前なら、別の印を作ってから「もとにもどす」で元の形を選び直せる。
+                lights=p.evaluate("Ch2.lights(HV.winter.world())")
+                cast('lampRound','ig');ready()
+                assert p.evaluate("Ch2.lights(HV.winter.world())")!=lights
+                hit('[data-s=undo]');ready()
+                assert p.evaluate("Ch2.lights(HV.winter.world())") == lights
             if args.full:cast('lampRound','ig');ready()
-            choose()
-        elif k=='o1c':choose()
+            choose(k,'nils')
+        elif k=='o1c':choose(k)
         elif k=='o2':cast(['nil'],'non nil')
         elif k=='o2c':
-            if args.full:choose()
-            else:cast('lostsock','vel',{'name':'pupilB'})
+            confirm(k,advance=False)
+            if args.mail_sock:cast('lostsock','vel',{'name':'pupilB'})
+            else:confirm(k)
         elif k=='o3b':cast('vialbread','vel',{'name':'pupilB'})
         elif k=='m1':
             assert p.evaluate('HV.knows("mira") && HV.S.sight.mira.length===3')
@@ -203,7 +235,7 @@ def play():
             if args.full:cast('star1','lumi');ready()
             else:copy('readLamp','star1')
             cast('featherPen','mira','star2','ruf');ready()
-            choose()
+            choose(k,'star3')
         elif k=='q1':
             if args.full:
                 cast('bell1','vel','bell2');ready()
@@ -236,12 +268,12 @@ def play():
         elif k=='j3b':
             go('tw5');ready()
             assert step()==k
-            go('court');ready();choose()
+            go('court');ready();choose(k,'lotta')
         elif k=='j4':
             assert p.evaluate("HV.laws.targets(HV.world.ents,{sel:['ami','nil']}).some(e=>e.id==='nils')")
             cast('nils' if args.full else ['ami','nil'],'non nil')
         elif k=='j5':cast(['nil'],'non nil')
-        elif k=='j5b':choose()
+        elif k=='j5b':choose(k)
         elif k=='j6b':cast({'name':'nils'},'mira','greatmirror','name')
         elif k=='j7':
             cast('lampStar','ruf');ready()
@@ -250,16 +282,20 @@ def play():
             cast('lampStar','non ruf')
         elif k=='y2':
             if args.full:act('yorn','spoon');ready()
-            choose()
+            choose(k)
         elif k=='x1':
             assert p.evaluate("Ch2.lights(HV.winter.world())===HV.S.f.signal")
-            choose()
+            choose(k)
         elif k=='x1b':
             # 閉じても、ほかの札でも、書かずに選び直せる
-            choose();hit('#over.on .x')
-            choose();shot('x1b-tags');hit('#over.on [data-tag="lotta"]');ready()
+            choose(k);hit('#over.on .x');ready()
             assert step()==k and not p.evaluate("HV.F('wroteArm')")
-            choose();hit('#over.on [data-tag="pupilB"]')
+            confirm(k);shot('x1b-tags');hit('#over.on [data-tag="lotta"]');ready()
+            assert step()==k and not p.evaluate("HV.F('wroteArm')")
+            if args.recheck:
+                refresh()
+                assert step()==k and not p.evaluate("HV.F('wroteArm')")
+            confirm(k);hit('#over.on [data-tag="pupilB"]')
         elif k=='x2':named('pupilB','ami')
         else:raise AssertionError(k)
         ready()

@@ -19,7 +19,8 @@
     if(w.place==='tw1')for(const id of C.SHADES)if(w.g(id)&&C.cond.left(w,id))w.g(id).s.hid=1;
     if(B.cloaked()) H.audio.se('snowstep');
   };
-  const actions=B.acts, act=B.act;
+  const actions=B.acts, act=B.act, talk=B.talk;
+  const decision=e=>e && w.g(e.id)===e && H.story.cur()?.at===w.place && C.decision(w,e.id);
   B.acts = e => {
     const a=actions(e),id=e.id;
     const offer=(key,n)=>a.unshift({a:key,n,c:'gold'});
@@ -29,36 +30,54 @@
     if(id==='watchChair'&&C.night(w))offer('sea','海を眺める');
     if(id==='pupilB'&&w.step==='xx')offer('sit','そばに座る');
     if(C.reason(w,'tw5')&&id==='oldmirror')offer('door5','五層の戸を見る');
-    if(w.place===H.story.cur().at && ['towerdoor','guestbook','lostsock'].includes(id)&&C.prompt(w))
-      offer('continue',C.prompt(w)[0]);
+    const d=decision(e);
+    if(d?.objects)offer(d.flag,d.label);
     return a;
   };
-  B.choose = () => {
-    const q=C.prompt(w);
-    if(!q||H.busy()||W.fighting||H.story.cur().at!==w.place)return;
-    U.closeCard(); U.hush(); H.audio.se('page');
-    if(q[1]==='wroteArm')return B.writeArm();
-    set(q[1],q[2]??1);
+  // 授業の達成直後は詠唱側で保存・進行する。ほかは舞台で選び直すたびに条件を確かめる。
+  async function confirmDecision(e,d){
+    if(d.ask){
+      const text=typeof d.ask==='function'?d.ask(w):d.ask;
+      const n=await U.show(()=>U.ask(d.speaker||'fin',d.mood||'normal',text,[d.stay,d.accept||d.label]));
+      if(n!==1){
+        // 返事を聞くときは通常の会話に戻す。家族の依頼や仲間同士の会話も従来通り。
+        if(d.chat)await talk(e);
+        return false;
+      }
+    }
+    if(d.flag==='wroteArm'){
+      const id=await H.winterMagic.tags('copy');
+      if(!id)return false;
+      if(id!=='pupilB'){
+        await scene('pupilB:happy|それ、'+C.tags[id].label+'の 札だろ。朝、おれ、そっちで 返事しちまうぞ。');
+        return false;
+      }
+    }
+    if(decision(e)!==d)return false;
+    set(d.flag,d.value?.(w)??1);
     Y.undo.length=0;
-    return B.after(event('choice'));
+    return true;
+  }
+  function decide(e,d){
+    if(H.busy()||W.fighting)return;
+    return H.hold(async()=>{
+      U.closeCard(); U.hush();
+      if(await confirmDecision(e,d))return B.after(event('choice'));
+    });
+  }
+  B.talk=e=>{
+    const d=decision(e);
+    if(!d?.people)return talk(e);
+    return decide(e,d);
   };
-  // 翌朝の点呼で呼ぶのと同じ札を、ここでお手本に選ぶ。ほかの人の札なら、書かずに選び直せる。
-  B.writeArm = async () => {
-    const id=await H.winterMagic.tags('copy');
-    if(!id)return;
-    if(id!=='pupilB')return H.hold(()=>scene('pupilB:happy|それ、'+C.tags[id].label+'の 札だろ。朝、おれ、そっちで 返事しちまうぞ。'));
-    set('wroteArm');
-    Y.undo.length=0;
-    return B.after(event('choice'));
-  };
-  H.$('#winterAction').onclick=e=>{e.stopPropagation();B.choose();};
   async function findBoy(){
     await B.cue('oke_found');set('found');B.sync();
     await scene('lotta:happy|いた！　せっかくだから、札でも 呼んでみようよ。\npupilB:sleepy|……もう一回、寝てていい？');
   }
   B.act=(key,e)=>{
+    const d=decision(e);
+    if(d?.objects && key===d.flag)return decide(e,d);
     switch(key){
-      case 'continue':return B.choose();
       case 'voice':e.open=1; return H.hold(()=>U.show(()=>U.line('','normal',C.vials[e.id].voice)));
       case 'voices':return H.hold(()=>scene(Object.values(C.vials).slice(0,3).map(q=>'-:normal:びんの声|'+q.voice)));
       case 'blanket':return H.hold(async()=>{await findBoy();H.save();});
@@ -81,6 +100,7 @@
   };
   B.examine = (e,info) => {
     const k=e.id;
+    if(e.s.hid && decision(e))info.note='影に ノン・ニルを かけて、姿を もどそう。';
     if(C.vials[k])info.text='「'+C.vials[k].voice+'」';
     if(e.d.owner) info.note=C.tags[e.d.owner].label+'の縫い取り　'+(e.s.returned?'返した':e.s.wet?'ぬれている':'乾いている');
     if(k==='frostpane'&&(!e.s.ice||e.s.hid))info.text='窓の むこうは、雪の中庭。……字だけが、ガラスに 残っている。';
@@ -305,7 +325,8 @@
         for(const e of fire){e.s.fire=e.s.burnt=0;e.s.wet=1;H.fx.ev('wet',H.objects.impact(e));}
       }
       if(w.step==='w3c'&&!w.F('sorted')&&C.part('w3c').sorted(w,c)){
-        commit('sorted');await scene('morten:happy|うん。その三つ、同じ印だ。配ってみるかい？　今日は ここまででも いいよ。');
+        commit('sorted');
+        await confirmDecision(w.g('morten'),C.decisions.w3c);
       }
     }
     switch(w.step){

@@ -37,7 +37,7 @@ observer = """()=>{
     if(!bubbles.length)return;
     stats.frames++;stats.max=Math.max(stats.max,bubbles.length);
     const blocks=[];
-    for(const d of document.querySelectorAll('#hud:not(.away) :is(#where,#tools,#winterAction),#card,#log .ln,#toast .tst,.tst.victory,#panel:not(.away),#talk .tb')){
+    for(const d of document.querySelectorAll('#hud:not(.away) :is(#where,#tools),#card,#log .ln,#toast .tst,.tst.victory,#panel:not(.away),#talk .tb')){
       if(!d.offsetWidth||getComputedStyle(d).opacity==='0')continue;
       const b=rect(d);
       if(d.matches('#where.unsaved')){

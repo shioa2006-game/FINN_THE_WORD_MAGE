@@ -1,6 +1,6 @@
 # 『言葉の魔法使いフィン』ストーリー制作資料
 
-**第二章の入口**　[24場面と進行条件](chapters/ch02/SCENES.md) ・ [制作責任者の決定6件](07_DECISIONS.md#winter56) ・ [章末の情報差](chapters/ch02/END_STATE.md) ・ [初版の検証](../docs/phase5-6/VERIFICATION.md) ・ [体験の改善 Phase 5.11-B](../docs/phase5-11-b/README.md) ・ [v0.6.2 の改善と再検証](../docs/phase5-8/README.md)。以下、旧工程の記録と区別して使う。
+**第二章の入口**　[24場面と進行条件](chapters/ch02/SCENES.md) ・ [制作責任者の決定6件](07_DECISIONS.md#winter56) ・ [章末の情報差](chapters/ch02/END_STATE.md) ・ [初版の検証](../docs/phase5-6/VERIFICATION.md) ・ [体験の改善 Phase 5.11-B](../docs/phase5-11-b/README.md) ・ [序盤の改善 Phase 5.12-A-2](../docs/phase5-12-a2/README.md) ・ [v0.6.2 の改善と再検証](../docs/phase5-8/README.md)。以下、旧工程の記録と区別して使う。
 
 > **制作担当向け。各章の結末・攻略・未公開の原案を扱う。** ゲームの入口や一般向け README には転載しない。リポジトリと同じ公開範囲なので、外部に出せない情報は置かない。
 

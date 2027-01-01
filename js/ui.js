@@ -73,7 +73,7 @@
     }
     if(U.multi && mayGroup()){se('tap');select(e);return true;}
     // 文を組んでからの指名では、獲得した語や調査イベントを暗黙に進めない。
-    if(Q.fx.length && !Q.who?.sel && (W.fighting || Q.who || e.mark!=='!')){
+    if(Q.fx.length && !Q.who?.sel && (HV.S.ch===2 || W.fighting || Q.who || e.mark!=='!')){
       se('tap');select(e);return true;
     }
     return false;
@@ -293,7 +293,6 @@
     if(Q.pop && !(Q.pop.m==='who' ? Q.who?.sel : Q.fx)?.[Q.pop.i])Q.pop=null;
     if(Q.who?.id)Q.who=source(ids().filter(id=>pool().some(e=>e.id===id)));
     const extra=winter();
-    if(!extra&&$('#winterAction'))$('#winterAction').hidden=true;
     if(Q.to && typeof Q.to==='string' && !there(Q.to))Q.to=null;
     if(extra)extra.validate();
     if(Q.focus==='who'&&!Q.who?.sel)Q.focus='fx';
@@ -410,7 +409,8 @@
   function updateNotices(){
     if(!notices.length)return;
     const now=performance.now();
-    const pause=W.fighting||U.cine||HV.busy()||!$('#talk').hidden||frontModal()||$('#fade.on')||document.hidden;
+    // 調査中の札を覆わず、閉じたあとで残りの時間だけ読めるようにする。
+    const pause=W.fighting||U.cine||U.cardOf||HV.busy()||!$('#talk').hidden||frontModal()||$('#fade.on')||document.hidden;
     let visible=0;
     for(let i=0;i<notices.length;){
       const n=notices[i], {d,win}=n;
@@ -531,7 +531,7 @@
       const a=G.screen(l,t),z=G.screen(r,b);
       blocks.push({l:a.x,t:a.y,r:z.x,b:z.y,face:face==null?null:G.screen(l,face).y});
     };
-    for(const node of document.querySelectorAll('#app:not(.fight) #hud:not(.away) #where,#hud:not(.away) :is(#tools,#winterAction),#card:not([hidden]),#log .ln,#toast .tst,.tst.victory')){
+    for(const node of document.querySelectorAll('#app:not(.fight) #hud:not(.away) #where,#hud:not(.away) #tools,#card:not([hidden]),#log .ln,#toast .tst,.tst.victory')){
       const r=stageRect(node);
       // しるべの下の未保存表示は、親の実測範囲に入らない。
       if(node.id==='where' && node.classList.contains('unsaved'))r.b+=parseFloat(getComputedStyle(node).fontSize)*2.2;
@@ -851,6 +851,7 @@
       '<div class="notes"><p>'+esc(info.text)+'</p>'+(info.note?'<p class="nt">'+esc(info.note)+'</p>':'')+'</div>'+
       '<div class="gw">'+words+'</div></div>';
     d.hidden=false;
+    updateNotices();
     placeCard();
   };
   U.sign=e=>{

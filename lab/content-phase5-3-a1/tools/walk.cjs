@@ -45,7 +45,7 @@ function make(s1=BASE1) {
 
 function stage(s1=BASE1,options={}) {
   const S=options.resume || C.carry(s1), noop=()=>{}, log=[], fights=[],trace=[], cues=[];
-  const ctx={model:'pupilB'}; // 腕の字の お手本に 選ぶ札
+  const ctx={pick:0,model:'pupilB'}; // 腕の字の お手本に 選ぶ札
   const save=()=>{if(trace.at(-1)!==S.step)trace.push(S.step);};
   const W={ents:[],get:id=>W.ents.find(e=>e.id===id&&!e.gone),snap:()=>[],
     add:d=>W.ents.push(add(d)),drop:id=>{W.ents=W.ents.filter(e=>e.id!==id);}};
@@ -61,13 +61,13 @@ function stage(s1=BASE1,options={}) {
   }};
   const Y={undo:[],hud:noop,remember:noop,record:noop,fly:noop,
     see:(e,k)=>{const a=S.sight[k] ||= [];if(!a.includes(e.kind))a.push(e.kind);}};
-  const U={show:fn=>fn(),line:(...a)=>log.push(a.join(' ')),say:noop,toast:noop,log:noop,tip:noop,
+  const U={show:fn=>fn(),ask:()=>ctx.pick,line:(...a)=>log.push(a.join(' ')),say:noop,toast:noop,log:noop,tip:noop,
     refresh:save,badge:noop,remember:noop,closeCard:noop,clearSpell:noop,hush:noop,fade:noop,talkClose:noop,esc:s=>s};
   const tables={1:{sides:{gifts:noop}}};
   const H={...HV,S,world:W,play:Y,story:ST,ui:U,stage:{move:(e,x,y)=>Object.assign(e,{x,y}),look:noop,poke:noop,body:e=>({cx:e.x,cy:e.y})},
     opts:{},sp:{fx:[]},save,hold:fn=>fn(),wait:noop,busy:()=>false,knows:k=>S.words.includes(k),
     gain:n=>{S.exp+=n;},setF:(k,v=1)=>{S.f[k]=v;},F:k=>!!S.f[k],
-    $:s=>s==='#log'?{replaceChildren:noop}:s==='#winterAction'?{}:null,clamp:(x,a,b)=>Math.min(b,Math.max(a,x)),
+    $:s=>s==='#log'?{replaceChildren:noop}:null,clamp:(x,a,b)=>Math.min(b,Math.max(a,x)),
     audio:{se:noop,play:noop},fx:{ev:noop,add:noop},objects:{impact:noop},castArt:{result:noop},
     chapters:{get:i=>tables[i],register:(i,d)=>{tables[i]=d;}},
     magic:{launch:noop},winterMagic:{tags:slot=>slot==='copy'?ctx.model:undefined,map:noop,answer:noop,transfer:noop,restorePage:noop,returnPage:noop}};
@@ -119,7 +119,13 @@ function stage(s1=BASE1,options={}) {
     const e=get(id);assert(B.acts(e).some(q=>q.a===key),S.step+' 操作できない '+id+' '+key);
     return B.act(key,e);
   };
-  const choose=()=>{assert(C.prompt(w),S.step+' 続けられない');return B.choose();};
+  const choose=async(pick=1,who)=>{
+    const d=C.decisions[S.step], id=who||(d.people||d.objects)[0];
+    assert(C.decision(w,id),S.step+' ここでは選べない '+id);
+    ctx.pick=pick;
+    try{return await (d.people?B.talk(get(id)):act(d.flag,id));}
+    finally{ctx.pick=0;}
+  };
   return Object.assign(ctx,{S,H,B,w,log,fights,cues,trace,enter,cast,act,choose,talk:id=>B.talk(get(id))});
 }
 module.exports={make,stage,C,HV,BASE1};

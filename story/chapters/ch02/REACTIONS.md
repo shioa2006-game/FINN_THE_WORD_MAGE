@@ -1108,11 +1108,11 @@
 | <a id="ch02-02814"></a>[ch02-02814](../../../lab/content-phase5-3-a1/data/things.js#L112) | できごと | {n}が、氷の上を つーーーっと すべっていった！ | EV.glide |
 | <a id="ch02-02815"></a>[ch02-02815](../../../lab/content-phase5-3-a1/data/things.js#L112) | できごと | {n}が、ちっく、ちっくと 動きだした。 | EV.tick |
 | <a id="ch02-02816"></a>[ch02-02816](../../../lab/content-phase5-3-a1/data/things.js#L113) | できごと | {n}が、ふっと まっくらに なって……また、もとに もどった。 | EV.blackout |
-| <a id="ch02-03736"></a>[ch02-03736](../../../lab/content-phase5-3-a1/data/act7.js#L29) | できごと | {n}が、ぴったり 持ち主のところへ！ | EV.deliver |
-| <a id="ch02-03737"></a>[ch02-03737](../../../lab/content-phase5-3-a1/data/act7.js#L30) | できごと | 「それ、ぼくのじゃないよ！」　{n}が 飛んで戻った。 | EV.returned |
-| <a id="ch02-03738"></a>[ch02-03738](../../../lab/content-phase5-3-a1/data/act7.js#L31) | できごと | {n}の 小戸を閉めた。 | EV.shutter |
-| <a id="ch02-03739"></a>[ch02-03739](../../../lab/content-phase5-3-a1/data/act7.js#L32) | できごと | {n}の端が ちりっと 焦げた。火は 熱すぎるみたい。 | EV.scorched |
-| <a id="ch02-03741"></a>[ch02-03741](../../../lab/content-phase5-3-a1/data/act7.js#L33) | できごと | 氷の矢印が なくなった！　オーレが 予備を取りつけた。 | EV.spare |
+| <a id="ch02-03736"></a>[ch02-03736](../../../lab/content-phase5-3-a1/data/act7.js#L40) | できごと | {n}が、ぴったり 持ち主のところへ！ | EV.deliver |
+| <a id="ch02-03737"></a>[ch02-03737](../../../lab/content-phase5-3-a1/data/act7.js#L41) | できごと | 「それ、ぼくのじゃないよ！」　{n}が 飛んで戻った。 | EV.returned |
+| <a id="ch02-03738"></a>[ch02-03738](../../../lab/content-phase5-3-a1/data/act7.js#L42) | できごと | {n}の 小戸を閉めた。 | EV.shutter |
+| <a id="ch02-03739"></a>[ch02-03739](../../../lab/content-phase5-3-a1/data/act7.js#L43) | できごと | {n}の端が ちりっと 焦げた。火は 熱すぎるみたい。 | EV.scorched |
+| <a id="ch02-03741"></a>[ch02-03741](../../../lab/content-phase5-3-a1/data/act7.js#L44) | できごと | 氷の矢印が なくなった！　オーレが 予備を取りつけた。 | EV.spare |
 
 <a id="fight"></a>
 
@@ -1123,12 +1123,12 @@
 | <a id="ch02-02817"></a>[ch02-02817](../../../lab/content-phase5-3-a1/data/fights.js#L7) | 開戦 | 雪合戦、はじめ！ | fight.snowball.open |
 | <a id="ch02-02818"></a>[ch02-02818](../../../lab/content-phase5-3-a1/data/fights.js#L16) | アクセル / axel / pout | ……いまのは、足が すべった だけだ！ | fight.snowball.win<br>勝ったあと |
 | <a id="ch02-02819"></a>[ch02-02819](../../../lab/content-phase5-3-a1/data/fights.js#L16) | アクセル / axel / smug | ふ、見たか！ ……つめたっ。だれだ、背中に 入れたのは！ | fight.snowball.lose<br>負けたあと |
-| <a id="ch02-03890"></a>[ch02-03890](../../../lab/content-phase5-3-a1/data/fights.js#L10) | モルテン / morten / happy | おーい、もうすぐ 授業だよ。……おや、雪合戦かい。 | fight.snowball.guest<br>途中で来た人 |
-| <a id="ch02-03891"></a>[ch02-03891](../../../lab/content-phase5-3-a1/data/fights.js#L11) | ロッタ / lotta / laugh | 先生、あと ちょっとだけ！ | 同上 |
-| <a id="ch02-03892"></a>[ch02-03892](../../../lab/content-phase5-3-a1/data/fights.js#L12) | 地の文 | ぼふっ。……モルテン先生の 頭に、まっしろな 山が ひとつ。 | fight.snowball.guest<br>来た人に当てた時 |
-| <a id="ch02-03893"></a>[ch02-03893](../../../lab/content-phase5-3-a1/data/fights.js#L13) | アクセル / axel / wow | せ、先生！？ 退却！ 退却だー！ | 同上 |
-| <a id="ch02-03894"></a>[ch02-03894](../../../lab/content-phase5-3-a1/data/fights.js#L14) | モルテン / morten / happy | うむ、みごとな『ヴェル』だ！　……加点しておこう。 | 同上 |
-| <a id="ch02-03895"></a>[ch02-03895](../../../lab/content-phase5-3-a1/data/fights.js#L15) | 地の文 | 先生は 頭の雪より さきに、パンの雪を はらった。 | 同上 |
+| <a id="ch02-03927"></a>[ch02-03927](../../../lab/content-phase5-3-a1/data/fights.js#L10) | モルテン / morten / happy | おーい、もうすぐ 授業だよ。……おや、雪合戦かい。 | fight.snowball.guest<br>途中で来た人 |
+| <a id="ch02-03928"></a>[ch02-03928](../../../lab/content-phase5-3-a1/data/fights.js#L11) | ロッタ / lotta / laugh | 先生、あと ちょっとだけ！ | 同上 |
+| <a id="ch02-03929"></a>[ch02-03929](../../../lab/content-phase5-3-a1/data/fights.js#L12) | 地の文 | ぼふっ。……モルテン先生の 頭に、まっしろな 山が ひとつ。 | fight.snowball.guest<br>来た人に当てた時 |
+| <a id="ch02-03930"></a>[ch02-03930](../../../lab/content-phase5-3-a1/data/fights.js#L13) | アクセル / axel / wow | せ、先生！？ 退却！ 退却だー！ | 同上 |
+| <a id="ch02-03931"></a>[ch02-03931](../../../lab/content-phase5-3-a1/data/fights.js#L14) | モルテン / morten / happy | うむ、みごとな『ヴェル』だ！　……加点しておこう。 | 同上 |
+| <a id="ch02-03932"></a>[ch02-03932](../../../lab/content-phase5-3-a1/data/fights.js#L15) | 地の文 | 先生は 頭の雪より さきに、パンの雪を はらった。 | 同上 |
 | <a id="ch02-02820"></a>[ch02-02820](../../../lab/content-phase5-3-a1/data/fights.js#L17) | 開戦 | 片方だけの 手袋が、手を のばしてきた！ | fight.katappo.open |
 | <a id="ch02-02821"></a>[ch02-02821](../../../lab/content-phase5-3-a1/data/fights.js#L17) | 負けた時の助言 | 二つの大技は、いっしょに 来る。「げんこつ」の番に「息をつく」と、痛みが へる。 | fight.katappo.loseTip |
 | <a id="ch02-02822"></a>[ch02-02822](../../../lab/content-phase5-3-a1/data/fights.js#L19) | ロッタ / lotta / wow | つかまれた！ ……だれかと まちがえてる？ | fight.katappo.intro<br>はじまる前 |

@@ -5,17 +5,19 @@ import os
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+import world512 as world
 
 root = Path(__file__).resolve().parents[1]
 opt = argparse.ArgumentParser()
 opt.add_argument('records', type=Path, help='winter56.py が出力した一経路ぶんの保存記録')
 opt.add_argument('--before', type=Path, help='比較する v0.6.1 のルート。旧挙動の再現を検査')
+opt.add_argument('--url', help='検査する本編の URL。既定ではルートの index.html を開く')
 opt.add_argument('--size', default='1180x820')
 opt.add_argument('--mouse', action='store_true')
 opt.add_argument('--shots', action='store_true')
 opt.add_argument('--only', nargs='+', choices=['lesson','stars','model','mirror','free'])
 args = opt.parse_args()
-url = ((args.before or root).resolve()/'index.html').as_uri()
+url = args.url or ((args.before or root).resolve()/'index.html').as_uri()
 width,height = map(int,args.size.split('x'))
 out = Path(os.environ['TMPDIR'])
 errors, inputs = [], []
@@ -95,19 +97,7 @@ def tap(sel):
 
 
 def touch(k):
-    point=p.evaluate("""k=>{
-      const G=HV.stage; G.snap();G.draw(0);
-      const e=HV.world.get(k),b=G.box(e);
-      for(const i of [0,2,-2,4,-4])for(const j of [5,7,3,9,1]){
-        const x=b.x+b.w*i/10,y=b.y-b.h*j/10,pt=G.screen(x,y);
-        if(pt.y>66&&pt.y<G.view.h-G.ph&&G.pick(x,y,14)===e)return [pt.x,pt.y];
-      }
-      throw Error('選べない '+k);
-    }""",k)
-    if args.mouse:
-        p.mouse.click(*point)
-    else:
-        p.touchscreen.tap(*point)
+    world.stage(p,k,not args.mouse)
     inputs.append(k)
 
 
@@ -206,12 +196,21 @@ def stars():
     assert p.evaluate("Ch2.stars.every(id=>w.s(id).light)&&w.s('readLamp').light")
     if p.evaluate("!!w.g('pale2')&&!w.F('pale2')"):
         # 星を先に光らせても、借りた本へ字を返すまでは仕上げられない
-        assert not p.locator('#winterAction').is_visible()
+        touch('star2')
+        assert p.evaluate("HV.ui.cardOf?.id==='star2'")
+        assert not p.locator('#card [data-a=stars]').count()
+        tap('#card [data-a=x]')
+        inputs.clear()
         source('readLamp')
         touch('pale2')
         cast('うすれた本へ同じ字を写す','写しても 消えない','book',4)
         assert p.evaluate("!!w.F('pale2')&&w.s('readLamp').light&&w.step==='m1'")
-    tap('#winterAction')
+    world.choose(p,'m1',not args.mouse,advance=False,who='star2',shot=lambda:shot('stars-card'))
+    ready()
+    assert p.evaluate("w.step==='m1' && !w.F('stars')")
+    reload('m1')
+    assert p.evaluate("Ch2.stars.every(id=>w.s(id).light)")
+    world.choose(p,'m1',not args.mouse,advance=True,who='star3')
     ready()
     assert p.evaluate("w.step==='q1'&&w.F('stars').every(q=>q.light)")
 
@@ -401,8 +400,16 @@ def free():
         assert p.evaluate("Ch2.FREE.includes(w.ph)")
         if step=='xx':
             assert p.evaluate("!!w.F('white_pupilB')&&!!w.F('cleared')")
-            p.evaluate("HV.story.talk(w.g('lotta'))")
-            assert p.evaluate("texts.at(-1).includes('オーケ')")
+            # 出発前に「支度をする」で話すと、章末でも話しかけた回数は引き継がれる。
+            # 先頭の台詞に固定せず、その回数から一巡して章末専用の全行に戻れるか確認する。
+            lines,n=p.evaluate("""()=>[Ch2.talk.lotta.find(([x])=>x==='step=xx')[1]
+              .map(x=>x.split('|')[1]), w.n('t_lotta')]""")
+            assert any('オーケ' in s for s in lines)
+            for i in range(len(lines)):
+                touch('lotta')
+                tap('#card [data-a=talk]')
+                ready()
+                assert p.evaluate("texts.at(-1)")==lines[(n+i)%len(lines)]
         rest()
         assert p.evaluate("!Ch2.night(w)")
         court(step,False)
@@ -477,7 +484,12 @@ def free():
     assert p.evaluate("!!w.F('q_hide2') && !!w.F('kage_friend')")
     go('lounge')
     assert p.evaluate("!Ch2.night(w)")
-    tap('#winterAction')
+    world.choose(p,'x1',not args.mouse,advance=False,shot=lambda:shot('last-day'))
+    ready()
+    reload('x1')
+    assert p.evaluate("!w.F('lastDay')&&!Ch2.night(w)&&w.has('brun')&&!!w.F('q_hide2')")
+    assert 'rest' in actions('fireplace')
+    world.choose(p,'x1',not args.mouse,advance=True)
     ready()
     assert p.evaluate("w.step==='x1b'&&Ch2.night(w)&&!Ch2.canRest(w)")
     rest()

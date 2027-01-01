@@ -69,10 +69,6 @@
   const button = (label, attr) => '<button type="button" class="sw extra" '+attr+'>'+label+'</button>';
   M.reviewLabels=()=>({who:called(Q.who),to:called(Q.to),letter:letterName(Q.letter)});
   M.panel = (pn,T,need) => {
-    const prompt=H.$('#winterAction');
-    const action=!H.busy()&&!W.fighting&&W.place&&H.story.cur()?.at===W.place&&C.prompt(world());
-    prompt.hidden=!action;
-    if(action)prompt.textContent=action[0]+' ›';
     const copy=M.copies(), from=called(Q.who), w=Q.letter;
     const dest=Q.to?.sel ? lang.phrase(Q.to.sel)+'（'+M.destinations().length+'）' : called(Q.to);
     if(hasTags()){
