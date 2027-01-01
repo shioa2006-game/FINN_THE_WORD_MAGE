@@ -5,7 +5,8 @@ const {C,stage}=require('./walk.cjs');
 const {walk}=require('./walk_test.cjs');
 const order=w=>C.lamps.slice().sort((a,b)=>w.g(a).x-w.g(b).x);
 async function check(signal){
-  const ctx=await walk({full:true,signal,hook:async(k,{S,w,cast,act,log})=>{
+  const ctx=await walk({full:true,signal,hook:async(k,ctx)=>{
+    const {S,w,cast,act,log,choose}=ctx;
     const stay=()=>assert.equal(w.step,k,'誤って通った '+k);
     switch(k){
       case 'w3':
@@ -25,7 +26,25 @@ async function check(signal){
         await cast('vialbread','vel',{name:'fin'});
         assert(!w.F('voice_sent'));stay();break;
       case 'm1':
-        await cast('star1','ig');assert(!C.prompt(w));
+        // v0.7.0 までに 始めた記録は、本の相談を 聞いていない。そのまま 星だけで進める
+        const old=JSON.parse(JSON.stringify(S));delete old.f.paleAsk;
+        const before=stage(undefined,{resume:old});await before.enter('class');
+        assert(!before.w.g('pale2')&&!C.pale(before.w));
+        await before.cast('readLamp','mira','star1','lumi');
+        assert(C.prompt(before.w));await before.choose();assert.notEqual(before.w.step,'m1');
+        before.S.step='x1';Object.assign(before.S.f,{q_libra:1,in_x1:1});await before.enter('library');assert(before.w.g('pale2'));
+        // 本へは、同じ字を 写した時だけ。明るくする・ちがう字を 写す では 直らず、先に 星へ写しても 本は残る
+        await cast('pale2','lumi');assert(C.pale(w));
+        assert.match(C.part(k).near(w,{kind:'cast',words:[{w:'lumi'}],R:[{e:w.g('pale2'),ev:'shine'}]})[2],/うすいまま/);
+        await cast('featherPen','mira','pale2','ruf');assert(C.pale(w));
+        assert.match(C.part(k).near(w,{kind:'cast',letter:'ruf',words:[{w:'mira'}],R:[{e:w.g('pale2'),ev:'copy'}]})[2],/ちがう/);
+        await cast('readLamp','mira','star3','lumi');
+        assert(w.F('starLit')&&C.pale(w)&&!C.prompt(w));stay();
+        await cast('readLamp','mira','pale2','lumi');
+        assert(!C.pale(w)&&C.prompt(w));stay();
+        assert.match(w.g('pale2').d.t,/ひかり/);
+        await cast('star3','non mira');
+        await cast('star1','ig');
         await cast('readLamp','mira',{owner:'fin'},'lumi');
         assert(C.stars.every(id=>w.s(id).light)&&C.prompt(w));break;
       case 'q1':
@@ -89,6 +108,13 @@ async function check(signal){
         assert.deepEqual(resumed.fights,[]);
         await act('rest','fireplace');assert(C.night(w));stay();break;
       }
+      case 'x1b':
+        // お手本を 選ばずに閉じても、ほかの人の札でも、書かずに 選び直せる
+        for(const model of [undefined,'lotta']){
+          ctx.model=model;await choose();stay();assert(!w.F('wroteArm'));
+        }
+        assert.match(log.at(-1),/ロッタの 札/);
+        ctx.model='pupilB';stay();break;
       case 'x2':
         await cast('pupilB','ami');stay();
         await cast(['vita'],'ami');stay();

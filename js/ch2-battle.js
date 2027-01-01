@@ -4,6 +4,7 @@
   if (!C?.rules) return;
   const A = H.winterFight = {}, B = H.battle, U = H.ui, G = H.gear, R = C.rules;
   const world = () => H.winter.world();
+  let closing;
   const say = async txt => {
     if (!txt) return;
     await H.winter.run(C.flow(txt, world()));
@@ -28,14 +29,21 @@
   A.start = async id => {
     const cfg = A.setup(id, H.S), f = C.fights[id], won = H.F('f_'+id);
     if (won && f.must) return 'win';
+    A.late = false;
     const result = await H.fight.start(cfg);
     if (result === 'flee') return result;
     const win = result === 'win', resolved = win || f.anyEnd;
     const calm = win && (H.fight.last.every(e => e.g === 'calm' || e.g === 'flee') || f.command && H.F(f.command.set));
+    const how = !win ? 'おつかれさま！' : !calm ? 'きりぬけた！' : A.late ? '名を 告げて、ほどいた！' : 'おだやかに おさめた！';
     if (win && id==='mogomogo' && H.fight.last.some(e=>e.sent)) H.setF('voice_sent');
     if (resolved) H.setF('f_'+id, H.S.f['f_'+id] || today());
     H.setF((win ? (calm && !f.soft ? 'c_' : 'w_') : 'l_')+id, today());
-    if (!cfg.guestHit) await say(win ? f.win : f.lose);
+    if (!cfg.guestHit) {
+      // 勝利の台詞は探索画面に戻ってから。再訪時にはこの一時的な絵を残さない。
+      if(win && (id==='kagami'||id==='yubikiri'&&!calm))closing={id,calm,start:H.stage.t};
+      try { await say(win ? f.win : f.lose); }
+      finally { closing=null; }
+    }
     if (!resolved) return result;
     const s = H.S;
     if (win) {
@@ -50,7 +58,7 @@
       const xp = C.expOf(id,H.beasts), coins = f.foes.reduce((a,k) => a + H.beasts[k].coin,0);
       s.coin += coins; H.gain(xp,1);
       H.audio.se('win');
-      U.toast('<b>'+(win ? calm ? 'おだやかに おさめた！' : 'きりぬけた！' : 'おつかれさま！')+'</b><br>経験 +'+xp+(coins?'　'+coins+' コイン':''),'gold victory',3000);
+      U.toast('<b>'+how+'</b><br>経験 +'+xp+(coins?'　'+coins+' コイン':''),'gold victory',3000);
       await H.wait(600);
       if (win) {
         await say(f.prize);
@@ -67,7 +75,10 @@
       if (u.side === 'e') {
         const d = H.things[u.d.art], art = window.WinterCreatures?.list.find(q => q.id === u.d.art);
         // 反射は、直前の文がはめ込まれた鏡縁から放つ。
-        if(u.kind==='kagami')u._tip={x:-99,y:-210};
+        if(u.kind==='kagami'){
+          u._tip={x:-99,y:-210};
+          mist.set(u,{from:0,to:0,start:0});
+        }
         u.d = { ...u.d, w:art?.w || d?.w || 142, h:art?.h || d?.h || 170 };
       } else if (u.side === 'o') {
         Object.assign(u.s, u.d.st);
@@ -121,20 +132,44 @@
       const u=B.get(b,'bigSnow');
       if (u) { H.audio.se('charge'); U.say('lotta','今度は ごろごろ 来た！',2800); }
     }
+    if (f.look && b.turn===1) {
+      if (H.F(f.look.set)) b.canName='paper';
+      else U.tip('「作戦」で、'+f.look.label+'ことも できる。');
+    }
     if (f.command?.when(b) && !b.offered) {
       b.offered = true;
-      await say(f.onHalf);
+      await say(b.canName==='paper' ? f.look.known : f.onHalf);
       U.tip('「作戦」で、'+f.command.label+'ことが できる。');
     }
+    const word=f.notice?.(b);
+    if (word) U.say(...word,4200);
   }
   A.command = async b => {
-    const c = C.fights[b.opt.winter].command;
-    if (!c?.when(b)) return;
+    const {command:c,look} = C.fights[b.opt.winter];
+    if (!c?.when(b)) {
+      // 読むだけの一手。つづけて仲間と相手が動く。
+      if (!look) return;
+      b.canName = 'paper'; b.offered = true;
+      H.setF(look.set);
+      H.audio.se('page');
+      b.reading={start:H.stage.t};
+      try { await say(look.txt); }
+      finally { delete b.reading; }
+      U.tip('「作戦」で、'+c.label+'ことが できる。');
+      return;
+    }
+    A.late = b.ents.some(e=>e.side==='e' && (e.gone || e.hp<e.max));
     const result = c.run(b);
     if(result==='win')b.showEnding=true;
     H.setF(c.set);
     H.audio.se('pal');
-    await say(c.txt);
+    // 傷をつけていた場合は謝る間も指を結んだまま。名を告げたところでほどく。
+    const lines=C.flow(A.late ? c.hurt : c.txt,world());
+    b.holdHands=true;
+    try { await H.winter.run(lines.slice(0,-1)); }
+    finally { delete b.holdHands; }
+    await H.winter.run(lines.slice(-1));
+    U.talkClose();
     return result;
   };
   A.helper = async (b, f) => {
@@ -207,8 +242,8 @@
   };
   A.orders = b => {
     const opts = [];
-    const cmd = C.fights[b.opt.winter].command;
-    if (cmd?.when(b)) opts.push(['command',cmd.label,'ふるえている 小指に、思い出してほしい。']);
+    const {command,look} = C.fights[b.opt.winter], cmd = command?.when(b) ? command : look;
+    if (cmd) opts.push(['command',cmd.label,cmd.t]);
     if (H.F('skill_nobashi')) opts.push(['lotta','ロッタ　のばし歌','この巡に、相手の ねむり・つる・くらみを 一巡 のばす。']);
     if (H.F('skill_nanori')) {
       const reason=R.nanoriBlock(b);
@@ -318,6 +353,75 @@
     });
   }
   const wordsColor=k=>H.WORDS[k]?.hue||'#a0eeff';
+  const progress=(start,t,duration)=>H.opts.calm?1:H.ease(H.clamp((t-start)*H.speed*(H.opts.fast?2:1)/duration,0,1));
+  const mist=new WeakMap();
+  function clarity(m,t){
+    return m.from+(m.to-m.from)*progress(m.start,t,.62);
+  }
+  // 判定は敵の手番の開始時。絵の曇りは反射した字が帰り着いてから晴らす。
+  A.reflected=(b,u)=>{
+    const m=mist.get(u);
+    if(!m)return;
+    // 「返ってくるのかな」が短縮表示で着弾後に残らないようにする。会話ログには残す。
+    U.hush();
+    const to=u.m.done?1:Math.min(.82,u.m.glad.length/C.mirrorNeed(u));
+    if(to<=m.to)return;
+    const t=H.stage.t;
+    Object.assign(m,{from:clarity(m,t),to,start:t});
+    if(u.m.done)b.showEnding=true;
+    H.audio.se('light');
+  };
+  // 鏡面の外縁から残る霜を薄くする。眼の高さを避け、下部に乳白色の曇りをまとめる。
+  let glass;
+  function sheen(c,e,t){
+    const m=mist.get(e);
+    if(!m)return;
+    const q=clarity(m,t),f=1-q;
+    glass ||= new Path2D('M0-282C66-260 83-225 81-173L79-96Q74-60 0-47Q-74-60-79-96L-81-173C-83-225-66-260 0-282Z');
+    c.save();c.clip(glass);
+    if(f>0){
+      c.save();c.globalAlpha*=f;
+      P.p(c,'M-83-287H83V-40H-83Z',P.lg(c,0,-260,0,-55,'#7885a0b8','#a7afc637','#7b829bce','#bec7d8ed'));
+      for(let i=0;i<3;i++){
+        P.at(c,0,19*i+q*65,1,0,()=>{
+          P.p(c,'M-87-146Q-56-162-19-135T47-144Q66-157 87-155V-50H-87Z','#c4d9e644');
+          P.p(c,'M-74-143Q-49-151-19-134T48-142',null,'#f9fcff66',1.8);
+        });
+      }
+      for(const [x,y,r] of [[-68,-200,3],[39,-236,2],[44,-228,4],[-48,-116,3],[47,-87,2],[-36,-95,1.6],[66,-128,3]]){
+        P.e(c,x,y,r,r*1.35,'#819cbf','#c3d8df',1);
+        P.e(c,x-1,y-1,r*.45,r*.54,'#fff');
+      }
+      c.restore();
+    }
+    if(q>0){
+      P.glow(c,6,-94,98,'#bcfeff',q*.82);
+      c.save();c.globalAlpha*=q*.46;
+      P.p(c,'M-81-108L48-272L61-267L-72-92ZM-46-45L89-214V-200L-36-45Z','#eaffff');
+      c.restore();
+      for(const [x,y,r] of [[-45,-225,7],[50,-121,9],[-28,-88,6]])
+        P.star(c,x,y,r*q,'#fffbd6');
+    }
+    if(e.hp<=1&&!e.m.done)cracks(c,1);
+    c.restore();
+  }
+  // 同じひびを戦闘の最終コマと探索の最初のコマに置く。先端の小枝から閉じる。
+  function cracks(c,f){
+    if(f<=0)return;
+    const vein=(points,q)=>{
+      if(q<=0)return;
+      const part=q*(points.length-1),n=Math.floor(part),line=points.slice(0,n+1);
+      if(n<points.length-1)line.push(points[n].map((a,i)=>a+(points[n+1][i]-a)*(part-n)));
+      P.line(c,line,'#223054',4.2);
+      P.line(c,line.map(([x,y])=>[x+1,y+1]),'#efffff',1.6);
+      if(f<1)P.star(c,...line.at(-1),6,'#fffbe2');
+    };
+    vein([[6,-121],[-16,-139],[-12,-156],[-45,-177],[-43,-201],[-84,-230]],f);
+    vein([[6,-121],[32,-137],[47,-134],[66,-171],[92,-181]],f);
+    vein([[6,-121],[-9,-102],[-5,-84],[-25,-62],[-17,-30]],f);
+    vein([[-45,-177],[-59,-173],[-76,-187]],Math.max(0,(f-.6)*2.5));
+    vein([[47,-134],[52,-118],[75,-105]],Math.max(0,(f-.5)*2));
+  }
   A.paint=(c,e,t,probe)=>{
     if(e.d.snowShot){
       const r=e.d.w/2, calm=H.opts.calm;
@@ -367,6 +471,7 @@
     if(e.kind==='kagami'){
       const action=e.s.ice?'ice':e.s.sleep?'sleep':e.m?.open?'warp':e.hit?'hit':'idle';
       WinterCreatures.draw(c,'kagami',t,action,{ice:!!e.s.ice});
+      if(!probe)sheen(c,e,t);
       H.winter.art.mirrorFrame(c,-298,-34,1.03);
       if(e.m?.copy?.length&&!probe)memory(c,e,e.m.copy);
       return true;
@@ -394,6 +499,7 @@
   const freed=new WeakMap();
   function released(e,t){
     if(!e.gone)return 0;
+    if(H.bt.holdHands&&e.m?.free)return 0;
     if(H.opts.calm)return 1;
     if(!freed.has(e))freed.set(e,t);
     const beat=(t-freed.get(e))*H.speed*(H.opts.fast?2:1);
@@ -452,6 +558,48 @@
       return Math.abs(b.x-(1033+185*i))<8&&Math.abs(b.y-560)<12;
     });
     H.winter.art.promisePaper(c,1125,560+53*fall*fall,.89,t,held);
+    const reading=H.bt.reading;
+    if(reading){
+      const u=progress(reading.start,t,.36);
+      c.save();c.globalAlpha*=u;c.fillStyle='#141127d6';c.fillRect(-800,-420,3200,1800);
+      closePaper(c,t,800,649,1.72+.21*u,true);
+      c.restore();
+    }
+  };
+  function closePaper(c,t,x,y,k,held){
+    P.at(c,x,y,k,0,()=>{
+      P.e(c,0,0,190,16,'#25142973');
+      P.glow(c,0,-110,207,'#efa95d',.42);
+      for(const s of [-1,1])P.at(c,s*102,0,1,0,()=>{
+        WinterCreatures.draw(c,'yubikiri',t,held?'idle':'open',{left:s===1,promise:true});
+      });
+      if(!held)c.translate(0,48);
+      H.winter.art.promisePaper(c,0,0,1,t,[held,held]);
+      if(!held){
+        const folds='M-121-137L-103-117L-108-95L-101-84M-73-135L-85-113L-71-84L-73-64M-42-136L-32-118L-15-125L3-113L9-134M30-61L21-74L40-84L47-66M68-136L79-125L98-129L93-111L106-99L95-79M136-125L119-110L128-98L121-82';
+        P.p(c,folds,null,'#70402788',1.65);
+        c.translate(1.7,-1.2);P.p(c,folds,null,'#fff8d3cc',1.3);
+      }
+    });
+  }
+  A.epilogue=(c,t)=>{
+    if(!closing)return;
+    if(closing.id==='yubikiri'){
+      const paper=H.world.get('halfpaper');
+      if(!paper)return;
+      const b=H.stage.box(paper);
+      closePaper(c,t,b.x,b.y+12,1.12,false);
+    }else{
+      const e=H.world.get('greatmirror');
+      if(!e)return;
+      const b=H.stage.box(e);
+      P.at(c,b.x,b.y,e._k||1,0,()=>{
+        c.clip(ObjectArt.tower.GLASS.greatmirror);
+        const u=progress(closing.start,t,1.95);
+        if(!closing.calm)cracks(c,1-u);
+        P.glow(c,-32+78*u,-140,118,'#caffff',.3*(1-u));
+      });
+    }
   };
 
   // 装備の変更は魔法書の既存画面で。商店ごとに品を分け、用意済みの装備は除外。
@@ -487,18 +635,20 @@
     });
   };
 
+  // ニルスを鏡に写す所から灯り番まで、点呼の朝は、仲間の雑談を挟まない。
+  A.hushed = () => ['j6b','j7','j7b','x2'].includes(H.S.step);
   // 物語や戦闘で会話中のときは区切りまで待つ。別の記録に移った時は H.later が止める。
   A.levelUp = (a,b) => {
     if (H.S.ch !== 2) return;
     const levels = Object.keys(C.level.up).filter(n=>a<n && n<=b);
     const show = async () => {
-      if (H.busy() || H.world.fighting || H.$('#over.on,#top.on') || !H.$('#talk').hidden) {
+      if (A.hushed() || H.busy() || H.world.fighting || H.$('#over.on,#top.on') || !H.$('#talk').hidden) {
         H.later(show,400); return;
       }
       await H.hold(async()=>{
         for (const n of levels) {
           const r = C.level.up[n];
-          if (r.t || r.ink) U.toast('<b>Lv '+n+'</b><br>'+(r.ink?C.ink.note(H):r.t),'gold',4500);
+          if (r.t || r.ink) U.toast('<b>Lv '+n+'</b><br>'+(r.ink?C.ink.note(H):r.t),'gold level',4500);
           if (r.talk) await say(r.talk);
         }
       });

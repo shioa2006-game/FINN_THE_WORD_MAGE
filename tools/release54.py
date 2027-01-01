@@ -1,4 +1,4 @@
-"""統合版と配信先を照合する。通常の画面で読み込まれた本編と、中庭の配信画像を検査する。"""
+"""統合版と配信先を照合する。通常の画面で読み込まれた本編と、中庭・広間の配信画像を検査する。"""
 import argparse
 import os
 import sys
@@ -35,7 +35,7 @@ def check(browser, url):
     version = page.locator('meta[name=version]').get_attribute('content')
     title = page.locator('.ttl .version').text_content()
     print(browser.version, page.url, version, title, flush=True)
-    assert version == '0.7.0' and title.endswith('v' + version)
+    assert version == '0.8.0' and title.endswith('v' + version)
     assert page.evaluate('HV.flow.ready() && Ch2.scenes.length===23 && Ch2.parts().length===46')
     page.screenshot(path=out / 'title.jpg')
     paths = page.evaluate("""() => [...document.querySelectorAll('script[src],link[rel=stylesheet]')]
@@ -44,6 +44,8 @@ def check(browser, url):
         await_path = 'lab/visual-phase5-3-a2/grounds/plates/court-' + kind + '.webp?roof=2'
         page.evaluate("k => WinterGrounds.prepare('court',k).then(c=>c.width)", kind)
         paths.append(await_path)
+    page.evaluate("() => WinterGrounds.prepare('hall','day').then(c=>c.width)")
+    paths.append('lab/visual-phase5-3-a2/grounds/plates/hall-day.webp?snow=1')
     # 照合先はリポジトリ直下に限定。公開先が返したファイル名から外部のパスを読まない。
     mismatched = []
     for path in ['', *paths]:
@@ -54,7 +56,7 @@ def check(browser, url):
         if not response or response.body() != target.read_bytes():
             mismatched.append(path or 'index.html')
     assert not mismatched, mismatched
-    print('HTML・スクリプト・スタイル・中庭3枚の一致', len(paths) + 1, flush=True)
+    print('HTML・スクリプト・スタイル・中庭3枚・広間の一致', len(paths) + 1, flush=True)
     # 新規コンテキストで開始。既存プロファイル、実際のプレイヤーの記録は使わない。
     page.evaluate('HV.auto=true;HV.autoPick=0;HV.speed=50')
     page.locator('[data-g=new]').click()

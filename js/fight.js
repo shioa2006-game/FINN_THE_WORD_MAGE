@@ -75,7 +75,7 @@
   async function play(b, cfg, act) {
     let T0 = []; const fin = id('fin'), done = async () => { if (cfg.after1) { const r = await cfg.after1(b); if (r) return r; } fell(); const o = B.outcome(b); if (o) { await HV.wait(500); return o; } return null; }; let r;
     const fell = why => { const K = b.ko || []; b.ko = []; if (!K.length) return; const own = K[0].d.koText, N = K.map(e => e.name), n = N.length > 3 ? N[0] + 'たち' : N.join('と '); U.log(own ? own.replace('{n}', n) : `${n}は、${why || '目をまわして'} 逃げていった。`); };
-    if (act.k === 'command') return HV.winterFight.command(b);
+    if (act.k === 'command' && (r = await HV.winterFight.command(b))) return r; // 決着しない一手（紙を読む）は、仲間と相手の番へ続く
     if (act.k === 'flee') { se('whoosh'); U.log('うまく にげきった！'); await HV.wait(600); return 'flee'; }
     if (act.k === 'breath') { const q = B.breathe(b); if (q.brace) HV.magic.accent('guard',G.body(fin)); amount(fin, `声 +${q.n}`, '#a8dcff'); se('heal'); U.log('フィンは 大きく 息をすった。声が もどってくる。' + (q.brace ? '（身がまえて、痛みも すこし へる）' : '（つづけてなので、身がまえる ひまがない）')); await HV.wait(650); }
     else if (act.k === 'item') await item(b, act.i);
@@ -254,13 +254,19 @@
   async function showFoe(b, u, st) {
     if (st.pre) await burst(u, st);
     const reflection = u.intent?.back;
-    if (reflection && st.hits.length) {
-      const tok=HV.lang.read(reflection).list.at(-1);
-      await HV.play.fly(tok.w,[...new Set(st.hits.map(h=>id(h.id)))],tok.neg,u);
+    if (reflection && st.k!=='skip') {
+      // ルミは味方の数値を変えないので、命中欄が空でも光だけは本人へ届く。
+      const words=HV.lang.read(reflection).list;
+      const tok=st.hits.length?words.at(-1):words.find(w=>w.w==='lumi'&&!w.neg);
+      if(tok){
+        const targets=st.hits.length?[...new Set(st.hits.map(h=>id(h.id)))]:[id('fin')];
+        await HV.play.fly(tok.w,targets,tok.neg,u);
+        if(u.kind==='kagami')HV.winterFight.reflected(b,u);
+      }
     }
     if (st.k==='skip' && u.kind==='yoroi' && st.why==='blind') HV.castArt.cue(u,'guard',.64);
     if (st.k==='skip' && u.kind==='axel') HV.castArt.cue(u,'panic',.76,'worry');
-    if (st.k === 'skip' || (st.note && !st.hits.length)) { U.log([st.note, st.hungry].filter(Boolean).map(t => t.replace(/\{n\}/g, u.name))); if (st.k === 'charge' || st.kept) { se('charge'); G.poke(u, .16, 6); if (u.kind === 'shika') X.ev('zap', G.body(u), 1); } else if (st.k === 'skip') G.poke(u, 0, 6); if (st.k === 'eatfail') { se('tough'); G.poke(u, .1, 12); } if (st.hungry) { await HV.wait(360); se('charge'); G.poke(u, .16, 12); G.shake = 6; } await HV.wait(560); return; }
+    if (st.k === 'skip' || (st.note && !st.hits.length && !st.calm)) { U.log([st.note, st.hungry].filter(Boolean).map(t => t.replace(/\{n\}/g, u.name))); if (st.k === 'charge' || st.kept) { se('charge'); G.poke(u, .16, 6); if (u.kind === 'shika') X.ev('zap', G.body(u), 1); } else if (st.k === 'skip') G.poke(u, 0, 6); if (st.k === 'eatfail') { se('tough'); G.poke(u, .1, 12); } if (st.hungry) { await HV.wait(360); se('charge'); G.poke(u, .16, 12); G.shake = 6; } await HV.wait(560); return; }
     const x = u.x, y = u.y, t = st.hits[0] && id(st.hits[0].id); u.act = 1;
     if (st.k === 'hit' && t) {
       // 再戦の大技は、ぬれを与えるアクの字を杖から飛ばす。
@@ -336,7 +342,7 @@
   // 選択中はHPの左に星を置き、矢印が予告の文字を横切らないようにする。
   F.over = (c, t, fs) => {
     const b=HV.bt;
-    if(!b)return;
+    if(!b||b.reading)return;
 
     for(const k of Object.keys(flash)){flash[k]-=.016;if(flash[k]<=0)delete flash[k];}
     const r=fs(19), top=G.pt({offsetX:0,offsetY:0}).y+r*.5, used=[];

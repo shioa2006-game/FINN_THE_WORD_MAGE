@@ -1,7 +1,7 @@
 /* 手元の寄りと、場面の中だけの姿勢。章の進行・保存用の座標は動かさない。 */
 ((H,B) => {
   'use strict';
-  if(!B?.ready)return;
+  if(!B?.ready||!B.art)return;
   const W=H.world, w=B.world(), A=B.art, {at,p,e,lg,rr,line,glow,star}=H.pen;
   const {sin,cos,PI}=Math;
   const ink='#261832',gold='#f2be64',pearl='#fff5d1',outline='#743d40';
@@ -310,30 +310,44 @@
     });
   }
   function soup(g,u){
-    // 手前へ引いた三脚。立ち絵の靴を残さず、器の湯気へ顔を寄せる。
-    for(const [i,id] of ['fin','nils','pupilB'].entries()){
-      const x=(i-1)*197;
-      rr(g,x-75,-44,150,183,33,shade(g,-37,185,'#843a42','#412336'),gold,4);
-      at(g,x,220-9*ease(u*2),1.38,i===0?.05:i===2?-.05:0,()=>WinterPeople.draw(g,id,2.15,id==='pupilB'?'blank':'worry',{gear:false,indoor:true}));
+    // 四人と四皿の中心をそろえる。オーケはニルスの隣で、腕を見た時の姿勢。
+    const seats=['lotta','fin','nils','pupilB'],place=i=>(i-1.5)*161;
+    for(const [i,id] of seats.entries()){
+      const x=place(i);
+      rr(g,x-69,-37,138,181,32,shade(g,-37,181,'#843a42','#412336'),gold,4);
+      at(g,x,203-8*ease(u*2),1.24,i===0?.05:i===3?-.05:0,()=>WinterPeople.draw(g,id,2.15,id==='pupilB'?'blank':'worry',{gear:false,indoor:true}));
     }
     p(g,'M-373 58H376L415 170H-424Z',shade(g,56,121,'#482333','#9f5b39','#63363a'),ink,5);
-    for(let i=-1;i<=1;i++)A.plateOfSoup(g,i*197,122,1.56,u*2.2+i+3,false,i+1);
+    const t=H.opts.calm?1.25:H.stage.t;
+    for(const [i,id] of seats.entries()){
+      const x=place(i);
+      A.plateOfSoup(g,x,127,1.47,t+i,false,i);
+      if(id==='pupilB'){
+        // 待っている間も最後の皿から湯気が続く。顔にかからないよう、両脇へ逃がす。
+        for(const s of [-1,1])at(g,x+24*s,78,[s,1],0,()=>{
+          const shift=6*sin(2.3*t+s);
+          p(g,`M0 0Q-13-16 3-32T${shift+8}-68`,null,'#fff6dbac',4.5);
+        });
+      }
+    }
   }
+  function insert(draw,ms=1120){
+    const clock=A.beat(ms);
+    H.illustrations.lineFrame=g=>H.illustrations.window(g,1,()=>draw(g,clock()));
+  }
+  // 台詞本文に依存しない、合図から次の一行だけの寄り。
+  A.beside=()=>insert(soup,2020);
+  A.finger=()=>insert(finger,1200);
+  A.blank=()=>insert(blank);
   // 挿絵は該当の一行だけ。送りやすさと発生条件を保ち、台詞が変わっても別の行へ持ち越さない。
   B.stageLine=({text,who})=>{
     if(!text)return;
-    function insert(draw,ms=1120){
-      const clock=A.beat(ms);
-      H.illustrations.lineFrame=g=>H.illustrations.window(g,1,()=>draw(g,clock()));
-    }
     switch(w.step){
       case 'x2':
         if(who==='odile'&&!principal)principal=A.beat(690);
-        if(text.includes('オーケの指'))insert(finger,1200);
         break;
       case 'xx':
-        if(text.includes('スープの 湯気'))insert(soup,2020);
-        if(text.includes('指が、ほんのすこし'))insert(finger,1200);
+        if(W.place==='class'&&who==='-'&&text.includes('指が'))A.finger();
         break;
       case 'j2':
         if(text.includes('頬の雪'))insert(cheek,1540);
@@ -343,9 +357,6 @@
         break;
       case 'j7b':
         if(text.includes('ふたを取り'))insert(uncover,1240);
-        break;
-      case 'j4':case 'w4':
-        if(text.includes('空欄')||text.includes('自分の欄'))insert(blank);
         break;
       case 'o1c':
         if(text.includes('手形'))insert(press,2210);

@@ -204,6 +204,13 @@ def stars():
     shot('three-to')
     cast('ランプから預かり物の三つへ',expected=5)
     assert p.evaluate("Ch2.stars.every(id=>w.s(id).light)&&w.s('readLamp').light")
+    if p.evaluate("!!w.g('pale2')&&!w.F('pale2')"):
+        # 星を先に光らせても、借りた本へ字を返すまでは仕上げられない
+        assert not p.locator('#winterAction').is_visible()
+        source('readLamp')
+        touch('pale2')
+        cast('うすれた本へ同じ字を写す','写しても 消えない','book',4)
+        assert p.evaluate("!!w.F('pale2')&&w.s('readLamp').light&&w.step==='m1'")
     tap('#winterAction')
     ready()
     assert p.evaluate("w.step==='q1'&&w.F('stars').every(q=>q.light)")

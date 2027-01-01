@@ -266,7 +266,7 @@ def boot(p):
         p.reload()
         p.locator('[data-g=cont]').wait_for()
         before=raw()
-        for name in ['ch2','ch2-side','ch2-art']:
+        for name in ['ch2','ch2-side','ch2-art','ch2-acting']:
             mask='**/js/'+name+'.js*'
             p.route(mask, lambda r: r.abort())
             p.reload()

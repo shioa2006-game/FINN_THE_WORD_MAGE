@@ -304,6 +304,26 @@ def checks():
           await H.wait(240);return [during,count()];
         }""")
         assert args.before or report['notice']==[[0,0],1],report
+        if not args.before:
+            land('j6b','tw6')
+            report['defer']=p.evaluate("""async()=>{
+              const H=HV,U=H.ui;
+              let sound=0;
+              const frame=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+              const read=()=>[...H.$('#toast').querySelectorAll('.tst:not([hidden])')].map(d=>d.textContent);
+              const before=H.S.exp;
+              H.gain(1,1);
+              U.toast('戦果','gold victory');U.toast('成長','gold level',4600,()=>sound++);
+              const results=[];
+              for(const s of ['j6b','j7','j7b','x2','xx']){
+                H.S.step=s;await frame();results.push(read());
+              }
+              H.$('#toast .winter-win').click();await frame();results.push(read());
+              H.S.step='x2';await frame();results.push(read());
+              H.S.step='xx';await frame();results.push(read());
+              return [H.S.exp-before,sound,results];
+            }""")
+            assert report['defer']==[1,1,[[],[],[],[],['戦果'],['成長'],[],['成長']]],report
 
 with sync_playwright() as pw:
     browser=pw.chromium.launch(channel='msedge',args=['--disable-gpu'])

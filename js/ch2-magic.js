@@ -346,10 +346,11 @@
     const gift=H.winter.showGift;
     if(gift?.id==='reel'&&W.get('petter'))parcel(c,G.box(W.get('petter')));
     if(gift?.id==='libra')folded(c,gift.start,t);
-    if(W.place==='library')for(const e of W.ents){
+    if(W.place==='library'||W.place==='class')for(const e of W.ents){
       if(!e.d.want||e.s.hid||e.gone)continue;
       c.save();c.globalAlpha*=e.alpha??1;
-      page(c,G.box(e),e.d.want,pages.get(e));c.restore();
+      const written=pages.get(e)||(W.place==='class'&&e.id==='pale2'&&H.F('pale2')?'lumi':null);
+      page(c,G.box(e),e.d.want,written);c.restore();
     }
     // 札は二本目の飛翔でも同じ位置に留め、顔にはかぶせない。
     const name=Q.who?.name||(tracing?.letter==='name'&&tracing.from.id);
@@ -362,9 +363,11 @@
     }
   };
   const borrowed=id=>id==='johanna'&&!H.F('tagbook') || id==='petterbro'&&!H.F('q_reel2');
+  // manage は帳面を読む時。copy は書き写すお手本を選ぶ時で、選んだ札を返す（呪文には入れない）
   M.tags=(slot='who',layer='')=>new Promise(resolve=>{
-    const S=H.S, w=world(), battle=W.fighting&&slot!=='manage', manage=slot==='manage';
-    const visible=C.callable(w);
+    const S=H.S, w=world(), battle=W.fighting&&slot!=='manage', manage=slot==='manage', copy=slot==='copy';
+    let model;
+    const visible=C.callable(w).filter(t=>!copy||S.tags.includes(t.name)&&!borrowed(t.name));
     const white=H.F('white_pupilB');
     // 呪文の相手を選ぶだけなら、まだ帳面の中の頁を読んでいない。
     function openBook(){
@@ -372,12 +375,12 @@
     }
     if(manage)openBook();
     if(white) visible.unshift({name:'pupilB',label:'白い名札'});
-    const title=manage?'名前を 読む':slot==='who'?'どれを':M.copies()?'どこへ ・ 写す相手':'どこへ ・ 送り先の本人';
+    const title=manage?'名前を 読む':copy?'お手本にする 札':slot==='who'?'どれを':M.copies()?'どこへ ・ 写す相手':'どこへ ・ 送り先の本人';
     const total=S.tags.filter(id=>C.tags[id]&&!borrowed(id)).length;
     const o=U.modal('<h2>'+(H.F('tagbook')?'名札帳':'授業の札')+'<small>'+title+
       (H.F('tagbook')?'　'+total+' / '+C.TAGS.length:'')+'</small></h2>'+
       '<div class="magicOptions"></div><div class="signatures"></div><div class="tagNote" hidden></div>'+
-      (H.F('tagbook')?'<p class="blankPage">'+C.lastPage+'</p>':''),'big names',layer,resolve);
+      (H.F('tagbook')?'<p class="blankPage">'+C.lastPage+'</p>':''),'big names',layer,()=>resolve(model));
     const grid=$('.signatures',o), note=$('.tagNote',o);
     function paint(){
       grid.innerHTML=visible.map(({name:id,label})=>{
@@ -421,12 +424,13 @@
       const bag=H.el('button','btn','落としものの かご');
       bag.onclick=ev=>{ev.stopPropagation();o.close();M.basket();};options.append(bag);
     }
-    if(!manage)options.append(H.el('b','',title+'　名前を押すと、呪文に入る。'));
+    if(!manage)options.append(H.el('b','',copy?'腕に 書きたい 名前を えらぼう。':title+'　名前を押すと、呪文に入る。'));
     grid.onclick=ev=>{
       const b=ev.target.closest('button');if(!b||b.disabled)return;
       ev.stopPropagation();
       if(b.dataset.owner){o.close();accept(slot,{owner:b.dataset.owner});return;}
       if(b.dataset.note||manage)return detail(b.dataset.note||b.dataset.tag);
+      if(copy){model=b.dataset.tag;o.close();return;}
       o.close();accept(slot,{name:b.dataset.tag});
     };
     paint();

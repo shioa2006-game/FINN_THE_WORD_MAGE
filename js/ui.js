@@ -417,7 +417,9 @@
       if(n.owner!==HV.S || !W.place || n.sent && !d.isConnected || n.left<=0){
         d.remove();notices.splice(i,1);continue;
       }
-      const show=!pause && visible<(win?1:2);
+      // 操作の戻る短い間にも、鏡と点呼の途中で戦果や成長の音を出さない。
+      const defer=(win||d.classList.contains('level')) && HV.winterFight?.hushed?.();
+      const show=!pause && !defer && visible<(win?1:2);
       d.hidden=!show;
       if(show){
         if(!n.sent){

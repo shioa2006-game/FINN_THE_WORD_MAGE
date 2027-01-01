@@ -358,6 +358,7 @@
       canvas.width=720;canvas.height=900;
       sleeve=canvas.getContext('2d');sleeve.setTransform(2,0,0,2,360,820);
       e.winterPose='listen';e.winterStart=G.t;
+      A.blank();
     },
     sleeveEnd:()=>{
       const e=get('nils');if(e){delete e.winterPose;delete e.winterStart;}
@@ -406,10 +407,13 @@
       G.move(get('fin'),958,587,860,4,true)]),
     awake:async()=>{
       B.set('awake');
-      await Promise.all([vignette('awake',2290,true),G.move(get('pupilA'),876,581,710,2,true).then(()=>{
-        const e=get('pupilB');if(e&&!H.opts.calm)G.poke(e,.015,5);
-      })]);
+      // まず肩に触れる場面を見せる。腕の寄りは本人が目を落とす行まで待つ。
+      await G.move(get('pupilA'),876,581,710,2,true);
+      const e=get('pupilB');if(e&&!H.opts.calm)G.poke(e,.015,5);
     },
+    bareArm:()=>{H.illustrations.lineFrame=g=>A.cut(g,'awake',1);},
+    beside:()=>A.beside(),
+    finger:()=>A.finger(),
     tag_white:()=>B.bleach(),
     seat:async()=>{
       // 椅子を引く間だけ舞台の接地点を移す。世界座標は午後にもロードにも持ち越さない。

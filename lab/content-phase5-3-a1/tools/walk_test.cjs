@@ -47,6 +47,8 @@ async function walk({full=false,save,hook,lose=[],signal=full?3:2}={}) {
       case 'o3b': await cast(full?'vialsea':'vialbread','vel',{name:full?'fin':'pupilB'});break;
       case 'm1':
         assert(H.knows('mira')&&S.sight.mira.length===3);
+        if(C.pale(w))await copy('readLamp','pale2');
+        assert(w.F('pale2')&&w.step==='m1');
         if(full)await cast('star1','lumi');else await copy('readLamp','star1');
         await cast('featherPen','mira','star2','ruf');
         await choose();break;

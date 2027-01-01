@@ -1,4 +1,4 @@
-"""第二章の舞台と台詞に伴う手元を保存無効の専用Edgeで確認する。実行条件は docs/phase5-11-a/stage.md。"""
+"""第二章の舞台と台詞に伴う手元を保存無効の専用Edgeで確認する。実行条件は docs/phase5-11-c/stage.md。"""
 import argparse
 import json
 import os
@@ -10,6 +10,7 @@ options = argparse.ArgumentParser()
 options.add_argument('--before', type=Path, help='修正前の本編ルート')
 options.add_argument('--size', default='1600x900')
 options.add_argument('--fast', action='store_true')
+options.add_argument('--calm', action='store_true', help='演出軽減を有効にし、挿絵の時計を固定しない')
 options.add_argument('--only', default='', help='対象の進行ID。複数はカンマで区切る')
 args = options.parse_args()
 root = args.before or Path(__file__).resolve().parents[1]
@@ -24,7 +25,7 @@ def selected(key):
 
 
 def land(step, place, *flags):
-    page.evaluate("""async ([step,place,flags,fast])=>{
+    page.evaluate("""async ([step,place,flags,fast,calm])=>{
       const H=HV,s=Ch2.carry(H.newState());
       s.step=step;s.phase=Ch2.part(step).ph;s.place=place;
       s.exp=2050;s.words=H.WORD_ORDER.slice();s.tags=Ch2.TAGS.slice();
@@ -35,8 +36,8 @@ def land(step, place, *flags):
       H.auto=true;H.speed=40;
       await H.play.enter(place,{fresh:true,noTitle:true,quick:true,noStory:true});
       H.stage.resize();H.ui.refresh();H.auto=false;H.ui.ff=false;H.speed=1;
-      H.opts.fast=+fast;H.opts.calm=0;
-    }""", [step, place, flags, args.fast])
+      H.opts.fast=+fast;H.opts.calm=+calm;
+    }""", [step, place, flags, args.fast, args.calm])
     page.wait_for_timeout(260)
 
 
@@ -56,21 +57,22 @@ def capture(name):
     print(name,flush=True)
 
 
-def dialogue(name, source, phrase, u=.62, previous=False, insert=True):
+def dialogue(name, source, phrase, u=.62, previous=False, insert=True, cue=None):
     """本編の一行をそのまま送り、挿絵の時計だけを同じ進行率に固定する。"""
-    page.evaluate("""([source,phrase,u,previous])=>{
+    page.evaluate("""([source,phrase,u,previous,cue])=>{
       const H=HV,B=H.winter,A=B.art;
       const lines=Ch2.flow(source,B.world()),index=lines.findIndex(q=>q.includes(phrase));
       if(index<0)throw new Error(phrase);
       const save=A.beat;
-      if(save)A.beat=()=>()=>u;
+      if(save&&!H.opts.calm)A.beat=()=>()=>u;
       if(previous)B.stageLine?.(Ch2.parse(lines[index-1]));
-      H.hold(()=>B.scene([lines[index]]));
+      if(cue&&lines[index-1]!=='@cue '+cue)throw new Error(cue+' '+lines[index-1]);
+      H.hold(()=>B.scene(lines.slice(index-(cue?1:0),index+1)));
       A.beat=save;
-    }""", [page.evaluate(source), phrase, u, previous])
+    }""", [page.evaluate(source), phrase, u, previous, cue])
     page.wait_for_function("!HV.$('#talk').hidden && HV.ui._next && !HV.$('#talk p s:not(.v)')")
-    if not args.before and insert:
-        assert page.evaluate("!!HV.illustrations.lineFrame"), name
+    if not args.before:
+        assert page.evaluate("!!HV.illustrations.lineFrame")==insert, name
     capture(name)
     page.evaluate('()=>HV.ui._next?.()')
     page.wait_for_function('!HV.busy()')
@@ -83,13 +85,13 @@ def motion(name, cue, u):
       const H=HV,B=H.winter,A=B.art;
       const save=A.beat;
       let fixed=true;
-      if(save)A.beat=ms=>{
+      if(save&&!H.opts.calm)A.beat=ms=>{
         const clock=save(ms);
         return ()=>fixed?u:clock();
       };
       window.motionPromise=B.cue(cue);
       A.beat=save;
-      for(const e of H.world.ents)if(e._tw)e._tw.a=e._tw.d*u;
+      if(!H.opts.calm)for(const e of H.world.ents)if(e._tw)e._tw.a=e._tw.d*u;
       window.unfreezeMotion=()=>{fixed=false;return window.motionPromise};
     }""", [cue, u])
     capture(name)
@@ -147,19 +149,46 @@ def tests():
         print('clasp alpha>0',alpha)
         if not args.before:
             assert alpha == 0
+    if selected('x1b'):
+        land('x1b','lounge','wroteArm')
+        # 選択後の最初の台詞は統合前後で異なる。
+        phrase=page.evaluate("Ch2.part('x1b').outro.includes('くっきり')?'くっきり':'最後の線'")
+        dialogue('model',"Ch2.part('x1b').outro",phrase,cue='writeArm')
     if selected('x2'):
+        land('x2','class')
+        arm=page.evaluate("Ch2.part('x2').intro.includes('@cue bareArm')")
+        assert args.before or arm
+        dialogue('shoulder',"Ch2.part('x2').intro",'肩をゆすった',insert=False,cue='awake')
+        if arm:
+            dialogue('bare-arm',"Ch2.part('x2').intro",'自分の腕',cue='bareArm')
+            dialogue('forgot',"Ch2.part('x2').intro",'だれだっけ',insert=False)
         land('x2','class','awake','white_pupilB')
         page.evaluate("()=>HV.winter.cue('tag_white')")
-        dialogue('white', "Ch2.part('x2').outro", '握りしめた', 1, False, False)
+        dialogue('white', "Ch2.part('x2').outro", '握りしめた', 1)
         dialogue('principal', "Ch2.part('x2').outro", '医務室', 1, False, False)
         page.evaluate("()=>HV.winter.cue('seat')")
-        dialogue('finger', "Ch2.part('x2').outro", 'オーケの指', .47)
+        dialogue('finger', "Ch2.part('x2').outro", 'オーケの指', .47, cue='finger' if arm else None)
     if selected('xx'):
         land('xx','class','awake','white_pupilB','cleared')
         page.evaluate("()=>{HV.winter.act('sit',HV.world.get('pupilB'))}")
         page.wait_for_function("HV.ui._next && HV.$('#talk p').textContent.includes('あいてる') && !HV.$('#talk p s:not(.v)')")
         page.evaluate('()=>HV.ui._next?.()')
         page.wait_for_function("HV.ui._next && HV.$('#talk p').textContent.includes('湯気') && !HV.$('#talk p s:not(.v)')")
+        # 本編の「そばに座る」から出した絵そのものを別画布にも描き、人物と蓋のない器を検査。
+        seats=page.evaluate("""()=>{
+          const H=HV,A=H.winter.art,people=[],bowls=[];
+          const draw=WinterPeople.draw,plate=A.plateOfSoup;
+          if(!H.illustrations.lineFrame)return null;
+          try {
+            WinterPeople.draw=(g,id,...rest)=>{people.push(id);return draw(g,id,...rest)};
+            A.plateOfSoup=(g,x,y,z,t,lid,i)=>{bowls.push([i,!!lid]);plate(g,x,y,z,t,lid,i)};
+            H.illustrations.lineFrame(H.pen.canvas(1600,900).getContext('2d'));
+          } finally {WinterPeople.draw=draw;A.plateOfSoup=plate;}
+          return [people,bowls];
+        }""")
+        print('beside', seats)
+        if not args.before:
+            assert seats==[['lotta','fin','nils','pupilB'],[[i,False] for i in range(4)]]
         capture('soup')
         page.evaluate('()=>HV.ui._next?.()')
         page.wait_for_function('!HV.busy()')

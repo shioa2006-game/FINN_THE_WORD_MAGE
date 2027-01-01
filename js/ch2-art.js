@@ -1089,6 +1089,7 @@
   };
   A.over=(g,t,style)=>{
     if(W.fighting){H.winterFight?.front?.(g,t);return;}
+    H.winterFight?.epilogue?.(g,t);
     const id=W.place,step=w.step;
     if(id==='west'&&w.g('lamper')){
       const lamp=w.g('handLamp'),man=w.g('lamper');
@@ -1300,6 +1301,17 @@
         p(g,tie,null,rim,12);p(g,tie,null,ribbons.fin,8);p(g,tie,null,gold,2.5);
       });
     });
+    nameSheet(g,grip,fade);
+    for(const s of [-1,1])at(g,(207-38*grip)*s,41-9*grip,[s,1],-.08-grip*.17,()=>{
+      p(g,'M33 36Q11 71-46 53Q-102 29-77-7Q-56-29-19-5Z','#6b3e554a');
+      p(g,'M68-10Q44-44 15-31L-16-18Q-68-8-72 13Q-77 45-34 47L-2 45Q21 69 49 68Q47 32 68-10Z',
+        low(g,-29,96,'#ea9f70','#ffdfa9','#ffba84','#bf5a43'),'#8c443b',4);
+      p(g,'M-63 18Q-56-3-30 0Q-22 13-28 28Q-53 35-61 26Z','#ffdfbf','#c47256',2.3);
+      p(g,'M-53 14Q-49 7-39 7',null,white,3.6);
+      p(g,'M-5-15Q3-7 2 13M0-18L7-5M18 40Q32 53 47 49',null,'#c37552',2);
+    });
+  }
+  function nameSheet(g,grip=0,fade=0){
     at(g,-3,1,[1-.105*grip,1],-.063+.035*grip,()=>{
       const sheet='M-220-108Q-220-124-198-124H201Q222-124 222-104L222 98Q222 120 201 120H-199Q-220 119-220 101Z';
       at(g,3,9,1,0,()=>p(g,sheet,'#32193285'));
@@ -1324,14 +1336,6 @@
       at(g,1,-4,1.31,.013,()=>writing(g,1,1,true));
       g.restore();
     });
-    for(const s of [-1,1])at(g,(207-38*grip)*s,41-9*grip,[s,1],-.08-grip*.17,()=>{
-      p(g,'M33 36Q11 71-46 53Q-102 29-77-7Q-56-29-19-5Z','#6b3e554a');
-      p(g,'M68-10Q44-44 15-31L-16-18Q-68-8-72 13Q-77 45-34 47L-2 45Q21 69 49 68Q47 32 68-10Z',
-        low(g,-29,96,'#ea9f70','#ffdfa9','#ffba84','#bf5a43'),'#8c443b',4);
-      p(g,'M-63 18Q-56-3-30 0Q-22 13-28 28Q-53 35-61 26Z','#ffdfbf','#c47256',2.3);
-      p(g,'M-53 14Q-49 7-39 7',null,white,3.6);
-      p(g,'M-5-15Q3-7 2 13M0-18L7-5M18 40Q32 53 47 49',null,'#c37552',2);
-    });
   }
   // ふたつの場所で、名前も読みも出さずに同じ輪郭を一度ずつ見せる。
   function sign(g,color){
@@ -1340,7 +1344,9 @@
   }
   function armView(g,id,u){
     const isWriting=id==='writeArm', t=isWriting?H.clamp((u-.12)*1.54,0,1):1;
-    at(g,0,0,1,-.073,()=>{
+    // 代筆が成立するのは一枚目を選んだ時だけ。最後の一画を追ってから、同じ札と並べる。
+    const compare=isWriting?H.ease(H.clamp((u-.73)*4.2,0,1)):0;
+    at(g,145*compare,0,1-.37*compare,-.073,()=>{
       const skin=low(g,-99,206,'#cd734b','#ffc883','#ffdcab','#e8a174','#b45d40');
       p(g,'M-454-112L-185-92C-110-85 96-67 149-49Q176-46 209-68Q244-94 263-91L345-82Q363-79 365-53Q387-36 376-9Q390 8 370 37Q368 73 339 78L259 98Q215 104 172 66L113 62Q-95 80-184 89L-457 114Z',
         skin,rim,5);
@@ -1365,6 +1371,9 @@
         const lift=H.ease(H.clamp((u-.77)*5,0,1));
         if(isWriting&&lift<1)at(g,tip[0]+lift*72,tip[1]-lift*200,1.09,-.03,()=>penHand(g));
       }
+    });
+    if(compare)at(g,-222-49*(1-compare),-5,.63,0,()=>{
+      g.globalAlpha*=compare;nameSheet(g);
     });
   }
   function paperFrame(g,x,y,z,angle,fn){

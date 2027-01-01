@@ -55,7 +55,8 @@ async function check(full){
     },
     libra:async()=>{
       await cast('bowl','mira','pale1','ak');
-      await cast('rl1','mira','pale2','lumi');
+      // 灯りの本は 習った日の教室で 直してある。残りは 二冊
+      assert(w.F('pale2')&&!w.g('pale2'));
       await cast('nils','mira','pale3','nil');assert(w.has('libra'));
     },
     reel:async()=>{
