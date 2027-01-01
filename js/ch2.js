@@ -24,7 +24,11 @@
   };
   const sides = {
     acts: e => B.acts(e), act: (a,e) => B.act(a,e), talk: e => B.talk(e), after: c => B.after(c),
-    dress() {}, marks() {}, keep: () => false,
+    dress() {}, keep: () => false,
+    marks() {
+      const teacher=w.g('morten');
+      if(teacher && !teacher.s.hid && C.lesson(w) && C.decision(w,'morten')) teacher.mark='!';
+    },
     list: () => Object.entries(C.sides).filter(([k]) => H.F('q_' + k)).map(([k,s]) =>
       ({ name: s.name, t: s.t, done: H.F('q_' + k + '2') })),
     badge: p => Object.entries(C.sides).some(([k,s]) => p === s.at && H.F('q_' + k) && !H.F('q_' + k + '2')),
@@ -226,7 +230,18 @@
   route('check', (kind,R,sp) => B.after(context(kind,{ R:R||[],sp })));
   route('bgm', () => B.music?.(w.place) || C.places[w.place]?.bgm || 'winter');
   route('stay', () => '');
-  route('hints', () => w.step === 'xx' ? [ST.cur().hints()[0]] : first.hints());
+  route('hints', () => {
+    if(w.step==='xx')return [ST.cur().hints()[0]];
+    const hints=first.hints(), d=C.decisions[w.step];
+    if(!d || ST.cur().at!==w.place)return hints;
+    const ids=d.people||d.objects;
+    if(!C.decision(w,ids[0]))return hints;
+    if(ids.every(id=>w.g(id)?.s.hid))
+      return ['姿が 見えないときは、影に ノン・ニルを かけて もどそう。',...hints.slice(1)];
+    if(U.multi || H.sp.fx.length)
+      return ['魔法を えらんでいるときも、「調べる」を 押せば 話したり、ものを 調べたりできるよ。',...hints.slice(1)];
+    return hints;
+  });
   route('where', () => w.step === 'xx' ? undefined : first.where());
   route('goal', () => w.step === 'xx' ? ST.cur().goal() : ST.cur()?.fight && W.place === ST.cur().at && H.F('l_' + ST.cur().fight) && !H.F('f_' + ST.cur().fight)
     ? 'しるべから もう一度 いどむ' : first.goal());

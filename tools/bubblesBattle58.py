@@ -76,7 +76,7 @@ MEASURE = """()=>{
     return {text:e.innerText,box,clip,speaker,tag:tag.content!=='none'&&tag.display!=='none'};
   }).filter(m=>visible(m.box));
   const labels={},faces={},ui={},hits=[];
-  const rows=all('#hud:not(.away) :is(#where,#tools,#winterAction),#log .ln,#toast .tst,#panel:not(.away),#card:not([hidden])').filter(shown);
+  const rows=all('#hud:not(.away) :is(#where,#tools),#log .ln,#toast .tst,#panel:not(.away),#card:not([hidden])').filter(shown);
   for(const [i,e] of rows.entries())if(visible(rect(e)))ui[(e.id||e.className)+i]=rect(e);
   for(const e of H.bt.ents.filter(e=>e.max&&!e.gone)){
     const l=H.fight.labelBox(e), b=G.box(e);

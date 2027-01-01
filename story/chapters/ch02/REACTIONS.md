@@ -1124,11 +1124,11 @@
 | <a id="ch02-02814"></a>[ch02-02814](../../../lab/content-phase5-3-a1/data/things.js#L113) | できごと | {n}が、氷の上を つーーーっと すべっていった！ | EV.glide |
 | <a id="ch02-02815"></a>[ch02-02815](../../../lab/content-phase5-3-a1/data/things.js#L113) | できごと | {n}が、ちっく、ちっくと 動きだした。 | EV.tick |
 | <a id="ch02-02816"></a>[ch02-02816](../../../lab/content-phase5-3-a1/data/things.js#L114) | できごと | {n}が、ふっと まっくらに なって……また、もとに もどった。 | EV.blackout |
-| <a id="ch02-03736"></a>[ch02-03736](../../../lab/content-phase5-3-a1/data/act7.js#L29) | できごと | {n}が、ぴったり 持ち主のところへ！ | EV.deliver |
-| <a id="ch02-03737"></a>[ch02-03737](../../../lab/content-phase5-3-a1/data/act7.js#L30) | できごと | 「それ、ぼくのじゃないよ！」　{n}が 飛んで戻った。 | EV.returned |
-| <a id="ch02-03738"></a>[ch02-03738](../../../lab/content-phase5-3-a1/data/act7.js#L31) | できごと | {n}の 小戸を閉めた。 | EV.shutter |
-| <a id="ch02-03739"></a>[ch02-03739](../../../lab/content-phase5-3-a1/data/act7.js#L32) | できごと | {n}の端が ちりっと 焦げた。火は 熱すぎるみたい。 | EV.scorched |
-| <a id="ch02-03741"></a>[ch02-03741](../../../lab/content-phase5-3-a1/data/act7.js#L33) | できごと | 氷の矢印が なくなった！　オーレが 予備を取りつけた。 | EV.spare |
+| <a id="ch02-03736"></a>[ch02-03736](../../../lab/content-phase5-3-a1/data/act7.js#L40) | できごと | {n}が、ぴったり 持ち主のところへ！ | EV.deliver |
+| <a id="ch02-03737"></a>[ch02-03737](../../../lab/content-phase5-3-a1/data/act7.js#L41) | できごと | 「それ、ぼくのじゃないよ！」　{n}が 飛んで戻った。 | EV.returned |
+| <a id="ch02-03738"></a>[ch02-03738](../../../lab/content-phase5-3-a1/data/act7.js#L42) | できごと | {n}の 小戸を閉めた。 | EV.shutter |
+| <a id="ch02-03739"></a>[ch02-03739](../../../lab/content-phase5-3-a1/data/act7.js#L43) | できごと | {n}の端が ちりっと 焦げた。火は 熱すぎるみたい。 | EV.scorched |
+| <a id="ch02-03741"></a>[ch02-03741](../../../lab/content-phase5-3-a1/data/act7.js#L44) | できごと | 氷の矢印が なくなった！　オーレが 予備を取りつけた。 | EV.spare |
 
 <a id="fight"></a>
 

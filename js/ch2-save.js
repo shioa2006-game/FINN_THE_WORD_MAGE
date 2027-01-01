@@ -13,7 +13,7 @@
   // 一部の台本だけが通信失敗しても、読めない記録や段飛ばしとして扱わない。
   F.ready = () => !!(H.chapters.get(2)?.steps.length === 46 && H.winter?.ready && H.winter.season &&
     H.winter.art?.beat && H.winter.sideMark && H.winter.cast && H.winter.guide && H.winterFight?.setup && H.winterMagic?.tags && H.WORDS.mira &&
-    C?.carry && C.prompt && C.cast && C.MUST && C.react && C.records && C.tags && C.talk && C.reply && C.fights && C.sides);
+    C?.carry && C.decision && C.cast && C.MUST && C.react && C.records && C.tags && C.talk && C.reply && C.fights && C.sides);
   F.fields = ['tags','tagLines','ink'];
   F.validState = s => {
     const a = s.f.ch1;

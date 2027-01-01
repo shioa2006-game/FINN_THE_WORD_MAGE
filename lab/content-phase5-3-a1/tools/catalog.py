@@ -16,12 +16,13 @@ JS = r'''async () => {
   const judge = p => {
     if (p.fight) return '戦いが終わる（' + p.fight + '）';
     if (p.id === 'xx') return 'クリア後の自由探索';
-    if (p.ask) return '選ぶ会話';
+    const d = C.decisions[p.id];
     if (!p.test) return '到着';
     const test = String(p.test).replace(/\s/g,' ').trim();
     if (/^\(\)\s*=>\s*true$/.test(test)) return '到着して会話を読む';
     const n = lamps[['w5','w5b','w5c'].indexOf(p.id)];
-    return '`' + (n ? test.replace('===n', '===' + n) : test) + '`';
+    const act = d ? (d.people || d.objects).join(' / ') + '「' + d.label + '」 ' : '';
+    return act + '`' + (n ? test.replace('===n', '===' + n) : test) + '`';
   };
   o.push('<a id="steps"></a>', '## 進行', '', `段階 ${C.PH.map(p => '`' + p + '`').join(' → ')}。自由に歩ける段階は ${C.FREE.map(p => '`' + p + '`').join(' ')}。`, ''); tab(['進行 ID', '段階', '場所', '題・めあて', '成立の判定'], C.scenes.flatMap(s => s.parts.map((p, i) => [`\`${p.id}\``, p.ph || s.ph, p.any ? (p.at || s.at) + '（はじめの会話のあとは どこでも）' : p.at || s.at, (i ? '' : `**${s.title || ''}** `) + (typeof p.goal === 'function' ? '（進みぐあいで かわる）' : p.goal || ''), judge(p)])));
   o.push('<a id="tags"></a>', '## 名札', '', '`id` は人物・生きものの ID と同じ。必ずもらうものに ●。', ''); const must = ['pupilB', 'lotta', 'fin', 'nils', 'einar', 'greta']; tab(['ID', '名', '', 'いつから', '所', 'もらいかた'], C.TAGS.map(k => { const t = C.tags[k]; return [`\`${k}\``, t.label, must.includes(k) ? '●' : '', t.from, place(t.at), must.includes(k) ? '必ず通る場面' : /^side:/.test(t.askBy || '') ? '寄り道「' + C.sides[t.askBy.slice(5)].name + '」' : t.earned ? '勝つ' : '名札を たのむ']; })); o.push(`名札をもらえない相手：${Object.keys(C.noTag).map(nm).join('、')}。`, '');

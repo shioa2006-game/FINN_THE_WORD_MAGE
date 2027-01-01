@@ -19,7 +19,7 @@ async function check(signal){
       case 'w3c': {
         const [e]=C.clothes(w,'axel');
         await cast(e.id,'ruf');await cast(e.id,'vel',{name:'lotta'});
-        assert(!e.s.returned&&!C.prompt(w));stay();break;
+        assert(!e.s.returned&&!C.decision(w,'morten'));stay();break;
       }
       case 'w5d':assert.deepEqual(order(w),C.lamps);break;
       case 'o3b':
@@ -31,7 +31,7 @@ async function check(signal){
         const before=stage(undefined,{resume:old});await before.enter('class');
         assert(!before.w.g('pale2')&&!C.pale(before.w));
         await before.cast('readLamp','mira','star1','lumi');
-        assert(C.prompt(before.w));await before.choose();assert.notEqual(before.w.step,'m1');
+        assert(C.decision(before.w,'star1'));await before.choose();assert.notEqual(before.w.step,'m1');
         before.S.step='x1';Object.assign(before.S.f,{q_libra:1,in_x1:1});await before.enter('library');assert(before.w.g('pale2'));
         // 本へは、同じ字を 写した時だけ。明るくする・ちがう字を 写す では 直らず、先に 星へ写しても 本は残る
         await cast('pale2','lumi');assert(C.pale(w));
@@ -39,14 +39,14 @@ async function check(signal){
         await cast('featherPen','mira','pale2','ruf');assert(C.pale(w));
         assert.match(C.part(k).near(w,{kind:'cast',letter:'ruf',words:[{w:'mira'}],R:[{e:w.g('pale2'),ev:'copy'}]})[2],/ちがう/);
         await cast('readLamp','mira','star3','lumi');
-        assert(w.F('starLit')&&C.pale(w)&&!C.prompt(w));stay();
+        assert(w.F('starLit')&&C.pale(w)&&!C.decision(w,'star3'));stay();
         await cast('readLamp','mira','pale2','lumi');
-        assert(!C.pale(w)&&C.prompt(w));stay();
+        assert(!C.pale(w)&&C.stars.every(id=>C.decision(w,id)));stay();
         assert.match(w.g('pale2').d.t,/ひかり/);
         await cast('star3','non mira');
         await cast('star1','ig');
         await cast('readLamp','mira',{owner:'fin'},'lumi');
-        assert(C.stars.every(id=>w.s(id).light)&&C.prompt(w));break;
+        assert(C.stars.every(id=>w.s(id).light)&&!C.decision(w,'readLamp'));break;
       case 'q1':
         await cast('bell1','nil');
         assert(w.s('bell1').hid);

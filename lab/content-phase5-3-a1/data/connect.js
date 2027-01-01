@@ -114,10 +114,11 @@
     }));
     return c;
   };
-  /* 本編の章の表へ。port は 5.3-B が 用意する： world() 窓口w ／ run(行の配列) 台本（既存の ST.play に、追加の命令を足したもの） ／ ask(key) ／ coach(お手本) ／ sides・access（第一章の js/sides.js・js/places.js の HV.access と おなじ関数の組） */
+  /* 本編の章の表へ。port は world()・run(行の配列)・coach(お手本)・sides・access を渡す。
+   * 舞台で選ぶ操作は js/ch2-play.js から C.decision(w, 対象ID) を引く。 */
   C.build = (HV, port) => {
     const say = txt => port.run(C.flow(typeof txt === 'function' ? txt(port.world()) : txt, port.world())), val = (x, w) => typeof x === 'function' ? x(w) : x;
-    const steps = C.scenes.flatMap(s => s.parts.map(p => ({ id: p.id, ph: p.ph, get at() { return p.any && (!p.intro || port.world().F('in_' + p.id)) ? undefined : p.at || s.at; }, scene: s.id, title: s.title, goal: () => val(p.goal, port.world()) || '', go: p.go, hints: () => val(p.hints, port.world()) || [], coach: p.coach ? () => port.coach(p.coach) : undefined, intro: p.intro ? () => say(p.intro) : undefined, fight: p.fight, ask: p.ask, stay: p.stay ? () => 1 : undefined, reset: p.reset,
+    const steps = C.scenes.flatMap(s => s.parts.map(p => ({ id: p.id, ph: p.ph, get at() { return p.any && (!p.intro || port.world().F('in_' + p.id)) ? undefined : p.at || s.at; }, scene: s.id, title: s.title, goal: () => val(p.goal, port.world()) || '', go: p.go, hints: () => val(p.hints, port.world()) || [], coach: p.coach ? () => port.coach(p.coach) : undefined, intro: p.intro ? () => say(p.intro) : undefined, fight: p.fight, stay: p.stay ? () => 1 : undefined, reset: p.reset,
       skip: p.skip ? () => p.skip(port.world()) : undefined, test: (R, sp, c) => !!p.test && !!p.test(port.world(), c), near: (R, sp, c) => p.near ? p.near(port.world(), c) : null, outro: p.outro ? () => say(p.outro) : undefined })));
     const art = root.ObjectArt && root.ObjectArt.tower; // 絵の 番号（いすの向き・雪だるまの顔など）は、作画の側が 知っている
     function party(p) {

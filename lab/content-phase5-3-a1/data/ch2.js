@@ -7,16 +7,17 @@
     id: 2, title: '名の塔',
     // 段階。日どりを進めるのは場面だけ。同じ段階のあいだは、何日歩いても同じ日どり
     PH: ['snow', 'tagging', 'night1', 'errand', 'night2', 'eve', 'solstice', 'morrow', 'thaw', 'spring', 'after'],
-    scenes: [], cond: {}, asks: {}
+    scenes: [], cond: {}
   };
 
   /* 場面。cap は、必ず通る台詞と地の文の上限（SCENES.md の割りふり）。
    * parts は操作のひと区切り。本編の進行ID は、一つ目が場面ID（w3）、二つ目から w3b、w3c … になる。
-   * part = { goal, go, confirm, hints[3], coach, reset[], any, intro, fight, test, near, outro }
+   * part = { goal, go, hints[3], coach, reset[], any, intro, fight, test, near, outro }
    *   any … はじまりの会話は at で。そのあとは どこに いても 判定する
    *   intro・outro … 台本。@ の命令と「話者:表情|文」。書きかたは docs/FORMAT.md
    *   test(w, c)  … できたか。どの呪文かではなく、世界がどうなったかで見る
    *   near(w, c)  … まだの時の、そばの人の一言。[話者, 表情, 文] か null
+   *   進行を選ぶ場面の対象と選択肢は、act7.js の C.decisions[進行ID] にまとめる。
    *   coach       … お手本。しるべの「お手本を見る」を押した時だけ見せる。自分からは出さない
    *   fight       … intro のあとに始まる戦いの組（C.fights）。終われば c.kind は 'fight' */
   C.scene = o => {
