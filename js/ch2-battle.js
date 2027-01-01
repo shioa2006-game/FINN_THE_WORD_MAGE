@@ -648,24 +648,11 @@
     });
   };
 
-  // ニルスを鏡に写す所から灯り番まで、点呼の朝は、仲間の雑談を挟まない。
-  A.hushed = () => ['j6b','j7','j7b','x2'].includes(H.S.step);
-  // 物語や戦闘で会話中のときは区切りまで待つ。別の記録に移った時は H.later が止める。
+  // 鏡と点呼の途中では、戦果と成長の知らせも待たせる（段の hush が 'all'）。
+  A.hushed = () => H.story.hush() === 'all';
+  // 段が上がって できるようになったことの知らせ。雑談は H.gain から Y.chat へ預ける。
   A.levelUp = (a,b) => {
-    if (H.S.ch !== 2) return;
-    const levels = Object.keys(C.level.up).filter(n=>a<n && n<=b);
-    const show = async () => {
-      if (A.hushed() || H.busy() || H.world.fighting || H.$('#over.on,#top.on') || !H.$('#talk').hidden) {
-        H.later(show,400); return;
-      }
-      await H.hold(async()=>{
-        for (const n of levels) {
-          const r = C.level.up[n];
-          if (r.t || r.ink) U.toast('<b>Lv '+n+'</b><br>'+(r.ink?C.ink.note(H):r.t),'gold level',4500);
-          if (r.talk) await say(r.talk);
-        }
-      });
-    };
-    if (levels.length) H.later(show,1600 / H.speed);
+    for (const [n,r] of Object.entries(C.level.up)) if (a<n && n<=b && (r.t || r.ink))
+      H.later(()=>U.toast('<b>Lv '+n+'</b><br>'+(r.ink?C.ink.note(H):r.t),'gold level',4500),1600 / H.speed);
   };
 })(window.HV,window.Ch2);

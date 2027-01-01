@@ -279,6 +279,9 @@
     s.f.sel = s.sel = 1;
     return s;
   };
+  // 成長のときの雑談。いつ流すかは js/play.js の Y.chat が決める。
+  table.chats = Object.fromEntries(Object.entries(C.level.up).filter(([,u]) => u.talk).map(([n,u]) =>
+    ['lv'+n, { who:[...new Set(C.lines(u.talk).map(ln => C.parse(ln).who))], play:() => B.scene(u.talk) }]));
   for (const [id,sc] of Object.entries(table.scenes)) sc.bgm = C.places[id].bgm || sc.bgm || 'winter';
   H.chapters.register(2,table);
   B.ready = !!H.chapters.get(2);

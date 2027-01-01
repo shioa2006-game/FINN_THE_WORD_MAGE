@@ -990,6 +990,8 @@
   ST.where = () => { const st = cur(); return st.where ? st.where() : st.at; }; ST.key = () => cur().id;
   ST.hints = () => { const st = cur(); if (st.at && W.place !== st.at) return [`右上の「地図」を ひらいて、★のついた 場所を おす。`]; return val(st.hints) || ['まずは、あたりを よく見てみよう。']; };
   ST.stay = k => { const st = cur(); return st.stay && W.place === st.at ? st.stay(k) : ''; };
+  // 雑談を待たせる段か。'all' なら、戦果と成長の知らせも待たせる。
+  ST.hush = () => { const st = cur(); return st && val(st.hush) || ''; };
   ST.bgm = () => { const st = cur(); return st.bgm && (!st.at || st.at === W.place) ? st.bgm : W.place === 'court' && G.time === 'dusk' && HV.ph('dusk') ? 'dusk' : ''; };
   ST.coach = () => { const st = cur(); return !W.fighting && st.coach && (!st.at || st.at === W.place) && F('in_' + st.id) ? st.coach() : ''; };
   ST.dress = () => { const st = cur(); if (st.dress && F('in_' + st.id) && (!st.at || st.at === W.place)) st.dress(); W.ents.forEach(e => { e.mark = undefined; }); (st.mark || []).forEach(i => { const e = g(i); if (e && (!st.at || st.at === W.place)) e.mark = '!'; }); HV.sides.marks(); };

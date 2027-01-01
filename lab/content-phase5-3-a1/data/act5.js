@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const C = root.Ch2 || require('./ch2.js');
-  C.scene({id:'j4',ph:'solstice',at:'court',title:'名札帳の空欄',parts:[{
+  C.scene({id:'j4',ph:'solstice',at:'court',title:'名札帳の空欄',hush:true,parts:[{
     goal:'ニルスの姿を 戻そう',
     intro:`fin:think|上の人にも、名前を 書いてもらえるかな。
       lotta:happy|あれ、ニルスの、まだだったね。今、書いてよ！
@@ -28,7 +28,7 @@
       @cue chest
       nils:think|……あの人にも、名前を呼んでくれる人、いるのかな。`
   }]});
-  C.scene({id:'j5',ph:'solstice',at:'tw5',title:'だれも来ない部屋',parts:[{
+  C.scene({id:'j5',ph:'solstice',at:'tw5',title:'だれも来ない部屋',hush:true,parts:[{
     go:'三人で 名の塔の五層へ もどろう',goal:'五層の中に 隠れている部屋を あらわそう',
     intro:`fin:think|「お客の間　帰ってくる人のために」。なのに、お茶の一つも ないね。
       nils:think|あの壁、継ぎ目のところ、影が 二重になってる。`,
@@ -50,12 +50,12 @@
       lotta:happy|今度は、一度で 呼んだね。
       fin:happy|上の階に 灯りがもれたよ。スープ、あったかいうちに 届けよう。`
   }]});
-  C.scene({id:'j6',ph:'solstice',at:'tw7',title:'大鏡',parts:[{
+  C.scene({id:'j6',ph:'solstice',at:'tw7',title:'大鏡',hush:true,parts:[{
     go:'頂上へ。七層の窓に スープを届けよう',goal:'大鏡が 写す番に 注意しよう',
     intro:`nils:think|鏡の中で、ぼくたちの 杖が 動いてる。一拍おくれて……！
       fin:brave|写す番に受けた魔法を、次に 返してくるんだ。`,
     fight:'kagami',test:w=>w.F('f_kagami')
-  },{goal:'大鏡に ニルスを 映そう',
+  },{hush:'all',goal:'大鏡に ニルスを 映そう',
     intro:`-|鏡にいるのは、フィンと ロッタだけ。縁に、来客帳と 同じ銀の留め金が 光った。
       nils:normal|……フィン。ぼくも、うつして。`,
     hints:['来客帳に 顔が映ったのは、何を かざしたとき？','今夜、ニルスが 自分で書いてくれたものが ある。','名札帳の ニルス → ミラ → 名前 → 大鏡。'],
@@ -75,7 +75,7 @@
       lotta:laugh|あっはは！　ニルス、寝ぐせ！
       -|銀色の髪が ぴょんと はねている。三人が笑うと、鏡の中の三人も 笑った。奥に 窓が見えた。`
   }]});
-  C.scene({id:'j7',ph:'solstice',at:'tw7',title:'影の人の、最初の冬',parts:[{
+  C.scene({id:'j7',ph:'solstice',at:'tw7',title:'影の人の、最初の冬',hush:'all',parts:[{
     goal:'窓辺の ランタンで オーケに 返事をしよう',
     intro:`@cue waitingWindow
       -|欠けた星の 留め金が光った。窓の そばに、女の人の影が 立っていた。
