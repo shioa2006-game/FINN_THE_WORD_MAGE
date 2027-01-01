@@ -63,6 +63,7 @@ def pick(p, data):
     with p.expect_file_chooser() as fc:
         p.locator('[data-record=import]').tap()
     fc.value.set_files(dict(name='finn.json',mimeType='application/json',buffer=data))
+    p.locator('#over.on .opts [data-y]').wait_for()
 
 
 def move(p):

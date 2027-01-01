@@ -109,3 +109,10 @@ New-FinnCheckArea world
 python -B tools/world57.py --full "$autumn/beyond9_ck/main_free.json" --short "$autumn/beyond9_ck/short_end.json"   # --only full required partial empty
 python -B tools/signals58.py $full
 ```
+
+## 公開版の確認
+
+2027-01-01 10:35（日本時間）、[本編のコミット e69011d](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE/commit/e69011d) の [Pages への反映](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE/actions/runs/53069814155) 後、[公開先](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/)を Edge の新規ブラウザーコンテキストで検査した。プレイヤーの記録は使っていない。
+
+- タイトルと HTML の版は v0.7.0。配信された HTML、JS、CSS、中庭の画像3枚の141件が手元と一致。第一章の開始、再読込、再開に成功し、例外・コンソールエラー・通信失敗なし（`release54.py --url`）。
+- `save59.py` の五項目を公開先のアドレスで実行し、v0.6.3 の記録の移行、第二章の再プレイ、第一章からの全リセット、ファイルの復元、保存失敗時の保護のすべてに合格。初回は、ファイルの確認画面が出る前に検査が文字を読んで止まった。検査の待ちを直して再実行した。本編は変えていない。
