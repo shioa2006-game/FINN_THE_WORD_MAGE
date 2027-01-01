@@ -29,8 +29,24 @@
     if (!dry && !S.pale) { if (ice) V.icing(c, S, G.wet, R, { thick: 3.6, plates: 17, cracks: 8 }); else if (S.stone) hard(c, S, G, R, w, b); else water(c, S, G, R, w, b); }
     // ---- 浅瀬の石 ----
     G.stones.forEach(([x, y, r, v, a], i) => rock(c, S, x, y, r, v, a, R, i, dry));
-    if (!S.stone || st.has('bloom')) pads(c, S, G, st, dry, R); else pads(c, S, G, st, dry, R);
-    reeds(c, S, G, dry, R); fringe(c, S, G, R, dry);
+    const winter=G.seed===2&&ice;
+    if (winter&&!st.has('bloom')) {
+      // 氷に閉じこめられた睡蓮。開くのは花の魔法を受けたときだけ。
+      for(const [x,y,r] of PADS) {
+        el(c,x,y,r,r*.36,lin(c,x-r,y,x+r,y,'#c6deda','#7692a2'),'#516989',1.1);
+        line(c,V.arc(x,y,r,r*.33,PI,TAU),'#eef9ff',2,true);
+        if(r<12)continue;
+        for(const d of [-1,1,0])el(c,x+2.3*d,y-4,2.3,5,lin(c,x,y-9,x,y,'#e8f6f9','#7899b6'),'#4c6782',.8,d*.4);
+        el(c,x-1,y-8,3.4,1.4,'#f9fdff');
+      }
+    } else pads(c,S,G,st,dry,R);
+    reeds(c, S, G, dry, R);
+    if(winter){
+      for(let i=0;i<G.rim.length;i+=3) {
+        const [x,y]=G.rim[i],[u,v]=G.rim[(i+1)%G.rim.length];
+        V.rime(c,R,x<u?[[x,y],[u,v]]:[[u,v],[x,y]],4);
+      }
+    } else fringe(c,S,G,R,dry);
     if (st.has('vine') || st.has('bloom')) [[-70, -40], [-14, -46], [66, -42], [120, 9], [-40, 21], [40, 20]].forEach(([x, y], i) => { A.tuft(c, x, y, R.in(14, 24), S('leaf').slice(1, 5), R, 7); if (st.has('bloom')) V.bloom(c, x + 4, y - 13, 5.4, i, S); });
   }
   // 水。岸では底の石が透け、沖で空の色になる
@@ -67,9 +83,11 @@
   const stoneLily = (c, S, x, y, r) => { const s = S('china'); for (let k = 0; k < 7; k++) { const a = PI + k / 6 * PI, e = [x + cos(a) * r, y + sin(a) * r * .72 - r * .2], p = pathOf(q => { q.moveTo(x, y); q.quadraticCurveTo(e[0] - r * .2, e[1] + r * .1, e[0], e[1]); q.quadraticCurveTo(e[0] + r * .3, e[1] + r * .3, x, y); q.closePath(); }); stroke(c, p, alpha(at(s, 0), .7), .7); fill(c, p, at(s, 3 - (k % 2) * .5)); } };
   // ガマ。葉は根元で束になり、泥の盛り上がりから出る
   function reeds(c, S, G, dry, R) {
-    const lf = S('leaf'), dead = dry && !S.pale && !S.stone, col = dead ? ['#4f3a2a', '#7d6236', '#a88a4a', '#cdb36c', '#e8d698'] : [at(lf, .5), at(lf, 1.6), at(lf, 2.7), at(lf, 3.7), at(lf, 4.7)], so = S('soil');
+    const winter=G.seed===2&&S.ice;
+    const lf = S('leaf'), dead = dry && !S.pale && !S.stone, col = winter?['#464959','#646574','#9e917d','#b6bdb5','#d4e7e7']:dead ? ['#4f3a2a', '#7d6236', '#a88a4a', '#cdb36c', '#e8d698'] : [at(lf, .5), at(lf, 1.6), at(lf, 2.7), at(lf, 3.7), at(lf, 4.7)], so = S('soil');
     REED.forEach(([x, y, h, l, ear], n) => { el(c, x, y + 2, 9, 3.2, alpha(at(so, 1.2), .9)); el(c, x - 1, y + .8, 6.4, 1.9, at(so, 3)); const droop = dead ? .82 : 1;
-      for (let i = 0; i < 5; i++) { const d = (i - 2) * 5 + R.pm(2), k = h * R.in(.62, .95) * droop, e = [x + d * 1.9 + l + (dead ? d * 1.2 : 0), y - k + abs(d) * .8 + (dead ? 12 : 0)], p = pathOf(q => { q.moveTo(x + d * .2 - 2, y + 1); q.quadraticCurveTo(x + d * .4 - 1.4, y - k * .6, ...e); q.quadraticCurveTo(x + d * .4 + 2.6, y - k * .5, x + d * .2 + 2, y + 1); q.closePath(); }); stroke(c, p, alpha(col[0], .85), 1.2); fill(c, p, lin(c, x - 3, 0, x + 5, 0, col[4 - (i % 2)], col[2], col[1])); if (S.lod) line(c, [[x + d * .2, y - 2], [x + d * .45, y - k * .55], [e[0], e[1] + 5]], alpha(col[4], .55), .5, true); }
+      for (let i = 0; i < 5; i++) { const d = (i - 2) * 5 + R.pm(2), k = h * R.in(.62, .95) * droop, e = [x + d * 1.9 + l + (dead ? d * 1.2 : 0), y - k + abs(d) * .8 + (dead ? 12 : 0)], p = pathOf(q => { q.moveTo(x + d * .2 - 2, y + 1); q.quadraticCurveTo(x + d * .4 - 1.4, y - k * .6, ...e); q.quadraticCurveTo(x + d * .4 + 2.6, y - k * .5, x + d * .2 + 2, y + 1); q.closePath(); }); stroke(c, p, alpha(col[0], .85), 1.2); fill(c, p, lin(c, x - 3, 0, x + 5, 0, col[4 - (i % 2)], col[2], col[1])); if(winter) line(c,[[e[0],e[1]],[e[0]*.77+x*.23,e[1]+6]],'#e9fcff',1.6);
+        if (S.lod) line(c, [[x + d * .2, y - 2], [x + d * .45, y - k * .55], [e[0], e[1] + 5]], alpha(col[4], .55), .5, true); }
       if (!ear) return; const tx = x + l, ty = y - h * (dead ? .96 : 1.06), br = S('bark'); line(c, [[x, y], [x + l * .3, y - h * .5], [tx, ty]], col[0], 2.6, true); line(c, [[x, y], [x + l * .3, y - h * .5], [tx, ty]], col[3], 1.2, true); line(c, [[tx, ty + 2], [tx + l * .1, ty - 9]], col[1], 1.1); const e = pathOf(q => { q.ellipse(tx, ty + 9, 3.6, 10, l * .008, 0, TAU); }); if (S.lw) stroke(c, e, alpha(S.line('wood'), .95), 1.7); fill(c, e, lin(c, tx - 4, 0, tx + 4, 0, at(br, 3.4), at(br, 2.2), at(br, .9))); if (S.lod) line(c, [[tx - 1.5, ty + 3], [tx - 1.5, ty + 14]], alpha(at(br, 4.8), .6), 1); if (S.ice) { V.rime(c, R, [[tx - 3.6, ty + .4], [tx + 3.6, ty + .2]], 3, { step: 3 }); V.drips(c, [[tx + 1, ty + 18, 7, 1.2]]); } void n; });
   }
   // 草の縁。くぼみの外から、水の方へかぶさる

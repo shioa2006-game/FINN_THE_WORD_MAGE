@@ -9,7 +9,36 @@
   const TOP = [[-58, -14], [-49, -21], [-52, -25], [-36, -29.5], [-27, -28], [-14, -36], [9, -39.5], [19, -37], [38, -40], [47, -35], [58, -30], [53, -24], [58, -18.5], [36, -13], [27, -14.5], [9, -7.5], [-13, -5.4], [-22, -7.4], [-41, -5]];
   const FACE = [[-58, -14], [-41, -5], [-22, -7.4], [-13, -5.4], [9, -7.5], [27, -14.5], [36, -13], [58, -18.5]], LOW = [[58, 1], [49, 5.4], [36, 8], [22, 9], [7, 11.4], [-12, 10.4], [-27, 8.6], [-42, 5], [-54, -1]], yb = x => { for (let i = 1; i < FACE.length; i++) if (x <= FACE[i][0]) return lerp(FACE[i - 1][1], FACE[i][1], (x - FACE[i - 1][0]) / (FACE[i][0] - FACE[i - 1][0])); return FACE[7][1]; };
   const shapeOf = A.memo(seed => { const R = rng(seed, 4401); return { seed, phase: R() * 6, box: { x0: -72, x1: 74, y0: -58, y1: 46 } }; });
+  // 番号2は一層の「ふくらんだ小石」。橋の個体とは輪郭も裏面も異なる。
+  function pebble(c,S,st,R) {
+    const s=S('slate'), ink=S.line('stone');
+    const round=V.closed([[-54,-16],[-43,-39],[-21,-48],[5,-51],[31,-46],[50,-32],[56,-12],[45,-2],[22,3],[-10,4],[-39,1]]);
+    if (!S.up&&S.role!=='none') el(c,2,3,54,7,alpha('#171529',.46));
+    if (S.lw)stroke(c,round,ink,S.lw*1.3);
+    const light=c.createRadialGradient(-22,-43,4,-12,-38,57);
+    for (const [i,v] of [[0,4.8],[.44,3.5],[.73,2.6],[.93,1.1],[1,.8]])light.addColorStop(i,at(s,v));
+    fill(c,round,light);
+    clip(c,round,()=>{
+      for (const [y,w] of [[-9,4],[-3,1.6],[-41,1.8]]) {
+        const a=[[-54,y-9],[-38,y-2],[-13,y],[37,y-7],[61,y-19]];
+        line(c,a,alpha(at(s,1),.55),w+2,true);
+        line(c,a,alpha(at(S('lime'),4.5),.76),w,true);
+      }
+      if(S.lod)V.grain(c,R,{x0:-56,x1:56,y0:-50,y1:3},127,[alpha(at(s,1),.48),alpha(at(s,5),.75)],1.3);
+      // 触れる前から、中央に彫った一字と、その下の光る縁が見える。
+      const glyph=new Path2D('M12 2.5L22 20.5H2ZM12 11.5l4.3 7h-8.6Z');
+      c.save(); c.translate(-14,-37); c.scale(1.2,1.2);
+      stroke(c,glyph,at(s,4.9),3.1); c.translate(-.6,-1.2);
+      stroke(c,glyph,at(s,.5),2.5);c.restore();
+      if(S.hurt)M.crack(c,R,-26,-50,5,6,3.6,s);
+      if(S.wet)M.sheen(c,[[-33,-26,12,1,-.5],[24,-16,10,1.3,-.3]]);
+    });
+    const edge=[[-45,-36],[-25,-47],[-4,-50],[21,-49],[39,-41]];
+    if(S.ice)V.rime(c,R,edge,5);
+    if(st.has('bloom')||st.has('vine'))V.ivy(c,S,edge,R,{bloom:st.has('bloom'),r:5,hang:14});
+  }
   function draw(c, G, o = {}) {
+    if(G.seed===2)return pebble(c,M.skin(o),V.words(o.state),rng(G.seed,4402));
     const S = M.skin(o), st = V.words(o.state), { lod, lw } = S, s = S('sand'), ink = S.line('stone'), R = rng(G.seed, 4402), top = shape(TOP), fr = shape([...FACE, ...LOW]), up = S.up;
     if (!up && S.role !== 'none') { if (S.ice) collar(c, S, R); else el(c, 3, 7, 59, 6.6, '#1f2f5c5c'); }
     if (up) under(c, S, s, ink, R);
@@ -56,7 +85,7 @@
     V.rime(c, R, [[-52, -25], [-36, -29.5], [-27, -28], [-14, -36], [9, -39.5], [19, -37], [28, -37.4]], 3.4); V.rime(c, R, [[31, -51], [38, -52.4], [46, -45]], 4); V.rime(c, R, [[28, -32.6], [48, -34]], 2.4); V.rime(c, R, FACE, 4.8);
     V.drips(c, [[-46, -3, 8, 1.5], [-35, -2, 12, 2], [-22, -3, 9, 1.5], [-9, -1, 14, 2.2], [4, -2, 9, 1.4], [17, -6, 15, 2.2], [30, -9, 11, 1.7], [42, -10, 16, 2.2], [53, -13, 11, 1.7]]); if (up) V.drips(c, [[-25, 21, 14, 2.2], [-2, 29, 17, 2.6], [21, 23, 13, 2.1]]);
   }
-  function live(c, G, o = {}) { const S = M.skin(o), t = (o.calm ? 1.4 : o.t || 0) + G.phase; if (!S.lod || S.pale) return; if (S.ice) return V.twinkle(c, [[-26, -30, 5.5], [38, -54, 6], [8, -16, 4.5]], t, o.calm); if (S.up && !S.stone) for (let i = 0; i < 5; i++) { const k = (t * .62 + i * .23) % 1, x = [-32, -12, -2, 12, 33][i], y = [25, 30, 32, 37, 24][i]; V.drop(c, x, y + k * k * 34, 1.9 * (1 - k * .3), min(1, (1 - k) * 2)); } }
+  function live(c, G, o = {}) { const S = M.skin(o), t = (o.calm ? 1.4 : o.t || 0) + G.phase; if (!S.lod || S.pale) return; if(G.seed===2){ if(S.ice)V.twinkle(c,[[-22,-46,6],[25,-46,4]],t,o.calm); return; } if (S.ice) return V.twinkle(c, [[-26, -30, 5.5], [38, -54, 6], [8, -16, 4.5]], t, o.calm); if (S.up && !S.stone) for (let i = 0; i < 5; i++) { const k = (t * .62 + i * .23) % 1, x = [-32, -12, -2, 12, 33][i], y = [25, 30, 32, 37, 24][i]; V.drop(c, x, y + k * k * 34, 1.9 * (1 - k * .3), min(1, (1 - k) * 2)); } }
   const anchors = () => ({ top: [0, -22], tip: [58, -24], left: [-55, -18], post: [38, -44] });
   V.add({ id: 'slab', name: '橋のかけら', size: [110, 60], shape: shapeOf, draw, live, anchors, face: [-6, -13, { k: 1, gap: 9, mouth: 8 }], box: G => G.box, states: { normal: '通常', wet: 'ぬれた', ice: '凍った', 'vine+bloom': '草の魔法', hot: '焼けた石', hurt: '割れた' } }, {
     takes: V.skins([V.own('pale'), V.own('burnt'), V.own('ice'), ['hot', s => s.fire, ['fire']], V.own('wet')], [['native', s => s.stone, ['stone']], ['bloom', s => s.flower, ['flower']], ['vine', s => s.vine || s.plant, ['vine']]]),

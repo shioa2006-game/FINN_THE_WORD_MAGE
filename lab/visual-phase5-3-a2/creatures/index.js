@@ -281,10 +281,11 @@ window.WinterCreatures = (() => {
   // 小指を立てた右手の掌側。手首から見て左に親指。対のときは両腕を別々に動かさない。
   function hand(b,m,o){
     const {p,l,g,at,clip,gold,jewel,detail}=b;
-    const release=m.a==='open'?1:m.finish?m.end:m.prep*.55;
+    const release=o.release??(m.a==='open'?1:m.finish?m.end:m.prep*.55);
     const linked=m.a==='linked'||m.finish||o.linked;
     function one(side){
       const stone=(x,y,w)=>g(x,y,x+w,y+.2*w,'#767094','#cdcce0','#eee2c6','#afa6ae','#626382');
+      if(o.thumbOnly){thumb();return;}
       // ひじ側の割れた断面と、張り出した手首の装飾。
       p('M-49-9L-47-84L41-78L55-16L40-3L18-6L1 0L-29-4Z',stone(-50,-13,106),ink,3.4);
       p('M-47-12L-22-6L-28-64L-42-68M25-5L44-12L35-73L20-65Z','#423b675c');
@@ -293,8 +294,9 @@ window.WinterCreatures = (() => {
       l('M39-90L19-82L10-60M-41-94L-28-82L-26-72','#615874',2.5);
       // 小指は根元・中節・先端の順にひらく。指切り中は一方の指を相手の少し上へ通す。
       const bend=.86*m.attack+.57*Number(m.sleep);
-      const height=linked?side*.16*(1-release):.04*m.bob;
-      at(44,-132,1,.23+.3*release+height+.42*bend,()=>{
+      const height=linked?side*.16*(1-release):o.promise?(o.left ? .12 : -.12)*(1-release):.04*m.bob;
+      const stretch=o.promise?1+.24*(1-release):1;
+      at(44,-132,[stretch,1],.23+.3*release+height+.42*bend,()=>{
         p('M-17 7L-16-30L-12-42L1-46L13-41L16-33L14 0L8 11',stone(-16,-33,34),ink,2.8);
         p('M10-34L15-28L13 0L8 9L9-14Z','#62547185');
         l('M-12-22L-8-15L-10-9','#fff5de',2.1);
@@ -326,7 +328,7 @@ window.WinterCreatures = (() => {
         });
       });
       // 親指は掌側のふくらみを残し、先の関節から人差し指を放す。
-      at(-39,-81,1,-.42*release+.14*m.attack,()=>{
+      function thumb(){at(-39,-81,1,-.42*release+.14*m.attack,()=>{
         p('M16 12L-10 26L-35 5L-45-24L-41-41L-30-50L-9-48L3-33L0-21L14-11',
           stone(-43,-28,65),ink,3);
         p('M-33 4L-18 0L-10-20L-26-14L-41-25Z','#6e608778');
@@ -338,7 +340,8 @@ window.WinterCreatures = (() => {
           l('M-13 0L-4 3L10-2M-10-27L2-24L12-28','#665a75',2);
           l('M-9-5L0-4L12-9','#fff2dc',1.4);
         });
-      });
+      });}
+      thumb();
       p('M-56-59L-22-52L6-53L43-62L51-39L9-23L-32-25L-59-32Z',g(-54,-52,50,-42,'#524367','#8588a8','#49446d','#2c3256'),ink,3);
       for(const dy of [-3,20])at(0,dy,1,0,()=>l('M-55-54L-23-48L6-49L44-57',gold(-40,-59,12),5));
       jewel(-4,-39,1.45);
@@ -836,11 +839,12 @@ window.WinterCreatures = (() => {
     add(key,'鏡の中の'+name,Math.round(h*d.width/1000),Math.round(h),[],
       '戦闘時の'+name+'を反転し、明暗だけを映す。',({c},m,o)=>{
         const ready=id==='nils'?'idle':'ready';
-        const action=m.a==='hit'?'hit':m.a==='attack'?(id==='lotta'?'raise':'cast'):m.finish?(id==='nils'?'smile':'joy'):m.rest?'idle':ready;
+        const action=o.smiling?'idle':m.a==='hit'?'hit':m.a==='attack'?(id==='lotta'?'raise':'cast'):m.finish?(id==='nils'?'smile':'joy'):m.rest?'idle':ready;
         c.save();
         c.globalAlpha*=1-.59*m.end;
         const motion=Motion.draw(c,id,0,0,h,{raw:true,shadow:false,action,
-          clock:m.t,t:6*m.u,amount:1,state:m.sleep?'sleep':'none',lod:o.lod??2,face:id==='nils'?1:0});
+          clock:m.t,t:6*m.u,amount:1,state:m.sleep?'sleep':'none',lod:o.lod??2,face:id==='nils'?1:0,
+          expression:o.smiling?{from:'laugh',to:'laugh',weight:1}:undefined});
         c.restore();
         return motion; // 戦いでは鏡のフィンの杖先と両目も使う
       });

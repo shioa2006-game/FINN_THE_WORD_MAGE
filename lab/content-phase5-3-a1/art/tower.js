@@ -69,10 +69,40 @@
 
   // ---- 棚の一列 ---- 二十六本。奥に十二本、手前に十四本。どれも同じ字の札
   {
-    const back = Array.from({ length: 12 }, (_, i) => [-110 + i * 20, -9, .78, i]), front = Array.from({ length: 14 }, (_, i) => [-117 + i * 18, 0, .94, i + 12]), ALL = [...back, ...front], TONE = ['plain', 'seven', 'sea', 'bread', 'plain'];
-    const draw = (c, G, o) => { const S = E.skin(o), F = S.has('fallen'); E.ground(c, S, 262, 0, 0, 6); ALL.forEach(([x, y, k, i]) => { if (F && i % 3) return; c.save(); c.translate(x, y); c.scale(k * .8, k * (1 + (i * 7 % 5) * .03) * .92); if (i < 12) c.globalAlpha *= .92; const look = TONE[i * 3 % 5]; vial(c, S.lod > 1 ? S : S, 'plain', rng(i, 3), { back: false }); void look; c.restore(); }); };
-    const live = (c, G, o) => { const S = E.skin(o); front.forEach(([x, y, k, i]) => { if (i % 3 !== (o.calm ? 0 : Math.floor(o.t * .6) % 3)) return; c.save(); c.translate(x, y); c.scale(k * .8, k * .95); mist(c, S, 'plain', o.t, i, o.calm); c.restore(); }); };
-    W.add({ id: 'vialrow', name: '前髪のしるしの 小びん', size: [250, 110], box: box(-140, 142, -72, 12), draw, live, anchors: () => ({ center: [0, -24] }), states: { normal: '二十六本が、すきまなく', fallen: '落ちたあと。三本に一本だけ のこる' }, face: [0, -24, { k: 1, gap: 9, mouth: 8 }] },
+    // 同じ金箔の封。中央の房は長く、右の毛先が外に跳ねる。
+    const fringe = B.path('M-11 -40Q-6 -47 3 -44Q11 -43 15 -46Q14 -39 8 -36L12 -37Q9 -29 2 -27L2 -34Q0 -28 -9 -27L-6 -35L-12 -32Z');
+    const back = Array.from({length:12},(_,i)=>[-90+i*18,-47,.84,i]);
+    const front = Array.from({length:14},(_,i)=>[-117+i*18,0,.94,i+12]);
+    const draw = (c,G,o) => {
+      const S=E.skin(o), fallen=S.has('fallen');
+      for (const [x,y,k,i] of [...back,...front]) {
+        if (fallen && i%3) continue;
+        c.save();
+        c.translate(x,y);
+        if (!S.up) el(c,1,.4,9.4,2.2,alpha('#180b25',.61));
+        c.scale(k*.475,k*(1+(i*7%5)*.023)*.95);
+        vial(c,S,'plain',rng(i,3));
+        const g = S('brass');
+        stroke(c,fringe,S.line('metal'),2.8);
+        fill(c,fringe,S.plain ? lin(c,-9,-43,7,-28,at(g,4.8),at(g,2)) :
+          lin(c,-8,-43,9,-29,'#ffe8a0','#faad27','#ffe69c','#ad550e'));
+        if (S.lod) {
+          line(c,[[-9,-38],[-3,-42],[6,-40],[11,-42]],at(g,5),1.9,true);
+          line(c,[[5,-37],[5,-33],[3,-29]],alpha(at(g,1),.8),1.3,true);
+        }
+        c.restore();
+      }
+    };
+    const live = (c,G,o) => {
+      const S = E.skin(o);
+      if (S.has('fallen')) return;
+      front.forEach(([x,y,k,i]) => {
+        if (i%3 !== (o.calm ? 0 : Math.floor(o.t*.6)%3)) return;
+        c.save(); c.translate(x,y); c.scale(k*.475,k*.95);
+        mist(c,S,'plain',o.t,i,o.calm); c.restore();
+      });
+    };
+    W.add({ id: 'vialrow', name: '前髪のしるしの 小びん', size: [250, 110], box: box(-140, 142, -106, 12), draw, live, anchors: () => ({ center: [0, -24] }), states: { normal: '二十六本が、すきまなく', fallen: '落ちたあと。三本に一本だけ のこる' }, face: [0, -24, { k: 1, gap: 9, mouth: 8 }] },
       { mat: 'glass', ice: [[-118, 2, 9, -.3], [118, 2, 8, .3]], glint: [[-60, -30, 11], [40, -26, 9]], foot: 0, hit: 'center', like: 'rlamp', take: [['fallen', s => s.down, []]], why: '棚の一段いっぱい', touch: [W.touch('手前の びん', [0, -24], [.5, .7], '一本ずつ読む')], chip: { core: 'china', plain: 1, thin: 1, hole: [[-20, -44], [-10, -40], [-4, -34], [3, -38], [10, -30], [6, -22], [-4, -18], [-14, -22], [-18, -30]], shards: [[-12, 6, 4], [8, 8, 3], [22, 5, 3.6]] } });
   }
   W.group('塔の扉と、二層の小びん', '扉は声で開く。小びんは、言いかけて やめた言葉', ['towerdoor', 'vialrow', 'vialbread', 'vialseven', 'vialsea', 'vialhush']);

@@ -85,11 +85,37 @@
       el(c, 0, RIM, 40, 9, at(g, 1), S.lw ? ink : 0, S.lw); if (!empty) { el(c, 0, RIM + 1, 35, 6.8, S.ice ? at(S('ice'), 3.4) : lin(c, -34, 0, 34, 0, at(s, 3.4), at(s, 2))); if (S.lod) { [[-16, 0, 'pumpkin'], [4, -2, 'leaf'], [18, 1, 'turnip'], [-4, 3, 'crust']].forEach(([x, y, k]) => { el(c, x, RIM + 1 + y, 5, 2.2, at(S(k), 3), alpha(ink, .5), .7); }); } } else el(c, 0, RIM + 2, 34, 6, at(g, .4));
       if (S.lw) stroke(c, BODY, ink, S.lw * 1.1); fill(c, BODY, lin(c, -44, 0, 44, 0, [0, at(g, 1.4)], [.18, at(g, 3.2)], [.32, at(g, 3.8)], [.6, at(g, 2)], [.9, at(g, .8)], [1, at(g, 1.6)])); clip(c, BODY, () => { if (!S.lod) return; V.grain(c, R, { x0: -42, x1: 42, y0: -56, y1: 0 }, 40, [alpha(at(g, 4.6), .24), alpha(at(g, .2), .3)], 1.1); const h = lin(c, 0, -22, 0, 0, alpha('#0c0810', 0), alpha('#0c0810', .55)); c.fillStyle = h; c.fillRect(-46, -24, 92, 26); });
       const rim = V.arc(0, RIM, 40, 9, 0, PI); line(c, rim, ink, 6.4, true); line(c, rim, at(g, 3.2), 3.8, true); if (S.lod) line(c, rim.map(q => [q[0], q[1] - 1.1]), alpha(at(g, 5), .7), 1, true); [-1, 1].forEach(d => { el(c, d * 39, -54, 4, 4.4, at(g, 3), ink, 1.4); }); [-22, 22].forEach(x => { line(c, [[x, -4], [x * 1.1, 2]], ink, 6); line(c, [[x, -4], [x * 1.1, 1.6]], at(g, 2.2), 3.4); });
-      // 札
-      E.cord(c, [[-22, -50], [-15, -44], [-8, -50]], 1.6, S('rope'), S, { lw: 1 }); W.tag(c, S, -14, -30, 19, 11.4, -.07, 'なべ', { s: 13, w: 1.9 });
+      // 「なべ」の札。右下が湯気を吸ってめくれ、乾くと端まで伸びる。
+      const dry = empty && !S.ice, paper=S('paper'), edge=S.line('paper');
+      c.save(); c.translate(-6,-28); c.rotate(dry?-.018:-.116);
+      const tag = B.path(dry?'M-29-17L30-16L29 16L-29 16Z':'M-29-17Q-10-19 8-15L30-16L28 4L14 15L-29 14Z');
+      c.save(); c.translate(1,3); fill(c,tag,'#231429bd'); c.restore();
+      stroke(c,tag,edge,S.lw*.87);
+      fill(c,tag,lin(c,-19,-16,16,16,at(paper,4.9),at(paper,dry?4.3:2.8)));
+      if(!dry) {
+        clip(c,tag,()=>{
+          fill(c,B.path('M-32 0Q-18 10-4 4Q7-2 12 3Q17-4 34-7V17H-34Z'),'#6846465c');
+          el(c,-19,10,4,2.7,'#553c4a54');
+          el(c,9,-8,1.6,2,'#62495972');
+        });
+        const fold=B.path('M14 15L17 2Q22 6 28 4Q25 11 14 15Z');
+        stroke(c,fold,edge,1.5); fill(c,fold,lin(c,18,4,24,10,at(paper,4.8),at(paper,2.3)));
+      }
+      if(S.lod) {
+        W.glyph(c,'なべ',-23,-10,17.5,S.plain?edge:'#502d47',2.2);
+        line(c,[[-25,-14],[-17,-15],[-11,-15]],at(paper,5),1.1);
+      }
+      if(G.seed===2)for(const x of [16,24]){
+        const y=x===16?-4:-1;
+        el(c,x,y,3.5,3.6,'#fbe4bd',edge,1);
+        line(c,[[x-3,y-2],[x-.6,y-4],[x+2,y-2],[x+3,y-4]],x===16?'#654033':'#b86744',1.9,true);
+        for(const i of [-1,1])el(c,x+1.4*i,y,.52,.75,edge);
+        line(c,[[x-1,y+1.5],[x,y+2.1],[x+1,y+1.5]],edge,.55);
+      }
+      c.restore();
     };
     const live = (c, G, o) => { const S = E.skin(o); if (S.plain || S.ice || S.has('empty')) return; const t = o.calm ? 1 : o.t; if (!S.has('still')) { clip(c, V.oval(0, RIM + 1, 34, 6.4), () => { for (let i = 0; i < 6; i++) { const k = (t * .9 + i * .37) % 1, x = -26 + (i * 23 % 53); el(c, x, RIM + 1 + (i % 3 - 1) * 2, 4.6 * k + .6, 2.2 * k + .4, null, alpha('#fff0c8', .9 * (1 - k)), 1.2); } }); for (let i = 0; i < 4; i++) V.steam(c, -20 + i * 13, RIM - 2, 54, (t * .3 + i * .27) % 1, 6.4, t, i, .5); } };
-    W.add({ id: 'taggedpot', name: 'なべ', size: [98, 86], box: { x0: -58, x1: 58, y0: -122, y1: 11 }, draw, live, anchors: () => ({ mouth: [0, -58], bail: [0, -95], tag: [-14, -30], center: [0, -32] }), face: [12, -27, { k: .8, gap: 8, mouth: 9 }], states: { boil: 'ぐつぐつ いっている', still: '火が 消えた', empty: 'からっぽ' }, still: 'boil' },
+    W.add({ id: 'taggedpot', name: 'なべ', seeds:[1,2], size: [98, 86], box: { x0: -58, x1: 58, y0: -122, y1: 11 }, draw, live, anchors: () => ({ mouth: [0, -58], bail: [0, -95], tag: [-6, -28], center: [0, -32] }), face: [12, -27, { k: .8, gap: 8, mouth: 9 }], states: { boil: 'ぐつぐつ いっている', still: '火が 消えた', empty: 'からっぽ' }, still: 'boil' },
       { mat: 'metal', ice: [[-30, 0, 9, -.3], [30, 1, 7, .3]], glint: [[-24, -36, 11]], foot: 0, hit: 'center', skins: pick('pale', 'stone', 'burnt', 'ice'), take: [['empty', s => !s.wet && !s.ice, ['fire']], ['boil', s => s.wet && s.fire, ['wet', 'fire']], ['still', s => s.wet && !s.fire, ['wet']]], why: '三人ぶんと、おかわり', touch: [W.touch('つる', [0, -95], [.36, .44], '両手で持ちあげる')], chip: { core: 'china', plain: 1, thin: 1.6, lip: 6, hole: [[16, -64], [14, -50], [20, -42], [15, -34], [24, -28], [32, -36], [48, -40], [44, -64]], inner: (g, S) => { g.fillStyle = at(S('soup'), .6); g.fillRect(8, -66, 40, 44); }, shard: 'iron', shards: [[40, 2, 5], [52, 5, 3.4]] } });
   }
 

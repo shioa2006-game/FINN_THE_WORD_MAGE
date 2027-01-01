@@ -35,8 +35,39 @@
     // 霜の羽根。まんなかの軸から、小枝が左右に
     const fern = (c, x, y, a, l, R, col, w) => { const q = []; for (let i = 0; i <= 8; i++) { const u = i / 8; q.push([x + cos(a + u * .5) * l * u, y + sin(a + u * .5) * l * u]); } line(c, q, col, w, true); c.lineWidth = w * .72; c.strokeStyle = col; c.beginPath(); for (let i = 1; i < 8; i++) { const [px, py] = q[i], b = a + i / 8 * .5, k = l * .3 * (1 - i / 9) * R.in(.8, 1.15); [-1, 1].forEach(s => { const t = b + s * .95, ex = px + cos(t) * k, ey = py + sin(t) * k; c.moveTo(px, py); c.quadraticCurveTo(px + cos(t) * k * .6, py + sin(t) * k * .6, ex, ey); const h = k * .34; c.moveTo(px + cos(t) * k * .5, py + sin(t) * k * .5); c.lineTo(px + cos(t) * k * .5 + cos(t + s * .8) * h, py + sin(t) * k * .5 + sin(t + s * .8) * h); }); } c.stroke(); };
     const letter = (c, S, a) => { if (S.plain) return W.mira(c, ...LET, 30, [[alpha(at(S('glass'), 5), a), 1]], 2); W.mira(c, ...LET, 30, [[alpha('#2a5d9c', .5 * a), 1.7, .5], [alpha('#ffffff', a), 1]], 2.1); };
+    // 教室は既設のアーチと桟の間だけに結晶をのせる。
+    // 元のガラスの色を残し、中央の一枚を照準と字の共通の位置にする。
+    const glass = (c,S,R,cold) => {
+      const pane=B.path('M-73 0V-141Q-73-166-51-174H51Q73-166 73-141V0Z');
+      c.save();
+      c.beginPath();
+      for(const [x,w] of [[-36,72],[46,27]]) {
+        for(const [y,h] of [[-156,96],[-50,50]]) c.rect(x,y,w,h);
+      }
+      c.clip();
+      fill(c,pane,cold?lin(c,0,-161,0,0,'#5897c992','#4e78acba','#cee7f1d4'):'#bde7f44d');
+      clip(c,pane,()=>{
+        if(cold) {
+          for(const [x,y,a,l] of [[-35,-59,-1.31,56],[34,-61,-2.39,40],[34,-155,1.9,35],[-32,-155,.58,38],[-34,-10,-1.65,44],[28,0,-1.85,61],[70,-7,-1.27,53],[69,-153,1.7,43]]) {
+            fern(c,x+.8,y+1,a,l,rng(l,3),'#4169a8',2);
+            fern(c,x,y,a,l,rng(l,3),'#f5feff',1.6);
+          }
+          for(const [x,y,r] of [[-16,-25,14],[23,-135,11],[57,-41,12]]) {
+            for(let i=0;i<6;i++)fern(c,x,y,i*PI/3,r,R,'#ffffff',1.3);
+            el(c,x,y,2,2,'#fff');
+          }
+          for(const y of [0,-60])V.rime(c,R,[[-73,y],[73,y]],9);
+          W.halo(c,0,-108,32,'#356395',.78);
+        } else {
+          for(const x of [-57,24,-21,55])line(c,[[x,-139],[x+2,-99],[x,-64]],'#ffffffe6',1.7,true);
+        }
+        W.mira(c,0,-108,39,[[alpha('#274679',cold?1:.38),1.85,.6],[alpha('#ffffff',cold?1:.54),1]],2.15);
+      });
+      c.restore();
+    };
     const draw = (c, G, o) => {
       const S = E.skin(o), w = S('umber'), gl = S('glass'), ink = S.line('wood'), R = rng(12, 150), cold = !S.has('melt'), p = M.rim(PANE);
+      if (G.seed===2) return glass(c,S,R,cold);
       const fr = quad([[-74, -166], [74, -166], [74, 0], [-74, 0]]); if (S.lw) stroke(c, M.rim(fr), ink, S.lw * 1.1); [[-74, -166, 74, -152], [-74, -12, 74, 0], [-74, -152, -62, -12], [62, -152, 74, -12]].forEach(([a, b, d, e], i) => { const f = i < 2 ? quad([[a, b], [d, b], [d, e], [a, e]]) : quad([[a, b], [d, b], [d, e], [a, e]]); plank(c, i < 2 ? f : M.cross(f), w, R, { v: 3.6 - i * .35, lod: S.lod, knot: .2 }); stroke(c, M.rim(f), alpha(ink, .55), .9); });
       fill(c, p, S.plain ? lin(c, X0, Y1, X1, Y0, at(gl, 3.4), at(gl, 2)) : lin(c, 0, Y1, 0, Y0, '#2c4a86', '#5c86bf', '#a9c8e4')); clip(c, p, () => {
         if (!S.plain && S.lod) { el(c, -30, -124, 9, 9, alpha('#fff6d8', .55)); el(c, -10, -18, 70, 20, alpha('#e8f4fd', .7)); el(c, 50, -20, 50, 24, alpha('#d3e6f6', .7)); }
@@ -45,8 +76,8 @@
       }); line(c, [[0, Y1], [0, Y0]], ink, 7.4); line(c, [[0, Y1], [0, Y0]], at(w, 3.4), 5); line(c, [[X0, -82], [X1, -82]], ink, 7.4); line(c, [[X0, -82], [X1, -82]], at(w, 3.7), 5); if (S.lod) { c.save(); c.globalAlpha *= .6; line(c, [[-1.6, Y1], [-1.6, -86]], at(w, 5), 1); line(c, [[X0, -83.6], [X1, -83.6]], at(w, 5), 1); c.restore(); }
       const sill = quad([[-82, -6], [82, -6], [84, 6], [-84, 6]]); if (S.lw) stroke(c, M.rim(sill), ink, S.lw); plank(c, sill, w, R, { v: 3.9, lod: S.lod, knot: 0 }); if (cold && !S.plain) W.snow(c, S, R, [[-60, -7], [-30, -7], [0, -7], [28, -7]], 5, { hang: .5 });
     };
-    const live = (c, G, o) => { const S = E.skin(o); if (S.plain) return; if (S.has('melt')) return falling(c, o, [[-34, -110, -14, 0], [40, -96, -14, .5]]); V.twinkle(c, [[-32, -66, 7], [...LET, 9], [40, -42, 6], [-46, -126, 5]], o.t, o.calm); };
-    W.add({ id: 'frostpane', name: '霜の窓', size: [150, 168], box: { x0: -92, x1: 92, y0: -176, y1: 14 }, draw, live, anchors: () => ({ letter: LET, center: [0, -84] }), face: [-30, -50, { k: .9, gap: 12 }], states: { cold: '霜の花の中に、ミラの字', melt: '霜がとけて、字だけ うすく残る' }, still: 'cold' },
+    const live = (c, G, o) => { const S = E.skin(o); if (S.plain) return; if (S.has('melt')) return falling(c, o, [[-34, -110, -14, 0], [40, -96, -14, .5]]); if (G.seed===2) return V.twinkle(c,[[-16,-25,7],[0,-108,9],[57,-41,6]],o.t,o.calm); V.twinkle(c, [[-32, -66, 7], [...LET, 9], [40, -42, 6], [-46, -126, 5]], o.t, o.calm); };
+    W.add({ id: 'frostpane', name: '霜の窓', seeds:[1,2], size: [150, 168], box: { x0: -92, x1: 92, y0: -176, y1: 14 }, draw, live, anchors: G => G.seed===2 ? {letter:[0,-108],center:[0,-108]} : {letter:LET,center:[0,-84]}, face: [-30, -50, { k: .9, gap: 12 }], states: { cold: '霜の花の中に、ミラの字', melt: '霜がとけて、字だけ うすく残る' }, still: 'cold' },
       { mat: false, hit: 'center', skins: W.COLD, why: '子どもの胸から頭の高さ', touch: [W.touch('ガラス', [30, -80], [.5, .7], '指でなぞる')], chip: { core: 'glass', plain: 1, thin: 1.2, hole: [[-64, -140], [-48, -132], [-40, -118], [-46, -106], [-38, -98], [-56, -92], [-64, -100]], shard: 'glass', shards: [[-60, 14, 5], [-44, 16, 3.4]] } });
   }
 
@@ -145,18 +176,103 @@
   // ---- 広場の 雪の山 ---- 雪像くらべ。大きさは共通の倍率。言葉のあとは、少しずつ 作品らしく なる
   {
     const Q = [[-92, 0], [-84, -34], [-66, -62], [-40, -92], [-8, -108], [28, -102], [56, -78], [78, -44], [94, 0], [40, 8], [-40, 8]];
+    // 石に刻んだ雪像。細く削り残した角が光を拾い、下段の影が台座につながる。
+    function carved(c,S,R,rock) {
+      const dark=rock?'#2a314e':'#32578a', base=rock?'#525b7b':'#568cc2';
+      const mid=rock?'#8795ad':'#a6cde9', bright=rock?'#c6ced9':'#e4f6ff', hi=rock?'#e1e4eb':'#ffffff';
+      const outline=B.path('M-91-4L-86-23L-78-30L-79-39L-66-62L-51-71L-50-77L-32-98L-7-108L14-112L24-107L28-102L34-103L53-88L63-74L66-55L78-47L83-28L80-24L89-12L90 0L43 7L-36 7L-88 2Z');
+      stroke(c,outline,dark,S.lw*1.3); fill(c,outline,lin(c,-30,-106,26,9,hi,bright,mid,base));
+      clip(c,outline,()=>{
+        const planes=[
+          ['M-96 3L-69-65L-48-70L-43-48L-56-19L-54 12Z',mid,base],
+          ['M-67-67L-28-111L-16-86L-46-53L-52-72Z',hi,bright],
+          ['M-33-99L17-119L38-87L10-82L-16-86Z',bright,hi],
+          ['M-99 1L-43-11L6-7L100-24L97 11H-96Z',base,dark],
+          ['M8-122L68-95L78-52L52-50L31-79Z',mid,base],
+          ['M45-52L72-76L92-38L106-7L52-13Z',base,dark],
+          ['M-49-48L-24-76L28-80L47-54L41-19L19-14H-38Z',bright,mid],
+          ['M39-20L48-55L60-42L50-23Z',mid,base]
+        ];
+        for(const [d,a,b] of planes)fill(c,B.path(d),lin(c,-6,-91,9,-8,a,b));
+        stroke(c,outline,alpha(hi,.83),5);
+        for(const q of [[[-88,-7],[-64,-47],[-47,-53]], [[-50,-51],[-26,-79],[7,-82]], [[-7,-105],[13,-109],[23,-104]], [[-86,-1],[-55,-6],[-16,-7]], [[50,-75],[63,-59],[78,-45]]]) {
+          line(c,q,alpha(base,.8),3); line(c,q.map(([x,y])=>[x,y+1.5]),hi,1.3);
+        }
+        if(S.lod) {
+          V.grain(c,R,{x0:-92,x1:90,y0:-111,y1:6},320,[alpha(hi,.55),alpha(dark,.29)],1.5);
+          for(const [x,y,k] of [[-57,-42,4],[-66,-31,3],[-45,-66,4],[58,-49,2],[16,-94,3],[-8,-101,4],[4,-27,3],[-36,-22,2]]) {
+            for(let i=0;i<k;i++){
+              const dx=x+i*4,dy=y+i*1.6;
+              line(c,[[dx,dy],[dx-3,dy+5]],alpha(dark,.57),1.8);
+              line(c,[[dx+1.3,dy+.8],[dx-1.5,dy+5]],alpha(hi,.76),1.2);
+            }
+          }
+        }
+        if(rock){
+          M.crack(c,R,51,-88,29,-68,1.7,S('stone'));
+          M.crack(c,R,-73,-29,-37,-8,2,S('stone'));
+        }
+      });
+      if(rock)for(const [x,y] of [[-91,4],[-79,9],[49,10],[97,3]]) {
+        fill(c,shape([[x-6,y],[x-2,y-5],[x+3,y-3],[x+6,y+1],[x,y+2]]),base);
+        line(c,[[x-5,y],[x-2,y-4],[x+3,y-3]],bright,1.6);
+      }
+    }
+    // 『まぶしい おじさん』。丸い鼻と両端が跳ねた口ひげを浮き彫りにする。
+    function gentleman(c) {
+      c.save(); c.translate(-3,-52);
+      for(const d of [-1,1]){
+        c.save(); c.scale(d,1);
+        const brow=B.path('M8-14Q14-29 28-24L35-19Q19-23 12-11Z');
+        stroke(c,brow,'#414569',2.4);fill(c,brow,'#fcf3db');
+        const smile=B.path('M10-3Q18-17 28-6');
+        stroke(c,smile,'#464566',3.1);
+        const whiskers=B.path('M-3 7Q5-1 16 5Q33 15 39 2Q43 19 29 22Q8 25-3 12Z');
+        stroke(c,whiskers,'#3b4261',2.7);
+        fill(c,whiskers,lin(c,0,2,0,22,'#fff9dd','#c8cee0','#7e88af'));
+        line(c,[[7,11],[22,18],[31,16]],'#fef3cf',1.7,true);
+        c.restore();
+      }
+      el(c,0,4,11,9,lin(c,-5,-6,4,13,'#fffcdb','#e6b178','#b47666'),'#4e3d5c',2);
+      el(c,-3,0,3.5,2,'#ffffff');
+      c.restore();
+    }
     const draw = (c, G, o) => {
-      const S = E.skin(o), R = rng(13, 190), s = S('snow'), cold = !S.has('melt'), w = S('pine'), ink = S.line('wood'), hard = S.has('hard'), y = cold ? 1 : .62; if (!cold) pool(c, S, R, 98, 4); else E.ground(c, S, 188, 0, 0, 10);
-      if (hard) { // しめた雪は、面が立つ。けずり出したような角
-        const k = S('ice'), F = [[[-90, 2], [-74, -52], [-34, -44], [-44, 6]], [[-74, -52], [-34, -98], [-6, -70], [-34, -44]], [[-34, -98], [18, -112], [30, -76], [-6, -70]], [[18, -112], [62, -80], [56, -46], [30, -76]], [[62, -80], [92, 0], [48, 6], [56, -46]], [[-34, -44], [-6, -70], [30, -76], [56, -46], [48, 6], [-44, 6]]], V0 = [3.9, 4.8, 4.9, 3.3, 1.8, 3.6]; const out = shape([[-90, 2], [-74, -52], [-34, -98], [18, -112], [62, -80], [92, 0], [48, 6], [-44, 6]]); if (S.lw) stroke(c, out, INK(S), S.lw * 1.1); F.forEach((q, i) => { fill(c, shape(q), lin(c, q[0][0], q[0][1], q[2][0], q[2][1], at(s, V0[i]), at(i % 2 ? k : s, V0[i] - .7))); if (S.lod) { stroke(c, shape(q), alpha(at(s, 1), .5), 1.4); line(c, [q[0], q[1]], alpha('#ffffff', .9), 1.6); } }); W.spark(c, S, R, out, { x0: -84, x1: 84, y0: -106, y1: 0 }, 26); }
+      const S = E.skin(o), R = rng(13, 190), s = S('snow'), cold = !S.has('melt');
+      const y = cold ? 1 : .62;
+      if (!cold) pool(c, S, R, 98, 4); else E.ground(c, S, 188, 0, 0, 10);
+      if (S.stone || S.has('hard')) carved(c,S,R,S.stone);
       else { W.heap(c, S, R, Q.map(([x, b]) => [x * (cold ? 1 : 1.04), b > 0 ? b : b * y]), { lumps: 18 }); if (S.lod && cold) { [[-52, -52, 28], [-8, -84, 34], [34, -58, 30], [-20, -30, 40], [54, -26, 26]].forEach(([a, b, l]) => { line(c, [[a - l * .5, b + 6], [a, b], [a + l * .5, b + 2]], alpha(at(s, 1.2), .5), 2, true); line(c, [[a - l * .5, b + 8], [a, b + 2], [a + l * .5, b + 4]], alpha('#ffffff', .9), 1.5, true); }); } }
       if (S.has('bloom') && S.lod) [[-52, -58 * y, 8], [-14, -96 * y, 9], [30, -84 * y, 8], [58, -42 * y, 7], [-28, -34 * y, 8], [14, -46 * y, 9], [-70, -20 * y, 6]].forEach(([x, b, r], i) => { [.5, PI - .5, 1.7].forEach(d => B.leafy(c, S, x, b + 1, d, r * 2, .42, 1, S('leaf'), 3, { ink: .6 })); A.flower(c, x, b, r, ['white', 'sky'][i % 2], i, 1, S.lod, S.line('leaf')); });
-      if (S.lod) W.crumbs(c, S, R, [[-100, 8, 6], [104, 6, 6], [82, 13, 4], [-78, 14, 4]]); // 作品の札
+      if(S.stone && S.has('aglow')) {
+        // 石の角と木札には暖色をかぶせず、彫り込んだ中央から光らせる。
+        const halo=c.createRadialGradient(-2,-51,9,-2,-51,53);
+        halo.addColorStop(0,'#fffdd3');halo.addColorStop(.55,'#fff6b88c');halo.addColorStop(1,'#ffdc7800');
+        el(c,-2,-51,53,53,halo);
+        for(const [x,y,r] of [[-36,-72,6],[14,-82,4],[36,-63,7],[-42,-35,4]])fill(c,E.starPath(x,y,r,4,.27),'#fffdce');
+      }
+      if (S.has('aglow') && S.mag>1 && !S.up && !S.has('awake')) {
+        c.save(); c.scale(1,y); gentleman(c); c.restore();
+      }
+      if (S.stone && S.has('aglow') && S.mag<=1 && !S.up && !S.has('awake') && !S.has('bloom')) {
+        // 『ほうせき、たべられません』。彫りこんだ面の内側から一個の結晶がのぞく。
+        const facet=shape([[-18,-55],[-9,-68],[8,-72],[21,-58],[16,-37],[-4,-26],[-17,-40]]);
+        stroke(c,facet,'#312639',4);
+        fill(c,facet,lin(c,-13,-68,13,-34,'#78ecfe','#3386ac','#33234d'));
+        fill(c,shape([[-18,-55],[8,-72],[0,-51]]),'#c3faff');
+        fill(c,shape([[0,-51],[21,-58],[16,-37]]),'#225177');
+        line(c,[[-18,-55],[0,-51],[16,-37]],'#ecffff',1.3);
+        line(c,[[-4,-26],[0,-51],[8,-72]],'#dcfeff',1.3);
+        fill(c,E.starPath(-7,-60,7,4,.23),'#ffffff');
+      }
+      // 雪の山に立てた木札は作品に含まれない。石化後も木の色と木目を残す。
+      const wood=E.skin({...o,state:'normal'}),w=wood('oak'),ink=wood.line('wood');
+      if (S.lod&&!S.stone) W.crumbs(c, S, R, [[-100, 8, 6], [104, 6, 6], [82, 13, 4], [-78, 14, 4]]);
       line(c, [[74, 8], [74, -24]], ink, 5.4); line(c, [[74, 7], [74, -24]], at(w, 3), 3); const f = quad([[52, -44], [98, -47], [98, -22], [52, -20]]); if (S.lw) stroke(c, M.rim(f), ink, S.lw * .9); plank(c, f, w, R, { v: 3.9, lod: S.lod, knot: .2 }); if (S.lod) { W.scrawl(c, R, 58, -36, 32, alpha(at(w, .3), .9), 1.5, 4); W.scrawl(c, R, 60, -27, 22, alpha(at(w, .3), .7), 1.2, 3); }
     };
     const live = (c, G, o) => { const S = E.skin(o); if (S.plain) return; if (S.has('melt')) return falling(c, o, [[-50, -40, 2, .1], [0, -60, 4, .4], [50, -36, 2, .8]]); V.twinkle(c, [[-50, -60, 7], [6, -84, 8], [48, -42, 6], [-20, -24, 6]], o.t, o.calm); };
     W.add({ id: 'snowwork', name: '広場の 雪の山', size: [190, 130], box: { x0: -116, x1: 116, y0: -126, y1: 22 }, draw, live, anchors: () => ({ center: [0, -56] }), face: [-4, -58, { k: 1.3, gap: 18, mouth: 15 }], states: { cold: 'これから、作品になる', hard: 'かたく しまった', bloom: '花が さいた', melt: 'とけて ひくくなった' }, still: 'cold' },
-      { mat: false, hit: 'center', skins: W.COLD, take: [['hard', s => s.hard, []], ['bloom', s => s.plant, ['plant']]], why: 'はじめは子どもの背の半分。大きさ4で大人をこえる' });
+      { mat: false, hit: 'center', skins: W.COLD, rock: true, litStone:true, take: [['hard', s => s.hard, []], ['bloom', s => s.plant, ['plant']]], why: 'はじめは子どもの背の半分。大きさ4で大人をこえる' });
   }
 
   // ---- だれも すわらない席 ---- いすと、皿と、灯りが一つ

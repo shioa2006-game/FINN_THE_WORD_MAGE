@@ -1,14 +1,19 @@
 /* 名の塔　五層・六層。円い卓、塔のしるしの いす、半分の紙、七つの茶わん、来客の帳面。
    五層と六層は、同じ部屋の「忘れられた姿」と「待っている姿」。卓といすは同じ絵を使い、色は背景の光で変わる。
-   いすの番号（seed）は 1〜7。五番だけ、しるしがない */
+   いすの向きは 1〜7。背の彫刻を省くときは、向きに別の印を添えて絵を分ける。 */
 (A => {
   'use strict';
   const { rng, lerp, alpha, pathOf, fill, stroke, clip, sliver, TAU } = A, M = A.matter, E = A.soft, B = A.brush, W = A.tower, V = A.vivid, { at, line, lin, el, shape, quad, plank, rivet } = M, { sin, cos, PI, max, min, abs } = Math;
   const P = A.LINK.PLAIN, pick = (...n) => n.map(k => P.find(r => r[0] === k));
 
+  // 手前の一席を起点にする。七客の皿と、卓のくぼみは同じ楕円から採る。
+  const seats = Array.from({length:7}, (_,i) => {
+    const a = PI/2 + i*TAU/7;
+    return [cos(a)*122, sin(a)*30];
+  });
   // ---- 円い卓 ---- 縁に七つの くぼみ。長く手を置いた所だけ、すりへって明るい
   {
-    const Y = -92, rx = 160, ry = 41, SEAT = Array.from({ length: 7 }, (_, i) => { const a = -PI / 2 + i * TAU / 7; return [cos(a) * rx * .77, Y + sin(a) * ry * .74, a]; });
+    const Y = -92, rx = 160, ry = 41, SEAT = seats.map(([x,y]) => [x,Y+y]);
     const draw = (c, G, o) => {
       const S = E.skin(o), w = S('walnut'), u = S('oak'), g = S('brass'), ink = S.line('wood'), R = rng(3, 330); E.ground(c, S, 214, 0, 0, 12);
       // 脚。ろくろの太い柱と、四つの足
@@ -32,22 +37,34 @@
     // 置く向き。1・5 は横、2〜4 は正面、6・7 は背中。lean は背もたれの ずれ
     const WAY = [0, { lean: -15, side: 1 }, { lean: -7 }, { lean: 0 }, { lean: 7 }, { lean: 15, side: 1 }, { lean: 7, back: 1 }, { lean: -7, back: 1 }], CUSH = [0, 'velvet', 'teal', 'ochre', 'navy', 'grey', 'plum', 'olive'];
     const leg = (c, S, x0, y0, x1, y1, r, w, v) => E.tube(c, [[x0, y0, r], [(x0 + x1) / 2 + .6, (y0 + y1) / 2, r * .82], [x1, y1, r]], w, S, { ink: S.line('wood'), v });
-    const rest = (c, S, x, y, back, seed) => { // 背もたれ。上のまんなかに しるし
+    const PLAIN = 8, direction = G => G.seed & 7;
+    const rest = (c, S, x, y, back, seed, plain) => { // 背もたれ。上のまんなかに しるし
       const w = S('walnut'), k = S(CUSH[seed]), g = S('brass'), ink = S.line('wood'), p = B.path(`M${x - 25} ${y}L${x - 28} ${y - 46}C${x - 27} ${y - 60} ${x - 13} ${y - 60} ${x} ${y - 66}C${x + 13} ${y - 60} ${x + 27} ${y - 60} ${x + 28} ${y - 46}L${x + 25} ${y}Z`), q = B.path(`M${x - 17} ${y - 7}L${x - 19.6} ${y - 42}C${x - 18} ${y - 50} ${x - 9} ${y - 49} ${x} ${y - 53}C${x + 9} ${y - 49} ${x + 18} ${y - 50} ${x + 19.6} ${y - 42}L${x + 17} ${y - 7}Z`);
       if (S.lw) stroke(c, p, ink, S.lw); fill(c, p, lin(c, x - 26, y - 60, x + 26, y, at(w, 4), at(w, 2.7), at(w, 1.6))); if (S.lod) { stroke(c, q, at(w, .4), 2.4); line(c, [[x - 25, y - 6], [x - 26.4, y - 46]], alpha(at(w, 5), .6), 1.1); }
       if (back) { [-10, 0, 10].forEach(d => plank(c, quad([[x + d - 4.4, y - 8], [x + d - 4.8, y - 46], [x + d + 4.8, y - 46], [x + d + 4.4, y - 8]]), w, rng(seed + d, 2), { v: 2.2, lod: S.lod, knot: 0 })); } else { fill(c, q, E.puff(c, x, y - 28, 22, 26, k, 2.6)); if (S.lod) [[-8, -20], [8, -20], [-8, -36], [8, -36]].forEach(([a, b]) => { el(c, x + a, y + b, 1.5, 1.5, at(k, .8)); line(c, [[x + a - 4, y + b - 3], [x + a, y + b], [x + a + 4, y + b - 3]], alpha(at(k, .9), .5), .9, true); }); }
-      const m = V.oval(x, y - 60, 9.4, 8.6); if (S.lw) stroke(c, m, S.line('metal'), S.lw * .8); fill(c, m, seed === 5 ? lin(c, x - 8, 0, x + 8, 0, at(w, 4), at(w, 2)) : lin(c, x - 8, y - 68, x + 8, y - 52, at(g, 4.6), at(g, 2.4))); if (seed !== 5) W.mark(c, x, y - 59.6, .74, S.plain ? at(g, .4) : '#4a2230'); else if (S.lod) { line(c, [[x - 4, y - 61], [x + 3, y - 59]], alpha(at(w, .8), .5), .9); line(c, [[x - 2, y - 57.6], [x + 4, y - 58.6]], alpha(at(w, 5), .4), .8); }
+      if (plain) {
+        // 取付金具ごとない。木口の細い照りだけを残す。
+        if (S.lod) {
+          line(c, [[x-23,y-53],[x-12,y-57],[x,y-62],[x+18,y-54]], alpha(at(w,5),.75),1.4,true);
+          line(c, [[x-10,y-54],[x-3,y-56],[x+6,y-55]], alpha(at(w,1),.55),.8,true);
+        }
+        return;
+      }
+      const m = V.oval(x, y-60,10.4,10.3);
+      if(S.lw) stroke(c,m,S.line('metal'),S.lw);
+      fill(c,m,lin(c,x-8,y-68,x+8,y-52,at(g,4.9),at(g,3.9),at(g,2.4)));
+      W.mark(c,x,y-59.8,.92,S.plain ? at(g,.4) : '#462335',at(g,4.8));
     };
     const seat = (c, S, x, y, seed) => { const w = S('walnut'), k = S(CUSH[seed]), ink = S.line('wood'), f = shape([[x - 27, y - 13], [x + 27, y - 13], [x + 32, y + 3], [x - 32, y + 3]]), e = shape([[x - 32, y + 3], [x + 32, y + 3], [x + 31, y + 11], [x - 31, y + 11]]); if (S.lw) { stroke(c, f, ink, S.lw); stroke(c, e, ink, S.lw); } fill(c, e, lin(c, 0, y + 3, 0, y + 11, at(w, 3.4), at(w, 1.6))); fill(c, f, at(w, 3)); const p = B.path(`M${x - 24} ${y - 12}C${x - 10} ${y - 17} ${x + 10} ${y - 17} ${x + 24} ${y - 12}C${x + 29} ${y - 6} ${x + 30} ${y} ${x + 27} ${y + 3}C${x + 10} ${y + 6} ${x - 10} ${y + 6} ${x - 27} ${y + 3}C${x - 30} ${y} ${x - 29} ${y - 6} ${x - 24} ${y - 12}Z`); if (S.lw) stroke(c, p, S.line('wood'), 1.5); fill(c, p, E.puff(c, x, y - 4, 32, 13, k, 2.8)); if (S.lod) { el(c, x + 1, y - 4, 13, 4, alpha(at(k, 1), .34)); E.stitch(c, V.arc(x, y - 4, 24, 7, 0, PI), alpha(at(k, 4.8), .7), .8, 2, 1.8); } };
     const draw = (c, G, o) => {
-      const S = E.skin(o), w = S('walnut'), n = G.seed, q = WAY[n] || WAY[3], L = q.lean, r = q.side ? 1 : 0; E.ground(c, S, 74, 0, L * .2, 5.6); const y = -44;
-      if (q.back) { leg(c, S, -25 - L * .4, y + 4, -26 - L * .5, -7, 3.2, w, 1.9); leg(c, S, 25 - L * .4, y + 4, 26 - L * .5, -7, 3.2, w, 1.5); c.save(); c.translate(-L * .5, -5); seat(c, S, 0, y, n); c.restore(); leg(c, S, -25 + L * .3, y + 8, -27 + L * .3, 0, 3.6, w, 3); leg(c, S, 25 + L * .3, y + 8, 27 + L * .3, 0, 3.6, w, 2.3); rest(c, S, L * .4, y + 10, 1, n); }
-      else { leg(c, S, -23 + L, y - 4, -24 + L, -8, 3, w, 1.8); leg(c, S, 23 + L, y - 4, 24 + L, -8, 3, w, 1.4); rest(c, S, L * (1 + r * .3), y - 6, 0, n); seat(c, S, 0, y, n); leg(c, S, -27, y + 10, -28, 0, 3.6, w, 3); leg(c, S, 27, y + 10, 28, 0, 3.6, w, 2.3); if (S.lod) { line(c, [[-27, -16], [27, -16]], S.line('wood'), 4.4); line(c, [[-27, -16.4], [27, -16.4]], at(w, 3), 2.2); } }
+      const S = E.skin(o), w = S('walnut'), n = direction(G), plain = !!(G.seed & PLAIN), q = WAY[n] || WAY[3], L = q.lean, r = q.side ? 1 : 0; E.ground(c, S, 74, 0, L * .2, 5.6); const y = -44;
+      if (q.back) { leg(c, S, -25 - L * .4, y + 4, -26 - L * .5, -7, 3.2, w, 1.9); leg(c, S, 25 - L * .4, y + 4, 26 - L * .5, -7, 3.2, w, 1.5); c.save(); c.translate(-L * .5, -5); seat(c, S, 0, y, n); c.restore(); leg(c, S, -25 + L * .3, y + 8, -27 + L * .3, 0, 3.6, w, 3); leg(c, S, 25 + L * .3, y + 8, 27 + L * .3, 0, 3.6, w, 2.3); rest(c, S, L * .4, y + 10, 1, n, plain); }
+      else { leg(c, S, -23 + L, y - 4, -24 + L, -8, 3, w, 1.8); leg(c, S, 23 + L, y - 4, 24 + L, -8, 3, w, 1.4); rest(c, S, L * (1 + r * .3), y - 6, 0, n, plain); seat(c, S, 0, y, n); leg(c, S, -27, y + 10, -28, 0, 3.6, w, 3); leg(c, S, 27, y + 10, 28, 0, 3.6, w, 2.3); if (S.lod) { line(c, [[-27, -16], [27, -16]], S.line('wood'), 4.4); line(c, [[-27, -16.4], [27, -16.4]], at(w, 3), 2.2); } }
       if (S.has('sat') && S.lod) { line(c, [[-34, -70], [-40, -76]], alpha('#ffe9b0', .8), 1.6); }
     };
-    W.add({ id: 'sevenchair', name: '塔のしるしの いす', size: [70, 116], box: { x0: -58, x1: 58, y0: -132, y1: 13 }, draw, anchors: G => ({ seat: [0, -48], mark: [(WAY[G.seed] || WAY[3]).lean, -110], center: [0, -56] }), face: [0, -76, { k: .84, gap: 9, mouth: 9 }], seeds: [1, 2, 3, 4, 5, 6, 7], states: { normal: '向きと 布の色が、七つとも ちがう' } },
+    W.add({ id: 'sevenchair', name: '塔のしるしの いす', size: [70, 116], box: { x0: -58, x1: 58, y0: -132, y1: 13 }, draw, anchors: G => ({ seat: [0, -48], mark: [(WAY[direction(G)] || WAY[3]).lean, -110], center: [0, -56] }), face: [0, -76, { k: .84, gap: 9, mouth: 9 }], seeds: [1, 2, 3, 4, 5, 6, 7 | PLAIN], states: { normal: '向きと 布の色が、七つとも ちがう' } },
       { mat: 'wood', ice: [[-28, 2, 9, -.3], [28, 3, 7, .3]], glint: [[-6, -84, 12]], foot: 34, hit: 'seat', like: 'chair', why: '大人の腰かけ。座面は ひざの上', touch: [W.touch('座面', [0, -48], [.18, .28], 'すわる')], snap: { line: [[-60, -30], [-27, -28], [-10, -32], [10, -27], [27, -30], [60, -27]], move: [3, 2, 8, 24, -28], bones: [[[-31, -29], [-24, -29]], [[24, -29], [31, -29]]], l: 6, chips: 1 } });
-    W.SEED.sevenchair = id => +id.slice(-1) || 3;
+    W.SEED.sevenchair = (id, o) => (+id.slice(-1) || 3) | (o.look === 'plain' ? PLAIN : 0);
   }
 
   // ---- 半分に やぶれた紙 ---- 右半分がない。まんなかの字は、まるく にじんでいる
@@ -70,12 +87,13 @@
 
   // ---- 七つの茶わん ---- どれも、まだ湯気
   {
-    const CUPS = [[-68, -13, 0], [-44, -4, 1], [-22, -16, 2], [2, -2, 3], [25, -15, 4], [47, -4, 5], [70, -13, 6]].map(([x, y, i]) => ({ x, y, i })), TINT = ['red', 'teal', 'ochre', 'navy', 'petal', 'olive', 'plum'], back = CUPS.slice().sort((a, b) => a.y - b.y);
-    const cup = (c, S, q) => { const p = S('china'), b = S(TINT[q.i]), t = S('tea'), ink = S.line('china'); c.save(); c.translate(q.x, q.y); el(c, 0, 0, 14.6, 4.4, at(p, 2.6), S.lw ? ink : 0, S.lw * .8); el(c, 0, -1, 13.8, 3.7, at(p, 4)); const k = B.path('M-10.4 -19C-10.4 -8 -7 -2 -4 -2H4C7 -2 10.4 -8 10.4 -19Z'); line(c, V.arc(11, -12, 4.6, 5, -1.5, 1.5), ink, 4, true); line(c, V.arc(11, -12, 4.6, 5, -1.5, 1.5), at(p, 3.6), 1.9, true); if (S.lw) stroke(c, k, ink, S.lw * .85); fill(c, k, lin(c, -10, 0, 10, 0, at(p, 4), at(p, 4.8), at(p, 3.4), at(p, 2))); clip(c, k, () => { line(c, V.arc(0, -13.4, 10.4, 2.6, 0, PI), at(b, 2.8), 2.6, true); if (S.lod) W.mark(c, 0, -5.4, .34, at(b, 2)); }); el(c, 0, -19, 10.4, 2.9, at(p, 4.8), S.lw ? ink : 0, 1.3); if (!S.has('empty')) { el(c, 0, -18.6, 8.8, 2.1, S.ice ? at(S('ice'), 3.6) : at(t, 2.4)); if (S.lod) el(c, -2.6, -19, 3.4, .7, alpha('#fff2d0', .7)); } else el(c, 0, -18.6, 8.8, 2.1, at(p, 1.4)); c.restore(); };
+    // 皿の基準高と卓の脚では遠近倍率が違う。六層の配置で両方の倍率を合わせる。
+    const CUPS = seats.map(([x,y],i) => ({x,y,i})), TINT = ['olive','red','teal','ochre','navy','petal','plum'], back = CUPS.slice().sort((a,b) => a.y-b.y);
+    const cup = (c, S, q) => { const p = S('china'), b = S(TINT[q.i]), t = S('tea'), ink = S.line('china'); c.save(); c.translate(q.x, q.y); if (q.x < -1) c.scale(-1,1); el(c, 0, 0, 14.6, 4.4, at(p, 2.6), S.lw ? ink : 0, S.lw * .8); el(c, 0, -1, 13.8, 3.7, at(p, 4)); const k = B.path('M-10.4 -19C-10.4 -8 -7 -2 -4 -2H4C7 -2 10.4 -8 10.4 -19Z'); line(c, V.arc(11, -12, 4.6, 5, -1.5, 1.5), ink, 4, true); line(c, V.arc(11, -12, 4.6, 5, -1.5, 1.5), at(p, 3.6), 1.9, true); if (S.lw) stroke(c, k, ink, S.lw * .85); fill(c, k, lin(c, -10, 0, 10, 0, at(p, 4), at(p, 4.8), at(p, 3.4), at(p, 2))); clip(c, k, () => { line(c, V.arc(0, -13.4, 10.4, 2.6, 0, PI), at(b, 2.8), 2.6, true); if (S.lod) W.mark(c, 0, -5.4, .34, at(b, 2)); }); el(c, 0, -19, 10.4, 2.9, at(p, 4.8), S.lw ? ink : 0, 1.3); if (!S.has('empty')) { el(c, 0, -18.6, 8.8, 2.1, S.ice ? at(S('ice'), 3.6) : at(t, 2.4)); if (S.lod) el(c, -2.6, -19, 3.4, .7, alpha('#fff2d0', .7)); } else el(c, 0, -18.6, 8.8, 2.1, at(p, 1.4)); c.restore(); };
     const draw = (c, G, o) => { const S = E.skin(o); if (S.ground) back.forEach(q => { el(c, q.x + 1, q.y + 1.6, 15.4, 4.2, alpha('#1b1026', .4)); }); back.forEach(q => cup(c, S, q)); };
     const live = (c, G, o) => { const S = E.skin(o); if (S.plain || S.ice || S.has('empty')) return; const t = o.calm ? 1 : o.t; CUPS.forEach((q, i) => { for (let j = 0; j < 2; j++) E.wisp(c, q.x + j * 4 - 2, q.y - 20, 26, (t * .32 + i * .13 + j * .5) % 1, 2.6, t, i + j * 3, '255,255,255', .5); }); };
-    W.add({ id: 'seventea', name: '七つの茶わん', size: [168, 56], box: { x0: -96, x1: 96, y0: -66, y1: 11 }, draw, live, anchors: () => ({ center: [2, -12], cups: CUPS.map(q => [q.x, q.y - 18]) }), face: [2, -11, { k: .5, gap: 6 }], still: 'full', states: { full: 'まだ 湯気が 立っている', empty: '飲みほした、または かわいた' } },
-      { mat: 'clay', ice: [[-80, -8, 6, -.3], [82, -8, 6, .3]], glint: [[-22, -26, 6], [47, -14, 6]], foot: 0, hit: 'center', like: 'teacup', skins: [...pick('pale'), ['stone', s => s.stone, ['stone', 'wet']], ...pick('burnt', 'ice')], take: [['empty', s => !s.wet && !s.stone, []], ['full', s => s.wet, ['wet', 'fire']]], why: '七人ぶん。片手の茶わん', touch: [W.touch('取っ手', [13, -14], [.5, .8], '口もとへ運ぶ')], chip: { core: 'china', lip: 5, thin: 1.2, hole: [[-7, -24], [-4, -14], [0, -17], [4, -12], [8, -24]], inner: (g, S) => { g.fillStyle = at(S('china'), .6); g.fillRect(-10, -26, 24, 20); }, shards: [[-14, 4, 3.4], [18, 4, 3]] } });
+    W.add({ id: 'seventea', name: '七つの茶わん', size: [278, 82], box: { x0: -145, x1: 145, y0: -84, y1: 46 }, draw, live, anchors: () => ({ center: [0, 18], cups: CUPS.map(q => [q.x, q.y - 18]) }), face: [0, 19, { k: .5, gap: 6 }], still: 'full', states: { full: 'まだ 湯気が 立っている', empty: '飲みほした、または かわいた' } },
+      { mat: 'clay', ice: [[-119, -7, 6, -.3], [119, -7, 6, .3]], glint: [[-53, -46, 6], [53, -46, 6]], foot: 0, hit: 'center', like: 'teacup', skins: [...pick('pale'), ['stone', s => s.stone, ['stone', 'wet']], ...pick('burnt', 'ice')], take: [['empty', s => !s.wet && !s.stone, []], ['full', s => s.wet, ['wet', 'fire']]], why: '七人ぶん。片手の茶わん', touch: [W.touch('取っ手', [13, 16], [.5, .8], '口もとへ運ぶ')], chip: { core: 'china', lip: 5, thin: 1.2, hole: [[-7, 6], [-4, 16], [0, 13], [4, 18], [8, 6]], inner: (g, S) => { g.fillStyle = at(S('china'), .6); g.fillRect(-10, 4, 24, 20); }, shards: [[-14, 34, 3.4], [18, 34, 3]] } });
   }
 
   // ---- 来客の帳面 ---- 書見台つき。左は にじんだ古い名前、右は まっしろ

@@ -24,7 +24,7 @@ window.WinterGrounds = ((N,P) => {
   tower('tw2','二層　言いそびれた言葉',{idle:'小びんの棚'},'原画 A ｜ 光の向きと小びんを置く棚の高さが変わります。');
   tower('tw3','三層　歌われなくなった歌',{idle:'鐘の階段'},'原画 B ｜ 青い高窓を背に、階段の裏から朝が差します。');
   tower('tw4','四層　消えた村',{dark:'灯りの前',lit:'灯りのあと'},'原画 C ｜ 村の模型を置く床と、光を受ける山並み。');
-  tower('landing','影の踊り場',{idle:'踊り場',dawn:'朝の麦畑'},'原画 B ｜ 階段の上半分を拡大。窓の麦畑と四層の寄木は同じ形です。');
+  tower('landing','影の踊り場',{idle:'踊り場',dawn:'朝の麦畑'},'原画 B ｜ 階段の上半分を拡大。窓の外の麦の穂と、四層の床の畝の寄木を見比べられます。');
   tower('tw5','五層　わすれられた約束',{idle:'冷たい部屋',storm:'吹雪',road:'街灯の道'},'原画 D ｜ 窓の外に雪が舞い、二つの灯りが道を探します。');
   tower('tw6','六層　だれも来ない部屋',{idle:'暖かな部屋'},'原画 D ｜ 五層と同じ柱・窓・床。部屋を琥珀色に染めます。');
   tower('tw7','七層　灯りの窓',{night:'夜',mirror:'鏡',dawn:'夜明けの海',morning:'朝'},'原画 E ｜ 高窓の向こうで、雪原が一度だけ海に変わります。');
@@ -55,7 +55,7 @@ window.WinterGrounds = ((N,P) => {
     if(cache.has(k))return take(id,action);
     if(!files.has(k))return take(id,action);
     if(!pending.has(k)){
-      const img=new Image();img.src=new URL(k+'.webp'+(id==='court'?'?roof=2':''),root);
+      const img=new Image();img.src=new URL(k+'.webp'+(id==='court'?'?roof=2':id==='hall'?'?snow=1':''),root);
       pending.set(k,img.decode().then(()=>{
         const c=canvas();c.drawImage(img,0,0,1600,900);
         return keep(k,c.canvas);
