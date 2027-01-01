@@ -14,16 +14,34 @@ const auto = (tag, kind, t, when) => typeof t === 'string' && /^\s*(-|@|[a-zA-Z0
 
 // ---- 台本 ----
 // ランタンは同じ段でも点灯・消灯や魔法の状態に合わせて手掛かりが変わる。
+// しるべは表示時と同じ関数で各段を求める。文中の登場順とヒントの段数は一致しない。
 function hintsOf(p) {
-  if(!['w5','w5b','w5c','w5d','j7'].includes(p.id))return [].concat(p.hints||[]).map((t,i)=>[i,t]);
-  const seen=new Set(), out=[];
-  for(const s of [{fire:+(p.id!=='w5'),up:+(p.id==='w5c')},{fire:1},{fire:1,heavy:1},{},{up:1},{wet:1},{ice:1},{hid:1}]){
-    for(const known of [false,true]){
-      const values=p.hints({step:p.id,g:()=>({s}),knows:()=>known});
-      values.forEach((h,i)=>{
-        if(!seen.has(h)){seen.add(h);out.push([i,h,h.split('　ルミの光でも')[0]]);}
-      });
-    }
+  if(typeof p.hints!=='function')return [].concat(p.hints||[]).map((t,i)=>[i,t]);
+  const out=[],seen=new Set();
+  function sample(flags=[],tags=[],s={},lumi=false) {
+    const w={step:p.id,place:'lounge',F:k=>flags.includes(k),has:k=>tags.includes(k),
+      s:()=>s,g:()=>({s}),knows:k=>k==='lumi'&&lumi};
+    const hints=p.hints(w);
+    if(!Array.isArray(hints)||hints.length!==3)throw Error('しるべの段数 '+p.id);
+    hints.forEach((t,i)=>{
+      const key=i+' '+t;
+      if(seen.has(key))return;
+      seen.add(key);out.push([i,t,t.split('　ルミの光でも')[0]]);
+    });
+  }
+  switch(p.id){
+    case 'w3c':sample();sample(['sorted']);break;
+    case 'w4':
+      sample();sample(['okeReply']);sample(['okeReply'],['fin'],{hid:1});
+      sample(['okeReply'],['fin','lotta']);break;
+    case 'm1':sample(['paleAsk']);sample();sample(['starLit']);break;
+    case 'j2':sample();sample([],[],{wet:1});sample([],[],{fire:1});sample(['blocked']);break;
+    case 'w5':case 'w5b':case 'w5c':case 'w5d':case 'j7':
+      for(const s of [{fire:+(p.id!=='w5'),up:+(p.id==='w5c')},{fire:1},{fire:1,heavy:1},{},{up:1},{wet:1},{ice:1},{hid:1}]){
+        sample([],[],s);sample([],[],s,true);
+      }
+      break;
+    default:throw Error('しるべの分岐を台帳に登録してください '+p.id);
   }
   return out;
 }

@@ -110,9 +110,18 @@
   // 窓の奥の建物は替えず、上窓で小さな一灯だけを上下させる。
   let yard,scene;
   A.yardLights=async()=>{
+    if(yard)return;
     const key=scene;
     const [day,night]=await Promise.all(['day','night'].map(s=>WinterGrounds.prepare('court',s)));
     if(key===scene)yard={day,night};
+  };
+  // 朝の寄りも同じ中庭と噴水を使う。元の背景には描き込まない。
+  A.dayWindow=g=>{
+    g.save();
+    g.beginPath();g.rect(-390,-161,780,322);g.clip();
+    g.translate(-390,-161);g.scale(780/1000,322/413);g.translate(-566,-70);
+    court(g,0,0,false);
+    g.restore();
   };
   function court(g,t,u,night=true){
     if(!yard)return;

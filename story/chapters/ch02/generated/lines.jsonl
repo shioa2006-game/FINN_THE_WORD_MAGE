@@ -65,12 +65,12 @@
 {"id":"ch02-03156","part":"SCRIPT","group":"w3","tag":"w3b.outro","kind":"台詞","who":"pupilA","mood":"happy","alias":"","text":"両手と 帽子！　あっ、三つとも 同じ縫い取りだ！","when":"できたあと","file":"act1","line":92}
 {"id":"ch02-03157","part":"SCRIPT","group":"w3","tag":"w3c.goal","kind":"めあて","who":"","mood":"","alias":"","text":"授業を 終えるなら モルテン先生と 話そう","when":"（進みぐあいで かわる）","file":"act1","line":94}
 {"id":"ch02-03158","part":"SCRIPT","group":"w3","tag":"w3c.goal","kind":"めあて","who":"","mood":"","alias":"","text":"別のひとりの分を、選り分けよう","when":"（進みぐあいで かわる）","file":"act1","line":94}
-{"id":"ch02-03853","part":"SCRIPT","group":"w3","tag":"w3c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"もう 一人ぶん、選り分けられたね。","when":"一つめ　（進みぐあいで かわる）","file":"act1","line":96}
-{"id":"ch02-03854","part":"SCRIPT","group":"w3","tag":"w3c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"もっと 試したいなら、ほかの子にも 持ち物を 返してみよう。","when":"一つめ　（進みぐあいで かわる）","file":"act1","line":96}
-{"id":"ch02-03855","part":"SCRIPT","group":"w3","tag":"w3c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"「！」の モルテン先生に 話しかけて「授業を終える」を えらぼう。","when":"一つめ　（進みぐあいで かわる）","file":"act1","line":96}
-{"id":"ch02-03159","part":"SCRIPT","group":"w3","tag":"w3c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"ほかの子の三つを 一緒に浮かせるか、本人に 返してみよう。","when":"一つめ　（進みぐあいで かわる）","file":"act1","line":97}
-{"id":"ch02-03160","part":"SCRIPT","group":"w3","tag":"w3c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"ぬれたものを 選んで 乾かすのは 自由。送り先は「どこへ」だよ。","when":"一つめ　（進みぐあいで かわる）","file":"act1","line":97}
-{"id":"ch02-03161","part":"SCRIPT","group":"w3","tag":"w3c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"アクセルの持ち物に ルフ。または 一つずつでも ヴェルで アクセルへ。","when":"一つめ　（進みぐあいで かわる）","file":"act1","line":97}
+{"id":"ch02-03159","part":"SCRIPT","group":"w3","tag":"w3c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"ほかの子の三つを 一緒に浮かせるか、本人に 返してみよう。","when":"一つめ","file":"act1","line":97}
+{"id":"ch02-03160","part":"SCRIPT","group":"w3","tag":"w3c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"ぬれたものを 選んで 乾かすのは 自由。送り先は「どこへ」だよ。","when":"二つめ","file":"act1","line":97}
+{"id":"ch02-03161","part":"SCRIPT","group":"w3","tag":"w3c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"アクセルの持ち物に ルフ。または 一つずつでも ヴェルで アクセルへ。","when":"三つめ","file":"act1","line":97}
+{"id":"ch02-03853","part":"SCRIPT","group":"w3","tag":"w3c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"もう 一人ぶん、選り分けられたね。","when":"一つめ","file":"act1","line":96}
+{"id":"ch02-03854","part":"SCRIPT","group":"w3","tag":"w3c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"もっと 試したいなら、ほかの子にも 持ち物を 返してみよう。","when":"二つめ","file":"act1","line":96}
+{"id":"ch02-03855","part":"SCRIPT","group":"w3","tag":"w3c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"「！」の モルテン先生に 話しかけて「授業を終える」を えらぼう。","when":"三つめ","file":"act1","line":96}
 {"id":"ch02-03162","part":"SCRIPT","group":"w3","tag":"w3c.intro","kind":"台詞","who":"morten","mood":"normal","alias":"","text":"では、ほかの子の分を お願いしよう。乾かしたり、本人のところへ 飛ばしたりしてもいいよ。","when":"はじめ","file":"act1","line":98}
 {"id":"ch02-03856","part":"SCRIPT","group":"w3","tag":"w3c.decision","kind":"台詞","who":"morten","mood":"happy","alias":"","text":"同じ印の 三つが そろったね。もう少し、配ってみるかい？","when":"morten","file":"act7","line":8}
 {"id":"ch02-03857","part":"SCRIPT","group":"w3","tag":"w3c.decision","kind":"選択肢","who":"","mood":"","alias":"","text":"もう少し試す","when":"morten","file":"act7","line":9}
@@ -83,15 +83,15 @@
 {"id":"ch02-03904","part":"SCRIPT","group":"w4","tag":"w4.goal","kind":"めあて","who":"","mood":"","alias":"","text":"ロッタに 名札を たのもう","when":"（進みぐあいで かわる）","file":"act1","line":109}
 {"id":"ch02-03905","part":"SCRIPT","group":"w4","tag":"w4.goal","kind":"めあて","who":"","mood":"","alias":"","text":"フィンの 名札を 書こう","when":"（進みぐあいで かわる）","file":"act1","line":110}
 {"id":"ch02-03906","part":"SCRIPT","group":"w4","tag":"w4.goal","kind":"めあて","who":"","mood":"","alias":"","text":"フィンと ロッタの 名札も 作ろう","when":"（進みぐあいで かわる）","file":"act1","line":110}
-{"id":"ch02-00098","part":"SCRIPT","group":"w4","tag":"w4.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"当番は四人。ここにいるのは 三人……かな？","when":"一つめ　（進みぐあいで かわる）","file":"act1","line":112}
-{"id":"ch02-00099","part":"SCRIPT","group":"w4","tag":"w4.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"同じ部屋の中なら、見えなくても 本人に届く。","when":"一つめ　（進みぐあいで かわる）","file":"act1","line":112}
-{"id":"ch02-00100","part":"SCRIPT","group":"w4","tag":"w4.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"「どれを」から 名札帳 → オーケ。ルフで 浮かせてみよう。","when":"一つめ　（進みぐあいで かわる）","file":"act1","line":112}
-{"id":"ch02-03907","part":"SCRIPT","group":"w4","tag":"w4.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"姿が 見えないときは、影に ノン・ニルを かけて もどそう。","when":"一つめ　（進みぐあいで かわる）","file":"act1","line":114}
-{"id":"ch02-03908","part":"SCRIPT","group":"w4","tag":"w4.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"「！」の ついた人に さわってみよう。","when":"一つめ　（進みぐあいで かわる）","file":"act1","line":114}
-{"id":"ch02-03909","part":"SCRIPT","group":"w4","tag":"w4.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"オーケ、ロッタ、フィン。あと ひとりは？","when":"一つめ　（進みぐあいで かわる）","file":"act1","line":115}
-{"id":"ch02-03910","part":"SCRIPT","group":"w4","tag":"w4.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"フィンは 自分で書く。ロッタには たのむ。どちらが 先でも いい。","when":"一つめ　（進みぐあいで かわる）","file":"act1","line":115}
-{"id":"ch02-03911","part":"SCRIPT","group":"w4","tag":"w4.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"ニルスに さわって「名札を たのむ」。","when":"一つめ　（進みぐあいで かわる）","file":"act1","line":116}
-{"id":"ch02-03912","part":"SCRIPT","group":"w4","tag":"w4.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"フィンは「名前を 書く」、ロッタは「名札を たのむ」。","when":"一つめ　（進みぐあいで かわる）","file":"act1","line":116}
+{"id":"ch02-00098","part":"SCRIPT","group":"w4","tag":"w4.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"当番は四人。ここにいるのは 三人……かな？","when":"一つめ","file":"act1","line":112}
+{"id":"ch02-00099","part":"SCRIPT","group":"w4","tag":"w4.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"同じ部屋の中なら、見えなくても 本人に届く。","when":"二つめ","file":"act1","line":112}
+{"id":"ch02-00100","part":"SCRIPT","group":"w4","tag":"w4.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"「どれを」から 名札帳 → オーケ。ルフで 浮かせてみよう。","when":"三つめ","file":"act1","line":112}
+{"id":"ch02-03908","part":"SCRIPT","group":"w4","tag":"w4.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"「！」の ついた人に さわってみよう。","when":"一つめ","file":"act1","line":114}
+{"id":"ch02-03910","part":"SCRIPT","group":"w4","tag":"w4.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"フィンは 自分で書く。ロッタには たのむ。どちらが 先でも いい。","when":"二つめ","file":"act1","line":115}
+{"id":"ch02-03912","part":"SCRIPT","group":"w4","tag":"w4.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"フィンは「名前を 書く」、ロッタは「名札を たのむ」。","when":"三つめ","file":"act1","line":116}
+{"id":"ch02-03907","part":"SCRIPT","group":"w4","tag":"w4.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"姿が 見えないときは、影に ノン・ニルを かけて もどそう。","when":"一つめ","file":"act1","line":114}
+{"id":"ch02-03909","part":"SCRIPT","group":"w4","tag":"w4.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"オーケ、ロッタ、フィン。あと ひとりは？","when":"二つめ","file":"act1","line":115}
+{"id":"ch02-03911","part":"SCRIPT","group":"w4","tag":"w4.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"ニルスに さわって「名札を たのむ」。","when":"三つめ","file":"act1","line":116}
 {"id":"ch02-00101","part":"SCRIPT","group":"w4","tag":"w4.go","kind":"道案内","who":"","mood":"","alias":"","text":"談話室で 市の飾り当番の 相談をしよう","when":"","file":"act1","line":106}
 {"id":"ch02-03165","part":"SCRIPT","group":"w4","tag":"w4.intro","kind":"台詞","who":"lotta","mood":"think","alias":"","text":"市の飾り当番、フィンと わたしと ニルスと……あと一人は？","when":"はじめ","file":"act1","line":118}
 {"id":"ch02-03166","part":"SCRIPT","group":"w4","tag":"w4.intro","kind":"台詞","who":"pupilA","mood":"happy","alias":"","text":"オーケなら 先に来てるはずよ。当番の名札、あずかってきたの。","when":"はじめ","file":"act1","line":119}
@@ -314,15 +314,15 @@
 {"id":"ch02-03791","part":"SCRIPT","group":"m1","tag":"m1.goal","kind":"めあて","who":"","mood":"","alias":"","text":"うすれた本に 見出しの字を 返そう","when":"（進みぐあいで かわる）","file":"act3","line":14}
 {"id":"ch02-03265","part":"SCRIPT","group":"m1","tag":"m1.goal","kind":"めあて","who":"","mood":"","alias":"","text":"星の どれかに さわって 三つとも 仕上げよう","when":"（進みぐあいで かわる）","file":"act3","line":14}
 {"id":"ch02-03266","part":"SCRIPT","group":"m1","tag":"m1.goal","kind":"めあて","who":"","mood":"","alias":"","text":"火を使わずに 紙の星を 光らせよう","when":"（進みぐあいで かわる）","file":"act3","line":14}
-{"id":"ch02-03792","part":"SCRIPT","group":"m1","tag":"m1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"さし絵を 見て。うすれたのは、なんの字だろう。","when":"一つめ　（進みぐあいで かわる）","file":"act3","line":23}
-{"id":"ch02-03793","part":"SCRIPT","group":"m1","tag":"m1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"その字は、この教室の どこかに まだ 残っている。光らせるだけでは、字は もどらない。","when":"一つめ　（進みぐあいで かわる）","file":"act3","line":23}
-{"id":"ch02-03794","part":"SCRIPT","group":"m1","tag":"m1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"読書ランプ → ミラ → うすれた本。","when":"一つめ　（進みぐあいで かわる）","file":"act3","line":23}
-{"id":"ch02-03865","part":"SCRIPT","group":"m1","tag":"m1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"三つの星を どんなふうに 飾りたい？","when":"一つめ　（進みぐあいで かわる）","file":"act3","line":24}
-{"id":"ch02-03866","part":"SCRIPT","group":"m1","tag":"m1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"光る星を ふやしても、ルフで 浮かせてもいい。今のままでも 仕上げられるよ。","when":"一つめ　（進みぐあいで かわる）","file":"act3","line":24}
-{"id":"ch02-03867","part":"SCRIPT","group":"m1","tag":"m1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"左、中央、右。どの星に さわっても「三つの星を仕上げる」を えらべるよ。","when":"一つめ　（進みぐあいで かわる）","file":"act3","line":24}
-{"id":"ch02-00300","part":"SCRIPT","group":"m1","tag":"m1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"紙は燃える。ほしいのは、明るさだけだね。","when":"一つめ　（進みぐあいで かわる）","file":"act3","line":25}
-{"id":"ch02-03267","part":"SCRIPT","group":"m1","tag":"m1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"「どれを」は 明るいもの。三つまとめるなら、フィンの札の「持ち物」も使える。","when":"一つめ　（進みぐあいで かわる）","file":"act3","line":25}
-{"id":"ch02-03268","part":"SCRIPT","group":"m1","tag":"m1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"読書ランプ → ミラ → 紙の星へ。ルミで直接でも。浮く高さも 写せるよ。","when":"一つめ　（進みぐあいで かわる）","file":"act3","line":25}
+{"id":"ch02-03792","part":"SCRIPT","group":"m1","tag":"m1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"さし絵を 見て。うすれたのは、なんの字だろう。","when":"一つめ","file":"act3","line":23}
+{"id":"ch02-03793","part":"SCRIPT","group":"m1","tag":"m1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"その字は、この教室の どこかに まだ 残っている。光らせるだけでは、字は もどらない。","when":"二つめ","file":"act3","line":23}
+{"id":"ch02-03794","part":"SCRIPT","group":"m1","tag":"m1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"読書ランプ → ミラ → うすれた本。","when":"三つめ","file":"act3","line":23}
+{"id":"ch02-00300","part":"SCRIPT","group":"m1","tag":"m1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"紙は燃える。ほしいのは、明るさだけだね。","when":"一つめ","file":"act3","line":25}
+{"id":"ch02-03267","part":"SCRIPT","group":"m1","tag":"m1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"「どれを」は 明るいもの。三つまとめるなら、フィンの札の「持ち物」も使える。","when":"二つめ","file":"act3","line":25}
+{"id":"ch02-03268","part":"SCRIPT","group":"m1","tag":"m1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"読書ランプ → ミラ → 紙の星へ。ルミで直接でも。浮く高さも 写せるよ。","when":"三つめ","file":"act3","line":25}
+{"id":"ch02-03865","part":"SCRIPT","group":"m1","tag":"m1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"三つの星を どんなふうに 飾りたい？","when":"一つめ","file":"act3","line":24}
+{"id":"ch02-03866","part":"SCRIPT","group":"m1","tag":"m1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"光る星を ふやしても、ルフで 浮かせてもいい。今のままでも 仕上げられるよ。","when":"二つめ","file":"act3","line":24}
+{"id":"ch02-03867","part":"SCRIPT","group":"m1","tag":"m1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"左、中央、右。どの星に さわっても「三つの星を仕上げる」を えらべるよ。","when":"三つめ","file":"act3","line":24}
 {"id":"ch02-00301","part":"SCRIPT","group":"m1","tag":"m1.go","kind":"道案内","who":"","mood":"","alias":"","text":"放課後、教室で 市の飾りを 作ろう","when":"","file":"act3","line":13}
 {"id":"ch02-03795","part":"SCRIPT","group":"m1","tag":"m1.coach","kind":"お手本","who":"","mood":"","alias":"","text":"字を写す","when":"押した時だけ","file":"act3","line":26}
 {"id":"ch02-03270","part":"SCRIPT","group":"m1","tag":"m1.coach","kind":"お手本","who":"","mood":"","alias":"","text":"写せる字が一つなら、そのまま行き先へ。","when":"押した時だけ","file":"act3","line":26}
@@ -422,12 +422,12 @@
 {"id":"ch02-03357","part":"SCRIPT","group":"j2","tag":"j2.goal","kind":"めあて","who":"","mood":"","alias":"","text":"低いそりから 曲がる向きが 見えるように","when":"（進みぐあいで かわる）","file":"act4","line":42}
 {"id":"ch02-03358","part":"SCRIPT","group":"j2","tag":"j2.goal","kind":"めあて","who":"","mood":"","alias":"","text":"赤い荷車に 曲がる向きを 知らせよう","when":"（進みぐあいで かわる）","file":"act4","line":42}
 {"id":"ch02-03359","part":"SCRIPT","group":"j2","tag":"j2.goal","kind":"めあて","who":"","mood":"","alias":"","text":"二台に 曲がる向きを 知らせよう","when":"（進みぐあいで かわる）","file":"act4","line":42}
-{"id":"ch02-03360","part":"SCRIPT","group":"j2","tag":"j2.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"矢印は二つ。明るくして、その車から 見えるか 確かめよう。","when":"一つめ　（進みぐあいで かわる）","file":"act4","line":45}
-{"id":"ch02-03361","part":"SCRIPT","group":"j2","tag":"j2.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"そりの目線だと 雪がじゃまだ。目印の高さを変えてもいい。","when":"一つめ　（進みぐあいで かわる）","file":"act4","line":45}
-{"id":"ch02-03767","part":"SCRIPT","group":"j2","tag":"j2.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"街灯の芯は ぬれているよ。イグで乾かして、もう一度 イグで点火。","when":"一つめ　（進みぐあいで かわる）","file":"act4","line":45}
-{"id":"ch02-03768","part":"SCRIPT","group":"j2","tag":"j2.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"轍が見えた。あとは 矢印に、熱くない光を。","when":"一つめ　（進みぐあいで かわる）","file":"act4","line":45}
-{"id":"ch02-03769","part":"SCRIPT","group":"j2","tag":"j2.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"芯は乾いた。イグで 火がつくよ。矢印には ランプの光を 借りてもいい。","when":"一つめ　（進みぐあいで かわる）","file":"act4","line":45}
-{"id":"ch02-03363","part":"SCRIPT","group":"j2","tag":"j2.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"手持ちのランプから、それぞれの矢印に ミラで 光を。奥は ルフで上げるか、雪に イグ。","when":"一つめ　（進みぐあいで かわる）","file":"act4","line":45}
+{"id":"ch02-03360","part":"SCRIPT","group":"j2","tag":"j2.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"矢印は二つ。明るくして、その車から 見えるか 確かめよう。","when":"一つめ","file":"act4","line":45}
+{"id":"ch02-03769","part":"SCRIPT","group":"j2","tag":"j2.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"芯は乾いた。イグで 火がつくよ。矢印には ランプの光を 借りてもいい。","when":"二つめ","file":"act4","line":45}
+{"id":"ch02-03363","part":"SCRIPT","group":"j2","tag":"j2.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"手持ちのランプから、それぞれの矢印に ミラで 光を。奥は ルフで上げるか、雪に イグ。","when":"三つめ","file":"act4","line":45}
+{"id":"ch02-03767","part":"SCRIPT","group":"j2","tag":"j2.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"街灯の芯は ぬれているよ。イグで乾かして、もう一度 イグで点火。","when":"二つめ","file":"act4","line":45}
+{"id":"ch02-03768","part":"SCRIPT","group":"j2","tag":"j2.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"轍が見えた。あとは 矢印に、熱くない光を。","when":"二つめ","file":"act4","line":45}
+{"id":"ch02-03361","part":"SCRIPT","group":"j2","tag":"j2.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"そりの目線だと 雪がじゃまだ。目印の高さを変えてもいい。","when":"二つめ","file":"act4","line":45}
 {"id":"ch02-03364","part":"SCRIPT","group":"j2","tag":"j2.go","kind":"道案内","who":"","mood":"","alias":"","text":"町の西口を照らして、ふた組を 市へ","when":"","file":"act4","line":42}
 {"id":"ch02-03365","part":"SCRIPT","group":"j2","tag":"j2.intro","kind":"台詞","who":"lamper","mood":"normal","alias":"","text":"広場は こんなに 明るいのに……。ランプは 守ったぞ。こいつの光が 使えるかい？","when":"はじめ","file":"act4","line":43}
 {"id":"ch02-03366","part":"SCRIPT","group":"j2","tag":"j2.intro","kind":"台詞","who":"fin","mood":"think","alias":"","text":"ふた組とも、ここで どっちに曲がればいいか 分かれば……。","when":"はじめ","file":"act4","line":44}

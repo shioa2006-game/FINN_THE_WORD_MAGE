@@ -1147,10 +1147,10 @@
     });
   }
   // 霜の窓の寄り。中庭の絵の上の霜を、にじむ穴で抜く。字の一枚だけは最後まで白い。
-  let yard,rime,hole;
+  let rime,hole;
   const spot=[0,-34];
   A.yard=async()=>{
-    yard=await WinterGrounds.prepare('court',C.view(w,'court'));
+    await A.yardLights();
     if(rime)return;
     rime=P.canvas(1032,428);hole=P.canvas(1032,428);
     const c=rime.getContext('2d');
@@ -1198,7 +1198,7 @@
     at(g,-spot[0]*.9*near,26*near,z,0,()=>{
       const open=H.clamp((u-.13)/.62,0,1);
       // 窓が現れるあいだは霜だけ。溶け始めてから、外が見える。
-      if(yard&&open)g.drawImage(yard,566,70,1000,413,-390,-161,780,322);
+      if(open)A.dayWindow(g);
       else rr(g,-392,-163,784,326,0,'#e9f5ff');
       for(let i=0;i<30;i++){
         const y=(H.hash(i*13)*330+u*(70+i%5*16))%330-165;

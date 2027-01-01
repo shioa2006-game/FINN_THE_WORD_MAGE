@@ -109,7 +109,11 @@
     if(e.s.hid && decision(e))info.note='影に ノン・ニルを かけて、姿を もどそう。';
     if(C.vials[k])info.text='「'+C.vials[k].voice+'」';
     if(e.d.owner) info.note=C.tags[e.d.owner].label+'の縫い取り　'+(e.s.returned?'返した':e.s.wet?'ぬれている':'乾いている');
-    if(k==='frostpane'&&w.step==='w1'&&(!e.s.ice||e.s.hid))info.text='窓の むこうは、雪の中庭。……字だけが、ガラスに 残っている。';
+    if(k==='frostpane'){
+      if(e.s.hid)info.text='窓の 向こうに、雪の中庭が 見える。';
+      else if(e.s.ice)info.text=C.things.frostpane.t;
+      else if(!C.when(w,'step>=w5'))info.text='窓の むこうは、雪の中庭。……字だけが、ガラスに 残っている。';
+    }
     if(k==='wall5'&&e.s.hid)info.text='石の壁に、扉の形をした影が 重なっている。';
     if(k==='greatmirror'&&w.step==='j6b')info.text=e.s.dim?'暗い鏡。来客帳と同じ 銀の留め金が 光っている。':'フィンと ロッタの顔。その横に、一人ぶんのすきま。来客帳と同じ 銀の留め金が 光っている。';
     if(k==='nils'&&w.step==='j4'&&e.s.hid){
