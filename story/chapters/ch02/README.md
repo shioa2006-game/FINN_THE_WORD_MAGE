@@ -1,17 +1,17 @@
 # 第二章　名の塔　詳細設計
 
-**v0.8.1　制作担当向け。以下は結末を含む。**　[物語の索引](../../README.md) ・ [第一章の終わり](../ch01/END_STATE.md) ・ [原稿 v0.3](../../../docs/phase5-6/FINN_Phase5.5-E_Chapter2_Storyline_v0.3.md) ・ [決定記録](../../07_DECISIONS.md#winter56) ・ [v0.6.2 の改善](../../07_DECISIONS.md#winter58) ・ [体験の改善 DEC-161〜168](../../07_DECISIONS.md#winter511) ・ [体験の検証](../../../docs/phase5-11-b/README.md) ・ [進行操作と再開](../../../docs/phase5-12-a1/README.md)
+**Phase 5.12-A-3　制作担当向け。以下は結末を含む。**　[物語の索引](../../README.md) ・ [第一章の終わり](../ch01/END_STATE.md) ・ [原稿 v0.3](../../../docs/phase5-6/FINN_Phase5.5-E_Chapter2_Storyline_v0.3.md) ・ [決定記録](../../07_DECISIONS.md#winter56) ・ [v0.6.2 の改善](../../07_DECISIONS.md#winter58) ・ [体験の改善 DEC-161〜168](../../07_DECISIONS.md#winter511) ・ [体験の検証](../../../docs/phase5-11-b/README.md) ・ [進行操作と再開](../../../docs/phase5-12-a1/README.md) ・ [ランタンの応答 DEC-170](../../../docs/phase5-12-a3/README.md)
 
 ## ひと晩、灯り番を代わる
 
-オーケの名を呼ぶと毛布の下から声がする。寮から灯りを送ると七つ目の窓が返す。吹雪の中で家族に道を示した三人は、塔にいる人の仕事を知り、自分たちで交代を申し出る。最後の点呼で仲間の名を呼ぶとき、プレイヤーはもう、返事のある冬を知っている。
+オーケの名を呼ぶと毛布の下から声がする。寮の窓辺でランタンを浮かせると、少し遅れて七つ目の塔の灯りも浮かぶ。吹雪の中で家族に道を示した三人は、塔にいる人の仕事を知り、自分たちで交代を申し出る。冬至の夜、寮から呼びかけるオーケに、今度はフィンが塔から返事をする。最後の点呼で仲間の名を呼ぶとき、プレイヤーはもう、返事のある冬を知っている。
 
 [五幕・エピローグの進行表](SCENES.md)で場面番号と中断点を照合する。物語は全24場面。S10は任意で、進行IDは本筋と自由探索を合わせて46。番号順に全部こなす必要はない。
 
 | 調べること | 現行資料 |
 |---|---|
 | 本筋・任意の会話・反応 | [台本](SCRIPT.md) ・ [任意会話](OPTIONAL.md) ・ [反応集](REACTIONS.md)。操作の結果で組み立てる文は [探索の処理](../../../js/ch2-play.js) も参照 |
-| 魔法と昼夜 | [名ざしとミラ](MAGIC.md) ・ [場所](PLACES.md) ・ [配置・数値とID](../../../lab/content-phase5-3-a1/docs/CATALOG.md) |
+| 魔法と昼夜 | [名ざしとミラ](MAGIC.md) ・ [窓辺のランタン](MAGIC.md#lantern) ・ [場所](PLACES.md) ・ [配置・数値とID](../../../lab/content-phase5-3-a1/docs/CATALOG.md) |
 | 戦闘・成長・寄り道 | [戦闘](BATTLE.md) ・ [寄り道](SIDE.md) |
 | 次章に渡す事実 | [終了時点の情報差](END_STATE.md) ・ [伏線](../../05_FORESHADOWING.md) |
 | 実装と確認範囲 | [制作記録](../../../docs/phase5-6/README.md) ・ [確認結果](../../../docs/phase5-6/VERIFICATION.md) ・ [画面](../../../docs/phase5-6/ART.md) |

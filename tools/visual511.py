@@ -27,7 +27,7 @@ def land(step, place, *flags):
       S.step=step;S.phase=Ch2.part(step).ph;S.place=place;
       S.exp=2050;S.words=H.WORD_ORDER.slice();S.tags=Ch2.TAGS.slice();
       const after=k=>Ch2.order(step)>Ch2.order(k);
-      Object.assign(S.f,{sel:1,tagbook:1,signal:5,['in_'+step]:1});
+      Object.assign(S.f,{sel:1,tagbook:1,lanternScene:1,['in_'+step]:1});
       if(after('o1c'))S.f.doorOpen=1;
       if(after('o2c'))S.f.took=1;
       if(after('m1'))S.f.stars=[{light:1},{light:1,fly:1},{light:0}];

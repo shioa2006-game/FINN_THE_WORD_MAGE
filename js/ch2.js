@@ -79,7 +79,7 @@
         default:
           B.stageLine?.(q);
           try { B.detailLine?.(q); await ST.play(line); }
-          finally { B.endDetail?.(q); }
+          finally { B.endDetail?.(q); B.art?.endWave?.(); }
       }
     }
   }

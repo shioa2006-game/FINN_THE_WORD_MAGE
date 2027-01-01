@@ -8,11 +8,25 @@ const DIR = path.join(ROOT, 'story/chapters/ch02'), B = C.beasts(HV), SRC = Obje
 const find = (t, files) => { const k = t.split('\n')[0].trim(); if (!k) return null; const key = files + k, from = seen.get(key); let any = null; for (const f of files.length ? files : ORDER) for (let i = 0; i < SRC[f].length; i++) if (SRC[f][i].includes(k)) { any = any || [f, i + 1]; if (!from || ORDER.indexOf(f) > ORDER.indexOf(from[0]) || f === from[0] && i + 1 > from[1]) { seen.set(key, [f, i + 1]); return [f, i + 1]; } } return any; };
 const literals = f => [...String(f).matchAll(/'((?:[^'\\]|\\.)*)'|`([^`]*)`/g)].map(m => (m[1] ?? m[2]).replace(/\\n/g, '\n')).filter(t => /[ぁ-んァ-ヶ一-龠]/.test(t)), names = { fin: 'フィン', lotta: 'ロッタ', nils: 'ニルス' };
 let part, group, files = []; const nameOf = k => names[k] || (C.tags[k] && C.tags[k].label) || (C.things[k] && C.things[k].name) || (B[k] && B[k].name) || (HV.things[k] && HV.things[k].name) || k, place = id => (C.places[id] || {}).name || (HV.scenes && HV.scenes[id] || {}).name || { class: 'ウル語教室', library: '大図書館', greenhouse: '大温室', lounge: '談話室', court: '中庭', hall: '大広間', hill: '風車の丘', town: 'ソルベリの町', village: 'ミルデ村', forest: 'シダルの森', gorge: '石橋の谷', ruin1: '遺跡', ruin2: '遺跡の書庫' }[id] || id;
-const row = (tag, kind, text, o = {}) => { if (text === undefined || text === null || text === '') return; if (typeof text === 'function') { literals(text).forEach(t => (/\|/.test(t) && /^\s*(-|[a-zA-Z0-9]+)(:|\|)/.test(t) ? script(tag, t, (o.when ? o.when + '　' : '') + '（進みぐあいで かわる）') : row(tag, kind, t, { ...o, when: (o.when ? o.when + '　' : '') + '（進みぐあいで かわる）' }))); return; } const at = find(String(text), o.files || files) || find(String(text), []) || [ORDER[0], 1]; rows.push({ part, group, tag, kind, who: o.who || '', mood: o.mood || '', alias: o.alias || '', text: String(text), when: o.when || '', file: at[0], line: at[1] }); };
+const row = (tag, kind, text, o = {}) => { if (text === undefined || text === null || text === '') return; if (typeof text === 'function') { literals(text).forEach(t => (/\|/.test(t) && /^\s*(-|[a-zA-Z0-9]+)(:|\|)/.test(t) ? script(tag, t, (o.when ? o.when + '　' : '') + '（進みぐあいで かわる）') : row(tag, kind, t, { ...o, when: (o.when ? o.when + '　' : '') + '（進みぐあいで かわる）' }))); return; } const at = find(o.source || String(text), o.files || files) || find(String(text), []) || [ORDER[0], 1]; rows.push({ part, group, tag, kind, who: o.who || '', mood: o.mood || '', alias: o.alias || '', text: String(text), when: o.when || '', file: at[0], line: at[1] }); };
 const script = (tag, t, when) => { if (!t) return; if (typeof t === 'function') { literals(t).forEach(x => script(tag, x, (when ? when + '　' : '') + '（進みぐあいで かわる）')); return; } const cond = []; C.lines(t).forEach(ln => { const w = [when, ...cond].filter(Boolean).join('　'); if (ln[0] === '@') { const [k, ...a] = ln.slice(1).split(' '); if (k === 'if') { cond.push('もし ' + a.join(' ')); return; } if (k === 'else') { cond.push('ちがえば（' + (cond.pop() || '').replace('もし ', '') + '）'); return; } if (k === 'end') { cond.pop(); return; } row(tag, '指示', ln, { when: w }); return; } const p = C.parse(ln); row(tag, p.who === '-' ? '地の文' : '台詞', p.text, { who: p.who === '-' ? '' : p.who, mood: p.mood, alias: p.name, when: w }); }); };
 const auto = (tag, kind, t, when) => typeof t === 'string' && /^\s*(-|@|[a-zA-Z0-9]+(:[^|]*)?\|)/.test(t) ? script(tag, t, when) : row(tag, kind, t, { when }), sect = {}, open = (p, g, title, src) => { part = p; group = g; files = src || []; (sect[p] = sect[p] || []).push([g, title]); };
 
 // ---- 台本 ----
+// ランタンは同じ段でも点灯・消灯や魔法の状態に合わせて手掛かりが変わる。
+function hintsOf(p) {
+  if(!['w5','w5b','w5c','w5d','j7'].includes(p.id))return [].concat(p.hints||[]).map((t,i)=>[i,t]);
+  const seen=new Set(), out=[];
+  for(const s of [{fire:+(p.id!=='w5'),up:+(p.id==='w5c')},{fire:1},{fire:1,heavy:1},{},{up:1},{wet:1},{ice:1},{hid:1}]){
+    for(const known of [false,true]){
+      const values=p.hints({step:p.id,g:()=>({s}),knows:()=>known});
+      values.forEach((h,i)=>{
+        if(!seen.has(h)){seen.add(h);out.push([i,h,h.split('　ルミの光でも')[0]]);}
+      });
+    }
+  }
+  return out;
+}
 function decision(p) {
   const d = C.decisions[p.id];
   if (!d) return;
@@ -22,7 +36,7 @@ function decision(p) {
   row(tag, '台詞', d.ask, { ...o, who: d.speaker || 'fin', mood: d.mood || 'normal' });
   for (const label of [d.stay, d.accept || d.label]) row(tag, '選択肢', label, o);
 }
-C.scenes.forEach(s => { open('SCRIPT', s.id, `${s.id}　${s.title || ''}　${s.ph} / ${s.at}`, ORDER.filter(f => f.startsWith('act'))); s.parts.forEach(p => { const T = k => p.id + '.' + k; row(T('goal'), 'めあて', p.goal); [].concat(p.hints || []).forEach((h, i) => row(T('hints'), 'しるべ', h, { when: ['一つめ', '二つめ', '三つめ'][i] })); row(T('go'), '道案内', p.go); if (p.coach) { row(T('coach'), 'お手本', p.coach.title, { when: '押した時だけ' }); p.coach.lines.forEach(t => row(T('coach'), 'お手本', t, { when: '押した時だけ' })); } script(T('intro'), p.intro, 'はじめ'); Object.entries(p.talks || {}).forEach(([k, t]) => script(T('talk'), t.txt, nameOf(k) + 'に話す')); [].concat(p.calls || []).forEach((t, i) => auto(T('calls'), '反応', t, '呼んだ時 ' + (i + 1))); if (p.near) literals(p.near).forEach(t => auto(T('near'), '惜しい時', t, '惜しい結果のあと')); decision(p); if (C.puzzleAt?.(p.id)) { row(T('puzzle'), '成立条件', C.puzzleAt(p.id).judge, { files: ['puzzles'] }); C.puzzleAt(p.id).ways.forEach(q => row(T('ways'), q.must ? '必須語の解' : '別解', q.t, { files: ['puzzles'] })); } script(T('outro'), p.outro, 'できたあと'); }); });
+C.scenes.forEach(s => { open('SCRIPT', s.id, `${s.id}　${s.title || ''}　${s.ph} / ${s.at}`, ORDER.filter(f => f.startsWith('act'))); s.parts.forEach(p => { const T = k => p.id + '.' + k; row(T('goal'), 'めあて', p.goal); hintsOf(p).forEach(([n,t,source]) => {row(T('hints'), 'しるべ', t, { source, when: ['一つめ', '二つめ', '三つめ'][n] });}); row(T('go'), '道案内', p.go); if (p.coach) { row(T('coach'), 'お手本', p.coach.title, { when: '押した時だけ' }); p.coach.lines.forEach(t => row(T('coach'), 'お手本', t, { when: '押した時だけ' })); } script(T('intro'), p.intro, 'はじめ'); Object.entries(p.talks || {}).forEach(([k, t]) => script(T('talk'), t.txt, nameOf(k) + 'に話す')); [].concat(p.calls || []).forEach((t, i) => auto(T('calls'), '反応', t, '呼んだ時 ' + (i + 1))); if (p.near) literals(p.near).forEach(t => auto(T('near'), '惜しい時', t, '惜しい結果のあと')); decision(p); if (C.puzzleAt?.(p.id)) { row(T('puzzle'), '成立条件', C.puzzleAt(p.id).judge, { files: ['puzzles'] }); C.puzzleAt(p.id).ways.forEach(q => row(T('ways'), q.must ? '必須語の解' : '別解', q.t, { files: ['puzzles'] })); } script(T('outro'), p.outro, 'できたあと'); }); });
 // ---- 任意の文 ----
 open('OPTIONAL', 'talk', 'いつもの会話', ['talks']); Object.entries(C.talk).forEach(([k, g]) => g.forEach(([x, l]) => l.forEach(t => script(k, t, typeof x === 'function' ? '条件つき' : x || 'いつでも'))));
 open('OPTIONAL', 'duo', '人どうしの会話', ['talks']); C.duo.forEach(d => script('duo.' + d.id, d.txt, `${place(d.at)}　${d.if || ''}`));

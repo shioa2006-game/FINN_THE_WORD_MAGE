@@ -400,7 +400,7 @@ def free():
         assert p.evaluate("Ch2.FREE.includes(w.ph)")
         if step=='xx':
             assert p.evaluate("!!w.F('white_pupilB')&&!!w.F('cleared')")
-            # 出発前に「支度をする」で話すと、章末でも話しかけた回数は引き継がれる。
+            # 出発前に「もう少し支度をする」で話すと、章末でも話しかけた回数は引き継がれる。
             # 先頭の台詞に固定せず、その回数から一巡して章末専用の全行に戻れるか確認する。
             lines,n=p.evaluate("""()=>[Ch2.talk.lotta.find(([x])=>x==='step=xx')[1]
               .map(x=>x.split('|')[1]), w.n('t_lotta')]""")
@@ -424,8 +424,15 @@ def free():
         assert 'fight_usagi3' in actions('u1')
         print(step,'昼・かくれんぼの開始、任意戦の入口 OK',flush=True)
     start('x1')
-    signal,day=p.evaluate("[w.F('signal'),w.F('day')]")
-    assert p.evaluate("Ch2.lights(w)===w.F('signal')&&Ch2.night(w)")
+    day=p.evaluate("w.F('day')")
+    assert p.evaluate("Ch2.night(w)")
+    if not args.before:
+        assert p.evaluate("w.F('answered') && Ch2.lanternLit(w.g('marketLamp')) && !!w.s('marketLamp').up")
+        touch('marketLamp')
+        word('non')
+        word('ruf')
+        cast('帰寮後にランタンを下ろす')
+        assert not p.evaluate("!!w.s('marketLamp').up")
     court('x1',True)
     go('tw7')
     assert 'sea' in actions('watchChair')
@@ -438,15 +445,15 @@ def free():
         return
     assert p.evaluate("!Ch2.night(w)")
     reload('x1')
-    assert p.evaluate("!Ch2.night(w)&&w.place==='lounge'&&!!w.F('sea')&&!!w.g('pupilB')&&!w.g('lampMoon')")
+    assert p.evaluate("!Ch2.night(w)&&w.place==='lounge'&&!!w.F('sea')&&!!w.g('pupilB')")
     shot('rest-day')
     go('tw7')
     assert 'sea' not in actions('watchChair')
     rest()
     assert p.evaluate("Ch2.night(w)")
     reload('x1')
-    assert p.evaluate("Ch2.night(w)&&w.place==='lounge'&&Ch2.lights(w)===w.F('signal')")
-    assert p.evaluate("[w.F('signal'),w.F('day')]")==[signal,day]
+    assert p.evaluate("Ch2.night(w)&&w.place==='lounge'&&Ch2.lanternLit(w.g('marketLamp'))&&!w.s('marketLamp').up")
+    assert p.evaluate("!!w.F('answered')") and p.evaluate("w.F('day')")==day
     go('tw7')
     assert 'sea' in actions('watchChair')
     rest()

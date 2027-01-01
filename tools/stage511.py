@@ -29,7 +29,7 @@ def land(step, place, *flags):
       const H=HV,s=Ch2.carry(H.newState());
       s.step=step;s.phase=Ch2.part(step).ph;s.place=place;
       s.exp=2050;s.words=H.WORD_ORDER.slice();s.tags=Ch2.TAGS.slice();
-      Object.assign(s.f,{sel:1,tagbook:1,signal:5,['in_'+step]:1});
+      Object.assign(s.f,{sel:1,tagbook:1,lanternScene:1,['in_'+step]:1});
       for(const f of flags)s.f[f]=1;
       H.ui.closeCard();H.ui.clearSpell();H.chapters.select(s);H.S=s;
       H.$('#toast').replaceChildren();H.$('#log').replaceChildren();

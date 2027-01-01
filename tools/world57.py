@@ -84,7 +84,7 @@ def snapshot():
     return p.evaluate("""() => {
       const H=HV, col=H.flow.collection(), past=(H.store.past||H.store.read)(1);
       return [past.raw,H.S.f.ch1,H.S.white,col.white,col.side,H.S.exp,H.S.coin,H.S.bag,
-              H.S.f.white_pupilB||0,H.S.f.signal||0,H.S.f.stars,H.S.tags];
+              H.S.f.white_pupilB||0,H.S.f.answered||0,H.S.f.stars,H.S.tags];
     }""")
 
 
@@ -288,7 +288,7 @@ def advance(label, first):
       const H=HV;
       H.S.step='q1'; H.S.phase=Ch2.part('q1').ph; H.S.f.in_q1=1;
       H.S.f.stars=[{light:1,fly:0},{light:0,fly:1},{light:0,fly:0}];
-      H.S.f.signal=2; H.save();
+      H.S.f.lanternScene=1; H.save();
     }""")
     check_world(label)
     if label == 'required':

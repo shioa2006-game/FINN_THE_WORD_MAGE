@@ -20,18 +20,19 @@ args = opts.parse_args()
 w,h=map(int,args.size.split('x'))
 out=Path(os.environ['TMPDIR'])/args.size
 out.mkdir(exist_ok=True,parents=True)
-steps="""w1.lounge w2.court w2.court:f_snowball w3.class w3b.class:lift w3c.class:return w4.lounge w4.lounge:found w5.lounge:+lampRound:+lampStar
+steps="""w1.lounge w2.court w2.court:f_snowball w3.class w3b.class:lift w3c.class:return w4.lounge w4.lounge:found w5.lounge
+w5b.lounge:+marketLamp w5c.lounge:+marketLamp:^marketLamp w5d.lounge:+marketLamp
 o1b.hall o1c.court o2.tw1 o2c.tw1 o3b.tw2:f_mogomogo o4.lounge m1.class m1.class:+star1:^star1 q1.tw3 q2.tw4 q2.tw4:village_lit q4.landing
 e1.town e1.lounge e1b.west e1c.lounge j1.town j1b.tw5 j2.west j2.west:passed1:+arrowFar j2.west:passed2:snowclear:^arrowFar
 j2.west:passed1:passed2:~family:~maren_run
 j3.town j3b.court j4.court:hiding j4.court j5.tw5 j5b.tw6 j6b.tw7 j6b.tw7:trace j6b.tw7:mirror3
-j7.tw7:master:+lampMoon j7.tw7:master:answered:+lampRound:+lampStar j7b.tw7:answered:~shift j7b.tw7:answered:dawn
-y1.town y2.home x1.lounge:+lampRound:+lampStar x1.tw7 x1b.lounge x2.class:awake x2.class:awake:white_pupilB:~seat xx.class xx.class:q_reading2
+j7.tw7:master j7.tw7:master:answered:^towerLamp j7b.tw7:answered:~shift j7b.tw7:answered:dawn
+y1.town y2.home x1.lounge:answered:+marketLamp:^marketLamp x1.tw7 x1b.lounge x2.class:awake x2.class:awake:white_pupilB:~seat xx.class xx.class:q_reading2
 xx.hall xx.library:q_libra xx.town xx.court xx.lake xx.home xx.tw7""".split()
-cuts={'e1b.west':['letters'],'e1c.lounge':['mark'],'j1b.tw5':['blizzard'],'j2.west':['low'],
+cuts={'e1b.west':['letters'],'j1b.tw5':['blizzard'],'j2.west':['low'],
       'o4.lounge':['soup','tune'],'q2.tw4:village_lit':['meal'],'x1b.lounge':['writeArm'],
       'x2.class:awake':['awake','bleach'],'j4.court':['chest'],'j5b.tw6':['clasp'],
-      'j7.tw7:master:+lampMoon':['wick'],'x1.tw7':['sea']}
+      'j7.tw7:master':['wick'],'x1.tw7':['sea']}
 init="""async ()=>{
   const H=HV;
   H.noSave=true;H.speed=30;H.auto=true;H.autoPick=0;
@@ -45,7 +46,7 @@ load="""async ([id,place,flags])=>{
   const after=k=>Ch2.order(id)>Ch2.order(k);
   s.f.sel=1;s.f['in_'+id]=1;
   if(after('w3c'))s.f.tagbook=1;
-  if(after('w5d'))s.f.signal=5;
+  if(after('w4'))s.f.lanternScene=1;
   if(after('o1c'))s.f.doorOpen=1;
   if(after('o2c'))s.f.took=1;
   if(after('m1'))s.f.stars=[{light:1},{light:1,fly:1},{light:0}];

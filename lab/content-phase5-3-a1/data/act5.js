@@ -76,8 +76,9 @@
       -|銀色の髪が ぴょんと はねている。三人が笑うと、鏡の中の三人も 笑った。奥に 窓が見えた。`
   }]});
   C.scene({id:'j7',ph:'solstice',at:'tw7',title:'影の人の、最初の冬',parts:[{
-    goal:w=>'寮の窓に「'+C.shape(w.F('signal'))+'」を 返そう',
-    intro:`-|欠けた星の 留め金が光った。窓の そばに、女の人の影が 立っていた。
+    goal:'窓辺の ランタンで オーケに 返事をしよう',
+    intro:`@cue waitingWindow
+      -|欠けた星の 留め金が光った。窓の そばに、女の人の影が 立っていた。
       @if !staffWorn
       -|荷物の中でも 星が光った。フィンは 影ぼうしの杖を 取り出した。
       @end
@@ -102,24 +103,20 @@
       fin:think|どうして、名前まで 隠れたんですか？　学院に、「思い出せば、病ももどる」って 言いつけが……。
       kagebito:normal:名の塔の主|……そこは、まだ、うまく 言えないの。
       -|名前を 言おうとする唇が動いた。音が出ない。紙にも 何も残らない。フィンは 名札帳を そっと閉じた。
-      nils:normal|……寮の窓、見えますか？
-      kagebito:happy:名の塔の主|ええ。あの晩、月だけにしたの、だあれ？
-      @cue shadow
-      kagebito:normal:名の塔の主|いつもは、こうやって、わたしの影で お返事するの。
-      lotta:happy|じゃあ、今夜は こっち、座ってて！
-      -|道の灯りは そのままに、三人で 小戸をおろした。遠い寮の窓に、四人の印。オーケだ。`,
-    hints:w=>['寮から見たときと 左右が逆。雪に映った 形を見よう。','寮と同じ イグでも、小戸を上げても、光を借りてもいい。余分なところは 閉じよう。','「'+C.shape(w.F('signal'))+'」だけに ルフ。ノン・ルフで閉じる。光の写しは ノン・ミラでも消せる。'],
-    test:w=>C.lights(w)===w.F('signal'),
-    near:(w,c)=>{
-      if(!C.isCast(c))return null;
-      const now=C.lights(w), want=w.F('signal'), extra=now&~want, lack=want&~now;
-      return !now?['lotta','think','三つとも 暗いよ。寮のときみたいに、一つ ともしてみよう。']:
-        extra&&lack?['nils','think','……左右が 逆に なってるのかも。雪の上の 形で たしかめよう。']:
-        extra?['lotta','think','オーケ、型を 掲げ直してる！　いらない光が あるかな？']:
-        ['lotta','happy','もうちょっと。点いたところは、わたしが 押さえとく！'];
-    },
+      nils:wow|……あっ。
+      lotta:think|どうしたの？
+      nils:normal|寮の窓。見て。
+      @cue dormCall
+      fin:happy|……オーケだ。
+      kagebito:happy:名の塔の主|あの晩、わたしが お返事に使ったのは、こっちの 小さなランタンよ。
+      fin:brave|……今度は、ぼくが。`,
+    hints:w=>C.lanternHint(w),test:w=>C.lanternAnswer(w),
     outro:`@set answered
-      -|オーケが 両手を振った。足もとには、市から 持ち帰った 三つの星。
+      @cue waveWindow
+      lotta:happy|おーーーーい！　ここにいるよー！
+      @cue dormJoy
+      nils:happy|……あんなに、何回も。
+      kagebito:happy:名の塔の主|ふふ。……わたしも、もう一度 上げてくれたとき、ああしたかったわ。
       @cue wick`
   },{goal:'今夜は 三人が 灯り番',test:()=>true,
     intro:`fin:normal|校長先生が、何か、足りないものは ありませんか、って。

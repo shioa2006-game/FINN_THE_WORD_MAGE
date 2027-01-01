@@ -8,11 +8,17 @@
   const script = t => C.lines(txt(t) || '').map(ln => { if (ln[0] === '@') { const [k, ...a] = ln.slice(1).split(' '), f = ['if', 'else', 'end'].includes(k); return el('div', { className: 'ln ' + (f ? 'if' : 'cmd') }, el('b'), el('span', { textContent: `${CMD[k] || k}　${a.join(' ')}` })); } const i = ln.indexOf('|'), [a, f, n] = ln.slice(0, i).split(':'), nar = a === '-'; return el('div', { className: 'ln' + (nar ? ' nar' : '') }, el('b', {}, nar ? '' : n || who(a), !nar && FACE[f] ? el('small', { textContent: FACE[f] }) : ''), el('span', { textContent: ln.slice(i + 1) })); });
   const h2 = (t, id) => el('h2', { textContent: t, id: id || '' }), h3 = t => el('h3', { textContent: t }), p = t => el('p', { textContent: t }), ul = l => el('ul', {}, l.map(t => el('li', {}, t))), table = (head, rows) => el('table', {}, el('tr', {}, head.map(t => el('th', { textContent: t }))), rows.map(r => el('tr', {}, r.map((c, i) => el('td', { className: i ? '' : 'k' }, ...(c && c.nodeType ? [c] : Array.isArray(c) ? c : [String(c ?? '')]))))));
   const GR = new Map(WinterGrounds.list.map(e => [e.id, e.name])), where = id => C.places[id] ? C.places[id].name || GR.get(id) || id : id;
-  const hints = q => typeof q.hints === 'function' ? q.hints(wEnd) || [] : q.hints || [];
+  const hints = q => {
+    if(typeof q.hints!=='function')return q.hints||[];
+    if(!['w5','w5b','w5c','w5d','j7'].includes(q.id))return q.hints(wEnd)||[];
+    const w=S.world(q.id);
+    w.ents=[{id:q.id==='j7'?'towerLamp':'marketLamp',s:{fire:+(q.id!=='w5'),up:+(q.id==='w5c')}}];
+    return q.hints(w);
+  };
   const PAGES = {};
   const page = (id, name, make, group) => { PAGES[id] = { name, make, group }; };
 
-  // 本編と同じ表を読む。制作室の試写や保存には触れず、灯具の組み合わせだけを変えて問いを並べる。
+  // 本編と同じ表を読む。制作室の試写や保存には触れず、決定の対象と問いを並べる。
   function decision(s,q){
     const d=C.decisions[q.id];
     const place=q.at||s.at, w=Object.assign(S.world(q.id),{place});
@@ -25,14 +31,7 @@
     if(q.id==='m1')rows.push(p('本に字を返し、星を一つでも光らせた後、どの星からでも仕上げられる。'));
     if(d.ask){
       const speaker=el('b',{textContent:who(d.speaker||'fin')+'　'});
-      if(q.id==='w5d'){
-        const questions=[];
-        for(let mask=1;mask<(1<<C.lamps.length);mask++){
-          const sample={...w,s:id=>({light:mask & (1<<C.lamps.indexOf(id))})};
-          if(C.decision(sample,d.people[0]))questions.push(d.ask(sample));
-        }
-        rows.push(el('div',{},speaker,questions[0]),el('details',{},el('summary',{},'ほかの灯りの組み合わせ'),ul(questions.slice(1))));
-      }else rows.push(el('div',{},speaker,typeof d.ask==='function'?d.ask(w):d.ask));
+      rows.push(el('div',{},speaker,typeof d.ask==='function'?d.ask(w):d.ask));
       rows.push(p('「'+d.stay+'」 ／ 「'+(d.accept||d.label)+'」'));
     }
     if(q.id==='x1b')rows.push(p('名札帳でオーケの札を選ぶと代筆する。'));

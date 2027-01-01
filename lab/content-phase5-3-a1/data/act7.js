@@ -2,14 +2,11 @@
 (function (root) {
   'use strict';
   const C = root.Ch2 || require('./ch2.js');
-  // 判断を待つ場面。対象・会話・確定条件を一緒に定義し、印や星は決めた瞬間に写し取る。
+  // 判断を待つ場面。対象・会話・確定条件を一緒に定義し、星は仕上げた瞬間の姿を写し取る。
   C.decisions = {
     w3c:{people:['morten'], speaker:'morten', mood:'happy', flag:'lessonDone', ready:w=>w.F('sorted'),
       ask:'同じ印の 三つが そろったね。もう少し、配ってみるかい？',
       stay:'もう少し試す', label:'授業を終える'},
-    w5d:{people:['lotta','nils'], chat:true, flag:'signal', ready:C.lights, value:C.lights,
-      ask:w=>'いま 光っているのは、'+C.shape(C.lights(w))+'。この形を 四人の印に しようか？',
-      stay:'灯りを変えてみる', label:'この印に決める'},
     o1c:{objects:['towerdoor'], flag:'doorOpen', label:'三人で名のる'},
     o2c:{objects:['lostsock'], flag:'packed', label:'かごに入れる'},
     m1:{objects:C.stars, flag:'stars', ready:w=>w.F('starLit')&&!C.pale(w),
@@ -28,6 +25,25 @@
     const d=C.decisions[w.step];
     if(d && (d.people||d.objects).includes(id) && !w.F(d.flag) && (!d.ready||d.ready(w)))return d;
   };
+  // 詠唱の順番ではなく、窓から見える最後の状態で答えを決める。
+  C.lanternLit = e => !!(e && !e.gone && C.lit(e.s));
+  const lantern = w => w.g(w.step==='j7'?'towerLamp':'marketLamp');
+  C.lanternAnswer = w => {
+    const e=lantern(w);
+    return C.lanternLit(e) && !!e.s.up===(w.step!=='w5c');
+  };
+  C.lanternHint = w => {
+    const e=lantern(w),s=e?.s||{}, down=w.step==='w5c', tower=w.step==='j7';
+    const first=tower?'オーケが 見ているのは、こっちの窓だ。':down?'塔の灯りは、まだ 上のほうに いるよ。':
+      w.step==='w5d'?'偶然かな？　さっきと 同じことを もう一度。':'遠くからも 見えるようにするには？';
+    if(s.hid)return [first,'窓辺には 影だけが 残っている。','影に ノン・ニルを かけて、ランタンを もどそう。'];
+    if(!C.lanternLit(e)){
+      const how=s.ice?'イグで とかし、かわかしてから 火を つけよう。':s.wet?'イグで かわかして、もう一度 イグ。':'ランタンに イグを かけよう。';
+      return [first,s.up?'浮かんでいても、暗いと 見えないよ。':'窓辺の 小さなランタンに 灯りが いるね。',how+(w.knows?.('lumi')?'　ルミの光でも いいよ。':'')];
+    }
+    if(down)return [first,'こちらが 下りたら、向こうは どうするかな？','灯りは そのままで、ランタンに ノン・ルフ。'];
+    return [first,tower?'道の灯りは そのまま。そばに 小さなランタンが あるよ。':'灯りが 動いたら 気づいてくれるかも。',s.heavy?'重さを 取るのに ルフ。もう一度 ルフで 浮かべよう。':'ランタンに ルフを かけて、窓の外を 見よう。'];
+  };
   C.arrive = (w,n) => {
     const id=n===1?'arrowNear':'arrowFar', arrow=w.g(id);
     if(!arrow||arrow.s.hid||!arrow.s.ice)return '';
@@ -39,23 +55,15 @@
   Object.assign(C.EV,{
     deliver:{t:'{n}が、ぴったり 持ち主のところへ！'},
     returned:{t:'「それ、ぼくのじゃないよ！」　{n}が 飛んで戻った。'},
-    shutter:{t:'{n}の 小戸を閉めた。'},
+    guideLight:{t:'道の灯りは 揺るがない。帰ってくる人を 待っている。'},
     scorched:{t:'{n}の端が ちりっと 焦げた。火は 熱すぎるみたい。'},
     spare:{t:'氷の矢印が なくなった！　オーレが 予備を取りつけた。'}
   });
   const standard=C.special;
   C.special=(e,t,ctx)=>{
     const s=e.s, id=e.id, k=(t.neg?'-':'')+t.w, z=ctx.to;
-    if(C.lamps.includes(id)){
-      if(k==='ruf'||k==='lumi'||k==='ig'){
-        s.light=1;s.fire=+(k==='ig');s.borrowed=0;
-        return 'shine';
-      }
-      if(['-ruf','-ig','-lumi','ak'].includes(k)){
-        s.light=s.fire=s.borrowed=0;
-        return 'shutter';
-      }
-    }
+    // 高い窓の灯台は旅人のための常灯。手元で動かすランタンとは別のもの。
+    if(id==='lampwindow')return k==='lumi'?'shine':'guideLight';
     if(e.d.owner&&k==='vel'&&ctx.dest){
       if(ctx.dest===e.d.owner){
         [e.x,e.y]=e.d.dest;

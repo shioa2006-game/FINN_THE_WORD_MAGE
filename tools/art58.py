@@ -39,7 +39,7 @@ load = """async ([id,room,flags])=>{
     if(!after('o1c'))s.words=s.words.filter(k=>k!=='mira');
     s.f.sel=s.f['in_'+id]=1;
     if(after('w3c'))s.f.tagbook=1;
-    if(after('w5d'))s.f.signal=5;
+    if(after('w4'))s.f.lanternScene=1;
     if(after('o1c'))s.f.doorOpen=1;
     if(after('o2c'))s.f.took=1;
     if(after('m1'))s.f.stars=[{light:1},{light:0,fly:1},{light:1}];

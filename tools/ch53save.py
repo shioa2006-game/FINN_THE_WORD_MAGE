@@ -153,12 +153,25 @@ def matrix(p):
       }
       w=winter(fresh);
       const s=H.S;
-      s.tags=['pupilB','lotta']; s.f.signal=7; s.tagLines.pupilB={ig:1};
+      s.tags=['pupilB','lotta']; s.tagLines.pupilB={ig:1};
+      s.f.lanternScene=1;
       s.ink.ruf=1; s.f.own_lostreel=1; s.f.back_lostreel=1;
-      s.ents.lounge={snowdoor:{s:{ice:0},x:780,y:530}}; s.words.push('mira');
+      s.ents.lounge={snowdoor:{s:{ice:0},x:780,y:530},marketLamp:{s:{fire:1,up:1}}}; s.words.push('mira');
       check('C2',H.save()==='ok' && S.read(2).kind==='ok');
       const file=R.file(false), rows=JSON.parse(file).rows, all=JSON.stringify(localStorage);
-      for (const [key,v] of [['other',1],['f',{...s.f,signal:8}],['f',{...s.f,stars:[]}],['tags',['ghost']],['slots',['unknown']],['mods',{unknown:1}],
+      // 旧版だけが書き込んだ値の上限を、書き出しデータの取込側で検査する。
+      const old=JSON.parse(file), legacy=JSON.parse(old.rows.ch2);
+      const lamp=legacy.ents.lounge.marketLamp.s;
+      check('C2 ランタンを点けたまま浮かせて保存',lamp.fire===1 && lamp.up===1);
+      delete legacy.f.lanternScene;
+      delete legacy.ents.lounge.marketLamp;
+      legacy.f.signal=7;
+      old.rows.ch2=JSON.stringify(legacy);
+      check('C2 旧版の上限',!!R.parse(JSON.stringify(old)));
+      legacy.f.signal=8;
+      old.rows.ch2=JSON.stringify(legacy);
+      check('C2 旧版の範囲外',!R.parse(JSON.stringify(old)));
+      for (const [key,v] of [['other',1],['f',{...s.f,lanternScene:2}],['f',{...s.f,stars:[]}],['tags',['ghost']],['slots',['unknown']],['mods',{unknown:1}],
         ['tagLines',{ghost:{ig:1}}],['ink',{unknown:1}],['charms',{unknown:1}],['ents',{lounge:{snowdoor:{evil:1}}}]]) {
         const changed=JSON.parse(file);
         changed.rows.ch2=JSON.stringify({...s,[key]:v});

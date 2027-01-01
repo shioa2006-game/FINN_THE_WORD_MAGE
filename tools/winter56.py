@@ -20,13 +20,15 @@ opts.add_argument('--save',type=Path,help='第一章の実走で出力したク�
 opts.add_argument('--from-step')
 opts.add_argument('--stop')
 opts.add_argument('--shots',action='store_true')
-opts.add_argument('--recheck',action='store_true',help='10か所で進行を取り消し、保存から再開して選び直す')
+opts.add_argument('--recheck',action='store_true',help='九つの選択とランタンの各段階で保存から再開する')
 opts.add_argument('--mail-sock',action='store_true',help='靴下の札を閉じた後、かごの代わりにヴェルで届ける')
 opts.add_argument('--hands',choices=['peace','half','left'],help='石の手と大鏡の決着。省けば十語は peace、十五語は left')
 args=opts.parse_args()
 hands=args.hands or ('left' if args.full else 'peace')
 a,b=map(int,args.size.split('x'))
 errors=[]
+replies=[]
+expected_cues=['towerWindow','waveWindow','replyUp','replyDown','replyAgain','dormCall','waveWindow','dormJoy','welcomeLight']
 def report(e):
     if str(e) not in errors:
         errors.append(str(e))
@@ -43,14 +45,20 @@ def ready():
 def init():
     p.evaluate("HV.auto=1;HV.speed=80;HV.autoPick=0;HV.opts.fast=1")
     p.add_script_tag(path=ROOT/'tools/auto53battle.js')
-    p.evaluate("""hands => {
+    p.evaluate("""([hands,cues]) => {
       window.moves=[]; window.changed=[];
+      window.replies=[];
+      const cue=HV.winter.cue;
+      HV.winter.cue=(key,...xs)=>{
+        if(cues.includes(key))replies.push(key);
+        return cue(key,...xs);
+      };
       const prev=HV.ui.refresh;
       HV.ui.refresh=function(...a){if(HV.S.ch===2 && changed.at(-1)!==HV.S.step) changed.push(HV.S.step);return prev(...a)};
       window.watch=setInterval(()=>{
         if(HV.world.fighting){const a=auto53battle(hands);if(a)moves.push(a);}
       },75);
-    }""",hands)
+    }""",[hands,expected_cues])
 def step():
     return p.evaluate("HV.S.step")
 def cold():
@@ -82,6 +90,7 @@ def cold():
     ready()
 def refresh():
     k=step()
+    replies.extend(p.evaluate('window.replies'))
     p.reload()
     init()
     hit('[data-g=cont]');ready()
@@ -145,6 +154,32 @@ def group(id,lesson=False):
 def copy(src,dst):
     cast(src,'mira',dst,'lumi')
     ready()
+
+def lantern(k):
+    # 物を直接押し、字を一枚ずつ置く。魔法の対象や灯りの状態は書き換えない。
+    lamp='towerLamp' if k=='j7' else 'marketLamp'
+    def state():
+        return p.evaluate("""id=>{
+          const e=HV.world.get(id);
+          if(!e)throw Error('見つからない '+id+' '+HV.S.step);
+          return [!!Ch2.lanternLit(e),!!e.s.up];
+        }""",lamp)
+    expected=[k!='w5',k in ('w5c','x1')]
+    assert state()==expected,(k,lamp,state())
+    if args.recheck:
+        refresh()
+        assert state()==expected,(k,'再開',state())
+        print('再開確認',k,lamp,expected,flush=True)
+    if k=='x1':
+        return
+    world.stage(p,lamp,a<=1180)
+    assert p.evaluate('HV.ui.cardOf?.id')==lamp
+    words={'w5':'lumi' if args.full else 'ig','w5c':'non ruf'}.get(k,'ruf')
+    for word in words.split():
+        hit('.tile[data-w="'+word+'"]')
+    assert not p.locator('#panel .cast').get_attribute('data-no'),(k,words)
+    hit('#panel .cast')
+
 def play():
     for _ in range(70):
         k=step()
@@ -164,8 +199,10 @@ def play():
             act('pupilB','sit');ready()
             refresh()
             assert p.evaluate('!!HV.records.parse(HV.records.file(true))')
-            assert p.evaluate("HV.F('white_pupilB')&&HV.S.f.stars.length===3&&HV.S.f.signal&&HV.S.f.cleared")
+            assert p.evaluate("HV.F('white_pupilB')&&HV.S.f.stars.length===3&&HV.S.f.answered&&HV.S.f.cleared")
             if not args.from_step:
+                assert replies==expected_cues,replies
+                print('ランタンの応答順',replies,flush=True)
                 calm=p.evaluate("['yubikiri','kagami'].map(k=>!!HV.F('c_'+k))")
                 assert calm==[hands!='left',hands=='peace'],calm
             act('pupilB','sit');ready()
@@ -198,21 +235,7 @@ def play():
         elif k=='w4':
             if args.full:act('laundry','blanket');ready()
             named('pupilB')
-        elif k=='w5':cast('lampRound','ig')
-        elif k=='w5b':cast('lampStar','ig')
-        elif k=='w5c':
-            cast(['ig'],'non ig');ready()
-            cast('lampMoon','ig')
-        elif k=='w5d':
-            if args.recheck:
-                # 確定前なら、別の印を作ってから「もとにもどす」で元の形を選び直せる。
-                lights=p.evaluate("Ch2.lights(HV.winter.world())")
-                cast('lampRound','ig');ready()
-                assert p.evaluate("Ch2.lights(HV.winter.world())")!=lights
-                hit('[data-s=undo]');ready()
-                assert p.evaluate("Ch2.lights(HV.winter.world())") == lights
-            if args.full:cast('lampRound','ig');ready()
-            choose(k,'nils')
+        elif k in ('w5','w5b','w5c','w5d','j7'):lantern(k)
         elif k=='o1c':choose(k)
         elif k=='o2':cast(['nil'],'non nil')
         elif k=='o2c':
@@ -273,16 +296,11 @@ def play():
         elif k=='j5':cast(['nil'],'non nil')
         elif k=='j5b':choose(k)
         elif k=='j6b':cast({'name':'nils'},'mira','greatmirror','name')
-        elif k=='j7':
-            cast('lampStar','ruf');ready()
-            if args.full:cast('lampRound','lumi');ready()
-            cast('lampMoon','ruf');ready()
-            cast('lampStar','non ruf')
         elif k=='y2':
             if args.full:act('yorn','spoon');ready()
             choose(k)
         elif k=='x1':
-            assert p.evaluate("Ch2.lights(HV.winter.world())===HV.S.f.signal")
+            lantern(k)
             choose(k)
         elif k=='x1b':
             # 閉じても、ほかの札でも、書かずに選び直せる
@@ -314,7 +332,7 @@ with local() as url,sync_playwright() as pw:
         cold()
         play()
         assert not errors,errors
-        print('完了',step(),p.evaluate("[HV.S.f.signal,HV.S.exp,HV.S.words.length,HV.S.tags,HV.S.f.white_pupilB]"),flush=True)
+        print('完了',step(),p.evaluate("[!!HV.S.f.answered,HV.S.exp,HV.S.words.length,HV.S.tags,HV.S.f.white_pupilB]"),flush=True)
     except Exception:
         print('停止',p.evaluate("[HV.S.step,HV.lock,HV.world.place,window.moves?.slice(-3),HV.ui.spell(),document.querySelector('#over.on')?.innerText.slice(0,110),document.querySelector('#log').innerText]"),errors,flush=True)
         shot('stop')

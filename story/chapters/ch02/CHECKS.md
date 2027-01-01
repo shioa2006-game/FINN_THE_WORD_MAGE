@@ -1,6 +1,6 @@
 # 進行、入手、取り逃し、セーブの点検表
 
-> 以下は旧案の記録。v0.6.0 は[実走と中断試験](../../../docs/phase5-6/VERIFICATION.md)。
+> 窓辺の現行条件は[ランタンの応答と再開](../../../docs/phase5-12-a3/README.md)を参照。以下は旧案の記録。v0.6.0 は[実走と中断試験](../../../docs/phase5-6/VERIFICATION.md)。
 
 [本編 v0.5.0 の検証](../../../docs/phase5-3-b/VERIFICATION.md) ・ [章間の14項目](../../../docs/phase5-3-b/SAVE.md) ・ [魔法札と画面](../../../docs/phase5-3-b/MAGIC.md)
 

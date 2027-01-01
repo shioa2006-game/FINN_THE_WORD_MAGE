@@ -6,11 +6,7 @@
   C.isCast = c => c.kind==='cast';
   C.hitBy = (c,id) => C.isCast(c) && c.R.some(r=>r.e.id===id);
   C.named = (c,id) => C.isCast(c) && c.who?.name===id;
-  C.lamps = ['lampRound','lampMoon','lampStar'];
-  // 以前の冬でイグを受け、火だけが残った小窓も同じように数える。
   C.lit = s => (s.light || s.fire) && !s.hid;
-  C.lights = w => C.lamps.reduce((n,id,i)=>C.lit(w.s(id))?n|(1<<i):n,0);
-  C.shape = n => ['丸','月','星'].filter((s,i)=>n&(1<<i)).join('と')||'なし';
   C.lesson = w => w.place==='class' && ['w3','w3b','w3c'].includes(w.step);
   C.owners = ['pupilA','axel','lotta'];
   C.clothes = (w,k) => w.ents.filter(e=>e.d.owner===k&&!e.gone);
@@ -116,24 +112,40 @@
       @cue sleeveEnd
       @set evening`
   }]});
-  const lampHints=['形のついた 灯具を さわろう。','増やすことも、減らすこともできる。','イグで つけて、ノン・イグで 消せる。'];
-  const light=n=>w=>C.lights(w)===n;
-  C.scene({id:'w5',ph:'tagging',at:'lounge',title:'月だけ、つけてみて',parts:[{
-    reset:['pupilB','fin','lotta','nils'],goal:'丸を ともしてみよう',hints:lampHints,
-    intro:`pupilB:normal|寮まで 送ってくれたやつに、「着いたぞ」って 同じ形で 返すんだ。向こうの窓、見てろよ。`,
-    test:light(1),outro:`lotta:happy|向こうも 丸！　じゃ、星も つけて！`
-  },{goal:'丸と星で 合図しよう',hints:lampHints,test:light(5),
-    outro:`nils:wow|……一つ、多い。廊下の向こうと……ずっと 上。
-      fin:wow|秋に見つけた、七つ目の塔！
-      lotta:think|……フィン。月だけ、つけてみて。`
-  },{goal:'月だけ、つけてみよう',hints:lampHints,test:light(2),
-    outro:`@wait 800
-      pupilB:wow|……月だけだ。ほんとに、こっち 見てるぞ。
-      lotta:happy|じゃあ わたしたち四人の印、決めようよ！`
-  },{goal:'好きな形を ともして ロッタか ニルスと 話そう',hints:['四人の印に したい形は、どれかな？','丸、月、星。どれか 一つでも、三つとも つけてもいい。','灯りを 残して、ロッタか ニルスに 話しかけよう。「この印に決める」で 四人の印になるよ。'],
-    test:w=>!!w.F('signal'),
-    outro:w=>`-|オーケが 当番表に「${C.shape(w.F('signal'))}」を描きこんだ。
-      nils:think|……あの人、ぼくたちが 気づくの、待ってたのかな。
-      fin:brave|会いに行こう。あそこで 毎晩、灯りをつけてる人に。`
+  C.scene({id:'w5',ph:'tagging',at:'lounge',title:'ここにいるよ',parts:[{
+    reset:['pupilB','fin','lotta','nils'],goal:'塔の人に 気づいてもらおう',hints:w=>C.lanternHint(w),
+    intro:`@cue solsticeDusk
+      -|四人で 冬至の市の 飾りを作っているうちに、日が暮れた。
+      nils:normal|……きょうも、ついてる。
+      fin:think|何が？
+      nils:normal|あの塔の、いちばん上の窓。
+      @cue towerWindow
+      lotta:happy|あっ、ほんとだ！　秋に見つけた、七つ目の塔！
+      lotta:think|ねえ。あそこにいる人って、こっちのことも 見えてるのかな？
+      pupilB:normal|……手でも 振ってみたら。
+      @cue waveWindow
+      lotta:happy|おーーーーい！！
+      fin:think|……さすがに、遠すぎるよ。
+      nils:think|……灯りなら、見えるかも。`,
+    test:w=>C.lanternLit(w.g('marketLamp'))
+  },{goal:'灯した ランタンを 浮かせてみよう',hints:w=>C.lanternHint(w),test:w=>C.lanternAnswer(w),
+    outro:`@cue replyUp
+      lotta:wow|あっ！　今の、見た！？
+      fin:wow|……ぼく、塔のほうには かけてないよ。
+      pupilB:think|たまたまかもな。……下ろしてみろよ。`
+  },{goal:'ランタンを 下ろして 塔の窓を 見よう',hints:w=>C.lanternHint(w),test:w=>C.lanternAnswer(w),
+    outro:`@cue replyDown
+      nils:wow|……また、ぼくたちの あとだ。
+      lotta:brave|フィン、もう一回！`
+  },{goal:'もう一度 ランタンを 浮かせよう',hints:w=>C.lanternHint(w),test:w=>C.lanternAnswer(w),
+    outro:`@cue replyAgain
+      pupilB:wow|……返事だ。
+      lotta:happy|ねえ、これ、わたしたち四人の 合図にしようよ！
+      fin:think|合図？
+      lotta:happy|窓で ランタンを、ふわっと 上げるの！
+      pupilB:happy|そしたら、見えたやつも、ふわっと 上げる。
+      nils:think|……「ここにいるよ」って？
+      lotta:happy|そう！　ここにいるよ！
+      fin:happy|……会いに行きたいな。ぼくたちに 返事をくれた人に。`
   }]});
 })(typeof window !== 'undefined' ? window : globalThis);
