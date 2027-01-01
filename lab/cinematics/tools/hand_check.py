@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 from hand_study import IDS, ROOT, serve
 
 # 作画見本との対応点をフレーム単位で固定。開始・終端も別途確認する。
-POSES = {'043': [6, 49, 122], '087': [11, 65, 179], '090': [25, 199]}
+POSES = {'043': [6, 49, 122], '087': [11, 65, 179], '090': [25, 114]}
 LAST = {'043': 144, '087': 276, '090': 252}
 # 比較UIや現行の舞台を含めず、改善版1枚の描画を計測。1画素の同期読取を含める。
 BENCH = """([key,last])=>{
@@ -33,6 +33,22 @@ READY = """([key,f])=>{
   const canvas=document.getElementById('new');
   return canvas.dataset.work===key && Number(canvas.dataset.frame)===f
          && !document.querySelector('#status.warn');
+}"""
+
+
+# 白紙になった最初のコマ以降は、手・袖・紙も含めて全画素を比較する。
+STILL = """([last,pose])=>{
+  const c=document.createElement('canvas');c.width=1024;c.height=512;
+  const g=c.getContext('2d',{willReadFrequently:true});
+  function pixels(f){
+    HandStudy.draw(g,'090',f/last);
+    return new Uint32Array(g.getImageData(0,0,c.width,c.height).data.buffer);
+  }
+  const ref=pixels(pose);
+  if(pixels(25).every((v,i)=>v===ref[i]))throw Error('名札の文字が変化しない');
+  for(let f=104;f<=last;f++){
+    if(pixels(f).some((v,i)=>v!==ref[i]))throw Error('白紙になった後の動き '+f);
+  }
 }"""
 
 
@@ -165,7 +181,7 @@ def verify(page,url,out,local):
     page.click('#play')
     page.click('#loop')
     page.keyboard.press('2')
-    ready(page,key,199)
+    ready(page,key,POSES[key][1])
     for w,h in [(1920,1080),(1366,768),(1024,768),(844,390),(390,844),(320,640)]:
         page.set_viewport_size({'width':w,'height':h})
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(mode,w)
@@ -191,6 +207,8 @@ def main(out):
                 result['file' if local else 'http']=verify(page,url,out,local)
                 assert not errors,errors
                 if local:
+                    page.evaluate(STILL,[LAST['090'],POSES['090'][1]])
+                    print('090 白紙の104〜252コマは114コマ目と全画素一致')
                     for key,last in LAST.items():
                         result[key]=page.evaluate(BENCH,[key,last])
                     (out/'timing.json').write_text(json.dumps(result,indent=2),encoding='utf-8')

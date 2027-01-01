@@ -16,7 +16,7 @@
     ]],
     ['090','2-x2-white',[
       [.10,'名札を支える','紙の端と指の重なり'],
-      [.79,'白い紙を握る','親指の圧力と紙のしわ']
+      [1.9/4.2,'白紙のまま静止','両端をそっと支える手']
     ]]
   ].map(([key,id,poses])=>{
     const entry=Shorts.get(id), last=Math.round(entry.dur*fps);

@@ -1,6 +1,6 @@
 /* 090 白くなる名札。試写だけに使う原画。
- * 1254×627。左右とも画面左の手の座標で設計し、握る力と親指の向きを別々に与える。
- * 紙を押し込む親指と、裏側で引く指を別の面に置く。手首から母指球への輪郭は途中で閉じない。
+ * 1254×627。左右とも画面左の手の座標で設計し、名札の両端を軽く支える。
+ * 紙を支える親指と、裏側に添える指を別の面に置く。手首から母指球への輪郭は途中で閉じない。
  */
 (() => {
   'use strict';
@@ -253,20 +253,33 @@
       button(g,s?127:111,s?505:491);
     });
   }
+  // 白紙になった原画を画布ごとに一度だけ描く。再描画による輪郭の微細なちらつきも防ぐ。
+  const stills=new WeakMap();
   H.register('090',(g,t)=>{
-    const fade=ramp(t,.13,.41);
-    const hold=(start,end)=>ramp(t,start,end)+.027*ramp(t,end-.05,end+.01)*(1-ramp(t,end+.01,end+.1));
-    const force=[hold(.45,.645),hold(.474,.651)];
-    const pressure=.5*(force[0]+force[1]);
-    // 白紙に気づく一拍を置き、その後で力が入る。袖と裏側の指も同じ手首に付く。
-    at(g,512,256,1024/1254,-.006*Math.sin(Math.PI*t*2)+.01*(force[0]-force[1]),()=>{
-      g.translate(-627,-313.5+2*Math.sin(Math.PI*t*2)-6*Math.sin(Math.PI*pressure)+3*ramp(t,.8,1));
-      for(const side of [0,1])face(g,side,()=>rear(g,force[side]));
-      paper(g,force[0],force[1],fade);
+    const blank=.41;
+    const still=stills.get(g);
+    if(t>=blank && still && still.width===g.canvas.width && still.height===g.canvas.height){
+      g.drawImage(still,0,0,1024,512);
+      return;
+    }
+    const fade=ramp(t,.13,blank);
+    // 白紙になる瞬間に見本の1.900秒の傾きへ。以後は指も紙も動かさない。
+    const sway=Math.sin(2*Math.PI*(1.9/4.2)*Math.min(1,t/blank));
+    at(g,512,256,1024/1254,-.006*sway,()=>{
+      g.translate(-627,-313.5+2*sway);
+      for(const side of [0,1])face(g,side,()=>rear(g,0));
+      paper(g,0,0,fade);
       for(const side of [0,1])face(g,side,()=>{
-        front(g,force[side],side);
-        cuff(g,force[side],side);
+        front(g,0,side);
+        cuff(g,0,side);
       });
     });
+    if(t>=blank){
+      const image=document.createElement('canvas');
+      image.width=g.canvas.width;
+      image.height=g.canvas.height;
+      image.getContext('2d').drawImage(g.canvas,0,0);
+      stills.set(g,image);
+    }
   });
 })();
