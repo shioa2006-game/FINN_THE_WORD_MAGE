@@ -9,12 +9,12 @@
       case 'w5d':return C.lights(w)&&['この印に決める ・ '+C.shape(C.lights(w)),'signal',C.lights(w)];
       case 'o1c':return ['三人で名のる','doorOpen'];
       case 'o2c':return ['かごに入れる','packed'];
-      case 'm1':return w.F('starLit')&&['三つの星を仕上げる','stars',C.stars.map(id=>({light:+!!w.s(id).light,fly:+!!w.s(id).up}))];
+      case 'm1':return w.F('starLit')&&!C.pale(w)&&['三つの星を仕上げる','stars',C.stars.map(id=>({light:+!!w.s(id).light,fly:+!!w.s(id).up}))];
       case 'j3b':return ['三人で塔へ','depart'];
       case 'j5b':return ['三人で署名する','signed'];
       case 'y2':return ['学院へ戻る','leaveHome'];
       case 'x1':return ['春休み前の最後の登校日へ','lastDay'];
-      case 'x1b':return ['腕に名前を書く','wroteArm'];
+      case 'x1b':return ['ペンを 受け取る','wroteArm'];
     }
   };
   C.arrive = (w,n) => {

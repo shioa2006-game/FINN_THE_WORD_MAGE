@@ -1,6 +1,7 @@
 /* 戦いの試算。第一章の つりあい検証（lab/battle-balance-phase4-5）の遊び手と、本編いまの規則（js/battle.js）を そのまま使う。
  * 本編も 研究室も 書きかえない。人の勝率では なく、設計（story/chapters/ch02/BATTLE.md）との ずれを 見るための ものさし。
  *   node tools/battle.cjs [回数] [相手…] [--json]
+ *   大鏡は --glad で、写す番に やさしい言葉を 一語／二語ずつ 渡す遊び方も 測れる。
  * 名札・ミラ・部屋の名を使わない条件。十語／十五語とも、専用の解法は本編の検査で別に試す。 */
 'use strict';
 const lab = '../../battle-balance-phase4-5/src/', { loadGame } = require(lab + 'game.cjs'), M = require(lab + 'meter.cjs'), V = require(lab + 'veteran.cjs'), P = require(lab + 'strategies.cjs'), rngOf = require(lab + 'rng.cjs'), Rd = require(lab + 'round.cjs');
@@ -29,7 +30,7 @@ function fight(HV, id, o) {
   const B = HV.battle, create = B.create; B.create = c => create(Object.assign(c, { opt: Object.assign(c.opt || {}, { winter:id, hist: HISTS[o.hist || 'strong'], seed: o.i }) }));
   // 部屋の名を 告げる：半分を切った次の巡に えらぶ
   const outcome = B.outcome; B.outcome = b => { if (o.name && b.canName) { b.ents.forEach(e => { if (e.d.pair === 'yubikiri') e.gone = e.gone || 'calm'; }); } if (id === 'kagami' && C.fights.kagami.after1(HV, b)) return 'win'; return outcome(b); };
-  const act = (g, rng, mem) => { if (!g.seen || g.seen !== g.b.turn) { g.seen = g.b.turn; C.rules.turn(HV, g.b); } if (id === 'mogomogo' && g.b.turn % 2 === 0) { const e = B.foes(g.b)[0]; if (e) { B.strike(g.b, e, C.fights.mogomogo.helper.dmg(g.b), { w: 'tor' }); if (!B.foes(g.b).length) return { k: 'breath' }; } } return policy(g, rng, mem); };
+  const act = (g, rng, mem) => { if (!g.seen || g.seen !== g.b.turn) { g.seen = g.b.turn; C.rules.turn(HV, g.b); } if (id === 'mogomogo' && g.b.turn % 2 === 0) { const e = B.foes(g.b)[0]; if (e) { B.strike(g.b, e, C.fights.mogomogo.helper.dmg(g.b), { w: 'tor' }); if (!B.foes(g.b).length) return { k: 'breath' }; } } const m = o.glad && B.foes(g.b)[0]; if (m && m.intent && m.intent.mirror === 'copy') { const fx = ['sana', 'ami', 'nil'].filter(k => !m.m.glad.includes(k)).slice(0, o.glad), sp = { who: { id: m.id }, fx }; if (!B.check(g.b, sp)) return { k: 'cast', sp }; } return policy(g, rng, mem); };
   Object.assign(act, policy, { words: S.words });
   try { return M.play(HV, spec, act, { rng: rngOf(rngOf.hash(id + '/' + o.p) + o.i * 7919), cap: 60, quick: 1 }); } finally { B.create = create; B.outcome = outcome; }
 }
@@ -47,7 +48,7 @@ module.exports = { game, fight, table, STAGE, ALL, LATE, gearOf };
 const show = r => [r.id.padEnd(9), r.p.padEnd(10), r.rich ? '十五語' : '十語　', r.v.padEnd(8), String(r.win).padStart(4) + '%', '〈' + r.low + '〉', r.turns + '巡', r.cap ? '上限' + r.cap : ''].join(' ');
 async function main() {
   const a = process.argv.slice(2), n = +(a.find(q => /^\d+$/.test(q)) || 40), ids = a.filter(q => ALL.includes(q)), flags = a.filter(q => q.startsWith('--')), L = ids.length ? ids : ALL;
-  const extra = a.includes('--new') ? { p: ['P4-attack', 'P4-curious', 'P4-careful'], v: [{}, { help: 1 }] } : a.includes('--name') ? { v: [{ name: 1 }] } : a.includes('--soft') ? { v: [{ hist: 'soft' }] } : {};
+  const extra = a.includes('--new') ? { p: ['P4-attack', 'P4-curious', 'P4-careful'], v: [{}, { help: 1 }] } : a.includes('--name') ? { v: [{ name: 1 }] } : a.includes('--glad') ? { v: [{ glad: 1 }, { glad: 2 }] } : a.includes('--soft') ? { v: [{ hist: 'soft' }] } : {};
   let rows; if (a.includes('--one')) { console.log(JSON.stringify(table(L, n, extra))); return; }
   const cp = require('child_process'), cpu = Math.max(1, require('os').cpus().length - 2), out = {}, wait = L.slice();
   await Promise.all(Array.from({ length: Math.min(cpu, L.length) }, async () => { while (wait.length) { const id = wait.shift(); out[id] = await new Promise((ok, ng) => cp.execFile(process.execPath, [__filename, id, String(n), '--one', ...flags.filter(f => f !== '--json')], { maxBuffer: 1 << 24 }, (e, so, se) => e ? ng(new Error(id + ' ' + (se || e))) : ok(JSON.parse(so)))); } }));

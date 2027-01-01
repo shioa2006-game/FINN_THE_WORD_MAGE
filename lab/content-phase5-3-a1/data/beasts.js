@@ -112,15 +112,18 @@
       blockText:{air:'{n}は 空中で 指を ばたばたさせている。',blind:'{n}が まぶしさに 空を つかんだ。', lostsight:'{n}が あてどなく 台座を さぐっている。'},
       breakText:{stun:'{n}が 指を 鳴らして、しびれを ふりはらった！',blind:'{n}が 音を たよりに まっすぐ 伸びてくる！'},
       art: 'yubikiri', koText:'{n}の 小指が ほどけ、台座の上で ひらいた。', pair: 'yubikiri', keen: 1, tags: 'vita', size: 2, noSize: 1, exp: 80, coin: 12, openHeart: never, step: (u, b, off, ...a) => a[((b.turn - 1 + (u.m && u.m.weak ? 0 : off)) % a.length + a.length) % a.length],
-      tick: (u, b, st) => { u.m = u.m || {}; if (half(b)) { b.canName = 'room'; } if (!u.m.weak && b.ents.some(e => e.side === 'e' && e.d.pair === 'yubikiri' && (e.gone || e.hp <= e.max * .5))) u.m.weak = 1;
+      tick: (u, b, st) => { u.m = u.m || {}; if (half(b)) b.canName ||= 'room'; if (!u.m.weak && b.ents.some(e => e.side === 'e' && e.d.pair === 'yubikiri' && (e.gone || e.hp <= e.max * .5))) u.m.weak = 1;
         const w = u.m.got, z = pair(b, u); if (w && z) { u.m.got = null; const h = C.rules.copy(HV, b, Object.assign({}, u, { s: C.stateOf(w), size: w === 'gran' ? 2 : w === 'small' ? 0 : u.size, d: u.d }), w, z); h.linked = 1; if (z.m) z.m.got = null; st.hits.push(h); } },
-      onCopy: (u, b, w) => { u.m = u.m || {}; u.m.got = w; }, clear: u => { if (u.m) u.m.got = null; }, calm: u => !!(u.m && u.m.free), quit: '力が 半分以下に なったら、「お客の間」と 告げる。', calmText: '石の小指が、そっと ほどけた。', desc: '五層の 約束の部屋に のこった、石の両手。小指を からめたまま、三百年。', why: '約束を、はなせない。', see: '……はなしたら、約束が なくなると 思ってる。',
-      near: { ami: ['nils', '……少し、力が ぬけた。……でも、まだ はなさない。'], '-vita': ['nils', '……約束は、とまらないみたい。'], '-tera': ['lotta', 'やわらかくなった！ ……でも 指は、しっかり からんでる！'] }, hint: 'あの紙に、部屋の名前が あったよね。……それが、約束なんじゃない？' };
+      onCopy: (u, b, w) => { u.m = u.m || {}; u.m.got = w; }, clear: u => { if (u.m) u.m.got = null; }, calm: u => !!(u.m && u.m.free), quit: '紙の字を 読んで、「お客の間」と 告げる。', calmText: '石の小指が、そっと ほどけた。', desc: '五層の 約束の部屋に のこった、石の両手。小指を からめたまま、三百年。', why: '約束を、はなせない。', see: '……はなしたら、約束が なくなると 思ってる。',
+      near: { ami: ['nils', '……少し、力が ぬけた。……でも、まだ はなさない。'], '-vita': ['nils', '……約束は、とまらないみたい。'], '-tera': ['lotta', 'やわらかくなった！ ……でも 指は、しっかり からんでる！'] }, hint: 'ねえ、あの紙、なんて 書いてあるの？　……それが、約束なんじゃない？' };
     D.yubikiriR = Object.assign({}, hand, { name: 'ゆびきりの 右手', pose: { breath: 'attack' }, hp: 228, atk: 18, plan: (u, b) => hand.step(u, b, 0, hit(b, u, .8, { reach: 1 }), { k: 'charge', sign: '「はりせんぼん」の かまえ', note: '右手が、大きく 指を ひらいた……！' }, all(u, 1.35, { big: 1, sign: '「はりせんぼん」 ぜんいんに' }), { k: 'idle', note: '右手は、小指を にぎりなおした。' }), tip: '「はりせんぼん」は、三人 みんなに 来る。' });
     D.yubikiriL = Object.assign({}, hand, { name: 'ゆびきりの 左手', pose: { hit: 'attack' }, flip: 1, hp: 228, atk: 19, plan: (u, b) => hand.step(u, b, 2, hit(b, u, .8, { reach: 1 }), { k: 'charge', sign: '「げんまん」の かまえ', note: '左手が、ぎゅっと にぎられた……！' }, hit(b, u, 2.3, { big: 1, reach: 1, sign: '「げんまん」' }), { k: 'idle', note: '左手は、小指を にぎりなおした。' }), tip: '「げんまん」は、一人へ 重く 来る。' });
 
     // ---- S21 鏡 ----　うつす → かえす → ゆがむ
     const BACK = C.mirrorBack = { ig: .75, tor: .9, ak: .35, '-sana': .9, ruf: .25, '-ruf': .55, vel: .6, gran: .2, '-ig': .4, '-ak': .3, sil: .3, tera: 0, cap: 1.15, again: .15, blank: .45 };
+    /* 返ってきて うれしい言葉だけの文は、返るたびに 鏡の 曇りを 晴らす。攻めの言葉が まじった文と、もう返した言葉では 晴れない。
+     * 一度に 晴れるのは 二つまで。ぜんぶで 三つ、力が 半分を 切っていれば 二つで おさまる。 */
+    C.mirrorNeed = u => u.m.phase2 ? 2 : 3;
     C.mirrorRead = (fx, HV2) => { const T = (HV2 || HV).lang.read(fx).list; let n = 0, good = []; T.forEach(t => { const k = (t.neg ? '-' : '') + t.w; n += BACK[k] || 0; if (['sana', 'ami', 'tera', 'nil', 'som', 'lumi', 'vita'].includes(k)) good.push(k); }); return { n: Math.min(BACK.cap, n), good }; };
     D.kagami = {
       magicText:{
@@ -130,17 +133,28 @@
       },
       blockText:{air:'{n}は、くるくる 回って ねらいが 定まらない。'},
       breakText:{stun:'{n}が 震え、火花を 散らした！'},
-      name: '大鏡', art: 'kagami', pose: { copy: 'copy', warp: 'warp' }, keen: 1, tags: 'vita', noSize: 1, boss: 1, noKO: 1, hp: 560, atk: 40, size: 2, exp: 220, coin: 0, openHeart: never, init: u => { u.m = { step: 0, rep: {} }; },
-      plan: (u, b) => { const s = u.m.step % 3; u.m.open = s===2; if (s === 0) return { k: 'idle', mirror: 'copy', sign: 'うつす　鏡にかけた文を記憶', note: '鏡が、フィンの 言葉を 待っている。' }; if (s === 2) return hit(b, u, u.m.phase2 ? 1.05 : .9, { mirror: 'warp', reach: 1, big: 1, sign: 'ゆがむ　すき！' });
+      name: '大鏡', art: 'kagami', pose: { copy: 'copy', warp: 'warp' }, keen: 1, tags: 'vita', noSize: 1, boss: 1, noKO: 1, hp: 560, atk: 40, size: 2, exp: 220, coin: 0, openHeart: never, init: u => { u.m = { step: 0, rep: {}, glad: [] }; },
+      plan: (u, b) => { const s = u.m.step % 3; u.m.open = s===2; if (s === 0) return u.m.glad.length ? { k: 'idle', mirror: 'copy', sign: 'うつす　べつの言葉を 待つ', note: '鏡が、まだ 聞いていない 言葉を 待っている。' } : { k: 'idle', mirror: 'copy', sign: 'うつす　鏡にかけた文を記憶', note: '鏡が、フィンの 言葉を 待っている。' }; if (s === 2) return hit(b, u, u.m.phase2 ? 1.05 : .9, { mirror: 'warp', reach: 1, big: 1, sign: 'ゆがむ　すき！' });
         const c = u.m.copy; if (!c) return hit(b, u, BACK.blank, { mirror: 'blank', reach: 1, sign: '空の鏡　体あたり' }); const r = C.mirrorRead(c), label=forecast(c);
         const k = 1 + BACK.again * Math.max(0, (u.m.rep[c.join()] || 1) - 1); return r.n > 0 ? { k: 'hit', t: 'fin', n: Math.round(u.atk * r.n * k), reach: 1, big: r.n * k >= .9, mirror: 'back', back: c, sign: 'かえす「' + label + '」' } : { k: 'idle', mirror: 'back', back: c, sign: 'かえす「' + label + '」', note: '鏡が、フィンの 言葉を 返した。' }; },
       act: (u, b, st, hurt) => { const it = u.intent; u.m.step++;
         if (it.mirror === 'copy') { const fx = b.onMirror && b.castTurn === b.turn ? b.lastFx : null; u.m.copy = fx && fx.length ? fx.slice() : null; if (fx) u.m.rep[fx.join()] = (u.m.rep[fx.join()] || 0) + 1; st.copy = u.m.copy; st.note = fx ? '鏡が「' + HV.lang.kana(fx) + '」を うつした！' : 'なにも、うつっていない。鏡が、まよっている。'; return true; }
         if (it.mirror === 'back') { const c = u.m.copy; u.m.copy = null; if (!c) { st.k = 'skip'; st.note = '鏡の おもてに、もう 言葉は ない。……なにも 返ってこない！'; return true; } const r = C.mirrorRead(c), F = B.get(b, 'fin'); if (it.k === 'hit') st.hits.push(hurt(B.get(b,it.t) || F, it.n));
           r.good.forEach(k => { if (k === 'sana') B.party(b).forEach(p => { const n = Math.min(p.max - p.hp, 26); p.hp += n; st.hits.push({ id: p.id, ev: 'heal', heal: n }); }); else if (k === 'ami') { F.t.might = 2; st.hits.push({ id: 'fin', ev: 'warm' }); } else if (k === 'tera') { F.s.stone = 1; F.t.stone = 2; st.hits.push({ id: 'fin', ev: 'harden' }); } else if (k === 'nil') { F.s.hid = 1; F.t.hid = 2; st.hits.push({ id: 'fin', ev: 'vanish' }); } else if (k === 'som') { F.t.drowsy = 2; st.hits.push({ id: 'fin', ev: 'drowsy' }); } else if (k === 'vita') { const n = Math.min(F.max - F.hp, 12); F.hp += n; st.hits.push({ id: 'fin', ev: 'lively', heal: n }); } });
-          st.note = '「' + HV.lang.kana(c) + '」が、返ってきた！'; return true; } return false; },
+          st.note = '「' + HV.lang.kana(c) + '」が、返ってきた！';
+          if (r.good.length) {
+            const fresh = [...new Set(r.good)].filter(k => !u.m.glad.includes(k)).slice(0, 2);
+            if (r.n > 0) st.note += '　……うれしい言葉に、とげが まじっている。';
+            else {
+              u.m.glad.push(...fresh);
+              const left = C.mirrorNeed(u) - u.m.glad.length;
+              if (left <= 0) { u.m.done = st.calm = 1; }
+              else st.note += fresh.length ? '　鏡の 曇りが 晴れていく。あと '+['','ひとつ','ふたつ'][left]+'。' : '　……その言葉は、もう 聞いたみたいだ。';
+            }
+          }
+          return true; } return false; },
       onHurt: u => { if (!u.m.phase2 && u.hp <= u.max * .5) { u.m.phase2 = 1; } }, clear: u => { u.m.copy = null; if (u.intent && u.intent.mirror === 'back') u.intent = { k: 'idle', mirror: 'back', sign: 'なにも うつっていない', note: '鏡の おもてに、もう 言葉は ない。' }; },
-      desc: '七層の 大鏡。だれかの 笑い声を、いちばん ながく おぼえている。', why: '灯りと、灯りの人を まもっている。', tip: '「うつす」番に 鏡にかけた言葉が、つぎの番に 返ってくる。', see: '……この鏡、だれかを かばってる。',
+      calmText: '鏡の 曇りが、すっかり 晴れた。', quit: '「うつす」番に、返ってきて うれしい言葉を。', desc: '七層の 大鏡。だれかの 笑い声を、いちばん ながく おぼえている。', why: '灯りと、灯りの人を まもっている。', tip: '「うつす」番に 鏡にかけた言葉が、つぎの番に 返ってくる。', see: '……この鏡、だれかを かばってる。',
       near: { sana: ['nils', '……なおした？ ……鏡まで、きれいに なった。……いまのも、返ってくるのかな。'], ami: ['nils', '……ゆれた。まだ、こわいんだと 思う。'] }, hint: '返ってくるなら、返ってきて うれしい言葉を 言えば いいんだ！', fix: [['sana']] };
 
     // ================= 任意 =================

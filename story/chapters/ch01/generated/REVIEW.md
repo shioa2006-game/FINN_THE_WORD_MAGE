@@ -546,7 +546,7 @@
 - [play.js](../../../../js/play.js)　9bdaf7051e69849260fa207b5fd37e630f8f16c59c2be188532ada2b91daaa0c
 - [react.js](../../../../js/react.js)　6f443e384ee657eac3068848fba689afa4a1af10fdce6fb0a267709592a53200
 - [bestiary.js](../../../../js/bestiary.js)　28ae358948e0095078b0b17c1f1bdf88cd8ebffb31f5f99189b59662f80e9973
-- [fight.js](../../../../js/fight.js)　04b45d05b7ffb9491f0a0d6f806c64c2fd60ced70a2f4666880f35fa8727e5c6
+- [fight.js](../../../../js/fight.js)　7a20e0e9c325671c9b156b2e062d6be1b7de89404b64a405449637ad1ea86e07
 - [battle.js](../../../../js/battle.js)　6a344297a665d96956c81684b40485adaeb98a41690e116d8c7065ff84a154ed
 - [laws.js](../../../../js/laws.js)　74c2450e5b14cd3221e44319db63a4fffaf319d1a32a90039f0e0e66a593c908
 - [scenes/indoor.js](../../../../js/scenes/indoor.js)　6b238bcb1e4a82ae6198216d2692fcdded1e9714d7644cbe7f1dc76513574913

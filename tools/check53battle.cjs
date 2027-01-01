@@ -138,6 +138,16 @@ async function main(){
   cast(b,z.id,'non mira'); assert(!z.s.fire);
   B.strike(b,u,300); B.endRound(b); assert(b.canName);
   assert.equal(await A.command(b),'win'); assert.equal(z.gone,'calm'); assert(H.F('c_yubikiri'));
+  assert.match(script.slice(-3).join(),/ごめん/,'傷つけてから 告げた時の 結び');
+  // 紙を読む一手では終わらず、つぎの巡に 部屋の名を告げて、傷つけずに おさめる
+  delete H.S.f.read_halfpaper;delete H.S.f.c_yubikiri;
+  b=battle('yubikiri');
+  assert(!C.fights.yubikiri.command.when(b)&&A.orders(b).includes('紙の字を 読む'));
+  assert.equal(await A.command(b),undefined);
+  assert(b.canName&&H.F('read_halfpaper')&&!H.F('c_yubikiri')&&A.orders(b).includes('部屋の名を 告げる'));
+  assert.equal(B.foes(b).length,2);
+  assert.equal(await A.command(b),'win');
+  assert(B.foes(b).length===0&&!/ごめん/.test(script.slice(-2).join())&&H.F('c_yubikiri'));
   for(const order of [['R','L'],['L','R']]){
     b=battle('yubikiri');
     const [first,last]=order.map(hand=>get('yubikiri'+hand+'1'));
@@ -166,6 +176,26 @@ async function main(){
   assert.equal(mirror.m.open,true);
   assert.equal(B.strike(b,mirror,20,{w:'tor'}),27);
   B.strike(b,mirror,999);assert(mirror.m.phase2);B.strike(b,mirror,999);assert.equal(cfg.after1(b),'win');
+  // 反射を役立てる決着。一度に晴れる曇りは二つまで。くり返しと、とげの混じる文では晴れない
+  const reflect=(u,...says)=>{
+    for(const fx of says){
+      while(u.intent.mirror!=='copy'){B.enemyAct(b,u);B.endRound(b);}
+      cast(b,u.id,fx);B.enemyAct(b,u);B.endRound(b);B.enemyAct(b,u);B.endRound(b);
+    }
+    return u.m.glad.length;
+  };
+  const bright=()=>{b=battle('kagami');return get('kagami1');};
+  let g=bright();
+  assert.equal(reflect(g,'sana'),1);assert.equal(reflect(g,'sana'),1,'おなじ言葉');
+  assert.equal(reflect(g,'sana ig'),1);assert.equal(reflect(g,'ami tor'),1,'攻めの まじった文');
+  assert.equal(cfg.after1(b),null);assert(g.hp>1);
+  assert.equal(reflect(g,'ami'),2);assert.equal(cfg.after1(b),null);
+  assert.equal(reflect(g,'nil'),3);assert.equal(cfg.after1(b),'win');assert.equal(g.gone,'calm');
+  g=bright();assert.equal(reflect(g,'sana ami nil'),2,'三つ並べても 二つまで');
+  assert.equal(cfg.after1(b),null);reflect(g,'nil');assert.equal(cfg.after1(b),'win');
+  g=bright();B.strike(b,g,g.hp-260);assert(g.m.phase2);
+  assert.equal(reflect(g,'sana'),1);reflect(g,'ami');assert.equal(cfg.after1(b),'win','力が半分なら 二つ');
+  g=bright();assert.equal(reflect(g,'ig ig','tor','ak'),0,'攻めの言葉だけ');
   b=battle('korobi');cast(b,'korobi1','vel',{name:'pupilA'});assert.equal(B.outcome(b),'win');
   H.S.hist=[{fx:['sana']},{fx:['ig']}];
   b=battle('three');H.S.hist[0].fx[0]='ig';assert.equal(get('mirrorFin1').intent.k,'idle');

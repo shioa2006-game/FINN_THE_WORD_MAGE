@@ -123,6 +123,7 @@
     ['axel','axel',1066,553,{if:lesson}], ['pupilA','pupilA',831,553,{if:lesson}], ...pile,
     ['frostpane','classpane',270,314,{if:'step=m1'}],
     ['rlamp','readLamp',770,430,{if:handwork}],['featherPen','featherPen',1111,429,{if:handwork}],
+    ['book','pale2',940,431,{if:handwork+'&paleAsk',name:'うすれた 灯りの本',t:'リブラが 紙を 貼りなおした本。見出しの一字だけ、うすい。さし絵は、ランプ。',want:'lumi',then:[['pale2',{name:'灯りの本',t:'「ひかり」。見出しの字が、もとどおり 読める。'}]]}],
     ...[658,868,1078].map((x,i)=>['starPaper','star'+(i+1),x,617,{if:handwork,name:['左','中央','右'][i]+'の星',t:'フィンが あずかった 市の星。留め具のスプーンは 名札と同じ印だ。銀紙の下は、火に弱い 厚紙だ。'}]),
     ['pupilA','pupilA',634,565,{if:recess}],['bowl','classbowl',919,610,{if:recess,name:'実演用の水鉢',t:'こちらはただの水。星の型はもうできている。'}],
     ['teacup','teacup',1001,429,{if:recess}],['dragonbone','dragonbone',898,427,{if:recess}],
@@ -133,7 +134,7 @@
   ] });
   winter('library', { open: 'step>=w5', bgm: 'library', party: [400, 590], keep: ['dict', 'rl1', 'rl2', 'lpile', 'ladder', 'chainbook'], ents: [
     ['hegel', 'hegel', 700, 500, { if: '!step>=y2' }], ['libra', 'libra', 1080, 560, { plan: null, noHurt: 1, mood: 'calm', tags: 'vita ruf ami', t: '本を なおす 見習い司書。紙の羽を そっと たたんでいる。' }], ['reflection', 'm_book', 300, 320, { if: 'knows:mira&!m_book', name: '窓の中の 本', mirage: 'book' }],
-    ['book', 'pale1', 900, 620, { if: 'q_libra&!pale1', name: 'うすれた 水の本', t: '「　」の字だけ、うすれて ほとんど 見えない。となりの行は「みず」。', want: 'ak' }], ['book', 'pale2', 1210, 620, { if: 'q_libra&!pale2', name: 'うすれた 灯りの本', t: '見出しの一字が うすい。さし絵は、ランプ。', want: 'lumi' }], ['book', 'pale3', 1420, 610, { if: 'q_libra&!pale3', name: 'うすれた かくれんぼの本', t: '見出しの一字が ない。どの本にも、おなじ字が 残っていないという。', want: 'nil' }],
+    ['book', 'pale1', 900, 620, { if: 'q_libra&!pale1', name: 'うすれた 水の本', t: '「　」の字だけ、うすれて ほとんど 見えない。となりの行は「みず」。', want: 'ak' }], ['book', 'pale2', 1210, 620, { if: 'q_libra&!pale2&!step=m1', name: 'うすれた 灯りの本', t: '見出しの一字が うすい。さし絵は、ランプ。', want: 'lumi' }], ['book', 'pale3', 1420, 610, { if: 'q_libra&!pale3', name: 'うすれた かくれんぼの本', t: '見出しの一字が ない。どの本にも、おなじ字が 残っていないという。', want: 'nil' }],
     ['bowl', 'bowl', 1032, 635], ['scroll', 'memo3', 560, 640, { if: 'step>=m1&!memo3', name: 'アクセルの字の 紙きれ', memo: 3 }]] });
   winter('greenhouse', { open: 'step>=w5', bgm: 'garden', party: [380, 590], keep: ['mogo', 'sunflower', 'tulip', 'fern', 'cactus', 'sack', 'can', 'bigkabu'], ents: [['pot', 'seedling', 1130, 620, { name: 'やせた 苗', t: 'ひょろりとした 苗。「ふとれ、ふとれ」と、モグ翁の 札。' }]] });
   winter('hill', { open: 'step>=m1', bgm: 'field', party: [350, 590], keep: ['windmill', 'inga', 'hcat', 'scarecrow', 'signpost'], ents: [

@@ -75,7 +75,7 @@
   async function play(b, cfg, act) {
     let T0 = []; const fin = id('fin'), done = async () => { if (cfg.after1) { const r = await cfg.after1(b); if (r) return r; } fell(); const o = B.outcome(b); if (o) { await HV.wait(500); return o; } return null; }; let r;
     const fell = why => { const K = b.ko || []; b.ko = []; if (!K.length) return; const own = K[0].d.koText, N = K.map(e => e.name), n = N.length > 3 ? N[0] + 'たち' : N.join('と '); U.log(own ? own.replace('{n}', n) : `${n}は、${why || '目をまわして'} 逃げていった。`); };
-    if (act.k === 'command') return HV.winterFight.command(b);
+    if (act.k === 'command' && (r = await HV.winterFight.command(b))) return r; // 決着しない一手（紙を読む）は、仲間と相手の番へ続く
     if (act.k === 'flee') { se('whoosh'); U.log('うまく にげきった！'); await HV.wait(600); return 'flee'; }
     if (act.k === 'breath') { const q = B.breathe(b); if (q.brace) HV.magic.accent('guard',G.body(fin)); amount(fin, `声 +${q.n}`, '#a8dcff'); se('heal'); U.log('フィンは 大きく 息をすった。声が もどってくる。' + (q.brace ? '（身がまえて、痛みも すこし へる）' : '（つづけてなので、身がまえる ひまがない）')); await HV.wait(650); }
     else if (act.k === 'item') await item(b, act.i);

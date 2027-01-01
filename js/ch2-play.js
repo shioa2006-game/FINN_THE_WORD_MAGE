@@ -37,7 +37,17 @@
     const q=C.prompt(w);
     if(!q||H.busy()||W.fighting||H.story.cur().at!==w.place)return;
     U.closeCard(); U.hush(); H.audio.se('page');
+    if(q[1]==='wroteArm')return B.writeArm();
     set(q[1],q[2]??1);
+    Y.undo.length=0;
+    return B.after(event('choice'));
+  };
+  // 翌朝の点呼で呼ぶのと同じ札を、ここでお手本に選ぶ。ほかの人の札なら、書かずに選び直せる。
+  B.writeArm = async () => {
+    const id=await H.winterMagic.tags('copy');
+    if(!id)return;
+    if(id!=='pupilB')return H.hold(()=>scene('pupilB:happy|それ、'+C.tags[id].label+'の 札だろ。朝、おれ、そっちで 返事しちまうぞ。'));
+    set('wroteArm');
     Y.undo.length=0;
     return B.after(event('choice'));
   };
@@ -53,7 +63,7 @@
       case 'voices':return H.hold(()=>scene(Object.values(C.vials).slice(0,3).map(q=>'-:normal:びんの声|'+q.voice)));
       case 'blanket':return H.hold(async()=>{await findBoy();H.save();});
       case 'sea':return H.hold(async()=>{await B.cue('sea');set('sea');H.save();});
-      case 'sit':return H.hold(()=>scene('nils:normal|……ここ、あいてるよ。\n-|三人で、あたたかいスープの 湯気を 眺めた。'));
+      case 'sit':return H.hold(()=>scene('nils:normal|……ここ、あいてるよ。\n-|スープは 四つ。オーケの 皿からも、湯気が 上がっている。'));
       case 'door5':return H.hold(()=>scene('-|'+C.reason(w,'tw5')));
       default:return act(key,e);
     }
@@ -102,6 +112,7 @@
 
   const result = (r,src,letter) => {
     const {e,ev,tok}=r;
+    if(ev==='copy'&&e.d.want)return e.name+'の 見出しに、「'+H.WORDS[letter].kana+'」の字が もどった。';
     const desc=C.itOf(e.kind,ev) || (ev==='copy' && C.react.copyOf[letter]);
     if(desc)return desc.replaceAll('{a}',src?.name||'もと').replaceAll('{n}',e.name||'相手').replaceAll('{w}',H.WORDS[letter]?.kana||'名');
     return L.text(ev,{...e,name:e.name||C.tags[e.id]?.label||'相手'},ev==='copy'||ev==='renew'?{w:H.WORDS[letter]?letter:'mira'}:tok);
@@ -291,6 +302,10 @@
         }
         break;
       case 'm1': {
+        if(C.pale(w)&&c.letter==='lumi'&&c.R.some(r=>r.e.id==='pale2'&&r.ev==='copy')){
+          commit('pale2');B.sync();
+          await scene('-|ランプの「ルミ」が、うすい線に すっと なじんだ。\nnils:happy|「ひかり」。……読める！　ランプの字も、減ってない。\nfin:happy|もとから あった字なら、写しても 消えないんだ。\nlotta:happy|それ、星にも やって！　光だけなら、紙も こげないよね？');
+        }
         for(const id of C.stars){
           const e=w.g(id);
           if(e?.s.light||e?.s.up){retain(e,'lumi');retain(e,'ruf');}
@@ -298,7 +313,7 @@
         if(has('scorched'))U.say('lotta','そこ、こげちゃった！　光だけ 借りられないかな。');
         if(!w.F('starLit')&&C.stars.some(id=>w.s(id).light)){
           commit('starLit');
-          await scene('nils:happy|こっちの本も、ちゃんと 読めるよ。\nlotta:happy|羽根みたいに 浮かべてみる？　気に入った形で、わたしが 仕上げるよ。');
+          await scene('lotta:happy|羽根みたいに 浮かべてみる？　気に入った形で、わたしが 仕上げるよ。');
         }
         if(c.who.id==='lotta'&&c.letter==='ruf'&&C.stars.some(hit))set('lottaStar');
         if(w.F('lottaStar')&&!w.s('lotta').up&&C.stars.some(id=>w.s(id).up)&&hit('lotta'))U.say('lotta','わたし、もう降りてるのに！');

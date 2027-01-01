@@ -28,10 +28,12 @@
   A.start = async id => {
     const cfg = A.setup(id, H.S), f = C.fights[id], won = H.F('f_'+id);
     if (won && f.must) return 'win';
+    A.late = false;
     const result = await H.fight.start(cfg);
     if (result === 'flee') return result;
     const win = result === 'win', resolved = win || f.anyEnd;
     const calm = win && (H.fight.last.every(e => e.g === 'calm' || e.g === 'flee') || f.command && H.F(f.command.set));
+    const how = !win ? 'おつかれさま！' : !calm ? 'きりぬけた！' : A.late ? '名を 告げて、ほどいた！' : 'おだやかに おさめた！';
     if (win && id==='mogomogo' && H.fight.last.some(e=>e.sent)) H.setF('voice_sent');
     if (resolved) H.setF('f_'+id, H.S.f['f_'+id] || today());
     H.setF((win ? (calm && !f.soft ? 'c_' : 'w_') : 'l_')+id, today());
@@ -50,7 +52,7 @@
       const xp = C.expOf(id,H.beasts), coins = f.foes.reduce((a,k) => a + H.beasts[k].coin,0);
       s.coin += coins; H.gain(xp,1);
       H.audio.se('win');
-      U.toast('<b>'+(win ? calm ? 'おだやかに おさめた！' : 'きりぬけた！' : 'おつかれさま！')+'</b><br>経験 +'+xp+(coins?'　'+coins+' コイン':''),'gold victory',3000);
+      U.toast('<b>'+how+'</b><br>経験 +'+xp+(coins?'　'+coins+' コイン':''),'gold victory',3000);
       await H.wait(600);
       if (win) {
         await say(f.prize);
@@ -121,19 +123,35 @@
       const u=B.get(b,'bigSnow');
       if (u) { H.audio.se('charge'); U.say('lotta','今度は ごろごろ 来た！',2800); }
     }
+    if (f.look && b.turn===1) {
+      if (H.F(f.look.set)) b.canName='paper';
+      else U.tip('「作戦」で、'+f.look.label+'ことも できる。');
+    }
     if (f.command?.when(b) && !b.offered) {
       b.offered = true;
-      await say(f.onHalf);
+      await say(b.canName==='paper' ? f.look.known : f.onHalf);
       U.tip('「作戦」で、'+f.command.label+'ことが できる。');
     }
+    const word=f.notice?.(b);
+    if (word) U.say(...word,4200);
   }
   A.command = async b => {
-    const c = C.fights[b.opt.winter].command;
-    if (!c?.when(b)) return;
+    const {command:c,look} = C.fights[b.opt.winter];
+    if (!c?.when(b)) {
+      // 読むだけの一手。つづけて仲間と相手が動く。
+      if (!look) return;
+      b.canName = 'paper'; b.offered = true;
+      H.setF(look.set);
+      H.audio.se('page');
+      await say(look.txt);
+      U.tip('「作戦」で、'+c.label+'ことが できる。');
+      return;
+    }
+    A.late = b.ents.some(e=>e.side==='e' && (e.gone || e.hp<e.max));
     const result = c.run(b);
     H.setF(c.set);
     H.audio.se('pal');
-    await say(c.txt);
+    await say(A.late ? c.hurt : c.txt);
     return result;
   };
   A.helper = async (b, f) => {
@@ -190,8 +208,8 @@
   };
   A.orders = b => {
     const opts = [];
-    const cmd = C.fights[b.opt.winter].command;
-    if (cmd?.when(b)) opts.push(['command',cmd.label,'ふるえている 小指に、思い出してほしい。']);
+    const {command,look} = C.fights[b.opt.winter], cmd = command?.when(b) ? command : look;
+    if (cmd) opts.push(['command',cmd.label,cmd.t]);
     if (H.F('skill_nobashi')) opts.push(['lotta','ロッタ　のばし歌','この巡に、相手の ねむり・つる・くらみを 一巡 のばす。']);
     if (H.F('skill_nanori')) {
       const reason=R.nanoriBlock(b);
@@ -416,12 +434,14 @@
     });
   };
 
+  // ニルスを鏡に写す所から灯り番まで、点呼の朝は、仲間の雑談を挟まない。
+  const hushed = () => ['j6b','j7','j7b','x2'].includes(H.S.step);
   // 物語や戦闘で会話中のときは区切りまで待つ。別の記録に移った時は H.later が止める。
   A.levelUp = (a,b) => {
     if (H.S.ch !== 2) return;
     const levels = Object.keys(C.level.up).filter(n=>a<n && n<=b);
     const show = async () => {
-      if (H.busy() || H.world.fighting || H.$('#over.on,#top.on') || !H.$('#talk').hidden) {
+      if (hushed() || H.busy() || H.world.fighting || H.$('#over.on,#top.on') || !H.$('#talk').hidden) {
         H.later(show,400); return;
       }
       await H.hold(async()=>{
