@@ -19,7 +19,6 @@ window.SceneStage = (() => {
         for(const m of txt.matchAll(/@set (\w+)/g))f[m[1]]=1;
       }
       if(p.fight)f['f_'+p.fight]=1;
-      if(p.id==='w5d')f.signal=5;
       if(p.id==='m1')f.stars=[{light:1},{fly:1,light:1},{}];
       if(p.id==='j4')delete f.hiding;
     }
@@ -32,13 +31,12 @@ window.SceneStage = (() => {
   H.objects={pos:H.stage.box}; // 一層の隠れた物の輪にも、制作室の配置座標を使う
   H.winter={ready:true,world:()=>sample};
   H.opts={calm:true};
-  const backdrop=WinterGrounds.list.map(g=>g.id==='lounge' ? {
-    ...g,actions:g.actions.concat('signal','signalDay'),labels:{...g.labels,signal:'寮の窓・夜',signalDay:'寮の窓・昼'}
-  }:g).concat({id:'west',name:'ソルベリの西口',actions:['day','storm','night'],labels:{day:'昼',storm:'吹雪',night:'夜'}});
-  const special=(id,act)=>id==='west'||act.startsWith('signal');
+  const backdrop=WinterGrounds.list.concat({id:'west',name:'ソルベリの西口',actions:['day','storm','night'],labels:{day:'昼',storm:'吹雪',night:'夜'}});
+  const special=id=>id==='west';
   let layer;
   const ready=async(id,act)=>{
     const art=H.winter.art;
+    if(id==='lounge')await art?.yardLights?.();
     if(special(id,act)){
       const plate=await art.plate(id,act);
       layer={id,act,plate};return plate;
@@ -71,6 +69,7 @@ window.SceneStage = (() => {
         c.save();c.translate(e.x,e.y-(e.s.up?25:0));c.scale(e.k||1,e.k||1);
         a.draw(c,e,t);c.restore();
       }else if (A.kinds[type(e)] && !people(e)) { if (!lay) paint(c, e, t, { ...o, dark }); } else if (o.who !== false) figure(c, e.x, e.y, Math.min(300, (e.d.h || 200) * 1.22) * (e.k || 1), e.party ? '#2b2f558c' : '#6b2f5580'); }
+    H.winter.art?.lanternOver?.(c,t,act);
     if (o.names) l.forEach(e => { if (!e.d.person || o.who !== false) label(c, e); }); c.restore(); return l.length;
   };
   return { make, world, ents, draw, paint, view, figure, people, type, z, DARK, ready,backdrop,prop };

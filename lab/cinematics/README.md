@@ -1,8 +1,39 @@
 # 言葉の魔法使いフィン　ムービー制作室
 
-**Phase 4.8-A / B**　[制作室を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　・　[「旅立ち」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&view=1&play=1)　・　[「言葉が帰る夜」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&view=1&play=1)
+**Phase 5.13-B / v0.8.2**　[制作室を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　・　[「旅立ち」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&view=1&play=1)　・　[「言葉が帰る夜」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&view=1&play=1)
 
 > 「言葉が帰る夜」は第一章の終盤に触れる。v0.4.0 から2本とも[本編で上映](../../docs/phase4-8/README.md)。この制作室では引き続き任意のカットを試写できる。
+
+全章の**通常ムービー**（専用原画の上映）と**ショートムービー**（会話の中の短い動きと挿絵）を、ここで一元管理する。左上の「通常／ショート」で切り替える。
+
+- 通常ムービー　2作品 → [この下の一覧](#第一章ハルヴェルン魔法学院への旅立ち)
+- ショートムービー　第一章18作品・第二章92作品（計110作品） → [試写を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html) ・ [一覧・確かめかた・足しかた](docs/SHORTS.md)
+
+## はじめかた
+
+リポジトリの直下で配信を始める。
+
+```powershell
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+| 開くもの | URL |
+|---|---|
+| 通常ムービー | http://127.0.0.1:8000/lab/cinematics/ |
+| ショートムービー | http://127.0.0.1:8000/lab/cinematics/shorts.html |
+| 一つの作品 | http://127.0.0.1:8000/lab/cinematics/shorts.html?id=2-j2-cheek |
+
+ショートムービーは本編のコードと台本をそのまま読んで映すため、配信が必要。
+
+### ショートムービーを直す・足す
+
+1. 一覧から作品を開き、「絵のコードと本編の呼び出し位置」で直すファイルを見る。
+2. 本編側の描画を直し、画面で **R** を押す。同じ時刻が直った絵で出る。
+3. 新しい作品は `shorts/ch01.js`・`shorts/ch02.js` に一件足す。項目は[台帳の手引き](docs/SHORTS.md#足す)。
+4. `node lab/cinematics/tools/shorts_audit.cjs` と `python lab/cinematics/tools/shorts.py --images <管理ID>` を通す。
+5. 確かめ終えたものだけを本編へ正式に反映する。[制作の原則](docs/GUIDE.md#制作の原則)
+
+## 通常ムービーについて
 
 重要な場面を数枚の専用原画と短い字幕で描く独立した研究室。原画から各時刻の光・人物・文字まで Canvas 2D で描く。画像ファイルは制作室のサムネイルと検証資料にだけ使用する。本編の記録、設定、進行は読み書きしない。
 
@@ -28,7 +59,7 @@
 | 00:21　[夜空を見上げる三人](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&cut=3) | 00:34　[見つからなかった言葉](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&cut=4) |
 | [![三人](images/home-03.webp)](images/home-03.webp) | [![フィン](images/home-04.webp)](images/home-04.webp) |
 
-## 使いかた
+## 通常ムービーの使いかた
 
 - ルートで `python -m http.server 8000 --bind 127.0.0.1` を実行し、[手元の制作室](http://127.0.0.1:8000/lab/cinematics/)を開く。[index.html](index.html) を直接開く方法も Edge で確認した。負荷に応じた人物の並列描画はHTTP配信で利用できる。
 - 上部で章と演目を選ぶ。現在は第一章の2本。時刻のバーを動かすと停止し、その時刻へ移動する。下の左側は先頭から再生、前の絵、再生・停止、次の絵、スキップ、カット内の繰り返し。
@@ -43,9 +74,10 @@
 | 資料 | 内容 |
 |---|---|
 | [作画・演出設計](docs/ART.md) | 絵コンテ、原画との比較、初稿からの修正、評価のお願い |
-| [制作ガイド](docs/GUIDE.md) | 登録、カメラ、作画、字幕、音、撮影 |
+| [制作ガイド](docs/GUIDE.md) | 全章に共通の制作の原則、登録、カメラ、作画、字幕、音、撮影 |
+| [ショートムービー](docs/SHORTS.md) | 110作品の一覧、確かめかた、足しかた、検査、v0.8.2の統合結果 |
 | [技術検証](docs/VERIFICATION.md) | 動作、測定条件、メモリ、未確認点 |
 | [Phase 4.8-B-2の軽量化](docs/PERFORMANCE.md) | 2作品の同条件比較、画素検査、先読みの条件とメモリの上限 |
 | [本編統合ガイド](docs/INTEGRATION.md) | 本編からの呼び出し、終了時の復帰、失敗時の扱い |
 
-`kit/` は共通の読み込みと再生、`studio/` は確認用UI、`chapters/` は登録と演出、`art/` は人物・背景・効果。検査・出力は `tools/`、代表画像は `images/` に置く。
+`kit/` は共通の読み込みと再生、`studio/` は確認用UI、`chapters/` は登録と演出、`shorts/` はショートムービーの台帳と試写の舞台、`art/` は人物・背景・効果。検査・出力は `tools/`、代表画像は `images/` に置く。

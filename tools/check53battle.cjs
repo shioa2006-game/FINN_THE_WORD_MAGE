@@ -85,11 +85,11 @@ async function main(){
   B.endRound(snow);
   await snowCfg.onTurn(snow);
   assert(flying(snow).includes('bigSnow'));
-  assert(get('odile'));
-  const toHat=cast(snow,'bigSnow','gran vel','odile');
+  assert(get('morten')&&H.F('snow_morten')&&!get('odile'));
+  const toHat=cast(snow,'bigSnow','gran vel','morten');
   assert.equal(get('bigSnow').size,4);
   assert.equal(await A.afterCast(snow,{},toHat,snowCfg),'win');
-  assert(H.F('snowball_odile'));
+  assert(H.F('snowball_morten'));
 
   H.S = state();
   let b = battle('katappo'); cast(b,'katappo1','vel','katappo2');

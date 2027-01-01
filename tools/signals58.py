@@ -1,13 +1,12 @@
 """実走記録から点呼・三層・西口・七層を再現し、旧版は同じ操作で差を記録する。"""
 import argparse
-import io
 import json
 import os
 import sys
 from pathlib import Path
 from urllib.parse import urljoin
-from PIL import Image
 from playwright.sync_api import sync_playwright
+import world512 as world
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root/'lab/visual-phase5-3-a2/tools'))
@@ -45,14 +44,9 @@ def run(code, a=None):
     """ + code + '}', a)
 
 
-def start(step, reload=False, signal=None):
+def start(step, reload=False):
     if not reload:
         data = json.loads((opts.records/(step+'.json')).read_text(encoding='utf8'))
-        key = next(k for k in ('opw.beyond9.finn.ch2','opw.beyond9.finn.a.now') if k in data)
-        if signal:
-            s = json.loads(data[key])
-            s['f']['signal'] = signal
-            data[key] = json.dumps(s)
         p.evaluate('rows=>{HV.store.close?.();localStorage.clear();Object.assign(localStorage,rows)}',data)
     p.reload()
     run("""H.auto=1;H.speed=80;H.autoPick=0;H.opts.fast=1;H.opts.bgm=H.opts.se=0;
@@ -86,82 +80,69 @@ def tap(sel):
 
 
 def tower():
-    start('j7',signal=6)
-    # 固定カメラ。左右の床に対する独立の期待値を使う。HUD と光源の間を採る。
-    pts=run("""G.snap();U.closeCard();H.$('#toast').replaceChildren();
-        return [649,824,999].map(x=>[G.screen(x,603),G.screen(x+43,603),G.screen(x,613),G.screen(x-23,602)])""")
-    def project(n, label, shadow=0):
-        run("""for(const [i,k] of C.lamps.entries()){
-                 const s=w.s(k);s.light=+(!!(a[0]&(1<<i)));s.fire=s.hid=0;
-               }
-               B.art.shadow=a[1]?{x:a[1]}:null;G.draw(0)""", [n,shadow])
-        img=Image.open(io.BytesIO(p.screenshot())).convert('RGB')
-        shot(label)
-        def lit(pos):
-            x,y=map(round,[pos['x'],pos['y']])
-            return sum(1 for r,g,b in img.crop((x-1,y-1,x+2,y+2)).getdata()
-                       if r>227 and g>194)>4
-        return [''.join('1' if lit(q) else '0' for q in spots) for spots in pts]
-    floor=[project(n,'floor-'+str(n)) for n in range(8)]
-    shadow=[project(7,'shadow-'+str(i),x) for i,x in enumerate([649,824,999])]
-    log('七層・床 左星/中央月/右丸',floor,'遮り',shadow)
-    if not old:
-        for n,row in enumerate(floor):
-            assert [v!='0000' for v in row]==[bool(n&bit) for bit in (4,2,1)],(n,row)
-        assert floor[4][0][1]=='0' and floor[1][2][1]=='1', '星の両脇と丸の幅'
-        for i,row in enumerate(shadow):
-            assert [v=='0000' for v in row]==[i==j for j in range(3)]
-    # 発光させる命令と、床の固定状態での比較は分ける。
-    counts=run("""B.art.shadow=null;const ns=[];
-      for(const word of ['ig','lumi','ruf']){
-        let correct=0;
-        for(let n=1;n<8;n++){
-          B.set('signal',n);
-          for(let mask=0;mask<8;mask++){
-            for(const [i,id] of C.lamps.entries())C.cast(H,w,{who:{id},fx:mask&(1<<i)?word:'non '+word});
-            if(C.lights(w)===mask && !!C.part('j7').test(w)===(n===mask))correct++;
-          }
-        }
-        ns.push(correct);
-      }
-      return ns;""")
-    log('合図 7通り×8状態 イグ・ルミ・ルフ',counts)
-    if not old:
-        assert counts==[56,56,56]
-    start('j7',signal=6)
-    line=run("""await cast('lampRound','non ig');return seen58.filter(x=>x[0]==='line')""")
-    log('全消灯の返答',line)
-    if not old:
-        assert '暗い' in str(line)
-    run("await cast('lampStar','ig')")
-    shot('star-ig')
+    if old:
+        start('j7')
+        shot('tower-before')
+        return
+    start('w5')
+    # 同じ場面に戻っても高さをリセットせず、押せる状態を保つ。画面サイズ別にも確認できる。
+    def verify(step, lamp, light, up):
+        actual=run("""const e=g(a); if(!e) throw Error('対象なし '+a);
+            const b=G.box(e), q=G.screen(b.x,b.y-b.h/2);
+            return [w.step,C.lanternLit(e),!!e.s.up,q.x>=0&&q.x<G.view.w&&q.y>0&&q.y<G.view.h-G.ph];""",lamp)
+        assert actual==[step,light,up,True],(lamp,actual)
+    def spell(lamp, words):
+        world.stage(p,lamp,touch)
+        assert run('return U.cardOf?.id')==lamp
+        for word in words.split():
+            tap('.tile[data-w='+word+']')
+        assert not p.locator('#panel .cast').get_attribute('data-no'), (lamp,words)
+        tap('#panel .cast')
+        idle()
+    verify('w5','marketLamp',False,False)
+    shot('market-dark')
+    spell('marketLamp','ruf')
+    verify('w5','marketLamp',False,True)
+    start('w5',reload=True)
+    verify('w5','marketLamp',False,True)
+    run("""if(!C.openNow(w,'class'))throw Error('教室に行けない');
+        await H.play.enter('class'); await H.play.enter('lounge');""")
+    verify('w5','marketLamp',False,True)
+    spell('marketLamp','ig')
+    verify('w5c','marketLamp',True,True)
+    shot('market-up')
+    spell('marketLamp','non ig')
+    start('w5c',reload=True)
+    verify('w5c','marketLamp',False,True)
+    spell('marketLamp','ig non ruf')
+    verify('w5d','marketLamp',True,False)
+    shot('market-down')
+    start('j7')
+    verify('j7','towerLamp',True,False)
+    shot('tower-call')
+    for words in ('non ig','ak','nil'):
+        spell('lampwindow',words)
+    spell('towerLamp','non ig')
+    spell('towerLamp','ruf')
+    assert run("return C.lanternLit(g('lampwindow')) && !w.F('answered')")
+    verify('j7','towerLamp',False,True)
     start('j7',reload=True)
-    if not old:
-        assert run("return C.lights(w)===4 && !!w.s('lampStar').fire")
-        run("await cast('lampRound','ig');await cast('lampMoon','ig')")
-        assert run("return w.step==='j7' && C.lights(w)===7")
-        run("""const line=U.line;U.line=async function(...xs){
-            if(xs.some(x=>String(x).includes('両手を振った'))){
-                await new Promise(ok=>{window.resume58=ok});
-            }
-            return line.apply(this,xs);
-        };window.solution58=cast('lampRound','non ig')""")
-        p.wait_for_function("!!window.resume58",timeout=7000)
-        assert run("return C.lights(w)===6 && w.F('answered')")
-        shot('answered')
-        run('resume58();await solution58')
-        assert run("return w.F('answered')&&w.step==='y2'")
-        # 各印の直後。ロッタの返事だけでなく寮のオーケの手まで進める。
-        for mask in range(1,8):
-            start('j7',signal=mask)
-            assert run("""await cast({ids:C.lamps.filter((k,i)=>a&(1<<i))},'ig');
-               return w.F('answered')&&w.step==='y2' && seen58.some(x=>String(x).includes('両手を振った'))""", mask)
-        start('j7',signal=6)
-        assert run("""await cast('lampStar',H.S.words.includes('lumi')?'lumi':'ig');await cast('lampStar','mira','lampRound','lumi');
-            return C.lights(w)===5""")
-        assert run("await cast('lampRound','non mira');return C.lights(w)===4")
-        assert run("await cast('lampMoon',H.S.words.includes('lumi')?'lumi':'ruf');return !!w.F('answered')")
-        log('既存記録・余分な光の消灯・7通りの返事・ミラとノン ミラ OK')
+    verify('j7','towerLamp',False,True)
+    assert run("return C.lanternLit(g('lampwindow'))")
+    shot('tower-guide')
+    spell('towerLamp','ig')
+    assert run("return w.step==='y2'&&!!w.F('answered')")
+    start('xx')
+    run("await H.play.enter('tw7')")
+    assert run("return !!g('watchChair') && !!g('towerLamp') && C.lanternLit(g('lampwindow'))")
+    spell('lampwindow','non lumi' if run("return H.S.words.includes('lumi')") else 'non ig')
+    assert run("return C.lanternLit(g('lampwindow')) && !g('lampwindow').s.up")
+    run("await H.play.enter('lounge')")
+    assert run("return w.step==='xx' && !!g('marketLamp') && !!w.F('answered')")
+    run("await H.play.enter('tw7')")
+    assert run("return w.step==='xx' && C.lanternLit(g('lampwindow')) && !!w.F('cleared')")
+    shot('tower-revisit')
+    log('談話室と塔の窓、暗いままの浮上・途中保存・再訪・再点火・道の灯りの保護 OK')
 
 
 def bell():
@@ -330,7 +311,7 @@ with local() as base, sync_playwright() as pw:
     p.on('response',lambda r:errors.append(r.url) if r.status>=400 else None)
     p.goto(urljoin(base,opts.url))
     try:
-        assert p.locator('meta[name=version]').get_attribute('content')==('0.6.1' if old else '0.8.1')
+        assert p.locator('meta[name=version]').get_attribute('content')==('0.6.1' if old else '0.8.2')
         for case in opts.only or ['tower','bell','west','roll','sleeve']:
             globals()[case]()
         assert not errors, errors[:4]

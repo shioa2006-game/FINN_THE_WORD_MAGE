@@ -6,11 +6,7 @@
   C.isCast = c => c.kind==='cast';
   C.hitBy = (c,id) => C.isCast(c) && c.R.some(r=>r.e.id===id);
   C.named = (c,id) => C.isCast(c) && c.who?.name===id;
-  C.lamps = ['lampRound','lampMoon','lampStar'];
-  // 以前の冬でイグを受け、火だけが残った小窓も同じように数える。
   C.lit = s => (s.light || s.fire) && !s.hid;
-  C.lights = w => C.lamps.reduce((n,id,i)=>C.lit(w.s(id))?n|(1<<i):n,0);
-  C.shape = n => ['丸','月','星'].filter((s,i)=>n&(1<<i)).join('と')||'なし';
   C.lesson = w => w.place==='class' && ['w3','w3b','w3c'].includes(w.step);
   C.owners = ['pupilA','axel','lotta'];
   C.clothes = (w,k) => w.ents.filter(e=>e.d.owner===k&&!e.gone);
@@ -21,8 +17,8 @@
       (c.who?.owner===k || !w.ents.some(e=>e.d.owner&&e.d.owner!==k&&e.s.up&&!e.s.returned&&C.hitBy(c,e.id)));
   };
   C.scene({id:'w1',ph:'snow',at:'lounge',title:'雪だ！',parts:[{
-    goal:'雪で ふさがった戸を 開けよう',
-    hints:['戸の下から こぼれてくるものに ふれてみよう。','雪が 戸を押している。軽くする？　水にする？','戸に ルフか イグ。ヴェルで 別の所に飛ばしてもいい。'],
+    goal:'窓の霜を とかして、外を見よう',
+    hints:['左の窓を さわってみよう。','霜は、うすい氷。とかす？　水ごと なくす？','「どれを」に 霜の窓。イグか、ノン・アク。'],
     intro:`
       @cue white
       @cue winterdorm
@@ -30,34 +26,45 @@
       nils:sleepy|……はい。
       lotta:happy|ゆきーーーーーー！！
       nils:sleepy|……それは、ぼくの名前じゃないよ。
-      @se slam
-      lotta:wow|あれっ。……開かない！
-      fin:think|下から 雪が こぼれてくる。戸のむこうに 積もったんだ。
+      lotta:happy|初雪だよ！　わたしの部屋から 見えたの！
+      fin:wow|ほんと！？　どこ、どこ？
+      fin:think|……だめだ。霜で まっしろ。なんにも 見えない。
       -|袖をまくると、ティルダが 三人にくれた 色ちがいのひもが のぞいた。`,
-    test:w=>{const e=w.g('snowdoor');return !e||!e.s.ice||!e.s.wet||e.s.up||C.moved(e);},
-    near:(w,c)=>C.hitBy(c,'snowdoor')?['lotta','wow',w.s('snowdoor').hid?'あれっ、見えないのに まだ つめたい！':'雪の重みで、つっかえてるみたい！']:null,
+    // 霜そのものが無くなるか、見えなくなれば外が見える。窓を動かしたり割ったりはしない。
+    test:w=>!w.s('frostpane').ice||!!w.s('frostpane').hid,
+    near:(w,c)=>!C.hitBy(c,'frostpane')?null:c.R.some(r=>r.e.id==='frostpane'&&['slick','freeze'].includes(r.ev))?
+      ['lotta','wow','わっ、もっと ぶあつくなった！']:['lotta','think','うーん、まだ まっしろ。……外、見たい！'],
     outro:`
       @set snowout
-      @se whoosh
+      @cue frost
+      fin:wow|うわあ……。塔も 屋根も、まっしろだ！
+      nils:smile|……ほんとだ。雪のほうを 呼んでたんだね。
+      @cue frostLetter
       @set seen_frost
+      fin:think|あれ。ここだけ 消えない。……見たことのない字だ。うつしておこう。
       @set read_tildaletter
-      fin:think|窓の霜に、見たことのない字だ。……うつしておこう。
+      -|うつした帳面には、けさ届いた手紙が はさんである。
       -:normal:ティルダの手紙|おとうさんと おかあさん、ことしも とうじに かえってくるって！　にいちゃんの まほう、たのしみだって！
-      fin:happy|あと 二週間。……どの魔法を 見せようかな。`
+      fin:happy|あと 二週間。……どの魔法を 見せようかな。
+      lotta:laugh|あっ、もう だれか 雪玉 作ってる！　行こう、行こう！`
   }]});
   C.scene({id:'w2',ph:'snow',at:'court',title:'魔法使いの雪合戦',parts:[{
     go:'中庭へ！　初雪を つかまえに',goal:'飛んでくる 雪玉を なんとかしよう',
     intro:`
-      @se slam
+      @cue snowthrow
+      fin:wow|つめたっ！
       axel:smug|平民。冬の魔法には、まだ 慣れていないようだな。
       lotta:wow|今の、手で 投げたよね！？`,
     fight:'snowball',test:w=>w.F('f_snowball'),
+    // 三巡しないうちに終わった時だけ、ここで先生が歩いてくる。
     outro:`
+      @cue mortenIn
       @set seen_ice
       fin:think|噴水の氷にも、朝の霜と 同じ字だ。
       pupilA:wow|わたしの手袋、どれ！？
       axel:smug|ぼくのは ひと目で分かる。……これだ。……いや、こっちか？
-      morten:happy|ちょうどいい。その山を、教室へ 持っていこう。`
+      morten:think|おやおや。手袋も 帽子も、ぜんぶ 同じ色だ。
+      morten:happy|ちょうどいい。きょうの授業は、これにしよう。その山を、教室へ 持っておいで。`
   }]});
   C.scene({id:'w3',ph:'snow',at:'class',title:'名前を使う魔法',parts:[{
     goto:true,goal:'リヴが 書いた札で、リヴを 浮かせよう',
@@ -96,44 +103,75 @@
       morten:happy|きみの 名札帳だ。だれに 最初の一枚を 書いてもらう？`
   }]});
   C.scene({id:'w4',ph:'snow',at:'lounge',title:'一枚目の名札',parts:[{
-    go:'談話室で 市の飾り当番の 相談をしよう',goal:'名札帳の 一枚目で オーケを 呼んでみよう',
-    hints:['当番は四人。ここにいるのは 三人……かな？','同じ部屋の中なら、見えなくても 本人に届く。','「どれを」から 名札帳 → オーケ。ルフで 浮かせてみよう。'],
+    go:'談話室で 市の飾り当番の 相談をしよう',
+    goal:w=>!w.F('okeReply')?'名札帳の 一枚目で オーケを 呼んでみよう':
+      w.has('fin')&&w.has('lotta')?'ニルスにも 名札を たのもう':
+      w.has('fin')?'ロッタに 名札を たのもう':
+      w.has('lotta')?'フィンの 名札を 書こう':'フィンと ロッタの 名札も 作ろう',
+    hints:w=>{
+      if(!w.F('okeReply'))return ['当番は四人。ここにいるのは 三人……かな？','同じ部屋の中なら、見えなくても 本人に届く。','「どれを」から 名札帳 → オーケ。ルフで 浮かせてみよう。'];
+      const left=C.signers(w);
+      return [left.some(id=>w.s(id).hid)?'姿が 見えないときは、影に ノン・ニルを かけて もどそう。':'「！」の ついた人に さわってみよう。',
+        left.includes('nils')?'オーケ、ロッタ、フィン。あと ひとりは？':'フィンは 自分で書く。ロッタには たのむ。どちらが 先でも いい。',
+        left.includes('nils')?'ニルスに さわって「名札を たのむ」。':'フィンは「名前を 書く」、ロッタは「名札を たのむ」。'];
+    },
     intro:`lotta:think|市の飾り当番、フィンと わたしと ニルスと……あと一人は？
       pupilA:happy|オーケなら 先に来てるはずよ。当番の名札、あずかってきたの。
       @tag pupilB
       @cue firstTag
       fin:happy|最後の線、紙の端まで 来てる。まさか、書きながら……。`,
-    test:w=>w.F('okeReply'),
-    outro:`pupilB:sleepy|おれ、夜の係がいい。
+    // オーケの返事のあとは、フィンとロッタの札を好きな順で。ニルスに頼むところで終わる。
+    test:w=>w.F('nilsBlank')&&w.has('fin')&&w.has('lotta'),
+    calls:[`pupilB:sleepy|おれ、夜の係がいい。
       lotta:think|どうして？
       pupilB:normal|朝よりは、起きてる。
-      @tag fin
-      @tag lotta
+      lotta:happy|一枚目、できた！　ね、わたしたちの札も 作ろうよ！`,
+      // ふたりの札より先に、ニルスへ頼んだとき
+      'nils:calm|……ぼくは、とじる係。先に、ふたりの。'],
+    outro:`fin:happy|つぎは、ニルスのぶん。
+      nils:normal|……うん。
       @cue sleeve
-      -|三枚の札を とじたニルスが、自分の欄で 手を止めた。袖の先が、すうっと 透けた。
+      -|フィンの ペンを 受けとったニルスが、自分の欄で 手を止めた。袖の先が、すうっと 透けた。
       fin:think|ニルス、手が……。
       nils:normal|……あ。隠れたくなると、ここから 消えちゃうんだ。ぼくのとこ、空けといて。
       @cue sleeveEnd
+      fin:happy|うん。空けておくね。
       @set evening`
   }]});
-  const lampHints=['形のついた 灯具を さわろう。','増やすことも、減らすこともできる。','イグで つけて、ノン・イグで 消せる。'];
-  const light=n=>w=>C.lights(w)===n;
-  C.scene({id:'w5',ph:'tagging',at:'lounge',title:'月だけ、つけてみて',parts:[{
-    reset:['pupilB','fin','lotta','nils'],goal:'丸を ともしてみよう',hints:lampHints,
-    intro:`pupilB:normal|寮まで 送ってくれたやつに、「着いたぞ」って 同じ形で 返すんだ。向こうの窓、見てろよ。`,
-    test:light(1),outro:`lotta:happy|向こうも 丸！　じゃ、星も つけて！`
-  },{goal:'丸と星で 合図しよう',hints:lampHints,test:light(5),
-    outro:`nils:wow|……一つ、多い。廊下の向こうと……ずっと 上。
-      fin:wow|秋に見つけた、七つ目の塔！
-      lotta:think|……フィン。月だけ、つけてみて。`
-  },{goal:'月だけ、つけてみよう',hints:lampHints,test:light(2),
-    outro:`@wait 800
-      pupilB:wow|……月だけだ。ほんとに、こっち 見てるぞ。
-      lotta:happy|じゃあ わたしたち四人の印、決めようよ！`
-  },{goal:'好きな形を ともして ロッタか ニルスと 話そう',hints:['四人の印に したい形は、どれかな？','丸、月、星。どれか 一つでも、三つとも つけてもいい。','灯りを 残して、ロッタか ニルスに 話しかけよう。「この印に決める」で 四人の印になるよ。'],
-    test:w=>!!w.F('signal'),
-    outro:w=>`-|オーケが 当番表に「${C.shape(w.F('signal'))}」を描きこんだ。
-      nils:think|……あの人、ぼくたちが 気づくの、待ってたのかな。
-      fin:brave|会いに行こう。あそこで 毎晩、灯りをつけてる人に。`
+  C.scene({id:'w5',ph:'tagging',at:'lounge',title:'ここにいるよ',parts:[{
+    reset:['pupilB','fin','lotta','nils'],goal:'塔の人に 気づいてもらおう',hints:w=>C.lanternHint(w),
+    intro:`@cue solsticeDusk
+      -|四人で 冬至の市の 飾りを作っているうちに、日が暮れた。
+      nils:normal|……きょうも、ついてる。
+      fin:think|何が？
+      nils:normal|あの塔の、いちばん上の窓。
+      @cue towerWindow
+      lotta:happy|あっ、ほんとだ！　秋に見つけた、七つ目の塔！
+      lotta:think|ねえ。あそこにいる人って、こっちのことも 見えてるのかな？
+      pupilB:normal|……手でも 振ってみたら。
+      @cue waveWindow
+      lotta:happy|おーーーーい！！
+      fin:think|……さすがに、遠すぎるよ。
+      nils:think|……灯りなら、見えるかも。`,
+    test:w=>C.lanternLit(w.g('marketLamp'))
+  },{goal:'灯した ランタンを 浮かせてみよう',hints:w=>C.lanternHint(w),test:w=>C.lanternAnswer(w),
+    outro:`@cue replyUp
+      lotta:wow|あっ！　今の、見た！？
+      fin:wow|……ぼく、塔のほうには かけてないよ。
+      pupilB:think|たまたまかもな。……下ろしてみろよ。`
+  },{goal:'ランタンを 下ろして 塔の窓を 見よう',hints:w=>C.lanternHint(w),test:w=>C.lanternAnswer(w),
+    outro:`@cue replyDown
+      nils:wow|……また、ぼくたちの あとだ。
+      lotta:brave|フィン、もう一回！`
+  },{goal:'もう一度 ランタンを 浮かせよう',hints:w=>C.lanternHint(w),test:w=>C.lanternAnswer(w),
+    outro:`@cue replyAgain
+      pupilB:wow|……返事だ。
+      lotta:happy|ねえ、これ、わたしたち四人の 合図にしようよ！
+      fin:think|合図？
+      lotta:happy|窓で ランタンを、ふわっと 上げるの！
+      pupilB:happy|そしたら、見えたやつも、ふわっと 上げる。
+      nils:think|……「ここにいるよ」って？
+      lotta:happy|そう！　ここにいるよ！
+      fin:happy|……会いに行きたいな。ぼくたちに 返事をくれた人に。`
   }]});
 })(typeof window !== 'undefined' ? window : globalThis);

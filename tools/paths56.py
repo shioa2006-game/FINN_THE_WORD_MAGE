@@ -173,8 +173,19 @@ def paths():
     check("""await cast('laundry','ruf');
       ok(w.F('found')&&!w.F('okeReply')&&w.g('pupilB')&&!C.lesson(w),'毛布に魔法');
       await cast({name:'pupilB'},'ak');
-      ok(w.step==='w5'&&H.S.tags[0]==='pupilB'&&!H.S.tags.includes('axel'),'一枚目');""")
-    print('授業の本人・持ち物・宛先、誤配・消火・正しい着地点、毛布に魔法 OK',flush=True)
+      ok(w.step==='w4'&&w.F('okeReply')&&H.S.tags.join()==='pupilB','一枚目');
+      ok(['fin','lotta'].every(id=>w.g(id).mark==='!')&&w.g('nils').mark!=='!','ふたりの番');""")
+    # 「！」の人も、魔法を選んでいる途中は相手の指定を優先する
+    p.evaluate('HV.ui.clearSpell();HV.ui.refresh()')
+    tap('.tile[data-w=ruf]')
+    world.stage(p,'lotta',True)
+    check("""ok(!H.busy() && H.ui.targets().some(e=>e.id==='lotta') && !w.has('lotta'),'！があっても魔法の指定を優先');""")
+    p.evaluate('HV.ui.clearSpell();HV.ui.refresh()')
+    for who in ['lotta','fin','nils']:
+        tap(world.card(p,who,'signature',True))
+        p.wait_for_function('!HV.busy()')
+    check("""ok(w.step==='w5'&&H.S.tags.join()==='pupilB,lotta,fin'&&w.F('nilsBlank'),'名札の依頼');""")
+    print('授業の本人・持ち物・宛先、誤配・消火・正しい着地点、毛布に魔法、三人への名札の依頼 OK',flush=True)
     for vial,to in [('vialbread','pupilB'),('vialseven','lotta'),('vialsea','fin')]:
         start('o3',step='o3b',place='tw2',flags={'f_mogomogo':1})
         check("""for(const id of ['pupilB','lotta','fin']){
@@ -217,42 +228,43 @@ def paths():
       ok(w.F('passed1')&&!w.F('passed2'),'台のランプ');
       B.clock+=100;C.fade(H,w);ok(w.F('passed1'),'荷車の記録');""")
     print('西口の街灯・予備・別の光源の移動 OK',flush=True)
-    start('w5d')
-    check("""for(const id of C.lamps)await cast(id,'non ig');
-      ok(!C.decision(w,'lotta'),'無点灯');
-      for(let i=1;i<8;i++){
-        C.lamps.forEach((id,j)=>{w.s(id).light=+(!!(i&(1<<j)));});
-        delete H.S.f.signal;
-        const q=C.decision(w,'lotta');
-        ok(q.value(w)===i,'形');
-        B.set('signal',q.value(w));
-        ok(!C.decision(w,'nils'),'印は一度だけ');
-        ok(H.save()==='ok'&&S.title().now.state.f.signal===i&&H.records.parse(H.records.file(true)),'印の保存');
-      }""")
+    # 浮かせてから点火しても、返事を一回だけ受け取り「下ろす」へ進む。
+    for initial in ('ruf ig','ig ruf','ruf'):
+        start('w5')
+        check("""const cues=[], cue=B.cue;
+          B.cue=(name,...a)=>{cues.push(name);return cue(name,...a)};
+          const lamp=()=>w.g('marketLamp');
+          await cast('marketLamp',INITIAL);
+          if(INITIAL==='ruf'){
+            ok(w.step==='w5'&&lamp().s.up&&!C.lanternLit(lamp()),'暗いまま浮上');
+            await cast('marketLamp','ig');
+          }
+          ok(w.step==='w5c'&&C.lanternLit(lamp())&&lamp().s.up,'点灯と浮上');
+          ok(cues.filter(k=>k==='replyUp').length===1,'最初の応答');
+          await cast('marketLamp','non ig');
+          await cast('marketLamp','non ruf');
+          ok(w.step==='w5c'&&!C.lanternLit(lamp())&&!lamp().s.up,'暗いまま着地');
+          await cast('marketLamp','ig');
+          ok(w.step==='w5d'&&S.read(2).state.step==='w5d','着地後に再点火');
+          ok(cues.filter(k=>k==='replyDown').length===1,'二度目の応答');
+          await cast('marketLamp','non ruf');
+          ok(w.step==='w5d' && lamp().s.heavy,'重くする');
+          await cast('marketLamp','ruf ruf');
+          ok(cues.filter(k=>k==='replyAgain').length===1 && w.F('ok_w5d'),'重さの解除と再浮上');
+          ok(H.records.parse(H.records.file(true)),'合図を終えた記録の書き出し');
+        """.replace('INITIAL',repr(initial)))
     start('j7')
-    check("""for(let i=1;i<8;i++){
-        B.set('signal',i);
-        ok(H.save()==='ok','塔の保存');
-        H.S.f.signal=S.read().state.f.signal;
-        for(const word of ['ig','lumi','ruf'])for(let mask=0;mask<8;mask++){
-          for(let j=0;j<3;j++)C.cast(H,w,{who:{id:C.lamps[j]},fx:mask&(1<<j)?word:'non '+word});
-          ok(C.lights(w)===mask && !!C.part('j7').test(w)===(i===mask),'左右・過不足');
-        }
+    check("""const guide=w.g('lampwindow'), lamp=w.g('towerLamp');
+      ok(C.lanternLit(guide)&&C.lanternLit(lamp)&&!lamp.s.up,'窓辺の二つの灯り');
+      for(const fx of ['ruf','non lumi','non ig','nil','ak']){
+        await cast('lampwindow',fx);
+        ok(w.step==='j7'&&C.lanternLit(guide)&&!guide.s.up&&!w.F('answered'),'道の灯りの保護 '+fx);
       }
-      B.set('signal',2);
-      for(const id of C.lamps)C.cast(H,w,{who:{id},fx:'non ruf'});
-      await cast('lampRound','ruf');
-      await cast('lampMoon','ruf');
-      ok(w.step==='j7','余分');
-      await cast('lampRound','non ruf');
-      ok(w.F('answered') && w.step==='y2','修正');""")
-    start('x1')
-    check("""for(let i=1;i<8;i++){
-       B.set('signal',i);delete H.S.f.in_x1;
-       await B.visit();B.set('in_x1');
-       ok(C.lights(w)===i&&H.save()==='ok'&&S.title().now.state.f.signal===i,'寮');
-    }""")
-    print('七通りの保存・再読込、塔で七通り×八状態×三語、余分な一灯の修正と寮の返事 OK',flush=True)
+      await cast('towerLamp','non ig ruf');
+      ok(w.step==='j7'&&!C.lanternLit(lamp)&&lamp.s.up,'暗いランタンは返事にならない');
+      await cast('towerLamp','ig');
+      ok(w.F('answered') && w.step==='y2','空中で再点火');""")
+    print('複合・逆順・暗いままの着地と再点火、重さ解除、道の灯りの保護、塔での再点火 OK',flush=True)
 
 
 with sync_playwright() as pw, pw.chromium.launch(channel='msedge') as browser:

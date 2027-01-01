@@ -12,13 +12,14 @@
   const first = H.chapters.get(1);
   // 一部の台本だけが通信失敗しても、読めない記録や段飛ばしとして扱わない。
   F.ready = () => !!(H.chapters.get(2)?.steps.length === 46 && H.winter?.ready && H.winter.season &&
-    H.winter.art?.beat && H.winter.sideMark && H.winter.cast && H.winter.guide && H.winterFight?.setup && H.winterMagic?.tags && H.WORDS.mira &&
-    C?.carry && C.decision && C.cast && C.MUST && C.react && C.records && C.tags && C.talk && C.reply && C.fights && C.sides);
+    H.winter.art?.beat && H.winter.art.lanternCue && H.winter.sideMark && H.winter.cast && H.winter.guide && H.winterFight?.setup && H.winterMagic?.tags && H.WORDS.mira &&
+    C?.carry && C.lanternAnswer && C.decision && C.cast && C.MUST && C.react && C.records && C.tags && C.talk && C.reply && C.fights && C.sides);
   F.fields = ['tags','tagLines','ink'];
   F.validState = s => {
     const a = s.f.ch1;
     const ranks = (o,ok) => dict(o) && keys(o).every(k => ok(k) && [0,1,2].includes(o[k]));
     return list(s.tags,tag) && s.f.winter===6 &&
+      (!has(s.f,'lanternScene') || s.f.lanternScene===1) &&
       (!has(s.f,'signal') || Number.isInteger(s.f.signal) && s.f.signal>=1 && s.f.signal<=7) &&
       (!has(s.f,'stars') || Array.isArray(s.f.stars) && s.f.stars.length===3 &&
         s.f.stars.every(t=>dict(t) && [0,1].includes(t.light) && [0,1].includes(t.fly))) &&
@@ -29,6 +30,30 @@
       list(a.white,k=>typeof k === 'string') && dict(a.shade) && dict(a.side) &&
       Number.isInteger(a.duelN) && a.duelN >= 0 && ['','won','calm'].includes(a.kage) &&
       (a.kindw === '' || has(C.KIND,a.kindw));
+  };
+  // v0.8.1 までの記録は、プレイを開始するときにだけ移す。取込元や他の章は書き換えない。
+  F.restoreLantern = s => {
+    const f=s.f;
+    if(f.lanternScene===1)return;
+    f.lanternScene=1;
+    // 旧合図の途中なら、最初の呼びかけから試せるようにする。名札・経験・日付は戻さない。
+    const steps=['w5','w5b','w5c','w5d'];
+    if(steps.includes(s.step)){
+      for(const id of steps){delete f['in_'+id];delete f['ok_'+id];}
+      s.step='w5';
+    }
+    if(s.step==='j7'&&!f.answered)delete f.in_j7;
+    if(s.step==='x1' && f.in_x1){
+      const room=s.ents.lounge ||= {};
+      room.marketLamp={s:{fire:1,up:1}};
+    }
+    delete f.signal;
+    delete f.silhouette;
+    for(const room of [s.ents.lounge,s.ents.tw7]){
+      if(room)for(const key of ['lampRound','lampMoon','lampStar'])delete room[key];
+    }
+    // 過去に暗くしたり隠したりできた大灯りには初期の光を戻す。
+    if(s.ents.tw7)delete s.ents.tw7.lampwindow;
   };
   // 集合ごとに「その印が初めてついた章」だけを残す。白いものは戻した語も記す。
   const knownMark = (kind,k) => {

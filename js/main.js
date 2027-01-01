@@ -75,7 +75,7 @@
     $('#fade').classList.remove('on');
     const lost = r.list.some(q => q.kind === 'broken' && q !== now) ? '　読めない記録が あります' : '';
     const note = r.pending ? '記録を うつせません。いまは 記録を のこせません。' : sv ? H.chapters.name(sv.ch)+'　'+H.records.state(now)+'　おぼえた言葉 '+sv.words.length+lost : messages[r.kind];
-    ttl = H.el('div','ttl',`<div class="binding">${H.coverLogo}<nav>${menu.join('')}</nav></div><div class="m">${note}</div><small class="version">BEYOND 09　v0.8.1</small>`);
+    ttl = H.el('div','ttl',`<div class="binding">${H.coverLogo}<nav>${menu.join('')}</nav></div><div class="m">${note}</div><small class="version">BEYOND 09　v0.8.2</small>`);
     if (sv) $('.chapter',ttl).textContent = H.chapters.name(sv.ch)+'　'+H.chapters.get(sv.ch).title;
     if (r.kind === 'unavailable') $('.chapter',ttl).textContent = 'つづきの 物語';
     app.appendChild(ttl);
@@ -105,6 +105,7 @@
       store.open(source);
       const next = sv || H.newState();
       next.ch ??= 1;
+      if(next.ch===2)H.flow.restoreLantern(next);
       H.chapters.select(next);
       H.S = next;
       $('#where').classList.toggle('past',store.inPast());

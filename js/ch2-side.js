@@ -4,11 +4,6 @@
   if (!B?.ready) return;
   const W=H.world, U=H.ui, Y=H.play, w=B.world(), {set,event,scene}=B;
   const speaker = e => e.id === 'boxj' ? 'johanna' : e.id;
-  // 帰着の夜と、暖炉で昼から夜へ移ったときに、四人で決めた印を出す。
-  B.showSignal=()=>C.lamps.forEach((id,i)=>{
-    const e=w.g(id);
-    if(e){e.s.fire=0;e.s.light=+!!(w.F('signal')&(1<<i));}
-  });
   // 戦いに入る前に作った人へ送ったときも、鎮めた記録と同額の報酬を残す。
   B.sideMark = k => {
     if(k!=='c_korobi')return;
@@ -26,7 +21,7 @@
     const a=[], id=e.id, who=speaker(e), put=(key,n,c='')=>a.push({a:key,n,c});
     if(!e.d.person && (C.talk[who] || C.tags[who] || C.noTag[who] || C.sideAt(w,who)))
       put('talk','話す','gold');
-    if(C.canSign(w,who)) put('signature','名札を たのむ');
+    if(C.canSign(w,who)) put('signature',who==='fin'?'名前を 書く':'名札を たのむ',C.signers(w).includes(who)?'gold':'');
     if(id==='yorn' && w.place==='home' && C.bagged(w).includes('lostspoon'))
       put('spoon','花のスプーンを 見せる','gold');
     if(id==='brun' && !w.F('skill_nobashi')) put('lesson','二人の 手本を見る');
@@ -48,6 +43,18 @@
     }
     return a;
   };
+  // 札を頼める人に「！」。押したときは会話へ進めず、いつものカードから頼む。
+  const table=H.chapters.get(2)?.sides, marks=table?.marks;
+  if(table){
+    table.marks=()=>{
+      marks();
+      if(H.F('in_w4'))for(const id of C.signers(w)){
+        const e=w.g(id);
+        if(e&&!e.s.hid)e.mark='!';
+      }
+    };
+    table.card=e=>C.signers(w).includes(e.id);
+  }
   B.clue = id => H.hold(async()=>{
     if(!C.bagged(w).includes(id)) return;
     await scene(C.lost[id].clue);
@@ -106,8 +113,15 @@
     switch(a) {
       case 'signature':
         if(!C.canSign(w,who)) return;
+        if(who==='nils'&&w.step==='w4'){
+          // ふたりが先。揃ったあとに頼むと、空欄を残す場面（w4 の結び）へ進む。
+          if(!C.signers(w).includes(who)) return scene(C.part('w4').calls[1]);
+          set('nilsBlank'); Y.undo.length=0;
+          break;
+        }
         await scene(C.tags[who].ask);
         B.tag(who);
+        if(w.step==='w4')Y.undo.length=0;
         break;
       case 'spoon':
         if(w.place!=='home' || !C.bagged(w).includes('lostspoon')) return;
@@ -130,7 +144,6 @@
           Y.undo.length=0;
           U.clearSpell();
           B.sync();
-          if(C.night(w))B.showSignal();
           const clock=B.clock;
           await B.prepare(w.place);
           B.clock=clock;

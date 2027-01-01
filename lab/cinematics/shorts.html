@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b101b">
+<title>ショートムービー｜ムービー制作室｜言葉の魔法使いフィン</title>
+<link rel="icon" href="studio/crest.svg">
+<script>
+// 手元の配信サーバーは、機械が混むと接続を断ることがある。この画面の部品を読めなければ、三度まで開きなおす。
+addEventListener('error',e=>{
+  const n=+sessionStorage.getItem('shorts-retry');
+  if(!/^(SCRIPT|LINK)$/.test(e.target.tagName)||document.readyState==='complete'||n>2)return;
+  sessionStorage.setItem('shorts-retry',n+1);setTimeout(()=>location.reload(),500);
+},true);
+</script>
+<link rel="stylesheet" href="studio/screen.css?v=0.8.2">
+<link rel="stylesheet" href="studio/shorts.css?v=0.8.2">
+<script defer src="studio/parts.js?v=0.8.2"></script>
+<script defer src="shorts/index.js?v=0.8.2"></script>
+<script defer src="shorts/ch01.js?v=0.8.2"></script>
+<script defer src="shorts/ch02.js?v=0.8.2"></script>
+<script defer src="studio/shorts.js?v=0.8.2"></script>
+</head>
+<body class="shorts">
+<header>
+  <div class="sign"><img src="studio/crest.svg" alt=""><h1><small>言葉の魔法使いフィン</small>ムービー制作室</h1></div>
+  <nav class="reels" aria-label="ムービーの種類"><a href="index.html">通常</a><a href="shorts.html" aria-current="page">ショート</a></nav>
+  <div class="choose">
+    <label><select id="chapter" aria-label="章で絞る"></select></label>
+    <label><select id="kind" aria-label="映しかたで絞る"></select></label>
+    <input type="search" id="find" placeholder="ID・名前・場面でさがす" aria-label="作品をさがす">
+  </div>
+  <div class="actions">
+    <button id="download" title="現在の画面をPNGで保存（P）" data-icon="save"><span>PNG出力</span></button>
+    <button id="watch" title="操作を隠して鑑賞（M）" data-icon="view"><span>鑑賞モード</span></button>
+  </div>
+</header>
+<main>
+  <section aria-label="試写">
+    <div id="frame">
+      <div id="stage"></div>
+      <div id="glass" tabindex="0" aria-label="タップで再生・一時停止"></div>
+      <div id="guides" hidden></div>
+      <button id="leave" title="鑑賞を閉じる（Esc）" data-icon="close">戻る</button>
+      <p id="status" role="status">舞台を準備しています…</p>
+    </div>
+    <div class="transport">
+      <div class="scale">
+        <output id="now">0.00</output>
+        <div id="track"><input type="range" id="time" aria-label="再生位置" min="0" max="1" step="any" value="0"></div>
+        <output id="duration">0.00</output>
+      </div>
+      <div class="keys">
+        <button id="again" data-icon="again" title="最初から再生（Home）"></button>
+        <button id="prev" data-icon="prev" title="前の作品（←）"></button>
+        <button id="play" data-icon="play" title="再生（スペース）"></button>
+        <button id="next" data-icon="next" title="次の作品（→）"></button>
+        <button id="loop" data-icon="loop" title="くりかえし再生（L）" aria-pressed="false"></button>
+        <div class="group" role="group" aria-label="状態を見る">
+          <button data-state="0" title="始まりのコマ（1）">開始</button><button data-state="1" title="見どころのコマ（2）">中間</button><button data-state="2" title="終わりのコマ（3）">終了</button>
+        </div>
+        <div class="group" role="group" aria-label="コマ送り">
+          <button id="back" title="1コマ戻る（,）">−1</button><output id="frameNo">0</output><button id="forward" title="1コマ進む（.）">＋1</button>
+        </div>
+        <div class="space"></div>
+        <div class="group" role="group" aria-label="映しかた">
+          <button data-mode="art" aria-pressed="true" title="挿絵だけを大きく（V で切り替え）">挿絵単独</button><button data-mode="play" aria-pressed="false" title="本編の画面のまま（V で切り替え）">本編相当</button>
+        </div>
+        <label><select id="speed" aria-label="再生速度"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select></label>
+        <button id="sound" data-icon="mute" title="効果音を出す" aria-pressed="false"></button>
+        <button id="settings" data-icon="layers" aria-expanded="false" aria-controls="inspect" title="拡大・確認の設定"></button>
+        <button id="full" data-icon="full" title="全画面（F）"></button>
+      </div>
+      <div id="inspect" hidden>
+        <h2>拡大・確認の設定<button id="close" data-icon="close" title="閉じる"></button></h2>
+        <label class="magnify">拡大<input type="range" min="1" max="6" value="1" step=".1" id="zoom"><output id="factor">1.0×</output></label>
+        <p>画面の上でホイールを回しても拡大できます。拡大中はドラッグで移動、ダブルクリックで元の大きさに戻ります。</p>
+        <label class="magnify">本編相当の画面<select id="size"></select></label>
+        <div class="checks">
+          <label><input type="checkbox" id="grid">三分割線</label>
+          <label><input type="checkbox" id="calm">しずかな演出</label>
+          <label><input type="checkbox" id="fast">演出「はやい」</label>
+        </div>
+        <button id="redraw" data-icon="again" title="直した原画で描き直す（R）">直した原画で描き直す</button>
+      </div>
+    </div>
+    <article id="notes">
+      <div class="about">
+        <p id="tags"></p>
+        <h2 id="name"></h2>
+        <p id="scene"></p>
+      </div>
+      <ol id="lines" aria-label="関連する台詞"></ol>
+      <details id="source"><summary>絵のコードと本編の呼び出し位置</summary><dl></dl></details>
+    </article>
+  </section>
+  <aside>
+    <h2>作品一覧<span id="count"></span></h2>
+    <nav id="cuts" aria-label="作品を選ぶ"></nav>
+    <button id="share" data-icon="link">この作品・時刻のURLをコピー</button>
+  </aside>
+</main>
+<noscript>この制作室には JavaScript が必要です。</noscript>
+</body>
+</html>

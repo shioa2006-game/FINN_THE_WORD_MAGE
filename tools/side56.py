@@ -19,7 +19,7 @@ SETUP = """async full=>{
  H.noSave=true;H.auto=true;H.autoPick=0;H.speed=100;H.opts.fast=1;
  Object.assign(s,{step:'xx',phase:'after',place:'lounge',exp:2130,coin:500,words:full?H.WORD_ORDER.slice():[...C.MUST,'mira'],
   tags:['pupilB','fin','lotta','nils','einar','greta','brun'],bag:['mebae','seifuku'],eq:{staff:'mebae',robe:'seifuku',charm:'none'}});
- Object.assign(s.f,{day:12,cleared:1,in_xx:1,white_pupilB:1,tagbook:1,signal:5,stars:[{fly:0,light:1},{fly:1,light:1},{fly:0,light:0}],mirror3:1,staff_real:1,
+ Object.assign(s.f,{day:12,cleared:1,in_xx:1,white_pupilB:1,tagbook:1,lanternScene:1,answered:1,stars:[{fly:0,light:1},{fly:1,light:1},{fly:0,light:0}],mirror3:1,staff_real:1,
    read_tildaletter:1,read_marenletter:1,took:1,back_lostsock:1,watchTip:1,lake:1,w_brun2:1,f_brun2:1,selAsk:1,inkMira:1});
  for(const q of Object.values(C.vials))s.f[q.flag]=1;
  for(const [id,f] of Object.entries(C.fights)) if(f.must)s.f['f_'+id]=1;

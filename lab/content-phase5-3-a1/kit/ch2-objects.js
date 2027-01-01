@@ -1008,26 +1008,6 @@
   const pool = (c, S, R, w, y = 1) => { if (S.plain) return; const p = V.closed(V.shore(V.arc(0, y, w, w * .15, 0, TAU, 16).slice(0, 16), R, 3)); fill(c, p, lin(c, 0, y - w * .15, 0, y + w * .15, alpha(at(S('pool'), 4.4), .85), alpha(at(S('pool'), 2.6), .85))); if (S.lod) { V.glint(c, -w * .3, y - 1, w * .3, 1.2, '#ffffffc0'); V.glint(c, w * .34, y + w * .06, w * .22, 1, '#ffffff90'); } };
   const falling = (c, o, list) => { if (o.calm) return; list.forEach(([x, y0, y1, s], i) => { const u = (o.t * .55 + i * .37 + s) % 1; V.drop(c, x, lerp(y0, y1, u * u), 2.3, 1 - u * .3); }); };
 
-  // ---- 雪で ふさがった戸 ---- 談話室の戸口。まっしろな雪に、ノブだけ
-  {
-    const FR = B.path('M-80 2V-128C-80 -176 -46 -204 0 -204C46 -204 80 -176 80 -128V2Z'), IN = B.path('M-65 0V-126C-65 -166 -38 -190 0 -190C38 -190 65 -166 65 -126V0Z'), KNOB = [42, -84];
-    const draw = (c, G, o) => {
-      const S = E.skin(o), w = S('umber'), d = S('oak'), g = S('brass'), ink = S.line('wood'), R = rng(7, 176), cold = !S.has('melt'); if (!cold) pool(c, S, R, 104, 4); else E.ground(c, S, 176, 0, 0, 8);
-      if (S.lw) stroke(c, FR, ink, S.lw * 1.1); fill(c, FR, lin(c, -80, -200, 80, 0, at(w, 4), at(w, 2.7), at(w, 1.6))); if (S.lod) { clip(c, FR, () => V.grain(c, R, { x0: -80, x1: 80, y0: -200, y1: 0 }, 70, [alpha(at(w, .7), .3), alpha(at(w, 5), .26)], 1.4)); c.save(); c.translate(1.6, 1.6); stroke(c, FR, alpha(at(w, 5), .35), 1.6); c.restore(); } stroke(c, IN, ink, 3);
-      // 戸板
-      clip(c, IN, () => { for (let i = 0; i < 5; i++) plank(c, quad([[-65 + i * 26, -192], [-39 + i * 26, -192], [-39 + i * 26, 0], [-65 + i * 26, 0]]), d, R, { v: 3.1 - i * .18, lod: S.lod, knot: .4 }); const sh = lin(c, 0, -190, 0, -150, alpha('#1b1026', .5), alpha('#1b1026', 0)); c.fillStyle = sh; c.fillRect(-66, -192, 132, 60); }); [-150, -38].forEach(y => { line(c, [[-64, y], [18, y]], S.line('metal'), 9, true); line(c, [[-64, y], [18, y]], at(S('iron'), 2.8), 6, true); if (S.lod) [-54, -26, 4].forEach(x => rivet(c, x, y, 1.6, S('iron'))); });
-      if (S.lod) { const m = quad([[-24, -140], [16, -140], [16, -104], [-24, -104]]); stroke(c, M.rim(m), ink, 3.4); fill(c, M.rim(m), at(S('glass'), 2.4)); line(c, [[-4, -140], [-4, -104]], at(w, 3), 3); line(c, [[-24, -122], [16, -122]], at(w, 3), 3); }
-      if (cold) { // 戸口からあふれて、床へなだれた雪。上に戸の木が、ほんの少し
-        const q = [[-104, 2], [-92, -22], [-70, -44], [-64, -92], [-60, -136], [-42, -164], [-14, -174], [18, -170], [46, -152], [60, -122], [64, -76], [70, -40], [94, -20], [106, 2], [60, 7], [0, 8], [-60, 7]]; W.heap(c, S, R, q, { mat: 'drift', lumps: 20 }); if (S.lod) { [[-40, -118, 26], [10, -138, 30], [-24, -58, 34], [36, -36, 30]].forEach(([x, y, l]) => { line(c, [[x - l * .5, y + 4], [x, y - 2], [x + l * .5, y + 3]], alpha(at(S('snow'), 1.4), .45), 1.8, true); line(c, [[x - l * .5, y + 6], [x, y], [x + l * .5, y + 5]], alpha('#ffffff', .8), 1.4, true); }); W.crumbs(c, S, R, [[-108, 8, 6], [112, 6, 5], [88, 12, 4], [-84, 14, 4]]); }
-        const [x, y] = KNOB; el(c, x + 1, y + 2, 15, 13, alpha(at(S('snow'), .8), .6)); }
-      const [x, y] = KNOB; if (!cold) { el(c, x, y, 12, 14, at(g, 2), S.line('metal'), 2); } el(c, x, y, 9.4, 9.4, lin(c, x - 8, y - 8, x + 8, y + 8, at(g, 5), at(g, 3), at(g, 1.4)), S.line('metal'), 2); if (S.lod) { el(c, x - 3, y - 3.4, 2.8, 2.2, '#ffffff'); }
-      if (cold) { const s = S('snow'); line(c, [[x - 11, y + 8], [x - 3, y + 12], [x + 6, y + 11], [x + 12, y + 6]], at(s, 4.6), 6, true); }
-    };
-    const live = (c, G, o) => { const S = E.skin(o); if (S.plain) return; if (S.has('melt')) falling(c, o, [[-50, -180, -4, 0], [30, -184, -4, .3], [60, -120, -2, .7]]); else V.twinkle(c, [[-34, -130, 7], [20, -58, 8], [-60, -26, 6]], o.t, o.calm); };
-    W.add({ id: 'snowdoor', name: '雪で ふさがった戸', size: [176, 206], box: { x0: -120, x1: 122, y0: -214, y1: 24 }, draw, live, anchors: () => ({ knob: KNOB, center: [0, -80] }), face: [-8, -96, { k: 1.3, gap: 18, mouth: 13 }], states: { cold: 'ノブだけ 出ている', melt: 'とけて、戸が見えた' }, still: 'cold' },
-      { mat: false, hit: 'center', skins: W.COLD, why: '大人が通れる戸', touch: [W.touch('ノブ', KNOB, [.3, .4], 'つかんで回す')] });
-  }
-
   // ---- 霜の窓 ----
   {
     const X0 = -62, X1 = 62, Y0 = -12, Y1 = -152, PANE = quad([[X0, Y1], [X1, Y1], [X1, Y0], [X0, Y0]]), LET = [28, -104];
@@ -1315,7 +1295,7 @@
     W.add({ id: 'icefall', name: '氷の柱', size: [132, 280], box: { x0: -98, x1: 98, y0: -296, y1: 22 }, draw, live, anchors: () => ({ letter: LET, center: [0, -130] }), face: [0, -60, { k: 1.3, gap: 18 }], states: { cold: '奥に、ミラの字', icelight: '光が すけて、うらの ぬぐったあとが見える', melt: 'また 流れだした' }, still: 'cold' },
       { mat: false, hit: 'center', skins: W.COLD, take: [['icelight', s => s.light && s.ice, []]], why: '大人の背より少し高い氷', touch: [W.touch('氷の面', [0, -140], [.5, .62], '手のひらで ふれる')] });
   }
-  W.group('冬だけのもの', '春には、なくなる', ['snowdoor', 'frostpane', 'laundry', 'bonebox', 'icefountain', 'snowheap', 'snowman', 'snowwork', 'feastseat', 'icefall']);
+  W.group('冬だけのもの', '春には、なくなる', ['frostpane', 'laundry', 'bonebox', 'icefountain', 'snowheap', 'snowman', 'snowwork', 'feastseat', 'icefall']);
 })(ObjectArt);
 /* うつりもの。そこに ない物が、氷や窓に うつっている。番号1 星（噴水の氷）、2 本（書庫の窓）、3 風見どり（池の氷）、4 パンのかご（パン屋の窓）。
    うつっているあいだだけ描く。ノン・ミラで あらわすと、進行側が手わたして消す（五つ目の小舟は lake.js） */

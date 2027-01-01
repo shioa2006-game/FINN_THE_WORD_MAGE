@@ -26,7 +26,7 @@ const table = []; let must = 0;
 C.scenes.forEach(s => { let n = 0; s.parts.forEach(p => { [['intro', p.intro], ['outro', p.outro], ...Object.entries(p.talks || {}).map(([k, t]) => ['talk:' + k, t.txt]), ...(p.calls || []).map((t, i) => ['call' + i, t])].forEach(([k, t]) => { n += script(t, `${p.id}.${k}`, 1); }); (Array.isArray(p.hints) ? p.hints : []).forEach(h => text('-', h, p.id + '.hints')); if (typeof p.goal === 'string') text('-', p.goal, p.id + '.goal'); if (p.fight && !C.fights[p.fight]) ng(p.id, '戦い'); }); table.push([s.id, n, s.cap]); must += n; if (s.cap && n > s.cap) ng(s.id, `行の上限 ${n}/${s.cap}`); });
 // 進行の確定は舞台の人物または物から。実際の配置・発言・選択肢・完了印を組にして調べる。
 const decisions=Object.entries(C.decisions);
-if(decisions.length!==10)ng('進行の選択肢',decisions.length,'か所（10か所必要）');
+if(decisions.length!==9)ng('進行の選択肢',decisions.length,'か所（9か所必要）');
 for(const [step,d] of decisions){
   const p=C.part(step), ids=d.people||d.objects;
   if(!p){ng(step,'進行IDがない');continue;}
@@ -54,12 +54,8 @@ for(const [step,d] of decisions){
     if(!here.has(id))ng(step,place,'対象がいない',id);
     if(d.people&&!C.talk[id])ng(step,'会話がない',id);
   }
-  const count=step==='w5d'?(1<<C.lamps.length)-1:1;
-  for(let mask=1;mask<=count;mask++){
-    w.s=id=>({light:mask & (1<<C.lamps.indexOf(id))});
-    if(d.ask!==undefined)word('ask',typeof d.ask==='function'?d.ask(w):d.ask);
-    for(const id of ids)if(C.decision(w,id)!==d)ng(step,'確定できない',id);
-  }
+  if(d.ask!==undefined)word('ask',typeof d.ask==='function'?d.ask(w):d.ask);
+  for(const id of ids)if(C.decision(w,id)!==d)ng(step,'確定できない',id);
   const hints=typeof p.hints==='function'?p.hints(w):p.hints;
   if(!hints?.some(t=>t.includes(d.label)))ng(step,'しるべに選択肢がない',d.label);
   if(!d.flag || p.test(w))ng(step,'確定前の印',d.flag);
@@ -74,6 +70,7 @@ Object.entries(C.sides).forEach(([k, s]) => { if (s.name.length > 12) ng('side',
 Object.entries(C.lost).forEach(([k, l]) => { script(l.back, 'lost.' + k, 1); l.clue.forEach(t => script(t, 'lost.' + k, 1)); }); Object.entries(C.vials).forEach(([k, l]) => { script(l.after, 'vial.' + k, 1); text('-', l.voice || '', 'vial.' + k); }); Object.entries(C.mirages).forEach(([k, l]) => { script(l.txt, 'mirage.' + k, 1); script(l.give, 'mirage.' + k); }); script(C.leftover.shade.txt, 'leftover', 1); script(C.heaps.txt, 'heaps', 1); Object.entries(C.memo).forEach(([k, l]) => text('-', typeof l === 'function' ? l(W0) : l, 'memo' + k)); Object.entries(C.secrets).forEach(([k, l]) => script(l.txt, 'secret.' + k, 1)); Object.keys(C.reads).forEach(k => { const r = C.reads[k]; (Array.isArray(r) ? r.map(q => q[1]) : [r.t]).forEach(t => { text('-', t, 'reads.' + k); if (t.split('\n').length > 20) ng('reads', k, '二十行'); }); });
 // 戦い
 Object.entries(C.fights).forEach(([k, f]) => { f.foes.forEach(q => { if (!B[q]) ng('fight', k, q); }); (f.env || []).forEach(q => { const n = q.replace(/[0-9]$/, ''); if (!HV.things[q] && !C.things[q] && !HV.things[n]) ng('fight', k, '物', q); }); ['intro', 'win', 'lose', 'prize', 'onHalf'].forEach(q => typeof f[q] === 'string' && script(f[q], 'fight.' + k + '.' + q, 1)); ['open', 'loseTip'].forEach(q => f[q] && text('-', f[q], 'fight.' + k)); if (f.bgm && !songs.has(f.bgm)) ng('fight', k, '曲', f.bgm); });
+Object.entries(C.fights).forEach(([k, f]) => f.guest && [f.guest.say, f.guest.hit.txt].forEach(t => script(t, 'fight.' + k + '.guest', 1)));
 // 反応文
 const EV = new Set([...Object.keys(HV.laws.EV), ...Object.keys(C.EV)]); let react = 0;
 ['it', 'self'].forEach(q => Object.entries(C.react[q]).forEach(([k, o]) => { if (!who.has(k) && !C.things[k] && !/^(bell|house|person|thing|any)/.test(k)) ng('react', q, k); Object.entries(o).forEach(([ev, l]) => { if (q === 'it' && !EV.has(ev) && ev !== '*' && ev !== '') ng('react', k, 'できごと', ev); [].concat(l).forEach(t => { text('-', t, `react.${q}.${k}.${ev}`); react++; }); }); }));

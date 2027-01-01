@@ -2,7 +2,7 @@
 ((H,B) => {
   'use strict';
   if(!B?.ready||!B.art)return;
-  const W=H.world, w=B.world(), A=B.art, {at,p,e,lg,rr,line,glow,star}=H.pen;
+  const W=H.world, G=H.stage, w=B.world(), A=B.art, {at,p,e,lg,rr,line,glow,star}=H.pen;
   const {sin,cos,PI}=Math;
   const ink='#261832',gold='#f2be64',pearl='#fff5d1',outline='#743d40';
   const shade=(g,y,h,...colors)=>lg(g,0,y,0,y+h,...colors);
@@ -24,6 +24,84 @@
   A.resetActing=()=>{
     A.principalWaiting=false;
     parents=maren=principal=hammer=A.footsteps=A.walkToSeat=A.seatMaster=A.settle=null;
+  };
+  // 中庭に着いたフィンへの一球。雪玉は絵だけで、舞台の物には加えない（選択にも記録にも残らない）。
+  const flakes=(c,x,y,f)=>{
+    for(let i=0;i<13;i++){
+      const a=H.hash(i*7+3)*PI*2,v=46+H.hash(i*13+5)*96,r=3+H.hash(i*3+1)*6;
+      const k=1-ease((f-.45)*1.9);
+      if(k)e(c,x+cos(a)*v*f*1.5,y+sin(a)*v*f-52*f+310*f*f,r*k,r*.8*k,i%3?'#ffffff':'#d3ecff','#8fb2dc',1);
+    }
+  };
+  // 髪と頬に はりついた雪。slide で ずり落ちて消える。
+  const caked=(c,fin,slide=0)=>{
+    const b=G.box(fin),k=b.h/300,drop=ease(slide);
+    c.save();c.globalAlpha*=1-drop;
+    at(c,b.x,b.y-b.h*.94+40*drop,k,0,()=>{
+      // 髪の上と、片ほおの ひとかたまり。目はふさがない。
+      H.winterFight.snowCap(c);
+      const x=fin.flip?-27:27;
+      p(c,`M${x-11} 54Q${x-14} 44 ${x-4} 43Q${x+5} 37 ${x+10} 46Q${x+16} 52 ${x+9} 59Q${x+2} 66 ${x-4} 60Q${x-12} 61 ${x-11} 54Z`,
+        lg(c,0,40,0,64,'#ffffff','#c3dff6'),'#56719f',2.3);
+    });
+    c.restore();
+  };
+  A.snowThrow=async show=>{
+    const axel=w.g('axel'),fin=w.g('fin');
+    if(!axel||!fin)return;
+    const calm=H.opts.calm,rate=(H.opts.fast?.45:1)/H.speed,cue=H.castArt.cue;
+    const ball={d:{snowShot:1,w:44},s:{}};
+    const draw=(c,x,y,t,k=1)=>at(c,x,y+22*k,k,0,()=>H.winterFight.paint(c,ball,t));
+    // 杖を持たない方の手。基準は足元と身長で、画面の大きさにも追随する。
+    const hand=(dx,dy)=>{const b=G.box(axel);return [b.x+dx*b.h,b.y+dy*b.h];};
+    const face=()=>{const b=G.box(fin);return [b.x+b.w*.1,b.y-b.h*.8];};
+    const mix=(a,b,u)=>[H.lerp(a[0],b[0],u),H.lerp(a[1],b[1],u)];
+    const flip=axel.flip,mood=fin.mood;
+    try{
+      // 一、雪をにぎって振りかぶる。
+      axel.flip=1;cue(axel,'comb',1.25*rate,'smug');
+      if(calm){
+        show((c,t)=>draw(c,...hand(-.15,-.86),t));
+        await H.wait(420);
+      }else{
+        const pack=A.beat(640);
+        show((c,t)=>{const u=pack();draw(c,...mix(hand(-.1,-.55),hand(-.15,-.86),ease(u*1.5)),t,.5+.5*ease(u*2));});
+        await H.wait(640);
+      }
+      // 二、腕を振り切る。雪玉は大きな弧でフィンへ。
+      cue(axel,'taunt',1.5*rate,'smug',-.3*rate);H.audio.se('whoosh');
+      const from=hand(-.3,-.68);
+      if(calm){
+        const mid=mix(from,face(),.62);
+        show((c,t)=>draw(c,mid[0],mid[1]-62,t));
+        await H.wait(380);
+      }else{
+        ball.s.move=1;
+        const fly=A.beat(540);
+        show((c,t)=>{const u=fly(),[x,y]=mix(from,face(),u);draw(c,x,y-118*4*u*(1-u),t);});
+        await H.wait(540);
+      }
+      // 三、顔に命中。よろけて、雪が飛び散り、ずり落ちる。
+      H.audio.se('hit');H.audio.se('snowstep');
+      const [x,y]=face();
+      H.fx.burst('smoke',x,y,16,{v:190,r:19,col:['#fff','#d3f2ff','#f4fdff']});
+      fin.mood='wow';fin.winterPose='hit';fin.winterStart=G.t-1.3/H.speed;
+      const scatter=A.beat(900);
+      show(c=>{caked(c,fin);if(!calm)flakes(c,x,y,scatter());});
+      if(!calm){
+        G.shake=Math.max(G.shake,5);G.poke(fin,.1,6);
+        await G.move(fin,fin.x-20,fin.y,110*H.speed**-1,0);
+        await G.move(fin,fin.x+20,fin.y,260*H.speed**-1,0);
+      }
+      await H.wait(calm?700:720);
+    }finally{
+      delete fin.winterStart;delete fin.winterPose;
+      fin.mood=mood;axel.flip=flip;
+      show(null);
+    }
+    // 次の一行までは雪をかぶったまま。送ると落ちる。
+    const fall=A.beat(1500);
+    H.illustrations.lineFrame=c=>caked(c,fin,calm?0:(fall()-.45)*1.8);
   };
   A.stop={wintercart:[1256,547,1],sledge:[1014,329,.84]};
   A.disembarking=id=>!!(id==='wintercart'?parents:maren);

@@ -5,12 +5,14 @@
   const C = root.Ch2 || (typeof require !== 'undefined' && require('./ch2.js')), R = C.rules;
   const F = C.fights = {
     snowball: { must: 1, foes: ['yukiaxel', 'yukipupilA', 'yukipupilC'], at: 'court', bgm: 'town', env: ['icefountain'], soft: 1, noItem: 1, anyEnd: 1, open: '雪合戦、はじめ！', bonus: '勝っても 負けても 経験は おなじ。',
-      // 三巡目から、うしろを 校長先生が 歩く
-      guest: { from: 3, kind: 'odile', at: [1470, 457], hit: { end: 'win', txt: `
-        -|ぼふっ。……校長先生の 帽子に、まっしろな 山が ひとつ。
-        axel:wow|こ、こうちょう！？ 退却！ 退却だー！
-        odile:calm|……。
-        -|校長先生は、よけなかった。「よろしい」とも、言わなかった。` } },
+      // 三巡目、モルテン先生が 授業を 知らせに来る。flag は「もう来ている」印で、戦いのあとも 同じ場所に 残す
+      guest: { from: 3, kind: 'morten', flag: 'snow_morten', at: [1470, 457], say: `
+        morten:happy|おーい、もうすぐ 授業だよ。……おや、雪合戦かい。
+        lotta:laugh|先生、あと ちょっとだけ！`, hit: { end: 'win', flag: 'snowball_morten', txt: `
+        -|ぼふっ。……モルテン先生の 頭に、まっしろな 山が ひとつ。
+        axel:wow|せ、先生！？ 退却！ 退却だー！
+        morten:happy|うむ、みごとな『ヴェル』だ！　……加点しておこう。
+        -|先生は 頭の雪より さきに、パンの雪を はらった。` } },
       win: 'axel:pout|……いまのは、足が すべった だけだ！', lose: 'axel:smug|ふ、見たか！ ……つめたっ。だれだ、背中に 入れたのは！' },
     katappo: { must: 1, foes: ['katappo', 'katappo'], at: 'tw1', bgm: 'duel', env: ['stone', 'candle'], open: '片方だけの 手袋が、手を のばしてきた！', loseTip: '二つの大技は、いっしょに 来る。「げんこつ」の番に「息をつく」と、痛みが へる。',
       intro: `

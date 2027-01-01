@@ -76,7 +76,7 @@ def play(key):
             if key=='snowball':
                 if args.other:
                     assert res=='lose' and p.evaluate("HV.F('l_snowball')&&HV.S.exp===500+"+str(432 if args.rich else 0)+"+45")
-                else: assert p.evaluate("HV.F('snowball_odile')")
+                else: assert p.evaluate("HV.F('snowball_morten')")
             if key=='mogomogo':
                 assert p.evaluate("!!HV.F('voice_sent')")!=args.other
             if key in ('yubikiri','kagami') and not args.other:
@@ -209,15 +209,15 @@ def play(key):
                 if args.shots:
                     p.wait_for_timeout(2300)
                     p.evaluate("HV.auto=false")
-                shot('odile')
-                tap('[data-w="vel"]');stage('bigSnow');stage('odile');tap('#panel .cast')
+                shot('morten')
+                tap('[data-w="vel"]');stage('bigSnow');stage('morten');tap('#panel .cast')
                 if args.shots:
-                    p.wait_for_function("()=>!HV.$('#talk').hidden&&HV.world.get('odile')?.snowHat")
+                    p.wait_for_function("()=>!HV.$('#talk').hidden&&HV.world.get('morten')?.snowHat")
                     p.wait_for_timeout(500)
                     shot('hat')
                     p.evaluate("()=>{HV.auto=true; HV.ui._next();}")
             else:
-                raise RuntimeError('雪合戦で校長に届かない')
+                raise RuntimeError('雪合戦で先生に届かない')
         elif key=='yubikiri':
             if args.hands=='left' and old==1:
                 tap('[data-w="nil"]');stage('yubikiriL1');tap('#panel .cast')

@@ -122,11 +122,18 @@
     landing(b);
     for (const q of b.faded) U.log(B.get(b,q.id).name+'に 写した「'+q.letters.map(kana).join('・')+'」が うすれた。');
     if (b.faded.length) H.play.record([{ev:'fade'}]);
+    if (f.guest && b.turn === 1) H.setF(f.guest.flag,0);
     if (f.guest && b.turn === f.guest.from) {
+      H.audio.se('bell2');
       addPerson(b,f.guest.kind,[1580,f.guest.at[1]-40]);
       const teacher=B.get(b,f.guest.kind);
       await H.stage.move(teacher,...f.guest.at,870,0,1);
-      U.say(teacher,'そろそろ 授業の……',2200);
+      H.setF(f.guest.flag);
+      for (const line of C.lines(f.guest.say)) {
+        const {who,text}=C.parse(line);
+        U.say(B.get(b,who),text,2800);
+        await H.wait(950);
+      }
     }
     if (b.opt.winter==='snowball' && b.turn===2) {
       const u=B.get(b,'bigSnow');
@@ -219,7 +226,7 @@
     if (cfg.guest && hits.some(h=>h.to === cfg.guest.kind && B.get(b,h.id)?.d.snowShot)) {
       cfg.guestHit = true;
       b.showEnding = true;
-      H.setF('snowball_odile',today());
+      H.setF(cfg.guest.hit.flag,today());
       await say(cfg.guest.hit.txt);
       return cfg.guest.hit.end;
     }
@@ -314,18 +321,18 @@
     finally { b.ents.splice(b.ents.indexOf(q),1); }
   };
   A.throwBall=async (ball,target)=>{
-    const principal=target.kind==='odile';
+    const visitor=target.kind===C.fights.snowball.guest.kind;
     ball.fade=3;
     H.audio.se('whoosh');
     const roll=ball.size0===3 && !ball.s.up;
-    // 中庭の奥行きと浮いた雪玉の高さを戻す。弾の中心を冠の上へ。
+    // 中庭の奥行きと浮いた雪玉の高さを戻す。弾の中心を先生の頭の上へ。
     const head=H.stage.head(target),spot=H.objects.pos(target);
-    const delta=principal?(spot.y-head.y-H.stage.box(ball).h*.45-(ball._h||0))/.76:roll?0:42;
+    const delta=visitor?(spot.y-head.y-H.stage.box(ball).h*.45-(ball._h||0))/.76:roll?0:42;
     await H.stage.move(ball,target.x,target.y-delta,roll?510:355,roll?12:76);
     const q=H.stage.body(ball);
     ball.gone='used'; ball.fade=0;
-    if(principal)target.snowHat=1;
-    H.fx.burst('smoke',q.cx,principal?head.y:q.cy,roll?17:9,{v:185,r:18,col:['#fff','#d3f2ff','#f4fdff']});
+    if(visitor)target.snowHat=1;
+    H.fx.burst('smoke',q.cx,visitor?head.y:q.cy,roll?17:9,{v:185,r:18,col:['#fff','#d3f2ff','#f4fdff']});
   };
   function memory(c,e,fx){
     // 予告と同じ文の末尾は大きく。長文は直前二語と、それより前の字数を縁に残す。
@@ -422,6 +429,16 @@
     vein([[-45,-177],[-59,-173],[-76,-187]],Math.max(0,(f-.6)*2.5));
     vein([[47,-134],[52,-118],[75,-105]],Math.max(0,(f-.5)*2));
   }
+  // 巻き毛の上にのった雪。戦いのあと、授業へ向かうまで同じ絵を残す。
+  function snowCap(c){
+    P.at(c,0,9,.82,.06,()=>{
+      P.p(c,'M-45 5Q-44 -9 -30 -8Q-29 -28 -5 -24Q7 -31 21 -17Q38 -18 38 -5Q54 -1 43 8Q28 15 15 8L9 18Q0 24 -4 11Q-37 17 -45 5Z',
+        P.lg(c,0,-26,0,17,'#fffefa','#f1ffff','#a1cef8'),'#384672',2.6);
+      P.p(c,'M-33 0Q-30 6-17 4M15-6Q27-9 30-3',null,'#a3d1f5',2);
+      P.star(c,11,-19,6,'white');
+    });
+  }
+  A.snowCap=snowCap;
   A.paint=(c,e,t,probe)=>{
     if(e.d.snowShot){
       const r=e.d.w/2, calm=H.opts.calm;
@@ -448,16 +465,7 @@
     }
     if(e.snowHat){
       H.castArt.draw(c,e,t,{});
-      P.at(c,0,-H.stage.dim(e)[1]+4,.89,.08,()=>{
-        P.p(c,'M-31-3Q0-25 31-4L23 20Q0 26-23 20Z',P.lg(c,-29,0,30,0,'#392858','#645285','#34284f'),'#281939',2.6);
-        P.p(c,'M-28 11Q1 19 27 11L23 21Q0 26-23 21Z',P.lg(c,-26,17,26,16,'#965130','#ffdc73','#fff4c5','#bd6b30'),'#3d2342',2.1);
-        P.p(c,'M0 11L7 20L0 29L-7 20Z','#548ad5','#744229',2.2);
-        P.star(c,-1,18,3,'#fff8d5');
-        P.p(c,'M-45 5Q-44 -9 -30 -8Q-29 -28 -5 -24Q7 -31 21 -17Q38 -18 38 -5Q54 -1 43 8Q28 15 15 8L9 18Q0 24 -4 11Q-37 17 -45 5Z',
-          P.lg(c,0,-26,0,17,'#fffefa','#f1ffff','#a1cef8'),'#384672',2.6);
-        P.p(c,'M-33 0Q-30 6-17 4M15-6Q27-9 30-3',null,'#a3d1f5',2);
-        P.star(c,11,-19,6,'white');
-      });
+      P.at(c,0,-H.stage.dim(e)[1],1,0,()=>snowCap(c));
       return true;
     }
     if(e.kind==='katappo' && e.winterPose==='pair'){
@@ -508,7 +516,7 @@
   A.behind=(c,t)=>{
     const b=H.bt;
     if(b.opt.winter==='snowball'){
-      const teacher=B.get(b,'odile');
+      const teacher=B.get(b,C.fights.snowball.guest.kind);
       if(!teacher)return;
       for(let i=0;i<8;i++){
         const x=1595-i*15,y=490+4.35*i+5*(i%2);
@@ -583,6 +591,11 @@
     });
   }
   A.epilogue=(c,t)=>{
+    const teacher=H.world.place==='court' && H.S.step==='w2' && H.F('snowball_morten') && H.world.get('morten');
+    if(teacher){
+      const b=H.stage.box(teacher);
+      P.at(c,b.x,b.y-b.h,teacher._k||1,0,()=>snowCap(c));
+    }
     if(!closing)return;
     if(closing.id==='yubikiri'){
       const paper=H.world.get('halfpaper');

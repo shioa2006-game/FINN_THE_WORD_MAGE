@@ -5,7 +5,6 @@ from contextlib import contextmanager
 # 進行ID → 対象、カードの操作、会話で確認するか、確定時の記録
 CHOICES = {
     'w3c': ('morten', None, True, 'lessonDone'),
-    'w5d': ('lotta', 'talk', True, 'signal'),
     'o1c': ('towerdoor', 'doorOpen', False, 'doorOpen'),
     'o2c': ('lostsock', 'packed', False, 'packed'),
     'm1': ('star1', 'stars', False, 'stars'),
@@ -104,7 +103,7 @@ def progress(page, step):
     return page.evaluate("""flag=>{
       const w=HV.winter.world(),s=HV.store.read().state;
       const state=a=>[a.step,a.place,a.phase,a.exp,a.f[flag]??null];
-      const art=w.step==='w5d'?Ch2.lights(w):w.step==='m1'?
+      const art=w.step==='m1'?
         Ch2.stars.map(id=>[!!w.s(id).light,!!w.s(id).up]):null;
       return [state(HV.S),state(s),art];
     }""", CHOICES[step][3])
