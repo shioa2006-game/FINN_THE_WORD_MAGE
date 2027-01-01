@@ -1,6 +1,6 @@
 # 第二章　名の塔　詳細設計
 
-**v0.8.2　制作担当向け。以下は結末を含む。**　[物語の索引](../../README.md) ・ [第一章の終わり](../ch01/END_STATE.md) ・ [原稿 v0.3](../../../docs/phase5-6/FINN_Phase5.5-E_Chapter2_Storyline_v0.3.md) ・ [決定記録](../../07_DECISIONS.md#winter56) ・ [v0.6.2 の改善](../../07_DECISIONS.md#winter58) ・ [体験の改善 DEC-161〜168](../../07_DECISIONS.md#winter511) ・ [体験の検証](../../../docs/phase5-11-b/README.md) ・ [進行操作と再開](../../../docs/phase5-12-a1/README.md) ・ [序盤の進行 DEC-171・172](../../../docs/phase5-12-a2/README.md) ・ [ランタンの応答 DEC-170](../../../docs/phase5-12-a3/README.md)
+**v0.8.2　制作担当向け。以下は結末を含む。**　[物語の索引](../../README.md) ・ [第一章の終わり](../ch01/END_STATE.md) ・ [原稿 v0.3](../../../docs/phase5-6/FINN_Phase5.5-E_Chapter2_Storyline_v0.3.md) ・ [決定記録](../../07_DECISIONS.md#winter56) ・ [v0.6.2 の改善](../../07_DECISIONS.md#winter58) ・ [体験の改善 DEC-161〜168](../../07_DECISIONS.md#winter511) ・ [体験の検証](../../../docs/phase5-11-b/README.md) ・ [進行操作と再開](../../../docs/phase5-12-a1/README.md) ・ [序盤の進行 DEC-171・172](../../../docs/phase5-12-a2/README.md) ・ [ランタンの応答 DEC-170](../../../docs/phase5-12-a3/README.md) ・ [雑談と場面転換 DEC-173・174](../../../docs/phase5-12-b1/README.md)
 
 ## ひと晩、灯り番を代わる
 
