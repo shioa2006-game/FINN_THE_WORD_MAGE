@@ -102,6 +102,14 @@
       const pane=c.getImageData(0,0,1600,422),d=pane.data;
       for(let i=0;i<old.length;i+=4){
         const x=i/4%1600,y=Math.floor(i/6400),r=old[i],g=old[i+1],b=old[i+2];
+        // 広間の下窓の緑は桟ではなく、第一章の丘。稜線の上辺にだけ雪を積もらせる。
+        if(id==='hall' && y>243 && y<362 && g>r*1.08 && g>b*1.16 &&
+          frames.some(([cx])=>abs(x-cx)<65)){
+          const j=i-6400*6, edge=old[j+1]<=old[j]*1.08||old[j+1]<=old[j+2]*1.16;
+          const light=(g-130)*.57;
+          d[i]=(edge?212:63)+light;d[i+1]=(edge?228:113)+light;d[i+2]=(edge?244:142)+light;
+          continue;
+        }
         const frame= b<101 || g<94 || r>b*1.16 || g>b*1.3;
         if((frame&&!(id==='greenhouse'&&g>172&&b>103&&r>73&&r<168)) || (id==='greenhouse'&&((x-800)**2+(y-243)**2<106**2 || y<79+(x-800)**2*.000115 || (y>192&&b<114)))){
           d[i]=r;d[i+1]=g;d[i+2]=b;

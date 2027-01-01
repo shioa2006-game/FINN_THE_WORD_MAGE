@@ -91,7 +91,38 @@
       shaft(bottles?1005:280,bottles?-390:390,bottles?'#81f7ff':'#ffda88');
       glow(c,bottles?971:607,333,356,bottles?'#59cfff':'#ffb648',.18);
     }
-    // 同じ二筆の畑。四層では寄木、踊り場では朝日を受ける遠景。
+    // 朝焼けの踊り場。窓の下まで続く畝と、逆光で透ける手前の穂。
+    function sunriseField(x){
+      at(c,x,211,1,0,()=>{
+        path('M-123 1Q-47-21 121-2V195H-123Z',vert(-6,167,'#fff7b5','#e7a844','#b66434','#76403e'));
+        path('M-123 1Q-47-21 121-2',null,'#fffad1',2);
+        for(let i=-5;i<=5;i++){
+          const a=38+i*9.7,b=42+i*63;
+          path(`M${a} -5Q${a} 35 ${b-14} 188L${b+5} 188Q${a+6} 48 ${a+1} -5Z`,vert(0,115,'#ffed9333','#a54b336e','#65323d9a'));
+          path(`M${a+2} -3Q${a+11} 43 ${b+7} 188`,null,'#ffe19594',1.2);
+        }
+        for(let i=0;i<390;i++){
+          const u=rand(),px=rand()*250-125,py=u*u*120;
+          e(c,px,py,1.5+u*3,.7+u*.9,i%3?'#ffdd70ab':'#fffbcfa8',null,0,-.47);
+        }
+        for(let j=0;j<3;j++)for(let i=-125;i<=125;i+=5+j*4){
+          const scale=.3+j*.39+rand()*.23,y=59+j*46+rand()*19;
+          at(c,i,y,scale,-.35+rand()*.51,()=>{
+            path('M0 0Q-6-47 0-78M-3-20Q12-61 22-62Q8-43-3-20',null,'#8e4826',2.5);
+            path('M-1 0Q-7-47-1-78M-5-28L0-29',null,'#ffda62',1.6);
+            path('M-2-20L-16-56Q-4-49-2-20','#e28c25','#ffde76',1);
+            for(let h=0;h<4;h++)for(const s of [-1,1]){
+              const v=-49-8*h+s*1.4;
+              e(c,s*3,v,3.4,6.4,'#ffca45','#a84f25',1,-s*.47);
+              line(c,[[s*1,v+4],[s*5,v-4],[s*8,v-14]],'#fff3a3',1.4);
+            }
+            e(c,0,-78,2.9,7,'#fff6b4');
+          });
+        }
+        glow(c,29,-8,114,'#fff7b5',.45);
+      });
+    }
+    // 四層の床には畝をかたどった寄木を残す。
     function wheat(x,y,sx,sy){
       at(c,x,y,[sx,sy],0,()=>{
         for(const [u,v,w,h,r] of [[-22,-19,125,35,.15],[21,18,132,37,-.12]]){
@@ -122,7 +153,7 @@
             }
             if(i===2){
               glow(c,x+39,101,112,'#fff7b6',.96);e(c,x+39,101,19,19,white);
-              wheat(x,230,.97,.82);
+              sunriseField(x);
             }
           }
           for(let l=-5;l<=5;l++){path(`M${x+l*27} 0v402`,null,'#13274a66',1.7);}
@@ -173,9 +204,23 @@
           if(i%23===0)glow(c,x,y,13,'#ffcb72',.58);
         }
         for(let i=0;i<4;i++){
-          const arr=[[320,406]];
-          for(let x=320;x<1500;x+=5)arr.push([x,156+i*47+48*sin(x*.01+i)+21*sin(x*.019)+rand()*5]);
-          poly(c,[...arr,[1500,410]],mix(lit?'#ac5d59':'#5364a2',ink,.19*i),'#c8c8ff4a',2);
+          const arr=[], shade=mix(lit?'#ac5d59':'#5364a2',ink,.19*i);
+          for(let x=320;x<=1500;x+=5)arr.push([x,156+i*47+48*sin(x*.01+i)+21*sin(x*.019)+rand()*5]);
+          poly(c,[[320,410],...arr,[1500,410]],i<2?mix(shade,lit?'#ffad74':'#939fd4',.14):shade);
+          line(c,arr,i<2?'#c8c8ff24':'#e4f9ff51',1.6);
+          if(i===3){
+            for(let j=15;j<arr.length-17;j+=17){
+              const [x,y]=arr[j];
+              poly(c,[...arr.slice(j,j+9),[x-35,y+79],[x+8,y+25],[x-37,y+44]],lit?'#efa88b34':'#b6d6ff26');
+            }
+            for(let j=10;j<arr.length-10;j+=1+Math.floor(rand()*4)){
+              const [x,y]=arr[j];
+              if(sin(x*.031)<-.35)continue;
+              at(c,x,y+8+rand()*25,.07+.16*rand(),0,()=>{
+                c.globalAlpha*=.42;pine(0,0,1,.45);
+              });
+            }
+          }
         }
       });
       molding(d,46);

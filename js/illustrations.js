@@ -5,13 +5,13 @@
   const ink='#241632', gold='#e1a452', rim='#ffeca7';
   const I=H.illustrations={};
   // 二重の金工枠。章をまたいで同じ原寸の窓を使う。内側の原点は中央。
-  I.window=(g,alpha,draw,small=false)=>{
+  I.window=(g,alpha,draw,small=false,center=800)=>{
     const top=H.stage.view.oy;
     const scale=H.clamp((293-top)/364,.6,small?.74:.79);
     g.save();g.globalAlpha*=alpha;
     g.fillStyle=lg(g,0,top,0,625,'#181333a2','#18133369','#18133300');
     g.fillRect(0,top,1600,630);
-    at(g,800,top+176*scale+8,scale,0,()=>{
+    at(g,center,top+176*scale+8,scale,0,()=>{
       rr(g,-401,-165,802,351,93,'#0b0b208a');
       const brass=lg(g,-392,-60,389,65,'#8e4950','#ffedaa','#c07835','#fff6cf','#e3aa57','#925143');
       rr(g,-402,-175,804,350,94,brass,ink,5);

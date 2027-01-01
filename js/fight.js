@@ -75,13 +75,43 @@
   async function play(b, cfg, act) {
     let T0 = []; const fin = id('fin'), done = async () => { if (cfg.after1) { const r = await cfg.after1(b); if (r) return r; } fell(); const o = B.outcome(b); if (o) { await HV.wait(500); return o; } return null; }; let r;
     const fell = why => { const K = b.ko || []; b.ko = []; if (!K.length) return; const own = K[0].d.koText, N = K.map(e => e.name), n = N.length > 3 ? N[0] + 'たち' : N.join('と '); U.log(own ? own.replace('{n}', n) : `${n}は、${why || '目をまわして'} 逃げていった。`); };
-    if (act.k === 'command') return HV.winterFight.command(b);
+    if (act.k === 'command' && (r = await HV.winterFight.command(b))) return r; // 決着しない一手（紙を読む）は、仲間と相手の番へ続く
     if (act.k === 'flee') { se('whoosh'); U.log('うまく にげきった！'); await HV.wait(600); return 'flee'; }
     if (act.k === 'breath') { const q = B.breathe(b); if (q.brace) HV.magic.accent('guard',G.body(fin)); amount(fin, `声 +${q.n}`, '#a8dcff'); se('heal'); U.log('フィンは 大きく 息をすった。声が もどってくる。' + (q.brace ? '（身がまえて、痛みも すこし へる）' : '（つづけてなので、身がまえる ひまがない）')); await HV.wait(650); }
     else if (act.k === 'item') await item(b, act.i);
     else if (act.k === 'cast') {
-      fin.cast = 1; const it = cfg.winter ? HV.winterFight.cast(b,act.sp) : B.castG(b, act.sp), effects=[]; let T = []; U.say(fin, HV.lang.kana((act.sp.who.sel || []).concat(act.sp.fx)) + '！', 1200);
-      let pos = {}; const mark = () => { pos = {}; b.ents.forEach(e => { pos[e.id] = [e.x, e.y]; }); F.pos = pos; }; mark(); for (const st of it) { if (st.type === 'aim') { T0 = T = st.targets.map(id).filter(Boolean); U.refresh(); const t0 = HV.lang.read(act.sp.fx).list[0]; if (t0 && T.length) await HV.play.fly(t0.w, T, t0.neg); continue; } if (!st.hits.length) { if (cfg.winter) continue; break; } if (b.stale && !it.told && st.hits.some(h => h.dmg && (id(h.id) || {}).side === 'e')) { it.told = 1; U.log('おなじ呪文が つづいて、相手は 慣れてきたようだ。（痛みが 弱い）'); } effects.push(...st.hits); await show(b, st); const more = HV.lang.read(act.sp.fx).list; const nx = more[more.indexOf(more.find(q => q === st.tok)) + 1]; if (nx) await HV.wait(300); mark(); }
+      fin.cast = 1;
+      const it=cfg.winter ? HV.winterFight.cast(b,act.sp) : B.castG(b,act.sp);
+      const effects=[],repeat={},words=HV.lang.read(act.sp.fx).list;
+      let index=0;
+      U.say(fin, HV.lang.kana((act.sp.who.sel || []).concat(act.sp.fx)) + '！', 1200);
+      const mark=()=>{ F.pos=Object.fromEntries(b.ents.map(e=>[e.id,[e.x,e.y]])); };
+      mark();
+      for(const st of it){
+        if(st.type==='aim'){
+          T0=st.targets.map(id).filter(Boolean);
+          U.refresh();
+          if(words.length && T0.length)await HV.play.fly(words[0].w,T0,words[0].neg);
+          if(st.transfer)await HV.winterMagic.transfer(...st.transfer);
+          continue;
+        }
+        index++;
+        if(!st.hits.length){
+          if(!cfg.winter)break;
+          if(st.transfer)await HV.winterMagic.transfer(...st.transfer);
+          continue;
+        }
+        if (b.stale && !it.told && st.hits.some(h => h.dmg && (id(h.id) || {}).side === 'e')) {
+          it.told=1;
+          U.log('おなじ呪文が つづいて、相手は 慣れてきたようだ。（痛みが 弱い）');
+        }
+        effects.push(...st.hits);
+        await show(b,st,repeat);
+        // 判定器を次へ進める前に、変化前の写し先まで光を運ぶ。
+        if(st.transfer)await HV.winterMagic.transfer(...st.transfer);
+        if(!st.quick && (!cfg.winter || index<words.length))await HV.wait(300);
+        mark();
+      }
       fin.cast = 0; HV.castArt.result(fin,effects);
       if (cfg.winter) {
         const win = await HV.winterFight.afterCast(b,act.sp,effects,cfg);
@@ -140,23 +170,71 @@
     }
     X.text(HV.clamp(x,width,1600-width),y,value,col,r);
   }
+  // 一つの着弾で静まった同種の相手は、一団の上に一度だけ表示する。
+  // ダメージや別の効果、時間の異なる着弾は合わせない。
+  const calmGroups=new Map();
+  function calmText(b,e,msg){
+    if(!b.opt.winter)return X.text(e.x,G.head(e).y-10,msg,'#ffd8a0',28,1.7);
+    if(!calmGroups.size)queueMicrotask(()=>{
+      const used=[];
+      for(const group of calmGroups.values()){
+        const heads=Array.from(group,u=>G.head(u));
+        const x=HV.clamp(heads.reduce((n,h)=>n+h.x,0)/heads.length,156,1444);
+        let y=Math.min(...heads.map(h=>h.y))-12;
+        while(used.some(a=>Math.abs(a.x-x)<300&&Math.abs(a.y-y)<39))y-=42;
+        used.push({x,y});
+        X.text(x,y,msg+(group.size>1?' ×'+group.size:''),'#ffd8a0',28,1.7);
+      }
+      calmGroups.clear();
+    });
+    if(!calmGroups.has(e.kind))calmGroups.set(e.kind,new Set());
+    calmGroups.get(e.kind).add(e);
+  }
   function hit(b, h, lines, quiet) {
     const e = id(h.id); if (!e) return; HV.castArt.react(e,h.carry || h.ev);
     if (h.ev === 'dodge') { U.log(h.note.replace('{n}',e.name)); se('whoosh'); G.poke(e,.18,12); }
     if (e.m?.pop) { h.dmg = (h.dmg || 0) + e.m.pop; e.m.pop = 0; U.log('つららが とけた！'); }
     const bd = HV.objects.impact(e), big = h.dmg >= 20; const sound = h.ev && X.has(h.ev) && X.ev(h.ev, bd, quiet); if (h.boom) { X.ev('crack', bd); X.ev('blaze', bd); } if (h.dmg) { if (sound !== 'hit' && (!quiet || h.dmg > 3)) se('hit'); amount(e, h.dmg, e.side === 'a' ? '#ff9a8a' : '#fff6c8', big ? 58 : h.dmg >= 10 ? 46 : 36); G.poke(e, .1, big ? 14 : 8); flash[e.id] = .25; } if (h.heal) amount(e, '+' + h.heal, '#a8f0a0', 34);
-    if (h.chain) h.chain.forEach(q => { if (q.id !== h.id || q.dmg) hit(b, q, null, 1); }); if (e.gone) { e.fade = e.d.pair === 'yubikiri' ? 0 : h.calm ? 1.9 : e.d.snowShot ? .45 : 1; if (h.calm || e.gone === 'calm') { HV.magic.accent('calm',bd); X.burst('spark', bd.cx, bd.cy, 16, { col: ['#ffcf8a', '#ff9ab4', '#fff'], v: 190, r: 12 }); se('pal'); X.text(e.x, G.head(e).y - 10, 'おだやかに なった', '#ffd8a0', 28, 1.7); } else if (e.gone === 'ko' && !e._ko) { e._ko = 1; (b.ko = b.ko || []).push(e); se('ko'); X.burst('smoke', bd.cx, bd.cy, 9, { col: ['#fff', '#e0d8f0'], v: 120, r: 20 }); } }
+    if (h.chain) h.chain.forEach(q => { if (q.id !== h.id || q.dmg) hit(b, q, null, 1); }); if (e.gone) { e.fade = e.d.pair === 'yubikiri' ? 0 : h.calm ? 1.9 : e.d.snowShot ? .45 : 1; if (h.calm || e.gone === 'calm') { HV.magic.accent('calm',bd); X.burst('spark', bd.cx, bd.cy, 16, { col: ['#ffcf8a', '#ff9ab4', '#fff'], v: 190, r: 12 }); se('pal'); calmText(b,e,'おだやかに なった'); } else if (e.gone === 'ko' && !e._ko) { e._ko = 1; (b.ko = b.ko || []).push(e); se('ko'); X.burst('smoke', bd.cx, bd.cy, 9, { col: ['#fff', '#e0d8f0'], v: 120, r: 20 }); } }
     if (h.grit) U.log('フィンは、ふみとどまった！');
     if (h.down || e.down) { if (!e._dn) { e._dn = 1; se('ko'); U.log(`${e.name}は、もう 立てない……！`); } }
     if (lines) { const t = note(e, h); if (t) lines.push({ t, k: h.ev + (h.note ? h.id : ''), n: e.name, h }); }
   }
   // 効いたように見えても、もう なれている（すぐ ふりほどく）ことを、その場で 知らせる
   const firm = hits => { const h = hits.find(q => q.firm && !(id(q.id) || {}).gone); if (h) U.log(B.FIRM[h.firm].replace('{n}', id(h.id).name)); };
-  async function show(b, st) {
+  async function show(b, st, repeat) {
     if (b.opt.winter) await HV.winterFight.animate(b,st);
     for (const h of st.hits) if (h.say) await HV.winterFight.showReading(h);
     const L1 = []; st.hits.forEach((h, i) => { const e = id(h.id); if (h.to) { const D = id(h.to), sx = e.x, sy = e.y, o = F.pos[e.id] || [sx, sy]; se('whoosh'); if (e.side !== 'o' && !e.gone) { G.move(e, D.x - 60, D.y, 230, 90).then(() => G.move(e, sx, sy, 300, 60)); } else if (D && !e.gone) { e.x = o[0]; e.y = o[1]; G.move(e, sx, sy, 260, 130); } } hit(b, h, L1, i > 2); });
-    const g = {}; L1.forEach(q => { const k = q.k; (g[k] = g[k] || []).push(q); }); const out = Object.values(g).map(a => a.length > 1 && !a[0].h.note && L.EV[a[0].h.ev] ? L.text(a[0].h.ev, { name: a.length > 3 ? a[0].n + 'たち' : a.map(z => z.n).join('と ') }, st.tok) : a[0].t); U.log([...new Set(out)].slice(0, 3)); firm(st.hits); HV.play.record(st.hits.filter(h => h.ev).map(h => ({ ev: h.ev }))); U.refresh(); await HV.wait(640); }
+    const groups=new Map();
+    for(const q of L1){
+      const h=q.h;
+      const same=b.opt.winter && h.calm && h.note?.includes('{n}') && !h.dmg && !h.heal;
+      const k=same ? JSON.stringify([id(h.id).kind,h.ev,h.note]) : q.k;
+      if(!groups.has(k))groups.set(k,[]);
+      groups.get(k).push(q);
+    }
+    const out=Array.from(groups.values(),a=>{
+      const {h,n}=a[0];
+      if(a.length>1 && b.opt.winter && h.calm && h.note?.includes('{n}'))
+        return h.note.replaceAll('{n}',n.replace(/[A-ZＡ-Ｚ]$/,'')+'たち');
+      return a.length > 1 && !a[0].h.note && L.EV[a[0].h.ev]
+        ? L.text(a[0].h.ev, { name: a.length > 3 ? a[0].n + 'たち' : a.map(z => z.n).join('と ') }, st.tok)
+        : a[0].t;
+    });
+    const rows=[...new Set(out)].slice(0,3);
+    const key=b.opt.winter && rows.length===1 && st.hits.every(h=>!h.dmg&&!h.heal&&!h.to&&!h.calm)
+      ? JSON.stringify([st.hits.map(h=>[h.id,h.ev]),rows]) : '';
+    if(key && key===repeat.key){
+      repeat.node?.remove();
+      rows[0]+=' ×'+(++repeat.n);
+    }else repeat.n=1;
+    U.log(rows);
+    repeat.key=key;
+    if(key)repeat.node=HV.$('#log').lastElementChild;
+    firm(st.hits); HV.play.record(st.hits.filter(h => h.ev).map(h => ({ ev: h.ev })));
+    U.refresh(); await HV.wait(st.quick ? 300 : 640);
+  }
   const LN = { snow: ['{n}が 雪玉を 投げた！'], look: ['「まずは、よーく 見よう！」ロッタは 身がまえた。'], fire: ['「イグ！」ロッタの炎が とぶ！', '「燃えろーっ、イグ！」'], smash: ['「ハンマーの 時間だよ！」', '「どっせーい！」'], cheer: ['「声、出てるよ！ がんばれ！」'], guard: ['ニルスが、そっと 前に出た。'], heal: ['「……じっとして。すぐ すむから」'], sneak: ['いつのまにか、ニルスが 後ろにいた。'], bump: ['{n}の たいあたり！'] };
   async function showAct(b, st) {
     const u = id(st.by), h = st.hits[0], t = h && id(h.id); if (st.act === 'skip') { U.log(st.note.replace('{n}', u.name)); await HV.wait(500); return; } if (st.act==='sing' || st.act==='nanori') {
@@ -176,13 +254,19 @@
   async function showFoe(b, u, st) {
     if (st.pre) await burst(u, st);
     const reflection = u.intent?.back;
-    if (reflection && st.hits.length) {
-      const tok=HV.lang.read(reflection).list.at(-1);
-      await HV.play.fly(tok.w,[...new Set(st.hits.map(h=>id(h.id)))],tok.neg,u);
+    if (reflection && st.k!=='skip') {
+      // ルミは味方の数値を変えないので、命中欄が空でも光だけは本人へ届く。
+      const words=HV.lang.read(reflection).list;
+      const tok=st.hits.length?words.at(-1):words.find(w=>w.w==='lumi'&&!w.neg);
+      if(tok){
+        const targets=st.hits.length?[...new Set(st.hits.map(h=>id(h.id)))]:[id('fin')];
+        await HV.play.fly(tok.w,targets,tok.neg,u);
+        if(u.kind==='kagami')HV.winterFight.reflected(b,u);
+      }
     }
     if (st.k==='skip' && u.kind==='yoroi' && st.why==='blind') HV.castArt.cue(u,'guard',.64);
     if (st.k==='skip' && u.kind==='axel') HV.castArt.cue(u,'panic',.76,'worry');
-    if (st.k === 'skip' || (st.note && !st.hits.length)) { U.log([st.note, st.hungry].filter(Boolean).map(t => t.replace(/\{n\}/g, u.name))); if (st.k === 'charge' || st.kept) { se('charge'); G.poke(u, .16, 6); if (u.kind === 'shika') X.ev('zap', G.body(u), 1); } else if (st.k === 'skip') G.poke(u, 0, 6); if (st.k === 'eatfail') { se('tough'); G.poke(u, .1, 12); } if (st.hungry) { await HV.wait(360); se('charge'); G.poke(u, .16, 12); G.shake = 6; } await HV.wait(560); return; }
+    if (st.k === 'skip' || (st.note && !st.hits.length && !st.calm)) { U.log([st.note, st.hungry].filter(Boolean).map(t => t.replace(/\{n\}/g, u.name))); if (st.k === 'charge' || st.kept) { se('charge'); G.poke(u, .16, 6); if (u.kind === 'shika') X.ev('zap', G.body(u), 1); } else if (st.k === 'skip') G.poke(u, 0, 6); if (st.k === 'eatfail') { se('tough'); G.poke(u, .1, 12); } if (st.hungry) { await HV.wait(360); se('charge'); G.poke(u, .16, 12); G.shake = 6; } await HV.wait(560); return; }
     const x = u.x, y = u.y, t = st.hits[0] && id(st.hits[0].id); u.act = 1;
     if (st.k === 'hit' && t) {
       // 再戦の大技は、ぬれを与えるアクの字を杖から飛ばす。
@@ -258,7 +342,7 @@
   // 選択中はHPの左に星を置き、矢印が予告の文字を横切らないようにする。
   F.over = (c, t, fs) => {
     const b=HV.bt;
-    if(!b)return;
+    if(!b||b.reading)return;
 
     for(const k of Object.keys(flash)){flash[k]-=.016;if(flash[k]<=0)delete flash[k];}
     const r=fs(19), top=G.pt({offsetX:0,offsetY:0}).y+r*.5, used=[];

@@ -37,7 +37,17 @@
     const q=C.prompt(w);
     if(!q||H.busy()||W.fighting||H.story.cur().at!==w.place)return;
     U.closeCard(); U.hush(); H.audio.se('page');
+    if(q[1]==='wroteArm')return B.writeArm();
     set(q[1],q[2]??1);
+    Y.undo.length=0;
+    return B.after(event('choice'));
+  };
+  // 翌朝の点呼で呼ぶのと同じ札を、ここでお手本に選ぶ。ほかの人の札なら、書かずに選び直せる。
+  B.writeArm = async () => {
+    const id=await H.winterMagic.tags('copy');
+    if(!id)return;
+    if(id!=='pupilB')return H.hold(()=>scene('pupilB:happy|それ、'+C.tags[id].label+'の 札だろ。朝、おれ、そっちで 返事しちまうぞ。'));
+    set('wroteArm');
     Y.undo.length=0;
     return B.after(event('choice'));
   };
@@ -53,7 +63,7 @@
       case 'voices':return H.hold(()=>scene(Object.values(C.vials).slice(0,3).map(q=>'-:normal:びんの声|'+q.voice)));
       case 'blanket':return H.hold(async()=>{await findBoy();H.save();});
       case 'sea':return H.hold(async()=>{await B.cue('sea');set('sea');H.save();});
-      case 'sit':return H.hold(()=>scene('nils:normal|……ここ、あいてるよ。\n-|三人で、あたたかいスープの 湯気を 眺めた。'));
+      case 'sit':return H.hold(()=>scene('nils:normal|……ここ、あいてるよ。\n@cue beside\n-|スープは 四つ。オーケの 皿からも、湯気が 上がっている。'));
       case 'door5':return H.hold(()=>scene('-|'+C.reason(w,'tw5')));
       default:return act(key,e);
     }
@@ -102,11 +112,13 @@
 
   const result = (r,src,letter) => {
     const {e,ev,tok}=r;
+    if(ev==='copy'&&e.d.want)return e.name+'の 見出しに、「'+H.WORDS[letter].kana+'」の字が もどった。';
     const desc=C.itOf(e.kind,ev) || (ev==='copy' && C.react.copyOf[letter]);
     if(desc)return desc.replaceAll('{a}',src?.name||'もと').replaceAll('{n}',e.name||'相手').replaceAll('{w}',H.WORDS[letter]?.kana||'名');
     return L.text(ev,{...e,name:e.name||C.tags[e.id]?.label||'相手'},ev==='copy'||ev==='renew'?{w:H.WORDS[letter]?letter:'mira'}:tok);
   };
-  function reply(c) {
+  function reply(c,silent) {
+    const mirror=w.step==='j6b' && c.letter && c.R.some(r=>r.e.id==='greatmirror');
     const k=c.who.name, last=c.words.at(-1), key=(last.neg?'-':'')+last.w;
     if(c.who.map&&!c.ok)U.log(C.mapArt[c.who.map].else);
     if(['xx','x2'].includes(w.step)&&c.R.some(r=>r.e.id==='pupilB'))return;
@@ -118,12 +130,14 @@
       const line=c.faint?C.faint.t:card?.say?.[key]||C.reply[group]?.[key]||C.reply.person[key];
       if(line){
         if(actor&&!c.faint && card?.say?.[key]) (H.S.tagLines[k] ||= {})[key]=1;
+        if(silent||mirror)return;
         const t=line.replaceAll('{n}',card?.label||e?.name||'');
         U.log(card && !line.includes('{n}') ? card.label+'　'+t : t);
         if(actor){U.say(actor,t,2600);G.poke(actor,.1,3);H.audio.reply?.(key,k);}
       }
       return;
     }
+    if(silent||mirror)return;
     for(const r of c.R) {
       const id=r.e.id, lines=C.react.self[id]?.[r.ev];
       if(lines){ U.say(r.e,lines[H.S.casts%lines.length],2600);return; }
@@ -164,15 +178,32 @@
       B.nextBell=e=>{if(!e.s.hid && !U.multi)next=e;};
     if(f)f.cast=1;
     const copying=src?.copies?.[letter], target=T.filter(e=>W.ents.includes(e)&&!e.in);
-    if(target.length) for(const t of toks)await Y.fly(t.w,target,t.neg);
-    else H.audio.se('cast');
-    const before=new Map(W.ents.map(e=>[e,[e.x,e.y]]));
     const high=w.place==='tw1'&&!C.when(w,C.leftover.shade.if);
     const sourceWorld=high?Object.create(w,{ents:{value:w.ents.filter(e=>!e.d.high)}}):w;
+    const lighting=w.place==='tw4' && toks.every(t=>!t.neg&&(t.w==='lumi'||t.w==='mira'&&letter==='lumi'));
+    // 一斉点灯の光だけを村へ集める。人物や水鉢を含む指定と判定は元のまま。
+    const lights=all=>{
+      if(!lighting)return all;
+      const homes=all.filter(e=>e.d.house);
+      return homes.length>2?homes:all;
+    };
+    if(target.length){
+      for(const [i,t] of toks.entries()){
+        if(!i)await Y.fly(t.w,lights(target),t.neg);
+        else await H.magic.launch(f,t.w,lights(target),t.neg,{quick:true});
+      }
+    }else H.audio.se('cast');
+    // 先に移動させるのは光だけ。着弾時に一度だけ判定し、写しの時計もここから始める。
+    if(letter && src && to && !to.name && !to.place && toks.some(t=>t.w==='mira'&&!t.neg)){
+      const pool=sourceWorld.ents.filter(e=>!e.gone&&!quiet(e));
+      const dest=to.owner ? C.belongings(sourceWorld,to.owner) : L.targets(pool,to);
+      if(pool.includes(src.in||src))await H.winterMagic.transfer(src.in||src,lights(dest.filter(e=>e!==src&&!quiet(e))),letter);
+    }
+    const before=new Map(W.ents.map(e=>[e,[e.x,e.y]]));
     const c=C.cast(H,sourceWorld,{...sp,lasts:S.ink[letter]===2?75:C.LASTS});
     if(high && !c.R.length)U.log('高い棚には、まだ 手が とどかない。');
-    const copies=Array.from(new Set(c.R.filter(r=>r.ev==='copy'&&before.has(r.e)).map(r=>r.e)));
-    if(copies.length && src && before.has(src))await Y.fly('mira',copies,false,src);
+    const windows=lighting ? C.HOMES.filter(id=>w.s(id).light&&C.hitBy(c,id)) : [];
+    const village=windows.length>2;
     const events=[], msgs=new Set(), moving=[];
     for(const r of c.R.slice()){
       const {e,ev}=r;
@@ -186,7 +217,12 @@
       const copied=letter==='ak'&&src?.s.ice?'ice':letter;
       events.push({ev:C.recOf(ev,copied,copying)});
       if(before.has(e)){
-        G.poke(e,.08,L.EV[ev]?.bad?5:0);H.fx.ev(ev,H.objects.impact(e));
+        if(village&&e.d.house){
+          const b=G.body(e);
+          H.fx.add('spark',b.cx,b.cy,{r:9,col:'#fffaba',life:.58});
+        }else if(!village || L.EV[ev]?.bad){
+          G.poke(e,.08,L.EV[ev]?.bad?5:0);H.fx.ev(ev,H.objects.impact(e));
+        }
         if(e.d.bell&&!e.s.hid)moving.push(B.ring(e));
         if(ev==='spare'&&e.replacing==null)moving.push(B.art.replaceArrow(e));
         if(C.SHADES.includes(e.id)&&ev==='reveal'&&C.when(w,C.leftover.shade.if)){
@@ -194,7 +230,7 @@
         }
       }
       const line=result(r,src,copied);
-      if(line)msgs.add(line);
+      if(line&&(!village||L.EV[ev]?.bad))msgs.add(line);
     }
     for(const [e,[x,y]] of before) if(e.x!==x||e.y!==y){
       const tx=H.clamp(e.x,70,1530),ty=H.clamp(e.y,165,670);
@@ -215,13 +251,20 @@
       }));
     }
     if(f){f.cast=0;H.castArt.result(f,c.R);}
-    if(msgs.size) U.log([...msgs].slice(0,3));
-    if(hush)answer();else reply(c);
+    if(village){
+      H.audio.se('light');
+      U.log([windows.length+'軒の 窓に 灯りがともった。',...msgs].slice(0,2),1550);
+    }else if(msgs.size) U.log([...msgs].slice(0,3));
+    if(hush)answer();else reply(c,village);
     await H.wait(350);
     const marks=C.marks(w,c);
     for(const m of marks){
       set(m.set); B.sideMark(m.set);
+      if(m.set==='back_lostreel')await B.cue('reel_fly');
+      const book=w.g(m.set),restored=book?.d.want && book.d.want===letter;
+      if(restored)await H.winterMagic.restorePage(book,letter);
       if(m.txt)await scene(m.txt);
+      if(restored)await H.winterMagic.returnPage(book);
     }
     if(marks.length || c.R.some(r=>C.SHADES.includes(r.e.id)&&r.ev==='reveal'))Y.undo.length=0;
     if(c.ok&&c.who.map)await H.winterMagic.answer(c);
@@ -291,6 +334,12 @@
         }
         break;
       case 'm1': {
+        if(C.pale(w)&&c.letter==='lumi'&&c.R.some(r=>r.e.id==='pale2'&&r.ev==='copy')){
+          // 授業では机の上で字を定着させる。図書室の返却演出は行わない。
+          await H.winterMagic.restorePage(w.g('pale2'),'lumi');
+          commit('pale2');B.sync();
+          await scene('-|ランプの「ルミ」が、うすい線に すっと なじんだ。\nnils:happy|「ひかり」。……読める！　ランプの字も、減ってない。\nfin:happy|もとから あった字なら、写しても 消えないんだ。\nlotta:happy|それ、星にも やって！　光だけなら、紙も こげないよね？');
+        }
         for(const id of C.stars){
           const e=w.g(id);
           if(e?.s.light||e?.s.up){retain(e,'lumi');retain(e,'ruf');}
@@ -298,7 +347,7 @@
         if(has('scorched'))U.say('lotta','そこ、こげちゃった！　光だけ 借りられないかな。');
         if(!w.F('starLit')&&C.stars.some(id=>w.s(id).light)){
           commit('starLit');
-          await scene('nils:happy|こっちの本も、ちゃんと 読めるよ。\nlotta:happy|羽根みたいに 浮かべてみる？　気に入った形で、わたしが 仕上げるよ。');
+          await scene('lotta:happy|羽根みたいに 浮かべてみる？　気に入った形で、わたしが 仕上げるよ。');
         }
         if(c.who.id==='lotta'&&c.letter==='ruf'&&C.stars.some(hit))set('lottaStar');
         if(w.F('lottaStar')&&!w.s('lotta').up&&C.stars.some(id=>w.s(id).up)&&hit('lotta'))U.say('lotta','わたし、もう降りてるのに！');

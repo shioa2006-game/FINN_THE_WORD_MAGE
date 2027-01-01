@@ -72,7 +72,10 @@
         case 'give': if (!S.bag.includes(id)) await ST.play(line); break;
         case 'item': S.items[id] = (S.items[id] || 0) + (+arg || 1); H.audio.se('item');
           U.toast((H.gear.ITEMS[id]?.name || '冬毛の ふわふわ') + ' ×' + (+arg || 1)); break;
-        default: await ST.play(line);
+        default:
+          B.stageLine?.(q);
+          try { B.detailLine?.(q); await ST.play(line); }
+          finally { B.endDetail?.(q); }
       }
     }
   }
@@ -89,9 +92,21 @@
       if (H.F('q_' + id) && !H.F('q_' + id + '2') && s.done?.(w,context('enter'))) await finish(id,s);
     }
   }
+  // 会話から直接完了する依頼と、魔法で完了する依頼の両方で、手元の品を台詞の間だけ見せる。
+  B.giftScene=async(id,txt)=>{
+    if(id!=='reel'&&id!=='libra')return B.scene(txt);
+    B.showGift={id,start:G.t};
+    try { await B.scene(txt); }
+    finally { B.showGift=null; }
+  };
   async function finish(id,s) {
     set('q_' + id + '2');
-    if (s.end) await B.scene(s.end);
+    if (s.end) {
+      // 完了印は先に立つ。水鉢の星を見せ、板書だけを最後の行まで待つ。
+      if(id==='reading')B.holdBoard=true;
+      try { await B.giftScene(id,s.end); }
+      finally { if(id==='reading')B.holdBoard=false; }
+    }
     if (s.exp) H.gain(s.exp);
     Y.undo.length = 0;
   }
@@ -115,6 +130,7 @@
       for (const [k,v] of Object.entries(d.st || {})) if (e.d.st?.[k] !== v) e.s[k] = v;
       if (d.open !== e.d.open) e.open = d.open;
       if (d.mood !== e.d.mood) e.mood = d.mood;
+      if (d.seed !== e.d.seed) e.seed = d.seed; // 鍋の似顔絵など、同じ場面で替わる絵柄
       e.d = d; e.name = d.name; W.ents.push(e);
     }
     G.time = p.time(); G.order = []; ST.dress(); Y.hud();
@@ -197,6 +213,8 @@
     first[k] = ST[k];
     ST[k] = (...args) => winter() ? fn(...args) : first[k](...args);
   }
+  // 季節の幕を開く前に、まだ見せていない談話室を一度映すのを防ぐ。
+  route('dark',place=>(w.step==='w1' && place==='lounge' && !H.F('in_w1')) || first.dark(place));
   route('enter', () => H.hold(async () => {
     U.badge('map',0);
     if (C.places[w.place].tower) set('tower_' + w.place);

@@ -19,7 +19,9 @@ opts.add_argument('--save',type=Path,help='第一章の実走で出力したク�
 opts.add_argument('--from-step')
 opts.add_argument('--stop')
 opts.add_argument('--shots',action='store_true')
+opts.add_argument('--hands',choices=['peace','half','left'],help='石の手と大鏡の決着。省けば十語は peace、十五語は left')
 args=opts.parse_args()
+hands=args.hands or ('left' if args.full else 'peace')
 a,b=map(int,args.size.split('x'))
 errors=[]
 def report(e):
@@ -38,14 +40,14 @@ def ready():
 def init():
     p.evaluate("HV.auto=1;HV.speed=80;HV.autoPick=0;HV.opts.fast=1")
     p.add_script_tag(path=ROOT/'tools/auto53battle.js')
-    p.evaluate("""() => {
+    p.evaluate("""hands => {
       window.moves=[]; window.changed=[];
       const prev=HV.ui.refresh;
       HV.ui.refresh=function(...a){if(HV.S.ch===2 && changed.at(-1)!==HV.S.step) changed.push(HV.S.step);return prev(...a)};
       window.watch=setInterval(()=>{
-        if(HV.world.fighting){const a=auto53battle();if(a)moves.push(a);}
+        if(HV.world.fighting){const a=auto53battle(hands);if(a)moves.push(a);}
       },75);
-    }""")
+    }""",hands)
 def step():
     return p.evaluate("HV.S.step")
 def cold():
@@ -141,6 +143,9 @@ def play():
             refresh()
             assert p.evaluate('!!HV.records.parse(HV.records.file(true))')
             assert p.evaluate("HV.F('white_pupilB')&&HV.S.f.stars.length===3&&HV.S.f.signal&&HV.S.f.cleared")
+            if not args.from_step:
+                calm=p.evaluate("['yubikiri','kagami'].map(k=>!!HV.F('c_'+k))")
+                assert calm==[hands!='left',hands=='peace'],calm
             act('pupilB','sit');ready()
             go('tw7');ready()
             assert p.evaluate("!!HV.world.get('watchChair')")
@@ -185,6 +190,14 @@ def play():
         elif k=='o3b':cast('vialbread','vel',{'name':'pupilB'})
         elif k=='m1':
             assert p.evaluate('HV.knows("mira") && HV.S.sight.mira.length===3')
+            # 習いたての一冊。字が定着したら、場面はそのまま星へ続く
+            if p.evaluate("Ch2.pale(HV.winter.world())"):
+                if args.full:cast('pale2','lumi');ready()
+                assert not p.evaluate("HV.F('pale2')")
+                copy('readLamp','pale2')
+                assert p.evaluate("HV.F('pale2')") and step()==k
+                shot('m1-book')
+                refresh()
             if args.full:cast('star1','lumi');ready()
             else:copy('readLamp','star1')
             cast('featherPen','mira','star2','ruf');ready()
@@ -239,7 +252,12 @@ def play():
         elif k=='x1':
             assert p.evaluate("Ch2.lights(HV.winter.world())===HV.S.f.signal")
             choose()
-        elif k=='x1b':choose()
+        elif k=='x1b':
+            # 閉じても、ほかの札でも、書かずに選び直せる
+            choose();hit('#over.on .x')
+            choose();shot('x1b-tags');hit('#over.on [data-tag="lotta"]');ready()
+            assert step()==k and not p.evaluate("HV.F('wroteArm')")
+            choose();hit('#over.on [data-tag="pupilB"]')
         elif k=='x2':named('pupilB','ami')
         else:raise AssertionError(k)
         ready()

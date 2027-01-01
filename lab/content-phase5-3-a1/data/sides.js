@@ -116,14 +116,20 @@
       @give rousoku`, exp: 15
   };
 
-  Q.libra = { name: '見習い司書の冬', at: 'library', who: 'libra', open: 'knows:mira', t: 'うすれた字を、おなじ字のある ものから 写す。三か所。（見習い司書 リブラ）',
+  Q.libra = { name: '見習い司書の冬', at: 'library', who: 'libra', open: 'knows:mira', t: 'うすれた本に、おなじ字のある ものから 写す。（見習い司書 リブラ）',
     ask: `
       libra:sad:リブラ|……ジガ、ウスイ。ワタシノ 字、キッテ、ハッタ。……ワタシ、ヘッタ。
       fin:worry|……ちょっと 待って。体の紙が、もう そんなに うすいよ。
-      fin:think|おなじ字が、ほかの所に のこっていれば。……写して あげられる。`,
-    hints: ['うすれた本の まえに、なんの 字の本かが 分かる 手がかりが ある。', '水鉢には「みず」、読書ランプには「ひかり」。……かくれんぼの本には？', '「ニル」の字は、どの本にも ない。……三人の なかに、ひとり。'],
+      @if pale2
+      nils:happy|借りた本、ありがとう。「ひかり」、読めるように なったよ。
+      libra:happy:リブラ|……ヨメル。……アト、ニサツ。
+      fin:smile|うん。同じ字を さがして、写してくる。
+      @else
+      fin:think|おなじ字が、ほかの所に のこっていれば。……写して あげられる。
+      @end`,
+    hints: ['うすれた本の まえに、なんの 字の本かが 分かる 手がかりが ある。', '「みず」なら 水鉢、「ひかり」なら 読書ランプ。……かくれんぼの本には？', '「ニル」の字は、どの本にも ない。……三人の なかに、ひとり。'],
     on: ['pale1', 'pale2', 'pale3'].map((id, i) => ({
-      when: (w, c) => c.kind === 'cast' && c.R.some(r => r.e.id === id && r.ev === 'copy') && c.letter === ['ak', 'lumi', 'nil'][i] && !w.F(id), set: id,
+      when: (w, c) => c.kind === 'cast' && c.place === 'library' && c.R.some(r => r.e.id === id && r.ev === 'copy') && c.letter === ['ak', 'lumi', 'nil'][i] && !w.F(id), set: id,
       txt: ['libra:happy:リブラ|……「ミズ」。ヨメル。……ヨメル！', 'libra:happy:リブラ|……「ヒカリ」。……マブシクナイ。アタタカイ。', `
         -|薄い「ニル」の字が、かくれんぼの 本に、すっと なじんだ。
         nils:shy|……だいじょうぶ。きれいに 写ってる。
@@ -153,7 +159,7 @@
       { when: (w, c) => seenBy(c, 'hidekids') && !w.F('hide6'), set: 'hide6', txt: `
         -|「「わーーっ！」」 雪の下から、木の かげから、六人が いっせいに 返事を した。
         hidekids:happy:かくれんぼ組|「「みつかったー！」」
-        lotta:think|六人、ぜんいん いるよ？ ……じゃあ、七つ目の声は？
+        lotta:think|六人とも、返事したよ？ ……じゃあ、七つ目の声は？
         @if shown:hk7
         nils:wow|……ほら。六人の うしろに、もう ひとり。
         @else

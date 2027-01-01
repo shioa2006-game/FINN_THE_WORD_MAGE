@@ -210,7 +210,7 @@ def dialogue(p, scene, part, phrase, cue):
     line(p,phrase)
     still(p,scene+'-'+(cue or 'dialogue'))
     if not args.before:
-        assert p.evaluate('!!HV.illustrations.lineFrame')==bool(cue)
+        assert p.evaluate('!!HV.illustrations.lineFrame')==(bool(cue) and cue!='awake')
     advance(p)
     p.wait_for_function('!HV.busy()&&!HV.illustrations?.lineFrame')
 
@@ -238,6 +238,10 @@ with local() as host, sync_playwright() as pw:
     lines={'w4':[('intro','最後の線','firstTag')], 'o4':[('intro','ハンマー',None),('intro','腕の名前','soup')],
            'x1b':[('outro','最後の線','writeArm')], 'x2':[('intro','肩をゆすった','awake')],
            'j3':[('outro','ニルスにも',None)]}
+    if p.evaluate("Ch2.part('x2').intro.includes('@cue bareArm')"):
+        lines['x2'].append(('intro','自分の腕','bareArm'))
+    if p.evaluate("Ch2.part('x1b').outro.includes('くっきり')"):
+        lines['x1b']=[('outro','くっきり','writeArm')]
     for step, room, flags in scenes:
         name=step+'-'+room
         if not wanted(name):

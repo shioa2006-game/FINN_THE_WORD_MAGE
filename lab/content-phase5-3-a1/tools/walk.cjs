@@ -45,6 +45,7 @@ function make(s1=BASE1) {
 
 function stage(s1=BASE1,options={}) {
   const S=options.resume || C.carry(s1), noop=()=>{}, log=[], fights=[],trace=[], cues=[];
+  const ctx={model:'pupilB'}; // 腕の字の お手本に 選ぶ札
   const save=()=>{if(trace.at(-1)!==S.step)trace.push(S.step);};
   const W={ents:[],get:id=>W.ents.find(e=>e.id===id&&!e.gone),snap:()=>[],
     add:d=>W.ents.push(add(d)),drop:id=>{W.ents=W.ents.filter(e=>e.id!==id);}};
@@ -63,13 +64,13 @@ function stage(s1=BASE1,options={}) {
   const U={show:fn=>fn(),line:(...a)=>log.push(a.join(' ')),say:noop,toast:noop,log:noop,tip:noop,
     refresh:save,badge:noop,remember:noop,closeCard:noop,clearSpell:noop,hush:noop,fade:noop,talkClose:noop,esc:s=>s};
   const tables={1:{sides:{gifts:noop}}};
-  const H={...HV,S,world:W,play:Y,story:ST,ui:U,stage:{move:(e,x,y)=>Object.assign(e,{x,y}),look:noop,poke:noop},
+  const H={...HV,S,world:W,play:Y,story:ST,ui:U,stage:{move:(e,x,y)=>Object.assign(e,{x,y}),look:noop,poke:noop,body:e=>({cx:e.x,cy:e.y})},
     opts:{},sp:{fx:[]},save,hold:fn=>fn(),wait:noop,busy:()=>false,knows:k=>S.words.includes(k),
     gain:n=>{S.exp+=n;},setF:(k,v=1)=>{S.f[k]=v;},F:k=>!!S.f[k],
     $:s=>s==='#log'?{replaceChildren:noop}:s==='#winterAction'?{}:null,clamp:(x,a,b)=>Math.min(b,Math.max(a,x)),
-    audio:{se:noop,play:noop},fx:{ev:noop},objects:{impact:noop},castArt:{result:noop},
+    audio:{se:noop,play:noop},fx:{ev:noop,add:noop},objects:{impact:noop},castArt:{result:noop},
     chapters:{get:i=>tables[i],register:(i,d)=>{tables[i]=d;}},
-    winterMagic:{tags:noop,map:noop,answer:noop}};
+    magic:{launch:noop},winterMagic:{tags:slot=>slot==='copy'?ctx.model:undefined,map:noop,answer:noop,transfer:noop,restorePage:noop,returnPage:noop}};
   // 各試走で登録表と章のフックを分離し、本編データを重複登録しない。
   H.WORD_ORDER=HV.WORD_ORDER.filter(k=>k!=='mira');
   const box=vm.createContext({HV:H,Ch2:C,document:{},WinterPeople:{},WinterGrounds:{},WinterMaps:{},
@@ -119,6 +120,6 @@ function stage(s1=BASE1,options={}) {
     return B.act(key,e);
   };
   const choose=()=>{assert(C.prompt(w),S.step+' 続けられない');return B.choose();};
-  return {S,H,B,w,log,fights,cues,trace,enter,cast,act,choose,talk:id=>B.talk(get(id))};
+  return Object.assign(ctx,{S,H,B,w,log,fights,cues,trace,enter,cast,act,choose,talk:id=>B.talk(get(id))});
 }
 module.exports={make,stage,C,HV,BASE1};

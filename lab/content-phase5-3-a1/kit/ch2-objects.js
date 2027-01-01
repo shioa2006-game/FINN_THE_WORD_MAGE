@@ -36,6 +36,7 @@
        ice   結晶の束 [x, y, 大きさ, 傾き] の列。glint 反射 [x, y, 長さ] の列。foot 足もとの氷の半幅
        skins はじめに合う一つだけを使う姿。省くと PLAIN（色なし・石・焦げ・氷・炎の色・ぬれ）
        take  重ねる姿 [名前, 条件(s, 追加), 引き受ける旗]
+       litStone  石と発光が重なった時の照りを原画側で描く。周囲へ落とす光は共通。
        chip・snap  割れかた（A.craft と同じ書きかた）
        hit   魔法の当たる所（アンカーの名前か [x,y]）、k 大きさの調整、held 手に持つ物、touch 人がふれる所、like 石化の明るさを借りる種類 */
   const LINK = A.LINK, SHARD = { wood: 'oak', rock: 'stone', cloth: 'wool' }, CORE = { cloth: 'paper', glass: 'china', wax: 'paper' }; // 割れ口と破片の色は、第一章の材質の名で引く
@@ -46,7 +47,7 @@
     if (x.mat) A.frost.SPEC[id] = { mat: x.mat, ice: x.ice || [], glint: x.glint || [], foot: x.foot || 0, extra: x.extra, bloom: x.bloom };
     const own = T.lights || (() => []), lights = (G, o = {}) => [...own(G, o), ...(words(o.state).has('aglow') ? [A.light.source(id, G, o)] : [])];
     const draw = (c, G, o = {}) => {
-      const st = words(o.state), form = words(o.form), ice = st.has('ice') && x.mat, petri = st.has('stone') && !x.rock, glow = st.has('aglow'), dark = form.delete('dark') && !lights(G, o).length, small = form.delete('small');
+      const st = words(o.state), form = words(o.form), ice = st.has('ice') && x.mat, petri = st.has('stone') && !x.rock, glow = st.has('aglow') && !(x.litStone && st.has('stone')), dark = form.delete('dark') && !lights(G, o).length, small = form.delete('small');
       const q = { ...o, lod: small ? min(o.lod ?? 2, 1) : o.lod, form: form.size ? [...form].join('+') : undefined }, paint = (g, p) => A.craft.draw(id, g, G, p); if (!ice && !petri && !glow && !dark && !small) return paint(c, q);
       A.studio(c, body.box(G, o), S => {
         const p = S.page(0); paint(p.g, q); if (petri) A.light.petrify(S, p, id, G, q); if (ice) A.frost.apply(S, p, id, G, { ...o, lod: q.lod }, g => paint(g, { ...q, state: [...st].filter(k => k !== 'ice').join('+') || 'normal' }));
@@ -343,10 +344,40 @@
 
   // ---- 棚の一列 ---- 二十六本。奥に十二本、手前に十四本。どれも同じ字の札
   {
-    const back = Array.from({ length: 12 }, (_, i) => [-110 + i * 20, -9, .78, i]), front = Array.from({ length: 14 }, (_, i) => [-117 + i * 18, 0, .94, i + 12]), ALL = [...back, ...front], TONE = ['plain', 'seven', 'sea', 'bread', 'plain'];
-    const draw = (c, G, o) => { const S = E.skin(o), F = S.has('fallen'); E.ground(c, S, 262, 0, 0, 6); ALL.forEach(([x, y, k, i]) => { if (F && i % 3) return; c.save(); c.translate(x, y); c.scale(k * .8, k * (1 + (i * 7 % 5) * .03) * .92); if (i < 12) c.globalAlpha *= .92; const look = TONE[i * 3 % 5]; vial(c, S.lod > 1 ? S : S, 'plain', rng(i, 3), { back: false }); void look; c.restore(); }); };
-    const live = (c, G, o) => { const S = E.skin(o); front.forEach(([x, y, k, i]) => { if (i % 3 !== (o.calm ? 0 : Math.floor(o.t * .6) % 3)) return; c.save(); c.translate(x, y); c.scale(k * .8, k * .95); mist(c, S, 'plain', o.t, i, o.calm); c.restore(); }); };
-    W.add({ id: 'vialrow', name: '前髪のしるしの 小びん', size: [250, 110], box: box(-140, 142, -72, 12), draw, live, anchors: () => ({ center: [0, -24] }), states: { normal: '二十六本が、すきまなく', fallen: '落ちたあと。三本に一本だけ のこる' }, face: [0, -24, { k: 1, gap: 9, mouth: 8 }] },
+    // 同じ金箔の封。中央の房は長く、右の毛先が外に跳ねる。
+    const fringe = B.path('M-11 -40Q-6 -47 3 -44Q11 -43 15 -46Q14 -39 8 -36L12 -37Q9 -29 2 -27L2 -34Q0 -28 -9 -27L-6 -35L-12 -32Z');
+    const back = Array.from({length:12},(_,i)=>[-90+i*18,-47,.84,i]);
+    const front = Array.from({length:14},(_,i)=>[-117+i*18,0,.94,i+12]);
+    const draw = (c,G,o) => {
+      const S=E.skin(o), fallen=S.has('fallen');
+      for (const [x,y,k,i] of [...back,...front]) {
+        if (fallen && i%3) continue;
+        c.save();
+        c.translate(x,y);
+        if (!S.up) el(c,1,.4,9.4,2.2,alpha('#180b25',.61));
+        c.scale(k*.475,k*(1+(i*7%5)*.023)*.95);
+        vial(c,S,'plain',rng(i,3));
+        const g = S('brass');
+        stroke(c,fringe,S.line('metal'),2.8);
+        fill(c,fringe,S.plain ? lin(c,-9,-43,7,-28,at(g,4.8),at(g,2)) :
+          lin(c,-8,-43,9,-29,'#ffe8a0','#faad27','#ffe69c','#ad550e'));
+        if (S.lod) {
+          line(c,[[-9,-38],[-3,-42],[6,-40],[11,-42]],at(g,5),1.9,true);
+          line(c,[[5,-37],[5,-33],[3,-29]],alpha(at(g,1),.8),1.3,true);
+        }
+        c.restore();
+      }
+    };
+    const live = (c,G,o) => {
+      const S = E.skin(o);
+      if (S.has('fallen')) return;
+      front.forEach(([x,y,k,i]) => {
+        if (i%3 !== (o.calm ? 0 : Math.floor(o.t*.6)%3)) return;
+        c.save(); c.translate(x,y); c.scale(k*.475,k*.95);
+        mist(c,S,'plain',o.t,i,o.calm); c.restore();
+      });
+    };
+    W.add({ id: 'vialrow', name: '前髪のしるしの 小びん', size: [250, 110], box: box(-140, 142, -106, 12), draw, live, anchors: () => ({ center: [0, -24] }), states: { normal: '二十六本が、すきまなく', fallen: '落ちたあと。三本に一本だけ のこる' }, face: [0, -24, { k: 1, gap: 9, mouth: 8 }] },
       { mat: 'glass', ice: [[-118, 2, 9, -.3], [118, 2, 8, .3]], glint: [[-60, -30, 11], [40, -26, 9]], foot: 0, hit: 'center', like: 'rlamp', take: [['fallen', s => s.down, []]], why: '棚の一段いっぱい', touch: [W.touch('手前の びん', [0, -24], [.5, .7], '一本ずつ読む')], chip: { core: 'china', plain: 1, thin: 1, hole: [[-20, -44], [-10, -40], [-4, -34], [3, -38], [10, -30], [6, -22], [-4, -18], [-14, -22], [-18, -30]], shards: [[-12, 6, 4], [8, 8, 3], [22, 5, 3.6]] } });
   }
   W.group('塔の扉と、二層の小びん', '扉は声で開く。小びんは、言いかけて やめた言葉', ['towerdoor', 'vialrow', 'vialbread', 'vialseven', 'vialsea', 'vialhush']);
@@ -604,15 +635,20 @@
 })(ObjectArt);
 /* 名の塔　五層・六層。円い卓、塔のしるしの いす、半分の紙、七つの茶わん、来客の帳面。
    五層と六層は、同じ部屋の「忘れられた姿」と「待っている姿」。卓といすは同じ絵を使い、色は背景の光で変わる。
-   いすの番号（seed）は 1〜7。五番だけ、しるしがない */
+   いすの向きは 1〜7。背の彫刻を省くときは、向きに別の印を添えて絵を分ける。 */
 (A => {
   'use strict';
   const { rng, lerp, alpha, pathOf, fill, stroke, clip, sliver, TAU } = A, M = A.matter, E = A.soft, B = A.brush, W = A.tower, V = A.vivid, { at, line, lin, el, shape, quad, plank, rivet } = M, { sin, cos, PI, max, min, abs } = Math;
   const P = A.LINK.PLAIN, pick = (...n) => n.map(k => P.find(r => r[0] === k));
 
+  // 手前の一席を起点にする。七客の皿と、卓のくぼみは同じ楕円から採る。
+  const seats = Array.from({length:7}, (_,i) => {
+    const a = PI/2 + i*TAU/7;
+    return [cos(a)*122, sin(a)*30];
+  });
   // ---- 円い卓 ---- 縁に七つの くぼみ。長く手を置いた所だけ、すりへって明るい
   {
-    const Y = -92, rx = 160, ry = 41, SEAT = Array.from({ length: 7 }, (_, i) => { const a = -PI / 2 + i * TAU / 7; return [cos(a) * rx * .77, Y + sin(a) * ry * .74, a]; });
+    const Y = -92, rx = 160, ry = 41, SEAT = seats.map(([x,y]) => [x,Y+y]);
     const draw = (c, G, o) => {
       const S = E.skin(o), w = S('walnut'), u = S('oak'), g = S('brass'), ink = S.line('wood'), R = rng(3, 330); E.ground(c, S, 214, 0, 0, 12);
       // 脚。ろくろの太い柱と、四つの足
@@ -636,22 +672,34 @@
     // 置く向き。1・5 は横、2〜4 は正面、6・7 は背中。lean は背もたれの ずれ
     const WAY = [0, { lean: -15, side: 1 }, { lean: -7 }, { lean: 0 }, { lean: 7 }, { lean: 15, side: 1 }, { lean: 7, back: 1 }, { lean: -7, back: 1 }], CUSH = [0, 'velvet', 'teal', 'ochre', 'navy', 'grey', 'plum', 'olive'];
     const leg = (c, S, x0, y0, x1, y1, r, w, v) => E.tube(c, [[x0, y0, r], [(x0 + x1) / 2 + .6, (y0 + y1) / 2, r * .82], [x1, y1, r]], w, S, { ink: S.line('wood'), v });
-    const rest = (c, S, x, y, back, seed) => { // 背もたれ。上のまんなかに しるし
+    const PLAIN = 8, direction = G => G.seed & 7;
+    const rest = (c, S, x, y, back, seed, plain) => { // 背もたれ。上のまんなかに しるし
       const w = S('walnut'), k = S(CUSH[seed]), g = S('brass'), ink = S.line('wood'), p = B.path(`M${x - 25} ${y}L${x - 28} ${y - 46}C${x - 27} ${y - 60} ${x - 13} ${y - 60} ${x} ${y - 66}C${x + 13} ${y - 60} ${x + 27} ${y - 60} ${x + 28} ${y - 46}L${x + 25} ${y}Z`), q = B.path(`M${x - 17} ${y - 7}L${x - 19.6} ${y - 42}C${x - 18} ${y - 50} ${x - 9} ${y - 49} ${x} ${y - 53}C${x + 9} ${y - 49} ${x + 18} ${y - 50} ${x + 19.6} ${y - 42}L${x + 17} ${y - 7}Z`);
       if (S.lw) stroke(c, p, ink, S.lw); fill(c, p, lin(c, x - 26, y - 60, x + 26, y, at(w, 4), at(w, 2.7), at(w, 1.6))); if (S.lod) { stroke(c, q, at(w, .4), 2.4); line(c, [[x - 25, y - 6], [x - 26.4, y - 46]], alpha(at(w, 5), .6), 1.1); }
       if (back) { [-10, 0, 10].forEach(d => plank(c, quad([[x + d - 4.4, y - 8], [x + d - 4.8, y - 46], [x + d + 4.8, y - 46], [x + d + 4.4, y - 8]]), w, rng(seed + d, 2), { v: 2.2, lod: S.lod, knot: 0 })); } else { fill(c, q, E.puff(c, x, y - 28, 22, 26, k, 2.6)); if (S.lod) [[-8, -20], [8, -20], [-8, -36], [8, -36]].forEach(([a, b]) => { el(c, x + a, y + b, 1.5, 1.5, at(k, .8)); line(c, [[x + a - 4, y + b - 3], [x + a, y + b], [x + a + 4, y + b - 3]], alpha(at(k, .9), .5), .9, true); }); }
-      const m = V.oval(x, y - 60, 9.4, 8.6); if (S.lw) stroke(c, m, S.line('metal'), S.lw * .8); fill(c, m, seed === 5 ? lin(c, x - 8, 0, x + 8, 0, at(w, 4), at(w, 2)) : lin(c, x - 8, y - 68, x + 8, y - 52, at(g, 4.6), at(g, 2.4))); if (seed !== 5) W.mark(c, x, y - 59.6, .74, S.plain ? at(g, .4) : '#4a2230'); else if (S.lod) { line(c, [[x - 4, y - 61], [x + 3, y - 59]], alpha(at(w, .8), .5), .9); line(c, [[x - 2, y - 57.6], [x + 4, y - 58.6]], alpha(at(w, 5), .4), .8); }
+      if (plain) {
+        // 取付金具ごとない。木口の細い照りだけを残す。
+        if (S.lod) {
+          line(c, [[x-23,y-53],[x-12,y-57],[x,y-62],[x+18,y-54]], alpha(at(w,5),.75),1.4,true);
+          line(c, [[x-10,y-54],[x-3,y-56],[x+6,y-55]], alpha(at(w,1),.55),.8,true);
+        }
+        return;
+      }
+      const m = V.oval(x, y-60,10.4,10.3);
+      if(S.lw) stroke(c,m,S.line('metal'),S.lw);
+      fill(c,m,lin(c,x-8,y-68,x+8,y-52,at(g,4.9),at(g,3.9),at(g,2.4)));
+      W.mark(c,x,y-59.8,.92,S.plain ? at(g,.4) : '#462335',at(g,4.8));
     };
     const seat = (c, S, x, y, seed) => { const w = S('walnut'), k = S(CUSH[seed]), ink = S.line('wood'), f = shape([[x - 27, y - 13], [x + 27, y - 13], [x + 32, y + 3], [x - 32, y + 3]]), e = shape([[x - 32, y + 3], [x + 32, y + 3], [x + 31, y + 11], [x - 31, y + 11]]); if (S.lw) { stroke(c, f, ink, S.lw); stroke(c, e, ink, S.lw); } fill(c, e, lin(c, 0, y + 3, 0, y + 11, at(w, 3.4), at(w, 1.6))); fill(c, f, at(w, 3)); const p = B.path(`M${x - 24} ${y - 12}C${x - 10} ${y - 17} ${x + 10} ${y - 17} ${x + 24} ${y - 12}C${x + 29} ${y - 6} ${x + 30} ${y} ${x + 27} ${y + 3}C${x + 10} ${y + 6} ${x - 10} ${y + 6} ${x - 27} ${y + 3}C${x - 30} ${y} ${x - 29} ${y - 6} ${x - 24} ${y - 12}Z`); if (S.lw) stroke(c, p, S.line('wood'), 1.5); fill(c, p, E.puff(c, x, y - 4, 32, 13, k, 2.8)); if (S.lod) { el(c, x + 1, y - 4, 13, 4, alpha(at(k, 1), .34)); E.stitch(c, V.arc(x, y - 4, 24, 7, 0, PI), alpha(at(k, 4.8), .7), .8, 2, 1.8); } };
     const draw = (c, G, o) => {
-      const S = E.skin(o), w = S('walnut'), n = G.seed, q = WAY[n] || WAY[3], L = q.lean, r = q.side ? 1 : 0; E.ground(c, S, 74, 0, L * .2, 5.6); const y = -44;
-      if (q.back) { leg(c, S, -25 - L * .4, y + 4, -26 - L * .5, -7, 3.2, w, 1.9); leg(c, S, 25 - L * .4, y + 4, 26 - L * .5, -7, 3.2, w, 1.5); c.save(); c.translate(-L * .5, -5); seat(c, S, 0, y, n); c.restore(); leg(c, S, -25 + L * .3, y + 8, -27 + L * .3, 0, 3.6, w, 3); leg(c, S, 25 + L * .3, y + 8, 27 + L * .3, 0, 3.6, w, 2.3); rest(c, S, L * .4, y + 10, 1, n); }
-      else { leg(c, S, -23 + L, y - 4, -24 + L, -8, 3, w, 1.8); leg(c, S, 23 + L, y - 4, 24 + L, -8, 3, w, 1.4); rest(c, S, L * (1 + r * .3), y - 6, 0, n); seat(c, S, 0, y, n); leg(c, S, -27, y + 10, -28, 0, 3.6, w, 3); leg(c, S, 27, y + 10, 28, 0, 3.6, w, 2.3); if (S.lod) { line(c, [[-27, -16], [27, -16]], S.line('wood'), 4.4); line(c, [[-27, -16.4], [27, -16.4]], at(w, 3), 2.2); } }
+      const S = E.skin(o), w = S('walnut'), n = direction(G), plain = !!(G.seed & PLAIN), q = WAY[n] || WAY[3], L = q.lean, r = q.side ? 1 : 0; E.ground(c, S, 74, 0, L * .2, 5.6); const y = -44;
+      if (q.back) { leg(c, S, -25 - L * .4, y + 4, -26 - L * .5, -7, 3.2, w, 1.9); leg(c, S, 25 - L * .4, y + 4, 26 - L * .5, -7, 3.2, w, 1.5); c.save(); c.translate(-L * .5, -5); seat(c, S, 0, y, n); c.restore(); leg(c, S, -25 + L * .3, y + 8, -27 + L * .3, 0, 3.6, w, 3); leg(c, S, 25 + L * .3, y + 8, 27 + L * .3, 0, 3.6, w, 2.3); rest(c, S, L * .4, y + 10, 1, n, plain); }
+      else { leg(c, S, -23 + L, y - 4, -24 + L, -8, 3, w, 1.8); leg(c, S, 23 + L, y - 4, 24 + L, -8, 3, w, 1.4); rest(c, S, L * (1 + r * .3), y - 6, 0, n, plain); seat(c, S, 0, y, n); leg(c, S, -27, y + 10, -28, 0, 3.6, w, 3); leg(c, S, 27, y + 10, 28, 0, 3.6, w, 2.3); if (S.lod) { line(c, [[-27, -16], [27, -16]], S.line('wood'), 4.4); line(c, [[-27, -16.4], [27, -16.4]], at(w, 3), 2.2); } }
       if (S.has('sat') && S.lod) { line(c, [[-34, -70], [-40, -76]], alpha('#ffe9b0', .8), 1.6); }
     };
-    W.add({ id: 'sevenchair', name: '塔のしるしの いす', size: [70, 116], box: { x0: -58, x1: 58, y0: -132, y1: 13 }, draw, anchors: G => ({ seat: [0, -48], mark: [(WAY[G.seed] || WAY[3]).lean, -110], center: [0, -56] }), face: [0, -76, { k: .84, gap: 9, mouth: 9 }], seeds: [1, 2, 3, 4, 5, 6, 7], states: { normal: '向きと 布の色が、七つとも ちがう' } },
+    W.add({ id: 'sevenchair', name: '塔のしるしの いす', size: [70, 116], box: { x0: -58, x1: 58, y0: -132, y1: 13 }, draw, anchors: G => ({ seat: [0, -48], mark: [(WAY[direction(G)] || WAY[3]).lean, -110], center: [0, -56] }), face: [0, -76, { k: .84, gap: 9, mouth: 9 }], seeds: [1, 2, 3, 4, 5, 6, 7 | PLAIN], states: { normal: '向きと 布の色が、七つとも ちがう' } },
       { mat: 'wood', ice: [[-28, 2, 9, -.3], [28, 3, 7, .3]], glint: [[-6, -84, 12]], foot: 34, hit: 'seat', like: 'chair', why: '大人の腰かけ。座面は ひざの上', touch: [W.touch('座面', [0, -48], [.18, .28], 'すわる')], snap: { line: [[-60, -30], [-27, -28], [-10, -32], [10, -27], [27, -30], [60, -27]], move: [3, 2, 8, 24, -28], bones: [[[-31, -29], [-24, -29]], [[24, -29], [31, -29]]], l: 6, chips: 1 } });
-    W.SEED.sevenchair = id => +id.slice(-1) || 3;
+    W.SEED.sevenchair = (id, o) => (+id.slice(-1) || 3) | (o.look === 'plain' ? PLAIN : 0);
   }
 
   // ---- 半分に やぶれた紙 ---- 右半分がない。まんなかの字は、まるく にじんでいる
@@ -674,12 +722,13 @@
 
   // ---- 七つの茶わん ---- どれも、まだ湯気
   {
-    const CUPS = [[-68, -13, 0], [-44, -4, 1], [-22, -16, 2], [2, -2, 3], [25, -15, 4], [47, -4, 5], [70, -13, 6]].map(([x, y, i]) => ({ x, y, i })), TINT = ['red', 'teal', 'ochre', 'navy', 'petal', 'olive', 'plum'], back = CUPS.slice().sort((a, b) => a.y - b.y);
-    const cup = (c, S, q) => { const p = S('china'), b = S(TINT[q.i]), t = S('tea'), ink = S.line('china'); c.save(); c.translate(q.x, q.y); el(c, 0, 0, 14.6, 4.4, at(p, 2.6), S.lw ? ink : 0, S.lw * .8); el(c, 0, -1, 13.8, 3.7, at(p, 4)); const k = B.path('M-10.4 -19C-10.4 -8 -7 -2 -4 -2H4C7 -2 10.4 -8 10.4 -19Z'); line(c, V.arc(11, -12, 4.6, 5, -1.5, 1.5), ink, 4, true); line(c, V.arc(11, -12, 4.6, 5, -1.5, 1.5), at(p, 3.6), 1.9, true); if (S.lw) stroke(c, k, ink, S.lw * .85); fill(c, k, lin(c, -10, 0, 10, 0, at(p, 4), at(p, 4.8), at(p, 3.4), at(p, 2))); clip(c, k, () => { line(c, V.arc(0, -13.4, 10.4, 2.6, 0, PI), at(b, 2.8), 2.6, true); if (S.lod) W.mark(c, 0, -5.4, .34, at(b, 2)); }); el(c, 0, -19, 10.4, 2.9, at(p, 4.8), S.lw ? ink : 0, 1.3); if (!S.has('empty')) { el(c, 0, -18.6, 8.8, 2.1, S.ice ? at(S('ice'), 3.6) : at(t, 2.4)); if (S.lod) el(c, -2.6, -19, 3.4, .7, alpha('#fff2d0', .7)); } else el(c, 0, -18.6, 8.8, 2.1, at(p, 1.4)); c.restore(); };
+    // 皿の基準高と卓の脚では遠近倍率が違う。六層の配置で両方の倍率を合わせる。
+    const CUPS = seats.map(([x,y],i) => ({x,y,i})), TINT = ['olive','red','teal','ochre','navy','petal','plum'], back = CUPS.slice().sort((a,b) => a.y-b.y);
+    const cup = (c, S, q) => { const p = S('china'), b = S(TINT[q.i]), t = S('tea'), ink = S.line('china'); c.save(); c.translate(q.x, q.y); if (q.x < -1) c.scale(-1,1); el(c, 0, 0, 14.6, 4.4, at(p, 2.6), S.lw ? ink : 0, S.lw * .8); el(c, 0, -1, 13.8, 3.7, at(p, 4)); const k = B.path('M-10.4 -19C-10.4 -8 -7 -2 -4 -2H4C7 -2 10.4 -8 10.4 -19Z'); line(c, V.arc(11, -12, 4.6, 5, -1.5, 1.5), ink, 4, true); line(c, V.arc(11, -12, 4.6, 5, -1.5, 1.5), at(p, 3.6), 1.9, true); if (S.lw) stroke(c, k, ink, S.lw * .85); fill(c, k, lin(c, -10, 0, 10, 0, at(p, 4), at(p, 4.8), at(p, 3.4), at(p, 2))); clip(c, k, () => { line(c, V.arc(0, -13.4, 10.4, 2.6, 0, PI), at(b, 2.8), 2.6, true); if (S.lod) W.mark(c, 0, -5.4, .34, at(b, 2)); }); el(c, 0, -19, 10.4, 2.9, at(p, 4.8), S.lw ? ink : 0, 1.3); if (!S.has('empty')) { el(c, 0, -18.6, 8.8, 2.1, S.ice ? at(S('ice'), 3.6) : at(t, 2.4)); if (S.lod) el(c, -2.6, -19, 3.4, .7, alpha('#fff2d0', .7)); } else el(c, 0, -18.6, 8.8, 2.1, at(p, 1.4)); c.restore(); };
     const draw = (c, G, o) => { const S = E.skin(o); if (S.ground) back.forEach(q => { el(c, q.x + 1, q.y + 1.6, 15.4, 4.2, alpha('#1b1026', .4)); }); back.forEach(q => cup(c, S, q)); };
     const live = (c, G, o) => { const S = E.skin(o); if (S.plain || S.ice || S.has('empty')) return; const t = o.calm ? 1 : o.t; CUPS.forEach((q, i) => { for (let j = 0; j < 2; j++) E.wisp(c, q.x + j * 4 - 2, q.y - 20, 26, (t * .32 + i * .13 + j * .5) % 1, 2.6, t, i + j * 3, '255,255,255', .5); }); };
-    W.add({ id: 'seventea', name: '七つの茶わん', size: [168, 56], box: { x0: -96, x1: 96, y0: -66, y1: 11 }, draw, live, anchors: () => ({ center: [2, -12], cups: CUPS.map(q => [q.x, q.y - 18]) }), face: [2, -11, { k: .5, gap: 6 }], still: 'full', states: { full: 'まだ 湯気が 立っている', empty: '飲みほした、または かわいた' } },
-      { mat: 'clay', ice: [[-80, -8, 6, -.3], [82, -8, 6, .3]], glint: [[-22, -26, 6], [47, -14, 6]], foot: 0, hit: 'center', like: 'teacup', skins: [...pick('pale'), ['stone', s => s.stone, ['stone', 'wet']], ...pick('burnt', 'ice')], take: [['empty', s => !s.wet && !s.stone, []], ['full', s => s.wet, ['wet', 'fire']]], why: '七人ぶん。片手の茶わん', touch: [W.touch('取っ手', [13, -14], [.5, .8], '口もとへ運ぶ')], chip: { core: 'china', lip: 5, thin: 1.2, hole: [[-7, -24], [-4, -14], [0, -17], [4, -12], [8, -24]], inner: (g, S) => { g.fillStyle = at(S('china'), .6); g.fillRect(-10, -26, 24, 20); }, shards: [[-14, 4, 3.4], [18, 4, 3]] } });
+    W.add({ id: 'seventea', name: '七つの茶わん', size: [278, 82], box: { x0: -145, x1: 145, y0: -84, y1: 46 }, draw, live, anchors: () => ({ center: [0, 18], cups: CUPS.map(q => [q.x, q.y - 18]) }), face: [0, 19, { k: .5, gap: 6 }], still: 'full', states: { full: 'まだ 湯気が 立っている', empty: '飲みほした、または かわいた' } },
+      { mat: 'clay', ice: [[-119, -7, 6, -.3], [119, -7, 6, .3]], glint: [[-53, -46, 6], [53, -46, 6]], foot: 0, hit: 'center', like: 'teacup', skins: [...pick('pale'), ['stone', s => s.stone, ['stone', 'wet']], ...pick('burnt', 'ice')], take: [['empty', s => !s.wet && !s.stone, []], ['full', s => s.wet, ['wet', 'fire']]], why: '七人ぶん。片手の茶わん', touch: [W.touch('取っ手', [13, 16], [.5, .8], '口もとへ運ぶ')], chip: { core: 'china', lip: 5, thin: 1.2, hole: [[-7, 6], [-4, 16], [0, 13], [4, 18], [8, 6]], inner: (g, S) => { g.fillStyle = at(S('china'), .6); g.fillRect(-10, 4, 24, 20); }, shards: [[-14, 34, 3.4], [18, 34, 3]] } });
   }
 
   // ---- 来客の帳面 ---- 書見台つき。左は にじんだ古い名前、右は まっしろ
@@ -894,11 +943,37 @@
       el(c, 0, RIM, 40, 9, at(g, 1), S.lw ? ink : 0, S.lw); if (!empty) { el(c, 0, RIM + 1, 35, 6.8, S.ice ? at(S('ice'), 3.4) : lin(c, -34, 0, 34, 0, at(s, 3.4), at(s, 2))); if (S.lod) { [[-16, 0, 'pumpkin'], [4, -2, 'leaf'], [18, 1, 'turnip'], [-4, 3, 'crust']].forEach(([x, y, k]) => { el(c, x, RIM + 1 + y, 5, 2.2, at(S(k), 3), alpha(ink, .5), .7); }); } } else el(c, 0, RIM + 2, 34, 6, at(g, .4));
       if (S.lw) stroke(c, BODY, ink, S.lw * 1.1); fill(c, BODY, lin(c, -44, 0, 44, 0, [0, at(g, 1.4)], [.18, at(g, 3.2)], [.32, at(g, 3.8)], [.6, at(g, 2)], [.9, at(g, .8)], [1, at(g, 1.6)])); clip(c, BODY, () => { if (!S.lod) return; V.grain(c, R, { x0: -42, x1: 42, y0: -56, y1: 0 }, 40, [alpha(at(g, 4.6), .24), alpha(at(g, .2), .3)], 1.1); const h = lin(c, 0, -22, 0, 0, alpha('#0c0810', 0), alpha('#0c0810', .55)); c.fillStyle = h; c.fillRect(-46, -24, 92, 26); });
       const rim = V.arc(0, RIM, 40, 9, 0, PI); line(c, rim, ink, 6.4, true); line(c, rim, at(g, 3.2), 3.8, true); if (S.lod) line(c, rim.map(q => [q[0], q[1] - 1.1]), alpha(at(g, 5), .7), 1, true); [-1, 1].forEach(d => { el(c, d * 39, -54, 4, 4.4, at(g, 3), ink, 1.4); }); [-22, 22].forEach(x => { line(c, [[x, -4], [x * 1.1, 2]], ink, 6); line(c, [[x, -4], [x * 1.1, 1.6]], at(g, 2.2), 3.4); });
-      // 札
-      E.cord(c, [[-22, -50], [-15, -44], [-8, -50]], 1.6, S('rope'), S, { lw: 1 }); W.tag(c, S, -14, -30, 19, 11.4, -.07, 'なべ', { s: 13, w: 1.9 });
+      // 「なべ」の札。右下が湯気を吸ってめくれ、乾くと端まで伸びる。
+      const dry = empty && !S.ice, paper=S('paper'), edge=S.line('paper');
+      c.save(); c.translate(-6,-28); c.rotate(dry?-.018:-.116);
+      const tag = B.path(dry?'M-29-17L30-16L29 16L-29 16Z':'M-29-17Q-10-19 8-15L30-16L28 4L14 15L-29 14Z');
+      c.save(); c.translate(1,3); fill(c,tag,'#231429bd'); c.restore();
+      stroke(c,tag,edge,S.lw*.87);
+      fill(c,tag,lin(c,-19,-16,16,16,at(paper,4.9),at(paper,dry?4.3:2.8)));
+      if(!dry) {
+        clip(c,tag,()=>{
+          fill(c,B.path('M-32 0Q-18 10-4 4Q7-2 12 3Q17-4 34-7V17H-34Z'),'#6846465c');
+          el(c,-19,10,4,2.7,'#553c4a54');
+          el(c,9,-8,1.6,2,'#62495972');
+        });
+        const fold=B.path('M14 15L17 2Q22 6 28 4Q25 11 14 15Z');
+        stroke(c,fold,edge,1.5); fill(c,fold,lin(c,18,4,24,10,at(paper,4.8),at(paper,2.3)));
+      }
+      if(S.lod) {
+        W.glyph(c,'なべ',-23,-10,17.5,S.plain?edge:'#502d47',2.2);
+        line(c,[[-25,-14],[-17,-15],[-11,-15]],at(paper,5),1.1);
+      }
+      if(G.seed===2)for(const x of [16,24]){
+        const y=x===16?-4:-1;
+        el(c,x,y,3.5,3.6,'#fbe4bd',edge,1);
+        line(c,[[x-3,y-2],[x-.6,y-4],[x+2,y-2],[x+3,y-4]],x===16?'#654033':'#b86744',1.9,true);
+        for(const i of [-1,1])el(c,x+1.4*i,y,.52,.75,edge);
+        line(c,[[x-1,y+1.5],[x,y+2.1],[x+1,y+1.5]],edge,.55);
+      }
+      c.restore();
     };
     const live = (c, G, o) => { const S = E.skin(o); if (S.plain || S.ice || S.has('empty')) return; const t = o.calm ? 1 : o.t; if (!S.has('still')) { clip(c, V.oval(0, RIM + 1, 34, 6.4), () => { for (let i = 0; i < 6; i++) { const k = (t * .9 + i * .37) % 1, x = -26 + (i * 23 % 53); el(c, x, RIM + 1 + (i % 3 - 1) * 2, 4.6 * k + .6, 2.2 * k + .4, null, alpha('#fff0c8', .9 * (1 - k)), 1.2); } }); for (let i = 0; i < 4; i++) V.steam(c, -20 + i * 13, RIM - 2, 54, (t * .3 + i * .27) % 1, 6.4, t, i, .5); } };
-    W.add({ id: 'taggedpot', name: 'なべ', size: [98, 86], box: { x0: -58, x1: 58, y0: -122, y1: 11 }, draw, live, anchors: () => ({ mouth: [0, -58], bail: [0, -95], tag: [-14, -30], center: [0, -32] }), face: [12, -27, { k: .8, gap: 8, mouth: 9 }], states: { boil: 'ぐつぐつ いっている', still: '火が 消えた', empty: 'からっぽ' }, still: 'boil' },
+    W.add({ id: 'taggedpot', name: 'なべ', seeds:[1,2], size: [98, 86], box: { x0: -58, x1: 58, y0: -122, y1: 11 }, draw, live, anchors: () => ({ mouth: [0, -58], bail: [0, -95], tag: [-6, -28], center: [0, -32] }), face: [12, -27, { k: .8, gap: 8, mouth: 9 }], states: { boil: 'ぐつぐつ いっている', still: '火が 消えた', empty: 'からっぽ' }, still: 'boil' },
       { mat: 'metal', ice: [[-30, 0, 9, -.3], [30, 1, 7, .3]], glint: [[-24, -36, 11]], foot: 0, hit: 'center', skins: pick('pale', 'stone', 'burnt', 'ice'), take: [['empty', s => !s.wet && !s.ice, ['fire']], ['boil', s => s.wet && s.fire, ['wet', 'fire']], ['still', s => s.wet && !s.fire, ['wet']]], why: '三人ぶんと、おかわり', touch: [W.touch('つる', [0, -95], [.36, .44], '両手で持ちあげる')], chip: { core: 'china', plain: 1, thin: 1.6, lip: 6, hole: [[16, -64], [14, -50], [20, -42], [15, -34], [24, -28], [32, -36], [48, -40], [44, -64]], inner: (g, S) => { g.fillStyle = at(S('soup'), .6); g.fillRect(8, -66, 40, 44); }, shard: 'iron', shards: [[40, 2, 5], [52, 5, 3.4]] } });
   }
 
@@ -959,8 +1034,39 @@
     // 霜の羽根。まんなかの軸から、小枝が左右に
     const fern = (c, x, y, a, l, R, col, w) => { const q = []; for (let i = 0; i <= 8; i++) { const u = i / 8; q.push([x + cos(a + u * .5) * l * u, y + sin(a + u * .5) * l * u]); } line(c, q, col, w, true); c.lineWidth = w * .72; c.strokeStyle = col; c.beginPath(); for (let i = 1; i < 8; i++) { const [px, py] = q[i], b = a + i / 8 * .5, k = l * .3 * (1 - i / 9) * R.in(.8, 1.15); [-1, 1].forEach(s => { const t = b + s * .95, ex = px + cos(t) * k, ey = py + sin(t) * k; c.moveTo(px, py); c.quadraticCurveTo(px + cos(t) * k * .6, py + sin(t) * k * .6, ex, ey); const h = k * .34; c.moveTo(px + cos(t) * k * .5, py + sin(t) * k * .5); c.lineTo(px + cos(t) * k * .5 + cos(t + s * .8) * h, py + sin(t) * k * .5 + sin(t + s * .8) * h); }); } c.stroke(); };
     const letter = (c, S, a) => { if (S.plain) return W.mira(c, ...LET, 30, [[alpha(at(S('glass'), 5), a), 1]], 2); W.mira(c, ...LET, 30, [[alpha('#2a5d9c', .5 * a), 1.7, .5], [alpha('#ffffff', a), 1]], 2.1); };
+    // 教室は既設のアーチと桟の間だけに結晶をのせる。
+    // 元のガラスの色を残し、中央の一枚を照準と字の共通の位置にする。
+    const glass = (c,S,R,cold) => {
+      const pane=B.path('M-73 0V-141Q-73-166-51-174H51Q73-166 73-141V0Z');
+      c.save();
+      c.beginPath();
+      for(const [x,w] of [[-36,72],[46,27]]) {
+        for(const [y,h] of [[-156,96],[-50,50]]) c.rect(x,y,w,h);
+      }
+      c.clip();
+      fill(c,pane,cold?lin(c,0,-161,0,0,'#5897c992','#4e78acba','#cee7f1d4'):'#bde7f44d');
+      clip(c,pane,()=>{
+        if(cold) {
+          for(const [x,y,a,l] of [[-35,-59,-1.31,56],[34,-61,-2.39,40],[34,-155,1.9,35],[-32,-155,.58,38],[-34,-10,-1.65,44],[28,0,-1.85,61],[70,-7,-1.27,53],[69,-153,1.7,43]]) {
+            fern(c,x+.8,y+1,a,l,rng(l,3),'#4169a8',2);
+            fern(c,x,y,a,l,rng(l,3),'#f5feff',1.6);
+          }
+          for(const [x,y,r] of [[-16,-25,14],[23,-135,11],[57,-41,12]]) {
+            for(let i=0;i<6;i++)fern(c,x,y,i*PI/3,r,R,'#ffffff',1.3);
+            el(c,x,y,2,2,'#fff');
+          }
+          for(const y of [0,-60])V.rime(c,R,[[-73,y],[73,y]],9);
+          W.halo(c,0,-108,32,'#356395',.78);
+        } else {
+          for(const x of [-57,24,-21,55])line(c,[[x,-139],[x+2,-99],[x,-64]],'#ffffffe6',1.7,true);
+        }
+        W.mira(c,0,-108,39,[[alpha('#274679',cold?1:.38),1.85,.6],[alpha('#ffffff',cold?1:.54),1]],2.15);
+      });
+      c.restore();
+    };
     const draw = (c, G, o) => {
       const S = E.skin(o), w = S('umber'), gl = S('glass'), ink = S.line('wood'), R = rng(12, 150), cold = !S.has('melt'), p = M.rim(PANE);
+      if (G.seed===2) return glass(c,S,R,cold);
       const fr = quad([[-74, -166], [74, -166], [74, 0], [-74, 0]]); if (S.lw) stroke(c, M.rim(fr), ink, S.lw * 1.1); [[-74, -166, 74, -152], [-74, -12, 74, 0], [-74, -152, -62, -12], [62, -152, 74, -12]].forEach(([a, b, d, e], i) => { const f = i < 2 ? quad([[a, b], [d, b], [d, e], [a, e]]) : quad([[a, b], [d, b], [d, e], [a, e]]); plank(c, i < 2 ? f : M.cross(f), w, R, { v: 3.6 - i * .35, lod: S.lod, knot: .2 }); stroke(c, M.rim(f), alpha(ink, .55), .9); });
       fill(c, p, S.plain ? lin(c, X0, Y1, X1, Y0, at(gl, 3.4), at(gl, 2)) : lin(c, 0, Y1, 0, Y0, '#2c4a86', '#5c86bf', '#a9c8e4')); clip(c, p, () => {
         if (!S.plain && S.lod) { el(c, -30, -124, 9, 9, alpha('#fff6d8', .55)); el(c, -10, -18, 70, 20, alpha('#e8f4fd', .7)); el(c, 50, -20, 50, 24, alpha('#d3e6f6', .7)); }
@@ -969,8 +1075,8 @@
       }); line(c, [[0, Y1], [0, Y0]], ink, 7.4); line(c, [[0, Y1], [0, Y0]], at(w, 3.4), 5); line(c, [[X0, -82], [X1, -82]], ink, 7.4); line(c, [[X0, -82], [X1, -82]], at(w, 3.7), 5); if (S.lod) { c.save(); c.globalAlpha *= .6; line(c, [[-1.6, Y1], [-1.6, -86]], at(w, 5), 1); line(c, [[X0, -83.6], [X1, -83.6]], at(w, 5), 1); c.restore(); }
       const sill = quad([[-82, -6], [82, -6], [84, 6], [-84, 6]]); if (S.lw) stroke(c, M.rim(sill), ink, S.lw); plank(c, sill, w, R, { v: 3.9, lod: S.lod, knot: 0 }); if (cold && !S.plain) W.snow(c, S, R, [[-60, -7], [-30, -7], [0, -7], [28, -7]], 5, { hang: .5 });
     };
-    const live = (c, G, o) => { const S = E.skin(o); if (S.plain) return; if (S.has('melt')) return falling(c, o, [[-34, -110, -14, 0], [40, -96, -14, .5]]); V.twinkle(c, [[-32, -66, 7], [...LET, 9], [40, -42, 6], [-46, -126, 5]], o.t, o.calm); };
-    W.add({ id: 'frostpane', name: '霜の窓', size: [150, 168], box: { x0: -92, x1: 92, y0: -176, y1: 14 }, draw, live, anchors: () => ({ letter: LET, center: [0, -84] }), face: [-30, -50, { k: .9, gap: 12 }], states: { cold: '霜の花の中に、ミラの字', melt: '霜がとけて、字だけ うすく残る' }, still: 'cold' },
+    const live = (c, G, o) => { const S = E.skin(o); if (S.plain) return; if (S.has('melt')) return falling(c, o, [[-34, -110, -14, 0], [40, -96, -14, .5]]); if (G.seed===2) return V.twinkle(c,[[-16,-25,7],[0,-108,9],[57,-41,6]],o.t,o.calm); V.twinkle(c, [[-32, -66, 7], [...LET, 9], [40, -42, 6], [-46, -126, 5]], o.t, o.calm); };
+    W.add({ id: 'frostpane', name: '霜の窓', seeds:[1,2], size: [150, 168], box: { x0: -92, x1: 92, y0: -176, y1: 14 }, draw, live, anchors: G => G.seed===2 ? {letter:[0,-108],center:[0,-108]} : {letter:LET,center:[0,-84]}, face: [-30, -50, { k: .9, gap: 12 }], states: { cold: '霜の花の中に、ミラの字', melt: '霜がとけて、字だけ うすく残る' }, still: 'cold' },
       { mat: false, hit: 'center', skins: W.COLD, why: '子どもの胸から頭の高さ', touch: [W.touch('ガラス', [30, -80], [.5, .7], '指でなぞる')], chip: { core: 'glass', plain: 1, thin: 1.2, hole: [[-64, -140], [-48, -132], [-40, -118], [-46, -106], [-38, -98], [-56, -92], [-64, -100]], shard: 'glass', shards: [[-60, 14, 5], [-44, 16, 3.4]] } });
   }
 
@@ -1069,18 +1175,103 @@
   // ---- 広場の 雪の山 ---- 雪像くらべ。大きさは共通の倍率。言葉のあとは、少しずつ 作品らしく なる
   {
     const Q = [[-92, 0], [-84, -34], [-66, -62], [-40, -92], [-8, -108], [28, -102], [56, -78], [78, -44], [94, 0], [40, 8], [-40, 8]];
+    // 石に刻んだ雪像。細く削り残した角が光を拾い、下段の影が台座につながる。
+    function carved(c,S,R,rock) {
+      const dark=rock?'#2a314e':'#32578a', base=rock?'#525b7b':'#568cc2';
+      const mid=rock?'#8795ad':'#a6cde9', bright=rock?'#c6ced9':'#e4f6ff', hi=rock?'#e1e4eb':'#ffffff';
+      const outline=B.path('M-91-4L-86-23L-78-30L-79-39L-66-62L-51-71L-50-77L-32-98L-7-108L14-112L24-107L28-102L34-103L53-88L63-74L66-55L78-47L83-28L80-24L89-12L90 0L43 7L-36 7L-88 2Z');
+      stroke(c,outline,dark,S.lw*1.3); fill(c,outline,lin(c,-30,-106,26,9,hi,bright,mid,base));
+      clip(c,outline,()=>{
+        const planes=[
+          ['M-96 3L-69-65L-48-70L-43-48L-56-19L-54 12Z',mid,base],
+          ['M-67-67L-28-111L-16-86L-46-53L-52-72Z',hi,bright],
+          ['M-33-99L17-119L38-87L10-82L-16-86Z',bright,hi],
+          ['M-99 1L-43-11L6-7L100-24L97 11H-96Z',base,dark],
+          ['M8-122L68-95L78-52L52-50L31-79Z',mid,base],
+          ['M45-52L72-76L92-38L106-7L52-13Z',base,dark],
+          ['M-49-48L-24-76L28-80L47-54L41-19L19-14H-38Z',bright,mid],
+          ['M39-20L48-55L60-42L50-23Z',mid,base]
+        ];
+        for(const [d,a,b] of planes)fill(c,B.path(d),lin(c,-6,-91,9,-8,a,b));
+        stroke(c,outline,alpha(hi,.83),5);
+        for(const q of [[[-88,-7],[-64,-47],[-47,-53]], [[-50,-51],[-26,-79],[7,-82]], [[-7,-105],[13,-109],[23,-104]], [[-86,-1],[-55,-6],[-16,-7]], [[50,-75],[63,-59],[78,-45]]]) {
+          line(c,q,alpha(base,.8),3); line(c,q.map(([x,y])=>[x,y+1.5]),hi,1.3);
+        }
+        if(S.lod) {
+          V.grain(c,R,{x0:-92,x1:90,y0:-111,y1:6},320,[alpha(hi,.55),alpha(dark,.29)],1.5);
+          for(const [x,y,k] of [[-57,-42,4],[-66,-31,3],[-45,-66,4],[58,-49,2],[16,-94,3],[-8,-101,4],[4,-27,3],[-36,-22,2]]) {
+            for(let i=0;i<k;i++){
+              const dx=x+i*4,dy=y+i*1.6;
+              line(c,[[dx,dy],[dx-3,dy+5]],alpha(dark,.57),1.8);
+              line(c,[[dx+1.3,dy+.8],[dx-1.5,dy+5]],alpha(hi,.76),1.2);
+            }
+          }
+        }
+        if(rock){
+          M.crack(c,R,51,-88,29,-68,1.7,S('stone'));
+          M.crack(c,R,-73,-29,-37,-8,2,S('stone'));
+        }
+      });
+      if(rock)for(const [x,y] of [[-91,4],[-79,9],[49,10],[97,3]]) {
+        fill(c,shape([[x-6,y],[x-2,y-5],[x+3,y-3],[x+6,y+1],[x,y+2]]),base);
+        line(c,[[x-5,y],[x-2,y-4],[x+3,y-3]],bright,1.6);
+      }
+    }
+    // 『まぶしい おじさん』。丸い鼻と両端が跳ねた口ひげを浮き彫りにする。
+    function gentleman(c) {
+      c.save(); c.translate(-3,-52);
+      for(const d of [-1,1]){
+        c.save(); c.scale(d,1);
+        const brow=B.path('M8-14Q14-29 28-24L35-19Q19-23 12-11Z');
+        stroke(c,brow,'#414569',2.4);fill(c,brow,'#fcf3db');
+        const smile=B.path('M10-3Q18-17 28-6');
+        stroke(c,smile,'#464566',3.1);
+        const whiskers=B.path('M-3 7Q5-1 16 5Q33 15 39 2Q43 19 29 22Q8 25-3 12Z');
+        stroke(c,whiskers,'#3b4261',2.7);
+        fill(c,whiskers,lin(c,0,2,0,22,'#fff9dd','#c8cee0','#7e88af'));
+        line(c,[[7,11],[22,18],[31,16]],'#fef3cf',1.7,true);
+        c.restore();
+      }
+      el(c,0,4,11,9,lin(c,-5,-6,4,13,'#fffcdb','#e6b178','#b47666'),'#4e3d5c',2);
+      el(c,-3,0,3.5,2,'#ffffff');
+      c.restore();
+    }
     const draw = (c, G, o) => {
-      const S = E.skin(o), R = rng(13, 190), s = S('snow'), cold = !S.has('melt'), w = S('pine'), ink = S.line('wood'), hard = S.has('hard'), y = cold ? 1 : .62; if (!cold) pool(c, S, R, 98, 4); else E.ground(c, S, 188, 0, 0, 10);
-      if (hard) { // しめた雪は、面が立つ。けずり出したような角
-        const k = S('ice'), F = [[[-90, 2], [-74, -52], [-34, -44], [-44, 6]], [[-74, -52], [-34, -98], [-6, -70], [-34, -44]], [[-34, -98], [18, -112], [30, -76], [-6, -70]], [[18, -112], [62, -80], [56, -46], [30, -76]], [[62, -80], [92, 0], [48, 6], [56, -46]], [[-34, -44], [-6, -70], [30, -76], [56, -46], [48, 6], [-44, 6]]], V0 = [3.9, 4.8, 4.9, 3.3, 1.8, 3.6]; const out = shape([[-90, 2], [-74, -52], [-34, -98], [18, -112], [62, -80], [92, 0], [48, 6], [-44, 6]]); if (S.lw) stroke(c, out, INK(S), S.lw * 1.1); F.forEach((q, i) => { fill(c, shape(q), lin(c, q[0][0], q[0][1], q[2][0], q[2][1], at(s, V0[i]), at(i % 2 ? k : s, V0[i] - .7))); if (S.lod) { stroke(c, shape(q), alpha(at(s, 1), .5), 1.4); line(c, [q[0], q[1]], alpha('#ffffff', .9), 1.6); } }); W.spark(c, S, R, out, { x0: -84, x1: 84, y0: -106, y1: 0 }, 26); }
+      const S = E.skin(o), R = rng(13, 190), s = S('snow'), cold = !S.has('melt');
+      const y = cold ? 1 : .62;
+      if (!cold) pool(c, S, R, 98, 4); else E.ground(c, S, 188, 0, 0, 10);
+      if (S.stone || S.has('hard')) carved(c,S,R,S.stone);
       else { W.heap(c, S, R, Q.map(([x, b]) => [x * (cold ? 1 : 1.04), b > 0 ? b : b * y]), { lumps: 18 }); if (S.lod && cold) { [[-52, -52, 28], [-8, -84, 34], [34, -58, 30], [-20, -30, 40], [54, -26, 26]].forEach(([a, b, l]) => { line(c, [[a - l * .5, b + 6], [a, b], [a + l * .5, b + 2]], alpha(at(s, 1.2), .5), 2, true); line(c, [[a - l * .5, b + 8], [a, b + 2], [a + l * .5, b + 4]], alpha('#ffffff', .9), 1.5, true); }); } }
       if (S.has('bloom') && S.lod) [[-52, -58 * y, 8], [-14, -96 * y, 9], [30, -84 * y, 8], [58, -42 * y, 7], [-28, -34 * y, 8], [14, -46 * y, 9], [-70, -20 * y, 6]].forEach(([x, b, r], i) => { [.5, PI - .5, 1.7].forEach(d => B.leafy(c, S, x, b + 1, d, r * 2, .42, 1, S('leaf'), 3, { ink: .6 })); A.flower(c, x, b, r, ['white', 'sky'][i % 2], i, 1, S.lod, S.line('leaf')); });
-      if (S.lod) W.crumbs(c, S, R, [[-100, 8, 6], [104, 6, 6], [82, 13, 4], [-78, 14, 4]]); // 作品の札
+      if(S.stone && S.has('aglow')) {
+        // 石の角と木札には暖色をかぶせず、彫り込んだ中央から光らせる。
+        const halo=c.createRadialGradient(-2,-51,9,-2,-51,53);
+        halo.addColorStop(0,'#fffdd3');halo.addColorStop(.55,'#fff6b88c');halo.addColorStop(1,'#ffdc7800');
+        el(c,-2,-51,53,53,halo);
+        for(const [x,y,r] of [[-36,-72,6],[14,-82,4],[36,-63,7],[-42,-35,4]])fill(c,E.starPath(x,y,r,4,.27),'#fffdce');
+      }
+      if (S.has('aglow') && S.mag>1 && !S.up && !S.has('awake')) {
+        c.save(); c.scale(1,y); gentleman(c); c.restore();
+      }
+      if (S.stone && S.has('aglow') && S.mag<=1 && !S.up && !S.has('awake') && !S.has('bloom')) {
+        // 『ほうせき、たべられません』。彫りこんだ面の内側から一個の結晶がのぞく。
+        const facet=shape([[-18,-55],[-9,-68],[8,-72],[21,-58],[16,-37],[-4,-26],[-17,-40]]);
+        stroke(c,facet,'#312639',4);
+        fill(c,facet,lin(c,-13,-68,13,-34,'#78ecfe','#3386ac','#33234d'));
+        fill(c,shape([[-18,-55],[8,-72],[0,-51]]),'#c3faff');
+        fill(c,shape([[0,-51],[21,-58],[16,-37]]),'#225177');
+        line(c,[[-18,-55],[0,-51],[16,-37]],'#ecffff',1.3);
+        line(c,[[-4,-26],[0,-51],[8,-72]],'#dcfeff',1.3);
+        fill(c,E.starPath(-7,-60,7,4,.23),'#ffffff');
+      }
+      // 雪の山に立てた木札は作品に含まれない。石化後も木の色と木目を残す。
+      const wood=E.skin({...o,state:'normal'}),w=wood('oak'),ink=wood.line('wood');
+      if (S.lod&&!S.stone) W.crumbs(c, S, R, [[-100, 8, 6], [104, 6, 6], [82, 13, 4], [-78, 14, 4]]);
       line(c, [[74, 8], [74, -24]], ink, 5.4); line(c, [[74, 7], [74, -24]], at(w, 3), 3); const f = quad([[52, -44], [98, -47], [98, -22], [52, -20]]); if (S.lw) stroke(c, M.rim(f), ink, S.lw * .9); plank(c, f, w, R, { v: 3.9, lod: S.lod, knot: .2 }); if (S.lod) { W.scrawl(c, R, 58, -36, 32, alpha(at(w, .3), .9), 1.5, 4); W.scrawl(c, R, 60, -27, 22, alpha(at(w, .3), .7), 1.2, 3); }
     };
     const live = (c, G, o) => { const S = E.skin(o); if (S.plain) return; if (S.has('melt')) return falling(c, o, [[-50, -40, 2, .1], [0, -60, 4, .4], [50, -36, 2, .8]]); V.twinkle(c, [[-50, -60, 7], [6, -84, 8], [48, -42, 6], [-20, -24, 6]], o.t, o.calm); };
     W.add({ id: 'snowwork', name: '広場の 雪の山', size: [190, 130], box: { x0: -116, x1: 116, y0: -126, y1: 22 }, draw, live, anchors: () => ({ center: [0, -56] }), face: [-4, -58, { k: 1.3, gap: 18, mouth: 15 }], states: { cold: 'これから、作品になる', hard: 'かたく しまった', bloom: '花が さいた', melt: 'とけて ひくくなった' }, still: 'cold' },
-      { mat: false, hit: 'center', skins: W.COLD, take: [['hard', s => s.hard, []], ['bloom', s => s.plant, ['plant']]], why: 'はじめは子どもの背の半分。大きさ4で大人をこえる' });
+      { mat: false, hit: 'center', skins: W.COLD, rock: true, litStone:true, take: [['hard', s => s.hard, []], ['bloom', s => s.plant, ['plant']]], why: 'はじめは子どもの背の半分。大きさ4で大人をこえる' });
   }
 
   // ---- だれも すわらない席 ---- いすと、皿と、灯りが一つ

@@ -11,7 +11,7 @@ A.add_argument('ids', nargs='*')
 A.add_argument('--size',default='1366x768')
 A.add_argument('--shots',action='store_true')
 A.add_argument('--rich',action='store_true')
-A.add_argument('--hands',choices=['peace','left','right','both'],default='peace')
+A.add_argument('--hands',choices=['peace','half','left','right','both'],default='peace')
 A.add_argument('--meter',action='store_true')
 A.add_argument('--other',action='store_true',help='雪合戦の敗北、配達しない勝利、つかまりと飛行、反射解除も試す')
 A.add_argument('--nanori',action='store_true',help='中庭で手本を見た状態で、名のりの予約・取消・再使用と反射を検査')
@@ -79,6 +79,11 @@ def play(key):
                 else: assert p.evaluate("HV.F('snowball_odile')")
             if key=='mogomogo':
                 assert p.evaluate("!!HV.F('voice_sent')")!=args.other
+            if key in ('yubikiri','kagami') and not args.other:
+                calm=args.hands=='peace' or key=='yubikiri' and args.hands=='half'
+                assert p.evaluate("k=>!!HV.F('c_'+k)",key)==calm,(key,args.hands)
+            if key=='yubikiri' and args.hands=='peace':
+                assert num==2 and p.evaluate("HV.fight.last.every(q=>q.g==='calm')"),num
             if key=='yubikiri' and args.hands=='both':
                 assert not opened and p.evaluate("HV.fight.last.every(q=>q.g==='ko')")
             print(key,res,num,'手','手助け',tried,flush=True)
@@ -187,8 +192,11 @@ def play(key):
               }
               H.ui.refresh();H.play.cast(); return true;
             }''')
-        elif key=='yubikiri' and args.hands=='peace' and p.evaluate("!!HV.bt.canName"):
-            tap('[data-s="party"]');shot('room');tap('[data-i="command"]')
+        elif key=='yubikiri' and (args.hands=='peace' or args.hands=='half' and p.evaluate("!!HV.bt.canName")):
+            tap('[data-s="party"]');shot('room'+str(old))
+            want='紙の字を 読む' if not p.evaluate("!!HV.bt.canName") else '部屋の名を 告げる'
+            assert want in p.locator('[data-i="command"]').inner_text()
+            tap('[data-i="command"]')
         elif key=='snowball':
             if old==1:
                 assert p.evaluate("Ch2.rules.find(HV,HV.bt,{sel:['ruf']}).length===3")
@@ -218,7 +226,7 @@ def play(key):
                 p.evaluate("hands=>auto53battle(hands)",args.hands)
         elif key=='kagami':
             if old in (2,3): shot('returned' if old==2 else 'warp')
-            p.evaluate("auto53battle()")
+            p.evaluate("hands=>auto53battle(hands)",args.hands)
         elif key=='korobi':
             tap('[data-w="vel"]');stage('korobi1');tap('[data-names="to"]');tap('[data-tag="pupilA"]');tap('#panel .cast')
         else:

@@ -19,12 +19,12 @@
   floor(1, '一層　なくしたもの', { open: 'step>=o2', party: [400, 610], ents: [
     ['lostsock', 'lostsock', 470, 470, SEEN], ['lostglove', 'lostglove', 600, 478, SEEN], ['lostcrown', 'lostcrown', 730, 470, SEEN], ['lostflute', 'lostflute', 850, 474, SEEN],
     ['lostlens', 'lostlens', 970, 468, SEEN], ['losthammer', 'losthammer', 1090, 474, SEEN], ['lostreel', 'lostreel', 1210, 470, SEEN], ['lostspoon', 'lostspoon', 1330, 474, SEEN],
-    ['slab', 'granstone', 1180, 630, { name: 'ふくらんだ小石', tags: 'gran', size: 1, t: '小石のはずなのに、ひと抱え ある。どまんなかに、字が 一つ。' }], ['pillar', 'terapost', 1450, 560, { t: '棚を ささえる 石の柱。三百年、びくとも しない。' }],
+    ['slab', 'granstone', 1180, 630, { seed: 2, name: 'ふくらんだ小石', tags: 'gran', size: 1, t: '小石のはずなのに、ひと抱え ある。どまんなかに、字が 一つ。' }], ['pillar', 'terapost', 1450, 560, { t: '棚を ささえる 石の柱。三百年、びくとも しない。' }],
     // 第一章で あらわさなかった 影だけの忘れもの。高い棚に 流れついている。m1 から手がとどく
     ['brooch', 'brooch', 330, 236, { if: 'left:brooch', high: 1 }], ['chair', 'chair', 500, 232, { if: 'left:chair', high: 1 }], ['duck', 'duck', 680, 236, { if: 'left:duck', high: 1 }],
     ['easel', 'easel', 880, 232, { if: 'left:easel', high: 1 }], ['gravestone', 'gravestone', 1080, 234, { if: 'left:gravestone', high: 1 }], ['nameplate', 'nameplate', 1270, 236, { if: 'left:nameplate', high: 1 }]] });
   floor(2, '二層　言いそびれた言葉', { open: 'step>=o3', party: [400, 610], ents: [
-    ['vialrow', 'vialrow', 789, 448, { if: '!vialfall' }], ['axel', 'axel', 1430, 600, { if: 'step=o3|step=o3b', mood: 'angry' }],
+    ['vialrow', 'vialrow', 789, 474, { if: '!vialfall' }], ['axel', 'axel', 1430, 600, { if: 'step=o3|step=o3b', mood: 'angry' }],
     ['vialbread', 'vialbread', 520, 474, { if: '!v_bread' }], ['vialseven', 'vialseven', 975, 474, { if: '!v_seven' }], ['vialsea', 'vialsea', 1120, 474, { if: '!v_sea' }], ['vialhush', 'vialhush', 1330, 474, { if: 'f_mogomogo&!v_hush' }],
     ['rlamp', 'lumilamp', 570, 622, { name: '書庫のあかり', t: '火ではない。光の字が、そのまま ともっている。' }], ['cat', 'tw2cat', 833, 634, { name: '眠りこけた 影の猫', tags: 'som', t: '影だけの猫。おなかに、字が 一つ。寝息に あわせて ふくらんだり、しぼんだり。', life0: 1 }]] });
   floor(3, '三層　歌われなくなった歌', { open: 'step>=q1', party: [345, 620], ents: [
@@ -42,7 +42,7 @@
     ['roundtable','table6',800,590],
     ...[[548,537],[633,482],[741,462],[856,462],[964,482],[1052,537],[800,647]].map(([x,y],i)=>
       ['sevenchair','chair'+(i+1),x,y,i===6 ? {name:'しるしのない いす',look:'plain',t:'高さはほかの六つと同じ。背もたれになにも彫っていない。'} : {}]),
-    ['seventea','seventea',800,502,{z:591}], ['guestbook','guestbook',1163,619,{ then:[['step>j5b',{st:{signed:1}}]] }] ] });
+    ['seventea','seventea',800,495,{z:591,noShadow:1}], ['guestbook','guestbook',1163,619,{ then:[['step>j5b',{st:{signed:1}}]] }] ] });
   floor(7, '七層　灯りの窓', { open:'step>=j6', party:[363,618], time, bgm:'lampwindow', ents: [
     ['greatmirror','greatmirror',800,560,{if:'!step>=j7'}],
     ['lampwindow','lampwindow',1190,470,{if:'!step>=j7'}],
@@ -72,7 +72,7 @@
     ['maren','maren',1448,591,{if:'step=j2&passed1&passed2'}]
   ] });
   place('home','フィンの家',{door:'village',open:'step>=y2',time:w=>w.step==='y2'?'dusk':time(w),party:[379,610],bgm:'title',ents:[
-    ['homehearth','homehearth',1120,480],['taggedpot','taggedpot',1120,444,{z:481}],
+    ['homehearth','homehearth',1120,480],['taggedpot','taggedpot',1120,444,{z:481,then:[['q_homework2',{seed:2}]]}],
     ['grandchair','grandchair',916,575],['oneseat','oneseat',1058,625],['heightpost','heightpost',490,493],['wallclock','wallclock',638,320],
     ['yorn','yorn',780,596],['tilda','tilda',590,621],
     ['einar','einar',1292,565,{if:'step=y2'}],['greta','greta',1450,596,{if:'step=y2'}],['maren','maren',1345,590,{if:'step=xx'}]
@@ -94,7 +94,7 @@
   winter('court',{open:'step>=w2',bgm:'school',party:[434,593],keep:['lion'],ents:[
     ['icefountain','icefountain',800,502,{if:'!night'}],
     ['scroll','memo1',1384,629,{if:'step>=m1&!memo1',name:'アクセルの字の紙きれ',memo:1}],
-    ['reflection','m_star',800,470,{z:503,if:'!night&knows:mira&!m_star',name:'氷の中の星',mirage:'star'}],
+    ['reflection','m_star',860,490,{z:503,if:'!night&knows:mira&!m_star',name:'氷の中の星',mirage:'star'}],
     ...[508,605,936,1040,1143,1393,88].map((x,i)=>['snowman','sm'+(i+1),x,483,{if:'step>w2',...(i===6?{look:'round',t:'ほかの六つと、少し離れて立っている。胸に、指で「ニ」。'}:{})}]),
     ['snowheap','heap1',631,631,{if:'!dug1'}],
     ['pupilA','pupilA',999,583,{if:'step=w2|step>=w5&!step>=m1&!night'}],
@@ -121,8 +121,9 @@
   winter('class',{open:'step>=w3',bgm:'class',party:[393,594],keep:['broom'],ents:[
     ['morten','morten',1320,578,{if:'!step=o1b'}],
     ['axel','axel',1066,553,{if:lesson}], ['pupilA','pupilA',831,553,{if:lesson}], ...pile,
-    ['frostpane','classpane',270,314,{if:'step=m1'}],
+    ['frostpane','classpane',195,340,{if:'step=m1',seed:2,noShadow:1}],
     ['rlamp','readLamp',770,430,{if:handwork}],['featherPen','featherPen',1111,429,{if:handwork}],
+    ['book','pale2',940,431,{if:handwork+'&paleAsk',name:'うすれた 灯りの本',t:'リブラが 紙を 貼りなおした本。見出しの一字だけ、うすい。さし絵は、ランプ。',want:'lumi',then:[['pale2',{name:'灯りの本',t:'「ひかり」。見出しの字が、もとどおり 読める。'}]]}],
     ...[658,868,1078].map((x,i)=>['starPaper','star'+(i+1),x,617,{if:handwork,name:['左','中央','右'][i]+'の星',t:'フィンが あずかった 市の星。留め具のスプーンは 名札と同じ印だ。銀紙の下は、火に弱い 厚紙だ。'}]),
     ['pupilA','pupilA',634,565,{if:recess}],['bowl','classbowl',919,610,{if:recess,name:'実演用の水鉢',t:'こちらはただの水。星の型はもうできている。'}],
     ['teacup','teacup',1001,429,{if:recess}],['dragonbone','dragonbone',898,427,{if:recess}],
@@ -133,11 +134,11 @@
   ] });
   winter('library', { open: 'step>=w5', bgm: 'library', party: [400, 590], keep: ['dict', 'rl1', 'rl2', 'lpile', 'ladder', 'chainbook'], ents: [
     ['hegel', 'hegel', 700, 500, { if: '!step>=y2' }], ['libra', 'libra', 1080, 560, { plan: null, noHurt: 1, mood: 'calm', tags: 'vita ruf ami', t: '本を なおす 見習い司書。紙の羽を そっと たたんでいる。' }], ['reflection', 'm_book', 300, 320, { if: 'knows:mira&!m_book', name: '窓の中の 本', mirage: 'book' }],
-    ['book', 'pale1', 900, 620, { if: 'q_libra&!pale1', name: 'うすれた 水の本', t: '「　」の字だけ、うすれて ほとんど 見えない。となりの行は「みず」。', want: 'ak' }], ['book', 'pale2', 1210, 620, { if: 'q_libra&!pale2', name: 'うすれた 灯りの本', t: '見出しの一字が うすい。さし絵は、ランプ。', want: 'lumi' }], ['book', 'pale3', 1420, 610, { if: 'q_libra&!pale3', name: 'うすれた かくれんぼの本', t: '見出しの一字が ない。どの本にも、おなじ字が 残っていないという。', want: 'nil' }],
+    ['book', 'pale1', 900, 620, { if: 'q_libra&!pale1', name: 'うすれた 水の本', t: '「　」の字だけ、うすれて ほとんど 見えない。となりの行は「みず」。', want: 'ak' }], ['book', 'pale2', 1210, 620, { if: 'q_libra&!pale2&!step=m1', name: 'うすれた 灯りの本', t: '見出しの一字が うすい。さし絵は、ランプ。', want: 'lumi' }], ['book', 'pale3', 1420, 610, { if: 'q_libra&!pale3', name: 'うすれた かくれんぼの本', t: '見出しの一字が ない。どの本にも、おなじ字が 残っていないという。', want: 'nil' }],
     ['bowl', 'bowl', 1032, 635], ['scroll', 'memo3', 560, 640, { if: 'step>=m1&!memo3', name: 'アクセルの字の 紙きれ', memo: 3 }]] });
   winter('greenhouse', { open: 'step>=w5', bgm: 'garden', party: [380, 590], keep: ['mogo', 'sunflower', 'tulip', 'fern', 'cactus', 'sack', 'can', 'bigkabu'], ents: [['pot', 'seedling', 1130, 620, { name: 'やせた 苗', t: 'ひょろりとした 苗。「ふとれ、ふとれ」と、モグ翁の 札。' }]] });
   winter('hill', { open: 'step>=m1', bgm: 'field', party: [350, 590], keep: ['windmill', 'inga', 'hcat', 'scarecrow', 'signpost'], ents: [
-    ['pond', 'pond', 640, 600, { st: { ice: 1 }, t: '一面の 氷。空と、風車が うつっている。……風車の 上の、鳥も。' }], ['reflection', 'm_cock', 640, 590, { if: 'knows:mira&!m_cock', name: '池の中の 風見どり', mirage: 'cock' }], ['petter', 'petter', 860, 560], ['snowheap', 'heap2', 470, 640, { if: '!dug2' }],
+    ['pond', 'pond', 640, 600, { seed: 2, st: { ice: 1 }, t: '一面の 氷。空と、風車が うつっている。……風車の 上の、鳥も。' }], ['reflection', 'm_cock', 640, 590, { if: 'knows:mira&!m_cock', name: '池の中の 風見どり', mirage: 'cock' }], ['petter', 'petter', 860, 560], ['snowheap', 'heap2', 470, 640, { if: '!dug2' }],
     ['korobi', 'korobi', 980, 610, { if: 'stands:korobi', grp: 'korobi' }], ['fubuki', 'fubuki', 1330, 520, { if: 'step>=x1&!f_fubuki', grp: 'fubuki' }]] });
   const feast='step=j3|step=y1', regular='!step=j3&!step=y1';
   winter('town',{open:'step>=m1',bgm:'town',party:[450,611],ents:[
@@ -162,13 +163,14 @@
   /* 残した物の、絵の上の接地点 [x, y, 大きさ]。js/objects.js の第一章の補正表は 二章では使われず、かわりに places の points を読む（place(e)）。
    * 秋とおなじ所に見えるように、残す物の分だけを写した。足した物は ents の x・y が そのまま 接地点（大きさも 決めたい物だけ、ここに書く） */
   const POINT = {
+    tw6: { seventea: [800,495,1.08] },
     class: { readLamp:[770,430,1.55], classbowl:[937,623,1.3], morten: [1314, 587], broom: [1490, 517, 1.44], dragonbone: [898, 427, .93], globe: [781, 428, 1.02], teacup: [1001, 429, 1.3], jarfrog: [1112, 429, .95] },
     library: { hegel:[1280,572,.87], libra:[1086,464,.45], ladder: [1496, 514, 1.66], dict: [805, 446, 1.54], rl1: [665, 451, 1.23], rl2: [944, 451, 1.23], lpile: [734, 631, 1.12], chainbook: [1150, 596, .92] },
     greenhouse: { seedling:[1028,656], mogo: [687, 557], sunflower: [540, 632], fern: [983, 588], tulip: [826, 632], cactus: [1132, 623], sack: [1493, 518], can: [705, 628], bigkabu: [1295, 583, .8] },
     hall: { hooks: [800, 273], portrait: [441, 270, .82], odile: [800, 564] }, court: { lion: [1270, 546] }, lounge: { musicbox: [1440, 612], lcan: [157, 593] },
     ruin1: { tor1: [273, 319], tor2: [628, 318], tor3: [972, 318], tor4: [1327, 319], door: [800, 451], oldlamp: [564, 621] }, ruin2: { nest: [1289, 573] }, village: { cow: [1230, 621], vcat: [1456, 621] },
     town: { readLamp:[762,636,1.25], uncle: [585, 487, .9], borg: [827, 527, .78], pole1: [190, 441], pole2: [392, 452], pole3: [655, 450], pole4: [905, 440], pole6: [1321, 457], well: [972, 513], hanne: [1454, 583], lamper: [704, 599, .91] },
-    forest: { mr2: [580, 467], owl: [1017, 360], bigtree: [1045, 489, .9] }, gorge: { gpillar: [439, 452, 1.3], gbush: [54, 494] }, hill: { fubuki: [622, 514], inga: [1022, 568], scarecrow: [1431, 535] }, home: { taggedpot: [1120, 444, .86] }
+    forest: { mr2: [580, 467], owl: [1017, 360], bigtree: [1045, 489, .9] }, gorge: { gpillar: [439, 452, 1.3], gbush: [54, 494] }, hill: { fubuki: [567, 514], petter: [764, 462], signpost: [877, 405], inga: [1050, 544], scarecrow: [1431, 535] }, home: { taggedpot: [1120, 444, .86] }
   };
   Object.keys(POINT).forEach(id => { P[id].points = POINT[id]; });
   /* 背景の絵（Phase 5.3-A-2 の grounds）の どの姿を出すか。C.view(w, 場所) → WinterGrounds の姿の名 */

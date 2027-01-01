@@ -300,6 +300,8 @@
     const T=targets(),action=HV.lang.read(Q.fx),need=U.needTo(action.list,T);
     if(!need){Q.to=null;if(Q.focus==='to')Q.focus='fx';}
     pn.classList.toggle('busy',busy);
+    // 冬の連続場面では、移動前に次の段階を設定する。操作を返すまでは目標欄を伏せる。
+    $('#where').classList.toggle('waiting',S.ch===2 && !f && busy);
     $('#app').classList.toggle('fight',!!f);
     $('#tools').classList.toggle('off',!!f);
     pn.classList.toggle('none',!S.words.length);
@@ -403,7 +405,52 @@
     while(b.children.length>3)b.firstChild.remove();
   };
   U.tip = t => { const b = $('#log'); b.dataset.edge=''; [...b.querySelectorAll('.tip')].forEach(q => q.remove()); const d = el('div', 'ln tip', esc(t)); b.appendChild(d); setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 400); }, 2600); while (b.children.length > 4) b.firstChild.remove(); };
-  U.toast = (html, cls, ms) => { const d = el('div', 'tst ' + (cls || ''), html); if(d.classList.contains('victory')){$('#app').appendChild(d);entry('戦いの記録',d.innerText);d.onclick=()=>d.remove();}else $('#toast').appendChild(d); setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 500); }, ms || 2800); };
+  // 表示する権利だけを待たせる。報酬の計算・付与は呼び出し側で既に済んでいる。
+  const notices=[];
+  function updateNotices(){
+    if(!notices.length)return;
+    const now=performance.now();
+    const pause=W.fighting||U.cine||HV.busy()||!$('#talk').hidden||frontModal()||$('#fade.on')||document.hidden;
+    let visible=0;
+    for(let i=0;i<notices.length;){
+      const n=notices[i], {d,win}=n;
+      if(n.owner!==HV.S || !W.place || n.sent && !d.isConnected || n.left<=0){
+        d.remove();notices.splice(i,1);continue;
+      }
+      // 操作の戻る短い間にも、鏡と点呼の途中で戦果や成長の音を出さない。
+      const defer=(win||d.classList.contains('level')) && HV.winterFight?.hushed?.();
+      const show=!pause && !defer && visible<(win?1:2);
+      d.hidden=!show;
+      if(show){
+        if(!n.sent){
+          $('#toast').appendChild(d);
+          n.sent=true;
+          n.onShow?.();
+        }
+        visible+=win?2:1;
+        if(n.last)n.left-=Math.min(now-n.last,150);
+        if(n.left<450)d.classList.add('out');
+      }
+      n.last=show?now:0;
+      i++;
+    }
+  }
+  U.toast = (html, cls, ms, onShow) => {
+    const d=el('div','tst '+(cls||''),html),win=d.classList.contains('victory');
+    if(win){
+      entry('戦いの記録',d.innerText);
+      d.onclick=()=>d.remove();
+    }
+    if(HV.S.ch===2 && W.place){
+      // 冬は次に操作できる時点で出すので、詠唱盤を覆わない小さな戦果欄にする。
+      if(win)d.classList.replace('victory','winter-win');
+      notices.push({d,win,onShow,owner:HV.S,left:(ms||2800)+450});
+      return;
+    }
+    $(win?'#app':'#toast').appendChild(d);
+    onShow?.();
+    setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),500);},ms||2800);
+  };
   U.history = [];
   U.rememberLine = (k,text,o) => entry(o.name || (k ? NAME(k) : ''),text);
 
@@ -429,7 +476,11 @@
   };
   U.hush = reason => {
     bubs.forEach(b => b.d.remove()); bubs = [];
-    if(reason==='move')$('#toast .arrival')?.remove();
+    if(reason==='move'){
+      $('#toast .arrival')?.remove();
+      for(const n of notices)if(n.d.classList.contains('arrival'))n.left=0;
+      if(HV.S.ch===2)$('#log').replaceChildren();
+    }
   };
 
   // 画面と障害物の上下の縁を候補にし、各段の空きから頭に最も近い位置を選ぶ。
@@ -462,6 +513,7 @@
   }
 
   U.frame = () => {
+    updateNotices();
     if(!bubs.length)return;
     const now=performance.now(),v=G.view;
     bubs=bubs.filter(b=>{
@@ -527,7 +579,7 @@
   let pc, pg, cur = null; const typeV = () => HV.speed > 1 ? 9999 : HV.opts.fast ? 130 : 48;
   U.talkOpen = () => { const t = $('#talk'); if (!t.hidden) return; t.hidden = false; t.innerHTML = '<div class="tb">'+trim+'<div class="speaker"><canvas width="320" height="320"></canvas><div class="nm"></div></div><div class="lines"><p></p><div class="ch"></div></div><span class="nx">つぎへ ▾</span></div><div class="tbt"><button type="button" data-t="log">会話ログ</button><button type="button" data-t="ff">早送り ▶▶</button></div>'; pc = $('canvas', t); pg = pc.getContext('2d'); if (U.ff) $('[data-t=ff]', t).classList.add('on'); $('#panel').classList.add('away'); $('#hud').classList.add('away'); U.closeCard(); U.hush(); };
   // 見せ場のあいだは、呪文の盤を さげておく
-  U.cine = 0; U.show = async f => { U.cine++; if (!W.fighting) { $('#panel').classList.add('away'); $('#hud').classList.add('away'); } try { return await f(); } finally { U.cine--; U.talkClose(); } };
+  U.cine = 0; U.show = async f => { U.cine++; if(HV.S.ch===2 && !W.fighting){ U.hush(); $('#log').replaceChildren(); } if (!W.fighting) { $('#panel').classList.add('away'); $('#hud').classList.add('away'); } try { return await f(); } finally { U.cine--; U.talkClose(); } };
   U.talkClose = () => { $('#talk').hidden = true; cur = null; const q = !!U.cine && !W.fighting; $('#panel').classList.toggle('away', q); $('#hud').classList.toggle('away', q); W.ents.forEach(e => { e.talk = 0; }); U.ff = false; };
   const face=()=>{
     if(!cur||!cur.k||!pg||$('#talk').hidden)return;
@@ -543,9 +595,36 @@
   U.line = (k, m, text, o) => new Promise(res => {
     U.talkOpen(); o = o || {}; const t = $('#talk'), p = $('p', t); W.ents.forEach(e => { e.talk = e.id === k; if (e.id === k && m) e.mood = m; else if (e.d.person && k && W.get(k) && !e._tw) e.look = HV.clamp((HV.objects.pos(W.get(k)).x - HV.objects.pos(e).x) / 260, -1, 1) * (e.flip ? -1 : 1); });
     const nm = o.name || (k ? NAME(k) : ''); t.classList.toggle('nar', !k); t.classList.toggle('noart', !k); $('.nm', t).textContent = nm; $('.nm', t).style.display = nm ? '' : 'none'; cur = { k, m: m || 'normal', typing: 1, pop: 1 }; entry(nm,o.historyText ?? text); HV.castArt.line(k,text); face(); $('.ch', t).innerHTML = ''; $('.nx', t).style.opacity = 0;
-    $('.lines',t).scrollTop=0; p.innerHTML = [...text].map(c => c === '\n' ? '<br>' : `<s>${esc(c)}</s>`).join('').replace(/<s>【<\/s>(.*?)<s>】<\/s>/g, '<mark>$1</mark>'); const cs = p.querySelectorAll('s'); let i = 0, t0 = performance.now(), done = false, v = 0;
-    const fin = () => { done = true; cs.forEach(c => c.classList.add('v')); if (cur) cur.typing = 0; const q = W.get(k); if (q) q.talk = 0; if (o.opts) { U._next = null; U.ff = false; $('[data-t=ff]', t).classList.remove('on'); $('.ch', t).innerHTML = o.opts.map((q2, i2) => `<button type="button" data-c="${i2}">${esc(q2)}</button>`).join(''); U._pick = i2 => { U._pick = null; se('ok'); $('.ch', t).innerHTML = ''; entry('→',o.opts[i2]); res(i2); }; if (HV.autoPick !== undefined) setTimeout(() => U._pick && U._pick(HV.autoPick % o.opts.length), 0); return; } $('.nx', t).style.opacity = 1; if (U.ff || HV.auto) setTimeout(()=>{if(U.ff||HV.auto)next();},HV.speed>1?0:160); };
-    const next = () => { if (!done) { fin(); return; } if (U._next !== next) return; U._next = null; res(); }; U._next = next; if (U.ff) { fin(); return; }
+    const paper=$('.lines',t),more=$('.nx',t);
+    const hasRest=()=>paper.scrollHeight-paper.clientHeight-paper.scrollTop>1;
+    const prompt=()=>{more.textContent=hasRest()?'つづきを読む ▾':'つぎへ ▾';};
+    paper.onscroll=prompt;
+    paper.style.maxHeight='';
+    paper.style.paddingBlock='';
+    paper.scrollTop=0; p.innerHTML = [...text].map(c => c === '\n' ? '<br>' : `<s>${esc(c)}</s>`).join('').replace(/<s>【<\/s>(.*?)<s>】<\/s>/g, '<mark>$1</mark>'); const cs = p.querySelectorAll('s'); let i = 0, t0 = performance.now(), done = false, v = 0;
+    // 巻紙の上下に行の一部が残らないよう、表示窓を行高の整数倍にする。
+    if(!o.opts && hasRest() && paper.clientHeight){
+      const row=parseFloat(getComputedStyle(p).lineHeight)||24;
+      const rows=Math.max(1,Math.floor(paper.clientHeight/row));
+      paper.style.maxHeight=`min(100%, ${rows*row}px)`;
+      paper.style.paddingBlock='0';
+    }
+    const fin = () => { done = true; cs.forEach(c => c.classList.add('v')); if (cur) cur.typing = 0; const q = W.get(k); if (q) q.talk = 0; if (o.opts) { U._next = null; U.ff = false; $('[data-t=ff]', t).classList.remove('on'); $('.ch', t).innerHTML = o.opts.map((q2, i2) => `<button type="button" data-c="${i2}">${esc(q2)}</button>`).join(''); U._pick = i2 => { U._pick = null; se('ok'); $('.ch', t).innerHTML = ''; entry('→',o.opts[i2]); res(i2); }; if (HV.autoPick !== undefined) setTimeout(() => U._pick && U._pick(HV.autoPick % o.opts.length), 0); return; } prompt(); more.style.opacity = 1; autoNext(); };
+    function autoNext(){
+      if(U.ff||HV.auto)setTimeout(()=>{if(U.ff||HV.auto)next();},HV.speed>1?0:160);
+    }
+    const next = () => {
+      if (!done) { fin(); return; }
+      if (U._next !== next) return;
+      // クリック・キー送りも巻紙の下端を通す。手でスクロールした分は戻さない。
+      if(hasRest() && paper.clientHeight){
+        const row=parseFloat(getComputedStyle(p).lineHeight)||24;
+        paper.scrollTop+=Math.max(1,Math.round(paper.clientHeight/row)-1)*row;
+        prompt();autoNext();return;
+      }
+      paper.onscroll=null;
+      U._next = null; res();
+    }; U._next = next; if (U.ff) { fin(); return; }
     (function tick() { if (done) return; const n = Math.min(cs.length, Math.floor((performance.now() - t0) / 1000 * typeV())); while (i < n) { cs[i].classList.add('v'); i++; if (k && ++v % 3 === 0) HV.audio.blip(VOICE[k] || 260); } if (i >= cs.length) fin(); else setTimeout(tick, 16); })();
   });
   U.ask = (k, m, text, opts) => U.line(k, m, text, { opts });
@@ -821,7 +900,7 @@
     });
     const timers=winter()&&!U.cine&&$('#talk').hidden&&winter().timers(c);
     bubbleTimers=bubs.length && timers ? timers.slice() : null;
-    if (W.fighting && HV.fight.over) HV.fight.over(c, t, fs);
+    if (W.fighting && HV.fight.over && !HV.bt?.showEnding) HV.fight.over(c, t, fs);
     // HP・予告の今の位置が決まってから、名前札を置く。
     const hot = G.hot || (U.cardOf && !T.includes(U.cardOf) && $('#card').dataset.side==='free' && U.cardOf);
     if(hot&&!hot.gone&&W.ents.includes(hot)&&!HV.busy()&&!$('#over.on,#top.on')&&$('#talk').hidden)

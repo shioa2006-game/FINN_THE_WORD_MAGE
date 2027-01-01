@@ -12,17 +12,33 @@
     tw7:['灯りの窓',99]
   };
   const towerX=366;
-  function night(c){
-    c.fillStyle=lg(c,0,0,0,520,'#100f33','#263564','#6275a4','#f7bca7','#fff2ba');
-    c.fillRect(0,0,1000,520);
-    for(let i=0;i<410;i++){
-      const x=H.hash(i*1.3)*1000,y=H.hash(i*3.7)*346;
-      if(i%7===0)star(c,x,y,1.6+H.hash(i*3)*2.4,ivory);
-      else e(c,x,y,.9,.9,'#fff7d695');
+  function landscape(c,day){
+    if(day){
+      c.fillStyle=lg(c,0,0,0,520,'#416dae','#86bad7','#d3eff5','#fff8cb','#fab577');
+      c.fillRect(0,0,1000,520);
+      glow(c,111,115,126,'#fffec2',.68);
+      for(let j=0;j<12;j++)at(c,111,115,1,j*Math.PI/6,()=>{
+        p(c,'M-5-35Q0-48 0-64Q1-48 5-35Z','#fff2a8');
+      });
+      e(c,111,115,31,31,ivory,'#ffdd76',2.6);
+      e(c,111,115,26,26,'#fff8d5');
+      for(let j=0;j<18;j++){
+        const x=H.hash(j+73)*1000,y=17+H.hash(j+35)*190;
+        e(c,x,y,22+H.hash(j+5)*54,3,'#ebffff60');
+        e(c,x+9,y+4,40,1.6,'#fffadc88');
+      }
+    }else{
+      c.fillStyle=lg(c,0,0,0,520,'#100f33','#263564','#6275a4','#f7bca7','#fff2ba');
+      c.fillRect(0,0,1000,520);
+      for(let i=0;i<410;i++){
+        const x=H.hash(i*1.3)*1000,y=H.hash(i*3.7)*346;
+        if(i%7===0)star(c,x,y,1.6+H.hash(i*3)*2.4,ivory);
+        else e(c,x,y,.9,.9,'#fff7d695');
+      }
+      glow(c,111,115,138,'#ffe4a4',.39);
+      p(c,'M124 77A40 40 0 1 0 148 126A34 34 0 0 1 124 77',ivory);
+      star(c,143,95,9,'#ffd78b',.12);
     }
-    glow(c,111,115,138,'#ffe4a4',.39);
-    p(c,'M124 77A40 40 0 1 0 148 126A34 34 0 0 1 124 77',ivory);
-    star(c,143,95,9,'#ffd78b',.12);
     // 地平の稜線は左右の挿絵の後ろでつなぐ。札を消しても紙面に継ぎ目を作らない。
     p(c,'M-10 321Q190 272 371 317T748 313Q885 279 1010 304V530H-10Z','#343e68');
     p(c,'M-10 356Q141 311 360 368T755 347Q833 315 1010 349V530H-10Z','#1b2747');
@@ -61,6 +77,10 @@
       }
       p(c,'M-10 426L280 504V530H-10Z','#12182d');
     });
+    if(day){
+      c.fillStyle=lg(c,0,210,0,520,'#ffdea700','#a4d6ff65','#7686bb59');
+      c.fillRect(0,210,1000,310);
+    }
   }
   const metal=(c,x,y,w,h)=>lg(c,x,y,x+w,y+h,'#966047','#ffdf9d','#a46547','#ffcc77');
   function facade(c){
@@ -181,7 +201,9 @@
     const k=key==='landing'?4:ids.includes(key)?ids.indexOf(key)+1:7;
     const {visited=ids.slice(0,k),current=key==='landing'?key:ids[k-1],nameplates=key!=='plain',
       goal,dawn=key==='idle'||key==='plain',landing=key==='landing'||visited.includes('tw5')||visited.includes('landing')}=options;
-    A.cache(c,'tower',b=>{night(b);facade(b);});
+    // 本編の時刻を優先する。研究室の時刻未指定の見本は従来の夜景。
+    const day=options.night===false;
+    A.cache(c,day?'towerDay':'tower',b=>{landscape(b,day);facade(b);});
     for(const [i,id] of ids.entries()){
       const [name,y]=rows[id],seen=visited.includes(id);
       if(id==='tw6'&&!seen)continue;

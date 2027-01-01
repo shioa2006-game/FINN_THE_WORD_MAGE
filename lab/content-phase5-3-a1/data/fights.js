@@ -27,17 +27,44 @@
       intro: `
         lotta:angry|こらっ、そこは わたしんち！ 屋根の灯り 取らないで！
         nils:think|……巣が、まっくらだ。字が、読めないんじゃ ないかな。` },
-    yubikiri: { must: 1, foes: ['yubikiriR', 'yubikiriL'], at: 'tw5', bgm: 'boss', env: ['stone', 'candle', 'bowl'], open: '石の両手が、ゆっくり もちあがった！', loseTip: '「はりせんぼん」は 三人へ、「げんまん」は 一人へ。力が 半分以下に なったら、紙に あった 部屋の名を。',
-      command: { when: b => !!b.canName, label: '部屋の名を 告げる', set: 'c_yubikiri', run: b => { b.ents.forEach(e => { if (e.d.pair === 'yubikiri' && !e.gone) { e.m = e.m || {}; e.m.free = 1; e.gone = 'calm'; } }); return 'win'; }, txt: `
-        fin:calm|「お客の間」。
+    yubikiri: { must: 1, foes: ['yubikiriR', 'yubikiriL'], at: 'tw5', bgm: 'boss', env: ['stone', 'candle', 'bowl'], open: '石の両手が、ゆっくり もちあがった！', loseTip: '「はりせんぼん」は 三人へ、「げんまん」は 一人へ。にぎられた 紙の字は、「作戦」から 読める。',
+      // 手を出さずに紙を読む。一度読めば、やり直しても最初から部屋の名を告げられる
+      look: { label: '紙の字を 読む', t: '攻撃は しない。石の手が にぎった 紙を、よく見る。', set: 'read_halfpaper', txt: `
+        fin:think|（「お客の間」。……取られまいと してるんじゃ ない。なくさないように、おさえてるんだ）
+        nils:calm|……じゃあ、伝えよう。ちゃんと、覚えてるって。`, known: `
+        nils:think|……紙に あった 部屋の名。いまなら、伝わるかな。` },
+      command: { when: b => !!b.canName, label: '部屋の名を 告げる', t: 'にぎった手に、約束を 覚えていると 伝える。', set: 'c_yubikiri', run: b => { b.ents.forEach(e => { if (e.d.pair === 'yubikiri' && !e.gone) { e.m = e.m || {}; e.m.free = 1; e.gone = 'calm'; } }); return 'win'; }, txt: `
+        fin:calm|「お客の間」。……ちゃんと、覚えてるよ。
+        -|石の手が、とまった。……それから、小指が 一本ずつ、ほどけていった。`,
+        // 先に傷つけていた時は、そのことに触れてから告げる
+        hurt: `
+        fin:sad|……痛かったよね。ごめん。
+        fin:calm|「お客の間」。ちゃんと、覚えてるよ。
         -|石の手が、とまった。……それから、小指が 一本ずつ、ほどけていった。` },
       onHalf: `
         nils:think|……小指が、ふるえてる。
-        fin:think|（あの紙。「お客の間」って、すみっこに 書いてあった）` },
-    kagami: { must: 1, foes: ['kagami'], at: 'tw7', bgm: 'boss', env: ['candle', 'bowl', 'stone'], opt: { noFlee: 1 }, open: '大鏡が、三人の まえに 立ちふさがった！', loseTip: '「うつす」番に 鏡にかけた言葉が、返ってくる。『サナ』なら『サナ』が。『ノン・ミラ』で 先に 消すことも できる。',
+        fin:think|（あの紙。「お客の間」って、すみっこに 書いてあった）`,
+      win: `
+        @if !c_yubikiri
+        -|力の ぬけた 指の下に、紙が 一枚。しわだらけでも、やぶれては いなかった。
+        fin:think|（……ずっと、これを 守ってたんだ）
+        @end` },
+    kagami: { must: 1, foes: ['kagami'], at: 'tw7', bgm: 'boss', env: ['candle', 'bowl', 'stone'], opt: { noFlee: 1 }, open: '大鏡が、三人の まえに 立ちふさがった！', loseTip: '「うつす」番に 鏡にかけた言葉が、返ってくる。返ってきて うれしい言葉なら、鏡の 曇りが 晴れる。『ノン・ミラ』で 先に 消すことも できる。',
       intro: `
         fin:think|（鏡に かけた魔法が、つぎの番に 返ってくる。だったら、ぼくが 決められる）`,
-      after1: (HV, b) => b.ents.some(e => e.kind === 'kagami' && e.hp <= 1) ? 'win' : null },
+      // 気づくための一言。まだ試していなければロッタが、一つ晴れたらニルスが言う
+      notice: b => { const m = b.ents.find(e => e.kind === 'kagami').m, t = b.told ||= {};
+        if (m.glad.length && !t.glad) { t.glad = t.gladHint = 1; return ['nils', '……鏡が、明るくなった。べつの言葉も、聞きたそう。']; }
+        if (!m.glad.length && b.turn >= 4 && !t.gladHint) { t.gladHint = 1; return ['lotta', '返ってくるなら、返ってきて うれしい言葉を 言えば いいんだ！']; } },
+      win: `
+        @if c_kagami
+        -|鏡は、もう 手を 上げなかった。曇りの とれた おもてが、こちらを 向いている。
+        nils:think|……だれが 来たのか、ずっと 見たかったんだね。
+        @else
+        -|鏡の ふるえが、とまった。ひびは、端から ゆっくり 閉じていく。
+        lotta:sad|こわがらせて、ごめんね。灯りを 取りに 来たんじゃ ないよ。
+        @end`,
+      after1: (HV, b) => { const u = b.ents.find(e => e.kind === 'kagami'); if (u.m.done) { u.gone = 'calm'; u.fade = 9; return 'win'; } return u.hp <= 1 ? 'win' : null; } },
     usagi3: { foes: ['snowUsagi', 'snowUsagi', 'snowUsagi'], at: 'forest', lv: [7], open: '冬毛の ツノウサギが、とびだしてきた！', bgm: 'battle', env: ['stone', 'snowheap'], win: 'lotta:happy|ふわふわ！ 見て、ふわふわ！ ……落としていったの、もらって いいかな。', prize: '@item fluff 1' },
     korobi: { foes: ['korobi'], at: 'hill', lv: [8, 9], open: '雪だるまが、ころがってくる！', bgm: 'battle', env: ['stone', 'snowheap', 'log'], prize: '' },
     axel2: { foes: ['axel2'], at: 'court', lv: [12], solo: 1, noItem: 1, soft: 1, open: 'アクセルと、冬の決闘！', bgm: 'duel', env: ['stone', 'snowheap', 'puddle'], prize: '@item toji 3',

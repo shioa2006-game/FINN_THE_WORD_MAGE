@@ -34,6 +34,7 @@ HV.castArt = (() => {
       case 'hino': return !s.fire ? 'cold' : s.fire >= 2 ? 'warm' : 'base';
       case 'mogu': return s.up || !s.stone ? 'bare' : 'base';
       case 'libra': return e.m?.fed || e.mood==='calm' || e.gone==='calm' ||
+        HV.S.ch===2 && HV.world?.place==='library' && !HV.world.fighting && e.mood!=='sad' && !s.hurt ||
         e.calmed && !s.hurt && e.mood!=='sad' ? 'calm' : 'base';
       default: return 'base';
     }
@@ -443,7 +444,7 @@ HV.castArt = (() => {
       const crouch=charge*(id==='kage'?.2:id==='mogu'?.29:.08);
       c.transform(1-breath*.6+crouch*.17,0,strike*.14-.08*o.hit,1+breath-.08*strike-.04*o.hit-crouch,0,0);
     }
-    const acting=still?null:{id,t,strike,rest,blink,sleeping,charge,talk:o.talk,restored:state==='calm',
+    const acting=still?null:{id,t,peek:e.id==='hk7' && HV.winter?.peeking===e,strike,rest,blink,sleeping,charge,talk:o.talk,restored:state==='calm',
       phase:id==='kaeru' && state==='wet' && e._tw?.arc===90 ? clamp(e._tw.a/e._tw.d) : o.phase,
       float:o.float,land:o.land,hit:o.hit,intent:e.intent?.k,
       sad:o.mood==='sad' || o.mood==='pain' || e.s?.hurt || o.mood==='daze', eating:e.act&&!rest};
@@ -477,15 +478,18 @@ HV.castArt = (() => {
     if (a && !a.trio) return HV.winter.draw(c,e,a,t,pose);
     const id=key(e), h=dim(e)[1], o=performanceOf(e,id,t), previous=Uniform.gear;
     if (a?.trio && HV.winter.cloaked()) o.outfit = WinterPeople.coat;
+    if (a?.trio && HV.world.place==='tw7' && !HV.world.fighting && !e.portrait)
+      HV.winter.mirrorPose?.(e,o,t);
     if (a?.trio && HV.world.place==='lounge' && HV.S.step==='o4') o.gear=false;
-    if ((a?.trio||id==='pupilA') && HV.S.step==='x2' && (HV.F('awake')||HV.F('white_pupilB')) && !e.talk) {
+    // 会話窓には舞台座標がない。文字が出そろった後も指定表情を保つ。
+    if (!e.portrait && (a?.trio||id==='pupilA') && HV.S.step==='x2' && (HV.F('awake')||HV.F('white_pupilB')) && !e.talk) {
       const mood=id==='lotta'?'sad':'worry';
       o.mood=mood;
       if(id==='pupilA'&&!HV.F('white_pupilB'))
         o.steady=e._tw?HV.ease(HV.clamp((e._tw.a/e._tw.d-.6)*2.5,0,1)):1;
       o.expression={from:mood,to:mood,weight:1};
       const l=HV.world.get('pupilB')?.x;
-      if(l)o.look=HV.clamp((l-e.x)/240,-1,1)*(o.face?-1:1)*(e.flip?-1:1);
+      if(Number.isFinite(l)&&Number.isFinite(e.x))o.look=HV.clamp((l-e.x)/240,-1,1)*(o.face?-1:1)*(e.flip?-1:1);
     }
     if (a?.trio && id==='lotta' && HV.world.get('lottaHat')?.s.returned) Uniform.gear={...previous,hat:false};
     if (a?.trio && HV.S.step==='j7b' && HV.F('dawn') && id!=='nils' && !e.talk)
@@ -497,7 +501,7 @@ HV.castArt = (() => {
       if (HV.S?.ch===2 && window.WinterIcons) Object.assign(Uniform.gear,{drawStaff});
     }
     try {
-      if (a?.trio && e.winterPose) return HV.winter.draw(c,e,a,t,pose);
+      if (a?.trio && (e.winterPose || !e.portrait && HV.winter.seated?.(e))) return HV.winter.draw(c,e,a,t,pose);
       const pts=Motion.rigs[id] ? Motion.draw(c,id,0,0,h,o).pts :
         heroes.has(id) ? supporting(c,id,h,o) : companion(c,e,id,h,o);
       // 魔法が避ける位置は帽子の先ではなく、姿勢を反映した両目の中心。
@@ -528,7 +532,7 @@ HV.castArt = (() => {
     const a = winter(who || {kind:id});
     if (!heroes.has(id) && !Object.hasOwn(speakers,id) && !a) return false;
     const d=Folio.data[id];
-    if (!faces.has(id)) faces.set(id,{kind:id,id});
+    if (!faces.has(id)) faces.set(id,{kind:id,id,portrait:true});
     const model=faces.get(id);
     Object.assign(model,{mood:m,talk,s:who?.s || {},staff:who?.staff,robe:who?.robe,noBun:who?.noBun,
       d:who?.d,open:who?.open,calmed:who?.calmed,m:who?.m});

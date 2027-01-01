@@ -34,6 +34,7 @@
        ice   結晶の束 [x, y, 大きさ, 傾き] の列。glint 反射 [x, y, 長さ] の列。foot 足もとの氷の半幅
        skins はじめに合う一つだけを使う姿。省くと PLAIN（色なし・石・焦げ・氷・炎の色・ぬれ）
        take  重ねる姿 [名前, 条件(s, 追加), 引き受ける旗]
+       litStone  石と発光が重なった時の照りを原画側で描く。周囲へ落とす光は共通。
        chip・snap  割れかた（A.craft と同じ書きかた）
        hit   魔法の当たる所（アンカーの名前か [x,y]）、k 大きさの調整、held 手に持つ物、touch 人がふれる所、like 石化の明るさを借りる種類 */
   const LINK = A.LINK, SHARD = { wood: 'oak', rock: 'stone', cloth: 'wool' }, CORE = { cloth: 'paper', glass: 'china', wax: 'paper' }; // 割れ口と破片の色は、第一章の材質の名で引く
@@ -44,7 +45,7 @@
     if (x.mat) A.frost.SPEC[id] = { mat: x.mat, ice: x.ice || [], glint: x.glint || [], foot: x.foot || 0, extra: x.extra, bloom: x.bloom };
     const own = T.lights || (() => []), lights = (G, o = {}) => [...own(G, o), ...(words(o.state).has('aglow') ? [A.light.source(id, G, o)] : [])];
     const draw = (c, G, o = {}) => {
-      const st = words(o.state), form = words(o.form), ice = st.has('ice') && x.mat, petri = st.has('stone') && !x.rock, glow = st.has('aglow'), dark = form.delete('dark') && !lights(G, o).length, small = form.delete('small');
+      const st = words(o.state), form = words(o.form), ice = st.has('ice') && x.mat, petri = st.has('stone') && !x.rock, glow = st.has('aglow') && !(x.litStone && st.has('stone')), dark = form.delete('dark') && !lights(G, o).length, small = form.delete('small');
       const q = { ...o, lod: small ? min(o.lod ?? 2, 1) : o.lod, form: form.size ? [...form].join('+') : undefined }, paint = (g, p) => A.craft.draw(id, g, G, p); if (!ice && !petri && !glow && !dark && !small) return paint(c, q);
       A.studio(c, body.box(G, o), S => {
         const p = S.page(0); paint(p.g, q); if (petri) A.light.petrify(S, p, id, G, q); if (ice) A.frost.apply(S, p, id, G, { ...o, lod: q.lod }, g => paint(g, { ...q, state: [...st].filter(k => k !== 'ice').join('+') || 'normal' }));
