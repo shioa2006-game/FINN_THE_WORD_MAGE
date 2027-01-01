@@ -108,3 +108,11 @@ body.watching{background:#020309;overflow:hidden}
 .watching.dark #leave:not(:focus-visible){opacity:0;pointer-events:none}
 .watching.dark #picture{cursor:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 通常ムービーとショートムービーの行き来 */
+.reels{display:flex;border:1px solid #384760;border-radius:8px;overflow:hidden;flex:none}
+.reels a{display:flex;align-items:center;min-height:38px;padding:0 14px;color:#c5cee0;text-decoration:none;font-size:13px}
+.reels a:hover{background:#243048;color:white}.reels a:focus-visible{outline:2px solid #82e7ea;outline-offset:-2px}
+.reels a[aria-current]{background:#efc2711c;color:var(--gold);font-weight:700}
+@media(max-width:760px),(max-height:520px){.reels a{padding:0 10px}}
+@media(max-width:480px){.sign h1{display:none}}
