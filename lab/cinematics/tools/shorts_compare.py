@@ -3,7 +3,7 @@
   python lab/cinematics/tools/shorts_compare.py --out tmp/照合 [管理ID…]
 
 本編の index.html を専用のブラウザで開き、制作室と同じ記録から同じ台本を実時間で流す。
-その作品の終わり（--poster なら見どころ）の時刻で両方の画面を写し、絵の違う画素の割合と、台詞・会話窓の位置を比べる。
+その作品の終わり（--poster または --all-posters なら見どころ）の時刻で両方の画面を写し、絵の違う画素の割合と、台詞・会話窓の位置を比べる。
 雪・灯りの揺れ・呼吸は時計が違えば一致しない。大きく違うものは --out の画像を目で確かめる。
 """
 import argparse
@@ -67,10 +67,12 @@ GAME = """async([id,saved,text,until])=>{
   run().catch(x=>{window.oops=x.stack;});
   await Promise.race([start,nap(20000).then(()=>{throw Error('始まりの合図まで進めません '+(window.oops||''));})]);
   // 制作室と同じ間合いで、読み終えた台詞を送る。
-  const from=performance.now();let turned=0;
+  const from=performance.now();let turned=0,nextAt=0;
   while(performance.now()-from<until*1000){
     if(turned<(e.lines||1)-1&&U._next&&!H.$('#talk p s:not(.v)')){
-      turned++;await nap((e.read||.7)*1000);U._next?.();
+      // 読むための待ち時間の途中に見どころが来たら、次の台詞へ送る前に撮る。
+      if(!nextAt)nextAt=performance.now()+(e.read||.7)*1000;
+      if(performance.now()>=nextAt){turned++;nextAt=0;U._next();}
     }
     await nap(20);
   }
@@ -85,7 +87,7 @@ SHOT = """()=>{window.SHOT=id=>{
   const q=s=>document.querySelector(s),box=s=>{const r=q(s).getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(Math.round);};
   const talk=q('#talk'),on=getComputedStyle(talk).visibility!=='hidden'&&talk.offsetWidth>0;
   return {view:q(Shorts.get(id).canvas||'#view').toDataURL('image/png').split(',')[1],text:on?q('#talk p').textContent:'',talk:on?box('#talk p'):null,
-    name:on?(q('#talk .name')?.textContent||''):'',canvas:box('#view')};
+    name:on?q('#talk .speaker .nm').textContent:'',canvas:box('#view')};
 };}"""
 LAB = """async([id,until])=>{
   const J=Projector;J.mode='play';
@@ -126,7 +128,7 @@ def work(url, ids, out, when):
             d = ImageChops.difference(a, c).convert('L').point(lambda v: 255 if v > 24 else 0)
             far = d.histogram()[255]/(800*450)
             same = {k: here[k] == there[k] for k in ('text', 'talk', 'name', 'canvas')}
-            rows.append({'id': key, 'far': far, 'same': same, 'box': d.getbbox(), 'text': [here['text'], there['text']], 'talk': [here['talk'], there['talk']]})
+            rows.append({'id': key, 'far': far, 'same': same, 'box': d.getbbox(), 'text': [here['text'], there['text']], 'talk': [here['talk'], there['talk']], 'name': [here['name'], there['name']], 'sec': when[key]})
             sheet = Image.new('RGB', (1600, 470), '#111')
             sheet.paste(a, (0, 0))
             sheet.paste(c, (800, 0))
@@ -140,7 +142,9 @@ def main():
     a.add_argument('ids', nargs='*')
     a.add_argument('--out', type=Path, required=True)
     a.add_argument('--part', type=int, choices=[0, 1], help='全作品を二手に分けた片方だけを調べる')
-    a.add_argument('--poster', action='store_true', help='金枠と大きな挿絵を、見どころの時刻で比べる')
+    shots = a.add_mutually_exclusive_group()
+    shots.add_argument('--poster', action='store_true', help='金枠と大きな挿絵を、見どころの時刻で比べる')
+    shots.add_argument('--all-posters', action='store_true', help='舞台の芝居も含めて全作品の見どころを比べる')
     a.add_argument('--windows', type=int, default=6)
     o = a.parse_args()
     o.out.mkdir(parents=True, exist_ok=True)
@@ -151,7 +155,7 @@ def main():
         if o.part is not None:
             known = known[o.part::2]
         # 重ねて開く地図は、閉じる直前を比べる。
-        when = {e['id']: e['poster'] if o.poster else e['dur']-(.2 if e['canvas'] else 0) for e in entries}
+        when = {e['id']: e['poster'] if o.poster or o.all_posters else e['dur']-(.2 if e['canvas'] else 0) for e in entries}
         size = {e['id']: e['dur'] for e in entries}
         ids = sorted(o.ids or known, key=size.get, reverse=True)
         n = max(1, min(o.windows, len(ids)))
@@ -168,9 +172,9 @@ def main():
             continue
         off = [k for k, v in r['same'].items() if not v]
         bad += bool(off)
-        print('×' if off else '○', r['id'], f"{r['far']:.2%}", r['box'], off and [r['text'], r['talk']] or '')
+        print('×' if off else '○', r['id'], f"{r['far']:.2%}", r['box'], off and [r['name'], r['text'], r['talk']] or '')
     (o.out/f'report{"" if o.part is None else o.part}.json').write_text(json.dumps(rows, ensure_ascii=False, indent=1), 'utf-8')
-    print(f'{len(rows)}作品を本編と照合　台詞か会話窓の違い・失敗 {bad}件')
+    print(f'{len(rows)}作品を本編と照合　話者・台詞・会話窓・画面の違い・失敗 {bad}件')
     raise SystemExit(bool(bad))
 
 

@@ -2,7 +2,7 @@
 
 [制作室](../README.md) ・ [制作ガイド](GUIDE.md) ・ [通常ムービーの接続](INTEGRATION.md)
 
-会話やイベントの中で流れる短い動きと挿絵を、ゲームを進めずに一つずつ確かめるための台帳。第一章18作品、第二章77作品。
+会話やイベントの中で流れる短い動きと挿絵を、ゲームを進めずに一つずつ確かめるための台帳。第一章18作品、第二章92作品（計110作品）。
 
 絵も台詞も制作室には写していない。試写の舞台は本編の `index.html` が並べたスクリプトをそのまま読み、場面を試写用の記録で作り、本編の台本を流して、始まりの合図が来たところを0秒にする。本編の原画や台本を直せば、次に映した時から直った姿になる。
 
@@ -65,79 +65,94 @@ python -m http.server 8000 --bind 127.0.0.1
 <!-- 一覧2 ここから -->
 | 管理ID | 名称 | 場面 | 映しかた | 秒 | 進行 | 本編の呼び出し位置 |
 |---|---|---|---|---:|---|---|
-| `2-w1-season` | 秋から初雪へ | 第一章の中庭から、寮の窓ごしに葉が落ち、初雪がふるまで。そのまま章題へ。 | 舞台 | 22.0 | `w1` | [act1.js:27](../../../lab/content-phase5-3-a1/data/act1.js#L27) |
-| `2-w4-found` | 毛布の下のオーケ | 洗いものの毛布がうき、下で寝ていたオーケが起きて出てくる。 | 舞台 | 4.2 | `w4` | [ch2-play.js:74](../../../js/ch2-play.js#L74) |
-| `2-w4-first-tag` | 一枚目の名札 | オーケが書いた名札。最後の線が紙の端まで流れている。 | 金枠 | 2.6 | `w4` | [act1.js:104](../../../lab/content-phase5-3-a1/data/act1.js#L104)<br>[ch2-stage.js:289](../../../js/ch2-stage.js#L289) |
-| `2-w4-sleeve` | 空欄と透ける袖 | 名札を書きかけたニルスの袖口が、すうっと透けていく。舞台の立ち姿の手も同時に透ける。 | 金枠 | 3.4 | `w4` | [act1.js:112](../../../lab/content-phase5-3-a1/data/act1.js#L112)<br>[ch2-stage.js:355](../../../js/ch2-stage.js#L355) |
-| `2-o1c-dusk` | 日暮れに扉が立つ | 中庭が昼から夜へ沈み、噴水のあった場所に石の枠の扉があらわれる。校長が手を当てる。 | 舞台 | 3.0 | `o1c` | [act2.js:28](../../../lab/content-phase5-3-a1/data/act2.js#L28)<br>[ch2-stage.js:290](../../../js/ch2-stage.js#L290) |
-| `2-o1c-door` | 名前を聞く扉 | 扉が脈うつように光り、三人に名前をたずねる。 | 舞台 | 2.8 | `o1c` | [act2.js:30](../../../lab/content-phase5-3-a1/data/act2.js#L30) |
-| `2-o1c-press` | 三つの手形 | 三人が石の枠に手を重ねる。手形が残り、二度めはそっと押すだけで扉が開く。 | 金枠 | 3.4 | `o1c` | [ch2-acting.js:362](../../../js/ch2-acting.js#L362)<br>[act2.js:40](../../../lab/content-phase5-3-a1/data/act2.js#L40) |
-| `2-o2-colors` | 落としものに色がもどる | 一層の棚。影から色をとりもどした八つの品が、左から順に光る。 | 舞台 | 2.6 | `o2` | [act2.js:50](../../../lab/content-phase5-3-a1/data/act2.js#L50) |
-| `2-o2c-basket` | かごにおさまる八つの品 | 落としものが弧をえがいて、次々にかごへおさまる。花のスプーンがいちばん上。 | 舞台 | 2.8 | `o2c` | [act2.js:62](../../../lab/content-phase5-3-a1/data/act2.js#L62) |
-| `2-o3-thanks` | 二十六本のありがとう | 二層の小びんの列がことりと沈み、アクセルが飛びこんでくる直前。 | 舞台 | 1.8 | `o3` | [act2.js:70](../../../lab/content-phase5-3-a1/data/act2.js#L70) |
-| `2-o3b-map` | 塔の断面図 | ロッタが写しとった、塔の断面図がひろがる。 | 舞台 | 1.6 | `o3b` | [act2.js:93](../../../lab/content-phase5-3-a1/data/act2.js#L93) |
-| `2-o4-hammer` | ハンマーの受け渡し | ニルスが拾っておいたロッタのハンマーを、手から手へ。 | 金枠 | 2.4 | `o4` | [ch2-acting.js:366](../../../js/ch2-acting.js#L366)<br>[act2.js:111](../../../lab/content-phase5-3-a1/data/act2.js#L111) |
-| `2-o4-soup` | スープと腕の名前 | スープを受けとるオーケの腕に、自分で書いた名前。最後の線だけが消えかけている。 | 金枠 | 3.8 | `o4` | [act2.js:113](../../../lab/content-phase5-3-a1/data/act2.js#L113)<br>[ch2-stage.js:374](../../../js/ch2-stage.js#L374) |
-| `2-o4-tune` | 食卓の四つの音 | 片づけながらロッタが口ずさむ、四つの音。塔の鐘と同じ節。 | 舞台 | 2.2 | `o4` | [act2.js:123](../../../lab/content-phase5-3-a1/data/act2.js#L123)<br>[ch2-stage.js:375](../../../js/ch2-stage.js#L375) |
-| `2-o4-bowl` | 一つ余分のふたつき器 | ロッタが、上の人のぶんの器を食卓に一つ足す。 | 舞台 | 2.2 | `o4` | [ch2-acting.js:367](../../../js/ch2-acting.js#L367)<br>[act2.js:125](../../../lab/content-phase5-3-a1/data/act2.js#L125) |
+| `2-w1-season` | 秋から初雪へ | 第一章の中庭から、寮の窓ごしに葉が落ち、初雪がふるまで。そのまま章題へ。 | 舞台 | 22.0 | `w1` | [act1.js:23](../../../lab/content-phase5-3-a1/data/act1.js#L23) |
+| `2-w1-frost` | 霜がほどける窓 | 左の窓の霜がとけ、雪をかぶった中庭の噴水と塔が見える。 | 金枠 | 3.2 | `w1` | [act1.js:39](../../../lab/content-phase5-3-a1/data/act1.js#L39)<br>[ch2-stage.js:296](../../../js/ch2-stage.js#L296) |
+| `2-w1-letter` | ガラスに残った字 | 霜がとけた窓に、まだ習っていない字だけが浮かぶ。フィンが帳面に写す。 | 金枠 | 2.5 | `w1` | [act1.js:42](../../../lab/content-phase5-3-a1/data/act1.js#L42) |
+| `2-w2-snowthrow` | アクセルの雪玉 | アクセルが手でにぎって投げた雪玉が、弧をえがいてフィンの顔に命中する。 | 舞台 | 3.2 | `w2` | [act1.js:54](../../../lab/content-phase5-3-a1/data/act1.js#L54)<br>[ch2-stage.js:304](../../../js/ch2-stage.js#L304) |
+| `2-w2-morten` | 雪合戦に来た先生 | 三巡より早く雪合戦が終わった時。モルテン先生が右手から歩いてきて、手袋と帽子の山に気づく。 | 舞台 | 2.1 | `w2` | [act1.js:61](../../../lab/content-phase5-3-a1/data/act1.js#L61) |
+| `2-w4-found` | 毛布の下のオーケ | 洗いものの毛布がうき、下で寝ていたオーケが起きて出てくる。 | 舞台 | 4.2 | `w4` | [ch2-play.js:80](../../../js/ch2-play.js#L80) |
+| `2-w4-first-tag` | 一枚目の名札 | オーケが書いた名札。最後の線が紙の端まで流れている。 | 金枠 | 2.6 | `w4` | [act1.js:121](../../../lab/content-phase5-3-a1/data/act1.js#L121)<br>[ch2-stage.js:318](../../../js/ch2-stage.js#L318) |
+| `2-w4-fin` | フィンのスプーン | フィンが一画ずつ自分の名前を書く。ふるえる線の横に小さなスプーン。 | 金枠 | 2.6 | `w4` | [tags.js:18](../../../lab/content-phase5-3-a1/data/tags.js#L18)<br>[ch2-stage.js:319](../../../js/ch2-stage.js#L319) |
+| `2-w4-lotta` | 紙からはみ出すロッタの字 | 思いきり大きなロッタの名前。最後の一文字が名札を飛び出す。 | 金枠 | 2.5 | `w4` | [tags.js:15](../../../lab/content-phase5-3-a1/data/tags.js#L15)<br>[ch2-stage.js:320](../../../js/ch2-stage.js#L320) |
+| `2-w4-sleeve` | 空欄と透ける袖 | 名札を書きかけたニルスの袖口が、すうっと透けていく。舞台の立ち姿の手も同時に透ける。 | 金枠 | 3.4 | `w4` | [act1.js:133](../../../lab/content-phase5-3-a1/data/act1.js#L133)<br>[ch2-stage.js:386](../../../js/ch2-stage.js#L386) |
+| `2-w5-dusk` | 冬至の飾りを作るうちに | 四人のいる談話室で日が暮れる。市のためのランタンが左の窓辺に置かれている。 | 舞台 | 3.1 | `w5` | [act1.js:143](../../../lab/content-phase5-3-a1/data/act1.js#L143) |
+| `2-w5-tower` | 雪の中庭のむこう | 朝の窓からもう一度、中庭をのぞく。噴水の向こうに七つ目の塔の灯り。 | 舞台 | 2.8 | `w5` | [act1.js:148](../../../lab/content-phase5-3-a1/data/act1.js#L148) |
+| `2-w5-wave` | 窓に向かって手を振る | 遠くの誰かに見えるだろうか。ロッタが手を振って声を張り上げる。 | 舞台 | 2.1 | `w5` | [act1.js:152](../../../lab/content-phase5-3-a1/data/act1.js#L152) |
+| `2-w5b-up` | 灯りが浮いた！ | 右手前のランタンを浮かせて待つと、左奥の塔の小さな灯りも浮く。 | 舞台 | 2.4 | `w5b` | [act1.js:158](../../../lab/content-phase5-3-a1/data/act1.js#L158) |
+| `2-w5c-down` | また、ぼくたちのあとだ | ノン・ルフで下ろしたランタン。塔の灯りも少し遅れて下りる。 | 舞台 | 2.1 | `w5c` | [act1.js:163](../../../lab/content-phase5-3-a1/data/act1.js#L163) |
+| `2-w5d-again` | もう一度、ふわっと | もう一度上げると向こうも上がる。オーケが、返事だと気づく。 | 舞台 | 2.3 | `w5d` | [act1.js:167](../../../lab/content-phase5-3-a1/data/act1.js#L167) |
+| `2-o1-duty` | オーケが描いたランタン | 次の朝。当番表に、ゆうべ決めた「ここにいるよ」の合図が描いてある。 | 大きな挿絵 | 2.6 | `o1` | [act2.js:16](../../../lab/content-phase5-3-a1/data/act2.js#L16)<br>[ch2-stage.js:411](../../../js/ch2-stage.js#L411) |
+| `2-o1c-dusk` | 日暮れに扉が立つ | 中庭が昼から夜へ沈み、噴水のあった場所に石の枠の扉があらわれる。校長が手を当てる。 | 舞台 | 3.0 | `o1c` | [act2.js:31](../../../lab/content-phase5-3-a1/data/act2.js#L31)<br>[ch2-stage.js:321](../../../js/ch2-stage.js#L321) |
+| `2-o1c-door` | 名前を聞く扉 | 扉が脈うつように光り、三人に名前をたずねる。 | 舞台 | 2.8 | `o1c` | [act2.js:33](../../../lab/content-phase5-3-a1/data/act2.js#L33) |
+| `2-o1c-press` | 三つの手形 | 三人が石の枠に手を重ねる。手形が残り、二度めはそっと押すだけで扉が開く。 | 金枠 | 3.4 | `o1c` | [ch2-acting.js:440](../../../js/ch2-acting.js#L440)<br>[act2.js:43](../../../lab/content-phase5-3-a1/data/act2.js#L43) |
+| `2-o2-colors` | 落としものに色がもどる | 一層の棚。影から色をとりもどした八つの品が、左から順に光る。 | 舞台 | 2.6 | `o2` | [act2.js:53](../../../lab/content-phase5-3-a1/data/act2.js#L53) |
+| `2-o2c-basket` | かごにおさまる八つの品 | 落としものが弧をえがいて、次々にかごへおさまる。花のスプーンがいちばん上。 | 舞台 | 2.8 | `o2c` | [act2.js:65](../../../lab/content-phase5-3-a1/data/act2.js#L65) |
+| `2-o3-thanks` | 二十六本のありがとう | 二層の小びんの列がことりと沈み、アクセルが飛びこんでくる直前。 | 舞台 | 1.8 | `o3` | [act2.js:73](../../../lab/content-phase5-3-a1/data/act2.js#L73) |
+| `2-o3b-map` | 塔の断面図 | ロッタが写しとった、塔の断面図がひろがる。 | 舞台 | 1.6 | `o3b` | [act2.js:96](../../../lab/content-phase5-3-a1/data/act2.js#L96) |
+| `2-o4-hammer` | ハンマーの受け渡し | ニルスが拾っておいたロッタのハンマーを、手から手へ。 | 金枠 | 2.4 | `o4` | [ch2-acting.js:444](../../../js/ch2-acting.js#L444)<br>[act2.js:114](../../../lab/content-phase5-3-a1/data/act2.js#L114) |
+| `2-o4-soup` | スープと腕の名前 | スープを受けとるオーケの腕に、自分で書いた名前。最後の線だけが消えかけている。 | 金枠 | 3.8 | `o4` | [act2.js:116](../../../lab/content-phase5-3-a1/data/act2.js#L116)<br>[ch2-stage.js:405](../../../js/ch2-stage.js#L405) |
+| `2-o4-tune` | 食卓の四つの音 | 片づけながらロッタが口ずさむ、四つの音。塔の鐘と同じ節。 | 舞台 | 2.2 | `o4` | [act2.js:126](../../../lab/content-phase5-3-a1/data/act2.js#L126)<br>[ch2-stage.js:406](../../../js/ch2-stage.js#L406) |
+| `2-o4-bowl` | 一つ余分のふたつき器 | ロッタが、上の人のぶんの器を食卓に一つ足す。 | 舞台 | 2.2 | `o4` | [ch2-acting.js:445](../../../js/ch2-acting.js#L445)<br>[act2.js:128](../../../lab/content-phase5-3-a1/data/act2.js#L128) |
 | `2-q1-bells` | 四つの鐘 | 低い順に並んだ四つの鐘が、左から鳴る。 | 舞台 | 2.2 | `q1` | [act3.js:47](../../../lab/content-phase5-3-a1/data/act3.js#L47) |
 | `2-q1-fifth` | 続きを歌うロッタ | 忘れられていた五つ目の音。ロッタが続きを歌い、鐘が光る。 | 舞台 | 2.2 | `q1` | [act3.js:49](../../../lab/content-phase5-3-a1/data/act3.js#L49) |
-| `2-q2-village` | 灯りがともる村と九つの食卓 | 九軒の窓に順に灯りがともり、窓のむこうの食卓へ寄る。どの家にも空いたいすが一つ。 | 大きな挿絵 | 4.0 | `q2` | [act3.js:62](../../../lab/content-phase5-3-a1/data/act3.js#L62)<br>[ch2-stage.js:345](../../../js/ch2-stage.js#L345) |
+| `2-q2-village` | 灯りがともる村と九つの食卓 | 九軒の窓に順に灯りがともり、窓のむこうの食卓へ寄る。どの家にも空いたいすが一つ。 | 大きな挿絵 | 4.0 | `q2` | [act3.js:62](../../../lab/content-phase5-3-a1/data/act3.js#L62)<br>[ch2-stage.js:376](../../../js/ch2-stage.js#L376) |
 | `2-q2-crow` | 光る字をつつくカラス | 灯りの字めがけて、カラスが舞いおりる。 | 舞台 | 2.0 | `q2` | [act3.js:65](../../../lab/content-phase5-3-a1/data/act3.js#L65) |
-| `2-q4-staff` | 鏡から出てくる杖 | 鏡の中にしかなかった影ぼうしの杖が、こちらがわに出てくる。 | 舞台 | 2.2 | `q4` | [act3.js:75](../../../lab/content-phase5-3-a1/data/act3.js#L75)<br>[ch2-stage.js:346](../../../js/ch2-stage.js#L346) |
-| `2-e1b-letters` | 二通の手紙 | 父の赤い荷車と、母の鈴のそり。明日の夕方に西口で、と書かれた手紙。 | 大きな挿絵 | 2.2 | `e1b` | [act4.js:12](../../../lab/content-phase5-3-a1/data/act4.js#L12)<br>[ch2-stage.js:380](../../../js/ch2-stage.js#L380) |
-| `2-e1c-mark` | 当番表の四人の印 | 冬至の夜の当番の欄に、四人で決めた灯りの印。 | 大きな挿絵 | 1.5 | `e1c` | [act4.js:17](../../../lab/content-phase5-3-a1/data/act4.js#L17)<br>[ch2-stage.js:380](../../../js/ch2-stage.js#L380) |
-| `2-e1c-panes` | 窓を横切る影 | 談話室の灯りで合図すると、遠い塔の窓を女の人の影が横切る。 | 舞台 | 1.6 | `e1c` | [ch2-play.js:317](../../../js/ch2-play.js#L317)<br>[ch2-stage.js:385](../../../js/ch2-stage.js#L385) |
+| `2-q4-staff` | 鏡から出てくる杖 | 鏡の中にしかなかった影ぼうしの杖が、こちらがわに出てくる。 | 舞台 | 2.2 | `q4` | [act3.js:75](../../../lab/content-phase5-3-a1/data/act3.js#L75)<br>[ch2-stage.js:377](../../../js/ch2-stage.js#L377) |
+| `2-e1b-letters` | 二通の手紙 | 父の赤い荷車と、母の鈴のそり。明日の夕方に西口で、と書かれた手紙。 | 大きな挿絵 | 2.2 | `e1b` | [act4.js:12](../../../lab/content-phase5-3-a1/data/act4.js#L12)<br>[ch2-stage.js:411](../../../js/ch2-stage.js#L411) |
 | `2-j1b-fist` | 紙をにぎる石の手 | 五層の円卓に残る、半分の紙へ寄る。 | 舞台 | 1.8 | `j1b` | [act4.js:28](../../../lab/content-phase5-3-a1/data/act4.js#L28) |
-| `2-j1b-unfold` | ほどけた指と開いた紙 | 戦いを終え、石の指がほどけて「お客の間」の紙がひらく。 | 舞台 | 3.0 | `j1b` | [ch2-battle.js:43](../../../js/ch2-battle.js#L43)<br>[ch2-battle.js:585](../../../js/ch2-battle.js#L585) |
-| `2-j1b-blizzard` | 吹雪に迷う二つの灯り | よろい戸のむこう、吹雪の街道で小さな灯りが二つ、同じ角を行き来する。 | 大きな挿絵 | 2.8 | `j1b` | [act4.js:34](../../../lab/content-phase5-3-a1/data/act4.js#L34)<br>[ch2-stage.js:349](../../../js/ch2-stage.js#L349) |
-| `2-j2-arrow` | 氷の矢印のつけかえ | 手前の氷の矢印がとけて台だけになり、銅の帯のついた予備が溝におさまる。 | 舞台 | 1.6 | `j2` | [ch2-play.js:247](../../../js/ch2-play.js#L247)<br>[ch2-art.js:244](../../../js/ch2-art.js#L244) |
-| `2-j2-low` | 低いそりからの目線 | そりの高さから見た曲がり角。雪の山のむこうが、ぼんやり明るいだけ。 | 大きな挿絵 | 2.0 | `j2` | [ch2-play.js:398](../../../js/ch2-play.js#L398)<br>[ch2-stage.js:351](../../../js/ch2-stage.js#L351) |
-| `2-j2-cart` | 動きだす赤い荷車 | 矢印が明るく見えると、父の赤い荷車が屋根の下から曲がり角へ進んでくる。 | 舞台 | 1.5 | `j2` | [ch2-play.js:401](../../../js/ch2-play.js#L401)<br>[ch2-stage.js:350](../../../js/ch2-stage.js#L350) |
-| `2-j2-sleigh` | 動きだす鈴のそり | 鈴の音とともに、母のそりが奥の道の角へすべりだす。 | 舞台 | 1.5 | `j2` | [ch2-play.js:401](../../../js/ch2-play.js#L401)<br>[ch2-stage.js:350](../../../js/ch2-stage.js#L350) |
-| `2-j2-family` | 荷車から飛びおりる父と母 | 父が踏み板から飛びおり、母がおりてくる。笑って迎えるフィン。 | 舞台 | 3.0 | `j2` | [act4.js:47](../../../lab/content-phase5-3-a1/data/act4.js#L47)<br>[ch2-stage.js:352](../../../js/ch2-stage.js#L352) |
-| `2-j2-cheek` | 頬の雪をぬぐう母の手 | 母の両手が、フィンの頬の雪をぬぐう。 | 金枠 | 3.0 | `j2` | [ch2-acting.js:353](../../../js/ch2-acting.js#L353)<br>[act4.js:49](../../../lab/content-phase5-3-a1/data/act4.js#L49) |
-| `2-j2-maren` | 駆けよるマーレン | そりをおりた母マーレンが、ニルスのもとへ走る。 | 舞台 | 3.2 | `j2` | [act4.js:50](../../../lab/content-phase5-3-a1/data/act4.js#L50)<br>[ch2-stage.js:353](../../../js/ch2-stage.js#L353) |
+| `2-j1b-unfold` | ほどけた指と開いた紙 | 戦いを終え、石の指がほどけて「お客の間」の紙がひらく。 | 舞台 | 3.0 | `j1b` | [ch2-battle.js:43](../../../js/ch2-battle.js#L43)<br>[ch2-battle.js:593](../../../js/ch2-battle.js#L593) |
+| `2-j1b-blizzard` | 吹雪に迷う二つの灯り | よろい戸のむこう、吹雪の街道で小さな灯りが二つ、同じ角を行き来する。 | 大きな挿絵 | 2.8 | `j1b` | [act4.js:34](../../../lab/content-phase5-3-a1/data/act4.js#L34)<br>[ch2-stage.js:380](../../../js/ch2-stage.js#L380) |
+| `2-j2-arrow` | 氷の矢印のつけかえ | 手前の氷の矢印がとけて台だけになり、銅の帯のついた予備が溝におさまる。 | 舞台 | 1.6 | `j2` | [ch2-play.js:259](../../../js/ch2-play.js#L259)<br>[ch2-art.js:214](../../../js/ch2-art.js#L214) |
+| `2-j2-low` | 低いそりからの目線 | そりの高さから見た曲がり角。雪の山のむこうが、ぼんやり明るいだけ。 | 大きな挿絵 | 2.0 | `j2` | [ch2-play.js:407](../../../js/ch2-play.js#L407)<br>[ch2-stage.js:382](../../../js/ch2-stage.js#L382) |
+| `2-j2-cart` | 動きだす赤い荷車 | 矢印が明るく見えると、父の赤い荷車が屋根の下から曲がり角へ進んでくる。 | 舞台 | 1.5 | `j2` | [ch2-play.js:410](../../../js/ch2-play.js#L410)<br>[ch2-stage.js:381](../../../js/ch2-stage.js#L381) |
+| `2-j2-sleigh` | 動きだす鈴のそり | 鈴の音とともに、母のそりが奥の道の角へすべりだす。 | 舞台 | 1.5 | `j2` | [ch2-play.js:410](../../../js/ch2-play.js#L410)<br>[ch2-stage.js:381](../../../js/ch2-stage.js#L381) |
+| `2-j2-family` | 荷車から飛びおりる父と母 | 父が踏み板から飛びおり、母がおりてくる。笑って迎えるフィン。 | 舞台 | 3.0 | `j2` | [act4.js:47](../../../lab/content-phase5-3-a1/data/act4.js#L47)<br>[ch2-stage.js:383](../../../js/ch2-stage.js#L383) |
+| `2-j2-cheek` | 頬の雪をぬぐう母の手 | 母の両手が、フィンの頬の雪をぬぐう。 | 金枠 | 3.0 | `j2` | [ch2-acting.js:431](../../../js/ch2-acting.js#L431)<br>[act4.js:49](../../../lab/content-phase5-3-a1/data/act4.js#L49) |
+| `2-j2-maren` | 駆けよるマーレン | そりをおりた母マーレンが、ニルスのもとへ走る。 | 舞台 | 3.2 | `j2` | [act4.js:50](../../../lab/content-phase5-3-a1/data/act4.js#L50)<br>[ch2-stage.js:384](../../../js/ch2-stage.js#L384) |
 | `2-j3-share` | パンの半分こ | 同じ日が誕生日のフィンとニルスが、ひとつのパンを割る。 | 金枠 | 2.4 | `j3` | [ch2-details.js:111](../../../js/ch2-details.js#L111)<br>[act4.js:69](../../../lab/content-phase5-3-a1/data/act4.js#L69) |
-| `2-j3b-scroll` | 言いつけの続き | 校長の手にある古い紙。「思い出せば、病ももどる」。 | 金枠 | 2.6 | `j3b` | [ch2-acting.js:356](../../../js/ch2-acting.js#L356)<br>[act4.js:79](../../../lab/content-phase5-3-a1/data/act4.js#L79) |
-| `2-j4-sleeve` | もう一度、空欄の前で | 中庭の雪の上。ペン先が空欄で止まり、袖口からニルスの指が透けていく。 | 金枠 | 3.4 | `j4` | [act5.js:9](../../../lab/content-phase5-3-a1/data/act5.js#L9)<br>[ch2-stage.js:355](../../../js/ch2-stage.js#L355) |
-| `2-j4-steps` | 二歩だけの足跡 | 姿の消えたニルスの足跡が、フィンのすぐとなりで止まる。 | 舞台 | 2.6 | `j4` | [act5.js:14](../../../lab/content-phase5-3-a1/data/act5.js#L14)<br>[ch2-stage.js:363](../../../js/ch2-stage.js#L363) |
-| `2-j4-name` | 自分で書く名前 | ニルスが自分の手で名札を書く。 | 舞台 | 3.0 | `j4` | [act5.js:25](../../../lab/content-phase5-3-a1/data/act5.js#L25)<br>[ch2-stage.js:368](../../../js/ch2-stage.js#L368) |
-| `2-j4-chest` | 胸にしまう名札 | ニルスの名札を受けとり、胸の帳面へ。 | 大きな挿絵 | 2.4 | `j4` | [act5.js:28](../../../lab/content-phase5-3-a1/data/act5.js#L28)<br>[ch2-stage.js:381](../../../js/ch2-stage.js#L381) |
-| `2-j5b-clasp` | 留め金に映る顔 | 来客帳に三人の名前。銀の留め金に、ニルスの顔が字と重なって映る。 | 大きな挿絵 | 2.1 | `j5b` | [act5.js:46](../../../lab/content-phase5-3-a1/data/act5.js#L46)<br>[ch2-stage.js:383](../../../js/ch2-stage.js#L383) |
+| `2-j3b-scroll` | 言いつけの続き | 校長の手にある古い紙。「思い出せば、病ももどる」。 | 金枠 | 2.6 | `j3b` | [ch2-acting.js:434](../../../js/ch2-acting.js#L434)<br>[act4.js:81](../../../lab/content-phase5-3-a1/data/act4.js#L81) |
+| `2-j4-sleeve` | もう一度、空欄の前で | 中庭の雪の上。ペン先が空欄で止まり、袖口からニルスの指が透けていく。 | 金枠 | 3.4 | `j4` | [act5.js:9](../../../lab/content-phase5-3-a1/data/act5.js#L9)<br>[ch2-stage.js:386](../../../js/ch2-stage.js#L386) |
+| `2-j4-steps` | 二歩だけの足跡 | 姿の消えたニルスの足跡が、フィンのすぐとなりで止まる。 | 舞台 | 2.6 | `j4` | [act5.js:14](../../../lab/content-phase5-3-a1/data/act5.js#L14)<br>[ch2-stage.js:394](../../../js/ch2-stage.js#L394) |
+| `2-j4-name` | 自分で書く名前 | ニルスが自分の手で名札を書く。 | 舞台 | 3.0 | `j4` | [act5.js:25](../../../lab/content-phase5-3-a1/data/act5.js#L25)<br>[ch2-stage.js:399](../../../js/ch2-stage.js#L399) |
+| `2-j4-chest` | 胸にしまう名札 | ニルスの名札を受けとり、胸の帳面へ。 | 大きな挿絵 | 2.4 | `j4` | [act5.js:28](../../../lab/content-phase5-3-a1/data/act5.js#L28)<br>[ch2-stage.js:412](../../../js/ch2-stage.js#L412) |
+| `2-j5b-clasp` | 留め金に映る顔 | 来客帳に三人の名前。銀の留め金に、ニルスの顔が字と重なって映る。 | 大きな挿絵 | 2.1 | `j5b` | [act5.js:46](../../../lab/content-phase5-3-a1/data/act5.js#L46)<br>[ch2-stage.js:414](../../../js/ch2-stage.js#L414) |
 | `2-j6-crack` | 大鏡のひびがなおる | 戦いのあと、大鏡のひびが消え、光がすっと横切る。 | 舞台 | 3.0 | `j6` | [ch2-battle.js:43](../../../js/ch2-battle.js#L43) |
-| `2-j6b-mirror` | 鏡にうつる三人目 | 波紋のあと、鏡の中にニルスがあらわれ、三人で笑う。 | 舞台 | 3.0 | `j6b` | [act5.js:74](../../../lab/content-phase5-3-a1/data/act5.js#L74)<br>[ch2-stage.js:369](../../../js/ch2-stage.js#L369) |
-| `2-j7-shadow` | 影でする返事 | 塔の主が三つの窓の前をゆっくり横切り、灯りを影でさえぎって合図を返す。 | 舞台 | 4.0 | `j7` | [act5.js:107](../../../lab/content-phase5-3-a1/data/act5.js#L107) |
-| `2-j7-wick` | いちばん遠い灯り | オーケの合図を見とどけて、窓のランプの芯に寄る。 | 大きな挿絵 | 2.5 | `j7` | [act5.js:123](../../../lab/content-phase5-3-a1/data/act5.js#L123)<br>[ch2-stage.js:382](../../../js/ch2-stage.js#L382) |
-| `2-j7b-shift` | 塔の主のためのいす | ロッタが器を運び、ニルスがいすを引く。塔の主がはじめて腰をおろす。 | 舞台 | 3.0 | `j7b` | [act5.js:127](../../../lab/content-phase5-3-a1/data/act5.js#L127)<br>[ch2-stage.js:394](../../../js/ch2-stage.js#L394) |
-| `2-j7b-uncover` | ふたを取ったスープ | 運んできた器のふたが開き、湯気があがる。 | 金枠 | 3.0 | `j7b` | [ch2-acting.js:359](../../../js/ch2-acting.js#L359)<br>[act5.js:128](../../../lab/content-phase5-3-a1/data/act5.js#L128) |
-| `2-j7b-sunrise` | 灯り番の夜明け | 窓のむこうの雪原が、夜明けの色に変わる。 | 舞台 | 2.6 | `j7b` | [act5.js:133](../../../lab/content-phase5-3-a1/data/act5.js#L133)<br>[ch2-stage.js:402](../../../js/ch2-stage.js#L402) |
-| `2-j7b-sea` | ◇ 窓辺のいすから見る海 | 後日、塔の窓辺のいすで「海を眺める」を選ぶと、雪原が一度だけ海に見える。 | 大きな挿絵 | 2.0 | `x1` | [ch2-play.js:84](../../../js/ch2-play.js#L84)<br>[ch2-stage.js:405](../../../js/ch2-stage.js#L405) |
-| `2-y1-lake` | ◇ 羅針盤の下の湖 | 地図の羅針盤に言葉をかけると、かくれていた湖があらわれ、氷に塔がさかさに映る。 | 舞台 | 1.5 | `y1` | [ch2-play.js:290](../../../js/ch2-play.js#L290) |
-| `2-y2-label` | ◇ なべの札をおさえる兄妹 | 湯気でめくれた札をかわかし、兄妹で紙の両はしをおさえる。 | 金枠 | 2.4 | `y2` | [ch2-acting.js:384](../../../js/ch2-acting.js#L384)<br>[sides.js:44](../../../lab/content-phase5-3-a1/data/sides.js#L44) |
-| `2-y2-faces` | ◇ 札に足した似顔絵 | ティルダが札のすみに、二人の小さな似顔絵をかき足す。 | 金枠 | 2.4 | `y2` | [ch2-acting.js:385](../../../js/ch2-acting.js#L385)<br>[sides.js:47](../../../lab/content-phase5-3-a1/data/sides.js#L47) |
-| `2-y2-spoon` | ◇ 花のスプーンをたどる指 | じいちゃんが、名前を思い出せない花のほりものを親指でたどる。 | 金枠 | 2.6 | `y2` | [ch2-acting.js:382](../../../js/ch2-acting.js#L382)<br>[sides.js:319](../../../lab/content-phase5-3-a1/data/sides.js#L319) |
-| `2-y2-hands` | ◇ スプーンごと包む手 | 祖父のあたたかい手が、スプーンごとフィンの手を包む。 | 金枠 | 2.4 | `y2` | [ch2-acting.js:383](../../../js/ch2-acting.js#L383)<br>[sides.js:323](../../../lab/content-phase5-3-a1/data/sides.js#L323) |
-| `2-x1b-write` | 腕への代筆 | フィンが、名札をお手本にオーケの腕へ名前を書く。最後の線を手首までのばす。 | 金枠 | 4.6 | `x1b` | [act6.js:33](../../../lab/content-phase5-3-a1/data/act6.js#L33)<br>[ch2-stage.js:406](../../../js/ch2-stage.js#L406) |
-| `2-x2-wake` | 肩をゆするリヴ | 返事のないオーケに、リヴが歩みよって肩をゆする。 | 舞台 | 2.2 | `x2` | [act6.js:49](../../../lab/content-phase5-3-a1/data/act6.js#L49) |
-| `2-x2-bare` | 線の消えた腕 | オーケが見おろした腕に、ゆうべの字は一本も残っていない。 | 金枠 | 2.6 | `x2` | [act6.js:51](../../../lab/content-phase5-3-a1/data/act6.js#L51)<br>[ch2-stage.js:414](../../../js/ch2-stage.js#L414) |
-| `2-x2-white` | 白くなる名札 | 呼びかけた名札から、オーケの字が抜けて白くなる。 | 金枠 | 4.2 | `x2` | [act6.js:57](../../../lab/content-phase5-3-a1/data/act6.js#L57)<br>[ch2-stage.js:437](../../../js/ch2-stage.js#L437) |
-| `2-x2-principal` | 教室へ入る校長 | 廊下にいた校長が、教室へ踏みこむ。 | 舞台 | 2.4 | `x2` | [ch2-acting.js:347](../../../js/ch2-acting.js#L347)<br>[act6.js:59](../../../lab/content-phase5-3-a1/data/act6.js#L59) |
-| `2-x2-seat` | 隣にいすを引くニルス | ニルスがオーケの隣へ歩き、いすを引く。 | 舞台 | 2.6 | `x2` | [act6.js:62](../../../lab/content-phase5-3-a1/data/act6.js#L62)<br>[ch2-stage.js:418](../../../js/ch2-stage.js#L418) |
-| `2-x2-tune` | 教室で歌う四つの音 | 談話室と同じ節で、ロッタがオーケを呼ぶ。 | 舞台 | 2.2 | `x2` | [act6.js:66](../../../lab/content-phase5-3-a1/data/act6.js#L66)<br>[ch2-stage.js:375](../../../js/ch2-stage.js#L375) |
-| `2-x2-finger` | ほんの少し動く指 | 歌に、オーケの指先だけがこたえる。 | 金枠 | 2.8 | `x2` | [act6.js:68](../../../lab/content-phase5-3-a1/data/act6.js#L68)<br>[ch2-stage.js:416](../../../js/ch2-stage.js#L416) |
-| `2-x2-end` | 第二章の結び | 暗転のあと、章の結びの題字。画面の文字（DOM）で出すため、本編相当だけで確認する。 | 舞台 | 3.8 | `x2` | [act6.js:73](../../../lab/content-phase5-3-a1/data/act6.js#L73)<br>[ch2-stage.js:425](../../../js/ch2-stage.js#L425) |
-| `2-xx-beside` | 四皿のスープ | 自由時間。オーケのそばに座ると、四人の前に四皿のスープ。 | 金枠 | 3.4 | `xx` | [ch2-play.js:85](../../../js/ch2-play.js#L85)<br>[ch2-stage.js:415](../../../js/ch2-stage.js#L415) |
+| `2-j6b-mirror` | 鏡にうつる三人目 | 波紋のあと、鏡の中にニルスがあらわれ、三人で笑う。 | 舞台 | 3.0 | `j6b` | [act5.js:74](../../../lab/content-phase5-3-a1/data/act5.js#L74)<br>[ch2-stage.js:400](../../../js/ch2-stage.js#L400) |
+| `2-j7-wait` | 窓辺の女の人 | 欠けた星が光る。帰り道を照らす大きな灯りのそばに、女の人の影。寮のランタンはまだ窓台にある。 | 舞台 | 2.4 | `j7` | [act5.js:80](../../../lab/content-phase5-3-a1/data/act5.js#L80) |
+| `2-j7-call` | 寮からの「ここにいるよ」 | 今度は塔から寮を見下ろす。窓辺で待っていたオーケが先にランタンを浮かせる。 | 舞台 | 2.9 | `j7` | [act5.js:109](../../../lab/content-phase5-3-a1/data/act5.js#L109) |
+| `2-j7-wave` | 塔から手を振るロッタ | フィンが塔の小さなランタンを浮かせると、ロッタがオーケに向かって手を振る。 | 舞台 | 2.2 | `j7` | [act5.js:115](../../../lab/content-phase5-3-a1/data/act5.js#L115) |
+| `2-j7-joy` | うれしくて何度も | 左手前のランタンに返事をもらったオーケ。右奥の窓で灯りが何度もはずむ。 | 舞台 | 3.4 | `j7` | [act5.js:117](../../../lab/content-phase5-3-a1/data/act5.js#L117) |
+| `2-j7-wick` | いちばん遠い灯り | オーケの合図を見とどけて、窓のランプの芯に寄る。 | 大きな挿絵 | 2.5 | `j7` | [act5.js:120](../../../lab/content-phase5-3-a1/data/act5.js#L120)<br>[ch2-stage.js:413](../../../js/ch2-stage.js#L413) |
+| `2-j7b-shift` | 塔の主のためのいす | ロッタが器を運び、ニルスがいすを引く。塔の主がはじめて腰をおろす。 | 舞台 | 3.0 | `j7b` | [act5.js:124](../../../lab/content-phase5-3-a1/data/act5.js#L124)<br>[ch2-stage.js:430](../../../js/ch2-stage.js#L430) |
+| `2-j7b-uncover` | ふたを取ったスープ | 運んできた器のふたが開き、湯気があがる。 | 金枠 | 3.0 | `j7b` | [ch2-acting.js:437](../../../js/ch2-acting.js#L437)<br>[act5.js:125](../../../lab/content-phase5-3-a1/data/act5.js#L125) |
+| `2-j7b-sunrise` | 灯り番の夜明け | 窓のむこうの雪原が、夜明けの色に変わる。 | 舞台 | 2.6 | `j7b` | [act5.js:130](../../../lab/content-phase5-3-a1/data/act5.js#L130)<br>[ch2-stage.js:438](../../../js/ch2-stage.js#L438) |
+| `2-j7b-sea` | ◇ 窓辺のいすから見る海 | 後日、塔の窓辺のいすで「海を眺める」を選ぶと、雪原が一度だけ海に見える。 | 大きな挿絵 | 2.0 | `x1` | [ch2-play.js:90](../../../js/ch2-play.js#L90)<br>[ch2-stage.js:441](../../../js/ch2-stage.js#L441) |
+| `2-y1-lake` | ◇ 羅針盤の下の湖 | 地図の羅針盤に言葉をかけると、かくれていた湖があらわれ、氷に塔がさかさに映る。 | 舞台 | 1.5 | `y1` | [ch2-play.js:302](../../../js/ch2-play.js#L302) |
+| `2-y2-label` | ◇ なべの札をおさえる兄妹 | 湯気でめくれた札をかわかし、兄妹で紙の両はしをおさえる。 | 金枠 | 2.4 | `y2` | [ch2-acting.js:462](../../../js/ch2-acting.js#L462)<br>[sides.js:44](../../../lab/content-phase5-3-a1/data/sides.js#L44) |
+| `2-y2-faces` | ◇ 札に足した似顔絵 | ティルダが札のすみに、二人の小さな似顔絵をかき足す。 | 金枠 | 2.4 | `y2` | [ch2-acting.js:463](../../../js/ch2-acting.js#L463)<br>[sides.js:47](../../../lab/content-phase5-3-a1/data/sides.js#L47) |
+| `2-y2-spoon` | ◇ 花のスプーンをたどる指 | じいちゃんが、名前を思い出せない花のほりものを親指でたどる。 | 金枠 | 2.6 | `y2` | [ch2-acting.js:460](../../../js/ch2-acting.js#L460)<br>[sides.js:319](../../../lab/content-phase5-3-a1/data/sides.js#L319) |
+| `2-y2-hands` | ◇ スプーンごと包む手 | 祖父のあたたかい手が、スプーンごとフィンの手を包む。 | 金枠 | 2.4 | `y2` | [ch2-acting.js:461](../../../js/ch2-acting.js#L461)<br>[sides.js:323](../../../lab/content-phase5-3-a1/data/sides.js#L323) |
+| `2-x1-welcome` | 帰ってきた夜 | 談話室でオーケがランタンを上げてみせる。塔から今夜も返事が届く。 | 舞台 | 2.9 | `x1` | [act6.js:22](../../../lab/content-phase5-3-a1/data/act6.js#L22)<br>[act6.js:25](../../../lab/content-phase5-3-a1/data/act6.js#L25) |
+| `2-x1b-write` | 腕への代筆 | フィンが、名札をお手本にオーケの腕へ名前を書く。最後の線を手首までのばす。 | 金枠 | 4.6 | `x1b` | [act6.js:35](../../../lab/content-phase5-3-a1/data/act6.js#L35)<br>[ch2-stage.js:442](../../../js/ch2-stage.js#L442) |
+| `2-x2-wake` | 肩をゆするリヴ | 返事のないオーケに、リヴが歩みよって肩をゆする。 | 舞台 | 2.2 | `x2` | [act6.js:51](../../../lab/content-phase5-3-a1/data/act6.js#L51) |
+| `2-x2-bare` | 線の消えた腕 | オーケが見おろした腕に、ゆうべの字は一本も残っていない。 | 金枠 | 2.6 | `x2` | [act6.js:53](../../../lab/content-phase5-3-a1/data/act6.js#L53)<br>[ch2-stage.js:450](../../../js/ch2-stage.js#L450) |
+| `2-x2-white` | 白くなる名札 | 呼びかけた名札から、オーケの字が抜けて白くなる。 | 金枠 | 4.2 | `x2` | [act6.js:59](../../../lab/content-phase5-3-a1/data/act6.js#L59)<br>[ch2-stage.js:473](../../../js/ch2-stage.js#L473) |
+| `2-x2-principal` | 教室へ入る校長 | 廊下にいた校長が、教室へ踏みこむ。 | 舞台 | 2.4 | `x2` | [ch2-acting.js:425](../../../js/ch2-acting.js#L425)<br>[act6.js:61](../../../lab/content-phase5-3-a1/data/act6.js#L61) |
+| `2-x2-seat` | 隣にいすを引くニルス | ニルスがオーケの隣へ歩き、いすを引く。 | 舞台 | 2.6 | `x2` | [act6.js:64](../../../lab/content-phase5-3-a1/data/act6.js#L64)<br>[ch2-stage.js:454](../../../js/ch2-stage.js#L454) |
+| `2-x2-tune` | 教室で歌う四つの音 | 談話室と同じ節で、ロッタがオーケを呼ぶ。 | 舞台 | 2.2 | `x2` | [act6.js:68](../../../lab/content-phase5-3-a1/data/act6.js#L68)<br>[ch2-stage.js:406](../../../js/ch2-stage.js#L406) |
+| `2-x2-finger` | ほんの少し動く指 | 歌に、オーケの指先だけがこたえる。 | 金枠 | 2.8 | `x2` | [act6.js:70](../../../lab/content-phase5-3-a1/data/act6.js#L70)<br>[ch2-stage.js:452](../../../js/ch2-stage.js#L452) |
+| `2-x2-end` | 第二章の結び | 暗転のあと、章の結びの題字。画面の文字（DOM）で出すため、本編相当だけで確認する。 | 舞台 | 3.8 | `x2` | [act6.js:75](../../../lab/content-phase5-3-a1/data/act6.js#L75)<br>[ch2-stage.js:461](../../../js/ch2-stage.js#L461) |
+| `2-xx-beside` | 四皿のスープ | 自由時間。オーケのそばに座ると、四人の前に四皿のスープ。 | 金枠 | 3.4 | `xx` | [ch2-play.js:91](../../../js/ch2-play.js#L91)<br>[ch2-stage.js:451](../../../js/ch2-stage.js#L451) |
 | `2-s-board` | ◇ 黒板の「春は？」 | 朗読の時間のあと、黒板にリヴの字が残る。 | 舞台 | 2.0 | `e1` | [ch2-details.js:113](../../../js/ch2-details.js#L113)<br>[sides.js:33](../../../lab/content-phase5-3-a1/data/sides.js#L33) |
 | `2-s-kitten1` | ◇ 屋根の雪からコケ | 名前を呼ぶと、屋根の雪から子ネコが顔を出す。 | 舞台 | 1.8 | `e1` | [ch2-details.js:119](../../../js/ch2-details.js#L119)<br>[sides.js:61](../../../lab/content-phase5-3-a1/data/sides.js#L61) |
 | `2-s-kitten2` | ◇ 空の樽からコイシ | 空の樽のなかから、小石もようの子ネコ。 | 舞台 | 1.8 | `e1` | [ch2-details.js:119](../../../js/ch2-details.js#L119)<br>[sides.js:62](../../../lab/content-phase5-3-a1/data/sides.js#L62) |
 | `2-s-kitten3` | ◇ はしごの上のコショウ | はしごのてっぺんで、くしゃみをした子ネコ。 | 舞台 | 1.8 | `e1` | [ch2-details.js:119](../../../js/ch2-details.js#L119)<br>[sides.js:71](../../../lab/content-phase5-3-a1/data/sides.js#L71) |
 | `2-s-paws` | ◇ 帳面にのこる足あと | ミケと三匹の子ネコが、名札帳に前足をのせる。 | 金枠 | 2.4 | `e1` | [ch2-details.js:121](../../../js/ch2-details.js#L121)<br>[sides.js:75](../../../lab/content-phase5-3-a1/data/sides.js#L75) |
-| `2-s-reel` | ◇ 海へのびる糸まき | 糸まきが糸をひとすじのばしながら、遠い港の兄のもとへ飛ぶ。 | 舞台 | 1.7 | `e1` | [ch2-play.js:283](../../../js/ch2-play.js#L283)<br>[ch2-stage.js:274](../../../js/ch2-stage.js#L274) |
+| `2-s-reel` | ◇ 海へのびる糸まき | 糸まきが糸をひとすじのばしながら、遠い港の兄のもとへ飛ぶ。 | 舞台 | 1.7 | `e1` | [ch2-play.js:295](../../../js/ch2-play.js#L295)<br>[ch2-stage.js:280](../../../js/ch2-stage.js#L280) |
 | `2-s-parcel` | ◇ 糸の先の小包 | 糸をたぐったペッテルの手に、兄からの小包がとどく。 | 舞台 | 2.4 | `e1` | [ch2.js:102](../../../js/ch2.js#L102)<br>[sides.js:97](../../../lab/content-phase5-3-a1/data/sides.js#L97) |
 | `2-s-crown` | ◇ 星のない七本目 | 校長の髪かざり。七本目の先だけ、針金がむきだしになっている。 | 金枠 | 2.0 | `e1` | [ch2-details.js:112](../../../js/ch2-details.js#L112)<br>[sides.js:107](../../../lab/content-phase5-3-a1/data/sides.js#L107) |
 | `2-s-crown-star` | ◇ 七本目にもどる星 | 氷の中で見つけた小さな星を、校長が七本目の先へつける。 | 金枠 | 2.6 | `e1` | [ch2-details.js:112](../../../js/ch2-details.js#L112)<br>[sides.js:113](../../../lab/content-phase5-3-a1/data/sides.js#L113) |
-| `2-s-page` | ◇ もどった字と返る本 | うすれた見出しに「アク」の字がもどり、本が見習い司書リブラのもとへ飛んで帰る。 | 舞台 | 3.2 | `e1` | [ch2-play.js:285](../../../js/ch2-play.js#L285)<br>[ch2-play.js:287](../../../js/ch2-play.js#L287) |
+| `2-s-page` | ◇ もどった字と返る本 | うすれた見出しに「アク」の字がもどり、本が見習い司書リブラのもとへ飛んで帰る。 | 舞台 | 3.2 | `e1` | [ch2-play.js:297](../../../js/ch2-play.js#L297)<br>[ch2-play.js:299](../../../js/ch2-play.js#L299) |
 | `2-s-folded` | ◇ 羽のかたちの名札 | 四つに折った紙をひらくと、折り目が「リブラ」の三文字になる。 | 舞台 | 5.0 | `e1` | [ch2.js:102](../../../js/ch2.js#L102)<br>[sides.js:140](../../../lab/content-phase5-3-a1/data/sides.js#L140) |
 | `2-s-hide` | ◇ 六人いっせいの返事 | 名札で呼ばれたかくれんぼ組が、雪の下や木のかげから一度に返事をする。 | 舞台 | 2.2 | `e1` | [ch2-details.js:115](../../../js/ch2-details.js#L115)<br>[sides.js:160](../../../lab/content-phase5-3-a1/data/sides.js#L160) |
 | `2-s-peek` | ◇ 片目をあけたカゲヒョウ | おにになった大きな猫。目をつぶったふりで、左の目だけうっすらあいている。 | 舞台 | 2.0 | `e1` | [ch2-details.js:116](../../../js/ch2-details.js#L116)<br>[sides.js:182](../../../lab/content-phase5-3-a1/data/sides.js#L182) |
@@ -211,10 +226,10 @@ python -m http.server 8000 --bind 127.0.0.1
 | `start` | 0秒にする合図。`line` その台詞の直前、`after` その台詞の直後、`cue` `@cue`、`call` 本編の関数、`top` 場面の頭 |
 | `dur`・`poster` | 長さと、中間・一覧に使う見どころの秒 |
 | `lines`・`read` | 続けて送る台詞の数（省くと1）と、読み終えてから送るまでの秒 |
-| `fixture` | 場面を整える再現データ。`flags`・`without`・`values`・`side`・`beasts`・`words` は記録に、`stage(H, C)` は舞台に効く |
+| `fixture` | 場面を整える再現データ。`flags`・`without`・`values`・`side`・`beasts`・`words`・`tags` は記録に、`stage(H, C)` は舞台に効く |
 | `art`・`call` | `ファイル#目印`。目印はそのファイルに一度は現れる文字列 |
 
-第二章の記録は、その場面までの台本の `@set`・`@tag`・`@give` をなぞって作る。台本に書かれない遊び手の結果だけを [projector.js](../shorts/projector.js) の `done` に足す。
+第二章の記録は、その場面までの台本の `@set`・`@tag`・`@give` をなぞって作る。台本に書かれない遊び手の結果だけを [projector.js](../shorts/projector.js) の `winterRecord` で補う。
 
 ## 検査
 
@@ -224,7 +239,8 @@ python lab/cinematics/tools/shorts.py
 python lab/cinematics/tools/shorts_screen.py
 python lab/cinematics/tools/shorts_compare.py --out tmp/<工程>/<担当>/parity --part 0
 python lab/cinematics/tools/shorts_compare.py --out tmp/<工程>/<担当>/parity --part 1
-python lab/cinematics/tools/shorts_compare.py --out tmp/<工程>/<担当>/poster --poster
+python lab/cinematics/tools/shorts_compare.py --out tmp/<工程>/<担当>/poster --all-posters --part 0 --windows 1
+python lab/cinematics/tools/shorts_compare.py --out tmp/<工程>/<担当>/poster --all-posters --part 1 --windows 1
 ```
 
 | 道具 | 調べること |
@@ -232,7 +248,7 @@ python lab/cinematics/tools/shorts_compare.py --out tmp/<工程>/<担当>/poster
 | `shorts_audit.cjs` | 目印切れ、本編に増えた合図・挿絵の登録漏れ、一覧の絵の不足 |
 | `shorts.py` | 全作品を1コマずつ最後まで映し、巻き戻した絵が同じか。例外・読み込みの失敗・真っ暗な終わりがないか |
 | `shorts_screen.py` | 一覧・再生・シーク・拡大・PNG・URL・画面の大きさを、実際のクリックとキーで操作 |
-| `shorts_compare.py` | 手を加えていない本編を実時間で動かし、同じ台詞の画面と並べる。`--poster` は金枠と大きな挿絵を見どころの時刻で比べる。差が大きいものは画像を目で見る |
+| `shorts_compare.py` | 本編を実時間で動かし、同じ合図からの絵、話者・台詞・会話窓・画布の位置と寸法を比べる。標準では終わりのコマを比べる。見どころの時刻で調べる場合は、金枠と大きな挿絵だけなら `--poster`、舞台を含めるなら `--all-posters`。差が大きいものは画像を目で見る |
 
 ブラウザを使う三つは Python、Playwright、Edge が要り、配信は自分で始めて自分で閉じる。作品IDを並べると、その作品だけを調べる（操作の検査を除く）。全作品の検査は一つずつ走らせる。重ねると Windows の接続の枠が尽き、`ERR_NO_BUFFER_SPACE` が出ることがある。
 
@@ -257,7 +273,7 @@ python lab/cinematics/tools/shorts_compare.py --out tmp/<工程>/<担当>/poster
 
 ## 本編側への申し送り
 
-今回、`js/` と章のデータは一行も変えていない。統合が落ち着いたら、次を移すと直しやすくなる。
+制作室は本編の台本と描画関数を参照している。次の整理は将来の候補に残す。
 
 | 場所 | いま | 移すなら |
 |---|---|---|
@@ -265,20 +281,18 @@ python lab/cinematics/tools/shorts_compare.py --out tmp/<工程>/<担当>/poster
 | `js/ch2-acting.js`・`js/ch2-details.js` | 台詞の一節 `text.includes('…')` で挿絵を出す | 台本の `@cue` に移すと、台詞を直しても絵が外れない |
 | `js/cast.js` の `line` | 第一章の仕草を台詞の一節で選ぶ | 同上 |
 
-## 並行作業の取り込み
+## Phase 5.13-B の統合と検証（v0.8.2）
 
-5.12-A-2（`phase5-12-a2/opening` d2023cf）と 5.12-A-3（`phase5-12-a3/lantern` ec47bf0）のコミット済みの状態に、この制作室を重ねて予行した。**`lab/cinematics/` はどちらも変えていないので、ファイルの競合はない。**台帳の追従だけが要る。
+5.13-A の95作品から本編で使わなくなった当番表と影の合図の3作品を一覧画像とともに外し、18作品を加えた。通常ムービー2作品は従来どおり。
 
-1. 2工程を統合した後に、このブランチを統合する。
-2. `node lab/cinematics/tools/shorts_audit.cjs` を走らせる。「未登録」は足す、「目印が見つかりません」は直すか外す。
-3. 下の表を台帳に反映し、`shorts.py --images <管理ID…>` で一覧の絵を撮る。
-4. 検査を通し、`--write` で一覧を書きなおす。
+| 取り込み元 | 追加 | 試写での再現 |
+|---|---:|---|
+| 5.12-A-2 | 6 | 窓の霜と字、雪玉とモルテン先生の登場、フィンとロッタの名札。名札は本編で本人を選んだときと同じ `signature` を使う。二人の札をそろえてニルスに頼んだところから袖の場面へ進む。 |
+| 5.12-A-3 | 12 | 日暮れから最初の返事までの6作品、翌朝の当番表、塔から寮を見る4作品、帰還した夜。手を振る動きは談話室と塔の両方で登録し、それぞれの場所から映す。 |
 
-| 取り込み元 | 予行の結果 | 台帳ですること |
-|---|---|---|
-| 5.12-A-2（序盤） | 今の95作品はすべてそのまま映る | 新しい合図 `frost`・`frostLetter`（霜の窓）、`snowthrow`（雪玉）、`mortenIn`（モルテン先生の登場）、`finTag`・`lottaTag`（名札）を `w1`〜`w3` あたりの物語の順に足す |
-| 5.12-A-3（ランタン） | 92作品はそのまま映る。無くなった合図の3作品だけが映らない | `2-e1c-mark`・`2-e1c-panes`・`2-j7-shadow` を外し、`images/shorts/` の同じ名の絵も消す。新しい合図 `solsticeDusk`・`towerWindow`・`waveWindow`・`replyUp`・`replyDown`・`replyAgain`・`waitingWindow`・`dormCall`・`dormJoy`・`welcomeLight` と挿絵 `dutySheet` を足す |
-
-- A-3 はランタンを上げる・下げる状態を記録に持つ。台本に書かれない結果が要る場面は、`fixture` か [projector.js](../shorts/projector.js) の `done` で整える。
-- A-2 と A-3 は `js/ch2-stage.js`・`js/ch2-art.js`・`data/act1.js` などを両方が変えている。そこは2工程どうしの統合で解き、制作室はその結果を読むだけにする。
-- 予行はコミット済みの内容で行った。その後に変わった分は、手順2の検査が挙げる。
+- 朝の窓と日暮れの窓は本編の中庭と噴水を共有する。試写用の記録では、魔法の直後の `marketLamp` と `towerLamp` に炎と浮遊の状態を渡す。遠くの返事の時刻と向きは本編の演出に従う。
+- 制作室と一覧画像、試写の舞台を v0.8.2 の識別子で読み直す。本編の読み込み順は引き続き本編の `index.html` に従う。
+- `shorts_audit.cjs --write` で一覧を更新した。110作品の描画・呼び出し位置310件を確認し、合図・台詞・挿絵は登録95種と除外理由を記した15種。目印切れ、登録漏れ、一覧画像の過不足は0件。
+- Edge の専用環境で `shorts.py` を使い、110作品を1/60秒ずつ最後まで再生。全件で例外・読み込み失敗・終端の暗転なし。見どころと最後へ戻したとき、480×270 の比較で色差が閾値を超えた画素は最大9個（約0.007%、許容0.2%）。107作品はどちらの時点でも0個だった。
+- 本編と制作室を同じ試写用の記録から始め、1600×900 で各作品の見どころを比較した（`shorts_compare.py --all-posters`）。話者名の取得先を修正し、読み待ちの途中で次の台詞まで進めてしまう検査の誤りを修正。連続する台詞を送る9作品を再検査し、110作品の話者・本文と、会話本文・画布の位置と寸法が一致した。
+- 絵は800×450に縮め、RGB各色の差の絶対値を明度に換算して24を超えた画素を数えた。割合の中央値は0.685%、今回加えた18作品は最大2.10%。4%以上の5作品は並べた絵を目でも確認した。`1-b2-words`（25.27%）は飛び立つ字の乱数、`1-v2-float`（7.79%）と `1-a1-string`（5.59%）は浮く高さ、`2-j1b-fist`（6.02%）は紙へ寄るカメラ、`2-j2-cart`（4.12%）は吹雪の位置に差があった。実時間の本編と固定刻みの制作室では動きの位相に差が出る。全コマの画素一致や実機での計測は対象外。

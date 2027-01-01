@@ -3,6 +3,7 @@
 (() => {
   const data='lab/content-phase5-3-a1/data/', acting='js/ch2-acting.js#', details='js/ch2-details.js#',
     cues='js/ch2-stage.js#', art='js/ch2-art.js#', magic='js/ch2-magic.js#';
+  const light='js/ch2-lantern.js#',frame=[240,26,1120,630];
   Shorts.add(2,[
   // ---- 雪 ----
   {
@@ -10,6 +11,26 @@
     scene:'第一章の中庭から、寮の窓ごしに葉が落ち、初雪がふるまで。そのまま章題へ。',
     run:{part:'intro'}, start:{cue:'white'}, dur:22, poster:15,
     art:[cues+'B.season = async',art+'A.firstSnow'], call:[data+'act1.js#@cue white']
+  },{
+    id:'2-w1-frost', name:'霜がほどける窓', place:'lounge', step:'w1', kind:'window',
+    scene:'左の窓の霜がとけ、雪をかぶった中庭の噴水と塔が見える。',
+    run:{part:'outro'}, start:{cue:'frost'}, dur:3.2, poster:2.4,
+    art:[art+'function frostView('], call:[data+'act1.js#@cue frost',cues+'frost:async']
+  },{
+    id:'2-w1-letter', name:'ガラスに残った字', place:'lounge', step:'w1', kind:'window',
+    scene:'霜がとけた窓に、まだ習っていない字だけが浮かぶ。フィンが帳面に写す。',
+    run:{part:'outro'}, start:{cue:'frostLetter'}, dur:2.5, poster:1.4,
+    art:[art+'A.frostLetter=',art+'function frostView('], call:[data+'act1.js#@cue frostLetter']
+  },{
+    id:'2-w2-snowthrow', name:'アクセルの雪玉', place:'court', step:'w2', kind:'stage', focus:[86,10,1256,706],
+    scene:'アクセルが手でにぎって投げた雪玉が、弧をえがいてフィンの顔に命中する。',
+    run:{part:'intro'}, start:{cue:'snowthrow'}, dur:3.2, poster:.91,
+    art:[acting+'A.snowThrow=',acting+'const caked='], call:[data+'act1.js#@cue snowthrow',cues+'snowthrow:async']
+  },{
+    id:'2-w2-morten', name:'雪合戦に来た先生', place:'court', step:'w2', kind:'stage', focus:[764,120,836,470],
+    scene:'三巡より早く雪合戦が終わった時。モルテン先生が右手から歩いてきて、手袋と帽子の山に気づく。',
+    run:{part:'outro'}, start:{cue:'mortenIn'}, dur:2.1, poster:1.2,
+    art:[cues+'mortenIn:async'], call:[data+'act1.js#@cue mortenIn']
   },{
     id:'2-w4-found', name:'毛布の下のオーケ', place:'lounge', step:'w4', kind:'stage', focus:[640,180,820,461],
     scene:'洗いものの毛布がうき、下で寝ていたオーケが起きて出てくる。',
@@ -21,10 +42,59 @@
     run:{part:'intro'}, start:{cue:'firstTag'}, dur:2.6, poster:1,
     art:[art+'function card('], call:[data+'act1.js#@cue firstTag',cues+'firstTag:()=>']
   },{
+    id:'2-w4-fin', name:'フィンのスプーン', place:'lounge', step:'w4', kind:'window',
+    scene:'フィンが一画ずつ自分の名前を書く。ふるえる線の横に小さなスプーン。',
+    fixture:{flags:['found','okeReply']},
+    run:{act:'signature',who:'fin'}, start:{cue:'finTag'}, dur:2.6, poster:1.96,
+    art:[art+'function ownTag('], call:[data+'tags.js#@cue finTag',cues+'finTag:()=>']
+  },{
+    id:'2-w4-lotta', name:'紙からはみ出すロッタの字', place:'lounge', step:'w4', kind:'window',
+    scene:'思いきり大きなロッタの名前。最後の一文字が名札を飛び出す。',
+    fixture:{flags:['found','okeReply'],tags:['fin']},
+    run:{act:'signature',who:'lotta'}, start:{cue:'lottaTag'}, dur:2.5, poster:1.8,
+    art:[art+'function ownTag('], call:[data+'tags.js#@cue lottaTag',cues+'lottaTag:()=>']
+  },{
     id:'2-w4-sleeve', name:'空欄と透ける袖', place:'lounge', step:'w4', kind:'window',
     scene:'名札を書きかけたニルスの袖口が、すうっと透けていく。舞台の立ち姿の手も同時に透ける。',
     run:{part:'outro'}, start:{cue:'sleeve'}, dur:3.4, poster:2,
     art:[cues+'sleeve=canvas.getContext',cues+'let sleeve;'], call:[data+'act1.js#@cue sleeve',cues+'sleeve:()=>']
+  },
+  // ---- 談話室から七つ目の塔へ ----
+  {
+    id:'2-w5-dusk', name:'冬至の飾りを作るうちに', place:'lounge', step:'w5', kind:'stage',
+    scene:'四人のいる談話室で日が暮れる。市のためのランタンが左の窓辺に置かれている。',
+    run:{part:'intro'}, start:{cue:'solsticeDusk'}, dur:3.1, poster:.35,
+    art:[light+'A.lanternUnder='], call:[data+'act1.js#@cue solsticeDusk']
+  },{
+    id:'2-w5-tower', name:'雪の中庭のむこう', place:'lounge', step:'w5', kind:'stage', focus:frame,
+    scene:'朝の窓からもう一度、中庭をのぞく。噴水の向こうに七つ目の塔の灯り。',
+    run:{part:'intro'}, start:{cue:'towerWindow'}, dur:2.8, poster:1.43,
+    art:[light+'function court(',light+'function closeWindow('], call:[data+'act1.js#@cue towerWindow']
+  },{
+    id:'2-w5-wave', name:'窓に向かって手を振る', place:'lounge', step:'w5', kind:'stage', focus:[116,40,1056,594],
+    scene:'遠くの誰かに見えるだろうか。ロッタが手を振って声を張り上げる。',
+    run:{part:'intro'}, start:{cue:'waveWindow'}, dur:2.1, poster:.76,
+    art:[light+'A.waveLotta='], call:[data+'act1.js#@cue waveWindow']
+  },{
+    id:'2-w5b-up', name:'灯りが浮いた！', place:'lounge', step:'w5b', kind:'stage', focus:frame,
+    scene:'右手前のランタンを浮かせて待つと、左奥の塔の小さな灯りも浮く。',
+    run:{part:'outro'}, start:{cue:'replyUp'}, dur:2.4, poster:1.56,
+    art:[light+'function remote(',light+'function closeWindow('], call:[data+'act1.js#@cue replyUp']
+  },{
+    id:'2-w5c-down', name:'また、ぼくたちのあとだ', place:'lounge', step:'w5c', kind:'stage', focus:frame,
+    scene:'ノン・ルフで下ろしたランタン。塔の灯りも少し遅れて下りる。',
+    run:{part:'outro'}, start:{cue:'replyDown'}, dur:2.1, poster:1.31,
+    art:[light+'function remote(',light+'function closeWindow('], call:[data+'act1.js#@cue replyDown']
+  },{
+    id:'2-w5d-again', name:'もう一度、ふわっと', place:'lounge', step:'w5d', kind:'stage', focus:frame,
+    scene:'もう一度上げると向こうも上がる。オーケが、返事だと気づく。',
+    run:{part:'outro'}, start:{cue:'replyAgain'}, dur:2.3, poster:1.07,
+    art:[light+'function remote(',light+'function closeWindow('], call:[data+'act1.js#@cue replyAgain']
+  },{
+    id:'2-o1-duty', name:'オーケが描いたランタン', place:'lounge', step:'o1', kind:'cut',
+    scene:'次の朝。当番表に、ゆうべ決めた「ここにいるよ」の合図が描いてある。',
+    run:{part:'intro'}, start:{cue:'dutySheet'}, dur:2.6, poster:1.4,
+    art:[light+'A.dutySheet='], call:[data+'act2.js#@cue dutySheet',cues+'dutySheet:()=>']
   },
   // ---- 塔の夜（一〜二層） ----
   {
@@ -122,16 +192,6 @@
     scene:'父の赤い荷車と、母の鈴のそり。明日の夕方に西口で、と書かれた手紙。',
     run:{part:'intro'}, start:{cue:'letters'}, dur:2.2, poster:1.1,
     art:[art+"if(id==='letters')"], call:[data+'act4.js#@cue letters',cues+"letters:()=>"]
-  },{
-    id:'2-e1c-mark', name:'当番表の四人の印', place:'lounge', step:'e1c', kind:'cut',
-    scene:'冬至の夜の当番の欄に、四人で決めた灯りの印。',
-    run:{part:'intro'}, start:{cue:'mark'}, dur:1.5, poster:.7,
-    art:[art+"if(id==='mark')"], call:[data+'act4.js#@cue mark',cues+"mark:()=>"]
-  },{
-    id:'2-e1c-panes', name:'窓を横切る影', place:'lounge', step:'e1c', kind:'stage', focus:[1020,90,560,315],
-    scene:'談話室の灯りで合図すると、遠い塔の窓を女の人の影が横切る。',
-    run:{cue:'shadow'}, start:{cue:'shadow'}, dur:1.6, poster:.8,
-    art:[art+"if(id==='panes')"], call:["js/ch2-play.js#set('silhouette');await B.cue('shadow')",cues+"vignette('panes',1550)"]
   },
   // ---- 冬至 ----
   {
@@ -233,10 +293,25 @@
     run:{part:'outro'}, start:{cue:'mirror3'}, dur:3, poster:1.2,
     art:[cues+'function reflect('], call:[data+'act5.js#@cue mirror3',cues+'mirror3:async']
   },{
-    id:'2-j7-shadow', name:'影でする返事', place:'tw7', step:'j7', kind:'stage', focus:[260,40,1160,652],
-    scene:'塔の主が三つの窓の前をゆっくり横切り、灯りを影でさえぎって合図を返す。',
-    run:{part:'intro'}, start:{cue:'shadow'}, dur:4, poster:2.4,
-    art:[cues+'shadow:async'], call:[data+'act5.js#@cue shadow']
+    id:'2-j7-wait', name:'窓辺の女の人', place:'tw7', step:'j7', kind:'stage',
+    scene:'欠けた星が光る。帰り道を照らす大きな灯りのそばに、女の人の影。寮のランタンはまだ窓台にある。',
+    run:{part:'intro'}, start:{cue:'waitingWindow'}, dur:2.4, poster:1.1,
+    art:[light+'function dorm(',light+'A.lanternUnder='], call:[data+'act5.js#@cue waitingWindow']
+  },{
+    id:'2-j7-call', name:'寮からの「ここにいるよ」', place:'tw7', step:'j7', kind:'stage', focus:frame,
+    scene:'今度は塔から寮を見下ろす。窓辺で待っていたオーケが先にランタンを浮かせる。',
+    run:{part:'intro'}, start:{cue:'dormCall'}, dur:2.9, poster:1.91,
+    art:[light+'function dorm(',light+'function closeWindow('], call:[data+'act5.js#@cue dormCall']
+  },{
+    id:'2-j7-wave', name:'塔から手を振るロッタ', place:'tw7', step:'j7', kind:'stage', focus:[0,38,1032,580],
+    scene:'フィンが塔の小さなランタンを浮かせると、ロッタがオーケに向かって手を振る。',
+    run:{part:'outro'}, start:{cue:'waveWindow'}, dur:2.2, poster:1.2,
+    art:[light+'A.waveLotta='], call:[data+'act5.js#@cue waveWindow']
+  },{
+    id:'2-j7-joy', name:'うれしくて何度も', place:'tw7', step:'j7', kind:'stage', focus:frame,
+    scene:'左手前のランタンに返事をもらったオーケ。右奥の窓で灯りが何度もはずむ。',
+    run:{part:'outro'}, start:{cue:'dormJoy'}, dur:3.4, poster:1.64,
+    art:[light+'function remote(',light+'function closeWindow('], call:[data+'act5.js#@cue dormJoy']
   },{
     id:'2-j7-wick', name:'いちばん遠い灯り', place:'tw7', step:'j7', kind:'cut',
     scene:'オーケの合図を見とどけて、窓のランプの芯に寄る。',
@@ -294,6 +369,11 @@
   },
   // ---- 返事のない朝 ----
   {
+    id:'2-x1-welcome', name:'帰ってきた夜', place:'lounge', step:'x1', kind:'stage', focus:frame,
+    scene:'談話室でオーケがランタンを上げてみせる。塔から今夜も返事が届く。',
+    run:{part:'intro'}, start:{cue:'welcomeLight'}, dur:2.9, poster:1.58,
+    art:[light+'function remote(',light+'function closeWindow('], call:[data+'act6.js#@cue waitingWindow',data+'act6.js#@cue welcomeLight']
+  },{
     id:'2-x1b-write', name:'腕への代筆', place:'lounge', step:'x1b', kind:'window',
     scene:'フィンが、名札をお手本にオーケの腕へ名前を書く。最後の線を手首までのばす。',
     run:{part:'outro'}, start:{cue:'writeArm'}, lines:2, dur:4.6, poster:1.8,

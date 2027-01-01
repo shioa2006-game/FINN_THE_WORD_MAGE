@@ -135,9 +135,9 @@
 
   // ---- 試写用の記録 ----
   // 第二章は、そこまでの台本の印・名札・品をなぞって「その場面に来た時」の記録を作る。
-  // 台詞にない遊び手の結果（灯した形、選んだ飾りなど）だけを done に書く。
+  // 台詞にない遊び手の結果（集めた札、選んだ飾りなど）だけを done に書く。
   const done={
-    w3c:{lessonDone:1},w4:{found:1,okeReply:1},w5d:{signal:5},o1c:{doorOpen:1},o2c:{packed:1},o3b:{voice_sent:1},
+    w3c:{lessonDone:1},w4:{found:1,okeReply:1,nilsBlank:1},o1c:{doorOpen:1},o2c:{packed:1},o3b:{voice_sent:1},
     m1:{starLit:1,pale2:1,stars:[{light:1,fly:1},{light:1,fly:1},{light:1,fly:1}]},
     q2:{copiedLight:1,catchLight:1},q4:{staff_real:1},j2:{snowclear:1,passed1:1,passed2:1},j3:{shownMagic:1},j3b:{depart:1},
     j5b:{signed:1},j6b:{mirror3:1},j7:{staffWorn:1},y2:{leaveHome:1},x1:{lastDay:1},x1b:{wroteArm:1},x2:{awake:1,white_pupilB:1}
@@ -147,11 +147,16 @@
     const s=H.chapters.get(2).carry(H.newState()),w=B.world();
     H.chapters.select(s);H.S=s;
     const put=(k,v)=>{if(s.f[k]===undefined)s.f[k]=v??(s.f.day||1);};
+    const tag=id=>{if(!s.tags.includes(id))s.tags.push(id);};
+    const complete=id=>{
+      for(const k in done[id])put(k,done[id][k]);
+      if(id==='w4'){tag('fin');tag('lotta');}
+    };
     const follow=txt=>{
       for(const line of C.flow(typeof txt==='function'?txt(w):txt||'',w)){
         const {cmd,a}=C.parse(line);
         if(cmd==='set')put(a[0]);
-        if(cmd==='tag'&&!s.tags.includes(a[0]))s.tags.push(a[0]);
+        if(cmd==='tag')tag(a[0]);
         if(cmd==='give'&&!s.bag.includes(a[0]))s.bag.push(a[0]);
       }
     };
@@ -164,14 +169,22 @@
       if(part.id===e.step){
         // 場面の終わりを映すときは、この場面の始まりの会話まで済ませておく。
         if(e.run.part!=='intro'){follow(part.intro);if(part.fight)put('f_'+part.fight);}
-        if(e.run.part==='outro')for(const k in done[part.id])put(k,done[part.id][k]);
+        if(e.run.part==='outro')complete(part.id);
         break;
       }
       follow(part.intro);if(part.fight)put('f_'+part.fight);
-      for(const k in done[part.id])put(k,done[part.id][k]);
+      complete(part.id);
       follow(part.outro);put('ok_'+part.id);
     }
     if(s.step!==e.step)throw Error('進行ID '+e.step+' が本編にありません');
+    for(const id of e.fixture?.tags||[])tag(id);
+    // 魔法をかけた直後の台本。向こうの反応は本編側で進行段階と合図から描く。
+    if(['w5b','w5c','w5d'].includes(e.step))
+      s.ents.lounge={marketLamp:{s:{fire:1,up:+(e.step!=='w5c')}}};
+    if((e.step==='j7'&&e.run.part==='outro')||e.step==='j7b')
+      s.ents.tw7={towerLamp:{s:{fire:1,up:1}}};
+    if(e.step==='x1'||e.step==='x1b')
+      s.ents.lounge={marketLamp:{s:{fire:1,up:+(e.step!=='x1')}}};
     return s;
   }
   function record(e){

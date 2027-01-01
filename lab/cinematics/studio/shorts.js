@@ -32,7 +32,7 @@
   }
   async function load(){
     unmount();
-    reel=document.createElement('iframe');reel.title='試写の舞台';reel.tabIndex=-1;reel.src='shorts/stage.html';
+    reel=document.createElement('iframe');reel.title='試写の舞台';reel.tabIndex=-1;reel.src='shorts/stage.html?v=0.8.2';
     const loaded=new Promise(r=>{reel.onload=r;});
     $('stage').append(reel);fit();
     await loaded;

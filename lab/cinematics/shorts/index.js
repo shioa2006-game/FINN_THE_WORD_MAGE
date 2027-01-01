@@ -2,7 +2,7 @@
 window.Shorts={
   list:[],
   // 一覧の絵を撮り直したら替える。
-  thumbs:'513a',
+  thumbs:'0.8.2',
   add(chapter,entries){for(const e of entries)this.list.push({chapter,lines:1,poster:e.dur*.6,...e});},
   get(id){return this.list.find(e=>e.id===id);}
 };

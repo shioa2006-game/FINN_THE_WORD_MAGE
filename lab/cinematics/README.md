@@ -1,13 +1,13 @@
 # 言葉の魔法使いフィン　ムービー制作室
 
-**Phase 4.8-A / B**　[制作室を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　・　[「旅立ち」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&view=1&play=1)　・　[「言葉が帰る夜」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&view=1&play=1)
+**Phase 5.13-B / v0.8.2**　[制作室を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　・　[「旅立ち」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&view=1&play=1)　・　[「言葉が帰る夜」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&view=1&play=1)
 
 > 「言葉が帰る夜」は第一章の終盤に触れる。v0.4.0 から2本とも[本編で上映](../../docs/phase4-8/README.md)。この制作室では引き続き任意のカットを試写できる。
 
 全章の**通常ムービー**（専用原画の上映）と**ショートムービー**（会話の中の短い動きと挿絵）を、ここで一元管理する。左上の「通常／ショート」で切り替える。
 
 - 通常ムービー　2作品 → [この下の一覧](#第一章ハルヴェルン魔法学院への旅立ち)
-- ショートムービー　第一章18作品・第二章77作品 → [一覧・確かめかた・足しかた](docs/SHORTS.md)
+- ショートムービー　第一章18作品・第二章92作品（計110作品） → [試写を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html) ・ [一覧・確かめかた・足しかた](docs/SHORTS.md)
 
 ## はじめかた
 
@@ -75,7 +75,7 @@ python -m http.server 8000 --bind 127.0.0.1
 |---|---|
 | [作画・演出設計](docs/ART.md) | 絵コンテ、原画との比較、初稿からの修正、評価のお願い |
 | [制作ガイド](docs/GUIDE.md) | 全章に共通の制作の原則、登録、カメラ、作画、字幕、音、撮影 |
-| [ショートムービー](docs/SHORTS.md) | 95作品の一覧、確かめかた、足しかた、検査、並行作業の取り込み |
+| [ショートムービー](docs/SHORTS.md) | 110作品の一覧、確かめかた、足しかた、検査、v0.8.2の統合結果 |
 | [技術検証](docs/VERIFICATION.md) | 動作、測定条件、メモリ、未確認点 |
 | [Phase 4.8-B-2の軽量化](docs/PERFORMANCE.md) | 2作品の同条件比較、画素検査、先読みの条件とメモリの上限 |
 | [本編統合ガイド](docs/INTEGRATION.md) | 本編からの呼び出し、終了時の復帰、失敗時の扱い |
