@@ -1,7 +1,7 @@
 /* 087　腕への代筆。腕の上の筆跡と090の名札で同じ一筆を使う。 */
 (() => {
   'use strict';
-  const {path:p,ellipse:e,at,clip,linear:lg,radial:rg,mix,ramp,register,write,paper}=window.HandStudy;
+  const {path:p,ellipse:e,at,clip,linear:lg,radial:rg,mix,ramp,register,write}=window.HandStudy;
   const {sin,PI}=Math;
   const outline='#411f26', ink='#783526', fold='#b25437', brass='#562519';
   const curve=(g,d,c,w=1.35)=>p(g,d,null,c,w);
@@ -278,36 +278,25 @@
   register('087',(g,t)=>{
     const sec=t*4.6, dip=ramp(sec,.16,.31), lift=ramp(sec,2.035,2.68);
     const press=dip*(1-lift),rest=ramp(sec,2.66,4.6);
-    // 見本の三姿勢の後、現行の結びと同じく一枚目の札と腕を照合する。
-    const pull=ramp(sec,3.09,3.75), reveal=ramp(sec,3.22,3.97);
-    if(reveal>0){
-      at(g,383-53*(1-reveal),146-112*(1-reveal),.704,-.03-.07*(1-reveal),()=>{
-        g.translate(-627,-260);
-        g.globalAlpha*=reveal;
-        paper(g,0,0,0);
-      });
-    }
-    at(g,0,45*reveal,1,0,()=>{
-      g.transform(1,.0014*sin(t*PI*2),0,1,0,0);
-      const surface=arm(g,press);
-      const [x,y,h]=write(g,sec);
-      // 濃い小さな影はペンの下へ。浮いたときは右へ離れ、薄くなる。
-      clip(g,surface,()=>at(g,x,y,1,-.265,()=>{
-        g.scale(1,.148);
-        const alpha=1-h/65;
-        e(g,74+h*.36,28+h*.5,76,74,rg(g,56,23,82,`rgba(128,49,29,${.32*alpha})`,'#68212a00'));
-        e(g,15+h*.33,5+h,19,29,rg(g,10,6,24,`rgba(62,20,26,${.5*alpha})`,'#67232000'));
-      }));
-      // 手首をしならせ、縦画の移動量が肘へ直接伝わらないようにする。
-      const tilt=-.04*dip-.112*press+.076*lift
-        -press*((y-368)*.0016+(x-445)*.00008)+.02*sin(PI*t*3);
-      const scale=1-.052*dip-.103*lift-.021*ramp(sec,1.64,1.99)*(1-lift);
-      at(g,x+231*pull,y-336*pull,scale,tilt+.08*pull,()=>{
-        g.translate(-303,-317);
-        sleeve(g);backHand(g,press);
-        at(g,303,317,1,-.706-.009*(1-press)+.006*rest,()=>nib(g,press));
-        frontHand(g);
-      });
+    g.transform(1,.0014*sin(t*PI*2),0,1,0,0);
+    const surface=arm(g,press);
+    const [x,y,h]=write(g,sec);
+    // 濃い小さな影はペンの下へ。浮いたときは右へ離れ、薄くなる。
+    clip(g,surface,()=>at(g,x,y,1,-.265,()=>{
+      g.scale(1,.148);
+      const alpha=1-h/65;
+      e(g,74+h*.36,28+h*.5,76,74,rg(g,56,23,82,`rgba(128,49,29,${.32*alpha})`,'#68212a00'));
+      e(g,15+h*.33,5+h,19,29,rg(g,10,6,24,`rgba(62,20,26,${.5*alpha})`,'#67232000'));
+    }));
+    // 手首をしならせ、縦画の移動量が肘へ直接伝わらないようにする。
+    const tilt=-.04*dip-.112*press+.076*lift
+      -press*((y-368)*.0016+(x-445)*.00008)+.02*sin(PI*t*3);
+    const scale=1-.052*dip-.103*lift-.021*ramp(sec,1.64,1.99)*(1-lift);
+    at(g,x,y,scale,tilt,()=>{
+      g.translate(-303,-317);
+      sleeve(g);backHand(g,press);
+      at(g,303,317,1,-.706-.009*(1-press)+.006*rest,()=>nib(g,press));
+      frontHand(g);
     });
-  });
+  },182/276); // 書き終えてペンを上げた3.033秒の姿勢を、4.6秒の終端まで保つ。
 })();

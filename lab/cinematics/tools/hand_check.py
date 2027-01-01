@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 from hand_study import IDS, ROOT, serve
 
 # 作画見本との対応点をフレーム単位で固定。開始・終端も別途確認する。
-POSES = {'043': [6, 49, 122], '087': [11, 65, 179], '090': [25, 114]}
+POSES = {'043': [6, 49, 122], '087': [11, 65, 182], '090': [25, 114]}
 LAST = {'043': 144, '087': 276, '090': 252}
 # 比較UIや現行の舞台を含めず、改善版1枚の描画を計測。1画素の同期読取を含める。
 BENCH = """([key,last])=>{
@@ -36,18 +36,19 @@ READY = """([key,f])=>{
 }"""
 
 
-# 白紙になった最初のコマ以降は、手・袖・紙も含めて全画素を比較する。
-STILL = """([last,pose])=>{
+# 動作が終わったコマから終端まで、手や道具も含めて全画素を比較する。
+STILL = """([key,first,last,pose])=>{
   const c=document.createElement('canvas');c.width=1024;c.height=512;
   const g=c.getContext('2d',{willReadFrequently:true});
   function pixels(f){
-    HandStudy.draw(g,'090',f/last);
+    HandStudy.draw(g,key,f/last);
     return new Uint32Array(g.getImageData(0,0,c.width,c.height).data.buffer);
   }
-  const ref=pixels(pose);
-  if(pixels(25).every((v,i)=>v===ref[i]))throw Error('名札の文字が変化しない');
-  for(let f=104;f<=last;f++){
-    if(pixels(f).some((v,i)=>v!==ref[i]))throw Error('白紙になった後の動き '+f);
+  const ref=pixels(last);
+  if(pixels(25).every((v,i)=>v===ref[i]))throw Error(key+' 開始時から静止');
+  if(pixels(pose).some((v,i)=>v!==ref[i]))throw Error(key+' 終端と指定姿勢が異なる');
+  for(let f=first;f<=last;f++){
+    if(pixels(f).some((v,i)=>v!==ref[i]))throw Error(key+' 静止後の動き '+f);
   }
 }"""
 
@@ -131,7 +132,6 @@ def verify(page,url,out,local):
         assert page.locator('#play').get_attribute('data-active')=='play'
         if local and key=='087':
             page.screenshot(path=out/'comparison'/'087-end.png',full_page=True)
-        if local and key=='087':
             page.fill('#frame','233')
             page.press('#frame','Enter')
             ready(page,key,233)
@@ -207,8 +207,10 @@ def main(out):
                 result['file' if local else 'http']=verify(page,url,out,local)
                 assert not errors,errors
                 if local:
-                    page.evaluate(STILL,[LAST['090'],POSES['090'][1]])
-                    print('090 白紙の104〜252コマは114コマ目と全画素一致')
+                    for key,first in [('087',182),('090',104)]:
+                        pose=POSES[key][-1]
+                        page.evaluate(STILL,[key,first,LAST[key],pose])
+                        print(f'{key} {first}〜{LAST[key]}コマは{pose}コマ目と全画素一致')
                     for key,last in LAST.items():
                         result[key]=page.evaluate(BENCH,[key,last])
                     (out/'timing.json').write_text(json.dumps(result,indent=2),encoding='utf-8')

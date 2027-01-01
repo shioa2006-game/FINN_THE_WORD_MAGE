@@ -94,9 +94,27 @@
     sheets.set(g,pair);
     return pair;
   }
-  function register(id,fn) {
+  // 動作を止める作品は終わりの姿勢を一度だけ描く。終端へ直接移動しても同じ絵を使う。
+  function holdAfter(fn,stop) {
+    const stills=new WeakMap();
+    return (g,t)=>{
+      if(t<stop)return fn(g,t);
+      const still=stills.get(g), {width,height}=g.canvas;
+      if(still && still.width===width && still.height===height){
+        g.drawImage(still,0,0,1024,512);
+        return;
+      }
+      fn(g,stop);
+      const image=document.createElement('canvas');
+      image.width=width;
+      image.height=height;
+      image.getContext('2d').drawImage(g.canvas,0,0);
+      stills.set(g,image);
+    };
+  }
+  function register(id,fn,stop) {
     if (painters.has(id)) throw Error('作画の二重登録 '+id);
-    painters.set(id,fn);
+    painters.set(id,stop===undefined?fn:holdAfter(fn,stop));
   }
   function draw(g,id,t) {
     const paint = painters.get(id);

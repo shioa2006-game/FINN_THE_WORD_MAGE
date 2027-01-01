@@ -253,15 +253,8 @@
       button(g,s?127:111,s?505:491);
     });
   }
-  // 白紙になった原画を画布ごとに一度だけ描く。再描画による輪郭の微細なちらつきも防ぐ。
-  const stills=new WeakMap();
+  const blank=.41;
   H.register('090',(g,t)=>{
-    const blank=.41;
-    const still=stills.get(g);
-    if(t>=blank && still && still.width===g.canvas.width && still.height===g.canvas.height){
-      g.drawImage(still,0,0,1024,512);
-      return;
-    }
     const fade=ramp(t,.13,blank);
     // 白紙になる瞬間に見本の1.900秒の傾きへ。以後は指も紙も動かさない。
     const sway=Math.sin(2*Math.PI*(1.9/4.2)*Math.min(1,t/blank));
@@ -274,12 +267,5 @@
         cuff(g,0,side);
       });
     });
-    if(t>=blank){
-      const image=document.createElement('canvas');
-      image.width=g.canvas.width;
-      image.height=g.canvas.height;
-      image.getContext('2d').drawImage(g.canvas,0,0);
-      stills.set(g,image);
-    }
-  });
+  },blank);
 })();
