@@ -1,5 +1,7 @@
 # Phase 5.12-A-1　物語を進める操作　v0.8.1
 
+> v0.8.1 の検証記録。[Phase 5.12-A-3](../phase5-12-a3/README.md) では w5d の選択を廃止。ランタンの状態に応じて自動で進み、残る9場面は従来の操作を保つ。
+
 2027-01-01。v0.8.0（`413e74e`）からの変更。第二章の攻略と結末を含む。
 
 [全章の原則](../../GAME_DESIGN.md) ・ [決定記録](../../story/07_DECISIONS.md#winter512) ・ [場面表](../../story/chapters/ch02/SCENES.md) ・ [制作室で選択肢を見る](../../lab/content-phase5-3-a1/index.html#book/decisions) ・ [保存と第一章](storage.md)

@@ -1,6 +1,6 @@
 /* 第二章『名の塔』。机の上の小物から遠い合図まで同じ型紙を使う。
  * 小道具は人物と同じ指先のサンプリングで、輪郭のすき間も判定する。
- * 西口の町並み、寮の窓は場面の静止層に焼き、変化する明かりをあとから重ねる。 */
+ * 西口の町並みは場面に焼く。冬の窓辺と灯火は ch2-lantern.js で描く。 */
 ((H,C,B) => {
   'use strict';
   if(!B?.ready) return;
@@ -24,15 +24,7 @@
   };
   const mask=(g,d,fn)=>{g.save();g.clip(P.path(d));fn();g.restore();};
   const glowAt=(g,x,y,n,f)=>{glow(g,x,y,n,'#ffa130',f*.6);glow(g,x,y,n*.56,gold,f*.8);};
-  const points=['M0-35 A35 35 0 1 1 -0.01 -35Z','M11-40C-41-40-51 29-8 38Q25 47 38 14C4 34-22-13 11-40Z',
-    'M0-44L12-15 44-13 20 8 27 39 0 22 -27 39 -20 8 -44-13 -12-15Z'];
-  const shape=(g,i,x,y,r,on=true,stroke=2)=>at(g,x,y,r/40,0,()=>{
-    p(g,points[i],on?low(g,-40,80,'#fff8d4','#fffffd','#ffe878'):'#192b56',on?'#ffc151':'#759fcc',stroke);
-    if(on)glowAt(g,0,0,89,.53);
-  });
-  function strip(g,n,x,y,width,rev=false){
-    for(let i=0;i<3;i++)shape(g,i,x+(rev?1-i:i-1)*width*.339,y,width*.139,n&(1<<i),4);
-  }
+  const paperStar='M0-44L12-15 44-13 20 8 27 39 0 22 -27 39 -20 8 -44-13 -12-15Z';
   const thread={pupilA:'#6ee3ff',lotta:'#ff8867',axel:'#ffd65d'};
   const ribbons={fin:'#f9c352',lotta:'#ff6e73',nils:'#8ce8ff'};
   A.cord=(g,id,pts)=>{
@@ -57,7 +49,7 @@
   };
   // 同じ編み目を選択判定のたびに描き直さず、水滴だけを手前に動かす。
   const pieces=new Map(),shades=new Map();
-  A.clearRoom=()=>{pieces.clear();shades.clear();A.served=A.handed=false;};
+  A.clearRoom=()=>{pieces.clear();shades.clear();A.resetLantern?.();A.served=A.handed=false;};
   function knit(g,q,t){
     const key=q.kind+'/'+q.d.owner+'/'+!!q.s.wet;
     let tile=pieces.get(key);
@@ -160,7 +152,7 @@
     const on=s.light;
     e(g,0,-97,6,6,null,honey,2.6);
     at(g,0,-51,1.12,.03*sin(t*3),()=>{
-      p(g,points[2],low(g,-38,75,...(on?['#fffcec','#fff9b1','#ffcb42']:['#f1dbc5','#cf9773','#ab5349'])),rim,3.3);
+      p(g,paperStar,low(g,-38,75,...(on?['#fffcec','#fff9b1','#ffcb42']:['#f1dbc5','#cf9773','#ab5349'])),rim,3.3);
       for(let i=0;i<5;i++)at(g,0,0,1,i*PI*.4,()=>{
         p(g,'M0 0L0-41L10-14Z',on?'#fffdfd':'#fff6d9');
         p(g,'M0-36V0L11 -13',null,on?'#f8b434':'#ac7148',1.3);
@@ -185,29 +177,7 @@
     p(g,'M-27 8L17-77',null,'#ffe7a0',2);
     P.glyph(g,'ruf',3,-53,22,ink,2);
   });
-  const shining=q=>C.lit(q.s) && !(A.shadow && Math.abs(q.x-A.shadow.x)<85);
-  function station(g,q,t){
-    const index=q.d.bit>>1,on=shining(q);
-    const d='M-52-14V-61A52 52 0 1 1 52-61V-14Q2 1 -52-14Z';
-    p(g,d,low(g,-115,110,'#246188','#18284d','#40254e'),ink,5);
-    p(g,d,null,gilt,2);
-    e(g,0,-60,45,45,on?'#9a533b':'#15223d','#dd8954',3.5);
-    shape(g,index,0,-60,34,on);
-    rr(g,-53,-14,106,14,6,metal(g,-50,100),rim,3);
-    for(const x of [-43,43])bead(g,x,-10,4);
-    if(on){
-      glowAt(g,0,-53,110,.44+.06*sin(t*3));
-      if(q.s.fire){
-        // 外枠は燃やさず、ガラスの奥の芯を見せる。
-        at(g,0,-18,[1,1+.14*sin(t*7)],0,()=>{
-          p(g,'M0 4Q-8 1-4 -6L-2-3L1-11Q10 1 0 4Z','#ffe67d','#c65222',1.5);
-          e(g,0,0,2,3,white);
-        });
-      }
-    }
-    else p(g,'M-39-87L-16-105M22-22L41-47',null,'#ecfaff8a',2.9);
-  }
-  for(const k of ['lampRound','lampMoon','lampStar'])define(k,station);
+
   define('wall5',g=>{
     const {arch,molding}=NorthPaint.brush(g,81),d=arch(0,-177,95,177);
     p(g,d,low(g,-175,175,'#391b3b','#da6758','#ffb044'),ink,4);
@@ -459,66 +429,7 @@
     }
     b.finish();
   }
-  const nearWindow=290;
-  // 二方から見る寮。厚い雪庇と破風、窓台の下の方杖を共通にする。
-  function gable(g,width,top,height,half){
-    at(g,0,top,[width/160,height/80],0,()=>{
-      const slope='M-169 4L0-78L169 4';
-      p(g,slope,null,'#120e25',20);p(g,slope,null,'#965944',12);
-      p(g,'M-163 9L0-68L164 10',null,'#eab87b',2.4);
-      p(g,'M-173 4L-18-77Q-3-89 16-80L175 2L131-9Q119-5 107-20Q86-18 66-39L5-66Q-47-34-66-41Q-83-26-109-21Q-119-8-147-6Z',
-        low(g,-80,83,white,'#d3eeff','#81a0ce'),'#bed6ee',2.1);
-      for(const s of [-1,1])at(g,0,0,[s,1],0,()=>{
-        p(g,'M111-18L115-1L119-16M137-8L140 19L144-6',ice);
-        p(g,'M18-58L57 2M91-22L76 0',null,'#b28258',4.5);
-      });
-    });
-    for(const s of [-1,1])at(g,s*(width-22),top+6,[s,1],0,()=>{
-      rr(g,-6,0,13,145,2,metal(g,-6,13),ink,2.4);
-      p(g,'M-8 21L-23 42M-7 83L-38 115M-7 110L-30 139',null,'#130f2a',6);
-      p(g,'M-10 22L-24 42M-9 84L-39 115',null,'#cc8b5a',2.5);
-    });
-    rr(g,-half-6,top+4,half*2+12,74,10,'#120e28');
-  }
-  function dorm(g,dark){
-    const b=NorthPaint.brush(g,406), d=b.arch(1197,35,257,404);
-    mask(g,d,()=>{
-      b.sky(dark);
-      b.fill(770,323,725,126,b.vert(323,120,'#7693b7','#3f5888','#89b3d6'));
-      village(g,1102,395,.46,dark);
-      for(let i=0;i<14;i++)b.pine(813+b.rand()*640,410,.33+b.rand()*.44);
-      // 廊下の向こうの窓と、さらに高い塔の窓。天窓の明かりは独立。
-      at(g,1058,nearWindow+9,1,0,()=>{
-        p(g,'M-142 128V-47L0-90 123-52V127Z',b.horiz(-133,240,'#172544','#48335a','#172442'),ink,4);
-        gable(g,128,-49,53,77);
-        b.beam(-123,25,238,12);
-        p(g,'M-114 40Q-35 21 7 33T107 34L74 44Q28 36-30 42Z',ice);
-        rr(g,-77,-42,154,65,9,'#172038',gilt,4);
-      });
-      at(g,1309,243,1,0,()=>{
-        b.pillar(0,-87,167,376);
-        p(g,'M-115-74L0-236L115-74Z',b.horiz(-113,227,'#114069','#88abed','#304574','#0e2046'),ink,4);
-        p(g,'M-58-88L0-229L65-88M0-214V-90',null,'#203254',4);
-        p(g,'M-113-82L0-236L112-82L50-143L6-213Q-2-193-22-177L-43-152L-69-124Z',ice);
-        for(let j=0;j<9;j++){
-          const y=-69+27*j;
-          line(g,[[-82,y],[82,y]],'#1b143f6c',2.4);
-          line(g,[[-82,y+2],[82,y+2]],'#fff6cd32',1.6);
-          for(let i=0;i<3;i++){
-            const x=-69+(j%2)*29+i*51;
-            line(g,[[x,y],[x,y+27]],'#1e18346c',2.2);
-          }
-        }
-        b.beam(-102,-91,204,18);
-        p(g,'M-82-73H82V-54L-82-68Z','#160e2966');
-        b.beam(-89,33,178,10);
-        rr(g,-76,-38,152,69,14,'#16213e',gilt,4);
-        e(g,0,-72,15,16,gold,ink,3); glowAt(g,0,-72,89,.98);
-      });
-    });
-    b.molding(d,37,true);b.beam(920,447,556,29);
-    b.rosette(1197,93,21);
-  }
+
   A.firstSnow=(g,s)=>{
     // ガラスの同じ一枚の中で、屋根の雪だけが増えていく。
     mask(g,'M815 254H994V426H815Z',()=>at(g,909,345,.62,0,()=>{
@@ -534,18 +445,14 @@
       glowAt(g,0,43,108,.63);
     }));
   };
-  // 窓と西口の専用静止層は表示中の一面だけを持つ。
+  // 西口の専用静止層は表示中の一面だけを持つ。
   A.plate=async(id,style)=>{
+    if(id==='lounge')await A.yardLights?.();
     if(id==='tw7'&&style==='dawn')return WinterGrounds.prepare(id,'watch');
-    if(id!=='west'&&!style?.startsWith('signal'))return WinterGrounds.prepare(id,style);
+    if(id!=='west')return WinterGrounds.prepare(id,style);
     const result=P.canvas(1600,900),g=result.getContext('2d');
     g.lineCap=g.lineJoin='round';
-    if(id==='west')west(g,style);
-    else{
-      g.drawImage(await WinterGrounds.prepare('lounge','day'),0,0);
-      if(style==='signal'){g.fillStyle='#1424576e';g.fillRect(0,0,1600,900);}
-      dorm(g,style==='signal');
-    }
+    west(g,style);
     return result;
   };
   function group(g,stars,x,y,z,t){
@@ -581,40 +488,7 @@
       });
     }
   }
-  // 遠くの寮は丸・月・星。足元の光は、それぞれの小窓から落ちる。
-  function lens(g,t){
-    const signal=w.F('signal')||0, dark=C.night(w);
-    const start=w.F('answered');
-    if(!signal||!dark)return;
-    at(g,816,264,1,0,()=>{
-      const b=NorthPaint.brush(g,84);
-      p(g,'M-328 160Q-255 54-19 62Q226 33 311 138Q63 177-328 160Z',low(g,61,100,'#d4edff','#718ec2','#15264800'));
-      for(let i=0;i<5;i++)for(const s of [-1,1])b.pine(s*(133+28*i),109+.9*i,.38+b.rand()*.38);
-      p(g,'M-169 111V-46L8-122 155-46V111Z',b.horiz(-150,304,'#2b264b','#684869','#193351'),ink,5);
-      gable(g,165,-44,88,124);
-      b.rosette(3,-77,19);
-      rr(g,-126,-46,251,113,17,'#183359',gilt,4);
-      strip(g,signal,0,6,218);
-      at(g,-157,82,.39,0,()=>{
-        if(!start)return WinterPeople.draw(g,'pupilB',t,'awake');
-        mask(g,'M-76-315H76V-184H31L28-99H56V0H-56V-99H-28L-31-184H-76Z',
-          ()=>WinterPeople.draw(g,'pupilB',t,'happy'));
-        for(const side of [-1,1])at(g,side*24,-163,[side,1],side*(.18+.27*sin(t*7)),()=>{
-          for(const [col,r] of [[ink,25],['#384777',19]])p(g,'M-2 0L43-32L50-75',null,col,r);
-          p(g,'M38-61L58-58M39-66L59-63',null,gilt,3);
-          e(g,51,-82,12,16,'#fee1ab',ink,4);
-        });
-      });
-      b.beam(-183,70,357,17);
-      p(g,'M-207 112Q-183 98-98 109T45 106T171 103L188 122H-210Z',low(g,96,29,'#f3fbff','#92a4ce','#7488bf70'));
-      if(start)group(g,w.F('stars'),0,111,.37,t);
-    });
-    for(const id of C.lamps){
-      const q=w.g(id);
-      if(!q || !shining(q))continue;
-      at(g,q.x,q.y+36,[1.45,.48],-.04,()=>shape(g,q.d.bit>>1,0,0,38,true));
-    }
-  }
+
   // 二層正面の戸。柱の間に納め、奥のびんの棚とは独立に描く。
   function bellDoor(g,opened){
     at(g,800,401,1,0,()=>{
@@ -904,10 +778,10 @@
     });
   }
   // 会話中も世界の状態を直接読む。点灯予告や別の場面で保存した印とは分けている。
-  let echo=0,replied=0,since=-1,firstTime=0;
+
   A.under=(g,t,style)=>{
     const id=W.place,step=w.step;
-    if(C.night(w)&&!C.places[id]?.tower&&!['night','lit','festival','storm','signal'].includes(style)){
+    if(C.night(w)&&!C.places[id]?.tower&&!['night','lit','festival','storm'].includes(style)){
       g.fillStyle=low(g,25,678,'#091746ae','#24356f84','#4d42754c');g.fillRect(0,0,1600,900);
       if(id==='lounge')glowAt(g,801,428,472,.47);
     }
@@ -926,18 +800,10 @@
         }
       }
     }
-    if(style?.startsWith('signal')){
-      const current=C.lights(w);
-      if(current!==echo){echo=current;since=t;}
-      const delta=(t-since)*H.speed;
-      if(delta>.52||H.opts.calm)replied=echo;
-      strip(g,delta>.17?echo:replied,1058,nearWindow,137);
-      strip(g,replied,1309,241,140);
-      if(step!=='o4')table(g,1118,545,1.04);
-    }else{since=t;echo=replied=0;}
+    A.lanternUnder?.(g,t,style);
     if(id==='lounge'){
       // 旧談話室は星空が原画に含まれる。昼のみカーテンの開口内に冬空を戻す。
-      if(style==='signalDay'||style!=='signal'&&!C.night(w))for(const x of style==='signalDay'?[288]:[288,1312])at(g,x,0,1,0,()=>{
+      if(!C.night(w))for(const x of [288,1312])at(g,x,0,1,0,()=>{
         mask(g,'M-38 140H38Q47 201 74 288L60 359H-60L-74 288Q-47 201-38 140Z',()=>{
           g.fillStyle=low(g,140,218,'#709eda','#bae2ff','#fbfbeb');g.fillRect(-83,135,166,232);
           p(g,'M-91 309Q-50 244-8 286Q53 241 89 292V361H-85Z',low(g,266,95,'#bdd6f1','#5781aa'));
@@ -1011,7 +877,7 @@
       });
       glowAt(g,1233,467,80,.42);
     }
-    if(id==='tw7'&&w.g('lampRound'))lens(g,t);
+
     if(id==='tw7'&&step==='j7b'){
       // 腰と同じ高さに小卓を置き、器を支える。
       at(g,1114,629,1,0,()=>{
@@ -1122,7 +988,7 @@
     }
     if(id==='class'&&w.F('q_reading2')&&w.g('classbowl')?.s.ice&&!w.s('classbowl').hid){
       const b=G.box(w.g('classbowl'));
-      at(g,b.x,b.y-b.h*.5,.64,.14,()=>p(g,points[2],ice,'#3869ac',4));
+      at(g,b.x,b.y-b.h*.5,.64,.14,()=>p(g,paperStar,ice,'#3869ac',4));
     }
     if(id==='lounge'&&step==='o4')supper(g,t);
     if(id==='court'&&step==='j4'){
@@ -1137,7 +1003,7 @@
     const door=w.g('towerdoor');
     if(door&&!door.s.hid&&(!A.dusk||A.dusk.u>.73)){
       const b=G.box(door);
-      strip(g,w.F('signal')||0,b.x,b.y-b.h*.73,132);
+
       if(w.F('doorOpen')){
         const first=step==='o1c'&&!H.opts.calm;
         if(door.printTime==null)door.printTime=t;
@@ -1190,15 +1056,7 @@
         for(let i=0;i<3;i++)e(g,i*4-4,-3+i*3,9,3.7,'#ffdcaa','#8b4c3a',1);
       });
     }
-    if(id==='tw7'&&step==='j7'&&w.F('master')&&!w.F('answered')){
-      if(!firstTime)firstTime=t;
-      for(let j=0;j<6;j++){
-        const a=H.clamp((t-firstTime)*.27-.19*j,0,1);
-        if(!a)continue;
-        const x=524+j*57+252*a,y=350+j*5+46*sin(PI*a);
-        glowAt(g,x,y,31,.86);star(g,x,y,6,gold);
-      }
-    }else firstTime=0;
+    A.lanternOver?.(g,t,style);
     if((id==='lounge'&&['x1b','xx'].includes(step))||(id==='class'&&['x2','xx'].includes(step))){
       for(let i=0;i<6;i++){
         const y=229+156*(((H.opts.calm?0:t)*.38+i*.23)%1);
@@ -1576,12 +1434,7 @@
       at(g,204,247,1.5,0,()=>WinterCreatures.draw(g,'mirrorNils',2.4,'idle'));
       g.restore();
     }
-    if(id==='mark'){
-      paperFrame(g,0,-2,1,.08,()=>{
-        letter(g,'冬至　・　夜の当番',0,-61,28);
-        rr(g,-131,-22,262,100,16,'#17284d',rim,3);strip(g,w.F('signal')||0,0,28,230);
-      });
-    }
+    if(id==='dutySheet')A.dutySheet(g,u);
     if(id==='chest'||id==='wick')token(g,id,u);
     if(id==='low'||id==='blizzard')road(g,u,id==='low');
     if(id==='meal'){
@@ -1623,10 +1476,7 @@
       return;
     }
     const u=H.opts.calm&&id!=='tune'?.68:t;
-    if(id==='panes'){
-      mask(g,'M1234 205H1384V272H1234Z',()=>at(g,1207+204*u,310,.47,0,()=>WinterPeople.draw(g,'kagebito',t,'idle')));
-      return;
-    }
+
     if(id==='tune'){
       at(g,800,260,1,0,()=>music(g,u));return;
     }

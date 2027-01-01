@@ -11,11 +11,11 @@
 | 必須の場面／部分 | 23（ほかに 任意の S10、章末のあと xx）／46 |
 | 環境オブジェクト | 55 種 |
 | 名札 | 31 枚 |
-| 反応文 | 1124 件（もの 448、本人 145、そばの人 208、戦い 94、写し 16、名札の返事 213） |
+| 反応文 | 1129 件（もの 453、本人 145、そばの人 208、戦い 94、写し 16、名札の返事 213） |
 | 寄り道 | 10 件 |
 | 戦い | 必須 7、任意 7 |
 | じっけん記録 | 10 件（第一章の 39 に つづく） |
-| 演出（@cue） | 45 種 |
+| 演出（@cue） | 54 種 |
 
 <a id="objects"></a>
 ## 環境オブジェクト
@@ -147,6 +147,22 @@
 |---|---|---|---|---|---|
 | `reflection` | うつりもの | 1〜4 | `normal` 氷や窓に、うつっているだけ、`real` あらわれた、本物 | 74×62 | `court` `library` `hill` `town` |
 
+### 本編の小道具
+
+本編で独自に描く小道具のうち、舞台上で選べるもの。七層の `lampwindow` は道の灯りとして常に点灯する。
+
+| ID | 名 | 寸法 | 場所 / 対象 |
+|---|---|---|---|
+| `mittenL` | 左の手袋 | 58×72 | class / pupilAL、class / lottaL、class / axelL |
+| `mittenR` | 右の手袋 | 58×72 | class / lottaR、class / axelR、class / pupilAR |
+| `woolHat` | 毛糸の帽子 | 94×76 | class / axelHat、class / pupilAHat、class / lottaHat |
+| `starPaper` | 厚紙の星 | 104×100 | class / star1、class / star2、class / star3、town / giftStar |
+| `featherPen` | 浮いている羽根 | 64×89 | class / featherPen |
+| `wall5` | 壁の継ぎ目 | 196×155 | tw5 / wall5 |
+| `arrowNear` | 手前の氷の矢印 | 165×95 | west / arrowNear |
+| `arrowFar` | 奥の氷の矢印 | 165×95 | west / arrowFar |
+| `marketLantern` | ランタン | 108×166 | tw7 / towerLamp、lounge / marketLamp |
+
 <a id="places"></a>
 ## 場所
 
@@ -160,12 +176,12 @@
 | `tw4` | 四層　消えた村 | step>=q2 | 340, 597 | dark lit | house1 house2 house3 house4 house5 house6 house7 house8 house9 everflame basin |  |
 | `tw5` | 五層　忘れられた約束 | step>=j1b | 382, 607 | idle storm road | roundtable halfpaper wall5〔step>=j5〕 fire5 |  |
 | `tw6` | 六層　だれも来ない部屋 | step>=j5b | 382, 607 | idle | fire6 table6 chair1 chair2 chair3 chair4 chair5 chair6 chair7 seventea guestbook |  |
-| `tw7` | 七層　灯りの窓 | step>=j6 | 363, 618 | night mirror dawn morning | greatmirror〔!step>=j7〕 lampwindow〔!step>=j7〕 lampwindow〔step>=j7〕 kagebito〔step>=j7〕 lampRound〔step>=j7〕 lampMoon〔step>=j7〕 lampStar〔step>=j7〕 watchChair〔step>=j7b〕 |  |
+| `tw7` | 七層　灯りの窓 | step>=j6 | 363, 618 | night mirror dawn morning | greatmirror〔!step>=j7〕 lampwindow〔!step>=j7〕 lampwindow〔step>=j7〕 kagebito〔step>=j7〕 towerLamp〔step>=j7〕 watchChair〔step>=j7b〕 |  |
 | `landing` | 影の踊り場 | step>=q4 | 360, 640 | idle dawn | oldmirror kage |  |
 | `lake` | みずうみ | lake | 330, 640 | morning reflection | icehole hegel〔step>=y2〕 iceboat〔!m_boat〕 boat〔m_boat〕 iceblock hidekids〔step>=y2〕 |  |
 | `west` | ソルベリの西口 | step>=e1b | 380, 620 | day night storm | lamper〔step=e1b\|step=j2〕 handLamp〔step=e1b\|step=j2〕 westPole arrowNear arrowFar roadSnow〔step=j2&!snowclear〕 wintercart〔step=j2&!passed1〕 sledge〔step=j2&!passed2〕 einar〔step=j2&passed1&passed2〕 greta〔step=j2&passed1&passed2〕 maren〔step=j2&passed1&passed2〕 |  |
 | `home` | フィンの家 | step>=y2 | 379, 610 | evening morning | homehearth taggedpot grandchair oneseat heightpost wallclock yorn tilda einar〔step=y2〕 greta〔step=y2〕 maren〔step=xx〕 |  |
-| `lounge` | 談話室 | はじめから | 542, 592 | day original | frostpane tildaletter〔step=w1〕 memo2〔step>=m1&!memo2〕 laundry〔step=w4&!found〕 pupilA〔step=w4〕 pupilB〔step=w4&found\|step=o1\|step=o4\|step>=m1&!step>=e1\|step=x1&!night\|step=x1b〕 pupilB〔step>=w5&!step>=o1\|step>=e1&!step>=j1\|step>=j4&!step>=y1\|step=x1&night〕 lampRound〔step>=w5&!step>=o1\|step>=e1&!step>=j1\|step>=j4&!step>=y1\|step=x1&night〕 lampMoon〔step>=w5&!step>=o1\|step>=e1&!step>=j1\|step>=j4&!step>=y1\|step=x1&night〕 lampStar〔step>=w5&!step>=o1\|step>=e1&!step>=j1\|step>=j4&!step>=y1\|step=x1&night〕 | fireplace musicbox lcup lcan |
+| `lounge` | 談話室 | はじめから | 542, 592 | day original | frostpane tildaletter〔step=w1〕 memo2〔step>=m1&!memo2〕 laundry〔step=w4&!found〕 pupilA〔step=w4〕 pupilB〔step=w4&found\|step=o1\|step=o4\|step>=m1&!step>=e1\|step=x1&!night\|step=x1b〕 pupilB〔step>=w5&!step>=o1\|step>=e1&!step>=j1\|step>=j4&!step>=y1\|step=x1&night〕 marketLamp〔step>=w5&!step>=o1\|step>=e1&!step>=j1\|step>=j4&!step>=y1\|step=x1\|step=x1b\|step=xx〕 | fireplace musicbox lcup lcan |
 | `court` | 学院の中庭 | step>=w2 | 434, 593 | lit day night original | icefountain〔!night〕 memo1〔step>=m1&!memo1〕 m_star〔!night&knows:mira&!m_star〕 sm1〔step>w2〕 sm2〔step>w2〕 sm3〔step>w2〕 sm4〔step>w2〕 sm5〔step>w2〕 sm6〔step>w2〕 sm7〔step>w2〕 heap1〔!dug1〕 pupilA〔step=w2\|step>=w5&!step>=m1&!night〕 pupilC〔step=w2〕 axel〔step=w2\|step>=m1&!night&!step=x2&!step=xx〕 axel〔step=xx〕 morten〔step=w2&f_snowball&snow_morten〕 odile〔step=o1c\|step=j3b〕 brun〔step>=m1&!night〕 hidekids〔free&!q_hide&!night〕 hk1〔q_hide&!q_hide2&!night〕 hk2〔q_hide&!q_hide2&!night〕 hk3〔q_hide&!q_hide2&!night〕 hk4〔q_hide&!q_hide2&!night〕 hk5〔q_hide&!q_hide2&!night〕 hk6〔q_hide&!q_hide2&!night〕 hk7〔q_hide&!q_hide2&!night〕 towerdoor〔night&step>=o1c〕 noticeboard〔step>w2〕 | lion |
 | `hall` | 大広間 | step>=o1b | 430, 580 | day original | pupilC〔step>=m1〕 odile〔!step=o1c&!step=j3b&!step=x2〕 morten〔step=o1b〕 hallfire memo4〔step>=m1&!memo4〕 coldseat | hooks portrait soup |
 | `class` | ウル語教室 | step>=w3 | 393, 594 | day original | morten〔!step=o1b〕 axel〔step>=w3&!step>=w4〕 pupilA〔step>=w3&!step>=w4〕 pupilAL〔step>=w3&!step>=w4〕 axelHat〔step>=w3&!step>=w4〕 lottaR〔step>=w3&!step>=w4〕 axelR〔step>=w3&!step>=w4〕 lottaL〔step>=w3&!step>=w4〕 pupilAHat〔step>=w3&!step>=w4〕 lottaHat〔step>=w3&!step>=w4〕 pupilAR〔step>=w3&!step>=w4〕 axelL〔step>=w3&!step>=w4〕 classpane〔step=m1〕 readLamp〔step=m1&!stars〕 featherPen〔step=m1&!stars〕 pale2〔step=m1&!stars&paleAsk〕 star1〔step=m1&!stars〕 star2〔step=m1&!stars〕 star3〔step=m1&!stars〕 pupilA〔step>=m1&stars&!step=x2〕 classbowl〔step>=m1&stars&!step=x2〕 teacup〔step>=m1&stars&!step=x2〕 dragonbone〔step>=m1&stars&!step=x2〕 jarfrog〔step>=m1&stars&!step=x2〕 globe〔step>=m1&stars&!step=x2〕 boxj〔step>=m1&stars&!step=x2〕 memo5〔memo1&memo2&memo3&memo4&!memo5〕 axel〔step=x2〕 pupilA〔step=x2〕 pupilB〔step=x2〕 pupilB〔step=xx〕 odile〔step=x2&white_pupilB〕 | broom |
@@ -192,12 +208,12 @@
 | `w3b` | snow | class | リヴの札で 持ち物三つを 一度に浮かせよう | `(w,c)=>c.who?.owner==='pupilA'&&c.words.some(t=>t.w==='ruf'&&!t.neg)&&C.clothes(w,'pupilA').every(e=>e.s.up)` |
 | `w3c` | snow | class | （進みぐあいで かわる） | morten「授業を終える」 `w=>w.F('lessonDone')` |
 | `w4` | snow | lounge | **一枚目の名札** （進みぐあいで かわる） | `w=>w.F('nilsBlank')&&w.has('fin')&&w.has('lotta')` |
-| `w5` | tagging | lounge | **月だけ、つけてみて** 丸を ともしてみよう | `w=>C.lights(w)===1` |
-| `w5b` | tagging | lounge | 丸と星で 合図しよう | `w=>C.lights(w)===5` |
-| `w5c` | tagging | lounge | 月だけ、つけてみよう | `w=>C.lights(w)===2` |
-| `w5d` | tagging | lounge | 好きな形を ともして ロッタか ニルスと 話そう | lotta / nils「この印に決める」 `w=>!!w.F('signal')` |
-| `o1` | night1 | lounge | **名前を聞く扉** 当番表の印を 確かめよう | 到着して会話を読む |
-| `o1b` | night1 | hall | 校長に 昨夜の話をしよう | 到着して会話を読む |
+| `w5` | tagging | lounge | **ここにいるよ** 塔の人に 気づいてもらおう | `w=>C.lanternLit(w.g('marketLamp'))` |
+| `w5b` | tagging | lounge | 灯した ランタンを 浮かせてみよう | `w=>C.lanternAnswer(w)` |
+| `w5c` | tagging | lounge | ランタンを 下ろして 塔の窓を 見よう | `w=>C.lanternAnswer(w)` |
+| `w5d` | tagging | lounge | もう一度 ランタンを 浮かせよう | `w=>C.lanternAnswer(w)` |
+| `o1` | night1 | lounge | **名前を聞く扉** ゆうべの 塔のことを 聞いてみよう | 到着して会話を読む |
+| `o1b` | night1 | hall | 校長に ゆうべの話をしよう | 到着して会話を読む |
 | `o1c` | night1 | court | 塔の扉に さわって 三人で 名のろう | towerdoor「三人で名のる」 `w=>w.F('doorOpen')` |
 | `o2` | night1 | tw1 | **なくしたもの** 棚に並んだ 八つの影の 持ち主をあらわそう | `w=>C.LOST.every(id=>w.g(id)&&!w.s(id).hid)` |
 | `o2b` | night1 | tw1 | 離ればなれの 手袋を 止めよう | 戦いが終わる（katappo） |
@@ -224,7 +240,7 @@
 | `j5b` | solstice | tw6 | 来客帳に さわって 三人で 名前を 書こう | guestbook「三人で署名する」 `w=>w.F('signed')` |
 | `j6` | solstice | tw7 | **大鏡** 大鏡が 写す番に 注意しよう | 戦いが終わる（kagami） |
 | `j6b` | solstice | tw7 | 大鏡に ニルスを 映そう | `w=>w.F('mirror3')` |
-| `j7` | solstice | tw7 | **影の人の、最初の冬** （進みぐあいで かわる） | `w=>C.lights(w)===w.F('signal')` |
+| `j7` | solstice | tw7 | **影の人の、最初の冬** 窓辺の ランタンで オーケに 返事をしよう | `w=>C.lanternAnswer(w)` |
 | `j7b` | solstice | tw7 | 今夜は 三人が 灯り番 | 到着して会話を読む |
 | `y1` | morrow | town | **ミルデ村から、雪どけまで** 店先で 家族と合流しよう | 到着して会話を読む |
 | `y2` | morrow | home | 学院へ 戻るときは 家で 家族と 話そう | einar / greta / yorn / tilda「学院へ戻る」 `w=>w.F('leaveHome')` |
@@ -410,7 +426,7 @@
 | `blackout` | {n}が、ふっと まっくらに なって……また、もとに もどった。 |
 | `deliver` | {n}が、ぴったり 持ち主のところへ！ |
 | `returned` | 「それ、ぼくのじゃないよ！」　{n}が 飛んで戻った。 |
-| `shutter` | {n}の 小戸を閉めた。 |
+| `guideLight` | 道の灯りは 揺るがない。帰ってくる人を 待っている。 |
 | `scorched` | {n}の端が ちりっと 焦げた。火は 熱すぎるみたい。 |
 | `spare` | 氷の矢印が なくなった！　オーレが 予備を取りつけた。 |
 
@@ -429,12 +445,19 @@
 | `firstTag` | w4 はじめ | fin:happy\|最後の線、紙の端まで 来てる。まさか、書きながら……。 |
 | `sleeve` | w4 おわり、j4 はじめ | フィンの ペンを 受けとったニルスが、自分の欄で 手を止めた。袖の先が、すうっと 透けた。 |
 | `sleeveEnd` | w4 おわり、j4 はじめ | fin:happy\|うん。空けておくね。 |
+| `solsticeDusk` | w5 はじめ | 四人で 冬至の市の 飾りを作っているうちに、日が暮れた。 |
+| `towerWindow` | w5 はじめ | lotta:happy\|あっ、ほんとだ！　秋に見つけた、七つ目の塔！ |
+| `waveWindow` | w5 はじめ、j7 おわり | lotta:happy\|おーーーーい！！ |
+| `replyUp` | w5b おわり | lotta:wow\|あっ！　今の、見た！？ |
+| `replyDown` | w5c おわり | nils:wow\|……また、ぼくたちの あとだ。 |
+| `replyAgain` | w5d おわり | pupilB:wow\|……返事だ。 |
+| `dutySheet` | o1 はじめ | fin:happy\|オーケ、当番表に ランタン 描いたんだね。塔のほうのも 描こうよ。 |
 | `dusk` | o1c はじめ | 日暮れ。昼間、噴水があったところに、石の枠の 扉が 立っていた。校長が 手を当てても、びくともしない。 |
 | `door_night` | o1c はじめ | -:normal:塔の扉\|……名前を。 |
 | `shelf_color` | o2 おわり | lotta:wow\|笛、片眼鏡、花のスプーン……うわっ、左右の手袋だけ 飛びだした！ |
 | `basket` | o2c おわり | @set took |
 | `thanks26` | o3 はじめ | axel:angry\|見るなーーーーっ！！ |
-| `towermap` | o3b おわり | axel:wow\|寮の窓だ！　食事の合図！　急げ！ |
+| `towermap` | o3b おわり | axel:wow\|しまった！　夕食に 呼びに来たんだった！　急げ！ |
 | `soup` | o4 はじめ | fin:think\|オーケ、腕の名前、最後の線が……。 |
 | `tune` | o4 はじめ、x2 おわり | nils:think\|塔の窓、まだ明るい。……上の人は、いつ寝るんだろう。 |
 | `bells4` | q1 おわり | fin:wow\|あの夜、スープを飲んだときの 歌だ！ |
@@ -442,7 +465,6 @@
 | `village_lit` | q2 おわり | 灯りが 道を走った。小さな窓のむこうに、湯気の立つ 食卓が 九つ。 |
 | `staff_real` | q4 おわり | @give kage |
 | `letters` | e1b はじめ | @set read_marenletter |
-| `mark` | e1c はじめ | pupilB:normal\|あしたは、市の片づけが 済んだら、窓のとこにいるからさ。 |
 | `halfpaper` | j1b はじめ | nils:think\|紙の端が出てる。「お客の間」……あの部屋の名前だ。 |
 | `blizzard` | j1b おわり | よろい戸が開いた。夕方の街道に 吹雪。小さな灯りが 二つ、同じ角で 行ったり来たりしている。 |
 | `family` | j2 おわり | einar:happy\|フィン！　見えたぞ、おまえの灯り！ |
@@ -452,10 +474,13 @@
 | `room6` | j5 おわり | （場面の おわり） |
 | `clasp` | j5b おわり | 三人が 名前を書いた。最後に ニルスが 札をかざすと、銀の留め金に 字と重なって 顔が映った。 |
 | `mirror3` | j6b おわり | lotta:laugh\|あっはは！　ニルス、寝ぐせ！ |
-| `shadow` | j7 はじめ | kagebito:normal:名の塔の主\|いつもは、こうやって、わたしの影で お返事するの。 |
+| `waitingWindow` | j7 はじめ、x1 はじめ | 欠けた星の 留め金が光った。窓の そばに、女の人の影が 立っていた。 |
+| `dormCall` | j7 はじめ | fin:happy\|……オーケだ。 |
+| `dormJoy` | j7 おわり | nils:happy\|……あんなに、何回も。 |
 | `wick` | j7 おわり | （場面の おわり） |
 | `shift` | j7b はじめ | ロッタが ふたを取り、ニルスが いすを引いた。フィンは 窓に立った。スープの湯気が、背もたれの 影を通り抜ける。 |
 | `sunrise` | j7b はじめ | nils:normal\|……つぎ、ぼくの番だから。 |
+| `welcomeLight` | x1 はじめ | pupilB:happy\|……きょうも、いるな。 |
 | `writeArm` | x1b おわり | pupilB:happy\|おー、くっきり。朝は これ 読んで、いちばんに 返事するよ。 |
 | `awake` | x2 はじめ | リヴが 肩をゆすった。目は、開いている。 |
 | `bareArm` | x2 はじめ | オーケは、自分の腕を 見た。 |
@@ -528,7 +553,6 @@
 | `seen_ice` | act1 |  |
 | `sentSock` | 進行側 | act2 |
 | `shownMagic` | 進行側 | act4 |
-| `signal` | 進行側 | act1 act5 |
 | `signed` | 進行側 | act5 |
 | `snow_morten` | fights |  |
 | `snowball_morten` | fights |  |

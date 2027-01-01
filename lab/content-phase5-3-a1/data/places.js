@@ -12,8 +12,6 @@
 
   // ---- 塔。背景は Phase 5.3-A-2 の grounds（tw1〜tw7、landing） ----
   const floor = (n, name, o) => place('tw' + n, name, Object.assign({ tower: n, time: 'night', bgm: 'tower' }, o));
-  const lamps = (when,x,y,dx,rev=false) => ['lampRound','lampMoon','lampStar'].map((id,i) =>
-    [id,id,x+(rev?2-i:i)*dx,y,{ if:when, st:{light:0}, z:670, ...(rev ? { name:['丸','月','星'][i]+'の小窓',then:[['step>=j7b',{z:480}]] } : {}) }]);
   const time = w => C.night(w) ? 'night' : 'day';
   const SEEN = { if: '!took', then: [['step>o2', { st: { hid: 0 } }]] };
   floor(1, '一層　なくしたもの', { open: 'step>=o2', party: [400, 610], ents: [
@@ -48,7 +46,7 @@
     ['lampwindow','lampwindow',1190,470,{if:'!step>=j7'}],
     ['lampwindow','lampwindow',1218,395,{if:'step>=j7', noShadow:1}],
     ['kagebito','kagebito',1409,600,{if:'step>=j7', then:[['step>=j7b',{name:'名の塔の主'}]]}],
-    ...lamps('step>=j7',649,567,175,true),
+    ['marketLantern','towerLamp',555,493,{if:'step>=j7',z:540,st:{fire:1},t:'窓辺の 小さなランタン。真ちゅうの取っ手が、何度も みがかれている。'}],
     ['sevenchair','watchChair',1190,626,{if:'step>=j7b',z:602,look:'plain',name:'窓辺のいす',t:'ニルスが窓辺に寄せたいす。今度もここで話せる。'}]
   ] });
   place('landing', '影の踊り場', { tower: 4.5, time: 'day', bgm: 'tower', open: 'step>=q4', party: [360, 640], ents: [
@@ -80,16 +78,16 @@
   // 前からある場所の冬。keep は秋から残す配置、ents は冬の配置。
   const winter = (id, o) => { P[id] = Object.assign({ id, winter: 1, time, keep: [], ents: [] }, o); };
   const principal = '学院の校長先生。ひとりずつ、顔を 見ている。';
-  const signalTime='step>=w5&!step>=o1|step>=e1&!step>=j1|step>=j4&!step>=y1|step=x1&night';
+  const windowDuty='step>=w5&!step>=o1|step>=e1&!step>=j1|step>=j4&!step>=y1|step=x1&night';
   winter('lounge',{open:'',bgm:'lounge',party:[542,592],keep:['fireplace','musicbox','lcup','lcan'],ents:[
-    ['frostpane','frostpane',300,330],
+    ['frostpane','frostpane',300,330,{then:[['step>=w5',{st:{ice:0,hid:0},name:'談話室の窓',t:'霜のとけた ガラス。噴水の向こうまで、屋根が 真っ白だ。'}]]}],
     ['scroll','tildaletter',895,625,{if:'step=w1',name:'ティルダの手紙',t:'おとうさんと おかあさん、ことしも とうじに かえってくるって！　にいちゃんの まほう、たのしみだって！'}],
     ['scroll','memo2',796,617,{if:'step>=m1&!memo2',name:'アクセルの字の紙きれ',memo:2}],
     ['laundry','laundry',1366,427,{if:'step=w4&!found',inside:'pupilB',z:480,noShadow:1}],
     ['pupilA','pupilA',899,567,{if:'step=w4'}],
     ['pupilB','pupilB',1096,584,{if:'step=w4&found|step=o1|step=o4|step>=m1&!step>=e1|step=x1&!night|step=x1b',mood:'sleepy'}],
-    ['pupilB','pupilB',748,571,{if:signalTime,mood:'sleepy'}],
-    ...lamps(signalTime,960,557,159)
+    ['pupilB','pupilB',748,571,{if:windowDuty,mood:'awake'}],
+    ['marketLantern','marketLamp',392,540,{if:'step>=w5&!step>=o1|step>=e1&!step>=j1|step>=j4&!step>=y1|step=x1|step=x1b|step=xx',z:540}]
   ] });
   winter('court',{open:'step>=w2',bgm:'school',party:[434,593],keep:['lion'],ents:[
     ['icefountain','icefountain',800,502,{if:'!night'}],

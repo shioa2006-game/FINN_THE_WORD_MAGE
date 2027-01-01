@@ -15,7 +15,13 @@
   };
   B.visit = async () => {
     H.$('#log').replaceChildren();
-    if(w.place==='lounge'&&w.step==='x1'&&!w.F('in_x1'))B.showSignal();
+    if(w.place==='lounge'&&w.step==='x1'&&!w.F('in_x1')){
+      const light=w.g('marketLamp');
+      if(light){
+        C.uncopy(H,light);
+        Object.assign(light.s,{fire:1,up:0,hid:0,wet:0,ice:0,heavy:0});
+      }
+    }
     if(w.place==='tw1')for(const id of C.SHADES)if(w.g(id)&&C.cond.left(w,id))w.g(id).s.hid=1;
     if(B.cloaked()) H.audio.se('snowstep');
   };
@@ -103,7 +109,7 @@
     if(e.s.hid && decision(e))info.note='影に ノン・ニルを かけて、姿を もどそう。';
     if(C.vials[k])info.text='「'+C.vials[k].voice+'」';
     if(e.d.owner) info.note=C.tags[e.d.owner].label+'の縫い取り　'+(e.s.returned?'返した':e.s.wet?'ぬれている':'乾いている');
-    if(k==='frostpane'&&(!e.s.ice||e.s.hid))info.text='窓の むこうは、雪の中庭。……字だけが、ガラスに 残っている。';
+    if(k==='frostpane'&&w.step==='w1'&&(!e.s.ice||e.s.hid))info.text='窓の むこうは、雪の中庭。……字だけが、ガラスに 残っている。';
     if(k==='wall5'&&e.s.hid)info.text='石の壁に、扉の形をした影が 重なっている。';
     if(k==='greatmirror'&&w.step==='j6b')info.text=e.s.dim?'暗い鏡。来客帳と同じ 銀の留め金が 光っている。':'フィンと ロッタの顔。その横に、一人ぶんのすきま。来客帳と同じ 銀の留め金が 光っている。';
     if(k==='nils'&&w.step==='j4'&&e.s.hid){
@@ -123,7 +129,8 @@
       if(!n && count===3 && Y.readable(clue))info.acts.unshift({a:'read',w:clue,n:'この字を よみとく',c:'gold'});
     }
     if(e.copies)info.note=Object.entries(e.copies).map(([k,p])=>H.WORDS[k].kana+'　あと '+Math.ceil(p.until-w.now)+'秒').join('　');
-    if(C.lamps.includes(k))info.note=C.lit(e.s)?'同じ形の光が 窓から もれている。':'小戸が閉じて、暗い。';
+    if(e.kind==='marketLantern')info.note=e.s.hid?'姿が 見えないと、灯りも 届かない。':
+      (e.s.fire?'芯に 火が ともっている。':e.s.light?'ガラスが 光っている。':e.s.wet?'芯が ぬれている。':'火の 気配は ない。')+(e.s.up?'　ふわふわ 浮かんでいる。':'');
     if(k==='westPole')info.text=e.s.ice?'芯が 凍りついている。':e.s.wet?'芯が ぐっしょり ぬれている。まずは 乾かさなくちゃ。':e.s.fire?'芯に火がともった。雪に ふたすじの轍が 見える。':'芯は 乾いている。火をともせば、轍を照らせそうだ。';
     if(e.d.iceArrow&&e.s.spare)info.note='銅の留め具が目印。オーレの 予備の氷だ。';
     if(e.d.bell)info.note='水 '+e.s.level+'　音の ひくさ '+C.pitch(e);
@@ -314,9 +321,6 @@
     if(w.place==='tw3'&&C.pitch(w.g('bell5'))===2.5&&!w.F('fifth')){
       commit('fifth');H.audio.se('bell5');U.say('lotta','あっ、その続き！　それだよ！');
     }
-    if(w.place==='lounge'&&w.F('notice5')&&!w.F('silhouette')&&C.lamps.some(hit)){
-      set('silhouette');await B.cue('shadow');
-    }
     if(H.story.cur().at!==w.place)return;
     if(C.lesson(w)){
       const fire=w.ents.filter(e=>e.d.owner&&e.s.fire);
@@ -424,13 +428,6 @@
           // ノン・ルミで暗くしたあとでも、留め金が光ると三人の顔が見える。
           w.s('greatmirror').dim=0;
           commit('mirror3');
-        }
-        break;
-      case 'j7':
-        for(const id of C.lamps){
-          const e=w.g(id);
-          if(e.copies?.lumi){retain(e,'lumi');e.s.borrowed=1;}
-          else if(hit(id)&&!e.s.light)e.s.borrowed=0;
         }
         break;
     }

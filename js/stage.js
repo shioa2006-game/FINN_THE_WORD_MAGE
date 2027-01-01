@@ -49,6 +49,9 @@
     x=l<=ox?clamp(x,l,ox):(1-z)*800;
     if(Math.abs(q.y)<.25&&z>1)y=Math.max(y,oy+(vh-G.ph)/S-656*z);
     if (W.fighting && vh < 520) y += Math.min(35,oy*.23); // 前列の頭上にHPと吹き出しの余白をとる
+    // 第二章の談話室。横長の画面でも上窓をしるべの下、手前のカップを札の上に収める。
+    if (oy > 85 && W.place === 'lounge' && HV.S.ch === 2 && /^w5/.test(HV.S.step) && !W.fighting && Math.abs(z - 1) < .001)
+      y += Math.min(56, oy - 85);
     // 塔を見上げても、中庭手前の水たまりと足元（622＋余白）までは舞台に残す。
     // 戦闘は通常の隊列用カメラ、物語の見上げは台本の指定を優先する。
     if(W.place==='court'&&G.tower7&&!W.fighting&&Math.abs(q.y)<.25){

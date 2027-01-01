@@ -15,6 +15,7 @@
   const family={fin:[806,631],lotta:[278,581],nils:[434,617],lamper:[119,561],handLamp:[119,437]};
   const recess={lotta:[104,549],fin:[242,597],nils:[381,591],pupilB:[502,594],pupilA:[649,572],memo5:[1256,655]};
   const supper={nils:[543,590],lotta:[697,590],fin:[862,594],pupilB:[1017,598],lcup:[346,572]};
+  const byWindow={pupilB:[602,563],lotta:[882,569],fin:[1052,592],nils:[1215,564],lcup:[736,624],memo2:[772,659]};
   B.point = e => {
     if(W.place==='hill'&&e.id==='korobi'&&!W.fighting)return B.depart?.(e);
     const spot=A.stagePoint?.(e);
@@ -27,6 +28,10 @@
       if(e.id==='pale1')return [883,621,1.23];
     }
     if(W.place==='lounge'&&w.step==='o4')return supper[e.id];
+    if(W.place==='lounge'&&!W.fighting&&w.g('marketLamp')){
+      if(e.id==='lcup'&&G.view.oy>85&&/^w5/.test(w.step))return [736,608];
+      return byWindow[e.id];
+    }
     if(W.place==='class'&&['w3','w3b','w3c'].includes(w.step))return lesson[e.id];
     if(W.place==='class'&&w.step==='x2'&&e.id==='broom')return [55,531,1.24];
     if(W.place==='class'&&w.step==='x2'&&e.id==='pupilA'&&w.F('awake')&&!e._tw)return [876,581];
@@ -36,6 +41,7 @@
     if(W.place==='court'&&/^hk[1-7]$/.test(e.id))return B.seekSpot?.(e);
     if(W.place==='court'&&e.id==='axel'&&w.step==='xx'&&!w.F('q_hide'))return [1118,585];
     if(W.place==='west'&&w.step==='j2'&&w.F('passed1')&&w.F('passed2'))return family[e.id];
+    if(W.place==='tw7'&&e.id==='lampwindow'&&w.g('towerLamp'))return [1218,414,1.34];
     if(W.place==='tw7'&&w.step==='j7b')return {fin:[695,624],lotta:[445,627],nils:[896,617]}[e.id];
     if(W.place==='tw1'&&e.id==='lostsock'&&H.sp.to?.name==='pupilB'&&H.sp.who?.id==='lostsock')
       return [e.d.x+14+7*Math.sin(G.t*6),e.d.y-6];
@@ -50,6 +56,7 @@
   // 背景や、隣の生徒の絵を削らない。手首はその瞬間の姿勢から取る。
   let sleeve;
   B.draw = (c,e,a,t,pose) => {
+    if(e.winterPose==='waveWindow'&&!e.portrait)return A.waveLotta(c,e,t,pose);
     if(!e.portrait&&!W.fighting&&A.perform?.(c,e,a,t,pose))return null;
     if(e.winterPose==='listen' && a.id==='nils' && sleeve){
       const s=sleeve;
@@ -181,9 +188,7 @@
     });
   }
   let view,shown,pending,cueGround,curtain;
-  const variant = id => cueGround ||
-    (id==='lounge' && (w.step==='o4'||C.places.lounge.ents.some(e=>e[1]==='lampRound'&&C.when(w,e[4].if)))?(C.night(w)?'signal':'signalDay'):
-     id==='landing' && C.done(w,'q4')?'dawn':C.view(w,id));
+  const variant = id => cueGround || (id==='landing' && C.done(w,'q4')?'dawn':C.view(w,id));
   // 塔や家などの差分はコードで描く。上限三面の範囲で、暗転中に次の絵を用意。
   const nextPlates={tw4:{dark:['lit']},landing:{idle:['dawn']},home:{evening:['morning']},
     tw5:{idle:['storm','road'],storm:['road']},tw7:{night:['mirror','dawn'],mirror:['dawn']}};
@@ -214,7 +219,7 @@
     }
     if(shown){
       view=shown.style;
-      if(view?.startsWith('signal')||shown.id==='west')c.drawImage(shown.plate,0,0);
+      if(shown.id==='west')c.drawImage(shown.plate,0,0);
       else grounds.draw(c,shown.id,t,view,{snow:false,plate:shown.plate});
       A.under(c,t,view);
     }
@@ -228,6 +233,7 @@
     H.winterMagic?.foreground?.(c,t);
     if(!W.fighting)B.details?.(c,t);
     if(curtain) curtain(c,t);
+    A.lanternFrame?.(c,t);
   };
   B.music = id => {
     const p=C.places[id];
@@ -402,19 +408,24 @@
         for(const i of [1,2,3,4]){se('bell'+i);await wait(438);}
       })()]);
     },
-    letters:()=>vignette('letters',2200), mark:()=>vignette('mark',1420),
+    letters:()=>vignette('letters',2200), dutySheet:()=>vignette('dutySheet',2100),
     chest:()=>Promise.all([vignette('chest',1900),pose('fin','listen',2240)]),
     wick:()=>Promise.all([vignette('wick',2100),pose('fin','listen',2420)]),
     clasp:()=>vignette('clasp',2020),
-    shadow:async()=>{
-      if(W.place==='lounge')return vignette('panes',1550);
-      const e=get('kagebito');if(!e)return;
-      await G.move(e,507,577,1170,0);
-      const lights=C.lamps.map(k=>get(k).s);
-      A.shadow=e;
-      for(const s of lights)s.light=1;
-      try {await G.move(e,e.d.x,e.d.y,2110,0);}
-      finally {A.shadow=null;for(const s of lights)s.light=0;}
+    solsticeDusk:()=>A.lanternCue('solsticeDusk'),
+    waitingWindow:()=>A.lanternCue('waitingWindow'),
+    towerWindow:()=>A.lanternCue('towerWindow'),
+    waveWindow:()=>A.lanternCue('waveWindow'),
+    replyUp:()=>A.lanternCue('replyUp'),
+    replyDown:()=>A.lanternCue('replyDown'),
+    replyAgain:()=>A.lanternCue('replyAgain'),
+    dormCall:()=>A.lanternCue('dormCall'),
+    dormJoy:()=>A.lanternCue('dormJoy'),
+    welcomeLight:()=>{
+      // 「ほら、見てろよ」の後、オーケがこちらから先に上げる。
+      const lamp=w.g('marketLamp');
+      if(lamp)lamp.s.up=1;
+      return A.lanternCue('welcomeLight');
     },
     shift:async()=>{
       const e=get('kagebito'),chair=get('watchChair');

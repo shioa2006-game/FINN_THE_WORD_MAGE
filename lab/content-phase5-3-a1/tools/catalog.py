@@ -11,8 +11,13 @@ JS = r'''async () => {
   o.push('## 数', ''); const n = C.countReacts(); tab(['もの', '数'], [['必須の場面／部分', `${C.scenes.length}（ほかに 任意の S10、章末のあと xx）／${C.parts().length}`], ['環境オブジェクト', W.kinds.length + ' 種'], ['名札', C.TAGS.length + ' 枚'], ['反応文', `${n.total} 件（もの ${n.it}、本人 ${n.self}、そばの人 ${n.see}、戦い ${n.battle}、写し ${n.copyOf}、名札の返事 ${n.tags}）`], ['寄り道', Object.keys(C.sides).length + ' 件'], ['戦い', `必須 ${Object.values(C.fights).filter(f => f.must).length}、任意 ${Object.values(C.fights).filter(f => !f.must).length}`], ['じっけん記録', C.records.length + ' 件（第一章の 39 に つづく）'], ['演出（@cue）', new Set(files.flatMap(f => [...src[f].matchAll(/@cue (\w+)/g)].map(m => m[1]))).size + ' 種']]);
   o.push('<a id="objects"></a>', '## 環境オブジェクト', '', '種類 ID は `ObjectArt.kinds` と `Ch2.things` で共通。寸法は舞台（1600×900）の画素。「姿」は `A.paint` の `state`。凍る・焦げる・石・ぬれる・割れる・光る・目ざめは全種共通なので省く。', '');
   W.groups.forEach(g => { o.push('### ' + g.name, '', g.note, ''); tab(['ID', '名', '番号', '姿', '寸法', '置く所'], g.ids.map(id => { const T = A.kinds[id], k = A.scaleOf(id, 265); return [`\`${id}\``, T.name, (T.seeds || [1]).length > 1 ? '1〜' + T.seeds.length : '1', Object.entries(T.states).map(([a, b]) => `\`${a}\` ${b}`).join('、'), `${Math.round(T.size[0] * k)}×${Math.round(T.size[1] * k)}`, Object.entries(C.places).flatMap(([p, q]) => q.ents.filter(e => e[0] === id).map(() => p)).filter((x, i, l) => l.indexOf(x) === i).map(p => `\`${p}\``).join(' ') || '演出・会話']; })); });
+  o.push('### 本編の小道具', '', '本編で独自に描く小道具のうち、舞台上で選べるもの。七層の `lampwindow` は道の灯りとして常に点灯する。', '');
+  const props = [...H.winter.art.props.keys()].flatMap(k => {
+    const t = C.things[k], sites = Object.entries(C.places).flatMap(([at, p]) => p.ents.filter(e => e[0] === k).map(e => at + ' / ' + e[1]));
+    return t && sites.length ? [['`' + k + '`', t.name, t.w + '×' + t.h, [...new Set(sites)].join('、')]] : [];
+  });
+  tab(['ID', '名', '寸法', '場所 / 対象'], props);
   o.push('<a id="places"></a>', '## 場所', '', '背景の姿は A-2 の `WinterGrounds` の動作 ID。どれを出すかは `Ch2.view(w, 場所)`。', ''); tab(['ID', '名', '開く条件', '三人の位置', '背景の姿', '置く物（条件）', '第一章から残す物'], Object.entries(C.places).map(([k, p]) => [`\`${k}\``, place(k), typeof p.open === 'function' ? '関数' : p.open || 'はじめから', p.party.join(', '), k === 'west' ? 'day night storm' : GR.has(k) ? GR.get(k).actions.join(' ') : '第一章の背景', p.ents.map(e => `${e[1]}${(e[4] || {}).if ? '〔' + e[4].if + '〕' : ''}`).join(' '), (p.keep || []).join(' ')]));
-  const lamps = [...src.act1.matchAll(/test:\s*light\((\d+)\)/g)].map(m => m[1]);
   const judge = p => {
     if (p.fight) return '戦いが終わる（' + p.fight + '）';
     if (p.id === 'xx') return 'クリア後の自由探索';
@@ -20,9 +25,8 @@ JS = r'''async () => {
     if (!p.test) return '到着';
     const test = String(p.test).replace(/\s/g,' ').trim();
     if (/^\(\)\s*=>\s*true$/.test(test)) return '到着して会話を読む';
-    const n = lamps[['w5','w5b','w5c'].indexOf(p.id)];
     const act = d ? (d.people || d.objects).join(' / ') + '「' + d.label + '」 ' : '';
-    return act + '`' + (n ? test.replace('===n', '===' + n) : test) + '`';
+    return act + '`' + test + '`';
   };
   o.push('<a id="steps"></a>', '## 進行', '', `段階 ${C.PH.map(p => '`' + p + '`').join(' → ')}。自由に歩ける段階は ${C.FREE.map(p => '`' + p + '`').join(' ')}。`, ''); tab(['進行 ID', '段階', '場所', '題・めあて', '成立の判定'], C.scenes.flatMap(s => s.parts.map((p, i) => [`\`${p.id}\``, p.ph || s.ph, p.any ? (p.at || s.at) + '（はじめの会話のあとは どこでも）' : p.at || s.at, (i ? '' : `**${s.title || ''}** `) + (typeof p.goal === 'function' ? '（進みぐあいで かわる）' : p.goal || ''), judge(p)])));
   o.push('<a id="tags"></a>', '## 名札', '', '`id` は人物・生きものの ID と同じ。必ずもらうものに ●。', ''); const must = ['pupilB', 'lotta', 'fin', 'nils', 'einar', 'greta']; tab(['ID', '名', '', 'いつから', '所', 'もらいかた'], C.TAGS.map(k => { const t = C.tags[k]; return [`\`${k}\``, t.label, must.includes(k) ? '●' : '', t.from, place(t.at), must.includes(k) ? '必ず通る場面' : /^side:/.test(t.askBy || '') ? '寄り道「' + C.sides[t.askBy.slice(5)].name + '」' : t.earned ? '勝つ' : '名札を たのむ']; })); o.push(`名札をもらえない相手：${Object.keys(C.noTag).map(nm).join('、')}。`, '');

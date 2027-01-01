@@ -4,11 +4,6 @@
   if (!B?.ready) return;
   const W=H.world, U=H.ui, Y=H.play, w=B.world(), {set,event,scene}=B;
   const speaker = e => e.id === 'boxj' ? 'johanna' : e.id;
-  // 帰着の夜と、暖炉で昼から夜へ移ったときに、四人で決めた印を出す。
-  B.showSignal=()=>C.lamps.forEach((id,i)=>{
-    const e=w.g(id);
-    if(e){e.s.fire=0;e.s.light=+!!(w.F('signal')&(1<<i));}
-  });
   // 戦いに入る前に作った人へ送ったときも、鎮めた記録と同額の報酬を残す。
   B.sideMark = k => {
     if(k!=='c_korobi')return;
@@ -149,7 +144,6 @@
           Y.undo.length=0;
           U.clearSpell();
           B.sync();
-          if(C.night(w))B.showSignal();
           const clock=B.clock;
           await B.prepare(w.place);
           B.clock=clock;

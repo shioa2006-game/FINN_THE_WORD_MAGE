@@ -105,6 +105,7 @@
       store.open(source);
       const next = sv || H.newState();
       next.ch ??= 1;
+      if(next.ch===2)H.flow.restoreLantern(next);
       H.chapters.select(next);
       H.S = next;
       $('#where').classList.toggle('past',store.inPast());

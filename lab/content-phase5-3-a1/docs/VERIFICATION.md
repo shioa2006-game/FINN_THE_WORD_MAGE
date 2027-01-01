@@ -1,6 +1,6 @@
 # 検証記録と、設計からの変更
 
-> Phase 5.3-A-1 時点の記録。v0.6.2 では進行検査3本を更新した。現在の条件と結果は[戦闘・進行検査](../../../docs/phase5-8/BATTLE-TESTS.md)を参照。
+> Phase 5.3-A-1 時点の記録。v0.6.2 では進行検査3本を更新した。v0.6.2 の条件と結果は[戦闘・進行検査](../../../docs/phase5-8/BATTLE-TESTS.md)を参照。窓辺の現行仕様と試験は[ランタンの応答と再開](../../../docs/phase5-12-a3/README.md)を参照。
 
 [制作室の説明](../README.md) ・ [統合実装ガイド](INTEGRATION.md) ・ [素材・データ一覧](CATALOG.md) ・ [設計の入口](../../../story/chapters/ch02/README.md)
 

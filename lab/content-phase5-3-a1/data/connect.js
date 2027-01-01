@@ -18,6 +18,7 @@
   C.copyTo = (HV, src, e, letter, now, lasts) => {
     const L = HV.laws, s = e.s, until = (now || 0) + (lasts || C.LASTS); if (e === src || C.ghost(e)) return 'already';
     if (e.copies && e.copies[letter]) { e.copies[letter].until = Math.max(e.copies[letter].until, until); return 'renew'; }
+    if (e.id==='lampwindow')return 'guideLight';
     if (e.d.want) return e.d.want === letter ? 'copy' : 'already'; // うすれた本。字が もどるだけで、本は ぬれたり かくれたり しない
     if (e.d.kind === 'greatmirror' && letter === 'nil') return 'blackout';
     if(e.kind==='starPaper'&&letter==='ig'){s.burnt=1;return 'scorched';} if (e.d.house && letter === 'ig') { s.burnt = 1; return 'singe'; } if ((e.lost || []).includes(letter)) return 'nocopy'; if (L.has(e, letter)) return 'already';
@@ -97,9 +98,7 @@
     words.forEach(tok => T.forEach(e => {
       if (e.gone) return;
       if (isMira(tok)) {
-        if (tok.neg) { if (C.lamps.includes(e.id)&&e.s.borrowed) {
-          e.s.borrowed=e.s.light=e.s.fire=0; put(e,'clear',tok);return;
-        } if (C.ghost(e)) { e.s.mira = 0; e.s.real = 1; put(e, 'real', tok); } else put(e, C.uncopy(HV, e).length ? 'clear' : 'already', tok); return; }
+        if (tok.neg) { if (C.ghost(e)) { e.s.mira = 0; e.s.real = 1; put(e, 'real', tok); } else put(e, C.uncopy(HV, e).length ? 'clear' : 'already', tok); return; }
         if (!C.letters(HV, e, !!who.name).includes(sp.letter)) { put(e, 'nocopy', tok); return; }
         Z.filter(z => z !== e).forEach(z => { if (sp.letter === 'name') { put(z, z.id === 'greatmirror' ? 'copy' : 'nocopy', tok); return; } const ev = C.copyTo(HV, e, z, sp.letter, w.now, sp.lasts), q = ev === 'copy' && z.copies && z.copies[sp.letter]; put(z, ev, tok); if (q && q.by) c.R[c.R.length - 1].by = q.by; }); return;
       }
