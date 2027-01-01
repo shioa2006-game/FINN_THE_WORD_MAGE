@@ -192,6 +192,10 @@
 .nar .lines{max-width:87%;margin-inline:auto;text-align:center}
 .nar p{font:700 1.46em/1.8 var(--maru);letter-spacing:.082em;text-wrap:pretty}
 .nar .speaker{display:none}
+/* 手紙や扉の声は台本にある差出人だけを巻紙の縁に置く。 */
+.nar .speaker:has(.nm:not(:empty)){display:flex;position:absolute;top:0;left:50%;transform:translate(-50%,-55%)}
+.nar .speaker .nm{margin:0}
+.nar .speaker canvas{display:none}
 #where.waiting{visibility:hidden}
 #toast .tst.winter-win{pointer-events:auto;cursor:pointer;border-color:#f4bf66;color:#fff9e5;background:var(--lapis);line-height:1.6;text-align:right}
 #toast .winter-win b{color:#ffde86}

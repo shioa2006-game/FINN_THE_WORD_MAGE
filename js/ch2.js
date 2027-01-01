@@ -213,6 +213,8 @@
     first[k] = ST[k];
     ST[k] = (...args) => winter() ? fn(...args) : first[k](...args);
   }
+  // 季節の幕を開く前に、まだ見せていない談話室を一度映すのを防ぐ。
+  route('dark',place=>(w.step==='w1' && place==='lounge' && !H.F('in_w1')) || first.dark(place));
   route('enter', () => H.hold(async () => {
     U.badge('map',0);
     if (C.places[w.place].tower) set('tower_' + w.place);
