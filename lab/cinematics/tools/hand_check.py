@@ -130,6 +130,13 @@ def verify(page,url,out,local):
         assert all(a[1]<b[1] for a,b in zip(frames,frames[1:]))
         playback[key]=[len(frames),round(frames[-1][0]-frames[0][0])]
         assert page.locator('#play').get_attribute('data-active')=='play'
+        if local and key=='043':
+            # 末節が柄の奥に抜けるところと、親指を開く間の重なりを見比べる。
+            for f in [66, 74, 82, 90, 98]:
+                page.fill('#frame',str(f))
+                page.press('#frame','Enter')
+                ready(page,key,f)
+                page.screenshot(path=out/'comparison'/f'043-release-{f}.png',full_page=True)
         if local and key=='087':
             page.screenshot(path=out/'comparison'/'087-end.png',full_page=True)
             page.fill('#frame','233')
