@@ -71,7 +71,17 @@
 | `CATALOG.md` `SCRIPT.md` `REACTIONS.md` `generated/lines.jsonl` | 自動生成の全体 | 両方の台本がそろった状態から作り直した |
 | `index.html` | A-1 が全行の読み込み番号を更新 | この工程では触れていない。公開時の版番号の更新で、全ファイルの番号を新しくする必要がある |
 
-灯りの場面を担当する Phase 5.12-A-3（作業中、未コミットの内容を確認）とは、`js/ch2-play.js` `js/ch2-side.js` `js/ch2-stage.js` `js/ch2-art.js` と `data/` の `act1.js` `places.js` `reacts.js` `things.js` が重なる。統合のときは、後から入れる側で確認がいる。
+### 作業中の Phase 5.12-A-3（灯りの場面）との見込み
+
+2027-01-01 時点の未コミットの内容と、写しの上で結合を試した。同じファイルは多いが、ぶつかるのは次の4か所。
+
+| ファイル | ぶつかる所 | 直しかた |
+|---|---|---|
+| `data/places.js` | 談話室の霜の窓の一行 | 雪の戸（`snowdoor`）は消し、窓は A-3 の `then` が付いた方を残す |
+| `tools/walk_test.cjs`・`tools/winter56.py` | w4 と w5 の隣り合う手順 | w4 はこの工程、w5 以降は A-3 |
+| `story/chapters/ch02/SCENES.md` | S04 と S05 の隣り合う行 | S04 はこの工程、S05 以降は A-3 |
+
+台本と目録は、どちらを後に入れても作り直す。決定番号は A-3 が DEC-170、この工程が DEC-171・172 で重ならない。
 
 ## 検証
 
