@@ -173,8 +173,19 @@ def paths():
     check("""await cast('laundry','ruf');
       ok(w.F('found')&&!w.F('okeReply')&&w.g('pupilB')&&!C.lesson(w),'毛布に魔法');
       await cast({name:'pupilB'},'ak');
-      ok(w.step==='w5'&&H.S.tags[0]==='pupilB'&&!H.S.tags.includes('axel'),'一枚目');""")
-    print('授業の本人・持ち物・宛先、誤配・消火・正しい着地点、毛布に魔法 OK',flush=True)
+      ok(w.step==='w4'&&w.F('okeReply')&&H.S.tags.join()==='pupilB','一枚目');
+      ok(['fin','lotta'].every(id=>w.g(id).mark==='!')&&w.g('nils').mark!=='!','ふたりの番');""")
+    # 「！」の人も、魔法を選んでいる途中は相手の指定を優先する
+    p.evaluate('HV.ui.clearSpell();HV.ui.refresh()')
+    tap('.tile[data-w=ruf]')
+    world.stage(p,'lotta',True)
+    check("""ok(!H.busy() && H.ui.targets().some(e=>e.id==='lotta') && !w.has('lotta'),'！があっても魔法の指定を優先');""")
+    p.evaluate('HV.ui.clearSpell();HV.ui.refresh()')
+    for who in ['lotta','fin','nils']:
+        tap(world.card(p,who,'signature',True))
+        p.wait_for_function('!HV.busy()')
+    check("""ok(w.step==='w5'&&H.S.tags.join()==='pupilB,lotta,fin'&&w.F('nilsBlank'),'名札の依頼');""")
+    print('授業の本人・持ち物・宛先、誤配・消火・正しい着地点、毛布に魔法、三人への名札の依頼 OK',flush=True)
     for vial,to in [('vialbread','pupilB'),('vialseven','lotta'),('vialsea','fin')]:
         start('o3',step='o3b',place='tw2',flags={'f_mogomogo':1})
         check("""for(const id of ['pupilB','lotta','fin']){

@@ -21,7 +21,10 @@ async function walk({full=false,save,hook,lose=[],signal=full?3:2}={}) {
     if(hook)await hook(k,ctx);
     if(w.step!==k)continue;
     switch(k){
-      case 'w1': await cast('snowdoor',full?'ruf':'ig'); break;
+      case 'w1':
+        // 外が見えない魔法では進まない。
+        await cast('frostpane','ak');assert.equal(w.step,k);
+        await cast('frostpane',full?'non ak':'ig');break;
       case 'w3': await cast({name:'pupilA'},'ruf'); break;
       case 'w3b': await cast({owner:'pupilA'},'ruf'); break;
       case 'w3c':
@@ -33,7 +36,14 @@ async function walk({full=false,save,hook,lose=[],signal=full?3:2}={}) {
         await choose();break;
       case 'w4':
         if(full)await act('blanket','laundry');
-        await cast({name:'pupilB'},'ruf');break;
+        await cast({name:'pupilB'},'ruf');
+        assert(w.step===k&&w.F('okeReply')&&!w.has('fin')&&!w.has('lotta'),'名ざしだけで 先へ進んだ');
+        for(const id of full?['lotta','nils','fin']:['fin','lotta'])await act('signature',id);
+        assert(w.step===k&&!w.F('nilsBlank'),'ふたりより先に ニルスの番に なった');
+        assert.deepEqual(C.signers(w),['nils']);
+        await act('signature','nils');
+        assert(w.F('nilsBlank')&&!w.has('nils'),'ニルスが もう 書いている');
+        assert.deepEqual(S.tags,full?['pupilB','lotta','fin']:['pupilB','fin','lotta']);break;
       case 'w5': await cast('lampRound','ig');break;
       case 'w5b': await cast('lampStar','ig');break;
       case 'w5c': await cast(['ig'],'non ig'); await cast('lampMoon','ig');break;

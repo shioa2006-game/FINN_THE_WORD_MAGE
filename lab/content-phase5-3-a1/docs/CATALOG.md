@@ -9,13 +9,13 @@
 | もの | 数 |
 |---|---|
 | 必須の場面／部分 | 23（ほかに 任意の S10、章末のあと xx）／46 |
-| 環境オブジェクト | 56 種 |
+| 環境オブジェクト | 55 種 |
 | 名札 | 31 枚 |
-| 反応文 | 1140 件（もの 461、本人 145、そばの人 211、戦い 94、写し 16、名札の返事 213） |
+| 反応文 | 1124 件（もの 448、本人 145、そばの人 208、戦い 94、写し 16、名札の返事 213） |
 | 寄り道 | 10 件 |
 | 戦い | 必須 7、任意 7 |
 | じっけん記録 | 10 件（第一章の 39 に つづく） |
-| 演出（@cue） | 39 種 |
+| 演出（@cue） | 45 種 |
 
 <a id="objects"></a>
 ## 環境オブジェクト
@@ -129,7 +129,6 @@
 
 | ID | 名 | 番号 | 姿 | 寸法 | 置く所 |
 |---|---|---|---|---|---|
-| `snowdoor` | 雪で ふさがった戸 | 1 | `cold` ノブだけ 出ている、`melt` とけて、戸が見えた | 176×206 | `lounge` |
 | `frostpane` | 霜の窓 | 1〜2 | `cold` 霜の花の中に、ミラの字、`melt` 霜がとけて、字だけ うすく残る | 150×168 | `lounge` `class` |
 | `laundry` | 洗濯かごの 山 | 1〜2 | `normal` ゆっくり、上がったり 下がったり、`still` 動かない | 190×134 | `lounge` |
 | `bonebox` | 標本の箱 | 1 | `normal` ふたが のっている、`open` ふたを あけた | 96×78 | `class` |
@@ -166,8 +165,8 @@
 | `lake` | みずうみ | lake | 330, 640 | morning reflection | icehole hegel〔step>=y2〕 iceboat〔!m_boat〕 boat〔m_boat〕 iceblock hidekids〔step>=y2〕 |  |
 | `west` | ソルベリの西口 | step>=e1b | 380, 620 | day night storm | lamper〔step=e1b\|step=j2〕 handLamp〔step=e1b\|step=j2〕 westPole arrowNear arrowFar roadSnow〔step=j2&!snowclear〕 wintercart〔step=j2&!passed1〕 sledge〔step=j2&!passed2〕 einar〔step=j2&passed1&passed2〕 greta〔step=j2&passed1&passed2〕 maren〔step=j2&passed1&passed2〕 |  |
 | `home` | フィンの家 | step>=y2 | 379, 610 | evening morning | homehearth taggedpot grandchair oneseat heightpost wallclock yorn tilda einar〔step=y2〕 greta〔step=y2〕 maren〔step=xx〕 |  |
-| `lounge` | 談話室 | はじめから | 542, 592 | day original | snowdoor〔step=w1&!snowout〕 frostpane tildaletter〔step=w1〕 memo2〔step>=m1&!memo2〕 laundry〔step=w4&!found〕 pupilA〔step=w4〕 pupilB〔step=w4&found\|step=o1\|step=o4\|step>=m1&!step>=e1\|step=x1&!night\|step=x1b〕 pupilB〔step>=w5&!step>=o1\|step>=e1&!step>=j1\|step>=j4&!step>=y1\|step=x1&night〕 lampRound〔step>=w5&!step>=o1\|step>=e1&!step>=j1\|step>=j4&!step>=y1\|step=x1&night〕 lampMoon〔step>=w5&!step>=o1\|step>=e1&!step>=j1\|step>=j4&!step>=y1\|step=x1&night〕 lampStar〔step>=w5&!step>=o1\|step>=e1&!step>=j1\|step>=j4&!step>=y1\|step=x1&night〕 | fireplace musicbox lcup lcan |
-| `court` | 学院の中庭 | step>=w2 | 434, 593 | lit day night original | icefountain〔!night〕 memo1〔step>=m1&!memo1〕 m_star〔!night&knows:mira&!m_star〕 sm1〔step>w2〕 sm2〔step>w2〕 sm3〔step>w2〕 sm4〔step>w2〕 sm5〔step>w2〕 sm6〔step>w2〕 sm7〔step>w2〕 heap1〔!dug1〕 pupilA〔step=w2\|step>=w5&!step>=m1&!night〕 pupilC〔step=w2〕 axel〔step=w2\|step>=m1&!night&!step=x2&!step=xx〕 axel〔step=xx〕 morten〔step=w2〕 odile〔step=o1c\|step=j3b〕 brun〔step>=m1&!night〕 hidekids〔free&!q_hide&!night〕 hk1〔q_hide&!q_hide2&!night〕 hk2〔q_hide&!q_hide2&!night〕 hk3〔q_hide&!q_hide2&!night〕 hk4〔q_hide&!q_hide2&!night〕 hk5〔q_hide&!q_hide2&!night〕 hk6〔q_hide&!q_hide2&!night〕 hk7〔q_hide&!q_hide2&!night〕 towerdoor〔night&step>=o1c〕 noticeboard〔step>w2〕 | lion |
+| `lounge` | 談話室 | はじめから | 542, 592 | day original | frostpane tildaletter〔step=w1〕 memo2〔step>=m1&!memo2〕 laundry〔step=w4&!found〕 pupilA〔step=w4〕 pupilB〔step=w4&found\|step=o1\|step=o4\|step>=m1&!step>=e1\|step=x1&!night\|step=x1b〕 pupilB〔step>=w5&!step>=o1\|step>=e1&!step>=j1\|step>=j4&!step>=y1\|step=x1&night〕 lampRound〔step>=w5&!step>=o1\|step>=e1&!step>=j1\|step>=j4&!step>=y1\|step=x1&night〕 lampMoon〔step>=w5&!step>=o1\|step>=e1&!step>=j1\|step>=j4&!step>=y1\|step=x1&night〕 lampStar〔step>=w5&!step>=o1\|step>=e1&!step>=j1\|step>=j4&!step>=y1\|step=x1&night〕 | fireplace musicbox lcup lcan |
+| `court` | 学院の中庭 | step>=w2 | 434, 593 | lit day night original | icefountain〔!night〕 memo1〔step>=m1&!memo1〕 m_star〔!night&knows:mira&!m_star〕 sm1〔step>w2〕 sm2〔step>w2〕 sm3〔step>w2〕 sm4〔step>w2〕 sm5〔step>w2〕 sm6〔step>w2〕 sm7〔step>w2〕 heap1〔!dug1〕 pupilA〔step=w2\|step>=w5&!step>=m1&!night〕 pupilC〔step=w2〕 axel〔step=w2\|step>=m1&!night&!step=x2&!step=xx〕 axel〔step=xx〕 morten〔step=w2&f_snowball&snow_morten〕 odile〔step=o1c\|step=j3b〕 brun〔step>=m1&!night〕 hidekids〔free&!q_hide&!night〕 hk1〔q_hide&!q_hide2&!night〕 hk2〔q_hide&!q_hide2&!night〕 hk3〔q_hide&!q_hide2&!night〕 hk4〔q_hide&!q_hide2&!night〕 hk5〔q_hide&!q_hide2&!night〕 hk6〔q_hide&!q_hide2&!night〕 hk7〔q_hide&!q_hide2&!night〕 towerdoor〔night&step>=o1c〕 noticeboard〔step>w2〕 | lion |
 | `hall` | 大広間 | step>=o1b | 430, 580 | day original | pupilC〔step>=m1〕 odile〔!step=o1c&!step=j3b&!step=x2〕 morten〔step=o1b〕 hallfire memo4〔step>=m1&!memo4〕 coldseat | hooks portrait soup |
 | `class` | ウル語教室 | step>=w3 | 393, 594 | day original | morten〔!step=o1b〕 axel〔step>=w3&!step>=w4〕 pupilA〔step>=w3&!step>=w4〕 pupilAL〔step>=w3&!step>=w4〕 axelHat〔step>=w3&!step>=w4〕 lottaR〔step>=w3&!step>=w4〕 axelR〔step>=w3&!step>=w4〕 lottaL〔step>=w3&!step>=w4〕 pupilAHat〔step>=w3&!step>=w4〕 lottaHat〔step>=w3&!step>=w4〕 pupilAR〔step>=w3&!step>=w4〕 axelL〔step>=w3&!step>=w4〕 classpane〔step=m1〕 readLamp〔step=m1&!stars〕 featherPen〔step=m1&!stars〕 pale2〔step=m1&!stars&paleAsk〕 star1〔step=m1&!stars〕 star2〔step=m1&!stars〕 star3〔step=m1&!stars〕 pupilA〔step>=m1&stars&!step=x2〕 classbowl〔step>=m1&stars&!step=x2〕 teacup〔step>=m1&stars&!step=x2〕 dragonbone〔step>=m1&stars&!step=x2〕 jarfrog〔step>=m1&stars&!step=x2〕 globe〔step>=m1&stars&!step=x2〕 boxj〔step>=m1&stars&!step=x2〕 memo5〔memo1&memo2&memo3&memo4&!memo5〕 axel〔step=x2〕 pupilA〔step=x2〕 pupilB〔step=x2〕 pupilB〔step=xx〕 odile〔step=x2&white_pupilB〕 | broom |
 | `library` | 大図書館 | step>=w5 | 400, 590 | day original | hegel〔!step>=y2〕 libra m_book〔knows:mira&!m_book〕 pale1〔q_libra&!pale1〕 pale2〔q_libra&!pale2&!step=m1〕 pale3〔q_libra&!pale3〕 bowl memo3〔step>=m1&!memo3〕 | dict rl1 rl2 lpile ladder chainbook |
@@ -187,12 +186,12 @@
 
 | 進行 ID | 段階 | 場所 | 題・めあて | 成立の判定 |
 |---|---|---|---|---|
-| `w1` | snow | lounge | **雪だ！** 雪で ふさがった戸を 開けよう | `w=>{const e=w.g('snowdoor');return !e\|\|!e.s.ice\|\|!e.s.wet\|\|e.s.up\|\|C.moved(e);}` |
+| `w1` | snow | lounge | **雪だ！** 窓の霜を とかして、外を見よう | `w=>!w.s('frostpane').ice\|\|!!w.s('frostpane').hid` |
 | `w2` | snow | court | **魔法使いの雪合戦** 飛んでくる 雪玉を なんとかしよう | 戦いが終わる（snowball） |
 | `w3` | snow | class | **名前を使う魔法** リヴが 書いた札で、リヴを 浮かせよう | `(w,c)=>C.named(c,'pupilA')&&w.s('pupilA').up` |
 | `w3b` | snow | class | リヴの札で 持ち物三つを 一度に浮かせよう | `(w,c)=>c.who?.owner==='pupilA'&&c.words.some(t=>t.w==='ruf'&&!t.neg)&&C.clothes(w,'pupilA').every(e=>e.s.up)` |
 | `w3c` | snow | class | （進みぐあいで かわる） | morten「授業を終える」 `w=>w.F('lessonDone')` |
-| `w4` | snow | lounge | **一枚目の名札** 名札帳の 一枚目で オーケを 呼んでみよう | `w=>w.F('okeReply')` |
+| `w4` | snow | lounge | **一枚目の名札** （進みぐあいで かわる） | `w=>w.F('nilsBlank')&&w.has('fin')&&w.has('lotta')` |
 | `w5` | tagging | lounge | **月だけ、つけてみて** 丸を ともしてみよう | `w=>C.lights(w)===1` |
 | `w5b` | tagging | lounge | 丸と星で 合図しよう | `w=>C.lights(w)===5` |
 | `w5c` | tagging | lounge | 月だけ、つけてみよう | `w=>C.lights(w)===2` |
@@ -423,9 +422,13 @@
 | 名 | 場面 | すぐ後の文 |
 |---|---|---|
 | `white` | w1 はじめ | @cue winterdorm |
+| `frost` | w1 おわり | fin:wow\|うわあ……。塔も 屋根も、まっしろだ！ |
+| `frostLetter` | w1 おわり | @set seen_frost |
+| `snowthrow` | w2 はじめ | fin:wow\|つめたっ！ |
+| `mortenIn` | w2 おわり | @set seen_ice |
 | `firstTag` | w4 はじめ | fin:happy\|最後の線、紙の端まで 来てる。まさか、書きながら……。 |
-| `sleeve` | w4 おわり、j4 はじめ | 三枚の札を とじたニルスが、自分の欄で 手を止めた。袖の先が、すうっと 透けた。 |
-| `sleeveEnd` | w4 おわり、j4 はじめ | @set evening |
+| `sleeve` | w4 おわり、j4 はじめ | フィンの ペンを 受けとったニルスが、自分の欄で 手を止めた。袖の先が、すうっと 透けた。 |
+| `sleeveEnd` | w4 おわり、j4 はじめ | fin:happy\|うん。空けておくね。 |
 | `dusk` | o1c はじめ | 日暮れ。昼間、噴水があったところに、石の枠の 扉が 立っていた。校長が 手を当てても、びくともしない。 |
 | `door_night` | o1c はじめ | -:normal:塔の扉\|……名前を。 |
 | `shelf_color` | o2 おわり | lotta:wow\|笛、片眼鏡、花のスプーン……うわっ、左右の手袋だけ 飛びだした！ |
@@ -460,6 +463,8 @@
 | `seat` | x2 おわり | ニルスが オーケの隣に いすを引いた。 |
 | `finger` | x2 おわり | 談話室で 歌った節だった。オーケの指が、ほんの少し 動いた。 |
 | `curtain` | x2 おわり | （場面の おわり） |
+| `lottaTag` | tags.js |  |
+| `finTag` | tags.js |  |
 | `winterdorm` | act1.js |  |
 
 <a id="flags"></a>
@@ -509,8 +514,9 @@
 | `memo4` | 進行側 | sides |
 | `mirror3` | 進行側 | act5 |
 | `nilsAsked` | act6 |  |
+| `nilsBlank` | 進行側 | act1 sides |
 | `notice5` | act3 | places |
-| `okeReply` | 進行側 | act1 |
+| `okeReply` | 進行側 | act1 sides |
 | `packed` | 進行側 | act2 |
 | `pale1` | 進行側 | sides places |
 | `pale2` | 進行側 | act3 sides places |
@@ -524,6 +530,8 @@
 | `shownMagic` | 進行側 | act4 |
 | `signal` | 進行側 | act1 act5 |
 | `signed` | 進行側 | act5 |
+| `snow_morten` | fights |  |
+| `snowball_morten` | fights |  |
 | `snowbest` | 進行側 | sides |
 | `snowclear` | 進行側 | act7 |
 | `snowout` | act1 |  |

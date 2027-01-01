@@ -21,8 +21,8 @@
       (c.who?.owner===k || !w.ents.some(e=>e.d.owner&&e.d.owner!==k&&e.s.up&&!e.s.returned&&C.hitBy(c,e.id)));
   };
   C.scene({id:'w1',ph:'snow',at:'lounge',title:'雪だ！',parts:[{
-    goal:'雪で ふさがった戸を 開けよう',
-    hints:['戸の下から こぼれてくるものに ふれてみよう。','雪が 戸を押している。軽くする？　水にする？','戸に ルフか イグ。ヴェルで 別の所に飛ばしてもいい。'],
+    goal:'窓の霜を とかして、外を見よう',
+    hints:['左の窓を さわってみよう。','霜は、うすい氷。とかす？　水ごと なくす？','「どれを」に 霜の窓。イグか、ノン・アク。'],
     intro:`
       @cue white
       @cue winterdorm
@@ -30,34 +30,45 @@
       nils:sleepy|……はい。
       lotta:happy|ゆきーーーーーー！！
       nils:sleepy|……それは、ぼくの名前じゃないよ。
-      @se slam
-      lotta:wow|あれっ。……開かない！
-      fin:think|下から 雪が こぼれてくる。戸のむこうに 積もったんだ。
+      lotta:happy|初雪だよ！　わたしの部屋から 見えたの！
+      fin:wow|ほんと！？　どこ、どこ？
+      fin:think|……だめだ。霜で まっしろ。なんにも 見えない。
       -|袖をまくると、ティルダが 三人にくれた 色ちがいのひもが のぞいた。`,
-    test:w=>{const e=w.g('snowdoor');return !e||!e.s.ice||!e.s.wet||e.s.up||C.moved(e);},
-    near:(w,c)=>C.hitBy(c,'snowdoor')?['lotta','wow',w.s('snowdoor').hid?'あれっ、見えないのに まだ つめたい！':'雪の重みで、つっかえてるみたい！']:null,
+    // 霜そのものが無くなるか、見えなくなれば外が見える。窓を動かしたり割ったりはしない。
+    test:w=>!w.s('frostpane').ice||!!w.s('frostpane').hid,
+    near:(w,c)=>!C.hitBy(c,'frostpane')?null:c.R.some(r=>r.e.id==='frostpane'&&['slick','freeze'].includes(r.ev))?
+      ['lotta','wow','わっ、もっと ぶあつくなった！']:['lotta','think','うーん、まだ まっしろ。……外、見たい！'],
     outro:`
       @set snowout
-      @se whoosh
+      @cue frost
+      fin:wow|うわあ……。塔も 屋根も、まっしろだ！
+      nils:smile|……ほんとだ。雪のほうを 呼んでたんだね。
+      @cue frostLetter
       @set seen_frost
+      fin:think|あれ。ここだけ 消えない。……見たことのない字だ。うつしておこう。
       @set read_tildaletter
-      fin:think|窓の霜に、見たことのない字だ。……うつしておこう。
+      -|うつした帳面には、けさ届いた手紙が はさんである。
       -:normal:ティルダの手紙|おとうさんと おかあさん、ことしも とうじに かえってくるって！　にいちゃんの まほう、たのしみだって！
-      fin:happy|あと 二週間。……どの魔法を 見せようかな。`
+      fin:happy|あと 二週間。……どの魔法を 見せようかな。
+      lotta:laugh|あっ、もう だれか 雪玉 作ってる！　行こう、行こう！`
   }]});
   C.scene({id:'w2',ph:'snow',at:'court',title:'魔法使いの雪合戦',parts:[{
     go:'中庭へ！　初雪を つかまえに',goal:'飛んでくる 雪玉を なんとかしよう',
     intro:`
-      @se slam
+      @cue snowthrow
+      fin:wow|つめたっ！
       axel:smug|平民。冬の魔法には、まだ 慣れていないようだな。
       lotta:wow|今の、手で 投げたよね！？`,
     fight:'snowball',test:w=>w.F('f_snowball'),
+    // 三巡しないうちに終わった時だけ、ここで先生が歩いてくる。
     outro:`
+      @cue mortenIn
       @set seen_ice
       fin:think|噴水の氷にも、朝の霜と 同じ字だ。
       pupilA:wow|わたしの手袋、どれ！？
       axel:smug|ぼくのは ひと目で分かる。……これだ。……いや、こっちか？
-      morten:happy|ちょうどいい。その山を、教室へ 持っていこう。`
+      morten:think|おやおや。手袋も 帽子も、ぜんぶ 同じ色だ。
+      morten:happy|ちょうどいい。きょうの授業は、これにしよう。その山を、教室へ 持っておいで。`
   }]});
   C.scene({id:'w3',ph:'snow',at:'class',title:'名前を使う魔法',parts:[{
     goto:true,goal:'リヴが 書いた札で、リヴを 浮かせよう',
@@ -96,24 +107,39 @@
       morten:happy|きみの 名札帳だ。だれに 最初の一枚を 書いてもらう？`
   }]});
   C.scene({id:'w4',ph:'snow',at:'lounge',title:'一枚目の名札',parts:[{
-    go:'談話室で 市の飾り当番の 相談をしよう',goal:'名札帳の 一枚目で オーケを 呼んでみよう',
-    hints:['当番は四人。ここにいるのは 三人……かな？','同じ部屋の中なら、見えなくても 本人に届く。','「どれを」から 名札帳 → オーケ。ルフで 浮かせてみよう。'],
+    go:'談話室で 市の飾り当番の 相談をしよう',
+    goal:w=>!w.F('okeReply')?'名札帳の 一枚目で オーケを 呼んでみよう':
+      w.has('fin')&&w.has('lotta')?'ニルスにも 名札を たのもう':
+      w.has('fin')?'ロッタに 名札を たのもう':
+      w.has('lotta')?'フィンの 名札を 書こう':'フィンと ロッタの 名札も 作ろう',
+    hints:w=>{
+      if(!w.F('okeReply'))return ['当番は四人。ここにいるのは 三人……かな？','同じ部屋の中なら、見えなくても 本人に届く。','「どれを」から 名札帳 → オーケ。ルフで 浮かせてみよう。'];
+      const left=C.signers(w);
+      return [left.some(id=>w.s(id).hid)?'姿が 見えないときは、影に ノン・ニルを かけて もどそう。':'「！」の ついた人に さわってみよう。',
+        left.includes('nils')?'オーケ、ロッタ、フィン。あと ひとりは？':'フィンは 自分で書く。ロッタには たのむ。どちらが 先でも いい。',
+        left.includes('nils')?'ニルスに さわって「名札を たのむ」。':'フィンは「名前を 書く」、ロッタは「名札を たのむ」。'];
+    },
     intro:`lotta:think|市の飾り当番、フィンと わたしと ニルスと……あと一人は？
       pupilA:happy|オーケなら 先に来てるはずよ。当番の名札、あずかってきたの。
       @tag pupilB
       @cue firstTag
       fin:happy|最後の線、紙の端まで 来てる。まさか、書きながら……。`,
-    test:w=>w.F('okeReply'),
-    outro:`pupilB:sleepy|おれ、夜の係がいい。
+    // オーケの返事のあとは、フィンとロッタの札を好きな順で。ニルスに頼むところで終わる。
+    test:w=>w.F('nilsBlank')&&w.has('fin')&&w.has('lotta'),
+    calls:[`pupilB:sleepy|おれ、夜の係がいい。
       lotta:think|どうして？
       pupilB:normal|朝よりは、起きてる。
-      @tag fin
-      @tag lotta
+      lotta:happy|一枚目、できた！　ね、わたしたちの札も 作ろうよ！`,
+      // ふたりの札より先に、ニルスへ頼んだとき
+      'nils:calm|……ぼくは、とじる係。先に、ふたりの。'],
+    outro:`fin:happy|つぎは、ニルスのぶん。
+      nils:normal|……うん。
       @cue sleeve
-      -|三枚の札を とじたニルスが、自分の欄で 手を止めた。袖の先が、すうっと 透けた。
+      -|フィンの ペンを 受けとったニルスが、自分の欄で 手を止めた。袖の先が、すうっと 透けた。
       fin:think|ニルス、手が……。
       nils:normal|……あ。隠れたくなると、ここから 消えちゃうんだ。ぼくのとこ、空けといて。
       @cue sleeveEnd
+      fin:happy|うん。空けておくね。
       @set evening`
   }]});
   const lampHints=['形のついた 灯具を さわろう。','増やすことも、減らすこともできる。','イグで つけて、ノン・イグで 消せる。'];

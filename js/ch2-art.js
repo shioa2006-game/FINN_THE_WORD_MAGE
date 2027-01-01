@@ -723,27 +723,6 @@
       bead(g,0,19,5,'#8ae4db');
     });
   }
-  // 戸に魔法をかけても敷居と吹き込みは床に残る。
-  function entrance(g,q){
-    at(g,q.d.x,q.d.y,G.scaleOf?.({...q,size:q.size0})??1,0,()=>{
-      const arch='M-77 0V-133C-77-225 77-225 77-133V0Z';
-      p(g,arch,low(g,-181,184,'#120f26','#18355a','#477a96'),ink,9);
-      mask(g,arch,()=>{
-        p(g,'M-80-22Q-30-47 2-22Q21-38 80-28V8H-80Z',low(g,-31,36,'#c3e8ff','#7295c2'));
-        p(g,'M-80-22Q-30-47 2-22M-15-15Q21-38 80-28',null,'#d9eefc',2);
-        for(let i=0;i<48;i++)e(g,H.hash(i*13)*154-77,H.hash(i*23+7)*-172,1.2,1.6,'#d9eeffff');
-        p(g,'M-78-144H-61V-20L-76-1Z M76-150H60V-21L76-1Z','#261b35b0');
-      });
-      p(g,'M-78-7H78L89 5H-89Z',low(g,-7,14,'#cc9566','#ffdf99'),ink,2);
-      p(g,'M-89 5H89V12H-89Z',low(g,5,7,'#a46443','#58343b'),ink,1.8);
-      if(q.s.ice){
-        p(g,'M-82-8Q-45-30-7-12C10-18 34-8 49-7Q65 0 77 1Q103 10 65 15Q7 23-40 11Q-88 10-82-8Z',
-          low(g,-15,32,'#c1d8ee','#effaff','#a3b8da'),'#435a8b',1.2);
-        p(g,'M-59-9Q-39-15-12-7M-7 4Q12-4 26 3',null,white,2.6);
-        for(const [x,y,r] of [[58,21,3],[76,16,5],[-12,20,4],[-52,19,6]])e(g,x,y,r,r*.62,ice,'#7085b4',1.1);
-      }
-    });
-  }
   function table(g,x,y,z){
     const b=NorthPaint.brush(g,125);
     at(g,x,y,z,0,()=>{
@@ -971,8 +950,6 @@
           rr(g,-91,285,182,8,2,gilt,rim,1.7);
         });
       });
-      const door=w.g('snowdoor');
-      if(door)entrance(g,door);
       if(step==='o4'&&!B.actor)supper(g,t); // 背景だけを見る制作室
       if(['x1','x1b','x2','xx'].includes(step))group(g,w.F('stars'),552,236,.65,t);
     }
@@ -1311,7 +1288,137 @@
       p(g,'M-5-15Q3-7 2 13M0-18L7-5M18 40Q32 53 47 49',null,'#c37552',2);
     });
   }
-  function nameSheet(g,grip=0,fade=0){
+  // 霜の窓の寄り。中庭の絵の上の霜を、にじむ穴で抜く。字の一枚だけは最後まで白い。
+  let yard,rime,hole;
+  const spot=[0,-34];
+  A.yard=async()=>{
+    yard=await WinterGrounds.prepare('court',C.view(w,'court'));
+    if(rime)return;
+    rime=P.canvas(1032,428);hole=P.canvas(1032,428);
+    const c=rime.getContext('2d');
+    c.setTransform(4/3,0,0,4/3,516,214);c.lineCap='round';
+    c.fillStyle=rg(c,0,-10,20,430,'#dcecf8','#eaf5fc','#ffffff');c.fillRect(-390,-163,780,326);
+    const fern=(x,y,a,l,n)=>{
+      for(const [dx,col,k] of [[1.4,'#86aed6aa',2.5],[0,'#ffffff',1.9]]){
+        let px=x,py=y,t=a;
+        for(let i=0;i<9;i++){
+          const s=l/9,nx=px+cos(t)*s,ny=py+sin(t)*s,b=(9-i)*l*.034;
+          line(c,[[px+dx,py+dx],[nx+dx,ny+dx]],col,k);
+          for(const q of [-1,1])line(c,[[nx+dx,ny+dx],[nx+cos(t+q*.88)*b+dx,ny+sin(t+q*.88)*b+dx]],col,k*.66);
+          px=nx;py=ny;t+=(H.hash(n*9+i)-.5)*.34;
+        }
+      }
+    };
+    for(let i=0;i<46;i++){
+      const side=i%4,u=H.hash(i*11+2),x=side<2?-388+776*u:side===2?-388:388,y=side===0?161:side===1?-161:-160+320*u;
+      fern(x,y,Math.atan2(-y*.8,-x*.5)+(H.hash(i*5)-.5)*1.5,64+H.hash(i*17)*104,i);
+    }
+    for(let i=0;i<26;i++){
+      const x=H.hash(i*23+1)*720-360,y=H.hash(i*31+4)*280-140,r=9+H.hash(i*3)*15;
+      for(let k=0;k<6;k++)fern(x,y,k*PI/3+i,r*1.5,i+k);
+    }
+  };
+  function mira(g,x,y,n,last,glow){
+    // 霜のあいだは、白に白でほとんど見えない。まわりが溶けるほど輪郭が立つ。
+    // 明るい空の前でも白い字を読めるよう、まわりのガラスだけを少し沈める。
+    e(g,x,y,n*1.2,n*1.2,rg(g,x,y,n*.2,n*1.2,P.a('#1d3c78',.56*last),P.a('#1d3c78',0)));
+    if(glow)P.glow(g,x,y,n*.8,'#bfe6ff',glow);
+    g.save();g.globalAlpha*=.12+.88*last;P.glyph(g,'mira',x,y+1.2,n,'#2b5590',3.3,.5);g.restore();
+    P.glyph(g,'mira',x,y,n,'#ffffff',2.05);
+  }
+  // 字の線のふちにだけ霜が残る。
+  function fringe(g,a){
+    g.save();g.globalAlpha*=a;
+    for(let i=0;i<34;i++){
+      const t=H.hash(i*7)*PI*2,r=50+H.hash(i*3+2)*22,x=spot[0]+cos(t)*r,y=spot[1]+sin(t)*r*.96;
+      star(g,x,y,2+H.hash(i*5)*4,'#ffffff',t);
+    }
+    g.restore();
+  }
+  function frostView(g,u,near=0){
+    const z=1+.5*near;
+    at(g,-spot[0]*.9*near,26*near,z,0,()=>{
+      const open=H.clamp((u-.13)/.62,0,1);
+      // 窓が現れるあいだは霜だけ。溶け始めてから、外が見える。
+      if(yard&&open)g.drawImage(yard,566,70,1000,413,-390,-161,780,322);
+      else rr(g,-392,-163,784,326,0,'#e9f5ff');
+      for(let i=0;i<30;i++){
+        const y=(H.hash(i*13)*330+u*(70+i%5*16))%330-165;
+        e(g,H.hash(i*29)*780-390+7*sin(u*5+i),y,1.5+i%3*.8,1.5+i%3*.8,'#ffffffe0');
+      }
+      if(rime&&open<1){
+        const c=hole.getContext('2d');
+        c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='copy';c.drawImage(rime,0,0);
+        c.setTransform(4/3,0,0,4/3,516,214);c.globalCompositeOperation='destination-out';
+        for(let i=0;i<22;i++){
+          const a=H.hash(i*19+7)*PI*2,far=i<5?60:120+H.hash(i*3)*290,x=cos(a)*far*1.15-40,y=sin(a)*far*.48+14;
+          const f=H.ease(H.clamp((open-far/900-H.hash(i*41)*.2)*1.75,0,1)),r=f*168;
+          if(!r)continue;
+          const q=c.createRadialGradient(x,y,r*.52,x,y,r);
+          q.addColorStop(0,'#000');q.addColorStop(.72,'#000000b0');q.addColorStop(1,'#0000');
+          c.fillStyle=q;c.beginPath();c.arc(x,y,r,0,PI*2);c.fill();
+        }
+        g.save();g.globalAlpha*=1-H.ease(H.clamp((open-.78)*4.6,0,1));g.drawImage(hole,-387,-160.5,774,321);g.restore();
+      }
+      // 桟。字は中央の一枚にある。
+      for(const x of [-134,134])rr(g,x-6,-170,12,340,3,metal(g,x-7,14),ink,2);
+      rr(g,-392,-112,784,10,3,low(g,-112,10,'#ffe29a','#b06f3b','#5f3044'),ink,2);
+      const last=H.clamp((u-.66)*3.4,0,1);
+      fringe(g,.28+.72*last);
+      mira(g,...spot,78,last,.13*last+.2*near);
+    });
+  }
+  A.frostLetter=()=>{
+    const beat=A.beat(1150);
+    H.illustrations.lineFrame=g=>H.illustrations.window(g,1,()=>frostView(g,1,H.ease(beat())));
+  };
+  // フィンとロッタの一枚。描き終えるまで、筆跡と手を同じ点から動かす。
+  const own={
+    fin:{strokes:[
+      [[-122,-37],[-100,-39],[-74,-41],[-78,-14],[-92,15],[-116,34]],
+      [[-21,-22],[-33,-8],[-49,3]],[[-34,-5],[-33,13],[-34,34]],
+      [[43,-32],[56,-22],[65,-14]],[[96,-33],[84,-4],[63,19],[40,31]]
+    ],width:6,tilt:-.018,shake:1.7},
+    lotta:{strokes:[
+      [[-186,-64],[-187,0],[-182,62]],[[-186,-62],[-120,-67],[-64,-62],[-66,2],[-69,60]],[[-183,58],[-122,60],[-66,57]],
+      [[-26,-16],[-17,3]],[[3,-22],[11,-4]],[[50,-24],[37,16],[5,45]],
+      [[140,-76],[120,-37],[88,-6]],[[130,-56],[184,-60],[240,-63],[214,-8],[162,68]],[[138,-16],[170,2],[196,20]]
+    ],width:10.5,tilt:.03,shake:0}
+  };
+  const seal={fin:()=>{},lotta:()=>{}};
+  seal.fin=(g,a)=>at(g,150,74,1,-.5,()=>{
+    g.globalAlpha*=a;
+    p(g,'M-4-26Q-17-25-16-9Q-15 4-3 5Q9 4 10-9Q11-25-4-26Z',null,'#41203e',4);
+    p(g,'M-3 5L-2 37M-9-15Q-9-20-4-20',null,'#41203e',4);
+  });
+  seal.lotta=(g,a)=>at(g,-166,97,.8,.12,()=>{
+    g.globalAlpha*=a;
+    p(g,'M-20-16H19V-1H-20ZM-4-1V31H4V-1',null,'#41203e',5.5);
+  });
+  function ownTag(g,id,u){
+    const q=own[id],n=H.clamp((u-.06)/.72,0,1)*q.strokes.length;
+    let tip=null;
+    const write=()=>at(g,0,0,1,q.tilt,()=>{
+      for(const [i,base] of q.strokes.entries()){
+        const f=H.clamp((n-i)*1.14,0,1)*(base.length-1);
+        if(!f)break;
+        const pts=base.map(([x,y],j)=>[x+q.shake*sin(i*5+j*3.1),y+q.shake*cos(i*3+j*4.7)]);
+        const j=Math.min(Math.floor(f),base.length-2);
+        tip=[H.lerp(pts[j][0],pts[j+1][0],f-j),H.lerp(pts[j][1],pts[j+1][1],f-j)];
+        line(g,pts.slice(0,j+1).concat([tip]),'#41203e',q.width);
+      }
+    });
+    // ロッタの最後の一字は、紙を越えて机へ続く。
+    p(g,'M-400-170H400V170H-400Z',low(g,-170,340,'#6d3a3c','#9c5a44','#5a2c3b'));
+    for(let i=0;i<7;i++)p(g,'M-400'+(-134+46*i)+'Q-120'+(-150+46*i)+' 90'+(-132+46*i)+'T400'+(-140+46*i),null,'#4c243844',3);
+    nameSheet(g,0,0,false);
+    write();
+    const done=H.clamp((u-.8)*7,0,1);
+    if(done)g.save(),seal[id](g,done),g.restore();
+    if(tip&&done<1)at(g,tip[0]+150*done,tip[1]-230*done,1.02,-.03,()=>penHand(g));
+  }
+  A.ownTag=(g,id,u)=>ownTag(g,id,u);
+  function nameSheet(g,grip=0,fade=0,oke=true){
     at(g,-3,1,[1-.105*grip,1],-.063+.035*grip,()=>{
       const sheet='M-220-108Q-220-124-198-124H201Q222-124 222-104L222 98Q222 120 201 120H-199Q-220 119-220 101Z';
       at(g,3,9,1,0,()=>p(g,sheet,'#32193285'));
@@ -1328,6 +1435,7 @@
         p(g,'M18 17L-41-83L20 8L64-51L37 23L-52 72Z','#ece8f0');
       });
       g.restore();
+      if(!oke)return;
       g.save();g.globalAlpha*=1-fade;
       at(g,0,-77,.9,0,()=>{
         p(g,'M-35-17Q0-10 36-17Q26 0 36 17Q0 9-35 17Q-27 0-35-17Z','#eddec4','#a1674b',3);
@@ -1504,10 +1612,12 @@
     for(const s of [-1,1])b.rosette(s*384,-1,22,6);
   }
   A.cut=(g,id,t)=>{
-    if(['firstTag','bleach','soup','writeArm','awake'].includes(id)){
+    if(['firstTag','bleach','soup','writeArm','awake','frost','finTag','lottaTag'].includes(id)){
       const u=H.opts.calm?(t>.56?1:0):t;
       H.illustrations.window(g,Math.min(1,t*9),()=>{
-        if(id==='firstTag'||id==='bleach')card(g,id==='bleach',u);
+        if(id==='frost')frostView(g,u);
+        else if(id==='finTag'||id==='lottaTag')ownTag(g,id.slice(0,-3),u);
+        else if(id==='firstTag'||id==='bleach')card(g,id==='bleach',u);
         else armView(g,id,u);
       });
       return;

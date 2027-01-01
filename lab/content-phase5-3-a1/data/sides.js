@@ -365,8 +365,15 @@
   };
   C.autoSides = w => Object.keys(Q).filter(id => Q[id].auto && !w.F('q_' + id) && C.when(w,Q[id].open));
   C.sideAt = (w,who) => Object.keys(Q).find(k => Q[k].who === who && !w.F('q_' + k) && C.when(w,Q[k].open));
+  // 最初の名札集め。オーケの返事のあと、まだ頼んでいない人を返す。ニルスはフィンとロッタのあと。
+  C.signers = w => {
+    if (w.step !== 'w4' || w.place !== 'lounge' || !w.F('okeReply') || w.F('nilsBlank')) return [];
+    const two = ['fin','lotta'].filter(id => !w.has(id));
+    return two.length ? two : ['nils'];
+  };
   C.canSign = (w,id) => {
     const t = C.tags[id];
+    if (C.signers(w).length) return id === 'nils' || C.signers(w).includes(id);
     return t?.ask && !w.has(id) && C.done(w,'w4') && C.order(w.step) >= C.order(t.from) && w.step !== 'x2';
   };
   // 一度に一件だけ。場面の台詞・返却・進行中の相談を、日常の挨拶より先に。

@@ -265,9 +265,9 @@ def checks():
         talk('paws','Ch2.sides.kittens.end','フィンの帳面',980)
     if wanted('props'):
         land('w1','lounge')
-        p.evaluate("HV.world.get('snowdoor').s.up=1")
+        p.evaluate("HV.world.get('frostpane').s.ice=0")
         p.wait_for_timeout(840)
-        shot('lift-door')
+        shot('frost-pane')
         land('o2c','tw1')
         p.evaluate("async()=>{HV.speed=4;await HV.winter.cue('basket');HV.speed=1}")
         p.wait_for_timeout(250)
