@@ -1,6 +1,7 @@
 """winter56.py の通し試験が残した実走記録を分岐させ、名ざし・窓・写しの誤答と再開を確認。"""
 import json
 import sys
+import world512 as world
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -23,7 +24,7 @@ def start(step, /, **changes):
     p.reload()
     p.evaluate("""async()=>{
       const H=HV, B=H.winter, S=H.store, C=Ch2;
-      H.auto=1;H.speed=100;H.opts.fast=1;
+      H.auto=1;H.autoPick=0;H.speed=100;H.opts.fast=1;
       const r=S.title().now;
       await H.begin(r.state,r);
       window.w=B.world();
@@ -96,6 +97,57 @@ def screen():
     print('画面タップで星、条件指定、ニルスの名を鏡へ。三人のアミと胸のニルも確認',flush=True)
 
 
+def choices():
+    # 達成時の問いで即終了しても、授業の報酬は一度。選び直す経路は通し試験で扱う。
+    start('w3c')
+    tap('[data-names=who]')
+    tap('[data-owner=axel]')
+    tap('.tile[data-w=ruf]')
+    with world.manual(p):
+        tap('#panel .cast')
+        world.answer(p,True,True)
+    p.wait_for_function('!HV.busy()')
+    check("""ok(w.step==='w4' && w.F('lessonDone') && w.F('tagbook') && S.title().now.state.step==='w4','即時終了');""")
+    start('o1c')
+    # 表示済みの通知を調査中だけ隠し、閉じたら同じ一件を再表示する。
+    p.evaluate("HV.ui.toast('表示の検査','test-notice',3500)")
+    notice=p.locator('#toast .test-notice')
+    notice.wait_for(state='visible',timeout=12000)
+    world.card(p,'towerdoor','doorOpen',True)
+    assert not notice.is_visible()
+    tap('#card [data-a=x]')
+    notice.wait_for(state='visible',timeout=3000)
+    assert notice.count()==1 and p.evaluate("w.step==='o1c'&&!w.F('doorOpen')")
+    start('y2')
+    for who in ['greta','yorn','einar','tilda']:
+        world.choose(p,'y2',True,advance=False,who=who)
+        p.wait_for_function('!HV.busy()')
+        assert p.evaluate("id=>w.step==='y2'&&!w.F('leaveHome')&&w.n('t_'+id)>0",who)
+    check("""ok(w.F('q_homework') && !w.F('q_homework2'),'ティルダの依頼');""")
+    world.choose(p,'y2',True,advance=True,who='greta')
+    p.wait_for_function('!HV.busy()')
+    assert p.evaluate("w.step==='x1' && !!w.F('leaveHome')")
+    print('調査中の知らせの保留と復帰、家族4人の会話、ティルダの依頼、母との帰校 OK',flush=True)
+    # 複数選択や魔法で姿を隠した状態を持ち越しても、しるべから元の操作に戻れる。
+    start('x1')
+    if p.evaluate('Ch2.night(w)'):
+        tap(world.card(p,'fireplace','rest',True))
+        p.wait_for_function('!HV.busy()')
+    tap('[data-k=multi]')
+    check("""ok(H.ui.multi && H.story.hints()[0].includes('調べる'),'複数の案内');""")
+    tap('[data-k=multi]')
+    check("""await cast('pupilB','nil');ok(w.s('pupilB').hid,'隠れた');""")
+    world.choose(p,'x1',True,advance=True)
+    p.wait_for_function('!HV.busy()')
+    check("""ok(w.step==='x1b' && w.s('pupilB').hid && H.story.hints()[0].includes('ノン・ニル'),'影からの復帰');
+      await cast('pupilB','non nil');ok(!w.s('pupilB').hid,'姿が戻る');""")
+    world.choose(p,'x1b',True,advance=True)
+    tap('#over.on [data-tag="pupilB"]')
+    p.wait_for_function('!HV.busy()')
+    assert p.evaluate("w.step==='x2' && !!w.F('wroteArm')")
+    print('授業で即終了、複数選択の案内、前夜に隠れたオーケを戻して代筆 OK',flush=True)
+
+
 def paths():
     start('w3c')
     tap('[data-names=who]')
@@ -111,8 +163,12 @@ def paths():
       await cast({owner:'axel'},'ig');
       ok(!clothes.some(e=>e.s.fire),'先生の消火');
       await cast({owner:'lotta'},'vel',{name:'lotta'});
-      ok(w.F('sorted') && C.clothes(w,'lotta').every(e=>e.s.returned && e.x===e.d.dest[0]),'配達');""")
+      ok(!w.F('lessonDone') && w.g('morten').mark==='!' && w.F('sorted') && C.clothes(w,'lotta').every(e=>e.s.returned && e.x===e.d.dest[0]),'配達');""")
     p.screenshot(path=out/'delivery.png')
+    p.evaluate('HV.ui.clearSpell();HV.ui.refresh()')
+    tap('.tile[data-w=ruf]')
+    world.stage(p,'morten',True)
+    check("""ok(!H.busy() && H.ui.targets().some(e=>e.id==='morten'),'！があっても魔法の指定を優先');""")
     start('w4')
     check("""await cast('laundry','ruf');
       ok(w.F('found')&&!w.F('okeReply')&&w.g('pupilB')&&!C.lesson(w),'毛布に魔法');
@@ -163,12 +219,14 @@ def paths():
     print('西口の街灯・予備・別の光源の移動 OK',flush=True)
     start('w5d')
     check("""for(const id of C.lamps)await cast(id,'non ig');
-      ok(!C.prompt(w),'無点灯');
+      ok(!C.decision(w,'lotta'),'無点灯');
       for(let i=1;i<8;i++){
         C.lamps.forEach((id,j)=>{w.s(id).light=+(!!(i&(1<<j)));});
-        const q=C.prompt(w);
-        ok(q[2]===i,'形');
-        B.set('signal',q[2]);
+        delete H.S.f.signal;
+        const q=C.decision(w,'lotta');
+        ok(q.value(w)===i,'形');
+        B.set('signal',q.value(w));
+        ok(!C.decision(w,'nils'),'印は一度だけ');
         ok(H.save()==='ok'&&S.title().now.state.f.signal===i&&H.records.parse(H.records.file(true)),'印の保存');
       }""")
     start('j7')
@@ -202,6 +260,7 @@ with sync_playwright() as pw, pw.chromium.launch(channel='msedge') as browser:
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.goto((root/'index.html').as_uri())
     try:
+        choices()
         screen()
         paths()
     except Exception:

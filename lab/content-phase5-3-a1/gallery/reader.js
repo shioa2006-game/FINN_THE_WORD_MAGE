@@ -4,7 +4,7 @@
   const $ = id => document.getElementById(id), C = Ch2, H = window.HV, S = SceneStage, el = (t, o = {}, ...k) => { const e = Object.assign(document.createElement(t), o); e.append(...k.flat().filter(x => x !== null && x !== undefined && x !== '')); return e; }, wEnd = S.world('xx');
   const txt = t => { if (typeof t !== 'function') return t; try { return String(t(wEnd)); } catch (x) { return '（進みぐあいで 文が かわる）'; } }, kana = k => k.split(/[ +]/).map(q => q === 'non' ? 'ノン' : q[0] === '-' ? 'ノン・' + kana(q.slice(1)) : (H.WORDS[q] || { kana: q }).kana).join('・');
   const names = { fin: 'フィン', lotta: 'ロッタ', nils: 'ニルス', '-': '' }, who = k => names[k] ?? (C.tags[k] && C.tags[k].label || C.things[k] && C.things[k].name || H.things[k] && H.things[k].name || k), FACE = { normal: '', smile: 'にっこり', happy: 'うれしい', laugh: '笑う', wow: 'おどろく', sad: 'かなしい', worry: '心配', angry: 'おこる', pout: 'むくれる', smug: '得意', sleepy: 'ねむい', shy: 'てれる', think: '考える', pain: 'つらい', brave: '決心', cry: '泣く', calm: 'しずか', blank: 'ぼんやり', mad: '怒る' };
-  const CMD = { set: '印を立てる', tag: '名札をもらう', give: '装備をもらう', item: '道具をもらう', word: '言葉をおぼえる', cue: '演出', se: '音', bgm: '曲', wait: '間', shake: 'ゆれる', st: '状態', if: 'もし', else: 'ちがえば', end: '（ここまで）', ask: '選ぶ会話', read: '読みもの', exp: '経験', coin: 'コイン', fade: '暗くする', move: '動く', look: '向く', map: '地図をひらく', heal: '回復', open: 'ひらく', flash: '光る', mood: '表情', drop: '消える', add: 'あらわれる', stop: '曲を止める', title: '題', poke: 'はねる', log: '記録' };
+  const CMD = { set: '印を立てる', tag: '名札をもらう', give: '装備をもらう', item: '道具をもらう', word: '言葉をおぼえる', cue: '演出', se: '音', bgm: '曲', wait: '間', shake: 'ゆれる', st: '状態', if: 'もし', else: 'ちがえば', end: '（ここまで）', read: '読みもの', exp: '経験', coin: 'コイン', fade: '暗くする', move: '動く', look: '向く', map: '地図をひらく', heal: '回復', open: 'ひらく', flash: '光る', mood: '表情', drop: '消える', add: 'あらわれる', stop: '曲を止める', title: '題', poke: 'はねる', log: '記録' };
   const script = t => C.lines(txt(t) || '').map(ln => { if (ln[0] === '@') { const [k, ...a] = ln.slice(1).split(' '), f = ['if', 'else', 'end'].includes(k); return el('div', { className: 'ln ' + (f ? 'if' : 'cmd') }, el('b'), el('span', { textContent: `${CMD[k] || k}　${a.join(' ')}` })); } const i = ln.indexOf('|'), [a, f, n] = ln.slice(0, i).split(':'), nar = a === '-'; return el('div', { className: 'ln' + (nar ? ' nar' : '') }, el('b', {}, nar ? '' : n || who(a), !nar && FACE[f] ? el('small', { textContent: FACE[f] }) : ''), el('span', { textContent: ln.slice(i + 1) })); });
   const h2 = (t, id) => el('h2', { textContent: t, id: id || '' }), h3 = t => el('h3', { textContent: t }), p = t => el('p', { textContent: t }), ul = l => el('ul', {}, l.map(t => el('li', {}, t))), table = (head, rows) => el('table', {}, el('tr', {}, head.map(t => el('th', { textContent: t }))), rows.map(r => el('tr', {}, r.map((c, i) => el('td', { className: i ? '' : 'k' }, ...(c && c.nodeType ? [c] : Array.isArray(c) ? c : [String(c ?? '')]))))));
   const GR = new Map(WinterGrounds.list.map(e => [e.id, e.name])), where = id => C.places[id] ? C.places[id].name || GR.get(id) || id : id;
@@ -12,7 +12,50 @@
   const PAGES = {};
   const page = (id, name, make, group) => { PAGES[id] = { name, make, group }; };
 
-  C.scenes.forEach(s => page('s-' + s.id, `${s.id}　${s.title || ''}`, () => { const out = [p(`${where(s.at)}（${s.at}）　段階 ${s.ph}`)]; s.parts.forEach(q => { out.push(h2(s.parts.length > 1 ? `${q.id}` : q.id, 'p-' + q.id)); if (q.goal) out.push(el('div', { className: 'goal' }, el('b', { textContent: 'めあて　' }), txt(q.goal), ...hints(q).map((t, n) => el('div', {}, el('b', { textContent: `しるべ ${n + 1}　` }), txt(t))), q.coach ? el('div', {}, el('b', { textContent: 'お手本（押した時だけ）　' }), `「${q.coach.title}」 ` + q.coach.lines.join(' ')) : '')); if (q.intro) out.push(...script(q.intro)); if (q.ask && C.asks[q.ask]) { const a = C.asks[q.ask]; out.push(h3('選ぶ会話')); (a.opts || []).forEach(o => { out.push(p(`▷ ${o.t || ''}${o.if ? '（' + o.if + '）' : ''}`)); out.push(...script(o.txt)); }); } if (q.fight) out.push(p(`戦い：${who(q.fight)}（${C.fights[q.fight].foes.length}体）`)); if (q.outro) { out.push(h3('できたあと')); out.push(...script(q.outro)); } }); return out; }, '場面'));
+  // 本編と同じ表を読む。制作室の試写や保存には触れず、灯具の組み合わせだけを変えて問いを並べる。
+  function decision(s,q){
+    const d=C.decisions[q.id];
+    const place=q.at||s.at, w=Object.assign(S.world(q.id),{place});
+    const objects=C.entsOf(w,place);
+    const name=id=>objects.find(e=>e.id===id)?.o.name||who(id);
+    const names=(d.people||d.objects).map(name).join(' ／ ');
+    const action=q.id==='w3c'?'「！」の先生に話しかける':'「'+(d.people?'話す':d.label)+'」';
+    const rows=[el('div',{},el('b',{textContent:'進行の選択肢　'}),where(place)+'　'+names+' → '+action)];
+    if(q.id==='w3c')rows.push(p('選り分けができた時に一度たずねる。その後も先生に話しかけられる。'));
+    if(q.id==='m1')rows.push(p('本に字を返し、星を一つでも光らせた後、どの星からでも仕上げられる。'));
+    if(d.ask){
+      const speaker=el('b',{textContent:who(d.speaker||'fin')+'　'});
+      if(q.id==='w5d'){
+        const questions=[];
+        for(let mask=1;mask<(1<<C.lamps.length);mask++){
+          const sample={...w,s:id=>({light:mask & (1<<C.lamps.indexOf(id))})};
+          if(C.decision(sample,d.people[0]))questions.push(d.ask(sample));
+        }
+        rows.push(el('div',{},speaker,questions[0]),el('details',{},el('summary',{},'ほかの灯りの組み合わせ'),ul(questions.slice(1))));
+      }else rows.push(el('div',{},speaker,typeof d.ask==='function'?d.ask(w):d.ask));
+      rows.push(p('「'+d.stay+'」 ／ 「'+(d.accept||d.label)+'」'));
+    }
+    if(q.id==='x1b')rows.push(p('名札帳でオーケの札を選ぶと代筆する。'));
+    return el('div',{className:'goal'},rows);
+  }
+  C.scenes.forEach(s => page('s-' + s.id, s.id+'　'+s.title, () => {
+    const out=[p(where(s.at)+'（'+s.at+'）　段階 '+s.ph)];
+    for(const q of s.parts){
+      out.push(h2(q.id,'p-'+q.id));
+      if(q.goal)out.push(el('div',{className:'goal'},el('b',{textContent:'めあて　'}),txt(q.goal),
+        ...hints(q).map((t,n)=>el('div',{},el('b',{textContent:'しるべ '+(n+1)+'　'}),txt(t))),
+        q.coach?el('div',{},el('b',{textContent:'お手本（押した時だけ）　'}),'「'+q.coach.title+'」 '+q.coach.lines.join(' ')):''));
+      if(q.intro)out.push(...script(q.intro));
+      if(C.decisions[q.id])out.push(decision(s,q));
+      if(q.fight)out.push(p('戦い　'+who(q.fight)+'（'+C.fights[q.fight].foes.length+'体）'));
+      if(q.outro)out.push(h3('できたあと'),...script(q.outro));
+    }
+    return out;
+  },'場面'));
+  page('decisions','進行の選択肢',()=>C.scenes.flatMap(s=>s.parts.filter(q=>C.decisions[q.id]).flatMap(q=>[
+    h2(q.id+'　'+s.title,'d-'+q.id),decision(s,q),
+    el('a',{href:'#book/s-'+s.id+'/p-'+q.id,textContent:'この場面の台本へ'})
+  ])),'資料');
   page('puzzles', '謎としるべ', () => C.scenes.flatMap(s => s.parts.flatMap(q => {
     const h=hints(q);
     return h.length ? [h2(q.id+'　'+s.title), p(txt(q.goal)), ul(h)] : [];

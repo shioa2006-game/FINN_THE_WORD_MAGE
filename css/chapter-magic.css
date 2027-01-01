@@ -82,11 +82,7 @@
 #app.small .sheet .conditions{gap:.4em}
 #app.small .sheet .conditions .btn{padding:.25em;font-size:11px}
 
-#hud:not(.away) #winterAction{pointer-events:auto}
-#winterAction{position:absolute;right:var(--pad);top:102%;font-size:var(--size);box-shadow:0 3px 8px #150d32a0,var(--gild)}
-#winterAction[hidden]{display:none}
 .signatures:has(.lesson){grid-template-columns:1fr;max-width:26em;margin:auto}
 .signature.lesson [data-owner]{min-width:45%;border-radius:0}
 .signature.lesson [data-tag]{justify-content:flex-start;padding-inline:1.2em}
 .winterAtlas .pin:disabled{opacity:.86;filter:saturate(.5)}
-#app:has(#winterAction:not([hidden])) #toast{top:calc(155 * var(--u))}
