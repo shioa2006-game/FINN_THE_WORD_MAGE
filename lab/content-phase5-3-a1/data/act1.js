@@ -138,7 +138,7 @@
       fin:happy|うん。空けておくね。
       @set evening`
   }]});
-  C.scene({id:'w5',ph:'tagging',at:'lounge',title:'ここにいるよ',parts:[{
+  C.scene({id:'w5',ph:'tagging',at:'lounge',title:'ここにいるよ',hush:true,parts:[{
     reset:['pupilB','fin','lotta','nils'],goal:'塔の人に 気づいてもらおう',hints:w=>C.lanternHint(w),
     intro:`@cue solsticeDusk
       -|四人で 冬至の市の 飾りを作っているうちに、日が暮れた。

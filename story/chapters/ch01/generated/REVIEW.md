@@ -536,14 +536,14 @@
 
 改行を LF に揃えた UTF-8 の SHA-256。抽出に現れない分岐・呼び出しの変更も検査対象。
 
-- [story.js](../../../../js/story.js)　7a72c28acc76205921c572cceef468c022ba96ccfdfde9786a1d88b5343772ed
+- [story.js](../../../../js/story.js)　059e36472d94b07ee8b9814a054e5120d031a412a2dbfb26fc918498bc59176b
 - [sides.js](../../../../js/sides.js)　da73d44ef903c08850e6263f25f0389a61e3291bd662c85770285b2f337d4006
 - [things.js](../../../../js/things.js)　5724fa86ba23bf70ba1b07efa40693c6819dfe13959e74cc15a45b68ffd9b299
 - [places.js](../../../../js/places.js)　9b51bfa03bea187afae7a17d678630f8dc4c9bc3da56f9f34a3667fd1270d904
 - [gear.js](../../../../js/gear.js)　b6a9eabd64ada038b52a1ab5882811d0846fdd7e7c73717e5984c23cd8e0a275
 - [lexicon.js](../../../../js/lexicon.js)　31ed5348691a5d9628efdef55a316cf046ab341b9ae9528ea60eedde037d5536
 - [book.js](../../../../js/book.js)　9243d007083c4b13f0e01913710f2d0ed1d145de421d5e8535255fd001e38ac2
-- [play.js](../../../../js/play.js)　4c78c39a07bb1923bf69142814fab831359bf46fa4b9bab8a1700559ce6d06e0
+- [play.js](../../../../js/play.js)　553f5733d8a3f5112678b8db3ff63f4e853f210018698f939c822cb0aca93f53
 - [react.js](../../../../js/react.js)　6f443e384ee657eac3068848fba689afa4a1af10fdce6fb0a267709592a53200
 - [bestiary.js](../../../../js/bestiary.js)　28ae358948e0095078b0b17c1f1bdf88cd8ebffb31f5f99189b59662f80e9973
 - [fight.js](../../../../js/fight.js)　f202c725e2a8dbdd3cbca64f15c3a9e172c5cf5ddcffbccb9a019e1de04ea719

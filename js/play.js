@@ -171,13 +171,32 @@
   const chipS = t => `<span class="chip" style="--h:${WD[t].hue}">${P.svg(t)}<b>${WD[t].kana}</b></span>`; Y.chipS = chipS;
 
   // ---- 経験と段 ----
-  HV.gain = (n, quiet) => { const S = HV.S, a = HV.gear.lvOf(S.exp); S.exp += n; const b = HV.gear.lvOf(S.exp); if (!quiet) U.toast(`経験 +${n}`); if (b > a) Y.lvup = (Y.lvup || a); U.refresh(); if (b > a && !W.fighting) HV.later(() => Y.showLv(), 900 / HV.speed); };
+  HV.gain = (n, quiet) => { const S = HV.S, a = HV.gear.lvOf(S.exp); S.exp += n; const b = HV.gear.lvOf(S.exp); if (!quiet) U.toast(`経験 +${n}`); if (b > a) { Y.lvup = (Y.lvup || a); for (let l = a + 1; l <= b; l++) Y.chat('lv' + l); } U.refresh(); if (b > a && !W.fighting) HV.later(() => Y.showLv(), 900 / HV.speed); };
   Y.showLv = () => { if (!Y.lvup) return; const a = Y.lvup, b = HV.gear.lvOf(HV.S.exp); Y.lvup = 0; if (b <= a) return; const p = HV.gear.base(a), q = HV.gear.base(b); const celebrate=()=>{se('level'); if (W.get('fin')) HV.magic.accent('victory',G.body(W.get('fin')));}; U.toast(`<b>レベル ${b} に あがった！</b><br>HP ${p.hp}→${q.hp}　声 ${p.voice}→${q.voice}${q.breath > p.breath ? `<br>ひと息で <b>${HV.gear.hero(HV.S).breath}語</b> 唱えられる` : ''}${q.power > p.power ? `　魔法の力 +${q.power - p.power}` : ''}`, 'gold level', 4600, celebrate); if (HV.S.ch === 2) HV.winterFight?.levelUp(a,b); };
+
+  // ---- 雑談 ----
+  /* 物語の途中に ひとりでに始まる仲間の雑談は、ここへ預ける。文面は章の表の chats（{ who: 話す人, play }）。
+   * 預けた印は記録に残るので、とじても消えない。段の hush が立つ間は待ち、舞台が落ち着いたら一つだけ流す。
+   * 続けて二つは流さず、次は場所か段が変わってから。流し終えてから印を消す。 */
+  const BEAT = 400, CALM = 4, told = {}; let waiting = null;
+  const chatOf = k => HV.chapters?.get(HV.S.ch)?.chats?.[k], chats = S => Array.isArray(S.f.chats) ? S.f.chats : [], spot = () => HV.S.step + '@' + W.place;
+  const canTalk = k => { const e = W.get(k); return e && !e.gone && !['hid', 'sleep', 'stone', 'ice'].some(s => e.s[s]); };
+  const calm = c => !HV.busy() && !W.fighting && !HV.story.hush() && !(told.S === HV.S && told.at === spot()) && HV.$('#talk').hidden && !HV.$('#over.on,#top.on') && c.who.every(canTalk);
+  Y.chat = k => { const S = HV.S; if (!chatOf(k) || chats(S).includes(k)) return; S.f.chats = [...chats(S), k]; Y.chatWait(); };
+  Y.chatWait = () => {
+    const S = HV.S, next = () => chats(S).find(chatOf); if (waiting === S || !next()) return; waiting = S; let n = 0;
+    const look = async () => {
+      const k = next(), c = k && chatOf(k); n = c && calm(c) ? n + 1 : 0;
+      if (n >= CALM) { n = 0; told.S = S; told.at = spot(); try { await HV.hold(c.play); } finally { S.f.chats = chats(S).filter(q => q !== k); if (!S.f.chats.length) delete S.f.chats; if (HV.S === S) HV.save(); } }
+      if (next()) HV.later(look, BEAT / HV.speed); else waiting = null;
+    };
+    HV.later(look, BEAT / HV.speed);
+  };
 
   // ---- 場所をかえる ----
   Y.enter = async (place, o) => {
     if (o && o.fresh && HV.S.ch !== 2) recallDake(); // 「つづきから」で修正前の記録も補う
-    o = o || {}; await HV.hold(async () => { U.closeCard(); if (!o.quick) await U.fade(1, 380); if (W.place && !o.fresh) W.stow(); U.hush('move'); HV.S.place = place; Y.undo = []; if (HV.S.ch === 2) await HV.winter.prepare(place); W.build(place); U.clearSpell(); Q.marks = []; Y.hud(); HV.sides.dress(); HV.story.dress(); Y.hud(); HV.audio.play(o.bgm || HV.story.bgm() || W.scene.bgm); if (!o.dark) await U.fade(0, 420); HV.S.seen = HV.S.seen || {}; if (!HV.S.seen[place]) { HV.S.seen[place] = 1; if (!o.noTitle) U.toast(`<b>${W.scene.name}</b>`, 'arrival'); } }); HV.save(); if (!o.noStory) await HV.story.enter(place);
+    o = o || {}; await HV.hold(async () => { U.closeCard(); if (!o.quick) await U.fade(1, 380); if (W.place && !o.fresh) W.stow(); U.hush('move'); HV.S.place = place; Y.undo = []; if (HV.S.ch === 2) await HV.winter.prepare(place); W.build(place); U.clearSpell(); Q.marks = []; Y.hud(); HV.sides.dress(); HV.story.dress(); Y.hud(); HV.audio.play(o.bgm || HV.story.bgm() || W.scene.bgm); if (!o.dark) await U.fade(0, 420); HV.S.seen = HV.S.seen || {}; if (!HV.S.seen[place]) { HV.S.seen[place] = 1; if (!o.noTitle) U.toast(`<b>${W.scene.name}</b>`, 'arrival'); } }); HV.save(); Y.chatWait(); if (!o.noStory) await HV.story.enter(place);
   };
   Y.hud = () => { const w = HV.$('#where'); w.children[0].textContent = W.scene ? W.scene.name : ''; w.children[1].textContent = HV.story.goal(); const lg = HV.story.goal(); if (Y._g !== lg) { Y._g = lg; w.animate && w.animate([{ transform: 'scale(1.06)' }, { transform: 'scale(1)' }], 400); } };
 })();
