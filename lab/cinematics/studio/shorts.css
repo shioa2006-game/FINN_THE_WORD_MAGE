@@ -1,0 +1,56 @@
+/* ショートムービーの画面。配色・操作帯・鑑賞表示は screen.css をそのまま使い、多数の作品を並べる差分だけを置く。 */
+.shorts{--rail:clamp(300px,27vw,500px);--notes:128px}
+.shorts main{width:min(calc(100% - 2 * var(--pad)),calc((100dvh - var(--bar) - 142px - var(--notes))*16/9 + var(--rail) + var(--gap)))}
+.shorts section{align-self:start}
+#find{min-width:0;flex:1;max-width:300px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:#111c2b;color:var(--ink)}
+#find:focus-visible,#glass:focus-visible{outline:2px solid #82e7ea;outline-offset:-2px}
+#stage{position:absolute;inset:0;overflow:hidden}
+#stage iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#0d1322}
+#glass{position:absolute;inset:0;cursor:pointer;touch-action:manipulation}
+#glass.zoomed{cursor:grab;touch-action:none}
+.group{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.shorts .group button{border-radius:0;min-width:0;min-height:36px;padding:0 10px;font-size:13px}
+.group output{min-width:3.2em;text-align:center;font:13px Consolas,monospace;color:var(--low)}
+#inspect>button{width:100%;background:#243147}
+#inspect .magnify:first-of-type{border-top:0;margin-top:0}
+#notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px clamp(14px,2vw,36px);border-top:1px solid var(--line);margin-top:8px;padding-top:10px;font-size:13px}
+#notes h2{display:block;font:700 18px/1.35 var(--serif);letter-spacing:.05em}
+#tags{display:flex;flex-wrap:wrap;gap:4px 10px;margin:0 0 2px;font-size:12px;color:var(--low)}
+#tags code{font:600 13px Consolas,monospace;color:var(--gold);user-select:all}
+#scene{margin:2px 0 0;color:#cfd8e8}
+#lines{list-style:none;margin:0;padding:0;max-height:96px;overflow:auto}
+#lines button{display:grid;grid-template-columns:44px 5.6em minmax(0,1fr);gap:8px;width:100%;min-height:0;padding:3px 6px;border-radius:5px;text-align:left;white-space:normal;font-weight:400;align-items:baseline;justify-content:stretch}
+#lines time{font:12px Consolas,monospace;color:var(--low)}#lines b{color:var(--gold);font-weight:600}
+#lines .before{opacity:.56}#lines .on button{background:#efc27117}
+#source{grid-column:1/-1}#source summary{cursor:pointer;color:var(--low)}
+#source dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin:6px 0 0}
+#source dt{color:var(--low)}#source dd{margin:0;font:12px/1.6 Consolas,monospace;overflow-wrap:anywhere;user-select:all}
+.shorts aside{height:calc(100dvh - var(--bar) - 2 * clamp(14px,2.6vh,31px));position:sticky;top:clamp(14px,2.6vh,31px)}
+.shorts #cuts{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));grid-template-rows:none;grid-auto-rows:min-content;gap:10px;overflow:auto;padding:2px 8px 2px 2px;scrollbar-width:thin;scrollbar-color:#41516a transparent}
+.shorts .thumb{display:block;aspect-ratio:auto;padding:0;border-radius:6px;background:#101a29;white-space:normal}
+.shorts .thumb img{position:static;display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0b1220}
+.shorts .thumb:after{display:none}
+.shorts .thumb small,.shorts .thumb time{position:static;text-shadow:none;font-size:11px;color:var(--low);letter-spacing:0}
+.shorts .thumb span{display:flex;justify-content:space-between;gap:4px;padding:4px 7px 0}
+.shorts .thumb strong{display:block;padding:0 7px 6px;font:600 13px/1.35 "Yu Gothic UI",sans-serif;letter-spacing:.02em;text-shadow:none}
+.shorts #cuts h3{grid-column:1/-1;margin:6px 0 -2px;font:600 13px/1.5 "Yu Gothic UI",sans-serif;color:var(--gold);border-bottom:1px solid var(--line)}
+.shorts #cuts>p{grid-column:1/-1;color:var(--low)}
+.shorts.watching #stage,.shorts.watching #glass{cursor:none}
+.shorts.watching #notes{display:none}
+@media(max-height:840px){.shorts{--notes:112px}#lines{max-height:80px}}
+@media(max-aspect-ratio:3/2),(max-width:950px){
+  .shorts main{width:calc(100% - 2 * var(--pad));display:block}
+  .shorts aside{height:auto;position:relative;top:0}
+  .shorts #cuts{overflow:visible;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .shorts .thumb{aspect-ratio:auto;padding:0}
+}
+.shorts .keys>button,.shorts .group{flex:none}
+@media(max-width:1480px){
+  .shorts .keys{gap:4px}.shorts .keys>button{min-width:34px}.shorts .group button{padding:0 8px;font-size:12px}
+  .shorts #speed{padding:0 26px 0 8px}.group output{min-width:2.8em}
+}
+@media(max-width:1240px){.shorts .keys{flex-wrap:wrap}}
+@media(max-width:760px),(max-height:520px){
+  .shorts .choose{flex-wrap:wrap}#find{flex-basis:100%;max-width:none}
+  #notes{grid-template-columns:1fr}#lines{max-height:none}
+}
