@@ -18,29 +18,34 @@
 
 | ID・出典 | 区分／話者 | 原文・指示 | 呼出箇所・条件 |
 |---|---|---|---|
-| <a id="ch02-00001"></a>[ch02-00001](../../../lab/content-phase5-3-a1/data/act1.js#L24) | めあて | 雪で ふさがった戸を 開けよう | w1.goal |
-| <a id="ch02-00002"></a>[ch02-00002](../../../lab/content-phase5-3-a1/data/act1.js#L25) | しるべ | 戸の下から こぼれてくるものに ふれてみよう。 | w1.hints<br>一つめ |
-| <a id="ch02-00003"></a>[ch02-00003](../../../lab/content-phase5-3-a1/data/act1.js#L25) | しるべ | 雪が 戸を押している。軽くする？　水にする？ | w1.hints<br>二つめ |
-| <a id="ch02-00004"></a>[ch02-00004](../../../lab/content-phase5-3-a1/data/act1.js#L25) | しるべ | 戸に ルフか イグ。ヴェルで 別の所に飛ばしてもいい。 | w1.hints<br>三つめ |
+| <a id="ch02-00001"></a>[ch02-00001](../../../lab/content-phase5-3-a1/data/act1.js#L24) | めあて | 窓の霜を とかして、外を見よう | w1.goal |
+| <a id="ch02-00002"></a>[ch02-00002](../../../lab/content-phase5-3-a1/data/act1.js#L25) | しるべ | 左の窓を さわってみよう。 | w1.hints<br>一つめ |
+| <a id="ch02-00003"></a>[ch02-00003](../../../lab/content-phase5-3-a1/data/act1.js#L25) | しるべ | 霜は、うすい氷。とかす？　水ごと なくす？ | w1.hints<br>二つめ |
+| <a id="ch02-00004"></a>[ch02-00004](../../../lab/content-phase5-3-a1/data/act1.js#L25) | しるべ | 「どれを」に 霜の窓。イグか、ノン・アク。 | w1.hints<br>三つめ |
 | <a id="ch02-00005"></a>[ch02-00005](../../../lab/content-phase5-3-a1/data/act1.js#L27) | 指示 | @cue white | w1.intro<br>はじめ |
 | <a id="ch02-00007"></a>[ch02-00007](../../../lab/content-phase5-3-a1/data/act1.js#L28) | 指示 | @cue winterdorm | 同上 |
 | <a id="ch02-00006"></a>[ch02-00006](../../../lab/content-phase5-3-a1/data/act1.js#L29) | ロッタ / lotta / laugh | ニルーーーーース！！ | 同上 |
 | <a id="ch02-03135"></a>[ch02-03135](../../../lab/content-phase5-3-a1/data/act1.js#L30) | ニルス / nils / sleepy | ……はい。 | 同上 |
 | <a id="ch02-00010"></a>[ch02-00010](../../../lab/content-phase5-3-a1/data/act1.js#L31) | ロッタ / lotta / happy | ゆきーーーーーー！！ | 同上 |
 | <a id="ch02-03136"></a>[ch02-03136](../../../lab/content-phase5-3-a1/data/act1.js#L32) | ニルス / nils / sleepy | ……それは、ぼくの名前じゃないよ。 | 同上 |
-| <a id="ch02-03137"></a>[ch02-03137](../../../lab/content-phase5-3-a1/data/act1.js#L33) | 指示 | @se slam | 同上 |
-| <a id="ch02-03138"></a>[ch02-03138](../../../lab/content-phase5-3-a1/data/act1.js#L34) | ロッタ / lotta / wow | あれっ。……開かない！ | 同上 |
-| <a id="ch02-03139"></a>[ch02-03139](../../../lab/content-phase5-3-a1/data/act1.js#L35) | フィン / fin / think | 下から 雪が こぼれてくる。戸のむこうに 積もったんだ。 | 同上 |
+| <a id="ch02-03853"></a>[ch02-03853](../../../lab/content-phase5-3-a1/data/act1.js#L33) | ロッタ / lotta / happy | 初雪だよ！　わたしの部屋から 見えたの！ | 同上 |
+| <a id="ch02-03854"></a>[ch02-03854](../../../lab/content-phase5-3-a1/data/act1.js#L34) | フィン / fin / wow | ほんと！？　どこ、どこ？ | 同上 |
+| <a id="ch02-03139"></a>[ch02-03139](../../../lab/content-phase5-3-a1/data/act1.js#L35) | フィン / fin / think | ……だめだ。霜で まっしろ。なんにも 見えない。 | 同上 |
 | <a id="ch02-00009"></a>[ch02-00009](../../../lab/content-phase5-3-a1/data/act1.js#L36) | 地の文 | 袖をまくると、ティルダが 三人にくれた 色ちがいのひもが のぞいた。 | 同上 |
-| <a id="ch02-03140"></a>[ch02-03140](../../../lab/content-phase5-3-a1/data/act1.js#L38) | 惜しい時 | あれっ、見えないのに まだ つめたい！ | w1.near<br>惜しい結果のあと |
-| <a id="ch02-03141"></a>[ch02-03141](../../../lab/content-phase5-3-a1/data/act1.js#L38) | 惜しい時 | 雪の重みで、つっかえてるみたい！ | 同上 |
-| <a id="ch02-00029"></a>[ch02-00029](../../../lab/content-phase5-3-a1/data/act1.js#L40) | 指示 | @set snowout | w1.outro<br>できたあと |
-| <a id="ch02-03142"></a>[ch02-03142](../../../lab/content-phase5-3-a1/data/act1.js#L41) | 指示 | @se whoosh | 同上 |
-| <a id="ch02-00027"></a>[ch02-00027](../../../lab/content-phase5-3-a1/data/act1.js#L42) | 指示 | @set seen\_frost | 同上 |
-| <a id="ch02-03143"></a>[ch02-03143](../../../lab/content-phase5-3-a1/data/act1.js#L43) | 指示 | @set read\_tildaletter | 同上 |
-| <a id="ch02-00025"></a>[ch02-00025](../../../lab/content-phase5-3-a1/data/act1.js#L44) | フィン / fin / think | 窓の霜に、見たことのない字だ。……うつしておこう。 | 同上 |
-| <a id="ch02-00023"></a>[ch02-00023](../../../lab/content-phase5-3-a1/data/act1.js#L45) | 地の文 | おとうさんと おかあさん、ことしも とうじに かえってくるって！　にいちゃんの まほう、たのしみだって！ | 同上 |
-| <a id="ch02-00028"></a>[ch02-00028](../../../lab/content-phase5-3-a1/data/act1.js#L46) | フィン / fin / happy | あと 二週間。……どの魔法を 見せようかな。 | 同上 |
+| <a id="ch02-03855"></a>[ch02-03855](../../../lab/content-phase5-3-a1/data/act1.js#L40) | 惜しい時 | わっ、もっと ぶあつくなった！ | w1.near<br>惜しい結果のあと |
+| <a id="ch02-03856"></a>[ch02-03856](../../../lab/content-phase5-3-a1/data/act1.js#L40) | 惜しい時 | うーん、まだ まっしろ。……外、見たい！ | 同上 |
+| <a id="ch02-00029"></a>[ch02-00029](../../../lab/content-phase5-3-a1/data/act1.js#L42) | 指示 | @set snowout | w1.outro<br>できたあと |
+| <a id="ch02-03857"></a>[ch02-03857](../../../lab/content-phase5-3-a1/data/act1.js#L43) | 指示 | @cue frost | 同上 |
+| <a id="ch02-03858"></a>[ch02-03858](../../../lab/content-phase5-3-a1/data/act1.js#L44) | フィン / fin / wow | うわあ……。塔も 屋根も、まっしろだ！ | 同上 |
+| <a id="ch02-03859"></a>[ch02-03859](../../../lab/content-phase5-3-a1/data/act1.js#L45) | ニルス / nils / smile | ……ほんとだ。雪のほうを 呼んでたんだね。 | 同上 |
+| <a id="ch02-03860"></a>[ch02-03860](../../../lab/content-phase5-3-a1/data/act1.js#L46) | 指示 | @cue frostLetter | 同上 |
+| <a id="ch02-00027"></a>[ch02-00027](../../../lab/content-phase5-3-a1/data/act1.js#L47) | 指示 | @set seen\_frost | 同上 |
+| <a id="ch02-00025"></a>[ch02-00025](../../../lab/content-phase5-3-a1/data/act1.js#L48) | フィン / fin / think | あれ。ここだけ 消えない。……見たことのない字だ。うつしておこう。 | 同上 |
+| <a id="ch02-03143"></a>[ch02-03143](../../../lab/content-phase5-3-a1/data/act1.js#L49) | 指示 | @set read\_tildaletter | 同上 |
+| <a id="ch02-03861"></a>[ch02-03861](../../../lab/content-phase5-3-a1/data/act1.js#L50) | 地の文 | うつした帳面には、けさ届いた手紙が はさんである。 | 同上 |
+| <a id="ch02-00023"></a>[ch02-00023](../../../lab/content-phase5-3-a1/data/act1.js#L51) | 地の文 | おとうさんと おかあさん、ことしも とうじに かえってくるって！　にいちゃんの まほう、たのしみだって！ | 同上 |
+| <a id="ch02-00028"></a>[ch02-00028](../../../lab/content-phase5-3-a1/data/act1.js#L52) | フィン / fin / happy | あと 二週間。……どの魔法を 見せようかな。 | 同上 |
+| <a id="ch02-03862"></a>[ch02-03862](../../../lab/content-phase5-3-a1/data/act1.js#L53) | ロッタ / lotta / laugh | あっ、もう だれか 雪玉 作ってる！　行こう、行こう！ | 同上 |
 
 <a id="w2"></a>
 
@@ -48,16 +53,19 @@
 
 | ID・出典 | 区分／話者 | 原文・指示 | 呼出箇所・条件 |
 |---|---|---|---|
-| <a id="ch02-00030"></a>[ch02-00030](../../../lab/content-phase5-3-a1/data/act1.js#L49) | めあて | 飛んでくる 雪玉を なんとかしよう | w2.goal |
-| <a id="ch02-03144"></a>[ch02-03144](../../../lab/content-phase5-3-a1/data/act1.js#L49) | 道案内 | 中庭へ！　初雪を つかまえに | w2.go |
-| <a id="ch02-00037"></a>[ch02-00037](../../../lab/content-phase5-3-a1/data/act1.js#L51) | 指示 | @se slam | w2.intro<br>はじめ |
-| <a id="ch02-03145"></a>[ch02-03145](../../../lab/content-phase5-3-a1/data/act1.js#L52) | アクセル / axel / smug | 平民。冬の魔法には、まだ 慣れていないようだな。 | 同上 |
-| <a id="ch02-03146"></a>[ch02-03146](../../../lab/content-phase5-3-a1/data/act1.js#L53) | ロッタ / lotta / wow | 今の、手で 投げたよね！？ | 同上 |
-| <a id="ch02-00050"></a>[ch02-00050](../../../lab/content-phase5-3-a1/data/act1.js#L56) | 指示 | @set seen\_ice | w2.outro<br>できたあと |
-| <a id="ch02-00048"></a>[ch02-00048](../../../lab/content-phase5-3-a1/data/act1.js#L57) | フィン / fin / think | 噴水の氷にも、朝の霜と 同じ字だ。 | 同上 |
-| <a id="ch02-03147"></a>[ch02-03147](../../../lab/content-phase5-3-a1/data/act1.js#L58) | リヴ / pupilA / wow | わたしの手袋、どれ！？ | 同上 |
-| <a id="ch02-03148"></a>[ch02-03148](../../../lab/content-phase5-3-a1/data/act1.js#L59) | アクセル / axel / smug | ぼくのは ひと目で分かる。……これだ。……いや、こっちか？ | 同上 |
-| <a id="ch02-00054"></a>[ch02-00054](../../../lab/content-phase5-3-a1/data/act1.js#L60) | モルテン / morten / happy | ちょうどいい。その山を、教室へ 持っていこう。 | 同上 |
+| <a id="ch02-00030"></a>[ch02-00030](../../../lab/content-phase5-3-a1/data/act1.js#L56) | めあて | 飛んでくる 雪玉を なんとかしよう | w2.goal |
+| <a id="ch02-03144"></a>[ch02-03144](../../../lab/content-phase5-3-a1/data/act1.js#L56) | 道案内 | 中庭へ！　初雪を つかまえに | w2.go |
+| <a id="ch02-00037"></a>[ch02-00037](../../../lab/content-phase5-3-a1/data/act1.js#L58) | 指示 | @cue snowthrow | w2.intro<br>はじめ |
+| <a id="ch02-03863"></a>[ch02-03863](../../../lab/content-phase5-3-a1/data/act1.js#L59) | フィン / fin / wow | つめたっ！ | 同上 |
+| <a id="ch02-03145"></a>[ch02-03145](../../../lab/content-phase5-3-a1/data/act1.js#L60) | アクセル / axel / smug | 平民。冬の魔法には、まだ 慣れていないようだな。 | 同上 |
+| <a id="ch02-03146"></a>[ch02-03146](../../../lab/content-phase5-3-a1/data/act1.js#L61) | ロッタ / lotta / wow | 今の、手で 投げたよね！？ | 同上 |
+| <a id="ch02-03864"></a>[ch02-03864](../../../lab/content-phase5-3-a1/data/act1.js#L65) | 指示 | @cue mortenIn | w2.outro<br>できたあと |
+| <a id="ch02-00050"></a>[ch02-00050](../../../lab/content-phase5-3-a1/data/act1.js#L66) | 指示 | @set seen\_ice | 同上 |
+| <a id="ch02-00048"></a>[ch02-00048](../../../lab/content-phase5-3-a1/data/act1.js#L67) | フィン / fin / think | 噴水の氷にも、朝の霜と 同じ字だ。 | 同上 |
+| <a id="ch02-03147"></a>[ch02-03147](../../../lab/content-phase5-3-a1/data/act1.js#L68) | リヴ / pupilA / wow | わたしの手袋、どれ！？ | 同上 |
+| <a id="ch02-03148"></a>[ch02-03148](../../../lab/content-phase5-3-a1/data/act1.js#L69) | アクセル / axel / smug | ぼくのは ひと目で分かる。……これだ。……いや、こっちか？ | 同上 |
+| <a id="ch02-03865"></a>[ch02-03865](../../../lab/content-phase5-3-a1/data/act1.js#L70) | モルテン / morten / think | おやおや。手袋も 帽子も、ぜんぶ 同じ色だ。 | 同上 |
+| <a id="ch02-00054"></a>[ch02-00054](../../../lab/content-phase5-3-a1/data/act1.js#L71) | モルテン / morten / happy | ちょうどいい。きょうの授業は、これにしよう。その山を、教室へ 持っておいで。 | 同上 |
 
 <a id="w3"></a>
 
@@ -65,38 +73,38 @@
 
 | ID・出典 | 区分／話者 | 原文・指示 | 呼出箇所・条件 |
 |---|---|---|---|
-| <a id="ch02-00055"></a>[ch02-00055](../../../lab/content-phase5-3-a1/data/act1.js#L63) | めあて | リヴが 書いた札で、リヴを 浮かせよう | w3.goal |
-| <a id="ch02-00056"></a>[ch02-00056](../../../lab/content-phase5-3-a1/data/act1.js#L64) | しるべ | 同じ形のものが 混ざったら、名前で えらべる。 | w3.hints<br>一つめ |
-| <a id="ch02-00057"></a>[ch02-00057](../../../lab/content-phase5-3-a1/data/act1.js#L64) | しるべ | 「どれを」の「授業の札」を 開こう。 | w3.hints<br>二つめ |
-| <a id="ch02-00058"></a>[ch02-00058](../../../lab/content-phase5-3-a1/data/act1.js#L64) | しるべ | リヴの「本人」を選んで ルフ。 | w3.hints<br>三つめ |
-| <a id="ch02-00060"></a>[ch02-00060](../../../lab/content-phase5-3-a1/data/act1.js#L66) | モルテン / morten / happy | 同じ色、同じ大きさ。ひとりずつ、縫い取りに 持ち主の印を つけようね。 | w3.intro<br>はじめ |
-| <a id="ch02-00062"></a>[ch02-00062](../../../lab/content-phase5-3-a1/data/act1.js#L67) | リヴ / pupilA / happy | これ、わたしの字です。……先生、なにに 使うの？ | 同上 |
-| <a id="ch02-00063"></a>[ch02-00063](../../../lab/content-phase5-3-a1/data/act1.js#L68) | モルテン / morten / normal | その子が 自分で書いた名前は、魔法の「どれを」に 置けるんだ。フィン君。リヴ君の札で、浮かせてみて。 | 同上 |
-| <a id="ch02-03149"></a>[ch02-03149](../../../lab/content-phase5-3-a1/data/act1.js#L70) | 惜しい時 | 指で えらぶことも できたね。今度は 札の本人を 呼んでごらん。 | w3.near<br>惜しい結果のあと |
-| <a id="ch02-03150"></a>[ch02-03150](../../../lab/content-phase5-3-a1/data/act1.js#L70) | 惜しい時 | リヴ君の 両足が ちょっと 浮くくらいにね。 | 同上 |
-| <a id="ch02-03151"></a>[ch02-03151](../../../lab/content-phase5-3-a1/data/act1.js#L71) | リヴ / pupilA / wow | 先生！　浮かせてほしいの、わたしの手袋です！ | w3.outro<br>できたあと |
-| <a id="ch02-03152"></a>[ch02-03152](../../../lab/content-phase5-3-a1/data/act1.js#L72) | 指示 | @st pupilA up 0 | 同上 |
-| <a id="ch02-03153"></a>[ch02-03153](../../../lab/content-phase5-3-a1/data/act1.js#L73) | モルテン / morten / happy | おっと。同じ札でもう一度。今度は「持ち物」で。 | 同上 |
-| <a id="ch02-00073"></a>[ch02-00073](../../../lab/content-phase5-3-a1/data/act1.js#L75) | めあて | リヴの札で 持ち物三つを 一度に浮かせよう | w3b.goal |
-| <a id="ch02-00074"></a>[ch02-00074](../../../lab/content-phase5-3-a1/data/act1.js#L76) | しるべ | 縫い取りに 印をつけた品なら、札で まとめて選べる。 | w3b.hints<br>一つめ |
-| <a id="ch02-00075"></a>[ch02-00075](../../../lab/content-phase5-3-a1/data/act1.js#L76) | しるべ | 「授業の札」の リヴの横。本人と 持ち物を 切り替えて、光る枠を 見てみよう。 | w3b.hints<br>二つめ |
-| <a id="ch02-00076"></a>[ch02-00076](../../../lab/content-phase5-3-a1/data/act1.js#L76) | しるべ | リヴの「持ち物 3つ」に ルフ。 | w3b.hints<br>三つめ |
-| <a id="ch02-03750"></a>[ch02-03750](../../../lab/content-phase5-3-a1/data/act1.js#L80) | 惜しい時 | また わたし！？　札のとなりの「持ち物」だよ！ | w3b.near<br>惜しい結果のあと |
-| <a id="ch02-03751"></a>[ch02-03751](../../../lab/content-phase5-3-a1/data/act1.js#L80) | 惜しい時 | 本人は こっち！　持ち物は、札の となりだよ。 | 同上 |
-| <a id="ch02-03752"></a>[ch02-03752](../../../lab/content-phase5-3-a1/data/act1.js#L82) | 惜しい時 | 三つとも 浮いた！　このまま わたしの札で「持ち物」を選んで、一度に もう一回！ | 同上 |
-| <a id="ch02-03753"></a>[ch02-03753](../../../lab/content-phase5-3-a1/data/act1.js#L83) | 惜しい時 | 手袋と帽子、まとめて 呼んでみて！ | 同上 |
-| <a id="ch02-03754"></a>[ch02-03754](../../../lab/content-phase5-3-a1/data/act1.js#L83) | 惜しい時 | 一つ 浮いたね！　札なら 三つまとめて 呼べるよ。 | 同上 |
-| <a id="ch02-03755"></a>[ch02-03755](../../../lab/content-phase5-3-a1/data/act1.js#L83) | 惜しい時 | 二つ 浮いた！　わたしの札の「持ち物」なら、三つ いっぺんだよ。 | 同上 |
-| <a id="ch02-03156"></a>[ch02-03156](../../../lab/content-phase5-3-a1/data/act1.js#L85) | リヴ / pupilA / happy | 両手と 帽子！　あっ、三つとも 同じ縫い取りだ！ | w3b.outro<br>できたあと |
-| <a id="ch02-03157"></a>[ch02-03157](../../../lab/content-phase5-3-a1/data/act1.js#L87) | めあて | 返して遊ぶか「授業を終える」 | w3c.goal<br>（進みぐあいで かわる） |
-| <a id="ch02-03158"></a>[ch02-03158](../../../lab/content-phase5-3-a1/data/act1.js#L87) | めあて | 別のひとりの分を、選り分けよう | 同上 |
-| <a id="ch02-03159"></a>[ch02-03159](../../../lab/content-phase5-3-a1/data/act1.js#L88) | しるべ | ほかの子の三つを 一緒に浮かせるか、本人に 返してみよう。 | w3c.hints<br>一つめ |
-| <a id="ch02-03160"></a>[ch02-03160](../../../lab/content-phase5-3-a1/data/act1.js#L88) | しるべ | ぬれたものを 選んで 乾かすのは 自由。送り先は「どこへ」だよ。 | w3c.hints<br>二つめ |
-| <a id="ch02-03161"></a>[ch02-03161](../../../lab/content-phase5-3-a1/data/act1.js#L88) | しるべ | アクセルの持ち物に ルフ。または 一つずつでも ヴェルで アクセルへ。 | w3c.hints<br>三つめ |
-| <a id="ch02-03162"></a>[ch02-03162](../../../lab/content-phase5-3-a1/data/act1.js#L89) | モルテン / morten / normal | では、ほかの子の分を お願いしよう。乾かしたり、本人のところへ 飛ばしたりしてもいいよ。 | w3c.intro<br>はじめ |
-| <a id="ch02-03163"></a>[ch02-03163](../../../lab/content-phase5-3-a1/data/act1.js#L92) | 地の文 | 借りた札を 先生に返すと、白いページが いっぱいの帳面を くれた。 | w3c.outro<br>できたあと |
-| <a id="ch02-00096"></a>[ch02-00096](../../../lab/content-phase5-3-a1/data/act1.js#L93) | 指示 | @set tagbook | 同上 |
-| <a id="ch02-03164"></a>[ch02-03164](../../../lab/content-phase5-3-a1/data/act1.js#L94) | モルテン / morten / happy | きみの 名札帳だ。だれに 最初の一枚を 書いてもらう？ | 同上 |
+| <a id="ch02-00055"></a>[ch02-00055](../../../lab/content-phase5-3-a1/data/act1.js#L74) | めあて | リヴが 書いた札で、リヴを 浮かせよう | w3.goal |
+| <a id="ch02-00056"></a>[ch02-00056](../../../lab/content-phase5-3-a1/data/act1.js#L75) | しるべ | 同じ形のものが 混ざったら、名前で えらべる。 | w3.hints<br>一つめ |
+| <a id="ch02-00057"></a>[ch02-00057](../../../lab/content-phase5-3-a1/data/act1.js#L75) | しるべ | 「どれを」の「授業の札」を 開こう。 | w3.hints<br>二つめ |
+| <a id="ch02-00058"></a>[ch02-00058](../../../lab/content-phase5-3-a1/data/act1.js#L75) | しるべ | リヴの「本人」を選んで ルフ。 | w3.hints<br>三つめ |
+| <a id="ch02-00060"></a>[ch02-00060](../../../lab/content-phase5-3-a1/data/act1.js#L77) | モルテン / morten / happy | 同じ色、同じ大きさ。ひとりずつ、縫い取りに 持ち主の印を つけようね。 | w3.intro<br>はじめ |
+| <a id="ch02-00062"></a>[ch02-00062](../../../lab/content-phase5-3-a1/data/act1.js#L78) | リヴ / pupilA / happy | これ、わたしの字です。……先生、なにに 使うの？ | 同上 |
+| <a id="ch02-00063"></a>[ch02-00063](../../../lab/content-phase5-3-a1/data/act1.js#L79) | モルテン / morten / normal | その子が 自分で書いた名前は、魔法の「どれを」に 置けるんだ。フィン君。リヴ君の札で、浮かせてみて。 | 同上 |
+| <a id="ch02-03149"></a>[ch02-03149](../../../lab/content-phase5-3-a1/data/act1.js#L81) | 惜しい時 | 指で えらぶことも できたね。今度は 札の本人を 呼んでごらん。 | w3.near<br>惜しい結果のあと |
+| <a id="ch02-03150"></a>[ch02-03150](../../../lab/content-phase5-3-a1/data/act1.js#L81) | 惜しい時 | リヴ君の 両足が ちょっと 浮くくらいにね。 | 同上 |
+| <a id="ch02-03151"></a>[ch02-03151](../../../lab/content-phase5-3-a1/data/act1.js#L82) | リヴ / pupilA / wow | 先生！　浮かせてほしいの、わたしの手袋です！ | w3.outro<br>できたあと |
+| <a id="ch02-03152"></a>[ch02-03152](../../../lab/content-phase5-3-a1/data/act1.js#L83) | 指示 | @st pupilA up 0 | 同上 |
+| <a id="ch02-03153"></a>[ch02-03153](../../../lab/content-phase5-3-a1/data/act1.js#L84) | モルテン / morten / happy | おっと。同じ札でもう一度。今度は「持ち物」で。 | 同上 |
+| <a id="ch02-00073"></a>[ch02-00073](../../../lab/content-phase5-3-a1/data/act1.js#L86) | めあて | リヴの札で 持ち物三つを 一度に浮かせよう | w3b.goal |
+| <a id="ch02-00074"></a>[ch02-00074](../../../lab/content-phase5-3-a1/data/act1.js#L87) | しるべ | 縫い取りに 印をつけた品なら、札で まとめて選べる。 | w3b.hints<br>一つめ |
+| <a id="ch02-00075"></a>[ch02-00075](../../../lab/content-phase5-3-a1/data/act1.js#L87) | しるべ | 「授業の札」の リヴの横。本人と 持ち物を 切り替えて、光る枠を 見てみよう。 | w3b.hints<br>二つめ |
+| <a id="ch02-00076"></a>[ch02-00076](../../../lab/content-phase5-3-a1/data/act1.js#L87) | しるべ | リヴの「持ち物 3つ」に ルフ。 | w3b.hints<br>三つめ |
+| <a id="ch02-03750"></a>[ch02-03750](../../../lab/content-phase5-3-a1/data/act1.js#L91) | 惜しい時 | また わたし！？　札のとなりの「持ち物」だよ！ | w3b.near<br>惜しい結果のあと |
+| <a id="ch02-03751"></a>[ch02-03751](../../../lab/content-phase5-3-a1/data/act1.js#L91) | 惜しい時 | 本人は こっち！　持ち物は、札の となりだよ。 | 同上 |
+| <a id="ch02-03752"></a>[ch02-03752](../../../lab/content-phase5-3-a1/data/act1.js#L93) | 惜しい時 | 三つとも 浮いた！　このまま わたしの札で「持ち物」を選んで、一度に もう一回！ | 同上 |
+| <a id="ch02-03753"></a>[ch02-03753](../../../lab/content-phase5-3-a1/data/act1.js#L94) | 惜しい時 | 手袋と帽子、まとめて 呼んでみて！ | 同上 |
+| <a id="ch02-03754"></a>[ch02-03754](../../../lab/content-phase5-3-a1/data/act1.js#L94) | 惜しい時 | 一つ 浮いたね！　札なら 三つまとめて 呼べるよ。 | 同上 |
+| <a id="ch02-03755"></a>[ch02-03755](../../../lab/content-phase5-3-a1/data/act1.js#L94) | 惜しい時 | 二つ 浮いた！　わたしの札の「持ち物」なら、三つ いっぺんだよ。 | 同上 |
+| <a id="ch02-03156"></a>[ch02-03156](../../../lab/content-phase5-3-a1/data/act1.js#L96) | リヴ / pupilA / happy | 両手と 帽子！　あっ、三つとも 同じ縫い取りだ！ | w3b.outro<br>できたあと |
+| <a id="ch02-03157"></a>[ch02-03157](../../../lab/content-phase5-3-a1/data/act1.js#L98) | めあて | 返して遊ぶか「授業を終える」 | w3c.goal<br>（進みぐあいで かわる） |
+| <a id="ch02-03158"></a>[ch02-03158](../../../lab/content-phase5-3-a1/data/act1.js#L98) | めあて | 別のひとりの分を、選り分けよう | 同上 |
+| <a id="ch02-03159"></a>[ch02-03159](../../../lab/content-phase5-3-a1/data/act1.js#L99) | しるべ | ほかの子の三つを 一緒に浮かせるか、本人に 返してみよう。 | w3c.hints<br>一つめ |
+| <a id="ch02-03160"></a>[ch02-03160](../../../lab/content-phase5-3-a1/data/act1.js#L99) | しるべ | ぬれたものを 選んで 乾かすのは 自由。送り先は「どこへ」だよ。 | w3c.hints<br>二つめ |
+| <a id="ch02-03161"></a>[ch02-03161](../../../lab/content-phase5-3-a1/data/act1.js#L99) | しるべ | アクセルの持ち物に ルフ。または 一つずつでも ヴェルで アクセルへ。 | w3c.hints<br>三つめ |
+| <a id="ch02-03162"></a>[ch02-03162](../../../lab/content-phase5-3-a1/data/act1.js#L100) | モルテン / morten / normal | では、ほかの子の分を お願いしよう。乾かしたり、本人のところへ 飛ばしたりしてもいいよ。 | w3c.intro<br>はじめ |
+| <a id="ch02-03163"></a>[ch02-03163](../../../lab/content-phase5-3-a1/data/act1.js#L103) | 地の文 | 借りた札を 先生に返すと、白いページが いっぱいの帳面を くれた。 | w3c.outro<br>できたあと |
+| <a id="ch02-00096"></a>[ch02-00096](../../../lab/content-phase5-3-a1/data/act1.js#L104) | 指示 | @set tagbook | 同上 |
+| <a id="ch02-03164"></a>[ch02-03164](../../../lab/content-phase5-3-a1/data/act1.js#L105) | モルテン / morten / happy | きみの 名札帳だ。だれに 最初の一枚を 書いてもらう？ | 同上 |
 
 <a id="w4"></a>
 
@@ -104,27 +112,40 @@
 
 | ID・出典 | 区分／話者 | 原文・指示 | 呼出箇所・条件 |
 |---|---|---|---|
-| <a id="ch02-00097"></a>[ch02-00097](../../../lab/content-phase5-3-a1/data/act1.js#L97) | めあて | 名札帳の 一枚目で オーケを 呼んでみよう | w4.goal |
-| <a id="ch02-00098"></a>[ch02-00098](../../../lab/content-phase5-3-a1/data/act1.js#L98) | しるべ | 当番は四人。ここにいるのは 三人……かな？ | w4.hints<br>一つめ |
-| <a id="ch02-00099"></a>[ch02-00099](../../../lab/content-phase5-3-a1/data/act1.js#L98) | しるべ | 同じ部屋の中なら、見えなくても 本人に届く。 | w4.hints<br>二つめ |
-| <a id="ch02-00100"></a>[ch02-00100](../../../lab/content-phase5-3-a1/data/act1.js#L98) | しるべ | 「どれを」から 名札帳 → オーケ。ルフで 浮かせてみよう。 | w4.hints<br>三つめ |
-| <a id="ch02-00101"></a>[ch02-00101](../../../lab/content-phase5-3-a1/data/act1.js#L97) | 道案内 | 談話室で 市の飾り当番の 相談をしよう | w4.go |
-| <a id="ch02-03165"></a>[ch02-03165](../../../lab/content-phase5-3-a1/data/act1.js#L99) | ロッタ / lotta / think | 市の飾り当番、フィンと わたしと ニルスと……あと一人は？ | w4.intro<br>はじめ |
-| <a id="ch02-03166"></a>[ch02-03166](../../../lab/content-phase5-3-a1/data/act1.js#L100) | リヴ / pupilA / happy | オーケなら 先に来てるはずよ。当番の名札、あずかってきたの。 | 同上 |
-| <a id="ch02-00104"></a>[ch02-00104](../../../lab/content-phase5-3-a1/data/act1.js#L101) | 指示 | @tag pupilB | 同上 |
-| <a id="ch02-03756"></a>[ch02-03756](../../../lab/content-phase5-3-a1/data/act1.js#L102) | 指示 | @cue firstTag | 同上 |
-| <a id="ch02-03167"></a>[ch02-03167](../../../lab/content-phase5-3-a1/data/act1.js#L103) | フィン / fin / happy | 最後の線、紙の端まで 来てる。まさか、書きながら……。 | 同上 |
-| <a id="ch02-03168"></a>[ch02-03168](../../../lab/content-phase5-3-a1/data/act1.js#L105) | オーケ / pupilB / sleepy | おれ、夜の係がいい。 | w4.outro<br>できたあと |
-| <a id="ch02-03169"></a>[ch02-03169](../../../lab/content-phase5-3-a1/data/act1.js#L106) | ロッタ / lotta / think | どうして？ | 同上 |
-| <a id="ch02-03170"></a>[ch02-03170](../../../lab/content-phase5-3-a1/data/act1.js#L107) | オーケ / pupilB / normal | 朝よりは、起きてる。 | 同上 |
-| <a id="ch02-00134"></a>[ch02-00134](../../../lab/content-phase5-3-a1/data/act1.js#L108) | 指示 | @tag fin | 同上 |
-| <a id="ch02-00132"></a>[ch02-00132](../../../lab/content-phase5-3-a1/data/act1.js#L109) | 指示 | @tag lotta | 同上 |
-| <a id="ch02-03787"></a>[ch02-03787](../../../lab/content-phase5-3-a1/data/act1.js#L110) | 指示 | @cue sleeve | 同上 |
-| <a id="ch02-00120"></a>[ch02-00120](../../../lab/content-phase5-3-a1/data/act1.js#L111) | 地の文 | 三枚の札を とじたニルスが、自分の欄で 手を止めた。袖の先が、すうっと 透けた。 | 同上 |
-| <a id="ch02-03757"></a>[ch02-03757](../../../lab/content-phase5-3-a1/data/act1.js#L112) | フィン / fin / think | ニルス、手が……。 | 同上 |
-| <a id="ch02-03758"></a>[ch02-03758](../../../lab/content-phase5-3-a1/data/act1.js#L113) | ニルス / nils / normal | ……あ。隠れたくなると、ここから 消えちゃうんだ。ぼくのとこ、空けといて。 | 同上 |
-| <a id="ch02-03788"></a>[ch02-03788](../../../lab/content-phase5-3-a1/data/act1.js#L114) | 指示 | @cue sleeveEnd | 同上 |
-| <a id="ch02-03171"></a>[ch02-03171](../../../lab/content-phase5-3-a1/data/act1.js#L115) | 指示 | @set evening | 同上 |
+| <a id="ch02-00097"></a>[ch02-00097](../../../lab/content-phase5-3-a1/data/act1.js#L109) | めあて | 名札帳の 一枚目で オーケを 呼んでみよう | w4.goal<br>（進みぐあいで かわる） |
+| <a id="ch02-03866"></a>[ch02-03866](../../../lab/content-phase5-3-a1/data/act1.js#L110) | めあて | ニルスにも 名札を たのもう | 同上 |
+| <a id="ch02-03867"></a>[ch02-03867](../../../lab/content-phase5-3-a1/data/act1.js#L111) | めあて | ロッタに 名札を たのもう | 同上 |
+| <a id="ch02-03868"></a>[ch02-03868](../../../lab/content-phase5-3-a1/data/act1.js#L112) | めあて | フィンの 名札を 書こう | 同上 |
+| <a id="ch02-03869"></a>[ch02-03869](../../../lab/content-phase5-3-a1/data/act1.js#L112) | めあて | フィンと ロッタの 名札も 作ろう | 同上 |
+| <a id="ch02-00098"></a>[ch02-00098](../../../lab/content-phase5-3-a1/data/act1.js#L114) | しるべ | 当番は四人。ここにいるのは 三人……かな？ | w4.hints<br>一つめ　（進みぐあいで かわる） |
+| <a id="ch02-00099"></a>[ch02-00099](../../../lab/content-phase5-3-a1/data/act1.js#L114) | しるべ | 同じ部屋の中なら、見えなくても 本人に届く。 | 同上 |
+| <a id="ch02-00100"></a>[ch02-00100](../../../lab/content-phase5-3-a1/data/act1.js#L114) | しるべ | 「どれを」から 名札帳 → オーケ。ルフで 浮かせてみよう。 | 同上 |
+| <a id="ch02-03870"></a>[ch02-03870](../../../lab/content-phase5-3-a1/data/act1.js#L116) | しるべ | 姿が 見えないときは、影に ノン・ニルを かけて もどそう。 | 同上 |
+| <a id="ch02-03871"></a>[ch02-03871](../../../lab/content-phase5-3-a1/data/act1.js#L116) | しるべ | 「！」の ついた人に さわってみよう。 | 同上 |
+| <a id="ch02-03872"></a>[ch02-03872](../../../lab/content-phase5-3-a1/data/act1.js#L117) | しるべ | オーケ、ロッタ、フィン。あと ひとりは？ | 同上 |
+| <a id="ch02-03873"></a>[ch02-03873](../../../lab/content-phase5-3-a1/data/act1.js#L117) | しるべ | フィンは 自分で書く。ロッタには たのむ。どちらが 先でも いい。 | 同上 |
+| <a id="ch02-03874"></a>[ch02-03874](../../../lab/content-phase5-3-a1/data/act1.js#L118) | しるべ | ニルスに さわって「名札を たのむ」。 | 同上 |
+| <a id="ch02-03875"></a>[ch02-03875](../../../lab/content-phase5-3-a1/data/act1.js#L118) | しるべ | フィンは「名前を 書く」、ロッタは「名札を たのむ」。 | 同上 |
+| <a id="ch02-00101"></a>[ch02-00101](../../../lab/content-phase5-3-a1/data/act1.js#L108) | 道案内 | 談話室で 市の飾り当番の 相談をしよう | w4.go |
+| <a id="ch02-03165"></a>[ch02-03165](../../../lab/content-phase5-3-a1/data/act1.js#L120) | ロッタ / lotta / think | 市の飾り当番、フィンと わたしと ニルスと……あと一人は？ | w4.intro<br>はじめ |
+| <a id="ch02-03166"></a>[ch02-03166](../../../lab/content-phase5-3-a1/data/act1.js#L121) | リヴ / pupilA / happy | オーケなら 先に来てるはずよ。当番の名札、あずかってきたの。 | 同上 |
+| <a id="ch02-00104"></a>[ch02-00104](../../../lab/content-phase5-3-a1/data/act1.js#L122) | 指示 | @tag pupilB | 同上 |
+| <a id="ch02-03756"></a>[ch02-03756](../../../lab/content-phase5-3-a1/data/act1.js#L123) | 指示 | @cue firstTag | 同上 |
+| <a id="ch02-03167"></a>[ch02-03167](../../../lab/content-phase5-3-a1/data/act1.js#L124) | フィン / fin / happy | 最後の線、紙の端まで 来てる。まさか、書きながら……。 | 同上 |
+| <a id="ch02-03168"></a>[ch02-03168](../../../lab/content-phase5-3-a1/data/act1.js#L127) | オーケ / pupilB / sleepy | おれ、夜の係がいい。 | w4.calls<br>呼んだ時 1 |
+| <a id="ch02-03169"></a>[ch02-03169](../../../lab/content-phase5-3-a1/data/act1.js#L128) | ロッタ / lotta / think | どうして？ | 同上 |
+| <a id="ch02-03170"></a>[ch02-03170](../../../lab/content-phase5-3-a1/data/act1.js#L129) | オーケ / pupilB / normal | 朝よりは、起きてる。 | 同上 |
+| <a id="ch02-03876"></a>[ch02-03876](../../../lab/content-phase5-3-a1/data/act1.js#L130) | ロッタ / lotta / happy | 一枚目、できた！　ね、わたしたちの札も 作ろうよ！ | 同上 |
+| <a id="ch02-03877"></a>[ch02-03877](../../../lab/content-phase5-3-a1/data/act1.js#L132) | ニルス / nils / calm | ……ぼくは、とじる係。先に、ふたりの。 | w4.calls<br>呼んだ時 2 |
+| <a id="ch02-03878"></a>[ch02-03878](../../../lab/content-phase5-3-a1/data/act1.js#L133) | フィン / fin / happy | つぎは、ニルスのぶん。 | w4.outro<br>できたあと |
+| <a id="ch02-03879"></a>[ch02-03879](../../../lab/content-phase5-3-a1/data/act1.js#L134) | ニルス / nils / normal | ……うん。 | 同上 |
+| <a id="ch02-03787"></a>[ch02-03787](../../../lab/content-phase5-3-a1/data/act1.js#L135) | 指示 | @cue sleeve | 同上 |
+| <a id="ch02-00120"></a>[ch02-00120](../../../lab/content-phase5-3-a1/data/act1.js#L136) | 地の文 | フィンの ペンを 受けとったニルスが、自分の欄で 手を止めた。袖の先が、すうっと 透けた。 | 同上 |
+| <a id="ch02-03757"></a>[ch02-03757](../../../lab/content-phase5-3-a1/data/act1.js#L137) | フィン / fin / think | ニルス、手が……。 | 同上 |
+| <a id="ch02-03758"></a>[ch02-03758](../../../lab/content-phase5-3-a1/data/act1.js#L138) | ニルス / nils / normal | ……あ。隠れたくなると、ここから 消えちゃうんだ。ぼくのとこ、空けといて。 | 同上 |
+| <a id="ch02-03788"></a>[ch02-03788](../../../lab/content-phase5-3-a1/data/act1.js#L139) | 指示 | @cue sleeveEnd | 同上 |
+| <a id="ch02-03880"></a>[ch02-03880](../../../lab/content-phase5-3-a1/data/act1.js#L140) | フィン / fin / happy | うん。空けておくね。 | 同上 |
+| <a id="ch02-03171"></a>[ch02-03171](../../../lab/content-phase5-3-a1/data/act1.js#L141) | 指示 | @set evening | 同上 |
 
 <a id="w5"></a>
 
@@ -132,33 +153,33 @@
 
 | ID・出典 | 区分／話者 | 原文・指示 | 呼出箇所・条件 |
 |---|---|---|---|
-| <a id="ch02-00146"></a>[ch02-00146](../../../lab/content-phase5-3-a1/data/act1.js#L120) | めあて | 丸を ともしてみよう | w5.goal |
-| <a id="ch02-00147"></a>[ch02-00147](../../../lab/content-phase5-3-a1/data/act1.js#L117) | しるべ | 形のついた 灯具を さわろう。 | w5.hints<br>一つめ |
-| <a id="ch02-03172"></a>[ch02-03172](../../../lab/content-phase5-3-a1/data/act1.js#L117) | しるべ | 増やすことも、減らすこともできる。 | w5.hints<br>二つめ |
-| <a id="ch02-03173"></a>[ch02-03173](../../../lab/content-phase5-3-a1/data/act1.js#L117) | しるべ | イグで つけて、ノン・イグで 消せる。 | w5.hints<br>三つめ |
-| <a id="ch02-03174"></a>[ch02-03174](../../../lab/content-phase5-3-a1/data/act1.js#L121) | オーケ / pupilB / normal | 寮まで 送ってくれたやつに、「着いたぞ」って 同じ形で 返すんだ。向こうの窓、見てろよ。 | w5.intro<br>はじめ |
-| <a id="ch02-03175"></a>[ch02-03175](../../../lab/content-phase5-3-a1/data/act1.js#L122) | ロッタ / lotta / happy | 向こうも 丸！　じゃ、星も つけて！ | w5.outro<br>できたあと |
-| <a id="ch02-00157"></a>[ch02-00157](../../../lab/content-phase5-3-a1/data/act1.js#L123) | めあて | 丸と星で 合図しよう | w5b.goal |
-| <a id="ch02-00158"></a>[ch02-00158](../../../lab/content-phase5-3-a1/data/act1.js#L117) | しるべ | 形のついた 灯具を さわろう。 | w5b.hints<br>一つめ |
-| <a id="ch02-03176"></a>[ch02-03176](../../../lab/content-phase5-3-a1/data/act1.js#L117) | しるべ | 増やすことも、減らすこともできる。 | w5b.hints<br>二つめ |
-| <a id="ch02-03177"></a>[ch02-03177](../../../lab/content-phase5-3-a1/data/act1.js#L117) | しるべ | イグで つけて、ノン・イグで 消せる。 | w5b.hints<br>三つめ |
-| <a id="ch02-03178"></a>[ch02-03178](../../../lab/content-phase5-3-a1/data/act1.js#L124) | ニルス / nils / wow | ……一つ、多い。廊下の向こうと……ずっと 上。 | w5b.outro<br>できたあと |
-| <a id="ch02-03179"></a>[ch02-03179](../../../lab/content-phase5-3-a1/data/act1.js#L125) | フィン / fin / wow | 秋に見つけた、七つ目の塔！ | 同上 |
-| <a id="ch02-03180"></a>[ch02-03180](../../../lab/content-phase5-3-a1/data/act1.js#L126) | ロッタ / lotta / think | ……フィン。月だけ、つけてみて。 | 同上 |
-| <a id="ch02-03181"></a>[ch02-03181](../../../lab/content-phase5-3-a1/data/act1.js#L127) | めあて | 月だけ、つけてみよう | w5c.goal |
-| <a id="ch02-03182"></a>[ch02-03182](../../../lab/content-phase5-3-a1/data/act1.js#L117) | しるべ | 形のついた 灯具を さわろう。 | w5c.hints<br>一つめ |
-| <a id="ch02-03183"></a>[ch02-03183](../../../lab/content-phase5-3-a1/data/act1.js#L117) | しるべ | 増やすことも、減らすこともできる。 | w5c.hints<br>二つめ |
-| <a id="ch02-03184"></a>[ch02-03184](../../../lab/content-phase5-3-a1/data/act1.js#L117) | しるべ | イグで つけて、ノン・イグで 消せる。 | w5c.hints<br>三つめ |
-| <a id="ch02-03185"></a>[ch02-03185](../../../lab/content-phase5-3-a1/data/act1.js#L128) | 指示 | @wait 800 | w5c.outro<br>できたあと |
-| <a id="ch02-03186"></a>[ch02-03186](../../../lab/content-phase5-3-a1/data/act1.js#L129) | オーケ / pupilB / wow | ……月だけだ。ほんとに、こっち 見てるぞ。 | 同上 |
-| <a id="ch02-03187"></a>[ch02-03187](../../../lab/content-phase5-3-a1/data/act1.js#L130) | ロッタ / lotta / happy | じゃあ わたしたち四人の印、決めようよ！ | 同上 |
-| <a id="ch02-03188"></a>[ch02-03188](../../../lab/content-phase5-3-a1/data/act1.js#L131) | めあて | 好きな形を ともして、四人の印を 決めよう | w5d.goal |
-| <a id="ch02-03189"></a>[ch02-03189](../../../lab/content-phase5-3-a1/data/act1.js#L131) | しるべ | 一つでも 三つでもいい。全部消すと……？ | w5d.hints<br>一つめ |
-| <a id="ch02-03190"></a>[ch02-03190](../../../lab/content-phase5-3-a1/data/act1.js#L131) | しるべ | 大きな灯りは、道を照らしたままだ。 | w5d.hints<br>二つめ |
-| <a id="ch02-03191"></a>[ch02-03191](../../../lab/content-phase5-3-a1/data/act1.js#L131) | しるべ | 好きな組み合わせで「この印に決める」を 押そう。 | w5d.hints<br>三つめ |
-| <a id="ch02-03192"></a>[ch02-03192](../../../lab/content-phase5-3-a1/data/act1.js#L133) | 地の文 | オーケが 当番表に「${C.shape(w.F('signal'))}」を描きこんだ。 | w5d.outro<br>できたあと　（進みぐあいで かわる） |
-| <a id="ch02-03193"></a>[ch02-03193](../../../lab/content-phase5-3-a1/data/act1.js#L134) | ニルス / nils / think | ……あの人、ぼくたちが 気づくの、待ってたのかな。 | 同上 |
-| <a id="ch02-03194"></a>[ch02-03194](../../../lab/content-phase5-3-a1/data/act1.js#L135) | フィン / fin / brave | 会いに行こう。あそこで 毎晩、灯りをつけてる人に。 | 同上 |
+| <a id="ch02-00146"></a>[ch02-00146](../../../lab/content-phase5-3-a1/data/act1.js#L146) | めあて | 丸を ともしてみよう | w5.goal |
+| <a id="ch02-00147"></a>[ch02-00147](../../../lab/content-phase5-3-a1/data/act1.js#L143) | しるべ | 形のついた 灯具を さわろう。 | w5.hints<br>一つめ |
+| <a id="ch02-03172"></a>[ch02-03172](../../../lab/content-phase5-3-a1/data/act1.js#L143) | しるべ | 増やすことも、減らすこともできる。 | w5.hints<br>二つめ |
+| <a id="ch02-03173"></a>[ch02-03173](../../../lab/content-phase5-3-a1/data/act1.js#L143) | しるべ | イグで つけて、ノン・イグで 消せる。 | w5.hints<br>三つめ |
+| <a id="ch02-03174"></a>[ch02-03174](../../../lab/content-phase5-3-a1/data/act1.js#L147) | オーケ / pupilB / normal | 寮まで 送ってくれたやつに、「着いたぞ」って 同じ形で 返すんだ。向こうの窓、見てろよ。 | w5.intro<br>はじめ |
+| <a id="ch02-03175"></a>[ch02-03175](../../../lab/content-phase5-3-a1/data/act1.js#L148) | ロッタ / lotta / happy | 向こうも 丸！　じゃ、星も つけて！ | w5.outro<br>できたあと |
+| <a id="ch02-00157"></a>[ch02-00157](../../../lab/content-phase5-3-a1/data/act1.js#L149) | めあて | 丸と星で 合図しよう | w5b.goal |
+| <a id="ch02-00158"></a>[ch02-00158](../../../lab/content-phase5-3-a1/data/act1.js#L143) | しるべ | 形のついた 灯具を さわろう。 | w5b.hints<br>一つめ |
+| <a id="ch02-03176"></a>[ch02-03176](../../../lab/content-phase5-3-a1/data/act1.js#L143) | しるべ | 増やすことも、減らすこともできる。 | w5b.hints<br>二つめ |
+| <a id="ch02-03177"></a>[ch02-03177](../../../lab/content-phase5-3-a1/data/act1.js#L143) | しるべ | イグで つけて、ノン・イグで 消せる。 | w5b.hints<br>三つめ |
+| <a id="ch02-03178"></a>[ch02-03178](../../../lab/content-phase5-3-a1/data/act1.js#L150) | ニルス / nils / wow | ……一つ、多い。廊下の向こうと……ずっと 上。 | w5b.outro<br>できたあと |
+| <a id="ch02-03179"></a>[ch02-03179](../../../lab/content-phase5-3-a1/data/act1.js#L151) | フィン / fin / wow | 秋に見つけた、七つ目の塔！ | 同上 |
+| <a id="ch02-03180"></a>[ch02-03180](../../../lab/content-phase5-3-a1/data/act1.js#L152) | ロッタ / lotta / think | ……フィン。月だけ、つけてみて。 | 同上 |
+| <a id="ch02-03181"></a>[ch02-03181](../../../lab/content-phase5-3-a1/data/act1.js#L153) | めあて | 月だけ、つけてみよう | w5c.goal |
+| <a id="ch02-03182"></a>[ch02-03182](../../../lab/content-phase5-3-a1/data/act1.js#L143) | しるべ | 形のついた 灯具を さわろう。 | w5c.hints<br>一つめ |
+| <a id="ch02-03183"></a>[ch02-03183](../../../lab/content-phase5-3-a1/data/act1.js#L143) | しるべ | 増やすことも、減らすこともできる。 | w5c.hints<br>二つめ |
+| <a id="ch02-03184"></a>[ch02-03184](../../../lab/content-phase5-3-a1/data/act1.js#L143) | しるべ | イグで つけて、ノン・イグで 消せる。 | w5c.hints<br>三つめ |
+| <a id="ch02-03185"></a>[ch02-03185](../../../lab/content-phase5-3-a1/data/act1.js#L154) | 指示 | @wait 800 | w5c.outro<br>できたあと |
+| <a id="ch02-03186"></a>[ch02-03186](../../../lab/content-phase5-3-a1/data/act1.js#L155) | オーケ / pupilB / wow | ……月だけだ。ほんとに、こっち 見てるぞ。 | 同上 |
+| <a id="ch02-03187"></a>[ch02-03187](../../../lab/content-phase5-3-a1/data/act1.js#L156) | ロッタ / lotta / happy | じゃあ わたしたち四人の印、決めようよ！ | 同上 |
+| <a id="ch02-03188"></a>[ch02-03188](../../../lab/content-phase5-3-a1/data/act1.js#L157) | めあて | 好きな形を ともして、四人の印を 決めよう | w5d.goal |
+| <a id="ch02-03189"></a>[ch02-03189](../../../lab/content-phase5-3-a1/data/act1.js#L157) | しるべ | 一つでも 三つでもいい。全部消すと……？ | w5d.hints<br>一つめ |
+| <a id="ch02-03190"></a>[ch02-03190](../../../lab/content-phase5-3-a1/data/act1.js#L157) | しるべ | 大きな灯りは、道を照らしたままだ。 | w5d.hints<br>二つめ |
+| <a id="ch02-03191"></a>[ch02-03191](../../../lab/content-phase5-3-a1/data/act1.js#L157) | しるべ | 好きな組み合わせで「この印に決める」を 押そう。 | w5d.hints<br>三つめ |
+| <a id="ch02-03192"></a>[ch02-03192](../../../lab/content-phase5-3-a1/data/act1.js#L159) | 地の文 | オーケが 当番表に「${C.shape(w.F('signal'))}」を描きこんだ。 | w5d.outro<br>できたあと　（進みぐあいで かわる） |
+| <a id="ch02-03193"></a>[ch02-03193](../../../lab/content-phase5-3-a1/data/act1.js#L160) | ニルス / nils / think | ……あの人、ぼくたちが 気づくの、待ってたのかな。 | 同上 |
+| <a id="ch02-03194"></a>[ch02-03194](../../../lab/content-phase5-3-a1/data/act1.js#L161) | フィン / fin / brave | 会いに行こう。あそこで 毎晩、灯りをつけてる人に。 | 同上 |
 
 <a id="o1"></a>
 
@@ -521,7 +542,7 @@
 | <a id="ch02-03409"></a>[ch02-03409](../../../lab/content-phase5-3-a1/data/act5.js#L18) | しるべ | アミ・ニル → ノン・ニル。足跡の上に 直接かけてもいい。 | j4.hints<br>三つめ |
 | <a id="ch02-03410"></a>[ch02-03410](../../../lab/content-phase5-3-a1/data/act5.js#L7) | フィン / fin / think | 上の人にも、名前を 書いてもらえるかな。 | j4.intro<br>はじめ |
 | <a id="ch02-03411"></a>[ch02-03411](../../../lab/content-phase5-3-a1/data/act5.js#L8) | ロッタ / lotta / happy | あれ、ニルスの、まだだったね。今、書いてよ！ | 同上 |
-| <a id="ch02-03789"></a>[ch02-03789](../../../lab/content-phase5-3-a1/data/act1.js#L114) | 指示 | @cue sleeve | 同上 |
+| <a id="ch02-03789"></a>[ch02-03789](../../../lab/content-phase5-3-a1/data/act1.js#L139) | 指示 | @cue sleeve | 同上 |
 | <a id="ch02-03771"></a>[ch02-03771](../../../lab/content-phase5-3-a1/data/act5.js#L10) | 地の文 | ペン先が 空欄の上で止まった。袖口から、指が 透けていく。 | 同上 |
 | <a id="ch02-03772"></a>[ch02-03772](../../../lab/content-phase5-3-a1/data/act5.js#L11) | ニルス / nils / think | ……渡したら、あした、これ、だれのだっけって 聞かれるかも。 | 同上 |
 | <a id="ch02-03413"></a>[ch02-03413](../../../lab/content-phase5-3-a1/data/act5.js#L12) | 指示 | @set hiding | 同上 |

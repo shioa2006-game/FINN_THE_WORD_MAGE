@@ -21,7 +21,7 @@ window.auto53battle = (hands='peace') => {
     if (b.turn===1) return cast({sel:['ruf']},['ig']);
     if (b.turn===2 && B.get(b,'bigSnow')) return cast({id:'bigSnow'},['ruf']);
     const shot=b.ents.find(e=>e.d.snowShot&&!e.gone);
-    if (shot && B.get(b,'odile')) return cast({id:shot.id},['vel'],'odile');
+    if (shot && B.get(b,'morten')) return cast({id:shot.id},['vel'],'morten');
   }
   if (id==='tsurara') return cast({id:'env0'},['ak']);
   if (id==='karasu') return cast({id:'env0'},['mira'],{sel:['ruf']},'lumi');

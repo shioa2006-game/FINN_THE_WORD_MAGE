@@ -48,7 +48,6 @@
 .signature [data-tag]{flex:1;position:relative;overflow-wrap:anywhere}
 .signature [data-tag] b{font-size:1.1em;transform:rotate(-2deg)}
 .signature [data-tag=pupilB] b{letter-spacing:.1em}
-.signature [data-tag=pupilB]:has(svg) b:after{position:absolute;content:"";top:.54em;right:.18em;width:.45em;height:.88em;border-right:.09em solid currentColor;transform:rotate(25deg)}
 .signature [data-tag=lotta] b{font-size:1.28em}
 .signature [data-tag=borg] b{font-size:.96em}
 .signature [data-tag=nils] b{font-weight:600;transform:none;letter-spacing:.14em}

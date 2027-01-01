@@ -161,7 +161,7 @@ def play():
         target=p.evaluate("HV.story.cur().at||''")
         if target and target!=room:
             go(target)
-        elif k=='w1': select('snowdoor');hit('.tile[data-w=ruf]' if args.full else '.tile[data-w=ig]');hit('#panel .cast')
+        elif k=='w1': cast('frostpane','non ak' if args.full else 'ig')
         elif k=='w3':named('pupilA')
         elif k=='w3b':group('pupilA')
         elif k=='w3c':
@@ -173,7 +173,9 @@ def play():
             choose()
         elif k=='w4':
             if args.full:act('laundry','blanket');ready()
-            named('pupilB')
+            named('pupilB');ready()
+            for id in ['lotta','fin','nils'] if args.full else ['fin','lotta','nils']:act(id,'signature');ready()
+            assert p.evaluate("HV.F('nilsBlank')&&!HV.S.tags.includes('nils')")
         elif k=='w5':cast('lampRound','ig')
         elif k=='w5b':cast('lampStar','ig')
         elif k=='w5c':

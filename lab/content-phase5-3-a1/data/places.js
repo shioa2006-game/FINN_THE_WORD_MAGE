@@ -82,7 +82,7 @@
   const principal = '学院の校長先生。ひとりずつ、顔を 見ている。';
   const signalTime='step>=w5&!step>=o1|step>=e1&!step>=j1|step>=j4&!step>=y1|step=x1&night';
   winter('lounge',{open:'',bgm:'lounge',party:[542,592],keep:['fireplace','musicbox','lcup','lcan'],ents:[
-    ['snowdoor','snowdoor',1090,478,{if:'step=w1&!snowout'}],['frostpane','frostpane',300,330],
+    ['frostpane','frostpane',300,330],
     ['scroll','tildaletter',895,625,{if:'step=w1',name:'ティルダの手紙',t:'おとうさんと おかあさん、ことしも とうじに かえってくるって！　にいちゃんの まほう、たのしみだって！'}],
     ['scroll','memo2',796,617,{if:'step>=m1&!memo2',name:'アクセルの字の紙きれ',memo:2}],
     ['laundry','laundry',1366,427,{if:'step=w4&!found',inside:'pupilB',z:480,noShadow:1}],
@@ -99,7 +99,7 @@
     ['snowheap','heap1',631,631,{if:'!dug1'}],
     ['pupilA','pupilA',999,583,{if:'step=w2|step>=w5&!step>=m1&!night'}],
     ['pupilC','pupilC',577,562,{if:'step=w2'}], ['axel','axel',1128,590,{if:'step=w2|step>=m1&!night&!step=x2&!step=xx'}],
-    ['axel','axel',1501,586,{if:'step=xx'}],['morten','morten',1440,568,{if:'step=w2'}],
+    ['axel','axel',1501,586,{if:'step=xx'}],['morten','morten',1470,457,{if:'step=w2&f_snowball&snow_morten'}],
     ['odile','odile',1100,576,{t:principal,if:'step=o1c|step=j3b'}],
     ['brun','brun',969,568,{if:'step>=m1&!night'}],['hidekids','hidekids',1156,645,{if:'free&!q_hide&!night'}],
     ...[[245,565],[503,625],[677,472],[1036,483],[1298,477],[1424,620]].map(([x,y],i)=>['hidekids','hk'+(i+1),x,y,{if:'q_hide&!q_hide2&!night',st:{hid:1},solo:i%3}]),

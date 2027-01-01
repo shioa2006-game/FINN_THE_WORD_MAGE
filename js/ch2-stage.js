@@ -286,7 +286,32 @@
     },
     white:()=>B.season(),
     winterdorm:()=>U.fade(0,950,'#fffcf2'),
+    // 窓の霜。何で消しても同じ寄りで、雪景色のあとに字だけが残る。室内の窓は消えたままにせず、溶けた姿へそろえる。
+    frost:async()=>{
+      await A.yard();
+      const e=get('frostpane');
+      if(e){e.s.ice=0;e.s.hid=0;}
+      se('reveal');
+      await vignette('frost',2650,true);
+    },
+    frostLetter:()=>A.frostLetter(),
+    snowthrow:async()=>{
+      try{await A.snowThrow(draw=>{curtain=draw;});}
+      finally{curtain=null;}
+    },
+    mortenIn:async()=>{
+      // 外にいるあいだに窓の霜はまた降りる。次に談話室へ戻ると、もとの霜の窓。
+      delete H.S.ents.lounge?.frostpane;
+      const here=w.F('snow_morten');
+      if(!here){B.set('snow_morten');se('bell2');B.sync();}
+      const e=get('morten');
+      if(!e)return;
+      if(!here)e.x=1670;
+      await G.move(e,1432,566,here?900:1150,0,1);
+    },
     firstTag:()=>{H.illustrations.lineFrame=g=>A.cut(g,'firstTag',1);},
+    finTag:()=>{se('page');return Promise.all([vignette('finTag',2050,true),pose('fin','think',2050)]);},
+    lottaTag:()=>{se('page');return Promise.all([vignette('lottaTag',1900,true),pose('lotta','joy',1900)]);},
     dusk:async()=>{
       A.dusk ||= await A.twilight();
       A.dusk.start=performance.now();

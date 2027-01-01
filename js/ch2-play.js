@@ -83,6 +83,7 @@
     const k=e.id;
     if(C.vials[k])info.text='「'+C.vials[k].voice+'」';
     if(e.d.owner) info.note=C.tags[e.d.owner].label+'の縫い取り　'+(e.s.returned?'返した':e.s.wet?'ぬれている':'乾いている');
+    if(k==='frostpane'&&(!e.s.ice||e.s.hid))info.text='窓の むこうは、雪の中庭。……字だけが、ガラスに 残っている。';
     if(k==='wall5'&&e.s.hid)info.text='石の壁に、扉の形をした影が 重なっている。';
     if(k==='greatmirror'&&w.step==='j6b')info.text=e.s.dim?'暗い鏡。来客帳と同じ 銀の留め金が 光っている。':'フィンと ロッタの顔。その横に、一人ぶんのすきま。来客帳と同じ 銀の留め金が 光っている。';
     if(k==='nils'&&w.step==='j4'&&e.s.hid){
@@ -122,7 +123,7 @@
     const k=c.who.name, last=c.words.at(-1), key=(last.neg?'-':'')+last.w;
     if(c.who.map&&!c.ok)U.log(C.mapArt[c.who.map].else);
     if(['xx','x2'].includes(w.step)&&c.R.some(r=>r.e.id==='pupilB'))return;
-    if(c.who.owner||w.step==='w4'&&k==='pupilB')return;
+    if(c.who.owner||w.step==='w4'&&k==='pupilB'&&!w.F('okeReply'))return;
     if(k){
       const card=C.tags[k], e=c.R[0]?.e, actor=e?.in||w.g(k);
       if(!card && !e)return;
@@ -309,12 +310,12 @@
     }
     switch(w.step){
       case 'w4':
-        if(C.named(c,'pupilB')){
+        if(C.named(c,'pupilB')&&!w.F('okeReply')){
           if(!w.F('found'))await B.cue('oke_found');
           commit('found');commit('okeReply');B.sync();
           const t=c.words.at(-1);
           const answer=t.neg?'……毛布、返して。':({ruf:'……さむい。',ig:'……こたつに なってるぞ。',ak:'……雨もり、ここ。',tor:'……いまので 起きた。',sana:'……肩、らく。',som:'……すう。',lumi:'……まぶし。',gran:'……毛布、足りない。'})[t.w]||'……ここ。ソファの すみ。';
-          await scene('pupilB:sleepy|'+answer);
+          await scene('pupilB:sleepy|'+answer+'\n'+C.part('w4').calls[0]);
         }else if(!w.F('found')&&hit('laundry'))await findBoy();
         break;
       case 'o2c':

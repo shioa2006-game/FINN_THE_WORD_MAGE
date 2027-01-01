@@ -32,6 +32,7 @@ open('REACTIONS', 'say', '名札で呼んだ返事', ['tags']); C.TAGS.forEach(k
 open('REACTIONS', 'compass', '羅針盤へ かけた時', ['sides']); Object.entries(C.mapArt).forEach(([k, q]) => row('mapArt.' + k, '地図の絵', q.else));
 open('REACTIONS', 'copy', '写しの文・できごとの文', ['reacts', 'things']); Object.entries(R.copyOf).forEach(([a, t]) => row('copyOf.' + a, '写した時', t)); Object.entries(C.EV).forEach(([k, q]) => row('EV.' + k, 'できごと', q.t));
 open('REACTIONS', 'fight', '戦いの台詞', ['fights', 'act1', 'act3', 'act4', 'act5']); Object.entries(C.fights).forEach(([k, f]) => { ['open', 'loseTip', 'command'].forEach(q => typeof f[q] !== 'object' && auto(`fight.${k}.${q}`, { open: '開戦', loseTip: '負けた時の助言', command: '助言' }[q], f[q])); ['intro', 'onHalf', 'win', 'lose', 'prize', 'after1'].forEach(q => typeof f[q] === 'string' && script(`fight.${k}.${q}`, f[q], { intro: 'はじまる前', onHalf: '半分', win: '勝ったあと', lose: '負けたあと', prize: 'ほうび', after1: 'はじめて勝ったあと' }[q]));
+  if (f.guest) { script(`fight.${k}.guest`, f.guest.say, '途中で来た人'); script(`fight.${k}.guest`, f.guest.hit.txt, '来た人に当てた時'); }
   // 作戦から選ぶ一手（紙を読む・名を告げる）と、途中で仲間が口にする気づき
   for (const q of ['look', 'command']) if (typeof f[q] === 'object') { row(`fight.${k}.${q}`, '作戦', f[q].label); row(`fight.${k}.${q}`, '説明', f[q].t); script(`fight.${k}.${q}`, f[q].txt, 'えらんだ時'); script(`fight.${k}.${q}`, f[q].hurt, '先に傷つけていた時'); script(`fight.${k}.${q}`, f[q].known, '読んだあとの再戦'); }
   for (const m of String(f.notice || '').matchAll(/\['(\w+)', '([^']+)'\]/g)) row(`fight.${k}.notice`, '台詞', m[2], { who: m[1], when: '戦いの途中' }); });
