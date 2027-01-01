@@ -1,13 +1,17 @@
-/* 記録を選ぶ、読む、書く。設定以外で localStorage に触るのはここだけ。 */
+/* 章ごとの記録を読む、書く。設定以外で localStorage に触るのはここだけ。
+ *   ch1〜ch7   章ごとに一つのオートセーブ。クリア後の自由探索もここに続ける
+ *   chN.bak    その章を前に開いた時の控え。読めなくなった時だけ使う
+ *   col        見つけた印。図鑑とコレクションの表示に使う
+ *   last       最後に遊んだ章。この形へ移しおえた印を兼ねるので、いつも最後に書く */
 (function (H) {
   'use strict';
   const store = H.store = {};
-  const prefix = 'opw.beyond9.finn.', SET = prefix + 'set';
-  const slots = ['now','ch1','ch2','ch3','ch4','ch5','ch6','col','bak'];
-  const key = (face, slot) => prefix + face + '.' + slot;
-  const other = face => face === 'a' ? 'b' : 'a';
-  const get = k => localStorage.getItem(k);
-  const put = (k, v) => v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v);
+  const prefix = 'opw.beyond9.finn.';
+  const ids = [1,2,3,4,5,6,7], slot = n => 'ch'+n, spare = n => slot(n)+'.bak';
+  const names = [...ids.flatMap(n => [slot(n), spare(n)]), 'col', 'last'];
+  const get = k => localStorage.getItem(prefix + k);
+  const put = (k, v) => v === null ? localStorage.removeItem(prefix + k) : localStorage.setItem(prefix + k, v);
+  const keys = Object.keys;
   const dict = x => !!x && typeof x === 'object' && !Array.isArray(x);
   const number = n => Number.isFinite(n) && n >= 0;
   const known = (table,k) => typeof k === 'string' && Object.hasOwn(table,k);
@@ -52,15 +56,19 @@
     if (ch === 2 && H.flow && !H.flow.validState(state)) return bad;
     return { kind: 'ok', state, raw };
   }
-  function snapshot(face) {
+  store.decode = decode;
+  // 章の最後の段階は、どの章でもクリア後の自由探索。
+  const cleared = store.cleared = s => !!s && (H.chapters?.get(s.ch)?.steps || H.story.steps).at(-1).id === s.step;
+
+  function grab(list, at = '') {
     const rows = {};
-    for (const slot of slots) {
-      const raw = get(key(face, slot));
-      if (raw !== null) rows[slot] = raw;
+    for (const k of list) {
+      const raw = get(at + k);
+      if (raw !== null) rows[k] = raw;
     }
     return rows;
   }
-  // 変更分だけを検査して書く。例外時は書けた分を逆順に戻す。
+  // 変更分だけを書いて読み戻す。例外時は書けた分を逆順に戻す。
   function write(entries) {
     const undo = [];
     try {
@@ -74,226 +82,182 @@
       return true;
     } catch {
       for (const [k, old] of undo.reverse()) {
-        try { put(k, old); } catch { /* 保存そのものが拒否された場合も元の面を優先 */ }
+        try { put(k, old); } catch { /* 保存そのものが拒否された場合も、残りを戻す */ }
       }
       return false;
     }
   }
-  // 読むだけでは、遊んでいる画面の照合元を進めない。旧版の鍵は常に読取専用。
-  function read(slot = 'now') {
-    try {
-      const face = get(SET);
-      if (face !== 'a' && face !== 'b') {
-        // 指定がない間は、復旧操作の直前まで両面・旧記録を照合する。
-        const faces = { a:snapshot('a'), b:snapshot('b') }, legacy = get(H.SAVE_KEY);
-        if (face !== null || Object.keys(faces.a).length || Object.keys(faces.b).length)
-          return { kind:'broken', invalid:true, marker:face, faces, legacy };
-        const old = decode(slot === 'now' ? legacy : null);
-        // 旧ページの保存先は第一章だけ。冬の記録を秋のものとして移さない。
-        if (old.state && old.state.ch !== 1) return { kind:'future', raw:legacy, face, slot };
-        return { ...old, face, slot };
-      }
-      const r = decode(get(key(face,slot)));
-      if (slot === 'now' && r.kind === 'empty') r.kind = 'broken';
-      if (slot === 'now' && oldWinter(r.raw)) return {kind:'empty',raw:r.raw,face,slot};
-      return { ...r, face, slot };
-    } catch { return { kind: 'blocked' }; }
+  // 全体を入れかえる順番。消して場所を空けてから書き、last で確定する。
+  const whole = rows => {
+    const list = names.map(k => [k, rows[k] ?? null]);
+    return [...list.filter(x => x[1] === null), ...list.filter(x => x[1] !== null)];
+  };
+  // 第 n 章より前に見つけた印だけを残す。
+  function trim(raw, n) {
+    let col;
+    try { col = JSON.parse(raw); } catch { return null; }
+    if (!dict(col)) return null;
+    for (const [kind, marks] of Object.entries(col)) {
+      if (!dict(marks)) return null;
+      for (const k of keys(marks)) if ((marks[k]?.ch ?? marks[k]) >= n) delete marks[k];
+      if (!keys(marks).length) delete col[kind];
+    }
+    return JSON.stringify(col);
   }
-  store.read = read;
-  store.same = (a, b) => a.invalid || b.invalid ? JSON.stringify(a) === JSON.stringify(b) :
-    a.face === b.face && a.slot === b.slot && a.raw === b.raw && a.kind === b.kind;
-  // 記録本文は書かない。両面とも空の場合だけ、確認後に壊れた指定を外せる。
-  store.relink = (r, face) => {
-    if (H.noSave || !r.invalid || !store.same(r, read())) return false;
-    if (face === null) {
-      if (Object.values(r.faces).some(rows => Object.keys(rows).length)) return false;
+
+  // ---- v0.6.3 までの記録。a・b の二面と、その前の SAVE_KEY。ここは読むだけで、書きも消しもしない ----
+  const faces = ['a','b'], before = ['now','bak',...ids.slice(0,6).map(slot),'col'];
+  // v0.5系の冬。進行は引きつがず、いっしょに残る秋だけを使う。
+  const oldWinter = store.oldWinter = raw => {
+    if (!raw || !H.flow?.ready()) return false;
+    let s;
+    try { s = JSON.parse(raw); } catch { return false; }
+    return s?.v === 1 && s.ch === 2 && dict(s.f) && !Object.hasOwn(s.f,'winter')
+      && Array.isArray(s.slots) && dict(s.mods) && dict(s.charms);
+  };
+  // 「いまの物語」と「おわった章の写し」を、章ごとの記録に並べなおす。
+  const convert = store.convert = old => {
+    const now = decode(old.now ?? null), bak = decode(old.bak ?? null), rows = {};
+    const stop = ['unavailable','future'].find(k => now.kind === k || (k === 'unavailable' && bak.kind === k));
+    if (stop) return { kind:stop, rows };
+    let n = now.state?.ch ?? bak.state?.ch ?? 1 + Math.max(0, ...ids.filter(m => old[slot(m)]));
+    if (oldWinter(old.now)) {
+      const autumn = [old.ch1, old.bak].find(raw => decode(raw ?? null).state?.ch === 1);
+      if (!autumn) return { kind:'retired', rows };
+      n = 1;
+      rows.ch1 = autumn;
     } else {
-      if (face !== 'a' && face !== 'b') return false;
-      const rows = r.faces[face], now = decode(rows.now ?? null);
-      if (now.kind === 'future' || !(now.state || decode(rows.bak ?? null).state)) return false;
+      if (old.now !== undefined) rows[slot(n)] = old.now;
+      if (bak.state?.ch === n) rows[spare(n)] = old.bak;
+      // 同じ章の写しは、進む途中で閉じた時の下書き。
+      for (const m of ids) if (m < n && old[slot(m)]) rows[slot(m)] = rows[spare(m)] = old[slot(m)];
     }
-    return write([[SET,face]]);
+    if (!keys(rows).length) return { kind:'empty', rows };
+    const col = trim(old.col ?? null, n + 1);
+    if (col) rows.col = col;
+    rows.last = String(n);
+    return { kind:'ok', rows };
   };
-  // 表紙を出す前、両面（まえの冒険、控えも含む）の章番号だけを読む。
-  // 必要な静的スクリプトが欠けた時は、指定の修復や旧鍵からの取込よりも先に止める。
-  function unavailable() {
-    try {
-      for (const face of ['a','b']) {
-        for (const [slot,raw] of Object.entries(snapshot(face))) {
-          if (slot === 'col') continue;
-          let h;
-          try { h = JSON.parse(raw); } catch { continue; }
-          if (h?.v === 1 && h.ch === 2 && H.chapters?.register && !H.flow?.ready()) return true;
-        }
-      }
-    } catch { /* 読取拒否は read で扱う */ }
-    return false;
-  }
-  // v0.5系の冬だけを除外。各面の秋そのものを now に戻し、旧冬から
-  // 秋のクリアを推定しない。旧鍵や設定、無関係な面、未来版には書かない。
-  function oldWinter(raw) {
-      if(!H.flow?.ready()) return false;
-      if (!raw) return false;
-      let s;
-      try { s = JSON.parse(raw); } catch { return false; }
-      return s?.v===1 && s.ch===2 && dict(s.f) && !Object.hasOwn(s.f,'winter')
-        && Array.isArray(s.slots) && dict(s.mods) && dict(s.charms);
-  }
-  store.oldWinter = oldWinter;
-  function retireWinter() {
-    if (H.noSave || !H.flow?.ready()) return;
-    for (const face of ['a','b']) {
-      const rows=snapshot(face), changes=[];
-      const obsolete=oldWinter(rows.now);
-      if (!obsolete && !oldWinter(rows.bak) && !oldWinter(rows.ch2)) continue;
-      if (obsolete) {
-        const autumn=[rows.ch1,rows.bak].find(raw=>raw&&decode(raw).state?.ch===1);
-        if (autumn) changes.push([key(face,'now'),autumn]);
-        // 秋のないときは旧本文を読込対象から外すだけ。別面や旧鍵に切り替えない。
-      }
-      for (const k of ['bak','ch2']) if(oldWinter(rows[k]))changes.push([key(face,k),null]);
-      if (rows.col && (obsolete || decode(rows.now??null).state?.ch===1)) {
-        let col;
-        try { col=JSON.parse(rows.col); } catch { col=null; }
-        if(dict(col)){
-          for(const group of Object.values(col))if(dict(group))
-            for(const k of Object.keys(group))if(group[k]===2)delete group[k];
-          if(dict(col.charms)&&!Object.keys(col.charms).length)delete col.charms;
-          changes.push([key(face,'col'),JSON.stringify(col)]);
-        }
-      }
-      if(JSON.stringify(snapshot(face))===JSON.stringify(rows))write(changes);
+  function legacy() {
+    const sides = faces.map(f => grab(before, f + '.')), marked = sides[faces.indexOf(get('set'))];
+    if (marked && keys(marked).length) return convert(marked);
+    const live = sides.filter(s => keys(s).some(k => k !== 'col'));
+    if (live.length) {
+      const all = sides.map(convert), open = all.filter(r => r.kind === 'ok' && look(r).now);
+      // 面の指定がなく、どちらも読める時だけは、勝手に選ばない。
+      if (open.length === 2) return { kind:'choose', rows:{}, faces:all };
+      if (open.length) return open[0];
+      return { kind:['unavailable','future','retired'].find(k => all.some(r => r.kind === k)) || 'broken', rows:{} };
     }
+    const raw = localStorage.getItem(H.SAVE_KEY), { kind, state } = decode(raw);
+    if (!state) return { kind, rows:{} };
+    return state.ch === 1 ? convert({ now:JSON.stringify({...JSON.parse(raw), ch:1}) }) : { kind:'future', rows:{} };
   }
+
+  // ---- 読む ----
+  function view() {
+    try {
+      const rows = grab(names);
+      if (rows.last === undefined) {
+        const old = legacy();
+        // 移す途中で閉じた時は、同じ原文から書きなおす。すでに進んだ記録には重ねない。
+        if (keys(rows).every(k => rows[k] === old.rows[k])) return { ...old, moving:true };
+      }
+      return { kind:'ok', rows };
+    } catch { return { kind:'blocked', rows:{} }; }
+  }
+  // saved は、本文が読めない時に代わりに開ける控え。
+  function record(rows, n) {
+    const r = decode(rows[slot(n)] ?? null), b = decode(rows[spare(n)] ?? null);
+    if (r.state && r.state.ch !== n) { r.kind = 'broken'; delete r.state; }
+    if (r.kind === 'empty' && b.kind !== 'empty') r.kind = 'broken';
+    if (b.kind === 'unavailable') r.kind = b.kind;
+    return { ...r, n, saved:r.kind === 'broken' && b.state?.ch === n ? b : undefined };
+  }
+  const stamp = v => JSON.stringify([v.kind, v.rows, v.faces?.map(f => f.rows)]);
+  // 全章のようす。now は「つづきから」で開く章。
+  function look(v = view()) {
+    const list = ids.map(n => record(v.rows, n)), usable = r => r?.state || r?.saved;
+    const last = list[v.rows.last - 1], now = usable(last) ? last : list.findLast(usable);
+    const kind = v.kind !== 'ok' ? v.kind : ['unavailable','future'].find(k => list.some(r => r.kind === k)) ||
+      (now ? 'ok' : list.some(r => r.kind !== 'empty') ? 'broken' : 'empty');
+    return { kind, list, rows:v.rows, now:kind === 'ok' ? now : undefined, faces:v.faces, stamp:stamp(v) };
+  }
+  store.look = rows => look(rows && { kind:'ok', rows });
+  store.same = r => stamp(view()) === r.stamp;
+  store.read = n => {
+    const v = view();
+    n ??= look(v).now?.n ?? 1;
+    return v.kind === 'ok' ? record(v.rows, n) : { kind:v.kind, n, raw:null };
+  };
+  const states = r => r.list.map(q => q.state);
   store.title = () => {
-    if (unavailable()) return {kind:'unavailable'};
-    try { retireWinter(); } catch { /* 読取拒否は read で扱う */ }
-    const r = read();
-    if (r.invalid) {
-      // 別面に控えや過去章だけ残っている時も、どちらかを勝手に選ばない。
-      for (const face of ['a','b']) {
-        if (!Object.keys(r.faces[other(face)]).length && decode(r.faces[face].now ?? null).state &&
-            store.relink(r,face)) return read();
-      }
+    let v = view(), pending = false;
+    if (v.moving && v.kind === 'ok' && !H.noSave) {
+      if (write(whole(v.rows))) v = view();
+      else pending = true;
     }
-    if (r.kind === 'ok' && !r.face && !H.noSave) {
-      const raw = JSON.stringify({...JSON.parse(r.raw), ch:1});
-      if (write([[key('a','now'), raw], [SET,'a']])) return read();
-      r.pending = true;
+    let r = look(v);
+    if (r.kind === 'ok' && H.flow && !pending && !H.noSave) {
+      const col = JSON.stringify(H.flow.collect(v.rows.col, ...states(r)));
+      if (col !== v.rows.col && write([['col',col]])) r = look();
     }
-    return r;
+    return { ...r, pending };
   };
-  store.continue = r => {
-    const bak = read('bak');
-    if (r.face && r.kind === 'ok' && bak.face === r.face && bak.kind !== 'future' && store.same(r, read()))
-      write([[key(r.face,'bak'), r.raw]]);
+  // 指定のない旧記録から、えらばれたほうを移す。もとの二面はそのまま。
+  store.adopt = (r, i) => r.kind === 'choose' && !H.noSave && store.same(r) && write(whole(r.faces[i].rows));
+
+  // ---- 章を開く、始める ----
+  const open = r => ['ok','broken','empty','retired'].includes(r.kind);
+  // 読めた原文を控えに写す。読めない時は控えと入れかえ、こわれた原文も控えの側に残す。
+  store.resume = (r, n) => {
+    const q = r.list[n-1];
+    if (!q?.state && !q?.saved || !store.same(r)) return null;
+    const rows = { ...r.rows, [slot(n)]:(q.state ? q : q.saved).raw, [spare(n)]:q.raw ?? q.saved.raw, last:String(n) };
+    const done = !H.noSave && write(whole(rows));
+    return q.state ? q : done ? record(rows, n) : null;
   };
-  store.recover = r => {
-    const b = read('bak');
-    if (!r.face || r.kind !== 'broken' || b.kind !== 'ok' || !store.same(r, read())) return false;
-    return write([[key(r.face,'now'), b.raw], [key(r.face,'bak'), r.raw]]);
+  // 全章をまとめて入れかえる。確認を出している間に、別の画面で変わっていれば止める。
+  store.replace = (r, rows) => !H.noSave && open(r) && store.same(r) && write(whole(rows));
+  // 第 n 章を最初から。n 以降は控えまで消し、それより前は残す。
+  store.restart = (r, n, state) => {
+    const raw = JSON.stringify(state), rows = {};
+    if (decode(raw).state?.ch !== n) return null;
+    for (const q of r.list.slice(0, n-1)) {
+      const back = q.state ? q.raw : r.rows[spare(q.n)];
+      if (r.rows[slot(q.n)]) rows[slot(q.n)] = r.rows[slot(q.n)];
+      if (back) rows[spare(q.n)] = back;
+    }
+    rows[slot(n)] = rows[spare(n)] = raw;
+    rows.last = String(n);
+    if (H.flow) rows.col = JSON.stringify(H.flow.collect(trim(r.rows.col ?? null, n), ...states(r).slice(0, n-1), state));
+    return store.replace(r, rows) ? record(rows, n) : null;
+  };
+  store.collection = () => {
+    const r = look();
+    return H.flow.collect(r.rows.col, ...states(r));
   };
 
-  // 「前の冒険」を消す確認中に、別タブでどちらの面が変わっても中止する。
-  store.plan = (r, restart = false, chosen) => {
-    if (unavailable() || r.kind === 'unavailable') return null;
-    if (r.invalid && (restart || !['a','b'].includes(chosen))) return null;
-    if (r.kind === 'blocked' || r.kind === 'future' || (!r.face && r.state)) return null;
-    const village = restart && r.state?.ch === 1 && r.state.phase === 'village';
-    const target = r.invalid ? chosen : !r.face ? 'a' : village || r.kind === 'empty' ? r.face : other(r.face);
-    try {
-      const before = r.invalid ? r.faces[target] : snapshot(target);
-      if (Object.entries(before).some(([k,v])=>k !== 'col' && decode(v).kind === 'future')) return null;
-      return { r, target, before, village, previous: !village && r.kind !== 'empty' && Object.keys(before).length ? decode(before.now ?? null) : null };
-    } catch { return null; }
-  };
-  store.replace = (plan, rows) => {
-    if (!plan || decode(rows.now).kind !== 'ok') return false;
-    const { r, target, before } = plan;
-    try {
-      if (!store.same(r, read()) || JSON.stringify(snapshot(target)) !== JSON.stringify(before)) return false;
-      const changed = slots.map(k => [key(target,k), rows[k] ?? null]);
-      // ごみを残さず、不足しやすい容量を先に空ける。面の指定は最後の一手。
-      return write([...changed.filter(x => x[1] === null), ...changed.filter(x => x[1] !== null), [SET,target]]);
-    } catch { return false; }
-  };
-  store.previous = () => {
-    const r = read();
-    if (!r.face) return null;
-    try {
-      const face = other(r.face), b = decode(get(key(face,'now')));
-      if (b.state) return { ...b, face };
-      const backup = decode(get(key(face,'bak')));
-      return b.kind !== 'future' && backup.state ?
-        { ...b, face, state:backup.state, saved:backup.raw } : null;
-    } catch { return null; }
-  };
-  store.swap = (r, prev) => {
-    const p = store.previous();
-    return !!(p && prev && p.raw === prev.raw && p.saved === prev.saved && p.face === prev.face && store.same(r,read()) && write([[SET,p.face]]));
-  };
-
-  // 先に秋の写しを照合。冬の now を書き終えるまで写しは下書き。
-  store.archive = r => {
-    const n = r.state?.ch;
-    if (!r.face || r.slot !== 'now' || !(n >= 1 && n <= 6) || !store.same(r,read())) return false;
-    if (H.noSave || ['future','unavailable'].includes(read('ch'+n).kind)) return false;
-    return write([[key(r.face,'ch'+n),r.raw]]);
-  };
-  store.past = n => {
-    const now = read(), s = now.state || read('bak').state;
-    if (!Number.isInteger(n) || n < 1 || !(n < s?.ch)) return null;
-    const r = read('ch'+n);
-    return r.face === now.face && r.state?.ch === n && (n !== 1 || r.state.step === 'zz') ? r : null;
-  };
-  let opened = {face:null, slot:'now', raw:null}, stale = false, lastRows;
+  // ---- 遊んでいる章 ----
+  let opened = { n:1, raw:null }, stale = false, past = false, base = {};
   store.open = r => {
-    opened = r; stale = false; lastRows = null;
-    // 途中で読取り自体が拒否されても、もう一方の章を含む控えを作る。
-    if (r.face && (r.slot === 'ch1' || r.state?.ch === 2)) {
-      try { lastRows = snapshot(r.face); } catch { /* 遊んでいる章の原文は手元にある */ }
-    }
+    opened = { n:r.n ?? 1, raw:r.raw ?? null, kind:r.kind };
+    stale = false;
+    // 途中で読取りまで拒否されても、ほかの章を含むファイルを作れるようにする。
+    base = view().rows;
+    past = !!base[slot(opened.n + 1)];
   };
-  store.inPast = () => opened.slot === 'ch1';
-  store.advance = (r, winter) => {
-    if (H.noSave || r.slot !== 'now' || r.state?.ch !== 1 || r.state.step !== 'zz' ||
-        !r.face || !store.same(r,read()) || store.check() !== 'ok' || store.inPast() ||
-        ['future','unavailable'].includes(read('bak').kind)) return null;
-    const raw = JSON.stringify(winter);
-    if (decode(raw).state?.ch !== 2 || !store.archive(r)) return null;
-    const col = H.flow.collect(null,r.state,winter);
-    if (!store.same(r,read()) || read('ch1').raw !== r.raw ||
-        !write([[key(r.face,'now'),raw],[key(r.face,'bak'),raw],[key(r.face,'col'),JSON.stringify(col)]])) return null;
-    const result = {face:r.face,slot:'now',raw,state:winter,kind:'ok'};
-    // 演出中の visibilitychange が、移行前の状態を書き戻すのを防ぐ。
-    stale = true;
-    return result;
-  };
-  function gather(face, now, past) {
-    const raw = get(key(face,'col'));
-    return H.flow.collect(raw,past,now);
-  }
-  store.collection = (r = read(), repair = false) => {
-    const latest = r.state || read('bak').state;
-    if (latest?.ch !== 2) return H.flow.collect(null,latest);
-    const past = store.past(1)?.state;
-    try {
-      const col = gather(r.face,latest,past);
-      if (repair && !H.noSave && r.state && store.same(r,read())) write([[key(r.face,'col'),JSON.stringify(col)]]);
-      return col;
-    } catch { return H.flow.collect(null,past,latest); }
-  };
-  store.current = () => read(opened.slot);
+  // 次の章をもう始めている、おわった章。
+  store.inPast = () => past;
+  store.close = () => { stale = true; };
+  store.current = () => store.read(opened.n);
   store.check = () => {
     if (stale) return 'conflict';
-    if (opened.invalid || ['broken','future'].includes(opened.kind)) return 'failed';
+    if (['broken','future'].includes(opened.kind)) return 'failed';
     try {
-      const face = get(SET), slot = opened.slot || 'now';
-      if (face === null && slot === 'now') {
-        const source = read();
-        if (source.kind === 'blocked') return 'failed';
-        if (source.kind === 'empty' || (!opened.face && !source.invalid && source.raw === opened.raw)) return 'ok';
-      } else if (face && face === opened.face && get(key(face,slot)) === opened.raw) return 'ok';
+      const raw = get(slot(opened.n));
+      // まだ移せていない時と、ブラウザの掃除で丸ごと消えた時は、手もとがただ一つの記録になる。
+      if (raw === opened.raw || (raw === null && !keys(grab(names)).length)) return 'ok';
       stale = true;
       return 'conflict';
     } catch { return 'failed'; }
@@ -302,47 +266,36 @@
     let result;
     try {
       H.world?.stow?.();
-      const raw = JSON.stringify(H.S);
+      const raw = JSON.stringify(H.S), n = H.S.ch;
       result = store.check();
-      if (result === 'ok' && H.S.ch === 2 && H.flow && decode(raw).kind !== 'ok') result = 'failed';
+      if (result === 'ok' && n > 1 && H.flow && decode(raw).kind !== 'ok') result = 'failed';
       if (result === 'ok') {
-        const face = opened.face || 'a', slot = opened.slot || 'now';
-        if (slot !== 'now' && slot !== 'ch'+H.S.ch) throw Error('章の不一致');
-        if (get(SET) === null) {
-          if (!write([[key(face,slot), raw], [SET,face]])) throw Error('面を作れません');
-        } else if (H.flow && (H.S.ch === 2 || slot === 'ch1')) {
-          // 別画面の秋と冬のどちらの印も拾う。各章の財布や達成判定には使わない。
-          const now = slot === 'now' ? H.S : read().state;
-          const past = slot === 'ch1' ? H.S : read('ch1').state;
-          if (slot === 'ch1' && now && now.ch !== 2) throw Error('過去の章ではありません');
-          const col = gather(face,now,past);
-          if (!write([[key(face,slot),raw],[key(face,'col'),JSON.stringify(col)]])) throw Error('記録をのこせません');
-        } else put(key(face,slot), raw);
-        opened = {face,slot,raw,kind:'ok'};
+        if (n !== opened.n) throw Error('章の不一致');
+        const rows = get('last') === null ? { ...base } : {};
+        rows[slot(n)] = raw;
+        if (H.flow) rows.col = JSON.stringify(H.flow.collect(get('col') ?? base.col, H.S));
+        delete rows.last;
+        if (!write([...Object.entries(rows), ['last', String(n)]])) throw Error('記録をのこせません');
+        opened = { n, raw, kind:'ok' };
       }
     } catch { result = 'failed'; }
     store.notify?.(result);
     return result;
   };
 
-  // 控えは文字列のままで運ぶ。手もとの記録は、保存不能でも書き出せる。
+  // ファイルに入れる記録。手もとの章は、保存できていなくても書き出せる。読めない章は控えで補う。
   store.exportRows = playing => {
-    let rows = {};
+    let rows = view().rows;
     if (playing) {
-      if (lastRows) rows = { ...lastRows };
-      if (opened.face && store.check() === 'ok') rows = snapshot(opened.face);
+      if (store.check() !== 'ok' || !keys(rows).length) rows = base;
       H.world.stow();
-      rows[opened.slot || 'now'] = JSON.stringify(H.S);
-    } else {
-      const r = read();
-      if (!r.state) throw Error('記録なし');
-      rows = r.face ? snapshot(r.face) : {now:r.raw};
+      rows = { ...rows, [slot(H.S.ch)]:JSON.stringify(H.S), last:String(H.S.ch) };
     }
-    delete rows.bak;
-    const n = decode(rows.now).state?.ch;
-    for (const slot of slots) if (slot.startsWith('ch') && +slot.slice(2) >= n) delete rows[slot];
-    if (n === 2 && H.flow) rows.col = JSON.stringify(H.flow.collect(rows.col,decode(rows.ch1 ?? null).state,decode(rows.now).state));
-    return rows;
+    const r = look({ kind:'ok', rows }), out = {};
+    if (!r.now) throw Error('記録なし');
+    for (const q of r.list) if (q.state || q.saved) out[slot(q.n)] = q.state ? q.raw : q.saved.raw;
+    if (H.flow) out.col = JSON.stringify(H.flow.collect(rows.col, ...r.list.map(q => q.state || q.saved?.state)));
+    out.last = String(r.now.n);
+    return out;
   };
-  store.decode = decode;
 })(window.HV);

@@ -88,10 +88,10 @@ def start(key):
         data={'opw.beyond9.finn.v1':(root/'tools/fixtures/saves/v021/main_free.json').read_text(encoding='utf8')}
     else:
         data=json.loads((args.records/(key+'.json')).read_text(encoding='utf8'))
-    page.evaluate('a=>{localStorage.clear();Object.assign(localStorage,a)}',data)
+    page.evaluate('a=>{HV.store.close?.();localStorage.clear();Object.assign(localStorage,a)}',data)
     page.reload()
     result=run("""H.auto=1;H.speed=50;H.opts.fast=1;H.opts.se=H.opts.bgm=0;
-      const s=H.store.title();await H.begin(s.state,s);
+      const s=H.store.title().now;await H.begin(s.state,s);
       U.hush();G.snap();H.speed=1;H.opts.fast=0;
       return [H.S.step,W.place,W.ents.map(e=>e.id)]""")
     assert result[0]==key,result

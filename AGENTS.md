@@ -34,7 +34,7 @@ ONE PROMPT WORLDS Beyond9。Claude Opus 5.6 が制作した `game62` を原作�
 
 ## 保存と動作確認
 
-[保存の手順](docs/phase5-1/STORAGE.md)に従い、`HV.SAVE_KEY` の `opw.beyond9.finn.v1` は取込専用とする。現在の保存面と鍵は [js/storage.js](js/storage.js) で選ぶ。既存の `v: 1` の記録と設定 `opw.beyond9.finn.opt` を読めるように保つ。保存に触れる時は `node tools/storage51.cjs`、`python -B tools/save51.py`、`python -B tools/backup51.py`、`python -B tools/recovery51.py` と旧3版の固定資料を使う `python -B tools/saves41.py` も実行する。新旧の Pages は同一オリジンで、同じブラウザプロファイルの localStorage を共有し得る。テストには専用のブラウザ環境とテストデータを使い、プレイヤーの記録には触れない。
+[章ごとのセーブの仕様](docs/phase5-9/README.md)に従い、記録は `opw.beyond9.finn.ch1`〜`ch7`・各 `.bak`・`col`・`last` に置き、[js/storage.js](js/storage.js) だけが読み書きする。`HV.SAVE_KEY` の `opw.beyond9.finn.v1` と、v0.6.3 までの `set`・`a.*`・`b.*` は取込専用で、書き換えも削除もしない。既存の `v: 1` の記録と設定 `opw.beyond9.finn.opt` を読めるように保つ。保存に触れる時は `node tools/storage51.cjs`、`python -B tools/save51.py`、`python -B tools/backup51.py`、`python -B tools/recovery51.py`、`python -B tools/save59.py`、`python -B tools/ch53save.py` と旧3版の固定資料を使う `python -B tools/saves41.py` も実行する。新旧の Pages は同一オリジンで、同じブラウザプロファイルの localStorage を共有し得る。テストには専用のブラウザ環境とテストデータを使い、プレイヤーの記録には触れない。
 
 変更に応じて次から選ぶ。コマンドは特記がなければリポジトリのルートで実行する。
 

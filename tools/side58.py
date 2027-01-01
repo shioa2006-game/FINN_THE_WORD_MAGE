@@ -25,7 +25,9 @@ def record(step):
     return json.loads((args.records/(step+'.json')).read_text(encoding='utf8'))
 
 
-full = len(json.loads(record('m1')['opw.beyond9.finn.a.now'])['words'])==16
+# 冬の記録。v0.6.3 までの実走記録は a.now に入っている。
+first = record('m1')
+full = len(json.loads(first.get('opw.beyond9.finn.ch2') or first['opw.beyond9.finn.a.now'])['words'])==16
 prefix = ('before' if args.before else 'after') + ('15' if full else '10') + '-' + args.size + '-'
 
 
@@ -56,7 +58,7 @@ def reload(step):
         cues.push(k);
         return cue(k,...rest);
       };
-      const r=H.store.title();
+      const title=H.store.title(), r=title.now||title;
       await H.begin(r.state,r);
       window.playAction=async(id,key)=>{
         const e=w.g(id);
@@ -73,7 +75,7 @@ def reload(step):
 
 
 def start(step):
-    p.evaluate('v=>{localStorage.clear();Object.assign(localStorage,v)}',record(step))
+    p.evaluate('v=>{HV.store.close?.();localStorage.clear();Object.assign(localStorage,v)}',record(step))
     reload(step)
 
 

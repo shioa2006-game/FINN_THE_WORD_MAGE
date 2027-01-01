@@ -30,7 +30,7 @@
       const o = U.modal('<h2>記録</h2><p>べつの画面で、この物語が さきへ すすんでいます。</p><div class="opts"><button type="button" data-x class="btn gold">あたらしいほうを ひらく</button></div>', '', '', () => H.title());
       o.querySelector('.x').remove();
     } else if (kind === 'failed') {
-      const o = U.modal('<h2>記録</h2><p>いま、記録が のこせません。このまま あそべますが、とじると ここからが きえてしまいます。</p><div class="opts"><button type="button" data-x class="btn gold">このまま あそぶ</button><button type="button" class="btn" data-copy>ファイルに ひかえる</button></div>');
+      const o = U.modal('<h2>記録</h2><p>いま、記録が のこせません。このまま あそべますが、とじると ここからが きえてしまいます。</p><div class="opts"><button type="button" data-x class="btn gold">このまま あそぶ</button><button type="button" class="btn" data-copy>ファイルに 書き出す</button></div>');
       o.querySelector('[data-copy]').onclick = () => H.records.download(true);
     } else U.toast('記録できるように なりました。');
   }
@@ -52,63 +52,54 @@
     blocked: 'この画面では、記録が のこせません。',
     unavailable: '冬の物語を 読みこめませんでした。記録は、そのままです。',
     future: 'もっと あたらしい版の 記録です。ページを 読みこみなおしてください。',
-    broken: '記録が 読めません。もとの記録は、そのままです。'
+    broken: '記録が 読めません。もとの記録は、そのままです。',
+    retired: '古い冬の記録です。第一章から 始められます。',
+    choose: 'どの記録を つづけるか、たしかめてください。',
+    empty: '音が 出ます。イヤホンも おすすめ。'
   };
   H.title = () => {
     ttl?.remove(); H.lock = 1;
     $('#hud').hidden = $('#panel').hidden = true;
     detach(); W.scene = H.scenes.title;
     G.look(); G.snap(); G.resize(); H.audio.play('title');
-    const r = store.title(), sv = r.state;
-    const recovery = r.face && r.kind === 'broken' && store.read('bak').state;
-    const current = sv || recovery;
-    H.coverSeason(current);
-    const past = current?.ch === 2 && store.past(1);
-    if (sv?.ch === 2) store.collection(r,true);
-    const primary = recovery ? '<button type="button" class="btn gold" data-g="recover">前に ひらいた時から つづける</button>' :
-      sv ? '<button type="button" class="btn gold" data-g="cont">つづきから</button>' : '';
-    const fresh = r.invalid ? '<button type="button" class="btn gold" data-g="choose">記録を たしかめる</button>' :
-      ['future','unavailable'].includes(r.kind) ? '<button type="button" class="btn" data-g="reload">読みこみなおす</button>' :
-      r.pending ? '' : `<button type="button" class="btn ${primary ? '' : 'gold'}" data-g="new">はじめから</button>`;
+    const r = store.title(), now = r.now, sv = now?.state || now?.saved.state;
+    H.coverSeason(sv);
+    const button = (id,text,gold) => `<button type="button" class="btn${gold ? ' gold' : ''}" data-g="${id}">${text}</button>`;
+    // 読みこみなおすまで、どの記録にも触れない。
+    const shut = ['future','unavailable'].includes(r.kind);
+    const menu = shut ? [button('reload','読みこみなおす',1)] : r.kind === 'choose' ? [button('choose','記録を たしかめる',1)] : [
+      sv ? button(now.state ? 'cont' : 'recover', now.state ? 'つづきから' : '前に ひらいた時から つづける',1) : button('new','はじめから',1),
+      button('chapters','章をえらぶ'), button('data','セーブデータ管理')
+    ];
+    if (r.kind !== 'unavailable') menu.push(button('opt','設定'));
     $('#fade').classList.remove('on');
-    const note = r.pending ? '記録を うつせません。いまは 記録を のこせません。' : sv ? `${sv.ch===2?'第二章':'第一章'}　Lv${H.gear.lvOf(sv.exp,sv.ch)}　おぼえた言葉 ${sv.words.length}　${H.chapters.get(sv.ch).scenes[sv.place]?.name || ''}` :
-      r.kind==='empty' && r.face ? '古い冬の記録です。第一章から 始められます。' :
-      r.invalid ? 'どの記録を ひらくか、たしかめてください。' : messages[r.kind] || '音が 出ます。イヤホンも おすすめ。';
-    const archive = past ? '<button type="button" class="btn" data-g="past">これまでの冒険</button>' : '';
-    const options = r.kind === 'unavailable' ? '' : '<button type="button" class="btn" data-g="opt">設定</button>';
-    ttl = H.el('div', past ? 'ttl has-past' : 'ttl', `<div class="binding">${H.coverLogo}<nav>${primary}${archive}${fresh}${options}</nav></div><div class="m">${note}</div><small class="version">BEYOND 09　v0.6.3</small>`);
-    if (current?.ch === 2) $('.chapter',ttl).textContent = '第二章　名の塔';
+    const lost = r.list.some(q => q.kind === 'broken' && q !== now) ? '　読めない記録が あります' : '';
+    const note = r.pending ? '記録を うつせません。いまは 記録を のこせません。' : sv ? H.chapters.name(sv.ch)+'　'+H.records.state(now)+'　おぼえた言葉 '+sv.words.length+lost : messages[r.kind];
+    ttl = H.el('div','ttl',`<div class="binding">${H.coverLogo}<nav>${menu.join('')}</nav></div><div class="m">${note}</div><small class="version">BEYOND 09　v0.7.0</small>`);
+    if (sv) $('.chapter',ttl).textContent = H.chapters.name(sv.ch)+'　'+H.chapters.get(sv.ch).title;
     if (r.kind === 'unavailable') $('.chapter',ttl).textContent = 'つづきの 物語';
     app.appendChild(ttl);
     ttl.onclick = e => {
       const b = e.target.closest('[data-g]');
       if (!b || starting) return;
       H.audio.start(); H.audio.play('title'); H.audio.se('ok');
-      if (b.dataset.g === 'opt') return H.book.opt(1);
-      if (b.dataset.g === 'reload') return location.reload();
-      const now = store.read();
-      if (!store.same(now, r)) return H.title();
-      if (b.dataset.g === 'past') return H.flow.past(now);
-      if (b.dataset.g === 'choose') return H.records.choose(now);
-      if (b.dataset.g === 'recover') {
-        if (!store.recover(now)) return U.modal('<p>記録を もどせませんでした。</p>');
-        const saved = store.read();
-        return begin(saved.state, saved);
-      }
-      if (b.dataset.g === 'cont') {
-        store.continue(now);
-        return begin(now.state, now);
-      }
-      if (now.kind === 'empty') return begin(null, now);
-      H.records.restart(now, source => begin(null, source));
+      const id = b.dataset.g;
+      if (id === 'opt') return H.book.opt(1);
+      if (id === 'reload') return location.reload();
+      // 扉を出してから別の画面で進んでいたら、先に表示を改める。
+      if (!store.same(r)) return H.title();
+      if (id === 'choose') return H.records.choose(r);
+      if (id === 'chapters') return H.menu.chapters(r);
+      if (id === 'data') return H.records.manage(r);
+      if (id === 'new') return H.menu.start(r,1);
+      H.menu.open(r,now.n);
     };
   };
-  async function begin(sv, source = store.read()) {
+  async function begin(sv, source = store.read(sv?.ch ?? 1), fresh = !sv) {
     if (starting) return;
     starting = true;
     H.lock = 1;
     try {
-      const fresh = !sv;
       await U.fade(1, 500);
       ttl?.remove(); ttl = null; detach();
       store.open(source);

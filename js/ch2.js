@@ -239,6 +239,13 @@
   Object.assign(H.beasts,C.beasts(H)); Object.assign(H.gear.EQ,C.gear);
   Object.assign(H.gear.ITEMS,C.items); Object.assign(H.laws.EV,C.EV);
   const table = C.build(H,port);
+  table.title = '名の塔';
+  // 秋の記録から、冬のはじめの状態を作る。旧版で説明済みの印がなくても、二章では条件指定を知っている。
+  table.carry = autumn => {
+    const s = C.carry(autumn);
+    s.f.sel = s.sel = 1;
+    return s;
+  };
   for (const [id,sc] of Object.entries(table.scenes)) sc.bgm = C.places[id].bgm || sc.bgm || 'winter';
   H.chapters.register(2,table);
   B.ready = !!H.chapters.get(2);

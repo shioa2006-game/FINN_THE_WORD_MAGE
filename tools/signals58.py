@@ -48,15 +48,15 @@ def run(code, a=None):
 def start(step, reload=False, signal=None):
     if not reload:
         data = json.loads((opts.records/(step+'.json')).read_text(encoding='utf8'))
-        key = 'opw.beyond9.finn.a.now'
+        key = next(k for k in ('opw.beyond9.finn.ch2','opw.beyond9.finn.a.now') if k in data)
         if signal:
             s = json.loads(data[key])
             s['f']['signal'] = signal
             data[key] = json.dumps(s)
-        p.evaluate('rows=>{localStorage.clear();Object.assign(localStorage,rows)}',data)
+        p.evaluate('rows=>{HV.store.close?.();localStorage.clear();Object.assign(localStorage,rows)}',data)
     p.reload()
     run("""H.auto=1;H.speed=80;H.autoPick=0;H.opts.fast=1;H.opts.bgm=H.opts.se=0;
-           const s=H.store.title(); await H.begin(s.state,s);
+           const r=H.store.title(), s=r.now||r; await H.begin(s.state,s);
            window.seen58=[];
            for(const [obj,name] of [[U,'line'],[U,'say'],[U,'log'],[H.fx,'ev'],[H.audio,'se']]){
              const fn=obj[name];obj[name]=function(...xs){
@@ -330,7 +330,7 @@ with local() as base, sync_playwright() as pw:
     p.on('response',lambda r:errors.append(r.url) if r.status>=400 else None)
     p.goto(urljoin(base,opts.url))
     try:
-        assert p.locator('meta[name=version]').get_attribute('content')==('0.6.1' if old else '0.6.3')
+        assert p.locator('meta[name=version]').get_attribute('content')==('0.6.1' if old else '0.7.0')
         for case in opts.only or ['tower','bell','west','roll','sleeve']:
             globals()[case]()
         assert not errors, errors[:4]

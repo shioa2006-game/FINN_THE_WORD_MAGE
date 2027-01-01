@@ -542,7 +542,7 @@
 - [places.js](../../../../js/places.js)　9b51bfa03bea187afae7a17d678630f8dc4c9bc3da56f9f34a3667fd1270d904
 - [gear.js](../../../../js/gear.js)　b6a9eabd64ada038b52a1ab5882811d0846fdd7e7c73717e5984c23cd8e0a275
 - [lexicon.js](../../../../js/lexicon.js)　31ed5348691a5d9628efdef55a316cf046ab341b9ae9528ea60eedde037d5536
-- [book.js](../../../../js/book.js)　3c1ba35e0eb916f8e3dfa7a52166ded18e16edeb3f005587e5d62412219f8ec5
+- [book.js](../../../../js/book.js)　9243d007083c4b13f0e01913710f2d0ed1d145de421d5e8535255fd001e38ac2
 - [play.js](../../../../js/play.js)　9bdaf7051e69849260fa207b5fd37e630f8f16c59c2be188532ada2b91daaa0c
 - [react.js](../../../../js/react.js)　6f443e384ee657eac3068848fba689afa4a1af10fdce6fb0a267709592a53200
 - [bestiary.js](../../../../js/bestiary.js)　28ae358948e0095078b0b17c1f1bdf88cd8ebffb31f5f99189b59662f80e9973

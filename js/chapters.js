@@ -1,7 +1,7 @@
 /* 進行を実行する関数は共通のまま、参照する表だけを切り替える。 */
 (function (H) {
   'use strict';
-  const first = { id: 1 }, ready = new Map([[1, first]]), loading = new Map();
+  const first = { id: 1, title: '塔は六つ、影は七つ' }, ready = new Map([[1, first]]), loading = new Map();
   let current = first;
   // 第一章は既存の登録をそのまま使う。story 本体、魔法辞書、自動検証での単独起動を保つ。
   function tables(owner, keys) {
@@ -91,5 +91,7 @@
     H.plates.clear(); H.objects.clear(); H.mapArt.clear();
     current = next;
   }
-  H.chapters = { get current() { return current; }, get: id => ready.get(id), load, provide, register, select };
+  // 章の呼び名。題は、登録できた章だけが持つ。
+  const name = id => '第' + '零一二三四五六七'[id] + '章';
+  H.chapters = { get current() { return current; }, get: id => ready.get(id), name, load, provide, register, select };
 })(window.HV);

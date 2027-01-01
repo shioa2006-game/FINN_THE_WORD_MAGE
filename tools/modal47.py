@@ -101,10 +101,12 @@ def title(page):
     page.keyboard.up('Enter')
     cycle(page, 'タイトルの設定')
     close(page, '[data-g=opt]', 'x')
-    page.locator('[data-g=new]').click()
-    cycle(page, '上書き確認')
+    page.locator('[data-g=chapters]').click()
+    cycle(page, '章をえらぶ')
+    page.locator('[data-start="1"]').click()
+    cycle(page, '消える記録の確認')
     page.locator('.opts [data-x]').focus()
-    close(page, '[data-g=new]', 'Enter')
+    close(page, '[data-g=chapters]', 'Enter')
     assert page.evaluate('localStorage.getItem(HV.SAVE_KEY)') == save
 
 

@@ -98,8 +98,8 @@ def check(browser, version, folder, stage):
             assert sorted(tiles)==sorted(source['words']), (version,stage,i,'習得した札',tiles)
             for playing in [False,True]:
                 snapshot = page.evaluate('p=>HV.records.parse(HV.records.file(p)).rows',playing)
-                copy = json.loads(snapshot['now'])
-                assert set(snapshot)=={'now'} and copy['ch']==1 and all(copy[k]==saved[k] for k in FIELDS), (version,stage,i,'ひかえ',playing)
+                copy = json.loads(snapshot['ch1'])
+                assert set(snapshot)=={'ch1','col','last'} and copy['ch']==1 and all(copy[k]==saved[k] for k in FIELDS), (version,stage,i,'ひかえ',playing)
             for field in FIELDS:
                 assert saved[field]==source[field], (version, stage, i, field, source[field], saved[field])
             for field, value in OPTIONS.items():

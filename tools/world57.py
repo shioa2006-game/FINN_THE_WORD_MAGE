@@ -21,6 +21,7 @@ parser.add_argument('--resume', type=Path, help='winter56.py または本検査�
 parser.add_argument('--short', type=Path, help='第一章必須ルートの short_end.json')
 parser.add_argument('--full', type=Path, default=ROOT/'tools/fixtures/saves/v021/main_free.json')
 parser.add_argument('--shots', action='store_true')
+parser.add_argument('--only', nargs='+', help='full required partial empty から一部だけ。別々の出力先で並べて実行できる')
 args = parser.parse_args()
 width, height = map(int, args.size.split('x'))
 rooms = {'library': ['dict', 'libra'], 'greenhouse': ['bigkabu'], 'hill': ['windmill', 'scarecrow'],
@@ -67,7 +68,7 @@ def start():
       HV.auto=true; HV.speed=60; HV.opts.fast=1; HV.autoPick=0; HV.opts.bgm=HV.opts.se=0;
     })""")
     page.goto(url)
-    assert page.locator('meta[name=version]').get_attribute('content') == ('0.6.0' if args.before else '0.6.3')
+    assert page.locator('meta[name=version]').get_attribute('content') == ('0.6.0' if args.before else '0.7.0')
     return page
 
 
@@ -81,7 +82,7 @@ def visit(room):
 
 def snapshot():
     return p.evaluate("""() => {
-      const H=HV, col=H.flow.collection(), past=H.store.past(1);
+      const H=HV, col=H.flow.collection(), past=(H.store.past||H.store.read)(1);
       return [past.raw,H.S.f.ch1,H.S.white,col.white,col.side,H.S.exp,H.S.coin,H.S.bag,
               H.S.f.white_pupilB||0,H.S.f.signal||0,H.S.f.stars,H.S.tags];
     }""")
@@ -236,11 +237,11 @@ def check_world(label):
 
 
 def revisit_autumn():
-    # 冬から「これまでの冒険」で戻り、未回収分を本人が返した時だけ図鑑に足す。
-    winter = p.evaluate('HV.store.read().raw')
+    # 冬から「章をえらぶ」で秋へ戻り、未回収分を本人が返した時だけ図鑑に足す。
+    winter = p.evaluate('HV.store.read(2).raw')
     p.reload()
-    click('[data-g=past]')
-    click('[data-flow=open]')
+    click('[data-g=chapters]')
+    click('[data-resume="1"]')
     click('[data-flow=walk]')
     ready()
     p.add_script_tag(path=ROOT/'tools/bot.js')
@@ -248,10 +249,13 @@ def revisit_autumn():
     assert p.evaluate('HV.store.inPast() && HV.world.get("dict").lost.includes("non")')
     assert p.evaluate("BOT.cast('dict',['non','ruf'])")
     assert p.evaluate('HV.S.white.dict==="non" && HV.save()==="ok"')
-    assert p.evaluate('HV.store.read().raw') == winter
-    resume()
+    assert p.evaluate('HV.store.read(2).raw') == winter
+    click('#where')
+    click('[data-flow=back]')
+    p.wait_for_function('HV.S.ch===2')
+    ready()
     assert p.evaluate('''HV.S.ch===2 && !HV.S.f.ch1.white.includes("dict") &&
-        HV.flow.collection().white.dict.word==="non" && HV.store.past(1).state.white.dict==="non"''')
+        HV.flow.collection().white.dict.word==="non" && HV.store.read(1).state.white.dict==="non"''')
     visit('library')
     assert not p.evaluate('HV.world.get("dict").lost.length')
     print('秋へ再訪して大辞典を回収、冬本体と引き継ぎ時の記録は不変、図鑑に追加', flush=True)
@@ -309,6 +313,8 @@ with local() as local_url, sync_playwright() as pw:
             assert set(short['white']) == {'pond', 'forge'}
             cases.update(required=short, partial=short, empty={**short,'white':{},'ents':{}})
         for label, data in cases.items():
+            if args.only and label not in args.only:
+                continue
             p = start()
             advance(label, data)
             p.close()

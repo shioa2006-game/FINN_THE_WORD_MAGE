@@ -1,4 +1,4 @@
-/* 秋の写し、冬への引きつぎ。印の合本は表示専用で、章内の値は書き換えない。 */
+/* 秋の終わりの選択と、冬への引きつぎ。印の合本は表示専用で、章内の値は書き換えない。 */
 (function (H, C) {
   'use strict';
   const U = H.ui, S = H.store, F = H.flow = {}, $ = H.$;
@@ -48,7 +48,7 @@
     keys(col[kind]).every(k => {
       const v = col[kind][k];
       if (!knownMark(kind,k)) return false;
-      return kind === 'white' ? dict(v) && size(v) === 2 && v.ch === 1 && word(v.word) : v === 1 || (ch === 2 && v === 2);
+      return kind === 'white' ? dict(v) && size(v) === 2 && v.ch === 1 && word(v.word) : Number.isInteger(v) && v >= 1 && v <= ch;
     }));
   F.collect = (raw,...states) => {
     const col = Object.fromEntries(keys(names).map(k=>[k,{}]));
@@ -107,19 +107,21 @@
     moving = true;
     o.close();
     try {
-      let r;
+      let q, begun;
       await H.hold(async () => {
         await first.sides.gifts();
         if (H.save() !== 'ok') return;
-        const autumn = S.current();
-        if (autumn.state?.step !== 'zz') return;
-        const winter = C.carry(autumn.state);
-        // 旧版で説明済みの印が省略されていても、二章では条件指定を知っている。
-        winter.f.sel = winter.sel = 1;
-        r = S.advance(autumn,winter);
+        const r = S.look(), autumn = r.list[0];
+        if (!S.cleared(autumn.state)) return;
+        // べつの画面で もう冬が始まっていれば、上書きせずに つづきへ案内する。
+        if (r.list[1].kind !== 'empty') { S.open(autumn); begun = true; return; }
+        q = S.restart(r,2,H.chapters.get(2).carry(autumn.state));
+        // 演出中の visibilitychange が、秋を最後に遊んだ章として書き戻すのを防ぐ。
+        if (q) S.close();
       });
-      if (r) return await H.begin(r.state,r);
-      if (S.check() !== 'conflict') issue('秋の記録を 写せませんでした。まだ、秋にいます。空き容量をたしかめて、しるべから もう一度どうぞ。');
+      if (q) return await H.begin(q.state,q);
+      if (begun) { F.showPast(); return issue('第二章は、もう はじまっています。しるべから つづきへ 行けます。'); }
+      if (S.check() !== 'conflict') issue('冬の記録を のこせませんでした。まだ、秋にいます。空き容量をたしかめて、しるべから もう一度どうぞ。');
     } finally { moving = false; }
   }
   function review() {
@@ -154,43 +156,24 @@
   F.guide = o => {
     if (H.world.fighting || (!atEnd() && !S.inPast())) return;
     const back = S.inPast();
-    o.querySelector('.opts').insertAdjacentHTML('beforeend',button(back?'back':'review',back?'いまの物語へ もどる':forward));
+    o.querySelector('.opts').insertAdjacentHTML('beforeend',button(back?'back':'review',back?'第二章の つづきへ':forward));
     if (back) bind(o,'back',()=>{
       if (moving || H.busy() || H.save() !== 'ok') return;
-      const now = S.read();
-      if (now.state?.ch !== 2) return issue('いまの物語を 読みこめません。設定から タイトルへ もどってください。');
+      const q = S.resume(S.look(),2);
+      if (!q) return issue('第二章の記録を 開けません。設定から タイトルへ もどってください。');
       o.close();
-      S.continue(now);
-      H.begin(now.state,now);
+      H.begin(q.state,q);
     });
     else bind(o,'review',review);
   };
   F.showPast = () => {
     $('#where').classList.toggle('past',S.inPast());
     if (!S.inPast() || H.S.autumnVisit) return;
-    const o = locked('<h2>これは、もう おわった秋</h2><p>ここで得た力や 持ちものは、この秋に のこります。<br>見つけたものは、図鑑にも のこります。</p><p>しるべから、いまの物語へ もどれます。</p><div class="opts">'+button('walk','秋を 歩く')+'</div>');
+    const o = locked('<h2>これは、もう おわった秋</h2><p>ここで得た力や 持ちものは、すすめている冬には とどきません。<br>第二章を はじめからにすると、この秋の 今を引きつぎます。</p><p>しるべから、第二章の つづきへ 行けます。</p><div class="opts">'+button('walk','秋を 歩く')+'</div>');
     bind(o,'walk',()=>{ H.S.autumnVisit = 1; H.save(); o.close(); });
   };
-  F.past = current => {
-    const past = S.past(1);
-    if (!past) return issue('この秋の記録が 読めません。');
-    const col = S.collection(current);
-    const o = U.modal('<h2>第一章　塔は六つ、影は七つ</h2><canvas width="800" height="450" aria-label="秋の中庭"></canvas>'+
-      '<p>図鑑　じっけん '+size(col.rec)+'　白いもの '+size(col.white)+'／12　影 '+size(col.shade)+'／6</p>'+
-      '<div class="fork">'+button('open','この秋を 歩く')+button('col','コレクション')+'</div>'+
-      '<div class="opts">'+button('export','記録を ファイルに ひかえる')+'</div>', 'season archive');
-    const g = $('canvas',o).getContext('2d');
-    g.scale(.5,.5);
-    for (const layer of ['back','mid','front']) for (const paint of Garden[layer]()) { g.save(); paint(g); g.restore(); }
-    bind(o,'open',()=>{
-      const latest = S.past(1);
-      if (!latest || !S.same(latest,past) || !S.same(current,S.read())) { o.close(); return H.title(); }
-      o.close(); H.begin(latest.state,latest);
-    });
-    bind(o,'col',()=>collectionPage(current,col));
-    bind(o,'export',()=>H.records.download(false));
-  };
-  function collectionPage(current,col) {
+  F.page = back => {
+    const col = S.collection();
     const label = (kind,k) => {
       switch (kind) {
         case 'words': return H.WORDS[k].kana;
@@ -207,7 +190,7 @@
       const list = keys(col[kind]).map(k=>label(kind,k)).filter(Boolean).map(U.esc).join('、');
       return '<div class="it"><b>'+names[kind]+'　'+size(col[kind])+'</b>'+list+'</div>';
     });
-    const o = U.modal('<h2>コレクション</h2><p>秋と冬、ふたつの季節で 見つけたもの。</p><div class="list">'+rows.join('')+'</div><div class="opts">'+button('archive','これまでの冒険へ')+'</div>','wide');
-    bind(o,'archive',()=>F.past(current));
-  }
+    const o = U.modal('<h2>コレクション</h2><p>秋と冬、ふたつの季節で 見つけたもの。</p><div class="list">'+rows.join('')+'</div><div class="opts">'+button('chapters','章をえらぶへ')+'</div>','wide');
+    bind(o,'chapters',back);
+  };
 })(window.HV,window.Ch2);

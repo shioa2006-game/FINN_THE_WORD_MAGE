@@ -44,7 +44,8 @@ def test(browser):
         another.locator(NEW).click()
         another.wait_for_selector(CONT)
         # 確認を開いたあとも、別画面で変われば取り消す。
-        another.locator(NEW).click()
+        another.locator('[data-g=chapters]').click()
+        another.locator('[data-start="1"]').click()
         assert p.evaluate("HV.S.exp=515; HV.save()") == 'ok'
         another.locator('.opts [data-y]').click()
         another.wait_for_selector(CONT)

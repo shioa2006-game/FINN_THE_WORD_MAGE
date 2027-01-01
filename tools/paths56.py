@@ -14,17 +14,17 @@ errors = []
 def start(step, /, **changes):
     data = json.loads((records / (step + '.json')).read_text(encoding='utf8'))
     p.evaluate("""([data,x])=>{
-      const a='opw.beyond9.finn.a.now', s=JSON.parse(data[a]);
+      const pre='opw.beyond9.finn.', a=pre+(data[pre+'ch2']?'ch2':'a.now'), s=JSON.parse(data[a]);
       Object.assign(s.f,x.flags||{});
       if(x.step)Object.assign(s,{step:x.step,place:x.place,phase:Ch2.part(x.step).ph});
       data[a]=JSON.stringify(s);
-      localStorage.clear();Object.assign(localStorage,data);
+      HV.store.close?.();localStorage.clear();Object.assign(localStorage,data);
     }""", [data,changes])
     p.reload()
     p.evaluate("""async()=>{
       const H=HV, B=H.winter, S=H.store, C=Ch2;
       H.auto=1;H.speed=100;H.opts.fast=1;
-      const r=S.title();
+      const r=S.title().now;
       await H.begin(r.state,r);
       window.w=B.world();
       window.cast=async(id,fx,to,letter)=>{
@@ -169,7 +169,7 @@ def paths():
         const q=C.prompt(w);
         ok(q[2]===i,'形');
         B.set('signal',q[2]);
-        ok(H.save()==='ok'&&S.title().state.f.signal===i&&H.records.parse(H.records.file(true)),'印の保存');
+        ok(H.save()==='ok'&&S.title().now.state.f.signal===i&&H.records.parse(H.records.file(true)),'印の保存');
       }""")
     start('j7')
     check("""for(let i=1;i<8;i++){
@@ -192,7 +192,7 @@ def paths():
     check("""for(let i=1;i<8;i++){
        B.set('signal',i);delete H.S.f.in_x1;
        await B.visit();B.set('in_x1');
-       ok(C.lights(w)===i&&H.save()==='ok'&&S.title().state.f.signal===i,'寮');
+       ok(C.lights(w)===i&&H.save()==='ok'&&S.title().now.state.f.signal===i,'寮');
     }""")
     print('七通りの保存・再読込、塔で七通り×八状態×三語、余分な一灯の修正と寮の返事 OK',flush=True)
 

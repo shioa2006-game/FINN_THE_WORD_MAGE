@@ -229,7 +229,7 @@ ONE PROMPT WORLDS Beyond9 v0.1.0。第62作の Claude Opus 5.6 による設計�
 - 13か所の場所 ID は屋外の village・court・hill・town・forest・gorge と屋内の hall・class・library・greenhouse・lounge・ruin1・ruin2。扉や戦闘用の背景は含めない。
 - 169の配置対象を規則テストで調べる。生き物図鑑の対象は14種。杖6種、服4種とお守りがある。装備は既存の look を描画に渡す。新しい装備枠はない。
 - 物語・寄り道・せりふ・言葉・戦い・育成・音のデータを維持した。探索物が隠れる場所では立ち位置と前後関係だけを変えた。照準は演出中だけ隠し、地図の通知はほかの行き先があるときに出す。呪文の選択・翻訳・確認の手数は同じ。
-- `opw.beyond9.finn.v1` は形式番号 v=1、設定は `opw.beyond9.finn.opt`。形式の変更時は元データを残して新キーへ変換し、既知の版だけ受け入れる。画面の補間値やキャッシュは保存対象外。旧作品のキーを参照しない。
+- 記録は章ごとに `opw.beyond9.finn.ch1`〜`ch7`（[v0.7.0 の仕様](docs/phase5-9/README.md)）。中身の形式番号は v=1。旧い `opw.beyond9.finn.v1` は取込専用。設定は `opw.beyond9.finn.opt`。形式の変更時は元データを残して新キーへ変換し、既知の版だけ受け入れる。画面の補間値やキャッシュは保存対象外。旧作品のキーを参照しない。
 - 絵の寸法や描き足す手順は [ART_DIRECTION.md](ART_DIRECTION.md)、実測・進行確認は [VERIFICATION.md](VERIFICATION.md) を参照。
 
 ## 12. 過去の三作から参考にした点
