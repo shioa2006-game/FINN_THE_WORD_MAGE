@@ -18,7 +18,6 @@ const EXCLUDED = {
   line: {
     'ひらひら': GESTURE, '凧だよ': GESTURE, 'もえろ』？': GESTURE, 'ならべた順': GESTURE, 'もどせるんだ': GESTURE,
     '棚のおく': GESTURE, '実技だ': GESTURE, 'ようこそ': GESTURE, 'ぼくが、魔法学院に': GESTURE, '三代ぶんの炎': GESTURE,
-    'ハンマー': '2-o4-hammer を出す条件。絵は次のニルスの台詞で出る',
     '指が': '2-x2-finger と同じ絵をクリア後にもう一度出す',
   },
   cut: {},

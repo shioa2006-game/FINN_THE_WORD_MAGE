@@ -5,20 +5,21 @@
   const ink='#241632', gold='#e1a452', rim='#ffeca7';
   const I=H.illustrations={};
   // 二重の金工枠。章をまたいで同じ原寸の窓を使う。内側の原点は中央。
-  I.window=(g,alpha,draw,small=false,center=800)=>{
+  I.window=(g,alpha,draw,small=false,center=800,layout={})=>{
     const top=H.stage.view.oy;
-    const scale=H.clamp((293-top)/364,.6,small?.74:.79);
+    const {halfHeight=160}=layout,extra=halfHeight-160;
+    const scale=layout.scale??H.clamp((293-top)/364,.6,small?.74:.79);
     g.save();g.globalAlpha*=alpha;
     g.fillStyle=lg(g,0,top,0,625,'#181333a2','#18133369','#18133300');
     g.fillRect(0,top,1600,630);
-    at(g,center,top+176*scale+8,scale,0,()=>{
-      rr(g,-401,-165,802,351,93,'#0b0b208a');
+    at(g,center,layout.y??(top+(176+extra)*scale+8),scale,0,()=>{
+      rr(g,-401,-165-extra,802,351+2*extra,93,'#0b0b208a');
       const brass=lg(g,-392,-60,389,65,'#8e4950','#ffedaa','#c07835','#fff6cf','#e3aa57','#925143');
-      rr(g,-402,-175,804,350,94,brass,ink,5);
-      rr(g,-396,-169,792,338,88,'#2a2549',rim,2);
-      rr(g,-387,-160,774,320,79,rg(g,-98,-70,28,490,'#364a7c','#122044','#10132b'));
+      rr(g,-402,-175-extra,804,350+2*extra,94,brass,ink,5);
+      rr(g,-396,-169-extra,792,338+2*extra,88,'#2a2549',rim,2);
+      rr(g,-387,-halfHeight,774,2*halfHeight,79,rg(g,-98,-70,28,490,'#364a7c','#122044','#10132b'));
       g.save();g.clip();draw();g.restore();
-      rr(g,-387,-160,774,320,79,null,rim,2);
+      rr(g,-387,-halfHeight,774,2*halfHeight,79,null,rim,2);
       for(const s of [-1,1])at(g,394*s,0,[s,1],0,()=>{
         for(const k of [-1,1])at(g,0,0,[1,k],0,()=>{
           p(g,'M-2 14L13 42L0 77L-8 41Z',gold,ink,2);

@@ -289,9 +289,9 @@ def roll():
         start(step,reload=True)
         if step=='x2':
             assert run("""await cast({name:'pupilB'},'ami');
-               return w.F('white_pupilB')&&w.step==='xx'&&seen58.filter(x=>String(x).includes('握りしめた')).length===1""")
+               return w.F('white_pupilB')&&w.step==='xx'&&seen58.filter(x=>String(x).includes('白くなった札')).length===1""")
             start('xx',reload=True)
-            assert run("return !seen58.some(x=>String(x).includes('握りしめた'))")
+            assert run("return !seen58.some(x=>String(x).includes('白くなった札'))")
         else:
             tap('[data-k=map]')
             tap('[data-p=court]')
@@ -311,7 +311,7 @@ with local() as base, sync_playwright() as pw:
     p.on('response',lambda r:errors.append(r.url) if r.status>=400 else None)
     p.goto(urljoin(base,opts.url))
     try:
-        assert p.locator('meta[name=version]').get_attribute('content')==('0.6.1' if old else '0.8.2')
+        assert p.locator('meta[name=version]').get_attribute('content')==('0.6.1' if old else '0.8.3')
         for case in opts.only or ['tower','bell','west','roll','sleeve']:
             globals()[case]()
         assert not errors, errors[:4]

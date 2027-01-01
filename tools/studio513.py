@@ -21,7 +21,8 @@ parser.add_argument('--all', action='store_true', help='全ショートをボタ
 parser.add_argument('--size', default='1366x768')
 args = parser.parse_args()
 width, height = map(int, args.size.split('x'))
-examples = ['1-v2-rope', '2-w1-frost', '2-w2-snowthrow', '2-w4-lotta', '2-w5b-up', '2-j7-joy', '2-x1-welcome']
+examples = ['1-v2-rope', '2-w1-frost', '2-w2-snowthrow', '2-w4-lotta', '2-w5b-up', '2-j7-joy', '2-x1-welcome',
+            '2-o4-hammer', '2-x1b-write', '2-x2-white']
 
 
 def check(page, base):

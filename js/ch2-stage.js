@@ -439,8 +439,12 @@
       await light('tw7','dawn');await wait(1190);
     },
     sea:()=>vignette('sea',1980),
-    writeArm:()=>Promise.all([vignette('writeArm',2060,true),pose('pupilB','ink',2090),
-      G.move(get('fin'),958,587,860,4,true)]),
+    writeArm:()=>{
+      // 窓辺の並びではオーケは左端。舞台上の本人の隣まで歩いてから筆を上げる。
+      const x=G.box(get('pupilB')).x, ms=A.hands?.cuts.writeArm.ms??2060;
+      return Promise.all([vignette('writeArm',ms,true),pose('pupilB','ink',ms),
+        G.move(get('fin'),x+(x<800?138:-138),587,860,4,true)]);
+    },
     awake:async()=>{
       B.set('awake');
       // まず肩に触れる場面を見せる。腕の寄りは本人が目を落とす行まで待つ。
@@ -471,7 +475,7 @@
     await wait(1630); curtain=null;
   };
   B.bleach = async () => {
-    H.audio.stop();await vignette('bleach',2720,true);A.principalWaiting=true;B.sync();
+    H.audio.stop();await vignette('bleach',A.hands?.cuts.bleach.ms??2720,true);A.principalWaiting=true;B.sync();
   };
   // FLOW-007。窓は同じ原点で描き、章題へはどこからでも進める。
   B.season = async () => {

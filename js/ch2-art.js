@@ -1464,7 +1464,40 @@
     g.restore();rr(g,-382,-164,764,319,82,null,'#fbd98c',1.8);
     for(const s of [-1,1])b.rosette(s*384,-1,22,6);
   }
+  // 採用した三作は制作室と同じ原画を、金枠の中だけに描く。
+  // 原画は座標を初期化するので専用の画布を一枚だけ持つ。会話待ちでは最後の絵を使い回す。
+  if(window.HandStudy?.has&&HandStudy.write&&HandStudy.paper&&['043','087','090'].every(HandStudy.has)){
+    const cuts={
+      hammer:{key:'043',ms:2400,total:2400},
+      writeArm:{key:'087',ms:3050,total:4600},
+      bleach:{key:'090',ms:2000,total:4200}
+    };
+    let buffer,last,position;
+    A.hands={cuts,draw(g,id,t){
+      const cut=cuts[id];
+      const u=H.opts.calm?(t>.56?1:0):t*cut.ms/cut.total;
+      if(!buffer)buffer=P.canvas(1024,512).getContext('2d');
+      if(last!==cut||position!==u){
+        HandStudy.draw(buffer,cut.key,u);
+        last=cut;position=u;
+      }
+      // 背の低い画面では、談話室は四人の左、教室は列の顔より下が空く。
+      const {ox,oy}=G.view;
+      // 金枠と余白で約428。上端が切れる分だけ縮め、髪と枠のあいだを空ける。
+      const layout={halfHeight:193.5,scale:(282-oy)/428};
+      let center=800;
+      if(oy>70){
+        layout.scale=.56;
+        if(id==='bleach')layout.y=550;
+        else center=Math.max(175,ox+246);
+      }
+      H.illustrations.window(g,id==='hammer'?1:Math.min(1,t*9),()=>{
+        g.drawImage(buffer.canvas,-387,-193.5,774,387);
+      },false,center,layout);
+    }};
+  }
   A.cut=(g,id,t)=>{
+    if(A.hands?.cuts[id])return A.hands.draw(g,id,t);
     if(['firstTag','bleach','soup','writeArm','awake','frost','finTag','lottaTag'].includes(id)){
       const u=H.opts.calm?(t>.56?1:0):t;
       H.illustrations.window(g,Math.min(1,t*9),()=>{

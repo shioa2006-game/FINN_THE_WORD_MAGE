@@ -118,7 +118,7 @@ def white(p, name, mode):
     p.evaluate(timed,mode)
     if mode=='ff':
         p.wait_for_function("""()=>{
-          if(HV.$('#talk').hidden||!HV.$('#talk p').textContent.includes('握りしめ'))return false;
+          if(HV.$('#talk').hidden||!HV.$('#talk p').textContent.includes('白くなった札'))return false;
           HV.$('#talk [data-t=ff]').click();return HV.ui.ff;
         }""",timeout=13000)
         rec=p.wait_for_function("""()=>{
@@ -126,7 +126,7 @@ def white(p, name, mode):
           HV.ui.ff=false;return frames58.slice();
         }""",timeout=5000).json_value()
     else:
-        line(p,'握りしめ')
+        line(p,'白くなった札')
         p.wait_for_timeout(280)
         still(p,name)
         rec=p.evaluate('() => {const rows=frames58.slice(); HV.ui._next(); return rows;}')

@@ -682,7 +682,7 @@
 {"id":"ch02-03532","part":"SCRIPT","group":"x2","tag":"x2.intro","kind":"台詞","who":"pupilB","mood":"normal","alias":"","text":"……なあ。オーケって、だれだっけ。","when":"はじめ","file":"act6","line":55}
 {"id":"ch02-03813","part":"SCRIPT","group":"x2","tag":"x2.intro","kind":"地の文","who":"","mood":"normal","alias":"","text":"ゆうべ フィンが 手首まで のばした線は、一本も 残っていなかった。","when":"はじめ","file":"act6","line":56}
 {"id":"ch02-03534","part":"SCRIPT","group":"x2","tag":"x2.outro","kind":"指示","who":"","mood":"","alias":"","text":"@cue tag_white","when":"できたあと","file":"act6","line":59}
-{"id":"ch02-03535","part":"SCRIPT","group":"x2","tag":"x2.outro","kind":"地の文","who":"","mood":"normal","alias":"","text":"フィンは、白くなった札を 握りしめた。","when":"できたあと","file":"act6","line":60}
+{"id":"ch02-03535","part":"SCRIPT","group":"x2","tag":"x2.outro","kind":"地の文","who":"","mood":"normal","alias":"","text":"フィンは、白くなった札を じっと 見つめた。","when":"できたあと","file":"act6","line":60}
 {"id":"ch02-03536","part":"SCRIPT","group":"x2","tag":"x2.outro","kind":"台詞","who":"odile","mood":"normal","alias":"","text":"モルテン先生。医務室へ 連絡を。","when":"できたあと","file":"act6","line":61}
 {"id":"ch02-03814","part":"SCRIPT","group":"x2","tag":"x2.outro","kind":"台詞","who":"odile","mood":"think","alias":"","text":"「病も もどる」……。いや。まだ、決めつけては いけない。","when":"できたあと","file":"act6","line":62}
 {"id":"ch02-03815","part":"SCRIPT","group":"x2","tag":"x2.outro","kind":"台詞","who":"fin","mood":"think","alias":"","text":"（腕の字が うすくなったのは、冬至より 前だ。……でも）","when":"できたあと","file":"act6","line":63}
