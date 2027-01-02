@@ -7,7 +7,7 @@ Studio.comparison = hooks => {
   panel.id = 'pair';
   frame.before(panel);
   panel.innerHTML = `
-    <div id="original"><div class="pairName">現行版 <output id="pairTime"></output></div></div>
+    <div id="original"><div class="pairName">本編現行版 <output id="pairTime"></output></div></div>
     <div id="firstView" hidden><div class="pairName" id="firstName"></div>
       <div class="pairCanvas"><canvas id="firstCanvas" width="1600" height="900"></canvas></div>
     </div>
@@ -29,7 +29,7 @@ Studio.comparison = hooks => {
   const toggle = document.createElement('button');
   toggle.id = 'compare';
   toggle.textContent = '作画比較';
-  toggle.title = '改善版・初稿・参考画像と並べる';
+  toggle.title = '作画案・参考画像と並べる';
   toggle.setAttribute('aria-pressed','false');
   toggle.disabled = true;
   document.querySelector('.scale').append(toggle);
@@ -38,18 +38,19 @@ Studio.comparison = hooks => {
   const g = proof.getContext('2d');
   let id, held, image, lastStill, generation = 0;
   const opened = () => !bar.hidden;
-  const triple = () => opened() && pick.value==='triple';
+  const triple = () => opened() && (pick.value==='triple'||pick.value==='sheet');
   let initial=new URLSearchParams(location.search).get('compare')==='3';
   function syncMenu(prefer){
     const drafts = Studio.drafts[id];
     pick.replaceChildren();
     if(drafts?.triple)pick.add(new Option('3列で比較','triple'));
-    if(drafts?.improved)pick.add(new Option('改善版','improved'));
-    if(drafts?.first)pick.add(new Option('初稿','first'));
+    if(drafts?.improved)pick.add(new Option(drafts.current||'改善版','improved'));
+    if(drafts?.first)pick.add(new Option(drafts.previous||'初稿','first'));
     if(image){
       pick.add(new Option('参考画像','image'));
       // 横長のポーズを縦に並べた見本は、必要な段だけ大きく映せる。
       const rows=2*image.height/image.width;
+      if(drafts?.steps&&rows===3)pick.add(new Option('見本と比較（自動）','sheet'));
       if(rows===2||rows===3){
         for(let i=1;i<=rows;i++)pick.add(new Option('参考画像・'+i+'段目','row'+i));
       }
@@ -84,14 +85,16 @@ Studio.comparison = hooks => {
       initial=false;
       if(pick.value==='triple')return toggle.click();
     }
-    const title=opened()?'比較を閉じる':Studio.drafts[id]?.improved?'改善版と比較':'作画比較';
+    const title=opened()?'比較を閉じる':Studio.drafts[id]?.triple?'3列で比較':Studio.drafts[id]?.improved?'改善版と比較':'作画比較';
     if(toggle.textContent!==title)toggle.textContent=title;
     if(!opened())return;
     if(!pick.value){pin(s);syncMenu('held');}
+    const draft=Studio.drafts[id];
+    const sheet=pick.value==='sheet';
     const three=triple();
     panel.classList.toggle('triple',three);
     $('firstView').hidden=!three;
-    const key=three?'improved':pick.value, label=three?'自己修正版':pick.selectedOptions[0].text;
+    const key=three?'improved':pick.value, label=three?(draft.current||'改善版'):pick.selectedOptions[0].text;
     const row=key.startsWith('row')?Number(key.slice(3)):0;
     const still=(row||key==='image')?image:key==='held'?held.canvas:null;
     $('pairTime').textContent=stamp(s);
@@ -99,12 +102,21 @@ Studio.comparison = hooks => {
     if(still&&lastStill?.canvas===still&&lastStill.key===key)return;
     lastStill=still?{canvas:still,key}:null;
     $('pairName').textContent=label+(key==='held'?'　'+held.label:still?'':'　'+stamp(s));
-    const note=still?'右は静止画です。':three&&s.mode==='play'?'中央と右は作画の試写です。':s.mode==='play'?'右は舞台の作画のみです。':'同じ時刻を表示しています。';
+    const note=sheet?'中央の見本は動きに合わせて切り替わります。':still?'右は静止画です。':three&&s.mode==='play'?'中央と右は作画の試写です。':s.mode==='play'?'右は舞台の作画のみです。':'同じ時刻を表示しています。';
     if($('pairNote').textContent!==note)$('pairNote').textContent=note;
     if(three){
-      $('firstName').textContent='初稿　'+stamp(s);
-      $('firstCanvas').style.transform=proof.style.transform;
-      render($('firstCanvas').getContext('2d'),s,'first','初稿');
+      const center=$('firstCanvas');
+      center.style.transform=proof.style.transform;
+      if(sheet){
+        const time=s.options.calm?s.duration:s.time*(s.options.fast?2.2:1);
+        const row=1+draft.steps.filter(t=>time>=t).length;
+        $('firstName').textContent='作画見本　'+row+' / 3';
+        render(center.getContext('2d'),s,'image','見本',image,row);
+      }else{
+        const label=draft.previous||'初稿';
+        $('firstName').textContent=label+'　'+stamp(s);
+        render(center.getContext('2d'),s,'first',label);
+      }
     }
     render(g,s,key,label,still,row);
   }
@@ -160,7 +172,7 @@ Studio.comparison = hooks => {
       if(!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error();
       img.src=url;await img.decode();
       if(ticket!==generation)return;
-      image=img;syncMenu('image');show();
+      image=img;syncMenu(Studio.drafts[id]?.steps&&2*img.height===3*img.width?'sheet':'image');show();
     }catch{
       if(ticket===generation)$('pairNote').textContent='PNG・JPEG・WebPの画像を選んでください。';
     }finally{URL.revokeObjectURL(url);input.value='';}

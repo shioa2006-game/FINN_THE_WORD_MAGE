@@ -36,6 +36,10 @@ def check(page, base, key, at, end, out):
     page.wait_for_function('f=>synced(f)', arg=f)
     assert page.evaluate("document.querySelector('#variant').value==='triple'")
     assert page.evaluate('Object.keys(Studio.drafts).length===3')
+    assert page.locator('#original .pairName').inner_text().startswith('本編現行版')
+    assert page.locator('#firstName').inner_text().startswith('5.13-F 自己修正版')
+    assert page.locator('#pairName').inner_text().startswith('再改善版')
+    assert '初稿' not in page.locator('#variant').inner_text()
     assert page.evaluate("""()=>{window.diff=(a,b)=>{
       let n=0;
       for(let i=0;i<a.length;i+=4){
@@ -100,7 +104,7 @@ if __name__ == '__main__':
                 check(page, base, *params, args.out)
             browser.close()
         assert not errors,errors
-        print('三列同期、初稿と修正版の差、コマ戻し、2倍拡大、縦配置、保存不変 OK')
+        print('三列同期、自己修正版と再改善版の差、コマ戻し、2倍拡大、縦配置、保存不変 OK')
     finally:
         if server:
             server.shutdown()

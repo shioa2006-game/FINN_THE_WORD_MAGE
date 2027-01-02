@@ -1,5 +1,7 @@
 # 冬至の三作品　外部見本なしの作画検証
 
+> 5.13-F 当時の記録。現在のリンクは[再改善版との比較](WINTER_513F2.md)を開く。初稿を含む当時の3列は Git の `6feed26` で再現できる。
+
 [制作室](../README.md) ・ [比較の基本操作](COMPARISON.md) ・ [5.13-Cの原評価](REVIEW_513C.md) ・ [基準にした087](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html?id=2-x1b-write&t=1.45&play=0)
 
 [067 自分で書く名前](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html?id=2-j4-name&compare=3&t=1.333&play=0) ・ [063 パンの半分こ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html?id=2-j3-share&compare=3&t=0.617&play=0) ・ [061 頬の雪をぬぐう母の手](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html?id=2-j2-cheek&compare=3&t=0.783&play=0)

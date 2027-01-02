@@ -24,7 +24,7 @@
     e(g,x-s*.28,y-s*.38,s*.23,s*.15,'#fffce5',null,0,-.36);
   }
   function seed(n){return ()=>((n=Math.imul(1664525,n)+1013904223>>>0)/4294967296);}
-  function plate(id,draw){
+  function plate(id,draw,steps){
     const paint=revision=>(g,s)=>{
       const t=s.options.calm?s.duration:Math.min(s.duration,s.time*(s.options.fast?2.2:1));
       const alpha=id==='2-j4-name'&&!s.options.calm?1-ramp(t,2.58,2.91):1;
@@ -52,7 +52,7 @@
         p(g,mask,null,'#ffdfa0',1.2);
       });
     };
-    Studio.drafts[id]={first:paint(false),improved:paint(true),triple:true};
+    Studio.drafts[id]={first:paint(false),improved:paint(true),triple:true,steps,previous:'5.13-F 自己修正版',current:'再改善版'};
   }
   const surfaces=new WeakMap();
   Studio.winter={p,e,rect,at,clip,l,r,line,edge,ink,gold,skin,nail,jewel,seed,ramp,mix,clamp,plate};
