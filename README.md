@@ -1,6 +1,6 @@
 # 言葉の魔法使いフィン
 
-**ONE PROMPT WORLDS Beyond9　v0.8.10**　魔法言語アドベンチャーRPG
+**ONE PROMPT WORLDS Beyond9　v0.8.12**　魔法言語アドベンチャーRPG
 
 ### ▶ [ゲームを遊ぶ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/)　｜　🎬 [ムービー制作室](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　｜　🎞 [ショートムービー一覧](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html)
 
@@ -9,7 +9,7 @@
 火にも、風にも、道ばたの石にも、目に見えない字が書いてある世界。言葉をふたつならべて話せる人は、魔法使いと呼ばれます。
 家の言葉をひとつも持たない少年フィンは、字が「読める」ことに気づき、全寮制のハルヴェルン魔法学院へ。親友になる二人と、自分で組み立てた魔法で、学院と町に起きた小さな異変を追いかけます。
 
-長編6作品とショート108作品を[ギャラリー](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)で物語の順に鑑賞できます。章や演出の種類で絞り込み、作品番号やタイトルで検索できます。
+長編6作品とショート94作品を[ギャラリー](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)で物語の順に鑑賞できます。章や演出の種類で絞り込み、作品番号やタイトルで検索できます。
 
 ## 開発状況
 

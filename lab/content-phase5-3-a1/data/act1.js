@@ -144,8 +144,8 @@
       -|四人で 冬至の市の 飾りを作っているうちに、日が暮れた。
       nils:normal|……きょうも、ついてる。
       fin:think|何が？
-      nils:normal|あの塔の、いちばん上の窓。
       @cue towerWindow
+      nils:normal|あの塔の、いちばん上の窓。
       lotta:happy|あっ、ほんとだ！　秋に見つけた、七つ目の塔！
       lotta:think|ねえ。あそこにいる人って、こっちのことも 見えてるのかな？
       pupilB:normal|……手でも 振ってみたら。

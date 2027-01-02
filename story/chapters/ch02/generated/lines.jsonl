@@ -131,8 +131,8 @@
 {"id":"ch02-03948","part":"SCRIPT","group":"w5","tag":"w5.intro","kind":"地の文","who":"","mood":"normal","alias":"","text":"四人で 冬至の市の 飾りを作っているうちに、日が暮れた。","when":"はじめ","file":"act1","line":144}
 {"id":"ch02-03949","part":"SCRIPT","group":"w5","tag":"w5.intro","kind":"台詞","who":"nils","mood":"normal","alias":"","text":"……きょうも、ついてる。","when":"はじめ","file":"act1","line":145}
 {"id":"ch02-03950","part":"SCRIPT","group":"w5","tag":"w5.intro","kind":"台詞","who":"fin","mood":"think","alias":"","text":"何が？","when":"はじめ","file":"act1","line":146}
-{"id":"ch02-03951","part":"SCRIPT","group":"w5","tag":"w5.intro","kind":"台詞","who":"nils","mood":"normal","alias":"","text":"あの塔の、いちばん上の窓。","when":"はじめ","file":"act1","line":147}
-{"id":"ch02-03952","part":"SCRIPT","group":"w5","tag":"w5.intro","kind":"指示","who":"","mood":"","alias":"","text":"@cue towerWindow","when":"はじめ","file":"act1","line":148}
+{"id":"ch02-03952","part":"SCRIPT","group":"w5","tag":"w5.intro","kind":"指示","who":"","mood":"","alias":"","text":"@cue towerWindow","when":"はじめ","file":"act1","line":147}
+{"id":"ch02-03951","part":"SCRIPT","group":"w5","tag":"w5.intro","kind":"台詞","who":"nils","mood":"normal","alias":"","text":"あの塔の、いちばん上の窓。","when":"はじめ","file":"act1","line":148}
 {"id":"ch02-03953","part":"SCRIPT","group":"w5","tag":"w5.intro","kind":"台詞","who":"lotta","mood":"happy","alias":"","text":"あっ、ほんとだ！　秋に見つけた、七つ目の塔！","when":"はじめ","file":"act1","line":149}
 {"id":"ch02-03954","part":"SCRIPT","group":"w5","tag":"w5.intro","kind":"台詞","who":"lotta","mood":"think","alias":"","text":"ねえ。あそこにいる人って、こっちのことも 見えてるのかな？","when":"はじめ","file":"act1","line":150}
 {"id":"ch02-03174","part":"SCRIPT","group":"w5","tag":"w5.intro","kind":"台詞","who":"pupilB","mood":"normal","alias":"","text":"……手でも 振ってみたら。","when":"はじめ","file":"act1","line":151}
@@ -202,115 +202,111 @@
 {"id":"ch02-04013","part":"SCRIPT","group":"w5","tag":"w5d.outro","kind":"台詞","who":"fin","mood":"happy","alias":"","text":"……会いに行きたいな。ぼくたちに 返事をくれた人に。","when":"できたあと","file":"act1","line":175}
 {"id":"ch02-00162","part":"SCRIPT","group":"o1","tag":"o1.goal","kind":"めあて","who":"","mood":"","alias":"","text":"ゆうべの 塔のことを 聞いてみよう","when":"","file":"act2","line":14}
 {"id":"ch02-00166","part":"SCRIPT","group":"o1","tag":"o1.intro","kind":"地の文","who":"","mood":"normal","alias":"","text":"次の朝。","when":"はじめ","file":"act2","line":15}
-{"id":"ch02-04014","part":"SCRIPT","group":"o1","tag":"o1.intro","kind":"指示","who":"","mood":"","alias":"","text":"@cue dutySheet","when":"はじめ","file":"act2","line":16}
-{"id":"ch02-04015","part":"SCRIPT","group":"o1","tag":"o1.intro","kind":"台詞","who":"fin","mood":"happy","alias":"","text":"オーケ、当番表に ランタン 描いたんだね。塔のほうのも 描こうよ。","when":"はじめ","file":"act2","line":17}
-{"id":"ch02-03195","part":"SCRIPT","group":"o1","tag":"o1.intro","kind":"台詞","who":"pupilB","mood":"normal","alias":"","text":"これ、おれたちの「ここにいるよ」だろ。……塔って、どこの？","when":"はじめ","file":"act2","line":18}
-{"id":"ch02-04016","part":"SCRIPT","group":"o1","tag":"o1.intro","kind":"台詞","who":"lotta","mood":"wow","alias":"","text":"えっ！　ゆうべ、いっしょに 見てたじゃない！","when":"はじめ","file":"act2","line":19}
-{"id":"ch02-03197","part":"SCRIPT","group":"o1","tag":"o1.intro","kind":"台詞","who":"nils","mood":"think","alias":"","text":"……リヴも、アクセルも 覚えてないんだ。校長先生に 聞いてみよう。","when":"はじめ","file":"act2","line":20}
-{"id":"ch02-00177","part":"SCRIPT","group":"o1","tag":"o1b.goal","kind":"めあて","who":"","mood":"","alias":"","text":"校長に ゆうべの話をしよう","when":"","file":"act2","line":21}
-{"id":"ch02-03198","part":"SCRIPT","group":"o1","tag":"o1b.go","kind":"道案内","who":"","mood":"","alias":"","text":"大広間で 校長に 会おう","when":"","file":"act2","line":21}
-{"id":"ch02-00189","part":"SCRIPT","group":"o1","tag":"o1b.intro","kind":"地の文","who":"","mood":"normal","alias":"","text":"昼になっても 塔を覚えていたのは、三人と モルテン先生と 校長だけだった。","when":"はじめ","file":"act2","line":22}
-{"id":"ch02-03199","part":"SCRIPT","group":"o1","tag":"o1b.intro","kind":"台詞","who":"odile","mood":"think","alias":"","text":"……七つ目の塔の 灯りが、きみたちの まねを？","when":"はじめ","file":"act2","line":23}
-{"id":"ch02-04017","part":"SCRIPT","group":"o1","tag":"o1b.intro","kind":"台詞","who":"fin","mood":"brave","alias":"","text":"はい。上げたときも、下ろしたときも。ぼくたち、あの人に 会いに行きたいんです。","when":"はじめ","file":"act2","line":24}
-{"id":"ch02-03200","part":"SCRIPT","group":"o1","tag":"o1b.intro","kind":"台詞","who":"odile","mood":"normal","alias":"","text":"「影を数えるな」は、うちに伝わる 言いつけでね。守らなかったら 何が起きるか、わたしにも 怖かった。","when":"はじめ","file":"act2","line":25}
-{"id":"ch02-03201","part":"SCRIPT","group":"o1","tag":"o1b.intro","kind":"台詞","who":"odile","mood":"think","alias":"","text":"あの文箱の中に、続きが残っていないか、調べてみよう。","when":"はじめ","file":"act2","line":26}
-{"id":"ch02-03202","part":"SCRIPT","group":"o1","tag":"o1b.intro","kind":"台詞","who":"fin","mood":"think","alias":"","text":"先生は、だれが あそこにいるか、ごぞんじですか？","when":"はじめ","file":"act2","line":27}
-{"id":"ch02-03203","part":"SCRIPT","group":"o1","tag":"o1b.intro","kind":"台詞","who":"odile","mood":"normal","alias":"","text":"わたしは、あの塔に だれもいないと思っていた。……返事が あったのなら、確かめに行こう。","when":"はじめ","file":"act2","line":28}
-{"id":"ch02-03204","part":"SCRIPT","group":"o1","tag":"o1c.goal","kind":"めあて","who":"","mood":"","alias":"","text":"塔の扉に さわって 三人で 名のろう","when":"","file":"act2","line":29}
-{"id":"ch02-03205","part":"SCRIPT","group":"o1","tag":"o1c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"「もう一度」と 言ったのは、だれだろう。","when":"一つめ","file":"act2","line":30}
-{"id":"ch02-03206","part":"SCRIPT","group":"o1","tag":"o1c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"三人とも そろってる。札のない子も 一緒に。","when":"二つめ","file":"act2","line":30}
-{"id":"ch02-03207","part":"SCRIPT","group":"o1","tag":"o1c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"石の枠の 扉に さわって「三人で名のる」を えらぼう。","when":"三つめ","file":"act2","line":30}
-{"id":"ch02-03759","part":"SCRIPT","group":"o1","tag":"o1c.intro","kind":"指示","who":"","mood":"","alias":"","text":"@cue dusk","when":"はじめ","file":"act2","line":31}
-{"id":"ch02-03208","part":"SCRIPT","group":"o1","tag":"o1c.intro","kind":"地の文","who":"","mood":"normal","alias":"","text":"日暮れ。昼間、噴水があったところに、石の枠の 扉が 立っていた。校長が 手を当てても、びくともしない。","when":"はじめ","file":"act2","line":32}
-{"id":"ch02-00165","part":"SCRIPT","group":"o1","tag":"o1c.intro","kind":"指示","who":"","mood":"","alias":"","text":"@cue door_night","when":"はじめ","file":"act2","line":33}
-{"id":"ch02-03209","part":"SCRIPT","group":"o1","tag":"o1c.intro","kind":"地の文","who":"","mood":"normal","alias":"塔の扉","text":"……名前を。","when":"はじめ","file":"act2","line":34}
-{"id":"ch02-03210","part":"SCRIPT","group":"o1","tag":"o1c.intro","kind":"台詞","who":"fin","mood":"brave","alias":"","text":"フィン！","when":"はじめ","file":"act2","line":35}
-{"id":"ch02-03211","part":"SCRIPT","group":"o1","tag":"o1c.intro","kind":"台詞","who":"lotta","mood":"happy","alias":"","text":"ロッタ！","when":"はじめ","file":"act2","line":36}
-{"id":"ch02-03212","part":"SCRIPT","group":"o1","tag":"o1c.intro","kind":"台詞","who":"nils","mood":"normal","alias":"","text":"……ニルス。","when":"はじめ","file":"act2","line":37}
-{"id":"ch02-03213","part":"SCRIPT","group":"o1","tag":"o1c.intro","kind":"地の文","who":"","mood":"normal","alias":"塔の扉","text":"……もう一度。","when":"はじめ","file":"act2","line":38}
-{"id":"ch02-03214","part":"SCRIPT","group":"o1","tag":"o1c.intro","kind":"台詞","who":"lotta","mood":"happy","alias":"","text":"ティルダちゃんの ひも、三本そろった！　ここ、重ねよう！","when":"はじめ","file":"act2","line":39}
+{"id":"ch02-04015","part":"SCRIPT","group":"o1","tag":"o1.intro","kind":"台詞","who":"fin","mood":"happy","alias":"","text":"オーケ、当番表に ランタン 描いたんだね。塔のほうのも 描こうよ。","when":"はじめ","file":"act2","line":16}
+{"id":"ch02-03195","part":"SCRIPT","group":"o1","tag":"o1.intro","kind":"台詞","who":"pupilB","mood":"normal","alias":"","text":"これ、おれたちの「ここにいるよ」だろ。……塔って、どこの？","when":"はじめ","file":"act2","line":17}
+{"id":"ch02-04016","part":"SCRIPT","group":"o1","tag":"o1.intro","kind":"台詞","who":"lotta","mood":"wow","alias":"","text":"えっ！　ゆうべ、いっしょに 見てたじゃない！","when":"はじめ","file":"act2","line":18}
+{"id":"ch02-03197","part":"SCRIPT","group":"o1","tag":"o1.intro","kind":"台詞","who":"nils","mood":"think","alias":"","text":"……リヴも、アクセルも 覚えてないんだ。校長先生に 聞いてみよう。","when":"はじめ","file":"act2","line":19}
+{"id":"ch02-00177","part":"SCRIPT","group":"o1","tag":"o1b.goal","kind":"めあて","who":"","mood":"","alias":"","text":"校長に ゆうべの話をしよう","when":"","file":"act2","line":20}
+{"id":"ch02-03198","part":"SCRIPT","group":"o1","tag":"o1b.go","kind":"道案内","who":"","mood":"","alias":"","text":"大広間で 校長に 会おう","when":"","file":"act2","line":20}
+{"id":"ch02-00189","part":"SCRIPT","group":"o1","tag":"o1b.intro","kind":"地の文","who":"","mood":"normal","alias":"","text":"昼になっても 塔を覚えていたのは、三人と モルテン先生と 校長だけだった。","when":"はじめ","file":"act2","line":21}
+{"id":"ch02-03199","part":"SCRIPT","group":"o1","tag":"o1b.intro","kind":"台詞","who":"odile","mood":"think","alias":"","text":"……七つ目の塔の 灯りが、きみたちの まねを？","when":"はじめ","file":"act2","line":22}
+{"id":"ch02-04017","part":"SCRIPT","group":"o1","tag":"o1b.intro","kind":"台詞","who":"fin","mood":"brave","alias":"","text":"はい。上げたときも、下ろしたときも。ぼくたち、あの人に 会いに行きたいんです。","when":"はじめ","file":"act2","line":23}
+{"id":"ch02-03200","part":"SCRIPT","group":"o1","tag":"o1b.intro","kind":"台詞","who":"odile","mood":"normal","alias":"","text":"「影を数えるな」は、うちに伝わる 言いつけでね。守らなかったら 何が起きるか、わたしにも 怖かった。","when":"はじめ","file":"act2","line":24}
+{"id":"ch02-03201","part":"SCRIPT","group":"o1","tag":"o1b.intro","kind":"台詞","who":"odile","mood":"think","alias":"","text":"あの文箱の中に、続きが残っていないか、調べてみよう。","when":"はじめ","file":"act2","line":25}
+{"id":"ch02-03202","part":"SCRIPT","group":"o1","tag":"o1b.intro","kind":"台詞","who":"fin","mood":"think","alias":"","text":"先生は、だれが あそこにいるか、ごぞんじですか？","when":"はじめ","file":"act2","line":26}
+{"id":"ch02-03203","part":"SCRIPT","group":"o1","tag":"o1b.intro","kind":"台詞","who":"odile","mood":"normal","alias":"","text":"わたしは、あの塔に だれもいないと思っていた。……返事が あったのなら、確かめに行こう。","when":"はじめ","file":"act2","line":27}
+{"id":"ch02-03204","part":"SCRIPT","group":"o1","tag":"o1c.goal","kind":"めあて","who":"","mood":"","alias":"","text":"塔の扉に さわって 三人で 名のろう","when":"","file":"act2","line":28}
+{"id":"ch02-03205","part":"SCRIPT","group":"o1","tag":"o1c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"「もう一度」と 言ったのは、だれだろう。","when":"一つめ","file":"act2","line":29}
+{"id":"ch02-03206","part":"SCRIPT","group":"o1","tag":"o1c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"三人とも そろってる。札のない子も 一緒に。","when":"二つめ","file":"act2","line":29}
+{"id":"ch02-03207","part":"SCRIPT","group":"o1","tag":"o1c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"石の枠の 扉に さわって「三人で名のる」を えらぼう。","when":"三つめ","file":"act2","line":29}
+{"id":"ch02-03759","part":"SCRIPT","group":"o1","tag":"o1c.intro","kind":"指示","who":"","mood":"","alias":"","text":"@cue dusk","when":"はじめ","file":"act2","line":30}
+{"id":"ch02-03208","part":"SCRIPT","group":"o1","tag":"o1c.intro","kind":"地の文","who":"","mood":"normal","alias":"","text":"日暮れ。昼間、噴水があったところに、石の枠の 扉が 立っていた。校長が 手を当てても、びくともしない。","when":"はじめ","file":"act2","line":31}
+{"id":"ch02-00165","part":"SCRIPT","group":"o1","tag":"o1c.intro","kind":"指示","who":"","mood":"","alias":"","text":"@cue door_night","when":"はじめ","file":"act2","line":32}
+{"id":"ch02-03209","part":"SCRIPT","group":"o1","tag":"o1c.intro","kind":"地の文","who":"","mood":"normal","alias":"塔の扉","text":"……名前を。","when":"はじめ","file":"act2","line":33}
+{"id":"ch02-03210","part":"SCRIPT","group":"o1","tag":"o1c.intro","kind":"台詞","who":"fin","mood":"brave","alias":"","text":"フィン！","when":"はじめ","file":"act2","line":34}
+{"id":"ch02-03211","part":"SCRIPT","group":"o1","tag":"o1c.intro","kind":"台詞","who":"lotta","mood":"happy","alias":"","text":"ロッタ！","when":"はじめ","file":"act2","line":35}
+{"id":"ch02-03212","part":"SCRIPT","group":"o1","tag":"o1c.intro","kind":"台詞","who":"nils","mood":"normal","alias":"","text":"……ニルス。","when":"はじめ","file":"act2","line":36}
+{"id":"ch02-03213","part":"SCRIPT","group":"o1","tag":"o1c.intro","kind":"地の文","who":"","mood":"normal","alias":"塔の扉","text":"……もう一度。","when":"はじめ","file":"act2","line":37}
+{"id":"ch02-03214","part":"SCRIPT","group":"o1","tag":"o1c.intro","kind":"台詞","who":"lotta","mood":"happy","alias":"","text":"ティルダちゃんの ひも、三本そろった！　ここ、重ねよう！","when":"はじめ","file":"act2","line":38}
 {"id":"ch02-03863","part":"SCRIPT","group":"o1","tag":"o1c.decision","kind":"調べる","who":"","mood":"","alias":"","text":"三人で名のる","when":"towerdoor","file":"act7","line":10}
-{"id":"ch02-03215","part":"SCRIPT","group":"o1","tag":"o1c.outro","kind":"地の文","who":"","mood":"normal","alias":"三人","text":"フィン！　ロッタ！　ニルス！","when":"できたあと","file":"act2","line":41}
-{"id":"ch02-00200","part":"SCRIPT","group":"o1","tag":"o1c.outro","kind":"指示","who":"","mood":"","alias":"","text":"@se open","when":"できたあと","file":"act2","line":42}
-{"id":"ch02-03216","part":"SCRIPT","group":"o1","tag":"o1c.outro","kind":"地の文","who":"","mood":"normal","alias":"","text":"三つの手形が 石の枠に 残った。いったん外に出て、もう一度。今度は そっと押すだけで 開いた。","when":"できたあと","file":"act2","line":43}
-{"id":"ch02-03217","part":"SCRIPT","group":"o1","tag":"o1c.outro","kind":"台詞","who":"odile","mood":"normal","alias":"","text":"ここで 帰り道を 見ているよ。夕ごはんに 呼びに来た子と 一緒に もどるんだよ。","when":"できたあと","file":"act2","line":44}
-{"id":"ch02-03218","part":"SCRIPT","group":"o1","tag":"o1c.outro","kind":"台詞","who":"odile","mood":"happy","alias":"","text":"会えたら 聞いておくれ。何か、足りないものはないか、と。","when":"できたあと","file":"act2","line":45}
-{"id":"ch02-00201","part":"SCRIPT","group":"o2","tag":"o2.goal","kind":"めあて","who":"","mood":"","alias":"","text":"棚に並んだ 八つの影の 持ち主をあらわそう","when":"","file":"act2","line":48}
-{"id":"ch02-00202","part":"SCRIPT","group":"o2","tag":"o2.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"棚の上。影だけあるのは、秋の塔と 同じだ。","when":"一つめ","file":"act2","line":49}
-{"id":"ch02-00203","part":"SCRIPT","group":"o2","tag":"o2.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"一つずつでも 同じ性質で まとめてもいい。","when":"二つめ","file":"act2","line":49}
-{"id":"ch02-00204","part":"SCRIPT","group":"o2","tag":"o2.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"「言葉で えらぶ」で ニル → ノン・ニル。","when":"三つめ","file":"act2","line":49}
-{"id":"ch02-00207","part":"SCRIPT","group":"o2","tag":"o2.intro","kind":"台詞","who":"nils","mood":"think","alias":"","text":"……棚に 影が八つ。上に乗ってるはずのものは、どこだろう。","when":"はじめ","file":"act2","line":50}
-{"id":"ch02-03219","part":"SCRIPT","group":"o2","tag":"o2.near","kind":"惜しい時","who":"","mood":"","alias":"","text":"棚に残った影は、あと ","when":"惜しい結果のあと","file":"act2","line":52}
-{"id":"ch02-03220","part":"SCRIPT","group":"o2","tag":"o2.near","kind":"惜しい時","who":"","mood":"","alias":"","text":"つだ。","when":"惜しい結果のあと","file":"act2","line":52}
-{"id":"ch02-00213","part":"SCRIPT","group":"o2","tag":"o2.outro","kind":"指示","who":"","mood":"","alias":"","text":"@cue shelf_color","when":"できたあと","file":"act2","line":53}
-{"id":"ch02-00215","part":"SCRIPT","group":"o2","tag":"o2.outro","kind":"台詞","who":"lotta","mood":"wow","alias":"","text":"笛、片眼鏡、花のスプーン……うわっ、左右の手袋だけ 飛びだした！","when":"できたあと","file":"act2","line":54}
-{"id":"ch02-00216","part":"SCRIPT","group":"o2","tag":"o2b.goal","kind":"めあて","who":"","mood":"","alias":"","text":"離ればなれの 手袋を 止めよう","when":"","file":"act2","line":55}
-{"id":"ch02-00222","part":"SCRIPT","group":"o2","tag":"o2c.goal","kind":"めあて","who":"","mood":"","alias":"","text":"「オ」のくつ下を 送るか、かごに 入れよう","when":"","file":"act2","line":56}
-{"id":"ch02-00223","part":"SCRIPT","group":"o2","tag":"o2c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"緑の大きな手袋は 別の品。くつ下の刺しゅうは「オ」。","when":"一つめ","file":"act2","line":57}
-{"id":"ch02-00224","part":"SCRIPT","group":"o2","tag":"o2c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"くつ下に ヴェル。「どこへ」に 名札を置くと、つま先が 動くかも。","when":"二つめ","file":"act2","line":57}
-{"id":"ch02-00225","part":"SCRIPT","group":"o2","tag":"o2c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"オーケの札へ 飛ばそう。あとで 手渡すなら、くつ下に さわって「かごに入れる」。","when":"三つめ","file":"act2","line":57}
-{"id":"ch02-03221","part":"SCRIPT","group":"o2","tag":"o2c.intro","kind":"台詞","who":"nils","mood":"normal","alias":"","text":"片方だけの くつ下。はき口に「オ」って 縫ってある。","when":"はじめ","file":"act2","line":58}
-{"id":"ch02-00230","part":"SCRIPT","group":"o2","tag":"o2c.intro","kind":"台詞","who":"fin","mood":"think","alias":"","text":"ヴェルの 行き先に、あの子の札を 置いてみようか。","when":"はじめ","file":"act2","line":59}
+{"id":"ch02-03215","part":"SCRIPT","group":"o1","tag":"o1c.outro","kind":"地の文","who":"","mood":"normal","alias":"三人","text":"フィン！　ロッタ！　ニルス！","when":"できたあと","file":"act2","line":40}
+{"id":"ch02-00200","part":"SCRIPT","group":"o1","tag":"o1c.outro","kind":"指示","who":"","mood":"","alias":"","text":"@se open","when":"できたあと","file":"act2","line":41}
+{"id":"ch02-03216","part":"SCRIPT","group":"o1","tag":"o1c.outro","kind":"地の文","who":"","mood":"normal","alias":"","text":"三つの手形が 石の枠に 残った。いったん外に出て、もう一度。今度は そっと押すだけで 開いた。","when":"できたあと","file":"act2","line":42}
+{"id":"ch02-03217","part":"SCRIPT","group":"o1","tag":"o1c.outro","kind":"台詞","who":"odile","mood":"normal","alias":"","text":"ここで 帰り道を 見ているよ。夕ごはんに 呼びに来た子と 一緒に もどるんだよ。","when":"できたあと","file":"act2","line":43}
+{"id":"ch02-03218","part":"SCRIPT","group":"o1","tag":"o1c.outro","kind":"台詞","who":"odile","mood":"happy","alias":"","text":"会えたら 聞いておくれ。何か、足りないものはないか、と。","when":"できたあと","file":"act2","line":44}
+{"id":"ch02-00201","part":"SCRIPT","group":"o2","tag":"o2.goal","kind":"めあて","who":"","mood":"","alias":"","text":"棚に並んだ 八つの影の 持ち主をあらわそう","when":"","file":"act2","line":47}
+{"id":"ch02-00202","part":"SCRIPT","group":"o2","tag":"o2.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"棚の上。影だけあるのは、秋の塔と 同じだ。","when":"一つめ","file":"act2","line":48}
+{"id":"ch02-00203","part":"SCRIPT","group":"o2","tag":"o2.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"一つずつでも 同じ性質で まとめてもいい。","when":"二つめ","file":"act2","line":48}
+{"id":"ch02-00204","part":"SCRIPT","group":"o2","tag":"o2.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"「言葉で えらぶ」で ニル → ノン・ニル。","when":"三つめ","file":"act2","line":48}
+{"id":"ch02-00207","part":"SCRIPT","group":"o2","tag":"o2.intro","kind":"台詞","who":"nils","mood":"think","alias":"","text":"……棚に 影が八つ。上に乗ってるはずのものは、どこだろう。","when":"はじめ","file":"act2","line":49}
+{"id":"ch02-03219","part":"SCRIPT","group":"o2","tag":"o2.near","kind":"惜しい時","who":"","mood":"","alias":"","text":"棚に残った影は、あと ","when":"惜しい結果のあと","file":"act2","line":51}
+{"id":"ch02-03220","part":"SCRIPT","group":"o2","tag":"o2.near","kind":"惜しい時","who":"","mood":"","alias":"","text":"つだ。","when":"惜しい結果のあと","file":"act2","line":51}
+{"id":"ch02-00215","part":"SCRIPT","group":"o2","tag":"o2.outro","kind":"台詞","who":"lotta","mood":"wow","alias":"","text":"笛、片眼鏡、花のスプーン……うわっ、左右の手袋だけ 飛びだした！","when":"できたあと","file":"act2","line":52}
+{"id":"ch02-00216","part":"SCRIPT","group":"o2","tag":"o2b.goal","kind":"めあて","who":"","mood":"","alias":"","text":"離ればなれの 手袋を 止めよう","when":"","file":"act2","line":53}
+{"id":"ch02-00222","part":"SCRIPT","group":"o2","tag":"o2c.goal","kind":"めあて","who":"","mood":"","alias":"","text":"「オ」のくつ下を 送るか、かごに 入れよう","when":"","file":"act2","line":54}
+{"id":"ch02-00223","part":"SCRIPT","group":"o2","tag":"o2c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"緑の大きな手袋は 別の品。くつ下の刺しゅうは「オ」。","when":"一つめ","file":"act2","line":55}
+{"id":"ch02-00224","part":"SCRIPT","group":"o2","tag":"o2c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"くつ下に ヴェル。「どこへ」に 名札を置くと、つま先が 動くかも。","when":"二つめ","file":"act2","line":55}
+{"id":"ch02-00225","part":"SCRIPT","group":"o2","tag":"o2c.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"オーケの札へ 飛ばそう。あとで 手渡すなら、くつ下に さわって「かごに入れる」。","when":"三つめ","file":"act2","line":55}
+{"id":"ch02-03221","part":"SCRIPT","group":"o2","tag":"o2c.intro","kind":"台詞","who":"nils","mood":"normal","alias":"","text":"片方だけの くつ下。はき口に「オ」って 縫ってある。","when":"はじめ","file":"act2","line":56}
+{"id":"ch02-00230","part":"SCRIPT","group":"o2","tag":"o2c.intro","kind":"台詞","who":"fin","mood":"think","alias":"","text":"ヴェルの 行き先に、あの子の札を 置いてみようか。","when":"はじめ","file":"act2","line":57}
 {"id":"ch02-03864","part":"SCRIPT","group":"o2","tag":"o2c.decision","kind":"調べる","who":"","mood":"","alias":"","text":"かごに入れる","when":"lostsock","file":"act7","line":11}
-{"id":"ch02-03222","part":"SCRIPT","group":"o2","tag":"o2c.outro","kind":"指示","who":"","mood":"","alias":"","text":"@set back_lostsock","when":"できたあと　もし sentSock","file":"act2","line":62}
-{"id":"ch02-03223","part":"SCRIPT","group":"o2","tag":"o2c.outro","kind":"地の文","who":"","mood":"normal","alias":"","text":"くつ下が、つま先を ぴんと伸ばして、寮のほうへ 飛んでいった。","when":"できたあと　もし sentSock","file":"act2","line":63}
-{"id":"ch02-00239","part":"SCRIPT","group":"o2","tag":"o2c.outro","kind":"指示","who":"","mood":"","alias":"","text":"@cue basket","when":"できたあと","file":"act2","line":65}
-{"id":"ch02-00241","part":"SCRIPT","group":"o2","tag":"o2c.outro","kind":"指示","who":"","mood":"","alias":"","text":"@set took","when":"できたあと","file":"act2","line":66}
-{"id":"ch02-03224","part":"SCRIPT","group":"o2","tag":"o2c.outro","kind":"地の文","who":"","mood":"normal","alias":"","text":"花のスプーンを いちばん上に、かごに おさめた。","when":"できたあと","file":"act2","line":67}
-{"id":"ch02-03225","part":"SCRIPT","group":"o2","tag":"o2c.outro","kind":"地の文","who":"","mood":"normal","alias":"上の階から","text":"……ありが……。","when":"できたあと","file":"act2","line":68}
-{"id":"ch02-00244","part":"SCRIPT","group":"o3","tag":"o3.goal","kind":"めあて","who":"","mood":"","alias":"","text":"びんから逃げた 声を つかまえよう","when":"","file":"act2","line":71}
-{"id":"ch02-03226","part":"SCRIPT","group":"o3","tag":"o3.go","kind":"道案内","who":"","mood":"","alias":"","text":"声をたどって 塔の二層へ","when":"","file":"act2","line":71}
-{"id":"ch02-03227","part":"SCRIPT","group":"o3","tag":"o3.intro","kind":"台詞","who":"fin","mood":"wow","alias":"","text":"小びんが しゃべってる。金色の前髪の印だけで……二十六本！","when":"はじめ","file":"act2","line":72}
-{"id":"ch02-00272","part":"SCRIPT","group":"o3","tag":"o3.intro","kind":"指示","who":"","mood":"","alias":"","text":"@cue thanks26","when":"はじめ","file":"act2","line":73}
-{"id":"ch02-03228","part":"SCRIPT","group":"o3","tag":"o3.intro","kind":"台詞","who":"axel","mood":"angry","alias":"","text":"見るなーーーーっ！！","when":"はじめ","file":"act2","line":74}
-{"id":"ch02-03229","part":"SCRIPT","group":"o3","tag":"o3.intro","kind":"台詞","who":"lotta","mood":"wow","alias":"","text":"アクセル！　朝は、塔のこと 忘れてたのに！","when":"はじめ","file":"act2","line":75}
-{"id":"ch02-03230","part":"SCRIPT","group":"o3","tag":"o3.intro","kind":"台詞","who":"axel","mood":"normal","alias":"","text":"暗くなったら 思い出したんだ。先生に、夕食に呼びにいくって……おい、そのふた！","when":"はじめ","file":"act2","line":76}
-{"id":"ch02-00268","part":"SCRIPT","group":"o3","tag":"o3b.goal","kind":"めあて","who":"","mood":"","alias":"","text":"声を聞いて、言えなかった お礼を一つ 送ろう","when":"","file":"act2","line":78}
-{"id":"ch02-00269","part":"SCRIPT","group":"o3","tag":"o3b.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"小びんの 声を聞いてみよう。","when":"一つめ","file":"act2","line":80}
-{"id":"ch02-00270","part":"SCRIPT","group":"o3","tag":"o3b.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"パンを残して 寝たふりをする子。朝に 大声で呼ぶ子。平民と呼ばれる子。","when":"二つめ","file":"act2","line":80}
-{"id":"ch02-00271","part":"SCRIPT","group":"o3","tag":"o3b.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"一つ選んで ヴェル。パンなら「どこへ」に オーケの名札を。","when":"三つめ","file":"act2","line":80}
-{"id":"ch02-03231","part":"SCRIPT","group":"o3","tag":"o3b.intro","kind":"台詞","who":"axel","mood":"think","alias":"","text":"一本だけ……ふたが ゆるんでる。聞いてしまったなら、きみに 頼む。","when":"はじめ　（進みぐあいで かわる）","file":"act2","line":79}
-{"id":"ch02-03232","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"台詞","who":"axel","mood":"normal","alias":"","text":"あとは ぼくが 書いて渡す。二十六本とも、ぼくが 言いそびれた「ありがとう」だから。","when":"できたあと","file":"act2","line":82}
-{"id":"ch02-03233","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"指示","who":"","mood":"","alias":"","text":"@set v_bread","when":"できたあと","file":"act2","line":83}
-{"id":"ch02-03234","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"指示","who":"","mood":"","alias":"","text":"@set v_seven","when":"できたあと","file":"act2","line":84}
-{"id":"ch02-03235","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"指示","who":"","mood":"","alias":"","text":"@set v_sea","when":"できたあと","file":"act2","line":85}
-{"id":"ch02-03236","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"台詞","who":"axel","mood":"think","alias":"","text":"でも、最後の一本は……ニルス、受け取れ。","when":"できたあと","file":"act2","line":86}
-{"id":"ch02-03237","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"地の文","who":"","mood":"normal","alias":"びんの声","text":"入学式の日。ロッタが きみの名前を 呼んだだろう。ぼくにも、ちゃんと聞こえていたんだ。きみの返事。","when":"できたあと","file":"act2","line":87}
-{"id":"ch02-03238","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"地の文","who":"","mood":"normal","alias":"びんの声","text":"……黙っていて、悪かった。ぼくの名前を 覚えていてくれて、ありがとう。","when":"できたあと","file":"act2","line":88}
-{"id":"ch02-03239","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"台詞","who":"nils","mood":"wow","alias":"","text":"……アクセル。","when":"できたあと","file":"act2","line":89}
-{"id":"ch02-03240","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"台詞","who":"axel","mood":"normal","alias":"","text":"なんだ。","when":"できたあと","file":"act2","line":90}
-{"id":"ch02-03241","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"台詞","who":"nils","mood":"happy","alias":"","text":"……どういたしまして。","when":"できたあと","file":"act2","line":91}
-{"id":"ch02-03242","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"指示","who":"","mood":"","alias":"","text":"@set v_hush","when":"できたあと","file":"act2","line":92}
-{"id":"ch02-03243","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"地の文","who":"","mood":"normal","alias":"","text":"ニルスは 名札帳の空欄を 指でなぞって、閉じた。","when":"できたあと","file":"act2","line":93}
-{"id":"ch02-03244","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"台詞","who":"lotta","mood":"brave","alias":"","text":"三層の戸に、鍵穴が四つ。……よし、この金具の型、取れた！","when":"できたあと","file":"act2","line":94}
-{"id":"ch02-00297","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"指示","who":"","mood":"","alias":"","text":"@set towermap","when":"できたあと","file":"act2","line":95}
-{"id":"ch02-00293","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"指示","who":"","mood":"","alias":"","text":"@cue towermap","when":"できたあと","file":"act2","line":96}
-{"id":"ch02-03245","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"台詞","who":"axel","mood":"wow","alias":"","text":"しまった！　夕食に 呼びに来たんだった！　急げ！","when":"できたあと","file":"act2","line":97}
-{"id":"ch02-03246","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"地の文","who":"","mood":"normal","alias":"","text":"帰りぎわ、ニルスが 赤い革を巻いた ハンマーを ひょいと拾った。","when":"できたあと","file":"act2","line":98}
-{"id":"ch02-00286","part":"SCRIPT","group":"o4","tag":"o4.goal","kind":"めあて","who":"","mood":"","alias":"","text":"四人で 晩ごはん","when":"","file":"act2","line":101}
-{"id":"ch02-03247","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"pupilB","mood":"happy","alias":"","text":"ほら。ちゃんと、届いたぞ。","when":"はじめ　もし sentSock","file":"act2","line":103}
-{"id":"ch02-03248","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"指示","who":"","mood":"","alias":"","text":"@set back_lostsock","when":"はじめ　ちがえば（sentSock）","file":"act2","line":105}
-{"id":"ch02-03249","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"fin","mood":"happy","alias":"","text":"オーケ、はい。これ、きみの くつ下だろ。","when":"はじめ　ちがえば（sentSock）","file":"act2","line":106}
-{"id":"ch02-03250","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"pupilB","mood":"normal","alias":"","text":"おまえら、おそい。スープ、三回 あっためたぞ。","when":"はじめ","file":"act2","line":108}
-{"id":"ch02-03251","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"lotta","mood":"wow","alias":"","text":"まだ こっち見てないのに、なんで わかったの？","when":"はじめ","file":"act2","line":109}
-{"id":"ch02-03252","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"pupilB","mood":"normal","alias":"","text":"廊下の最後で 走るのが ロッタ。戸の前で 靴の雪を落とすのが フィン。","when":"はじめ","file":"act2","line":110}
-{"id":"ch02-03253","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"pupilB","mood":"normal","alias":"","text":"一度 通り過ぎて、二人の忘れものを 取りに戻るのが、ニルス。","when":"はじめ","file":"act2","line":111}
-{"id":"ch02-03254","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"nils","mood":"normal","alias":"","text":"……きょうは、忘れてないよ。","when":"はじめ","file":"act2","line":112}
-{"id":"ch02-03255","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"lotta","mood":"wow","alias":"","text":"あっ。ハンマー。","when":"はじめ","file":"act2","line":113}
-{"id":"ch02-03256","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"nils","mood":"happy","alias":"","text":"……はい。","when":"はじめ","file":"act2","line":114}
-{"id":"ch02-03257","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"pupilB","mood":"happy","alias":"","text":"ほらな。","when":"はじめ","file":"act2","line":115}
-{"id":"ch02-03258","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"指示","who":"","mood":"","alias":"","text":"@cue soup","when":"はじめ","file":"act2","line":116}
-{"id":"ch02-00295","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"fin","mood":"think","alias":"","text":"オーケ、腕の名前、最後の線が……。","when":"はじめ","file":"act2","line":117}
-{"id":"ch02-03259","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"pupilB","mood":"normal","alias":"","text":"おれ、寝ぼけると 自分の名前が 出てこないんだ。前に 点呼で「パン」って 答えてさ。","when":"はじめ","file":"act2","line":118}
-{"id":"ch02-03761","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"lotta","mood":"laugh","alias":"","text":"はいっ、パン君！","when":"はじめ","file":"act2","line":119}
-{"id":"ch02-03760","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"pupilB","mood":"happy","alias":"","text":"だから 毎晩、ここに 書いて寝る。朝、手を上げたら、読んで 返事が できるだろ？","when":"はじめ","file":"act2","line":120}
-{"id":"ch02-03762","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"pupilB","mood":"think","alias":"","text":"……いつも 朝まで くっきりなのに。もう、最後の線が 消えかけてる。","when":"はじめ","file":"act2","line":121}
-{"id":"ch02-03260","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"地の文","who":"","mood":"normal","alias":"","text":"書き足したオーケが 食卓に戻る。片づけながら、ロッタが 四つの音を 口ずさんだ。","when":"はじめ","file":"act2","line":122}
-{"id":"ch02-03261","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"地の文","who":"","mood":"normal","alias":"","text":"秋に直した オルゴールも、同じ節で 歌いだした。","when":"はじめ　もし ch1:music","file":"act2","line":124}
-{"id":"ch02-03262","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"指示","who":"","mood":"","alias":"","text":"@cue tune","when":"はじめ","file":"act2","line":126}
-{"id":"ch02-03263","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"nils","mood":"think","alias":"","text":"塔の窓、まだ明るい。……上の人は、いつ寝るんだろう。","when":"はじめ","file":"act2","line":127}
-{"id":"ch02-03264","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"地の文","who":"","mood":"normal","alias":"","text":"ロッタが ふたつきの器を、一つ 余分に出した。","when":"はじめ","file":"act2","line":128}
-{"id":"ch02-03763","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"lotta","mood":"normal","alias":"","text":"この器なら、上まで 運んでも 冷めないかな。","when":"はじめ","file":"act2","line":129}
+{"id":"ch02-03222","part":"SCRIPT","group":"o2","tag":"o2c.outro","kind":"指示","who":"","mood":"","alias":"","text":"@set back_lostsock","when":"できたあと　もし sentSock","file":"act2","line":60}
+{"id":"ch02-03223","part":"SCRIPT","group":"o2","tag":"o2c.outro","kind":"地の文","who":"","mood":"normal","alias":"","text":"くつ下が、つま先を ぴんと伸ばして、寮のほうへ 飛んでいった。","when":"できたあと　もし sentSock","file":"act2","line":61}
+{"id":"ch02-00239","part":"SCRIPT","group":"o2","tag":"o2c.outro","kind":"指示","who":"","mood":"","alias":"","text":"@cue basket","when":"できたあと","file":"act2","line":63}
+{"id":"ch02-00241","part":"SCRIPT","group":"o2","tag":"o2c.outro","kind":"指示","who":"","mood":"","alias":"","text":"@set took","when":"できたあと","file":"act2","line":64}
+{"id":"ch02-03224","part":"SCRIPT","group":"o2","tag":"o2c.outro","kind":"地の文","who":"","mood":"normal","alias":"","text":"花のスプーンを いちばん上に、かごに おさめた。","when":"できたあと","file":"act2","line":65}
+{"id":"ch02-03225","part":"SCRIPT","group":"o2","tag":"o2c.outro","kind":"地の文","who":"","mood":"normal","alias":"上の階から","text":"……ありが……。","when":"できたあと","file":"act2","line":66}
+{"id":"ch02-00244","part":"SCRIPT","group":"o3","tag":"o3.goal","kind":"めあて","who":"","mood":"","alias":"","text":"びんから逃げた 声を つかまえよう","when":"","file":"act2","line":69}
+{"id":"ch02-03226","part":"SCRIPT","group":"o3","tag":"o3.go","kind":"道案内","who":"","mood":"","alias":"","text":"声をたどって 塔の二層へ","when":"","file":"act2","line":69}
+{"id":"ch02-03227","part":"SCRIPT","group":"o3","tag":"o3.intro","kind":"台詞","who":"fin","mood":"wow","alias":"","text":"小びんが しゃべってる。金色の前髪の印だけで……二十六本！","when":"はじめ","file":"act2","line":70}
+{"id":"ch02-03228","part":"SCRIPT","group":"o3","tag":"o3.intro","kind":"台詞","who":"axel","mood":"angry","alias":"","text":"見るなーーーーっ！！","when":"はじめ","file":"act2","line":71}
+{"id":"ch02-03229","part":"SCRIPT","group":"o3","tag":"o3.intro","kind":"台詞","who":"lotta","mood":"wow","alias":"","text":"アクセル！　朝は、塔のこと 忘れてたのに！","when":"はじめ","file":"act2","line":72}
+{"id":"ch02-03230","part":"SCRIPT","group":"o3","tag":"o3.intro","kind":"台詞","who":"axel","mood":"normal","alias":"","text":"暗くなったら 思い出したんだ。先生に、夕食に呼びにいくって……おい、そのふた！","when":"はじめ","file":"act2","line":73}
+{"id":"ch02-00268","part":"SCRIPT","group":"o3","tag":"o3b.goal","kind":"めあて","who":"","mood":"","alias":"","text":"声を聞いて、言えなかった お礼を一つ 送ろう","when":"","file":"act2","line":75}
+{"id":"ch02-00269","part":"SCRIPT","group":"o3","tag":"o3b.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"小びんの 声を聞いてみよう。","when":"一つめ","file":"act2","line":77}
+{"id":"ch02-00270","part":"SCRIPT","group":"o3","tag":"o3b.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"パンを残して 寝たふりをする子。朝に 大声で呼ぶ子。平民と呼ばれる子。","when":"二つめ","file":"act2","line":77}
+{"id":"ch02-00271","part":"SCRIPT","group":"o3","tag":"o3b.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"一つ選んで ヴェル。パンなら「どこへ」に オーケの名札を。","when":"三つめ","file":"act2","line":77}
+{"id":"ch02-03231","part":"SCRIPT","group":"o3","tag":"o3b.intro","kind":"台詞","who":"axel","mood":"think","alias":"","text":"一本だけ……ふたが ゆるんでる。聞いてしまったなら、きみに 頼む。","when":"はじめ　（進みぐあいで かわる）","file":"act2","line":76}
+{"id":"ch02-03232","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"台詞","who":"axel","mood":"normal","alias":"","text":"あとは ぼくが 書いて渡す。二十六本とも、ぼくが 言いそびれた「ありがとう」だから。","when":"できたあと","file":"act2","line":79}
+{"id":"ch02-03233","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"指示","who":"","mood":"","alias":"","text":"@set v_bread","when":"できたあと","file":"act2","line":80}
+{"id":"ch02-03234","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"指示","who":"","mood":"","alias":"","text":"@set v_seven","when":"できたあと","file":"act2","line":81}
+{"id":"ch02-03235","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"指示","who":"","mood":"","alias":"","text":"@set v_sea","when":"できたあと","file":"act2","line":82}
+{"id":"ch02-03236","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"台詞","who":"axel","mood":"think","alias":"","text":"でも、最後の一本は……ニルス、受け取れ。","when":"できたあと","file":"act2","line":83}
+{"id":"ch02-03237","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"地の文","who":"","mood":"normal","alias":"びんの声","text":"入学式の日。ロッタが きみの名前を 呼んだだろう。ぼくにも、ちゃんと聞こえていたんだ。きみの返事。","when":"できたあと","file":"act2","line":84}
+{"id":"ch02-03238","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"地の文","who":"","mood":"normal","alias":"びんの声","text":"……黙っていて、悪かった。ぼくの名前を 覚えていてくれて、ありがとう。","when":"できたあと","file":"act2","line":85}
+{"id":"ch02-03239","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"台詞","who":"nils","mood":"wow","alias":"","text":"……アクセル。","when":"できたあと","file":"act2","line":86}
+{"id":"ch02-03240","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"台詞","who":"axel","mood":"normal","alias":"","text":"なんだ。","when":"できたあと","file":"act2","line":87}
+{"id":"ch02-03241","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"台詞","who":"nils","mood":"happy","alias":"","text":"……どういたしまして。","when":"できたあと","file":"act2","line":88}
+{"id":"ch02-03242","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"指示","who":"","mood":"","alias":"","text":"@set v_hush","when":"できたあと","file":"act2","line":89}
+{"id":"ch02-03243","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"地の文","who":"","mood":"normal","alias":"","text":"ニルスは 名札帳の空欄を 指でなぞって、閉じた。","when":"できたあと","file":"act2","line":90}
+{"id":"ch02-03244","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"台詞","who":"lotta","mood":"brave","alias":"","text":"三層の戸に、鍵穴が四つ。……よし、この金具の型、取れた！","when":"できたあと","file":"act2","line":91}
+{"id":"ch02-00297","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"指示","who":"","mood":"","alias":"","text":"@set towermap","when":"できたあと","file":"act2","line":92}
+{"id":"ch02-03245","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"台詞","who":"axel","mood":"wow","alias":"","text":"しまった！　夕食に 呼びに来たんだった！　急げ！","when":"できたあと","file":"act2","line":93}
+{"id":"ch02-03246","part":"SCRIPT","group":"o3","tag":"o3b.outro","kind":"地の文","who":"","mood":"normal","alias":"","text":"帰りぎわ、ニルスが 赤い革を巻いた ハンマーを ひょいと拾った。","when":"できたあと","file":"act2","line":94}
+{"id":"ch02-00286","part":"SCRIPT","group":"o4","tag":"o4.goal","kind":"めあて","who":"","mood":"","alias":"","text":"四人で 晩ごはん","when":"","file":"act2","line":97}
+{"id":"ch02-03247","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"pupilB","mood":"happy","alias":"","text":"ほら。ちゃんと、届いたぞ。","when":"はじめ　もし sentSock","file":"act2","line":99}
+{"id":"ch02-03248","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"指示","who":"","mood":"","alias":"","text":"@set back_lostsock","when":"はじめ　ちがえば（sentSock）","file":"act2","line":101}
+{"id":"ch02-03249","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"fin","mood":"happy","alias":"","text":"オーケ、はい。これ、きみの くつ下だろ。","when":"はじめ　ちがえば（sentSock）","file":"act2","line":102}
+{"id":"ch02-03250","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"pupilB","mood":"normal","alias":"","text":"おまえら、おそい。スープ、三回 あっためたぞ。","when":"はじめ","file":"act2","line":104}
+{"id":"ch02-03251","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"lotta","mood":"wow","alias":"","text":"まだ こっち見てないのに、なんで わかったの？","when":"はじめ","file":"act2","line":105}
+{"id":"ch02-03252","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"pupilB","mood":"normal","alias":"","text":"廊下の最後で 走るのが ロッタ。戸の前で 靴の雪を落とすのが フィン。","when":"はじめ","file":"act2","line":106}
+{"id":"ch02-03253","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"pupilB","mood":"normal","alias":"","text":"一度 通り過ぎて、二人の忘れものを 取りに戻るのが、ニルス。","when":"はじめ","file":"act2","line":107}
+{"id":"ch02-03254","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"nils","mood":"normal","alias":"","text":"……きょうは、忘れてないよ。","when":"はじめ","file":"act2","line":108}
+{"id":"ch02-03255","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"lotta","mood":"wow","alias":"","text":"あっ。ハンマー。","when":"はじめ","file":"act2","line":109}
+{"id":"ch02-03256","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"nils","mood":"happy","alias":"","text":"……はい。","when":"はじめ","file":"act2","line":110}
+{"id":"ch02-03257","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"pupilB","mood":"happy","alias":"","text":"ほらな。","when":"はじめ","file":"act2","line":111}
+{"id":"ch02-03258","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"指示","who":"","mood":"","alias":"","text":"@cue soup","when":"はじめ","file":"act2","line":112}
+{"id":"ch02-00295","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"fin","mood":"think","alias":"","text":"オーケ、腕の名前、最後の線が……。","when":"はじめ","file":"act2","line":113}
+{"id":"ch02-03259","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"pupilB","mood":"normal","alias":"","text":"おれ、寝ぼけると 自分の名前が 出てこないんだ。前に 点呼で「パン」って 答えてさ。","when":"はじめ","file":"act2","line":114}
+{"id":"ch02-03761","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"lotta","mood":"laugh","alias":"","text":"はいっ、パン君！","when":"はじめ","file":"act2","line":115}
+{"id":"ch02-03760","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"pupilB","mood":"happy","alias":"","text":"だから 毎晩、ここに 書いて寝る。朝、手を上げたら、読んで 返事が できるだろ？","when":"はじめ","file":"act2","line":116}
+{"id":"ch02-03762","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"pupilB","mood":"think","alias":"","text":"……いつも 朝まで くっきりなのに。もう、最後の線が 消えかけてる。","when":"はじめ","file":"act2","line":117}
+{"id":"ch02-03260","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"地の文","who":"","mood":"normal","alias":"","text":"書き足したオーケが 食卓に戻る。片づけながら、ロッタが 四つの音を 口ずさんだ。","when":"はじめ","file":"act2","line":118}
+{"id":"ch02-03261","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"地の文","who":"","mood":"normal","alias":"","text":"秋に直した オルゴールも、同じ節で 歌いだした。","when":"はじめ　もし ch1:music","file":"act2","line":120}
+{"id":"ch02-03262","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"指示","who":"","mood":"","alias":"","text":"@cue tune","when":"はじめ","file":"act2","line":122}
+{"id":"ch02-03263","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"nils","mood":"think","alias":"","text":"塔の窓、まだ明るい。……上の人は、いつ寝るんだろう。","when":"はじめ","file":"act2","line":123}
+{"id":"ch02-03264","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"地の文","who":"","mood":"normal","alias":"","text":"ロッタが ふたつきの器を、一つ 余分に出した。","when":"はじめ","file":"act2","line":124}
+{"id":"ch02-03763","part":"SCRIPT","group":"o4","tag":"o4.intro","kind":"台詞","who":"lotta","mood":"normal","alias":"","text":"この器なら、上まで 運んでも 冷めないかな。","when":"はじめ","file":"act2","line":125}
 {"id":"ch02-03791","part":"SCRIPT","group":"m1","tag":"m1.goal","kind":"めあて","who":"","mood":"","alias":"","text":"うすれた本に 見出しの字を 返そう","when":"（進みぐあいで かわる）","file":"act3","line":14}
 {"id":"ch02-03265","part":"SCRIPT","group":"m1","tag":"m1.goal","kind":"めあて","who":"","mood":"","alias":"","text":"星の どれかに さわって 三つとも 仕上げよう","when":"（進みぐあいで かわる）","file":"act3","line":14}
 {"id":"ch02-03266","part":"SCRIPT","group":"m1","tag":"m1.goal","kind":"めあて","who":"","mood":"","alias":"","text":"火を使わずに 紙の星を 光らせよう","when":"（進みぐあいで かわる）","file":"act3","line":14}
@@ -439,7 +435,7 @@
 {"id":"ch02-03367","part":"SCRIPT","group":"j2","tag":"j2.outro","kind":"指示","who":"","mood":"","alias":"","text":"@cue family","when":"できたあと","file":"act4","line":57}
 {"id":"ch02-04091","part":"SCRIPT","group":"j2","tag":"j2.outro","kind":"地の文","who":"","mood":"normal","alias":"","text":"手綱を 置いて、父さんが そりから 飛び降りた。母さんの 両手が、フィンの頬の雪を ぬぐった。","when":"できたあと","file":"act4","line":58}
 {"id":"ch02-03370","part":"SCRIPT","group":"j2","tag":"j2.outro","kind":"指示","who":"","mood":"","alias":"","text":"@cue maren_run","when":"できたあと","file":"act4","line":59}
-{"id":"ch02-03371","part":"SCRIPT","group":"j2","tag":"j2.outro","kind":"台詞","who":"maren","mood":"happy","alias":"","text":"ニルス！","when":"できたあと","file":"act2","line":41}
+{"id":"ch02-03371","part":"SCRIPT","group":"j2","tag":"j2.outro","kind":"台詞","who":"maren","mood":"happy","alias":"","text":"ニルス！","when":"できたあと","file":"act2","line":40}
 {"id":"ch02-03372","part":"SCRIPT","group":"j2","tag":"j2.outro","kind":"台詞","who":"nils","mood":"happy","alias":"","text":"……母さん。","when":"できたあと","file":"act4","line":61}
 {"id":"ch02-03373","part":"SCRIPT","group":"j2","tag":"j2.outro","kind":"台詞","who":"lamper","mood":"happy","alias":"","text":"今年の灯り番は、ずいぶん 頼もしいなあ。","when":"できたあと","file":"act4","line":62}
 {"id":"ch02-03374","part":"SCRIPT","group":"j3","tag":"j3.goal","kind":"めあて","who":"","mood":"","alias":"","text":"家族に 見せたい魔法を 唱えよう","when":"","file":"act4","line":65}
@@ -528,7 +524,7 @@
 {"id":"ch02-03430","part":"SCRIPT","group":"j5","tag":"j5b.outro","kind":"指示","who":"","mood":"","alias":"","text":"@st guestbook signed 1","when":"できたあと","file":"act5","line":45}
 {"id":"ch02-03431","part":"SCRIPT","group":"j5","tag":"j5b.outro","kind":"指示","who":"","mood":"","alias":"","text":"@cue clasp","when":"できたあと","file":"act5","line":46}
 {"id":"ch02-03432","part":"SCRIPT","group":"j5","tag":"j5b.outro","kind":"地の文","who":"","mood":"normal","alias":"","text":"三人が 名前を書いた。最後に ニルスが 札をかざすと、銀の留め金に 字と重なって 顔が映った。","when":"できたあと","file":"act5","line":47}
-{"id":"ch02-03433","part":"SCRIPT","group":"j5","tag":"j5b.outro","kind":"地の文","who":"","mood":"normal","alias":"名の塔","text":"ニルス。","when":"できたあと","file":"act2","line":37}
+{"id":"ch02-03433","part":"SCRIPT","group":"j5","tag":"j5b.outro","kind":"地の文","who":"","mood":"normal","alias":"名の塔","text":"ニルス。","when":"できたあと","file":"act2","line":36}
 {"id":"ch02-03434","part":"SCRIPT","group":"j5","tag":"j5b.outro","kind":"台詞","who":"nils","mood":"happy","alias":"","text":"……はい。","when":"できたあと","file":"act5","line":49}
 {"id":"ch02-00600","part":"SCRIPT","group":"j5","tag":"j5b.outro","kind":"台詞","who":"lotta","mood":"happy","alias":"","text":"今度は、一度で 呼んだね。","when":"できたあと","file":"act5","line":50}
 {"id":"ch02-03774","part":"SCRIPT","group":"j5","tag":"j5b.outro","kind":"台詞","who":"fin","mood":"happy","alias":"","text":"上の階に 灯りがもれたよ。スープ、あったかいうちに 届けよう。","when":"できたあと","file":"act5","line":51}
@@ -959,7 +955,6 @@
 {"id":"ch02-00999","part":"OPTIONAL","group":"tags","tag":"tag.lotta","kind":"おぼえ書き","who":"","mood":"","alias":"","text":"じいさまの歌を、三百番まで 歌える。","when":"","file":"tags","line":16}
 {"id":"ch02-01000","part":"OPTIONAL","group":"tags","tag":"tag.lotta","kind":"おぼえ書き","who":"","mood":"","alias":"","text":"氷の上で、一度も ころばない。","when":"","file":"tags","line":16}
 {"id":"ch02-03918","part":"OPTIONAL","group":"tags","tag":"tag.lotta.ask","kind":"台詞","who":"lotta","mood":"laugh","alias":"","text":"まかせて！　いちばん 大きく 書くからね！","when":"名札を書いてもらう","file":"tags","line":15}
-{"id":"ch02-03919","part":"OPTIONAL","group":"tags","tag":"tag.lotta.ask","kind":"指示","who":"","mood":"","alias":"","text":"@cue lottaTag","when":"名札を書いてもらう","file":"tags","line":15}
 {"id":"ch02-03920","part":"OPTIONAL","group":"tags","tag":"tag.lotta.ask","kind":"地の文","who":"","mood":"normal","alias":"","text":"「ロッ」で、紙が いっぱいに なった。「タ」は、半分 はみだした。","when":"名札を書いてもらう","file":"tags","line":15}
 {"id":"ch02-03921","part":"OPTIONAL","group":"tags","tag":"tag.lotta.ask","kind":"台詞","who":"nils","mood":"smile","alias":"","text":"……「タ」の 続き、机に 書いてあるよ。","when":"名札を書いてもらう","file":"tags","line":15}
 {"id":"ch02-01001","part":"OPTIONAL","group":"tags","tag":"tag.fin","kind":"名札","who":"","mood":"","alias":"","text":"フィン","when":"w4　談話室","file":"tags","line":17}
@@ -969,9 +964,8 @@
 {"id":"ch02-01005","part":"OPTIONAL","group":"tags","tag":"tag.fin","kind":"おぼえ書き","who":"","mood":"","alias":"","text":"十七歳の 誕生日は、冬至の夜。","when":"","file":"tags","line":19}
 {"id":"ch02-01006","part":"OPTIONAL","group":"tags","tag":"tag.fin","kind":"おぼえ書き","who":"","mood":"","alias":"","text":"港の 父さんと 母さんは、船大工。","when":"","file":"tags","line":19}
 {"id":"ch02-03922","part":"OPTIONAL","group":"tags","tag":"tag.fin.ask","kind":"台詞","who":"fin","mood":"think","alias":"","text":"自分の名前か。……なんだか、きんちょうする。","when":"名札を書いてもらう","file":"tags","line":18}
-{"id":"ch02-03923","part":"OPTIONAL","group":"tags","tag":"tag.fin.ask","kind":"指示","who":"","mood":"","alias":"","text":"@cue finTag","when":"名札を書いてもらう","file":"tags","line":18}
 {"id":"ch02-03924","part":"OPTIONAL","group":"tags","tag":"tag.fin.ask","kind":"地の文","who":"","mood":"normal","alias":"","text":"一画ずつ ていねいに。それでも、字は 少し ふるえた。","when":"名札を書いてもらう","file":"tags","line":18}
-{"id":"ch02-03925","part":"OPTIONAL","group":"tags","tag":"tag.fin.ask","kind":"台詞","who":"lotta","mood":"think","alias":"","text":"横のこれ、おたまじゃくし？","when":"名札を書いてもらう","file":"tags","line":18}
+{"id":"ch02-03925","part":"OPTIONAL","group":"tags","tag":"tag.fin.ask","kind":"台詞","who":"lotta","mood":"think","alias":"","text":"名前の 横の絵、おたまじゃくし？","when":"名札を書いてもらう","file":"tags","line":18}
 {"id":"ch02-03926","part":"OPTIONAL","group":"tags","tag":"tag.fin.ask","kind":"台詞","who":"fin","mood":"shy","alias":"","text":"……スプーン。","when":"名札を書いてもらう","file":"tags","line":18}
 {"id":"ch02-01007","part":"OPTIONAL","group":"tags","tag":"tag.morten","kind":"名札","who":"","mood":"","alias":"","text":"モルテン","when":"w5　ウル語教室","file":"tags","line":20}
 {"id":"ch02-01008","part":"OPTIONAL","group":"tags","tag":"tag.morten","kind":"字の様子","who":"","mood":"","alias":"","text":"まるくて、パンくずの ついた字","when":"","file":"tags","line":20}

@@ -13,7 +13,7 @@
     const start=beat();
     I.lineFrame=g=>{
       const t=H.opts.calm?2:Math.max(0,beat()-start)*rate();
-      I.window(g,1,()=>draw(g,t));
+      draw(g,t);
     };
   }
 
@@ -29,23 +29,18 @@
     poly(g,a,null,'#fff1b0',2.8);
     star(g,x-3,y-3,r*.48,'white',.05);
   }
-  function crown(g,t,restored){
-    const u=restored?part(t,.08,.51):0;
-    // 七本目は紫の塔。針金の先と噴水の星を合わせる。
-    at(g,-67,98,5.2,0,()=>ObjectArt.paint(g,'lostcrown',1,
-      {state:'normal',role:'target',lod:2,mag:1,dark:false,calm:true,t:1.3}));
-    line(g,[[114,-10],[123,-48],[121,-57]],'#502b4d',8);
-    line(g,[[114,-10],[123,-48],[121,-57]],'#ffe095',4);
-    if(restored){
-      const x=232-111*u,y=-100+35*u;
-      glassStar(g,x,y,36);
-      at(g,x+26-10*part(t,.6,.5),y+9,1,0,()=>{
-        p(g,'M318 21Q222-13 176-9L30-22Q8-24-2-12Q-16 14 16 18L100 32L83 51Q76 68 99 78L155 110L241 99L316 156Z',
-          lg(g,110,-18,111,111,'#fff2d4','#ffc899','#bc6661'),ink,5);
-        e(g,15,-2,14,10,'#ffe7cb','#dc967e',2);
-        p(g,'M98 31L137 41M89 48L130 65M116 16L119 26',null,'#af6254',3);
-      });
-    }else star(g,121,-55,7,cream);
+  function crown(g,t){
+    const teacher=w.g('odile');
+    if(!teacher)return;
+    const b=G.box(teacher),u=part(t,0,.53),x=b.x+b.h*.083,y=b.y-b.h*.96;
+    at(g,x+49*(1-u),y-24*(1-u),1,0,()=>{
+      glow(g,0,0,58,'#ffe88c',.92);
+      glassStar(g,0,0,14);
+      for(let i=0;i<5;i++){
+        const a=i*Math.PI*.4,r=22+15*u;
+        star(g,r*Math.sin(a),r*Math.cos(a),3+(i%2)*3,cream);
+      }
+    });
   }
   function paws(g,t){
     const shade=lg(g,0,-102,0,128,'#794146','#512643','#291933');
@@ -76,7 +71,7 @@
     if(!q.text)return;
     const text=q.text;
     if(w.step==='j3'&&q.who==='nils'&&text.includes('半分こ'))B.art.hands?.line('share');
-    if(W.place==='hall'&&text.includes('七本目'))insert((g,t)=>crown(g,t,w.F('m_star')));
+    if(W.place==='hall'&&w.F('m_star')&&text.includes('星を つけた 七本目'))insert(crown);
     if(W.place==='class'&&text.includes('黒板に'))B.holdBoard=false;
     if(W.place==='court'){
       if(text.includes('六人が いっせいに'))replyAt=beat();
@@ -85,7 +80,12 @@
     if(W.place==='town'){
       const n=text.includes('屋根の雪が')?1:/樽の|空の樽/.test(text)?2:text.includes('はしごの てっぺん')?3:0;
       if(n && w.F('q_kittens'))kit={n,at:beat()};
-      if(text.includes('フィンの帳面に'))insert(paws);
+      if(text.includes('フィンの帳面に'))insert((g,t)=>{
+        const cat=w.g('mike');
+        if(!cat)return;
+        const b=G.box(cat);
+        at(g,b.x+161,b.y-96,.51,-.05,()=>paws(g,t));
+      });
     }
     if(W.place==='hill'&&text.includes('ころがりだした')){
       const o=w.g('korobi');
@@ -93,6 +93,7 @@
     }
   };
   B.endDetail=()=>{
+    if(B.art.followPaper){G.look();B.art.followPaper=false;}
     B.peeking=null;kit=null;
     if(leaving)leaving.done=true;
   };

@@ -91,6 +91,7 @@ window.WinterPeople = ((P,U,M,F,A)=>{
    if(action==='reach')Object.assign(v,{action:'carry',tether:a,expression:{from:'worry',to:'smile',weight:a}});
    if(action==='listen')Object.assign(v,{action:'think',expression:{from:'normal',to:'worry',weight:a},look:.9*a});
    if(action==='glide')Object.assign(v,{action:'walk',expression:{from:'normal',to:'happy',weight:a},gear:false,clock:t*.48});
+   if(opt.adjustArms)v.adjustArms=opt.adjustArms;
    const model=M.draw(c,id,0,0,h,v);
    // 見開き本は第一章の支え手専用の袖口を通る。同じ肘と手首から毛皮を重ねる。
    if(id==='nils'&&v.outfit&&v.gear&&['hug','read','open','page','close','cast'].includes(v.action)){

@@ -35,9 +35,11 @@
       p(g,d,null,ink,5.8);p(g,d,null,ribbons[id],3.4);e(g,7,-2,2.6,2.6,gold);
     });
     // ニルスが拾った小槌。立ち位置からの固定差ではなく袖口の先へ。
-    if(id==='nils'&&W.place==='tw2'&&w.step==='o3b'&&w.F('towermap')||
-      id===(A.handed?'lotta':'nils')&&W.place==='lounge'&&w.step==='o4'&&!A.served){
-      at(g,a.x,a.y+9,.87,.59,()=>{
+    if(id==='nils'&&W.place==='tw2'&&w.step==='o3b'&&w.F('towermap'))mallet(g,a.x,a.y,.87,.59);
+  };
+  const grips={};
+  function mallet(g,x,y,k,angle){
+      at(g,x,y+9,k,angle,()=>{
         rr(g,-7,-46,14,78,4,metal(g,-7,14),rim,2);
         rr(g,-7,-19,14,44,3,'#aa3647',rim,2);
         for(let i=-17;i<23;i+=7)line(g,[[-6,i],[6,i+3]],'#ff9473',1.8);
@@ -45,11 +47,37 @@
         bead(g,0,-52,5,honey);
         for(let i=-1;i<=1;i++)e(g,1,i*5,8-i,3.6,'#ffc491','#914a42',1);
       });
-    }
+  }
+  // 同じ手の原画を肩から動かす。受け手が触れるまでは渡し手が重さを支える。
+  A.hammerPose=(g,e)=>{
+    if(W.place!=='lounge'||w.step!=='o4'||A.served||!['nils','lotta'].includes(e.id)||e.portrait)return;
+    const giver=e.id==='nils',side=(giver?1:-1)*(e.flip?-1:1);
+    const u=A.handed?1:A.transfer?.()||0;
+    const reach=H.ease(H.clamp((giver?u:u-.07)/.39,0,1))*(1-H.ease(H.clamp((u-(giver?.51:.58))/.42,0,1)));
+    return {
+      adjustArms(arms){
+        const arm=arms.find(m=>m.s===side);
+        const mix=(v,end)=>H.lerp(v,end,reach);
+        Object.assign(arm,{x:mix(arm.x,292),y:mix(arm.y,giver?470:427),ex:mix(arm.ex,202),
+          ey:mix(arm.ey,482),roll:mix(arm.roll,-1.45),front:true,hip:0,hand:''});
+      },
+      grip(pts){
+        const local=side===1?pts.hand:pts.grip;
+        grips[e.id]=G.matrix.inverse().multiply(g.getTransform()).transformPoint(local);
+      }
+    };
   };
+  function passHammer(g){
+    const {nils:a,lotta:b}=grips;
+    if(!a||!b)return;
+    const u=A.handed?1:A.transfer?.()||0;
+    const f=H.ease(H.clamp((u-.42)/.17,0,1)),x=H.lerp(a.x,b.x,f),y=H.lerp(a.y,b.y+7,f);
+    glowAt(g,x,y-36,57,sin(PI*u)*.7);
+    mallet(g,x,y-9,.87,.38-.73*u);
+  }
   // 同じ編み目を選択判定のたびに描き直さず、水滴だけを手前に動かす。
   const pieces=new Map(),shades=new Map();
-  A.clearRoom=()=>{A.approach=null;vista=null;pieces.clear();shades.clear();A.resetLantern?.();A.served=A.handed=false;};
+  A.clearRoom=()=>{A.approach=null;vista=null;pieces.clear();shades.clear();A.resetLantern?.();delete grips.nils;delete grips.lotta;A.transfer=A.unfold=null;A.served=A.handed=false;};
   function knit(g,q,t){
     const key=q.kind+'/'+q.d.owner+'/'+!!q.s.wet;
     let tile=pieces.get(key);
@@ -856,7 +884,7 @@
     if(door&&!door.s.hid&&(!A.dusk||A.dusk.u>.73)){
       const b=G.box(door);
 
-      if(w.F('doorOpen')){
+      if(w.F('doorOpen')&&(step!=='o1c'||door.imprint)){
         const first=step==='o1c'&&!H.opts.calm;
         if(door.printTime==null)door.printTime=t;
         const s=G.scaleOf?.(door)??1;
@@ -864,11 +892,12 @@
           p(g,'M-87-9H87L94 7H-94Z',low(g,-9,16,'#9799be','#646089'),ink,1.7);
           p(g,'M-91 6H91',null,'#ece7cb',1.4);
           for(let i=0;i<3;i++){
-            const k=first?H.clamp((t-door.printTime)*H.speed*4-i*.65,0,1):1;
+            const k=first?H.clamp((t-door.printTime)*H.speed*3-i*.82,0,1):1;
             if(!k)continue;
-            at(g,(i-1)*36,3,[.79,.54],.12*(i-1),()=>{
+            at(g,(i-1)*48,-2,[1.09,.87],.12*(i-1),()=>{
               g.globalAlpha*=k;
-              glowAt(g,0,-5,25,first?1.2:.46);
+              glowAt(g,0,-5,31,first?1.2:.46);
+              line(g,[[-9,6],[7,6]],ribbons[['fin','lotta','nils'][i]],5);
               p(g,'M-6 5Q-10 4-15-5Q-15-10-11-7L-8-4L-10-16Q-9-21-6-17L-4-9V-20Q-2-24 0-20L1-10L2-19Q5-22 6-18V-9L8-15Q12-18 12-13L9 0Q5 7-6 5Z',gold,rim,1.3);
             });
           }
@@ -897,6 +926,13 @@
     if(id==='tw7'&&step==='j7b'&&!w.F('dawn')){
       const {lift,carry,leave}=A.towerServing(),x=481+633*carry,y=512+27*carry+8*sin(PI*carry);
       bowl(g,x,y,.91,t,!lift);
+      if(leave>0)at(g,x,y-25,1,0,()=>{
+        g.globalAlpha*=leave;
+        for(const s of [-1,1]){
+          const dx=H.opts.calm?0:7*sin(t*2+s);
+          p(g,'M'+(s*11)+'-8 Q-6-39 26-62 T'+(64+dx)+'-128',null,'#fff6dc82',4);
+        }
+      });
       if(lift>0&&carry<1)at(g,481-85*lift+608*carry,482+11*lift+27*carry,.91,-.58*lift,()=>{
         g.globalAlpha*=1-carry;
         e(g,0,0,38,15,'#ffecad',rim,2);bead(g,0,-16,7);
@@ -908,6 +944,7 @@
         for(let i=0;i<3;i++)e(g,i*4-4,-3+i*3,9,3.7,'#ffdcaa','#8b4c3a',1);
       });
     }
+    if(id==='lounge'&&step==='o4'&&!A.served)passHammer(g);
     A.lanternOver?.(g,t,style);
     if((id==='lounge'&&['x1b','xx'].includes(step))||(id==='class'&&['x2','xx'].includes(step))){
       for(let i=0;i<6;i++){
@@ -1082,52 +1119,6 @@
     const beat=A.beat(1150);
     H.illustrations.lineFrame=g=>H.illustrations.window(g,1,()=>frostView(g,1,H.ease(beat())));
   };
-  // フィンとロッタの一枚。描き終えるまで、筆跡と手を同じ点から動かす。
-  const own={
-    fin:{strokes:[
-      [[-122,-37],[-100,-39],[-74,-41],[-78,-14],[-92,15],[-116,34]],
-      [[-21,-22],[-33,-8],[-49,3]],[[-34,-5],[-33,13],[-34,34]],
-      [[43,-32],[56,-22],[65,-14]],[[96,-33],[84,-4],[63,19],[40,31]]
-    ],width:6,tilt:-.018,shake:1.7},
-    lotta:{strokes:[
-      [[-186,-64],[-187,0],[-182,62]],[[-186,-62],[-120,-67],[-64,-62],[-66,2],[-69,60]],[[-183,58],[-122,60],[-66,57]],
-      [[-26,-16],[-17,3]],[[3,-22],[11,-4]],[[50,-24],[37,16],[5,45]],
-      [[140,-76],[120,-37],[88,-6]],[[130,-56],[184,-60],[240,-63],[214,-8],[162,68]],[[138,-16],[170,2],[196,20]]
-    ],width:10.5,tilt:.03,shake:0}
-  };
-  const seal={fin:()=>{},lotta:()=>{}};
-  seal.fin=(g,a)=>at(g,150,74,1,-.5,()=>{
-    g.globalAlpha*=a;
-    p(g,'M-4-26Q-17-25-16-9Q-15 4-3 5Q9 4 10-9Q11-25-4-26Z',null,'#41203e',4);
-    p(g,'M-3 5L-2 37M-9-15Q-9-20-4-20',null,'#41203e',4);
-  });
-  seal.lotta=(g,a)=>at(g,-166,97,.8,.12,()=>{
-    g.globalAlpha*=a;
-    p(g,'M-20-16H19V-1H-20ZM-4-1V31H4V-1',null,'#41203e',5.5);
-  });
-  function ownTag(g,id,u){
-    const q=own[id],n=H.clamp((u-.06)/.72,0,1)*q.strokes.length;
-    let tip=null;
-    const write=()=>at(g,0,0,1,q.tilt,()=>{
-      for(const [i,base] of q.strokes.entries()){
-        const f=H.clamp((n-i)*1.14,0,1)*(base.length-1);
-        if(!f)break;
-        const pts=base.map(([x,y],j)=>[x+q.shake*sin(i*5+j*3.1),y+q.shake*cos(i*3+j*4.7)]);
-        const j=Math.min(Math.floor(f),base.length-2);
-        tip=[H.lerp(pts[j][0],pts[j+1][0],f-j),H.lerp(pts[j][1],pts[j+1][1],f-j)];
-        line(g,pts.slice(0,j+1).concat([tip]),'#41203e',q.width);
-      }
-    });
-    // ロッタの最後の一字は、紙を越えて机へ続く。
-    p(g,'M-400-170H400V170H-400Z',low(g,-170,340,'#6d3a3c','#9c5a44','#5a2c3b'));
-    for(let i=0;i<7;i++)p(g,'M-400'+(-134+46*i)+'Q-120'+(-150+46*i)+' 90'+(-132+46*i)+'T400'+(-140+46*i),null,'#4c243844',3);
-    nameSheet(g,0,0,false);
-    write();
-    const done=H.clamp((u-.8)*7,0,1);
-    if(done)g.save(),seal[id](g,done),g.restore();
-    if(tip&&done<1)at(g,tip[0]+150*done,tip[1]-230*done,1.02,-.03,()=>penHand(g));
-  }
-  A.ownTag=(g,id,u)=>ownTag(g,id,u);
   function nameSheet(g,grip=0,fade=0,oke=true){
     at(g,-3,1,[1-.105*grip,1],-.063+.035*grip,()=>{
       const sheet='M-220-108Q-220-124-198-124H201Q222-124 222-104L222 98Q222 120 201 120H-199Q-220 119-220 101Z';
@@ -1283,13 +1274,20 @@
     const b=NorthPaint.brush(g,96);
     if(id==='letters'){
       for(const blue of [false,true]){
-        const f=H.ease(H.clamp((u-(blue?.13:0))*5,0,1)),s=blue?1:-1;
-        paperFrame(g,s*178,36*(1-f),.954,s*(.054+.14*(1-f)),()=>{
+        const child=w.g(blue?'nils':'fin');
+        if(!child)continue;
+        const b=G.box(child);
+        const f=H.ease(H.clamp((u-(blue?.13:0))*5,0,1)),s=blue?-1:1;
+        paperFrame(g,b.x+s*(28+15*f),b.y-45-30*f,[.54,.54*(.18+.82*f)],s*(.054+.14*(1-f)),()=>{
           D.sled(g,blue,1,0,48,.185,0,{right:!blue,wind:0});
           for(let i=0;i<2;i++){
             const x=-126,y=65+i*14;
             p(g,'M'+x+' '+y+'q16-7 35-1t31-2t35 2m9 0q13-6 24 0t20-2'+(i?'':'m10 0q29-6 75 1'),null,'#915345a6',2);
           }
+          for(const side of [-1,1])at(g,side*174,24,[side,1],-.09,()=>{
+            e(g,5,0,14,22,'#ec9459','#6e3731',3);
+            rr(g,-22,-13,34,19,9,low(g,-12,18,'#ffebbb','#e89369'),rim,2.4);
+          });
           letter(g,blue?'マーレン':'エイナル',64,111,28);
           e(g,-117,93,16,16,low(g,77,32,blue?'#5672ba':'#c44139',blue?'#1a285d':'#751e30'),rim,2);
           star(g,-117,93,10,gold);
@@ -1301,12 +1299,19 @@
         for(let i=0;i<3;i++)letter(g,['フィン','ロッタ','ニルス'][i],0,-51+i*67,37);
       });
       clasp(g,26,-6,2.18);
+      rr(g,83,-151,241,295,41,shine(g,83,240,'#7791ba','#fff','#8aaccb','#e7f8ff'),ink,4);
       rr(g,92,-143,222,279,34,'#304368',gilt,4);
       g.save();g.clip();g.globalAlpha*=H.clamp(u*3,0,1);
-      at(g,204,247,1.5,0,()=>WinterCreatures.draw(g,'mirrorNils',2.4,'idle'));
+      // 字のある行から銀の面へ。頬の下縁に筆跡が重なる。
+      at(g,204,503,2.32,0,()=>WinterCreatures.draw(g,'mirrorNils',2.4,'idle'));
+      const reflection=H.ease(H.clamp((u-.16)*2.35,0,1));
+      g.fillStyle=low(g,22,114,'#20366200','#182748d9','#263d63');
+      g.fillRect(92,22,224,116);
+      g.globalAlpha*=reflection;
+      letter(g,'ニルス',203,100,51,'#fffbe5');
+      p(g,'M94-115L149-144H197L94-41ZM170-144H214L94-13V-35Z','#e8fcff45');
       g.restore();
     }
-    if(id==='dutySheet')A.dutySheet(g,u);
     if(id==='chest'||id==='wick')token(g,id,u);
     if(id==='blizzard')road(g,u);
     if(id==='meal'){
@@ -1327,18 +1332,32 @@
       b.fill(-390,-195,780,390,b.vert(-162,322,'#132145','#4e68a6','#202d51'));
       e(g,101,-75,35,35,white);glowAt(g,96,-70,83,.41);
       for(let i=0;i<120;i++)e(g,b.rand()*762-380,151-b.rand()*161,4+b.rand()*50,1.6,'#c3efff45');
-      g.globalAlpha*=.71*sin(PI*u);at(g,0,0,[1,-1],0,()=>village(g,0,-9,.69,true));
+      // 海面の向こうへ細くなる月の道。遠くの岬の下に小さく家の明かり。
+      p(g,'M-390 0H390V195H-390Z',low(g,0,195,'#75bfe4','#275693','#14264c'));
+      p(g,'M-360 0L-236-34L-185-25L-163-38L-112-15L-44-7L7 1Z','#233052');
+      at(g,-124,-4,.17,0,()=>village(g,0,0,1,true));
+      for(let i=0;i<59;i++){
+        const y=i*3,x=101+sin(i*11+u*5)*(8+y*.22);
+        e(g,x,y,9+b.rand()*(13+y*.18),1.6,'#ffeab5bd');
+      }
+      for(let j=0;j<8;j++){
+        const y=12+j*j*3;
+        for(let i=-3;i<=2;i++)at(g,i*132+23*sin(j+u*4),y,1,0,()=>{
+          p(g,'M0 0q22-7 44 0t39 0t44-1',null,'#b5efff86',1+j*.38);
+        });
+      }
       for(let j=0;j<52;j++){
         const x=(b.rand()-.5)*545+9*sin(j+3*u),y=b.rand()*144;
         e(g,x,y,12+b.rand()*37,1+b.rand()*.6,j%5?'#3c5393ad':'#d5eefff2');
       }
     }
   }
+  A.letters=(g,u)=>closeUp(g,'letters',u);
+  A.seascape=(g,u)=>closeUp(g,'sea',u);
   // 採用した手元の挿絵は制作室と同じ原画を、金枠の中だけに描く。
   // 原画は座標を初期化するので専用の画布を一枚だけ持つ。会話待ちでは最後の絵を使い回す。
-  if(window.HandStudy?.has&&HandStudy.write&&HandStudy.paper&&['043','087','090'].every(HandStudy.has)){
+  if(window.HandStudy?.has&&HandStudy.write&&HandStudy.paper&&['087','090'].every(HandStudy.has)){
     const cuts={
-      hammer:{key:'043',ms:2400,total:2400},
       cheek:{key:'061',ms:3000,total:3000},
       share:{key:'063',ms:2400,total:2400},
       sign:{key:'067',ms:3000,total:3000},
@@ -1358,8 +1377,7 @@
       const cut=cuts[id];
       const u=H.opts.calm?(t>.56?1:0):t*cut.ms/cut.total;
       // 署名は札をとじてから中庭へ戻す。演出軽減では完成した札を見せる。
-      const alpha=id==='sign'?(H.opts.calm?1:1-HandStudy.ramp(u*3,2.58,2.91))
-        :id==='writeArm'||id==='bleach'?Math.min(1,t*9):1;
+      const alpha=id==='writeArm'||id==='bleach'?Math.min(1,t*9):1;
       if(!alpha)return;
       if(!buffer)buffer=P.canvas(1024,512).getContext('2d');
       if(last!==cut||position!==u){
@@ -1373,12 +1391,10 @@
   }
   A.cut=(g,id,t)=>{
     if(A.hands?.cuts[id])return A.hands.draw(g,id,t);
-    if(['firstTag','bleach','soup','writeArm','awake','frost','finTag','lottaTag'].includes(id)){
+    if(['firstTag','bleach','soup','writeArm','awake'].includes(id)){
       const u=H.opts.calm?(t>.56?1:0):t;
       H.illustrations.window(g,Math.min(1,t*9),()=>{
-        if(id==='frost')frostView(g,u);
-        else if(id==='finTag'||id==='lottaTag')ownTag(g,id.slice(0,-3),u);
-        else if(id==='firstTag'||id==='bleach')card(g,id==='bleach',u);
+        if(id==='firstTag'||id==='bleach')card(g,id==='bleach',u);
         else armView(g,id,u);
       });
       return;
@@ -1388,6 +1404,6 @@
     if(id==='tune'){
       at(g,800,260,1,0,()=>music(g,u));return;
     }
-    H.illustrations.window(g,H.clamp(Math.min(t*8,14-14*t),0,1),()=>closeUp(g,id,u));
+    H.illustrations.window(g,H.clamp(Math.min(id==='chest'?1:t*8,14-14*t),0,1),()=>closeUp(g,id,u));
   };
 })(HV,Ch2,HV.winter);

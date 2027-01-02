@@ -35,11 +35,11 @@ def check(browser, url):
     version = page.locator('meta[name=version]').get_attribute('content')
     title = page.locator('.ttl .version').text_content()
     print(browser.version, page.url, version, title, flush=True)
-    assert version == '0.8.10' and title.endswith('v' + version)
+    assert version == '0.8.12' and title.endswith('v' + version)
     assert page.evaluate('HV.flow.ready() && Ch2.scenes.length===23 && Ch2.parts().length===46')
     assert page.evaluate("""() => {
       const cuts=HV.winter.art.hands?.cuts;
-      return cuts && ['hammer','cheek','share','sign','writeArm','bleach'].map(id=>cuts[id].key).join(',')==='043,061,063,067,087,090';
+      return cuts && !cuts.hammer && !!HV.winter.art.hammerPose && ['cheek','share','sign','writeArm','bleach'].map(id=>cuts[id].key).join(',')==='061,063,067,087,090';
     }""")
     page.screenshot(path=out / 'title.jpg')
     paths = page.evaluate("""() => [...document.querySelectorAll('script[src],link[rel=stylesheet]')]
