@@ -11,7 +11,8 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const GESTURE = '聞き手がうなずく・見上げるなど、どの会話でも使う短い仕草';
 const EXCLUDED = {
   cue: {
-    winterdorm: '白い幕を開けるだけの場面転換。絵は 2-w1-season の続きで確かめられる',
+    white: '長編④「秋から初雪へ」と上映できない場合の代替演出',
+    winterdorm: '長編④の章題から白い幕を開ける場面転換',
     room6: '暗転だけの場面転換',
     field_gold: '朝の背景への切り替えだけ。今の台本からは呼ばれない',
   },

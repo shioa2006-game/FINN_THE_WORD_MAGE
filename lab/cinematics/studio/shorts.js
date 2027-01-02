@@ -43,7 +43,7 @@
   }
   async function load(){
     unmount();
-    reel=document.createElement('iframe');reel.title='試写の舞台';reel.tabIndex=-1;reel.src='shorts/stage.html?v=0.8.8';
+    reel=document.createElement('iframe');reel.title='試写の舞台';reel.tabIndex=-1;reel.src='shorts/stage.html?v=515de';
     const loaded=new Promise(r=>{reel.onload=r;});
     $('stage').append(reel);fit();
     await loaded;
@@ -360,6 +360,13 @@
   });
 
   sessionStorage.removeItem('shorts-retry');
+  // 旧019のブックマークからは、同じ場面を引き継いだ長編④を開く。
+  if(q.get('id')==='2-w1-season'){
+    const to=new URL('index.html?movie=autumn',location.href);
+    for(const key of ['play','view','calm'])if(q.has(key))to.searchParams.set(key,q.get(key));
+    location.replace(to);
+    return;
+  }
   const first=Shorts.get(q.get('id'));
   if(CHAPTER[q.get('chapter')])$('chapter').value=q.get('chapter');
   list();controls();

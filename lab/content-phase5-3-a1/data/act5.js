@@ -88,6 +88,7 @@
       fin:think|この学院を 建てたのは、七人だったんですか。
       kagebito:normal:女性|ええ。六人が、あの六つの塔を 建てて。わたしが、ここを。
       @set master
+      @movie founders 5
       kagebito:normal:名の塔の主|学院ができた年の 冬ね。七人で、あそこまで 雪かきに行ったの。
       kagebito:happy:名の塔の主|帰りに吹雪いて、六人とも 道に迷った。自分で建てた学校が、見つからないのよ。
       lotta:wow|六人とも！？

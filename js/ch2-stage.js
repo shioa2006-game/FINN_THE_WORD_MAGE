@@ -506,24 +506,39 @@
   B.bleach = async () => {
     H.audio.stop();await vignette('bleach',A.hands?.cuts.bleach.ms??2720,true);A.principalWaiting=true;B.sync();
   };
-  // FLOW-007。窓は同じ原点で描き、章題へはどこからでも進める。
+  // FLOW-007。白い幕の内側で上映し、初雪の朝の一声だけを w1 に残す。
+  // 起動条件の season 自体は、制作室や原画が取得できない場合にも使える。
   B.season = async () => {
+    H.audio.stop();
+    const result=await H.movie?.show('autumn');
+    const calls=['ニルーーース！！ おはよーーー！！','ニルーース！ さむーーい！！'];
+    const elapsed=result?.lastCutTime || 0;
+    const titleSeen=elapsed>=.55+(H.opts.fast?1.5:1);
+    if(result?.reason==='end'||titleSeen)await U.fade(1,0,'#fffcf2');
+    else {
+      // 手送りで読んだ声を、途中の故障で繰り返さない。章題の鐘は冒頭0.2秒の一打だけ。
+      const start=result?.reason==='skip'||elapsed>0?18:[0,9,14][result?.read?.length||0];
+      await seasonFallback(calls,start,elapsed>.2);
+    }
+    for(const text of calls)U.rememberLine('lotta',text,{});
+  };
+  async function seasonFallback(calls,offset,rang) {
     const cv=H.el('canvas','turn-season'); cv.width=1600; cv.height=900;
     cv.tabIndex=0; cv.ariaLabel='季節の移りかわり。押すと章題へ';
     const c=cv.getContext('2d'), rate=H.speed*(H.opts.fast?2.2:1);
     H.$('#app').append(cv);cv.focus();
-    let end=0, bell=false, skip=false;
+    let end=0, bell=rang, skip=offset===18;
     cv.onclick=()=>skip=true;
     cv.onkeydown=e=>{if(['Enter',' ','Escape'].includes(e.key))skip=true;};
     const title=(t,y,n=58)=>{
       c.font='bold '+n+'px serif';c.fillStyle='#372846'; c.textAlign='center'; c.fillText(t,800,y);
     };
-    const court=grounds.bake('court','original');
-    H.audio.play('school');
+    const court=offset===0 && grounds.bake('court','original');
+    if(court)H.audio.play('school');
     const start=performance.now();
     await new Promise(resolve=>{
       function frame(time) {
-        const s=(time-start)*rate/1000;
+        const s=offset+Math.max(0,time-start)*rate/1000;
         if(!end&&(skip||s>=18)){
           end=time+Math.max(1000/H.speed,(skip?1100:4000)/rate);H.audio.stop();
         }
@@ -541,7 +556,7 @@
           A.firstSnow(c,s);
           if(s<14){
             c.save();P.rr(c,350,678,900,92,42,'#fff1cded','#ae603c',5);
-            title(s<9?'ニルーーース！！ おはよーーー！！':'ニルーース！ さむーーい！！',743,46);
+            title(calls[s<9?0:1],743,46);
             c.restore();
           }else {c.fillStyle='rgba(255,252,242,'+H.clamp((s-15)/3,0,1)+')';c.fillRect(0,0,1600,900);}
         }
@@ -550,6 +565,5 @@
       requestAnimationFrame(frame);
     });
     await U.fade(1,0,'#fffcf2');cv.remove();
-    // 次の台詞は白地で。@cue winterdorm で初めて談話室を見せる。
-  };
+  }
 })(window.HV,window.Ch2,HV.winter);

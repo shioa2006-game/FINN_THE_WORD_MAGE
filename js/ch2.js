@@ -73,7 +73,7 @@
         case 'coin': S.coin += +id; U.toast('コイン ＋' + id); break;
         case 'read': await B.read(id); break;
         case 'cue': await B.cue(id); break;
-        case 'movie': if (await film(id)) shown = +arg || 0; break;
+        case 'movie': shown = await film(id,+arg || 0); break;
         case 'map': case 'open': B.paper = q.cmd; break;
         case 'heal': H.audio.se('heal'); break; // 戦闘終了時に全快する
         case 'give': if (!S.bag.includes(id)) await ST.play(line); break;
@@ -89,14 +89,15 @@
   B.run = run;
   // 上映は第一章と同じ js/movie.js。未登録・取得失敗・描画停止のときは、舞台の合図で同じ結果へ進める。
   // 「@movie 演目 行数」の行数は、演目の中で話す続きの台詞。上映できた時は会話にせず、ログへだけ残す。
-  async function film(id) {
+  async function film(id,count) {
     const q = C.films[id];
     U.talkClose();
     const r = await H.movie?.show(id), played = ['end','skip'].includes(r?.reason);
     if (!played) for (const key of q.stage) await B.cue(key);
     q.set.forEach(k => set(k));
     sync();
-    return played;
+    // 第二章は原文一行につき字幕一枚。途中で止まったら、読み終えた行だけログに送る。
+    return played ? count : Math.min(count,r?.read?.length || 0);
   }
   B.scene = txt => U.show(() => run(txt));
   const context = (kind,extra) => ({kind, place:w.place, R:[], words:[], who:{}, to:null, ...extra});
@@ -198,7 +199,10 @@
       }
       if (fresh) {
         set('in_' + p.id);
-        if(p.id==='j7')set('staffWorn',+(H.S.eq.staff==='kage'));
+        if(p.id==='j7'){
+          set('staffWorn',+(H.S.eq.staff==='kage'));
+          H.movie?.prepare?.('founders');
+        }
         sync(p.reset);
         // 章題の前後とも教室にいる。場所移動を伴わないため、ここで午後の教室を開ける。
         if (p.id==='xx' && H.$('#fade.on')) await U.fade(0,760);

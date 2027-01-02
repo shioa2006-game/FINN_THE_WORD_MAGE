@@ -53,7 +53,7 @@
   };
   C.arrowsLit = w => C.ARROWS.filter(id=>C.arrowLit(w,id)).length;
   // 上映する演目。まだ無い・読み込めないときは stage の合図を舞台で流す。set は到着後の印。
-  C.films = {road:{stage:['cart','sleigh'],set:['passed1','passed2']}};
+  C.films = {road:{stage:['cart','sleigh'],set:['passed1','passed2']},founders:{stage:[],set:[]}};
   Object.assign(C.EV,{
     deliver:{t:'{n}が、ぴったり 持ち主のところへ！'},
     returned:{t:'「それ、ぼくのじゃないよ！」　{n}が 飛んで戻った。'},
