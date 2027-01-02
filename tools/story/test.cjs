@@ -55,7 +55,7 @@ function subtitles() {
     ids.push([group,id]);
     const log=dialogue(group).filter(r=>r.when.includes('上映 '+id+'・会話ログ'));
     const counts=split?vals(split):log.map(()=>1);
-    assert.deepEqual(counts,id==='home'?[2,1,1,2]:[1,1,1,1,1],id);
+    assert.deepEqual(counts,{words:[1,3,1,1],home:[2,1,1,2],departure:[1,1,1,1,1]}[id],id);
     assert.equal(counts.length,log.length,id);
     const film=source(read('../lab/cinematics/chapters/ch01/'+id));
     const lines=[];
@@ -76,8 +76,8 @@ function subtitles() {
     }
     assert.equal(lines.length,0,id);
   });
-  assert.deepEqual(ids,[['a1','departure'],['b2','home']]);
-  console.log('ムービー　旅立ち・夜の字幕11区間と本編ログ9行の話者・原文・順序 OK');
+  assert.deepEqual(ids,[['v1','words'],['a1','departure'],['b2','home']]);
+  console.log('ムービー　冒頭・旅立ち・夜の字幕17区間と本編ログ13行の話者・原文・順序 OK');
 }
 function diffTest() {
   const change=fn=>build('ch01',dir,k=>k==='story'?fn(read(k)):read(k));

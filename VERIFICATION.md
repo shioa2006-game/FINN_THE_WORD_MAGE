@@ -1,5 +1,15 @@
 # 検証記録　言葉の魔法使いフィン v0.1.0
 
+<a id="words515"></a>
+## v0.8.7　第一章の冒頭ムービー「言葉のある世界」
+
+[試写と絵コンテ](lab/cinematics/docs/WORDS.md) の採用後、本編と制作室の共通台帳に登録。専用 Edge 159 と Playwright の新規コンテキストで検査。サイズとタッチは模擬で、モバイル実機は未確認。
+
+- `python -B tools/words515.py`。1366×768 の等速で4カット・字幕6区間を完走。原画台本の読込を遮断した場合は元の4段落を表示。844×390 の短縮＋手送り、演出軽減＋スキップも含め、章題と凧の会話が一度ずつ表示され、会話ログの欠落・重複なし。公開後の確認は `--url https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/ --mode full`。
+- `node tools/story.cjs --check`、`node tools/story/test.cjs`、`node tools/story/ch01.cjs`。台帳と字幕・話者・会話ログの対応、各字幕境界で中断したときの復帰を確認。`node tools/script_check.cjs` も合格。
+- ローカル配信して `python -B tools/cinema_test.py --compare --url http://127.0.0.1:8152/`。通常3作品の代表画12枚を字幕あり・なしで比較し、1600×900で本編と制作室の最大階調差0。`python -B lab/cinematics/tools/words.py`、`python -B tools/studio513.py` で制作室の新作完走・切替、一覧110枚・代表ショート13本を確認。
+- `python -B tools/release54.py`。配信154件一致。開始、再読込、再開を検査。`python -B tools/play.py main` と `python -B tools/free.py` で第一章本編完走、クリア後の15語・依頼9件を確認。`python -B tools/ui_check.py` は9寸法合格。第二章の通しプレイは対象外。
+
 ## v0.8.6　ポップアップの共通化
 
 第一章・第二章の金枠37作品に共通のサイズ・中央位置・装飾を適用。人物への重なりは許容し、台詞欄と操作ボタンを避ける。設計方針は [GAME_DESIGN.md](GAME_DESIGN.md) を参照。

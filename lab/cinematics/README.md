@@ -1,12 +1,12 @@
 # 言葉の魔法使いフィン　ムービー制作室
 
-**本編 v0.8.6**　[制作室を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　・　[「旅立ち」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&view=1&play=1)　・　[「言葉が帰る夜」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&view=1&play=1)
+**本編 v0.8.7**　[制作室を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　・　[「旅立ち」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&view=1&play=1)　・　[「言葉が帰る夜」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&view=1&play=1)
 
-> 「言葉が帰る夜」は第一章の終盤に触れる。v0.4.0 から2本とも[本編で上映](../../docs/phase4-8/README.md)。この制作室では引き続き任意のカットを試写できる。
+> 「言葉が帰る夜」は第一章の終盤に触れる。「旅立ち」と「言葉が帰る夜」は [v0.4.0](../../docs/phase4-8/README.md) から、「言葉のある世界」は v0.8.7 から本編で上映。この制作室では引き続き任意のカットを試写できる。
 
 全章の**通常ムービー**（専用原画の上映）と**ショートムービー**（会話の中の短い動きと挿絵）を、ここで一元管理する。左上の「通常／ショート」で切り替える。
 
-- 通常ムービー　2作品 → [この下の一覧](#第一章ハルヴェルン魔法学院への旅立ち)
+- 通常ムービー　第一章3作品 → [この下の一覧](#第一章言葉のある世界)
 - ショートムービー　第一章18作品・第二章92作品（計110作品） → [試写を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html) ・ [一覧・確かめかた・足しかた](docs/SHORTS.md)
 
 ## 冬至の3作品を再生する
@@ -52,9 +52,15 @@ python -m http.server 8000 --bind 127.0.0.1
 
 重要な場面を数枚の専用原画と短い字幕で描く独立した研究室。原画から各時刻の光・人物・文字まで Canvas 2D で描く。画像ファイルは制作室のサムネイルと検証資料にだけ使用する。本編の記録、設定、進行は読み書きしない。
 
+## 第一章「言葉のある世界」
+
+4カット、22.4秒、字幕6区間。[制作室](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=words) の作品欄で「言葉のある世界」を選ぶ。
+
+[絵コンテ・試写と検証の記録](docs/WORDS.md) ・ [最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=words&view=1&play=1)
+
 ## 第一章「ハルヴェルン魔法学院への旅立ち」
 
-4カット、43秒、字幕5区間。初めに選ばれる演目。風や鳥の声、衣ずれ、鐘を聞くには、スピーカーを押してから「鑑賞モード」へ。上の作品名から2本を切り替えられる。
+4カット、43秒、字幕5区間。初めに選ばれる演目。風や鳥の声、衣ずれ、鐘を聞くには、スピーカーを押してから「鑑賞モード」へ。上の作品名から演目を切り替えられる。
 
 | 00:00　[旅立ちの朝](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&cut=1) | 00:10　[小さくなる村](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&cut=2) |
 |---|---|
@@ -77,7 +83,7 @@ python -m http.server 8000 --bind 127.0.0.1
 ## 通常ムービーの使いかた
 
 - ルートで `python -m http.server 8000 --bind 127.0.0.1` を実行し、[手元の制作室](http://127.0.0.1:8000/lab/cinematics/)を開く。[index.html](index.html) を直接開く方法も Edge で確認した。負荷に応じた人物の並列描画はHTTP配信で利用できる。
-- 上部で章と演目を選ぶ。現在は第一章の2本。時刻のバーを動かすと停止し、その時刻へ移動する。下の左側は先頭から再生、前の絵、再生・停止、次の絵、スキップ、カット内の繰り返し。
+- 上部で章と演目を選ぶ。このブランチでは第一章の3本。時刻のバーを動かすと停止し、その時刻へ移動する。下の左側は先頭から再生、前の絵、再生・停止、次の絵、スキップ、カット内の繰り返し。
 - オートを切ると、字幕が消える前に待つ。画面タップで続ける。再生中のタップは次の字幕へ進む。字幕を消すと読み待ちをしない。速度は0.5〜2倍。全画面が使えない環境では鑑賞モードに切り替える。
 - 重ねた紙のアイコンで、人物、背景、光と文字、カメラ、三分割線、しずかな演出を切り替える。拡大は最大3倍、ドラッグで移動。PNG出力は表示中の字幕・レイヤーを含む1600×900。確認用ガイドと拡大率は含まない。
 - 鑑賞中はポインターを動かして「戻る」、または Esc。タッチでは画面に触れると操作が再表示される。タブを離れたときは一時停止する。

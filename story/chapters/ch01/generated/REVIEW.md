@@ -536,7 +536,7 @@
 
 改行を LF に揃えた UTF-8 の SHA-256。抽出に現れない分岐・呼び出しの変更も検査対象。
 
-- [story.js](../../../../js/story.js)　059e36472d94b07ee8b9814a054e5120d031a412a2dbfb26fc918498bc59176b
+- [story.js](../../../../js/story.js)　e4a54b599f9a7b04ea3aec033b714ab29f3f906711c4440efed3fd65775de40b
 - [sides.js](../../../../js/sides.js)　da73d44ef903c08850e6263f25f0389a61e3291bd662c85770285b2f337d4006
 - [things.js](../../../../js/things.js)　5724fa86ba23bf70ba1b07efa40693c6819dfe13959e74cc15a45b68ffd9b299
 - [places.js](../../../../js/places.js)　9b51bfa03bea187afae7a17d678630f8dc4c9bc3da56f9f34a3667fd1270d904
