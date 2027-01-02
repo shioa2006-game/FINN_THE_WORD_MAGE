@@ -116,3 +116,23 @@ body.watching{background:#020309;overflow:hidden}
 .reels a[aria-current]{background:#efc2711c;color:var(--gold);font-weight:700}
 @media(max-width:760px),(max-height:520px){.reels a{padding:0 10px}}
 @media(max-width:480px){.sign h1{display:none}}
+.gallery-link{color:var(--ink);text-decoration:none}
+.gallery-link:hover{color:var(--gold)}
+@media(max-width:480px),(min-width:761px) and (max-width:900px){
+  .gallery-link:before{content:"‹";font:25px serif;color:var(--gold)}
+  .gallery-link{gap:2px}
+}
+@media(max-width:430px){.reels a{padding-inline:7px}.actions{gap:4px}.actions button{padding-inline:9px}}
+/* 一覧の簡易再生。同じ画布・時刻バーを使い、個別試写用の脇の一覧は出さない。 */
+body.quick{background:#10192b;overflow:hidden;min-height:0}
+.quick header,.quick aside,.quick #notes,.quick #compare,.quick .keys>:not(#play,#again,#sound){display:none}
+body.quick main{display:block;margin:0;width:100%;padding:0}
+.quick #frame{border-radius:0;box-shadow:none}
+.quick .transport{height:54px;display:flex;align-items:center;gap:10px;padding:0 14px}
+.quick .keys{display:contents}
+.quick #play{order:-2;min-width:36px;width:36px;min-height:36px;height:36px}
+.quick #again{order:-1}
+.quick .scale{flex:1;min-width:0;gap:10px;font-size:13px}
+.quick .scale output{min-width:0}
+.quick #track{min-width:0}
+@media(max-width:420px){.quick #again{display:none}.quick .transport{padding:0 6px;gap:5px}.quick .scale{font-size:11px;gap:4px}}

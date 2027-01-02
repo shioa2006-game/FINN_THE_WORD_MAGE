@@ -14,21 +14,21 @@ addEventListener('error',e=>{
   sessionStorage.setItem('shorts-retry',n+1);setTimeout(()=>location.reload(),500);
 },true);
 </script>
-<link rel="stylesheet" href="studio/screen.css?v=0.8.6">
+<link rel="stylesheet" href="studio/screen.css?v=0.8.10">
 <link rel="stylesheet" href="studio/shorts.css?v=0.8.6">
-<script defer src="studio/parts.js?v=0.8.6"></script>
-<script defer src="shorts/index.js?v=0.8.9"></script>
-<script defer src="shorts/ch01.js?v=0.8.6"></script>
-<script defer src="shorts/ch02.js?v=0.8.9"></script>
+<script defer src="studio/parts.js?v=0.8.10"></script>
+<script defer src="shorts/index.js?v=0.8.10"></script>
+<script defer src="shorts/ch01.js?v=0.8.10"></script>
+<script defer src="shorts/ch02.js?v=0.8.10"></script>
 <link rel="stylesheet" href="studio/compare.css?v=513f">
 <script defer src="studio/drafts.js?v=513e"></script>
 <script defer src="studio/compare.js?v=513f2"></script>
-<script defer src="studio/shorts.js?v=0.8.9"></script>
+<script defer src="studio/shorts.js?v=0.8.10"></script>
 </head>
 <body class="shorts">
 <header>
-  <div class="sign"><img src="studio/crest.svg" alt=""><h1><small>言葉の魔法使いフィン</small>ムービー制作室</h1></div>
-  <nav class="reels" aria-label="ムービーの種類"><a href="index.html">通常</a><a href="shorts.html" aria-current="page">ショート</a></nav>
+  <a class="sign gallery-link" href="./" aria-label="ギャラリーに戻る"><img src="studio/crest.svg" alt=""><h1><small>ムービー制作室</small>‹ ギャラリー</h1></a>
+  <nav class="reels" aria-label="ムービーの種類"><a href="index.html?movie=departure">長編</a><a href="shorts.html" aria-current="page">ショート</a></nav>
   <div class="choose">
     <label><select id="chapter" aria-label="章で絞る"></select></label>
     <label><select id="kind" aria-label="映しかたで絞る"></select></label>

@@ -6,22 +6,59 @@
 <meta name="theme-color" content="#0b101b">
 <title>ムービー制作室｜言葉の魔法使いフィン</title>
 <link rel="icon" href="studio/crest.svg">
-<link rel="stylesheet" href="studio/screen.css?v=0.8.3">
 <script defer src="kit/film.js?v=48b3"></script>
-<script defer src="kit/render.js?v=0.8.9"></script>
-<script defer src="kit/player.js?v=0.4.0"></script>
-<script defer src="kit/sound.js?v=0.8.9"></script>
 <script defer src="chapters/catalog.js?v=0.8.9"></script>
-<script defer src="studio/parts.js?v=0.8.3"></script>
-<link rel="stylesheet" href="studio/compare.css?v=513e">
-<script defer src="studio/drafts.js?v=513e"></script>
-<script defer src="studio/compare.js?v=513f2"></script>
-<script defer src="studio/desk.js?v=513e"></script>
+<script defer src="studio/entrance.js?v=0.8.10"></script>
 </head>
 <body>
+<template id="galleryPage">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6.5 4v16M17.5 4v16M2 9h4M2 15h4M18 9h4M18 15h4M10 9l4.5 3-4.5 3z"/></symbol>
+    <symbol id="i-stage" viewBox="0 0 24 24"><path d="M2 3h20M3 4v17h4Q8 17 5 14Q11 11 11 4M21 4v17h-4q-1-4 2-7-6-3-6-10M3 14h3m12 0h3M10 21h4"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 17l5-5 4 4 3-3 6 5M13 9l1.5-.5L15 7l.5 1.5L17 9l-1.5.5L15 11l-.5-1.5z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 4v14q5-1 10 2 5-3 10-2V4q-5-1-10 2v14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0Q13 11 22 12Q13 13 12 24Q11 13 2 12Q11 11 12 0"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="wrap">
+      <div class="brand"><img src="studio/crest.svg" alt=""><span>言葉の魔法使いフィン</span></div>
+      <h1>ムービー制作室</h1>
+      <p>ギャラリー<span class="spark">✦</span>全<span id="total"></span>作品<span class="warning">両章の結末を含みます</span></p>
+      <a class="game" href="../../"><svg><use href="#i-book"/></svg>ゲーム本編へ</a>
+    </div>
+  </header>
+  <div class="toolbar">
+    <div class="wrap tools">
+      <div id="chapters" role="group" aria-label="章で絞り込む"></div>
+      <div id="kinds" role="group" aria-label="演出の種類で絞り込む"></div>
+      <label class="search"><svg><use href="#i-search"/></svg><input id="search" type="search" aria-label="作品番号・旧番号・タイトル・場面で検索" placeholder="作品番号・タイトルで検索" autocomplete="off"></label>
+    </div>
+  </div>
+  <main class="wrap" id="gallery">
+    <output id="result" aria-live="polite"></output>
+    <div id="shelves"></div>
+    <div id="empty" hidden><img src="studio/crest.svg" alt=""><p>条件に合う作品がありません。</p><button id="reset">すべての作品を表示</button></div>
+  </main>
+  <footer class="wrap"><svg><use href="#i-star"/></svg>言葉の魔法使いフィン <button id="top">先頭へ ↑</button></footer>
+  <dialog id="preview" aria-labelledby="heading">
+    <div class="caption"><span id="no"></span><h2 id="heading"></h2><button id="dismiss" aria-label="一覧に戻る" autofocus><svg><use href="#i-close"/></svg></button></div>
+    <div id="screen"></div>
+    <div class="foot">
+      <button id="previous" aria-label="前の作品"><svg><use href="#i-arrow"/></svg><span>前の作品</span></button>
+      <span id="position"></span>
+      <button id="next" aria-label="次の作品"><span>次の作品</span><svg><use href="#i-arrow"/></svg></button>
+      <a id="detail">個別試写・作画比較<svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </dialog>
+</template>
+<template id="filmPage">
 <header>
-  <div class="sign"><img src="studio/crest.svg" alt=""><h1><small>言葉の魔法使いフィン</small>ムービー制作室</h1></div>
-  <nav class="reels" aria-label="ムービーの種類"><a href="index.html" aria-current="page">通常</a><a href="shorts.html">ショート</a></nav>
+  <a class="sign gallery-link" href="./" aria-label="ギャラリーに戻る"><img src="studio/crest.svg" alt=""><h1><small>ムービー制作室</small>‹ ギャラリー</h1></a>
+  <nav class="reels" aria-label="ムービーの種類"><a href="index.html?movie=departure" aria-current="page">長編</a><a href="shorts.html">ショート</a></nav>
   <div class="choose">
     <label><select id="chapter" aria-label="章"></select></label>
     <label><select id="movie" aria-label="ムービー"></select></label>
@@ -84,6 +121,7 @@
     <button id="share" data-icon="link">この時刻のURLをコピー</button>
   </aside>
 </main>
+</template>
 <noscript>この制作室には JavaScript が必要です。</noscript>
 </body>
 </html>

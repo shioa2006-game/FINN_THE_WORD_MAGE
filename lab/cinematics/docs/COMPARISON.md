@@ -8,7 +8,7 @@
 
 ## 比べる
 
-1. [通常](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)では上部の演目、[ショート](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html)では作品一覧から選ぶ。鑑賞モードからは Esc で戻る。
+1. [ギャラリー](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)で作品を選び「個別試写・作画比較」を押す。[長編](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure)では上部の演目、[ショート](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html)では作品一覧からも選べる。鑑賞モードからは Esc で戻る。
 2. 時刻バー横の「作画比較」を押す。案があれば「改善版と比較」か「3列で比較」と表示される。左が現行版、右が比較対象。幅650px以下では上下に並ぶ。結末を含む作品もある。
 3. 「改善版」「初稿」は同じ再生時計を使う。既存の再生・一時停止、速度、時刻バー、コンマ・ピリオドによるコマ送りが両方に効く。通常は1/30秒、ショートは1/60秒単位。通常のコマ送りボタンは重ねた紙の設定内にある。
 4. 案のない作品は右に現在のコマを固定する。別の時刻で「このコマを固定」を押せば差し替えられる。**右の時刻が動かないのは静止画を選んだ場合**。最新の採用作もこの状態で始まる。

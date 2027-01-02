@@ -36,7 +36,7 @@ def bench(p, url, rounds):
     def heap():
         session.send('HeapProfiler.collectGarbage')
         return round(session.send('Runtime.getHeapUsage')['usedSize']/1048576,2)
-    p.goto(url)
+    p.goto(url if '?' in url else url+'?movie=departure')
     p.wait_for_function("window.studio?.ready")
     print('開始 ms',p.evaluate('studio.ready'),p.evaluate("""()=>{
         const gl=document.createElement('canvas').getContext('webgl');
