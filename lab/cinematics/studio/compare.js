@@ -8,6 +8,9 @@ Studio.comparison = hooks => {
   frame.before(panel);
   panel.innerHTML = `
     <div id="original"><div class="pairName">現行版 <output id="pairTime"></output></div></div>
+    <div id="firstView" hidden><div class="pairName" id="firstName"></div>
+      <div class="pairCanvas"><canvas id="firstCanvas" width="1600" height="900"></canvas></div>
+    </div>
     <div id="alternate" hidden><div class="pairName" id="pairName"></div>
       <div class="pairCanvas"><canvas id="proof" width="1600" height="900"></canvas></div>
     </div>`;
@@ -35,9 +38,12 @@ Studio.comparison = hooks => {
   const g = proof.getContext('2d');
   let id, held, image, lastStill, generation = 0;
   const opened = () => !bar.hidden;
+  const triple = () => opened() && pick.value==='triple';
+  let initial=new URLSearchParams(location.search).get('compare')==='3';
   function syncMenu(prefer){
     const drafts = Studio.drafts[id];
     pick.replaceChildren();
+    if(drafts?.triple)pick.add(new Option('3列で比較','triple'));
     if(drafts?.improved)pick.add(new Option('改善版','improved'));
     if(drafts?.first)pick.add(new Option('初稿','first'));
     if(image){
@@ -74,11 +80,18 @@ Studio.comparison = hooks => {
       forget();held=lastStill=null;id=s.id;
       syncMenu();
     }
+    if(initial){
+      initial=false;
+      if(pick.value==='triple')return toggle.click();
+    }
     const title=opened()?'比較を閉じる':Studio.drafts[id]?.improved?'改善版と比較':'作画比較';
     if(toggle.textContent!==title)toggle.textContent=title;
     if(!opened())return;
     if(!pick.value){pin(s);syncMenu('held');}
-    const key=pick.value, label=pick.selectedOptions[0].text;
+    const three=triple();
+    panel.classList.toggle('triple',three);
+    $('firstView').hidden=!three;
+    const key=three?'improved':pick.value, label=three?'自己修正版':pick.selectedOptions[0].text;
     const row=key.startsWith('row')?Number(key.slice(3)):0;
     const still=(row||key==='image')?image:key==='held'?held.canvas:null;
     $('pairTime').textContent=stamp(s);
@@ -88,6 +101,14 @@ Studio.comparison = hooks => {
     $('pairName').textContent=label+(key==='held'?'　'+held.label:still?'':'　'+stamp(s));
     const note=still?'右は静止画です。':s.mode==='play'?'右は舞台の作画のみです。':'同じ時刻を表示しています。';
     if($('pairNote').textContent!==note)$('pairNote').textContent=note;
+    if(three){
+      $('firstName').textContent='初稿　'+stamp(s);
+      $('firstCanvas').style.transform=proof.style.transform;
+      render($('firstCanvas').getContext('2d'),s,'first','初稿');
+    }
+    render(g,s,key,label,still,row);
+  }
+  function render(g,s,key,label,still,row){
     const {width:w,height:h}=proof;
     g.clearRect(0,0,w,h);
     g.save();
@@ -99,7 +120,7 @@ Studio.comparison = hooks => {
       if(!still){
         // 現行版を下敷きにする。全面を描き直す場合は案の側で消去できる。
         Studio.drafts[id][key](g,{id,time,duration,fps,frame:Math.round(time*fps),mode,
-          options:{...options},width:w,height:h});
+          drawActor:s.drawActor,options:{...options},width:w,height:h});
       }
     }catch(e){
       lastStill=null;
@@ -110,7 +131,8 @@ Studio.comparison = hooks => {
     if(!opened())return;
     bar.hidden=$('alternate').hidden=true;
     lastStill=null;
-    panel.classList.remove('paired');
+    panel.classList.remove('paired','triple');
+    $('firstView').hidden=true;
     toggle.setAttribute('aria-pressed','false');
     resize();show();
   }
@@ -144,5 +166,5 @@ Studio.comparison = hooks => {
     }finally{URL.revokeObjectURL(url);input.value='';}
   };
   $('forget').onclick=()=>{forget();syncMenu();show();};
-  return {show,close};
+  return {show,close,triple};
 };
