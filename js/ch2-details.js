@@ -13,7 +13,7 @@
     const start=beat();
     I.lineFrame=g=>{
       const t=H.opts.calm?2:Math.max(0,beat()-start)*rate();
-      I.window(g,1,()=>draw(g,t),true,W.place==='hall'?417:335);
+      I.window(g,1,()=>draw(g,t));
     };
   }
 

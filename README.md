@@ -1,6 +1,6 @@
 # 言葉の魔法使いフィン
 
-**ONE PROMPT WORLDS Beyond9　v0.8.5**　魔法言語アドベンチャーRPG
+**ONE PROMPT WORLDS Beyond9　v0.8.6**　魔法言語アドベンチャーRPG
 
 ### ▶ [ゲームを遊ぶ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/)　｜　🎬 [ムービー制作室](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　｜　🎞 [ショートムービー一覧](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html)
 

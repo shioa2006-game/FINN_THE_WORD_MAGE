@@ -1,6 +1,6 @@
 # 言葉の魔法使いフィン　ムービー制作室
 
-**本編 v0.8.5**　[制作室を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　・　[「旅立ち」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&view=1&play=1)　・　[「言葉が帰る夜」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&view=1&play=1)
+**本編 v0.8.6**　[制作室を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　・　[「旅立ち」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&view=1&play=1)　・　[「言葉が帰る夜」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&view=1&play=1)
 
 > 「言葉が帰る夜」は第一章の終盤に触れる。v0.4.0 から2本とも[本編で上映](../../docs/phase4-8/README.md)。この制作室では引き続き任意のカットを試写できる。
 

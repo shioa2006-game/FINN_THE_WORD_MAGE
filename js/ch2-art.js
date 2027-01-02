@@ -1194,7 +1194,7 @@
     g.restore();
   }
   function frostView(g,u,near=0){
-    const z=1+.5*near;
+    const z=1.21+.29*near;
     at(g,-spot[0]*.9*near,26*near,z,0,()=>{
       const open=H.clamp((u-.13)/.62,0,1);
       // 窓が現れるあいだは霜だけ。溶け始めてから、外が見える。
@@ -1397,10 +1397,10 @@
   }
   function road(g,u,lowEye){
     const b=NorthPaint.brush(g,84);
-    b.fill(-382,-162,764,324,b.vert(-166,330,'#162045','#415382','#8daacb','#284279'));
+    b.fill(-390,-195,780,390,b.vert(-166,330,'#162045','#415382','#8daacb','#284279'));
     village(g,-99,39,.65,true);
     if(lowEye){
-      p(g,'M-443 173Q-409-63-290-65Q-205-124 -109-78Q0-141 96-89Q257-138 417-6L447 180Z',
+      p(g,'M-443 208Q-409-63-290-65Q-205-124 -109-78Q0-141 96-89Q257-138 417-6L447 208Z',
         b.vert(-127,302,'#eafcff','#a6cce4','#477092','#203569'),ink,4);
       glowAt(g,0,-72,139,.64);
       for(let i=0;i<2;i++)yoke(g,147*i-77,107,2,u);
@@ -1416,10 +1416,6 @@
   }
   function closeUp(g,id,u){
     const b=NorthPaint.brush(g,96);
-    rr(g,-401,-174,802,355,97,'#100d276b');
-    rr(g,-395,-177,790,346,92,low(g,-178,344,'#1c3257','#263056','#16172d'),rim,7);
-    rr(g,-388,-170,776,331,87,null,gilt,4);
-    g.save();g.clip();
     if(id==='letters'){
       paperFrame(g,-176,-2,.93,-.126,()=>{wagon(g,{s:{}},1);letter(g,'エイナル',0,91,28);});
       paperFrame(g,167,-1,.98,.08,()=>{sleigh(g,{s:{}},1);letter(g,'マーレン',0,91,28);});
@@ -1452,7 +1448,7 @@
     }
     if(id==='sea'){
       const b=NorthPaint.brush(g,201);
-      b.fill(-385,-162,770,324,b.vert(-162,322,'#132145','#4e68a6','#202d51'));
+      b.fill(-390,-195,780,390,b.vert(-162,322,'#132145','#4e68a6','#202d51'));
       e(g,101,-75,35,35,white);glowAt(g,96,-70,83,.41);
       for(let i=0;i<120;i++)e(g,b.rand()*762-380,151-b.rand()*161,4+b.rand()*50,1.6,'#c3efff45');
       g.globalAlpha*=.71*sin(PI*u);at(g,0,0,[1,-1],0,()=>village(g,0,-9,.69,true));
@@ -1461,8 +1457,6 @@
         e(g,x,y,12+b.rand()*37,1+b.rand()*.6,j%5?'#3c5393ad':'#d5eefff2');
       }
     }
-    g.restore();rr(g,-382,-164,764,319,82,null,'#fbd98c',1.8);
-    for(const s of [-1,1])b.rosette(s*384,-1,22,6);
   }
   // 採用した手元の挿絵は制作室と同じ原画を、金枠の中だけに描く。
   // 原画は座標を初期化するので専用の画布を一枚だけ持つ。会話待ちでは最後の絵を使い回す。
@@ -1496,28 +1490,9 @@
         HandStudy.draw(buffer,cut.key,u);
         last=cut;position=u;
       }
-      // 背の低い画面では、談話室は四人の左、教室は列の顔より下が空く。
-      const {ox,oy}=G.view;
-      // 金枠と余白で約428。上端が切れる分だけ縮め、髪と枠のあいだを空ける。
-      const layout={halfHeight:193.5,scale:(282-oy)/428};
-      // 市の中央には背の高い父が立つ。横長画面では空いた足元を使う。
-      let center=id==='share'?318:800;
-      if(id==='share')layout.scale=Math.min(layout.scale,.59);
-      if(oy>70){
-        layout.scale=.56;
-        if(id==='bleach')layout.y=550;
-        else if(id==='cheek'){
-          // 西口は右の荷車の前。左の仲間と、中央の親子を隠さない。
-          center=Math.min(1400,1600-ox-248);
-          layout.y=494;
-        }else if(id==='share'){
-          center=1170;
-          layout.y=548;
-        }else if(id!=='sign')center=Math.max(175,ox+246);
-      }
       H.illustrations.window(g,alpha,()=>{
         g.drawImage(buffer.canvas,-387,-193.5,774,387);
-      },false,center,layout);
+      });
     }};
   }
   A.cut=(g,id,t)=>{
@@ -1537,8 +1512,6 @@
     if(id==='tune'){
       at(g,800,260,1,0,()=>music(g,u));return;
     }
-    g.save();g.globalAlpha*=H.clamp(Math.min(t*8,14-14*t),0,1);
-    g.fillStyle='#13112a88';g.fillRect(0,0,1600,900);
-    at(g,800,394,1,0,()=>closeUp(g,id,u));g.restore();
+    H.illustrations.window(g,H.clamp(Math.min(t*8,14-14*t),0,1),()=>closeUp(g,id,u));
   };
 })(HV,Ch2,HV.winter);

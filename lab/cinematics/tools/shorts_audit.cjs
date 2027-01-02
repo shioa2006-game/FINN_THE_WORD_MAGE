@@ -49,6 +49,7 @@ function place(ref) {
 for (const e of list) {
   if (seen.has(e.id)) bad(`${e.id}　管理IDが重なっています`);
   seen.add(e.id);
+  if(!['window','stage'].includes(e.kind))bad(`${e.id}　映しかたは金枠か舞台を指定してください`);
   if (!/^[12]-[a-z0-9]+-[a-z0-9-]+$|^[12]-s-[a-z0-9-]+$/.test(e.id) || +e.id[0] !== e.chapter) bad(`${e.id}　管理IDの形が違います`);
   for (const ref of [...e.art, ...e.call]) {
     const p = place(ref);
@@ -82,7 +83,7 @@ for (const kind in found) for (const [id, at] of found[kind]) {
 for (const kind in EXCLUDED) for (const id in EXCLUDED[kind]) if (!found[kind].has(id)) bad(`除外の一覧にある「${id}」が本編にありません`);
 
 // ---- 作品一覧 ----
-const KIND = {window: '金枠', cut: '大きな挿絵', stage: '舞台'};
+const KIND = {window: '金枠', stage: '舞台'};
 function table(chapter) {
   const rows = list.filter(e => e.chapter === chapter);
   return ['| 管理ID | 名称 | 場面 | 映しかた | 秒 | 進行 | 本編の呼び出し位置 |', '|---|---|---|---|---:|---|---|',

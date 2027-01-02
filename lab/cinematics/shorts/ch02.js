@@ -91,7 +91,7 @@
     run:{part:'outro'}, start:{cue:'replyAgain'}, dur:2.3, poster:1.07,
     art:[light+'function remote(',light+'function closeWindow('], call:[data+'act1.js#@cue replyAgain']
   },{
-    id:'2-o1-duty', name:'オーケが描いたランタン', place:'lounge', step:'o1', kind:'cut',
+    id:'2-o1-duty', name:'オーケが描いたランタン', place:'lounge', step:'o1', kind:'window',
     scene:'次の朝。当番表に、ゆうべ決めた「ここにいるよ」の合図が描いてある。',
     run:{part:'intro'}, start:{cue:'dutySheet'}, dur:2.6, poster:1.4,
     art:[light+'A.dutySheet='], call:[data+'act2.js#@cue dutySheet',cues+'dutySheet:()=>']
@@ -169,7 +169,7 @@
     run:{part:'outro'}, start:{cue:'lotta_fifth'}, dur:2.2, poster:.7,
     art:[cues+'lotta_fifth:async'], call:[data+'act3.js#@cue lotta_fifth']
   },{
-    id:'2-q2-village', name:'灯りがともる村と九つの食卓', place:'tw4', step:'q2', kind:'cut',
+    id:'2-q2-village', name:'灯りがともる村と九つの食卓', place:'tw4', step:'q2', kind:'window',
     scene:'九軒の窓に順に灯りがともり、窓のむこうの食卓へ寄る。どの家にも空いたいすが一つ。',
     fixture:{stage:(H,C)=>{for(const k of C.HOMES)H.world.get(k).s.light=1;}},
     run:{part:'outro'}, start:{cue:'village_lit'}, dur:4, poster:3,
@@ -188,7 +188,7 @@
   },
   // ---- 冬至の前 ----
   {
-    id:'2-e1b-letters', name:'二通の手紙', place:'west', step:'e1b', kind:'cut',
+    id:'2-e1b-letters', name:'二通の手紙', place:'west', step:'e1b', kind:'window',
     scene:'父の赤い荷車と、母の鈴のそり。明日の夕方に西口で、と書かれた手紙。',
     run:{part:'intro'}, start:{cue:'letters'}, dur:2.2, poster:1.1,
     art:[art+"if(id==='letters')"], call:[data+'act4.js#@cue letters',cues+"letters:()=>"]
@@ -205,7 +205,7 @@
     run:{call:(H,C,top)=>won(H,C,top,'yubikiri')}, start:{top:true}, dur:3, poster:1.4,
     art:['js/ch2-battle.js#function closePaper'], call:['js/ch2-battle.js#closing={id,calm','js/ch2-battle.js#A.epilogue=']
   },{
-    id:'2-j1b-blizzard', name:'吹雪に迷う二つの灯り', place:'tw5', step:'j1b', kind:'cut',
+    id:'2-j1b-blizzard', name:'吹雪に迷う二つの灯り', place:'tw5', step:'j1b', kind:'window',
     scene:'よろい戸のむこう、吹雪の街道で小さな灯りが二つ、同じ角を行き来する。',
     run:{part:'outro'}, start:{cue:'blizzard'}, dur:2.8, poster:1.7,
     art:[art+'function road('], call:[data+'act4.js#@cue blizzard',cues+'blizzard:async']
@@ -216,7 +216,7 @@
     start:{top:true}, dur:1.6, poster:.8,
     art:[art+'const arrow='], call:["js/ch2-play.js#B.art.replaceArrow(e)",art+'A.replaceArrow=async']
   },{
-    id:'2-j2-low', name:'低いそりからの目線', place:'west', step:'j2', kind:'cut',
+    id:'2-j2-low', name:'低いそりからの目線', place:'west', step:'j2', kind:'window',
     scene:'そりの高さから見た曲がり角。雪の山のむこうが、ぼんやり明るいだけ。',
     run:{cue:'low'}, start:{cue:'low'}, dur:2, poster:1,
     art:[art+'function road('], call:["js/ch2-play.js#await B.cue('low')",cues+"low:()=>"]
@@ -272,13 +272,13 @@
     run:{part:'outro'}, start:{cue:'nils_tag'}, dur:3, poster:2.2,
     art:["lab/cinematics/study/sign.js#register('067'",art+'A.hands='], call:[data+'act5.js#@cue nils_tag',cues+"nils_tag:async()=>"]
   },{
-    id:'2-j4-chest', name:'胸にしまう名札', place:'court', step:'j4', kind:'cut',
+    id:'2-j4-chest', name:'胸にしまう名札', place:'court', step:'j4', kind:'window',
     scene:'ニルスの名札を受けとり、胸の帳面へ。',
     fixture:{stage:H=>{H.world.get('nils').s.hid=0;}},
     run:{part:'outro'}, start:{cue:'chest'}, dur:2.4, poster:1,
     art:[art+"if(id==='chest')"], call:[data+'act5.js#@cue chest',cues+"chest:()=>"]
   },{
-    id:'2-j5b-clasp', name:'留め金に映る顔', place:'tw6', step:'j5b', kind:'cut',
+    id:'2-j5b-clasp', name:'留め金に映る顔', place:'tw6', step:'j5b', kind:'window',
     scene:'来客帳に三人の名前。銀の留め金に、ニルスの顔が字と重なって映る。',
     run:{part:'outro'}, start:{cue:'clasp'}, dur:2.1, poster:1.2,
     art:[art+"if(id==='clasp')"], call:[data+'act5.js#@cue clasp',cues+"clasp:()=>"]
@@ -313,7 +313,7 @@
     run:{part:'outro'}, start:{cue:'dormJoy'}, dur:3.4, poster:1.64,
     art:[light+'function remote(',light+'function closeWindow('], call:[data+'act5.js#@cue dormJoy']
   },{
-    id:'2-j7-wick', name:'いちばん遠い灯り', place:'tw7', step:'j7', kind:'cut',
+    id:'2-j7-wick', name:'いちばん遠い灯り', place:'tw7', step:'j7', kind:'window',
     scene:'オーケの合図を見とどけて、窓のランプの芯に寄る。',
     run:{part:'outro'}, start:{cue:'wick'}, dur:2.5, poster:1,
     art:[art+'function token('], call:[data+'act5.js#@cue wick',cues+"wick:()=>"]
@@ -333,7 +333,7 @@
     run:{part:'intro'}, start:{cue:'sunrise'}, dur:2.6, poster:1,
     art:[cues+'const light=async'], call:[data+'act5.js#@cue sunrise',cues+'sunrise:async']
   },{
-    id:'2-j7b-sea', name:'窓辺のいすから見る海', side:'寄り道', place:'tw7', step:'x1', kind:'cut',
+    id:'2-j7b-sea', name:'窓辺のいすから見る海', side:'寄り道', place:'tw7', step:'x1', kind:'window',
     scene:'後日、塔の窓辺のいすで「海を眺める」を選ぶと、雪原が一度だけ海に見える。',
     run:{act:'sea',who:'watchChair'}, start:{cue:'sea'}, dur:2, poster:1,
     art:[art+"if(id==='sea')"], call:["js/ch2-play.js#await B.cue('sea')",cues+"sea:()=>"]

@@ -1,5 +1,15 @@
 # 検証記録　言葉の魔法使いフィン v0.1.0
 
+## v0.8.6　ポップアップの共通化
+
+第一章・第二章の金枠37作品に共通のサイズ・中央位置・装飾を適用。人物への重なりは許容し、台詞欄と操作ボタンを避ける。設計方針は [GAME_DESIGN.md](GAME_DESIGN.md) を参照。
+
+- テスト用 Edge で `python -B tools/stage511.py --only popup`。1600×900、1366×768、1024×768、844×390、667×375、568×320、390×844 の模擬画面で、カメラ変換があっても枠が中央に収まり、ボタンと重ならない。実機は未確認。
+- 同ツールの `--only winter` で採用3作品の台詞と表示を確認。844×390 の短縮と 1366×768 の演出軽減を含む。今回の本編検査は対象場面と `python -B tools/release54.py` の配信154件・第一章開始と再開に限定。
+- `node lab/cinematics/tools/shorts_audit.cjs` は110作品・目印316件で問題なし。台帳の `kind:'window'` 全37 ID を `python -B lab/cinematics/tools/shorts.py --windows 2 --images` の末尾に指定。再生・送り直し、一覧の金枠と絵の収まりを確認。`python -B lab/cinematics/tools/shorts_screen.py` は42項目合格。ローカル配信で一時的に ERR_NO_BUFFER_SPACE が出たため、作品検査は並列数を4から2に下げ、画面検査は単独で再実行した。
+
+## それ以前の検証
+
 [v0.8.5　冬至の手元の挿絵3作品の採用・実画面と制作室の検査](lab/cinematics/docs/WINTER_513F3.md)（第二章の内容を含む）
 
 [v0.8.4 雑談と場面転換の正式統合、両章の回帰と配信検査](docs/phase5-12-b2/README.md)（攻略と結末を含む）

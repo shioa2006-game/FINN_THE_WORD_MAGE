@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const $=id=>document.getElementById(id), q=new URLSearchParams(location.search), {icon}=Studio;
-  const STEP=1/60, CHAPTER={1:'第一章',2:'第二章'}, KIND={window:'金枠の挿絵',cut:'大きな挿絵',stage:'舞台の芝居'};
+  const STEP=1/60, CHAPTER={1:'第一章',2:'第二章'}, KIND={window:'金枠の挿絵',stage:'舞台の芝居'};
   const SIZE={'1600x900':'PC　1600×900','1366x768':'PC　1366×768','1024x768':'タブレット　1024×768','844x390':'スマホ横　844×390'};
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), body=document.body, frame=$('frame'), glass=$('glass'), opts=$('inspect');
   const viewing=()=>body.classList.contains('watching');
@@ -43,7 +43,7 @@
   }
   async function load(){
     unmount();
-    reel=document.createElement('iframe');reel.title='試写の舞台';reel.tabIndex=-1;reel.src='shorts/stage.html?v=0.8.5';
+    reel=document.createElement('iframe');reel.title='試写の舞台';reel.tabIndex=-1;reel.src='shorts/stage.html?v=0.8.6';
     const loaded=new Promise(r=>{reel.onload=r;});
     $('stage').append(reel);fit();
     await loaded;

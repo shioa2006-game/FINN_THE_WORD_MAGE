@@ -98,8 +98,8 @@
     G.move=(...a)=>{halt();return move(...a);};
     const I=H.illustrations,rope=I.rope,frame=I.window;
     I.rope=async()=>{await mark('call','rope');if(phase==='play')J.beats.push({t:at(),ms:754});return rope();};
-    // 金の枠は拡大・縮小されて置かれる。単独で映すときに枠の中心を画面へ合わせる。
-    I.window=(g,alpha,draw,...rest)=>frame(g,alpha,()=>{if(probe)Object.assign(probe,{m:g.getTransform(),alpha});draw();},...rest);
+    // 全作品の金枠を本編と共用する。単独で映すときに枠の中心を画面へ合わせる。
+    I.window=(g,alpha,draw)=>frame(g,alpha,()=>{if(probe)Object.assign(probe,{m:g.getTransform(),alpha});draw();});
     const se=H.audio.se,blip=H.audio.blip;
     const loud=()=>J.options.sound&&phase==='play'&&!J.silent;
     H.audio.se=n=>{if(held)held.push(()=>H.audio.se(n));else if(loud())se(n);};
@@ -372,7 +372,6 @@
   // 本編で今コマを描いた関数をもう一度呼び、枠のまわりへ寄せて描きなおす。
   const inset=()=>H.illustrations.lineFrame||(picture&&picture[1]>0&&picture[1]<.995?c=>B.art.cut(c,...picture):null);
   function frameBox(g,insert){
-    if(J.entry.kind==='cut')return J.entry.focus||[375,190,850,410];
     probe={};
     g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=0;insert(g);g.restore();
     const {m,alpha}=probe;probe=null;

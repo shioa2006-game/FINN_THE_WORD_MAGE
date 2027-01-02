@@ -143,7 +143,7 @@ def main():
     a.add_argument('--out', type=Path, required=True)
     a.add_argument('--part', type=int, choices=[0, 1], help='全作品を二手に分けた片方だけを調べる')
     shots = a.add_mutually_exclusive_group()
-    shots.add_argument('--poster', action='store_true', help='金枠と大きな挿絵を、見どころの時刻で比べる')
+    shots.add_argument('--poster', action='store_true', help='金枠の挿絵を、見どころの時刻で比べる')
     shots.add_argument('--all-posters', action='store_true', help='舞台の芝居も含めて全作品の見どころを比べる')
     a.add_argument('--windows', type=int, default=6)
     o = a.parse_args()

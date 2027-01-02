@@ -100,6 +100,32 @@ def motion(name, cue, u):
 
 
 def tests():
+    if not args.before and args.only=='popup':
+        # 一覧の各作品に座標を持たせず、共通の最大枠と操作欄の関係を検査する。
+        land('j3','town')
+        for w,h in [(1600,900),(1366,768),(1024,768),(844,390),(667,375),(568,320),(390,844)]:
+            page.set_viewport_size(dict(width=w,height=h))
+            page.evaluate('HV.ui.talkOpen();HV.stage.resize()')
+            page.wait_for_timeout(150)
+            geometry = page.evaluate("""()=>{
+              const H=HV,G=H.stage,c=H.$('#view'),g=c.getContext('2d'),{w,h,port}=G.view;
+              const f=w/c.width;
+              let m;
+              g.save();g.setTransform(2,0,0,2,55,70);
+              H.illustrations.window(g,1,()=>{m=g.getTransform()});
+              g.restore();
+              const x=m.e*f,y=m.f*f,dx=425*m.a*f,dy=214*m.d*f;
+              const safe=[...document.querySelectorAll('#talk .tbt button')].every(b=>{
+                const r=b.getBoundingClientRect();
+                const left=port?r.top:r.left,bottom=port?innerWidth-r.left:r.bottom;
+                return left>x+dx||bottom<y-dy;
+              });
+              return {x,y,dx,dy,safe,centered:Math.abs(x-w/2)<1&&Math.abs(y-(h-G.ph)/2)<1,
+                fits:x>dx&&y>dy&&x+dx<w&&y+dy<h-G.ph};
+            }""")
+            print(w,h,geometry,flush=True)
+            assert geometry['safe'] and geometry['centered'] and geometry['fits']
+        return
     if not args.before and selected('winter'):
         # 本編の合図と地の文を連続で走らせる。作画の時計は固定しない。
         for key,step,place,phrase in [('061','j2','west','頬の雪'),('063','j3','town','半分こ'),('067','j4','court','自分で名前')]:
