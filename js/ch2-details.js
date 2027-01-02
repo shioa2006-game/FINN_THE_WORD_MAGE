@@ -17,39 +17,6 @@
     };
   }
 
-  // 袖の金線、掌、パンの陰、手前の親指の順。左からフィン、右からニルス。
-  function share(g,t){
-    const split=part(t,.19,.65),lift=Math.sin(Math.PI*split);
-    for(const sign of [-1,1])at(g,sign*(2+split*64),10-14*lift,[-sign,1],.08*sign*split,()=>{
-      p(g,'M-230-4Q-123-31-96-43L-23-55Q1-56-13-37L-50-13L-18 20Q-2 48-33 73L-82 91Q-138 95-158 72L-232 88Z',
-        lg(g,-100,-61,-90,91,'#ffebbe',skin,'#cf775e'),ink,5);
-      p(g,'M-397-37L-206-32Q-183 22-200 102L-400 161Z',
-        lg(g,-275,-32,-253,126,'#544674','#332c5e','#171a3a'),ink,6);
-      p(g,'M-229-31Q-197 27-223 105M-250-30Q-220 36-245 111',null,gold,6);
-      p(g,'M-189-10Q-163 36-178 81L-201 85Q-184 18-205-13Z',cream,ink,3.5);
-      e(g,-235,32,12,13,sign<0?'#e69732':'#3d9dc8','#ffdf86',4);
-      e(g,-84,50,69,24,'#9e493c99');
-      const loaf='M0-92C-84-99-153-58-153 0Q-149 51-104 60Q-77 70 0 66L-6 39L0 27L-7 2L0-21L-5-35L0-53Z';
-      p(g,loaf,rg(g,-58,-60,12,143,'#ffdd88','#ec9037','#a74c2c','#663032'),ink,5);
-      p(g,'M-139-24Q-110-81-24-83M-133 24Q-93 53-17 47',null,'#ffe197',4);
-      p(g,'M-111-23Q-96-61-44-65Q-80-40-87-7Z','#ac5326');
-      p(g,'M-105-24Q-91-54-61-58Q-90-33-90-18Z',cream);
-      if(split>0){
-        p(g,'M-13-88L-36-65L-26-49L-38-16L-27 3L-40 23L-23 56L-6 62L-10 40L-4 27L-12 2L-4-20L-9-35L-4-53Z',
-          lg(g,-33,0,-4,0,'#e39842',cream,'#ffcd7e'));
-        for(let i=0;i<9;i++)e(g,-15-9*(i%2),-54+i*13,3+i%3,4,'#ae592e77');
-      }
-      for(let i=0;i<12;i++)e(g,-43-9*(i%9),6+10*Math.sin(i*38),2.6,4,'#ffdf92',null,0,i);
-      for(let i=0;i<3;i++)at(g,-43-28*i,66-i*3,1,-.24,()=>{
-        rr(g,-14,-21,29,40,14,skin,ink,3);e(g,-3,-10,8,6,'#ffe8c6');
-      });
-      p(g,'M-177 6Q-152-31-107-11L-89-4C-57 4-74 35-95 31L-138 24Q-144 43-154 50',
-        lg(g,-140,-16,-144,51,'#ffe8bd',skin,'#db8868'),ink,4);
-      e(g,-91,11,13,9,'#ffebd3','#da8d73',2,.2);
-      for(let i=0;i<2;i++)p(g,'M'+(-78-29*i)+' -92q-14-12 0-27t1-23',null,'#fff9cc91',3);
-    });
-    for(let i=0;i<8&&split>0&&split<1;i++)e(g,Math.sin(i*7)*22,-19+i*12+96*split**2,2+i%4,3,cream);
-  }
   function glassStar(g,x,y,r){
     const a=[];
     for(let i=0;i<10;i++){
@@ -108,7 +75,7 @@
   B.detailLine=q=>{
     if(!q.text)return;
     const text=q.text;
-    if(w.step==='j3'&&q.who==='nils'&&text.includes('半分こ'))insert(share);
+    if(w.step==='j3'&&q.who==='nils'&&text.includes('半分こ'))B.art.hands?.line('share');
     if(W.place==='hall'&&text.includes('七本目'))insert((g,t)=>crown(g,t,w.F('m_star')));
     if(W.place==='class'&&text.includes('黒板に'))B.holdBoard=false;
     if(W.place==='court'){

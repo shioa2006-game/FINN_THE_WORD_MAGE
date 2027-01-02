@@ -275,6 +275,16 @@
     e(g,445,215,2.4,5.6,'#fff0cf95',null,0,-.41);
     e(g,418,218,7.8,2.4,'#fff5de75',null,0,-.45);
   }
+  // ニルスの名札と腕への代筆で同じペン先を支点にする。
+  function grip(g,x,y,scale,tilt,press,rest){
+    at(g,x,y,scale,tilt,()=>{
+      g.translate(-303,-317);
+      sleeve(g);backHand(g,press);
+      at(g,303,317,1,-.706-.009*(1-press)+.006*rest,()=>nib(g,press));
+      frontHand(g);
+    });
+  }
+  HandStudy.grip=grip;
   register('087',(g,t)=>{
     const sec=t*4.6, dip=ramp(sec,.16,.31), lift=ramp(sec,2.035,2.68);
     const press=dip*(1-lift),rest=ramp(sec,2.66,4.6);
@@ -292,11 +302,6 @@
     const tilt=-.04*dip-.112*press+.076*lift
       -press*((y-368)*.0016+(x-445)*.00008)+.02*sin(PI*t*3);
     const scale=1-.052*dip-.103*lift-.021*ramp(sec,1.64,1.99)*(1-lift);
-    at(g,x,y,scale,tilt,()=>{
-      g.translate(-303,-317);
-      sleeve(g);backHand(g,press);
-      at(g,303,317,1,-.706-.009*(1-press)+.006*rest,()=>nib(g,press));
-      frontHand(g);
-    });
+    grip(g,x,y,scale,tilt,press,rest);
   },182/276); // 書き終えてペンを上げた3.033秒の姿勢を、4.6秒の終端まで保つ。
 })();

@@ -1,6 +1,6 @@
 # 言葉の魔法使いフィン　ムービー制作室
 
-**Phase 5.13-F-2 / 本編 v0.8.4**　[制作室を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　・　[「旅立ち」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&view=1&play=1)　・　[「言葉が帰る夜」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&view=1&play=1)
+**本編 v0.8.5**　[制作室を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　・　[「旅立ち」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&view=1&play=1)　・　[「言葉が帰る夜」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&view=1&play=1)
 
 > 「言葉が帰る夜」は第一章の終盤に触れる。v0.4.0 から2本とも[本編で上映](../../docs/phase4-8/README.md)。この制作室では引き続き任意のカットを試写できる。
 
@@ -9,11 +9,11 @@
 - 通常ムービー　2作品 → [この下の一覧](#第一章ハルヴェルン魔法学院への旅立ち)
 - ショートムービー　第一章18作品・第二章92作品（計110作品） → [試写を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html) ・ [一覧・確かめかた・足しかた](docs/SHORTS.md)
 
-## 冬至の3作品を比較する
+## 冬至の3作品を再生する
 
-[067 自分で書く名前](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html?id=2-j4-name&compare=3&t=1.333&play=0) ・ [063 パンの半分こ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html?id=2-j3-share&compare=3&t=0.617&play=0) ・ [061 頬の雪をぬぐう母の手](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html?id=2-j2-cheek&compare=3&t=0.783&play=0)
+[067 自分で書く名前](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html?id=2-j4-name&play=1) ・ [063 パンの半分こ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html?id=2-j3-share&play=1) ・ [061 頬の雪をぬぐう母の手](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html?id=2-j2-cheek&play=1)
 
-左から本編現行版・5.13-F 自己修正版・再改善版。061と063では「参考画像を選ぶ」で手元の3段見本を中央に置き、動きに合わせて切り替えられる。見どころで停止して開く。Home で先頭から再生。今回は制作室のみで試写し、本編への採用は未決定。[作画の判断と確認手順](docs/WINTER_513F2.md)
+本編と同じ原画を再生する。[採用と検証の記録](docs/WINTER_513F3.md)に本編での表示時刻と過去の比較方法をまとめた。
 
 ## 制作と採用のルール
 

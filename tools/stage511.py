@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright
 
 options = argparse.ArgumentParser()
 options.add_argument('--before', type=Path, help='修正前の本編ルート')
+options.add_argument('--url', help='公開ルート。省略時はローカルの本編')
 options.add_argument('--size', default='1600x900')
 options.add_argument('--fast', action='store_true')
 options.add_argument('--calm', action='store_true', help='演出軽減を有効にし、挿絵の時計を固定しない')
@@ -99,6 +100,43 @@ def motion(name, cue, u):
 
 
 def tests():
+    if not args.before and selected('winter'):
+        # 本編の合図と地の文を連続で走らせる。作画の時計は固定しない。
+        for key,step,place,phrase in [('061','j2','west','頬の雪'),('063','j3','town','半分こ'),('067','j4','court','自分で名前')]:
+            land(step,place,'doorOpen','snowclear','passed1','passed2')
+            if step=='j2':
+                page.evaluate("""async()=>{
+                  const H=HV;H.speed=30;
+                  try{await H.winter.cue('family');}finally{H.speed=1;}
+                }""")
+            page.evaluate("""([key,step,phrase])=>{
+              const H=HV,B=H.winter,A=B.art;
+              if(step==='j4')H.world.get('nils').s.hid=0;
+              const lines=Ch2.flow(Ch2.part(step).outro,B.world());
+              const i=lines.findIndex(s=>s.includes(phrase));
+              if(i<0||step==='j4'&&lines[i-1]!=='@cue nils_tag')throw Error(phrase);
+              window.framesSeen=[];
+              const draw=A.hands.draw;
+              A.hands.draw=function(g,id,t){
+                if(this.cuts[id].key===key)framesSeen.push(t);
+                return draw.call(this,g,id,t);
+              };
+              window.restoreHands=()=>{A.hands.draw=draw;};
+              H.hold(()=>B.scene(lines.slice(step==='j4'?i-1:i,i+1)));
+            }""",[key,step,phrase])
+            progress = 1 if args.calm else {'061':.22,'063':.29,'067':.38}[key]
+            page.wait_for_function("v=>framesSeen.at(-1)>=v", arg=progress)
+            capture(key+'-action')
+            page.wait_for_function("!HV.$('#talk').hidden && HV.ui._next && !HV.$('#talk p s:not(.v)')")
+            assert phrase in page.locator('#talk').inner_text().replace(' ','').replace('\n','')
+            page.wait_for_function('framesSeen.at(-1)===1')
+            capture(key+'-line')
+            times = page.evaluate('framesSeen')
+            assert all(x<=y for x,y in zip(times,times[1:]))
+            assert min(times)==1 if args.calm else min(times)<.32
+            page.evaluate('()=>{restoreHands();HV.ui._next?.()}')
+            page.wait_for_function('!HV.busy()')
+            assert not page.evaluate('!!HV.illustrations.lineFrame')
     if selected('j2'):
         # 西口での判定後の合図をどちらの順番でも試す。
         for first, second in [('cart','sleigh'), ('sleigh','cart')]:
@@ -239,7 +277,7 @@ with sync_playwright() as pw:
     page.on('pageerror',lambda e: errors.append(e.stack[:500]))
     page.on('console',lambda m: errors.append(m.text[:300]) if m.type=='error' else None)
     page.on('requestfailed',lambda r: errors.append(r.url))
-    page.goto((root/'index.html').resolve().as_uri())
+    page.goto(args.url or (root/'index.html').resolve().as_uri(),timeout=60000)
     page.evaluate("""async ()=>{
       const H=HV;H.noSave=true;H.auto=true;H.autoPick=0;H.speed=40;H.opts.bgm=H.opts.se=0;
       await H.begin({...H.newState(),phase:'free',step:'zz',place:'class',f:{sel:1,tower7:1}});

@@ -2,9 +2,9 @@
 
 [制作室](../README.md) ・ [ショート台帳](SHORTS.md) ・ [旧版の全評価](REVIEW_513C.md) ・ [QA整理の申し送り](QA_HANDOFF.md)
 
-[5.13-F-2の3作品](WINTER_513F2.md)は、ショートのURLに `compare=3` を付けると本編現行版・5.13-F 自己修正版・再改善版で開く。「3列で比較」からも開ける。3列を使う場合は案の `first` と `improved` を両方用意し、同じ登録に `triple: true` を指定する。版の名前は `previous` と `current` で指定できる。ほかの作品は従来どおり2列。
+[冬至の3作品](WINTER_513F3.md)は v0.8.5 で本編に採用済み。採用前の三列比較は Git の `4e46ebd` で再現できる。
 
-061・063では縦3段の見本（幅対高さが2対3）を選ぶと、「見本と比較（自動）」に切り替わる。中央にその時刻の段、右に再改善版を表示する。メニューの「3列で比較」で前案に戻せる。見本の段を切り替える時刻は作品登録の `steps` に秒で指定する。
+改稿中の作品で三列を使う場合は `first` と `improved` を同じ登録に置き、`triple: true` を指定する。表示名は `previous` と `current` で変更できる。ショートは `compare=3` をURLに付けると三列で開く。見本の切替時刻を `steps` に秒で2つ指定すると、縦3段（幅対高さ2対3）の画像を選んだ時に中央で段が自動的に切り替わる。
 
 ## 比べる
 
@@ -66,7 +66,7 @@ node tools/storage51.cjs
 python -B tools/release54.py
 ```
 
-- `shorts.py` は全件の1コマ刻みの試写と巻き戻し。`studio513.py` は一覧と再生ボタンの検査。既定の代表10本の代わりに全ボタンから再生するには `--all` を付ける。通常の全尺は `--full`。採用3件だけの再試写は `shorts.py 2-o4-hammer 2-x1b-write 2-x2-white`。
+- `shorts.py` は全件の1コマ刻みの試写と巻き戻し。`studio513.py` は一覧と再生ボタンの検査。既定の代表10本の代わりに全ボタンから再生するには `--all` を付ける。通常の全尺は `--full`。採用6件だけの再試写は `shorts.py 2-o4-hammer 2-j2-cheek 2-j3-share 2-j4-name 2-x1b-write 2-x2-white`。
 - 公開確認は `compare_check.py`、`studio513.py`、`release54.py` にそれぞれ `--url https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/` を渡す。比較検査は未登録の状態から始め、テスト中のページだけに色の異なる印を登録し、描画と時刻を照合する。制作中の案が実際にある場合はその案も個別に見る。
 
 ### 5.13-E のローカル検証結果

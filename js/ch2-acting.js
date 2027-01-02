@@ -235,26 +235,6 @@
       e(g,209,74,8,9,gold,ink,3);
     });
   }
-  function cheek(g,u){
-    const touch=ease(u*2.4),wipe=ease((u-.27)*1.8);
-    Motion.draw(g,'fin',0,806+9*touch,1000,{action:'idle',mood:touch>.65?'happy':'normal',gear:false,shadow:false,clock:1.7,t:1.7,look:.22});
-    for(const side of [-1,1]){
-      const x=side*(63+114*(1-touch)+15*wipe);
-      at(g,side*97,31+13*wipe,1,0,()=>{
-        g.globalAlpha*=1-wipe;
-        for(let i=0;i<6;i++)e(g,17*cos(i*2.3),13*sin(i*1.7),6+i,4+i,'#effaff','#a2cae6',1.6);
-        star(g,9,-3,11,'#fff');
-      });
-      at(g,x,52-18*wipe,[side*.83,.83],.16*side,()=>{
-        p(g,'M137 60Q72 113 35 84Q20 74 15 17L33-36Q50-60 79-46L139-9Z',skin(g,-47,132),outline,4);
-        for(let i=0;i<4;i++)at(g,37+16*i,-15+i*8,1-.06*i,-.22,()=>{
-          rr(g,-11,-59,23,83,12,skin(g,-55,82),outline,2.7);
-          rr(g,-6,-50,10,17,5,'#ffe4be','#cc8060',1.5);
-        });
-      });
-      thumb(g,x,42-17*wipe,[side*.97,.97],side*(.35-.26*wipe),'#b5674a');
-    }
-  }
   function blank(g,u){
     rr(g,-261,-129,474,256,23,'#813e42',gold,5);
     rr(g,-240,-111,433,222,7,shade(g,-111,221,pearl,'#f8d48b'),ink,3);
@@ -436,7 +416,7 @@
         if(W.place==='class'&&who==='-'&&text.includes('指が'))A.finger();
         break;
       case 'j2':
-        if(text.includes('頬の雪'))insert(cheek,1540);
+        if(text.includes('頬の雪'))A.hands?.line('cheek');
         break;
       case 'j3b':
         if(text.includes('古い紙'))insert(scroll,1160);

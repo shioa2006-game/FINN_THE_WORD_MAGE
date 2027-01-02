@@ -74,9 +74,9 @@
   // 背景と紙目だけを同一寸法で再利用する。動く手や道具は毎回曲線から描く。
   const sheets = new WeakMap();
   function paper(g,id) {
-    const {width:w,height:h}=g.canvas, blue=id==='090';
+    const {width:w,height:h}=g.canvas, blue=id==='090', winter=['061','063','067'].includes(id);
     let pair=sheets.get(g);
-    if (pair && pair.w===w && pair.h===h && pair.blue===blue) return pair;
+    if (pair && pair.w===w && pair.h===h && pair.blue===blue && pair.winter===winter) return pair;
     function surface() {
       const c=document.createElement('canvas');
       c.width=w; c.height=h;
@@ -84,13 +84,21 @@
       ctx.scale(w/1024,h/512);
       return ctx;
     }
-    const bg=surface(), flecks=surface();
+    const bg=surface();
+    if(winter){
+      bg.fillStyle=radial(bg,505,218,640,'#45547d','#233558','#101933','#080d21');
+      bg.fillRect(0,0,1024,512);
+      pair={w,h,blue,winter,bg:bg.canvas};
+      sheets.set(g,pair);
+      return pair;
+    }
+    const flecks=surface();
     bg.fillStyle=radial(bg,495,271,594,...(blue
       ? ['#334d86','#172855','#0e1838','#080c21']
       : ['#344568','#1e2c4e','#0e1732','#060a1e']));
     bg.fillRect(0,0,1024,512);
     texture(flecks);
-    pair={w,h,blue,bg:bg.canvas,flecks:flecks.canvas};
+    pair={w,h,blue,winter,bg:bg.canvas,flecks:flecks.canvas};
     sheets.set(g,pair);
     return pair;
   }
@@ -128,7 +136,7 @@
     g.lineJoin = g.lineCap = 'round';
     paint(g,clamp(t));
     g.restore();
-    g.drawImage(flecks,0,0);
+    if(flecks)g.drawImage(flecks,0,0);
     g.restore();
   }
   window.HandStudy = {path,line,ellipse,rect,at,clip,linear,radial,mix,clamp,ease,ramp,register,draw,has:id=>painters.has(id)};

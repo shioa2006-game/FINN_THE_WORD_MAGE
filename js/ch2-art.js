@@ -1464,18 +1464,33 @@
     g.restore();rr(g,-382,-164,764,319,82,null,'#fbd98c',1.8);
     for(const s of [-1,1])b.rosette(s*384,-1,22,6);
   }
-  // 採用した三作は制作室と同じ原画を、金枠の中だけに描く。
+  // 採用した手元の挿絵は制作室と同じ原画を、金枠の中だけに描く。
   // 原画は座標を初期化するので専用の画布を一枚だけ持つ。会話待ちでは最後の絵を使い回す。
   if(window.HandStudy?.has&&HandStudy.write&&HandStudy.paper&&['043','087','090'].every(HandStudy.has)){
     const cuts={
       hammer:{key:'043',ms:2400,total:2400},
+      cheek:{key:'061',ms:3000,total:3000},
+      share:{key:'063',ms:2400,total:2400},
+      sign:{key:'067',ms:3000,total:3000},
       writeArm:{key:'087',ms:3050,total:4600},
       bleach:{key:'090',ms:2000,total:4200}
     };
+    for(const id of Object.keys(cuts))if(!HandStudy.has(cuts[id].key))delete cuts[id];
     let buffer,last,position;
-    A.hands={cuts,draw(g,id,t){
+    A.hands={cuts,
+    // 台詞の終わりで自動的に外れる。時計は一度だけ作り、会話送りを待たせない。
+    line(id){
+      if(!cuts[id])return;
+      const clock=A.beat(cuts[id].ms);
+      H.illustrations.lineFrame=g=>A.cut(g,id,clock());
+    },
+    draw(g,id,t){
       const cut=cuts[id];
       const u=H.opts.calm?(t>.56?1:0):t*cut.ms/cut.total;
+      // 署名は札をとじてから中庭へ戻す。演出軽減では完成した札を見せる。
+      const alpha=id==='sign'?(H.opts.calm?1:1-HandStudy.ramp(u*3,2.58,2.91))
+        :id==='writeArm'||id==='bleach'?Math.min(1,t*9):1;
+      if(!alpha)return;
       if(!buffer)buffer=P.canvas(1024,512).getContext('2d');
       if(last!==cut||position!==u){
         HandStudy.draw(buffer,cut.key,u);
@@ -1485,13 +1500,22 @@
       const {ox,oy}=G.view;
       // 金枠と余白で約428。上端が切れる分だけ縮め、髪と枠のあいだを空ける。
       const layout={halfHeight:193.5,scale:(282-oy)/428};
-      let center=800;
+      // 市の中央には背の高い父が立つ。横長画面では空いた足元を使う。
+      let center=id==='share'?318:800;
+      if(id==='share')layout.scale=Math.min(layout.scale,.59);
       if(oy>70){
         layout.scale=.56;
         if(id==='bleach')layout.y=550;
-        else center=Math.max(175,ox+246);
+        else if(id==='cheek'){
+          // 西口は右の荷車の前。左の仲間と、中央の親子を隠さない。
+          center=Math.min(1400,1600-ox-248);
+          layout.y=494;
+        }else if(id==='share'){
+          center=1170;
+          layout.y=548;
+        }else if(id!=='sign')center=Math.max(175,ox+246);
       }
-      H.illustrations.window(g,id==='hammer'?1:Math.min(1,t*9),()=>{
+      H.illustrations.window(g,alpha,()=>{
         g.drawImage(buffer.canvas,-387,-193.5,774,387);
       },false,center,layout);
     }};

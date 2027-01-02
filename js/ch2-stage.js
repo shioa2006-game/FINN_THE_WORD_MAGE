@@ -396,7 +396,15 @@
       sleeve=null;
       if(w.step==='j4')A.footsteps=A.beat(620);
     },
-    nils_tag:()=>pose('nils','name',2110),
+    nils_tag:async()=>{
+      // 舞台の動作は従来の長さ。最後の払いから札をとじるまでは次の一行にも同じ時計を渡す。
+      const cut=A.hands?.cuts.sign;
+      if(!cut)return pose('nils','name',2110);
+      const clock=A.beat(cut.ms), show=g=>A.cut(g,'sign',clock());
+      curtain=show;
+      try{await pose('nils','name',2110);}finally{curtain=null;}
+      H.illustrations.lineFrame=show;
+    },
     mirror3:async()=>{
       const mirror=get('greatmirror');
       if(mirror)smiles.set(mirror,G.t+(H.opts.fast?.18:.42)/H.speed);

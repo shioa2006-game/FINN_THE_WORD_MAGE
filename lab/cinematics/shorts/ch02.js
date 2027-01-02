@@ -238,8 +238,8 @@
   },{
     id:'2-j2-cheek', name:'頬の雪をぬぐう母の手', place:'west', step:'j2', kind:'window',
     scene:'母の両手が、フィンの頬の雪をぬぐう。',
-    run:{part:'outro'}, start:{line:'頬の雪'}, dur:3, poster:1.2,
-    art:[acting+'cheek('], call:[acting+"text.includes('頬の雪')",data+'act4.js#頬の雪']
+    run:{part:'outro'}, start:{line:'頬の雪'}, dur:3, poster:.7,
+    art:["lab/cinematics/study/snow.js#register('061'",art+'A.hands='], call:[acting+"text.includes('頬の雪')",data+'act4.js#頬の雪']
   },{
     id:'2-j2-maren', name:'駆けよるマーレン', place:'west', step:'j2', kind:'stage', focus:[260,160,900,506],
     scene:'そりをおりた母マーレンが、ニルスのもとへ走る。',
@@ -248,8 +248,8 @@
   },{
     id:'2-j3-share', name:'パンの半分こ', place:'town', step:'j3', kind:'window',
     scene:'同じ日が誕生日のフィンとニルスが、ひとつのパンを割る。',
-    run:{part:'outro'}, start:{line:'半分こ'}, dur:2.4, poster:1.2,
-    art:[details+'function share(g,t)'], call:[details+"text.includes('半分こ')",data+'act4.js#半分こ']
+    run:{part:'outro'}, start:{line:'半分こ'}, dur:2.4, poster:.8,
+    art:["lab/cinematics/study/share.js#register('063'",art+'A.hands='], call:[details+"text.includes('半分こ')",data+'act4.js#半分こ']
   },{
     id:'2-j3b-scroll', name:'言いつけの続き', place:'court', step:'j3b', kind:'window',
     scene:'校長の手にある古い紙。「思い出せば、病ももどる」。',
@@ -266,11 +266,11 @@
     run:{part:'intro'}, start:{cue:'sleeveEnd'}, dur:2.6, poster:.5,
     art:[art+'A.footsteps'], call:[data+'act5.js#@cue sleeveEnd',cues+'sleeveEnd:()=>']
   },{
-    id:'2-j4-name', name:'自分で書く名前', place:'court', step:'j4', kind:'stage', focus:[60,150,720,405],
+    id:'2-j4-name', name:'自分で書く名前', place:'court', step:'j4', kind:'window',
     scene:'ニルスが自分の手で名札を書く。',
     fixture:{stage:H=>{H.world.get('nils').s.hid=0;}},
-    run:{part:'outro'}, start:{cue:'nils_tag'}, dur:3, poster:1,
-    art:['lab/visual-phase5-3-a2/people/index.js#'], call:[data+'act5.js#@cue nils_tag',cues+"nils_tag:()=>"]
+    run:{part:'outro'}, start:{cue:'nils_tag'}, dur:3, poster:2.2,
+    art:["lab/cinematics/study/sign.js#register('067'",art+'A.hands='], call:[data+'act5.js#@cue nils_tag',cues+"nils_tag:async()=>"]
   },{
     id:'2-j4-chest', name:'胸にしまう名札', place:'court', step:'j4', kind:'cut',
     scene:'ニルスの名札を受けとり、胸の帳面へ。',
