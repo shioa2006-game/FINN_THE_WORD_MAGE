@@ -9,7 +9,7 @@
 | ローカル | `C:\DevelopmentEnvironment\ONE_PROMPT_WORLDS\beyond9` | `C:\DevelopmentEnvironment\FINN_THE_WORD_MAGE` |
 | GitHub | [旧 beyond9](https://github.com/shioa2006-game/ONE_PROMPT_WORLDS/tree/main/beyond9) | [独立リポジトリ](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE) |
 | 公開 | [旧本編](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond9/) | [新本編](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/) |
-| 研究室 | `/ONE_PROMPT_WORLDS/beyond9/lab/各室名/` | `/FINN_THE_WORD_MAGE/lab/各室名/`（[全URL](README.md#技術検証デモ)） |
+| 研究室 | `/ONE_PROMPT_WORLDS/beyond9/lab/各室名/` | `/FINN_THE_WORD_MAGE/lab/各室名/`（[全URL](lab/README.md)） |
 
 移行元のローカル HEAD と GitHub main は [eec174fc0e83122f3f2281a1d19984573c210627](https://github.com/shioa2006-game/ONE_PROMPT_WORLDS/commit/eec174fc0e83122f3f2281a1d19984573c210627)（同日19時16分25秒、環境オブジェクトの描画方式決定）。beyond9 に未コミット差分なし。旧親の .gitignore には作業前から debug.log の除外があり、未コミットのまま保持した。旧リポジトリ・ギャラリー・公開設定への書き込み、旧側への Push は行っていない。
 

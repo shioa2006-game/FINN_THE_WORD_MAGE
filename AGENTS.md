@@ -4,7 +4,7 @@ ONE PROMPT WORLDS Beyond9。Claude Opus 5.6 が制作した `game62` を原作�
 
 ## 作業を始めるとき
 
-1. [README](README.md) で現在地と対象の研究室を確認する。[移行記録](MIGRATION_REPORT.md) は独立時点の記録。旧 `ONE_PROMPT_WORLDS` の原作、`beyond9`、ギャラリー、公開設定には手を加えない。
+1. [README](README.md) で現在地を、[研究室の一覧](lab/README.md) で対象の研究室を確認する。[移行記録](MIGRATION_REPORT.md) は独立時点の記録。旧 `ONE_PROMPT_WORLDS` の原作、`beyond9`、ギャラリー、公開設定には手を加えない。
 2. `git status --short --branch` と `git log -3 --oneline` で差分と直近の変更を確認する。依頼の範囲・停止点と担当ファイルを共有し、他の人やAIの作業を上書きしたり、まとめて戻したりしない。
 3. 主な分担は GPT-6.3 Astra が人物・背景・本編統合、Claude Opus 5.6 が原作・物語・環境オブジェクト。ChatGPT の提案、Dots のテストや観察、人間の採用判断を区別して記録する。共通の描画関数、座標、ID、読み込み順を変える前に、参照元と並行作業への影響を確認する。
 
@@ -57,4 +57,7 @@ ONE PROMPT WORLDS Beyond9。Claude Opus 5.6 が制作した `game62` を原作�
 
 - 設計書・比較資料・実行用素材を区別する。大量の一時画像は手元に置き、残す図版を選ぶ。再生成できる資料には再現手順を添える。既存資料の削除や Pages の公開範囲変更は独断で進めない。
 - 担当ファイルを指定してステージし、`git diff --cached --stat` と差分を確認する。秘密情報、依存パッケージ、キャッシュ、他の担当の作業を含めず、目的別にコミットする。
+- 案内の置き場所を分け、README を膨らませない。
+  - [README](README.md) は総合案内として保つ。更新するのは主に最新版、公開状況、主要リンク。版ごとの紹介文は足さない。
+  - 詳細な更新履歴は [CHANGELOG](CHANGELOG.md)、個別 Phase の制作・検証記録は `docs/` や各研究室、技術検証デモの追加は [lab/README.md](lab/README.md) に書く。
 - Push や GitHub の設定変更はユーザーの依頼時のみ。`git remote -v` で対象が [shioa2006-game/FINN_THE_WORD_MAGE](https://github.com/shioa2006-game/FINN_THE_WORD_MAGE) であることと対象ブランチを確認する。競合時に強制 Push で履歴を上書きしない。
