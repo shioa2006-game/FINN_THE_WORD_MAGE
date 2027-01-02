@@ -276,17 +276,15 @@ def play():
         elif k=='q4':cast('oldmirror','non mira')
         elif k=='j2':
             if args.full:
-                cast('roadSnow','ig');ready()
-                cast('arrowFar','lumi');ready()
-                assert p.evaluate("HV.F('passed2')&&!HV.F('passed1')")
+                for i in (1,2,3):cast(f'arrow{i}','lumi');ready()
                 refresh()
-                cast('arrowNear','lumi')
+                assert p.evaluate("Ch2.arrowsLit(HV.winter.world())===3")
+                cast('arrow4','lumi')
             else:
-                copy('handLamp','arrowNear')
+                copy('handLamp','arrow1')
                 go('court');ready();refresh();go('west');ready()
-                copy('handLamp','arrowFar')
-                assert p.evaluate("HV.F('passed1')&&HV.F('blocked')&&!HV.F('passed2')")
-                cast('arrowFar','ruf')
+                assert p.evaluate("Ch2.arrowsLit(HV.winter.world())===1")
+                copy('arrow1',{'sel':['ak','non','lumi']})
         elif k=='j3':cast('giftStar','ruf')
         elif k=='j3b':
             go('tw5');ready()

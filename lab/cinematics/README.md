@@ -1,13 +1,21 @@
 # 言葉の魔法使いフィン　ムービー制作室
 
-**本編 v0.8.7**　[制作室を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　・　[「旅立ち」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&view=1&play=1)　・　[「言葉が帰る夜」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&view=1&play=1)
+**本編 v0.8.8**　[制作室を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　・　[「旅立ち」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&view=1&play=1)　・　[「言葉が帰る夜」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&view=1&play=1)
 
 > 「言葉が帰る夜」は第一章の終盤に触れる。「旅立ち」と「言葉が帰る夜」は [v0.4.0](../../docs/phase4-8/README.md) から、「言葉のある世界」は v0.8.7 から本編で上映。この制作室では引き続き任意のカットを試写できる。
 
 全章の**通常ムービー**（専用原画の上映）と**ショートムービー**（会話の中の短い動きと挿絵）を、ここで一元管理する。左上の「通常／ショート」で切り替える。
 
-- 通常ムービー　第一章3作品 → [この下の一覧](#第一章言葉のある世界)
-- ショートムービー　第一章18作品・第二章92作品（計110作品） → [試写を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html) ・ [一覧・確かめかた・足しかた](docs/SHORTS.md)
+- 通常ムービー　第一章3作品・第二章1作品（計4作品） → [この下の一覧](#第一章言葉のある世界)
+- ショートムービー　第一章18作品・第二章91作品（計109作品） → [試写を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html) ・ [一覧・確かめかた・足しかた](docs/SHORTS.md)
+
+## 第二章「灯りが、道になる夜」
+
+v0.8.8 から本編で上映。西口の場面を個別に確認する場合は、手元のリポジトリのルートで `python -B tools/west515_preview.py` を実行する。
+
+- [長編⑤を鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=road&view=1&play=1) ・ [7カットの試写](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=road) ・ [手元で西口の本編・関連ショートを場面ごとに開く](http://127.0.0.1:8153/review/)
+- [絵コンテ・本編との接続・検証](../../docs/phase5-15/README.md#screening) ・ [演目](chapters/ch02/road.js) ・ [原画](art/backgrounds/snowfield.js)
+- ショートは一覧で3桁の番号を検索できる。057 は欠番で、058 以降の番号と管理IDを維持した。058・059 は長編を上映できなかった場合の舞台を再現する。
 
 ## 冬至の3作品を再生する
 
@@ -83,7 +91,7 @@ python -m http.server 8000 --bind 127.0.0.1
 ## 通常ムービーの使いかた
 
 - ルートで `python -m http.server 8000 --bind 127.0.0.1` を実行し、[手元の制作室](http://127.0.0.1:8000/lab/cinematics/)を開く。[index.html](index.html) を直接開く方法も Edge で確認した。負荷に応じた人物の並列描画はHTTP配信で利用できる。
-- 上部で章と演目を選ぶ。このブランチでは第一章の3本。時刻のバーを動かすと停止し、その時刻へ移動する。下の左側は先頭から再生、前の絵、再生・停止、次の絵、スキップ、カット内の繰り返し。
+- 上部で章と演目を選ぶ。第一章の3本と第二章の1本を収録。時刻のバーを動かすと停止し、その時刻へ移動する。下の左側は先頭から再生、前の絵、再生・停止、次の絵、スキップ、カット内の繰り返し。
 - オートを切ると、字幕が消える前に待つ。画面タップで続ける。再生中のタップは次の字幕へ進む。字幕を消すと読み待ちをしない。速度は0.5〜2倍。全画面が使えない環境では鑑賞モードに切り替える。
 - 重ねた紙のアイコンで、人物、背景、光と文字、カメラ、三分割線、しずかな演出を切り替える。拡大は最大3倍、ドラッグで移動。PNG出力は表示中の字幕・レイヤーを含む1600×900。確認用ガイドと拡大率は含まない。
 - 鑑賞中はポインターを動かして「戻る」、または Esc。タッチでは画面に触れると操作が再表示される。タブを離れたときは一時停止する。
@@ -96,7 +104,7 @@ python -m http.server 8000 --bind 127.0.0.1
 |---|---|
 | [作画・演出設計](docs/ART.md) | 絵コンテ、原画との比較、初稿からの修正、評価のお願い |
 | [制作ガイド](docs/GUIDE.md) | 全章に共通の制作の原則、登録、カメラ、作画、字幕、音、撮影 |
-| [ショートムービー](docs/SHORTS.md) | 110作品の一覧、確かめかた、足しかた、検査、v0.8.2の統合結果 |
+| [ショートムービー](docs/SHORTS.md) | 109作品の一覧、確かめかた、足しかた、検査、v0.8.2の統合結果 |
 | [技術検証](docs/VERIFICATION.md) | 動作、測定条件、メモリ、未確認点 |
 | [Phase 4.8-B-2の軽量化](docs/PERFORMANCE.md) | 2作品の同条件比較、画素検査、先読みの条件とメモリの上限 |
 | [本編統合ガイド](docs/INTEGRATION.md) | 本編からの呼び出し、終了時の復帰、失敗時の扱い |

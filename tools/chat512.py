@@ -94,12 +94,13 @@ def cast(who, words, to=None, letter=None):
 
 
 def rescue():
-    """荷車とそりを通す。ランプの光を写し、奥の矢印は浮かせる。"""
-    cast('handLamp', 'mira', 'arrowNear', 'lumi'); ready()
-    cast('handLamp', 'mira', 'arrowFar', 'lumi'); ready()
-    assert spot() == 'j2@west' and page.evaluate("HV.F('passed1')"), spot()
+    """ランプの光を一つ目の矢印へ写し、そこから残りへまとめて写す。"""
+    cast('handLamp', 'mira', 'arrow1', 'lumi'); ready()
+    cast('arrow1', 'mira', 'arrow2', 'lumi'); ready()
+    assert spot() == 'j2@west' and page.evaluate("Ch2.arrowsLit(HV.winter.world())===2"), spot()
     rest(); assert not count(), '救出の途中で雑談'
-    cast('arrowFar', 'ruf')
+    cast('arrow2', 'mira', 'arrow3', 'lumi'); ready()
+    cast('arrow3', 'mira', 'arrow4', 'lumi')
     page.wait_for_function("HV.S.step==='j3' && HV.world.place==='town' && !HV.busy()")
 
 

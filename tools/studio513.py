@@ -16,13 +16,14 @@ from room import local
 OUT = Path(os.environ['TMPDIR'])
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--url', help='末尾が / の公開ゲームURL。省略時は手元で配信する')
-parser.add_argument('--full', action='store_true', help='通常3作品を最後まで再生する')
+parser.add_argument('--full', action='store_true', help='通常4作品を最後まで再生する')
 parser.add_argument('--all', action='store_true', help='全ショートをボタンから順に開いて最後まで再生する')
 parser.add_argument('--size', default='1366x768')
 args = parser.parse_args()
 width, height = map(int, args.size.split('x'))
 examples = ['1-v2-rope', '2-w1-frost', '2-w2-snowthrow', '2-w4-lotta', '2-w5b-up', '2-j7-joy', '2-x1-welcome',
-            '2-o4-hammer', '2-j2-cheek', '2-j3-share', '2-j4-name', '2-x1b-write', '2-x2-white']
+            '2-o4-hammer', '2-e1b-letters', '2-j1b-blizzard', '2-j2-arrow', '2-j2-cart', '2-j2-sleigh',
+            '2-j2-family', '2-j2-cheek', '2-j2-maren', '2-j3-share', '2-j4-name', '2-x1b-write', '2-x2-white']
 
 
 def check(page, base):
@@ -37,10 +38,12 @@ def check(page, base):
     page.wait_for_function('window.studio?.ready')
     snapshot = 'JSON.stringify(Object.entries(localStorage).sort())'
     before = page.evaluate(snapshot)
-    catalog = page.evaluate('Film.catalog.map(({id,name})=>({id,name}))')
-    assert [item['id'] for item in catalog] == ['departure','home','words'], catalog
+    catalog = page.evaluate('Film.catalog.map(({id,name,chapter})=>({id,name,chapter}))')
+    assert [item['id'] for item in catalog] == ['departure','home','words','road'], catalog
     for movie in catalog:
         key = movie['id']
+        if page.locator('#chapter').input_value() != movie['chapter']:
+            page.select_option('#chapter',movie['chapter'])
         if page.locator('#movie').input_value() != key:
             page.select_option('#movie',key)
         page.wait_for_function('k=>window.studio?.ready && studio.entry.id===k',arg=key)
@@ -56,9 +59,11 @@ def check(page, base):
         print('通常',movie,'全編' if args.full else '開始・スキップ',flush=True)
     page.click('nav a[href="shorts.html"]')
     page.wait_for_function('window.Shorts?.list.length && document.querySelector("#cuts .thumb")')
-    rows = page.evaluate('Shorts.list.map(({id,chapter,name,dur})=>({id,chapter,name,dur}))')
+    rows = page.evaluate('Shorts.list.map(({id,chapter,name,dur,number})=>({id,chapter,name,dur,number}))')
     ids = [r['id'] for r in rows]
-    assert len(ids)==len(set(ids))==110 and sum(r['chapter']==1 for r in rows)==18
+    assert len(ids)==len(set(ids))==109 and sum(r['chapter']==1 for r in rows)==18
+    assert [int(r['number']) for r in rows]==[i for i in range(1,111) if i!=57]
+    assert rows[56]['id']=='2-j2-cart' and rows[59]['id']=='2-j2-cheek'
     assert page.locator('#cuts .thumb').count()==len(rows)
     assert set(ids)=={f.stem for f in (ROOT/'lab/cinematics/images/shorts').glob('*.webp')}
     data = dict(normal=catalog, shorts=rows)

@@ -67,14 +67,8 @@ async function walk({full=false,save,hook,lose=[]}={}) {
       case 'q4': await cast('oldmirror','non mira');break;
       case 'j2':
         if(full){
-          await cast('roadSnow','ig');await cast('arrowFar','lumi');
-          assert(w.F('passed2')&&!w.F('passed1'));
-          await cast('arrowNear','lumi');
-        }else{
-          await copy('handLamp','arrowNear');await copy('handLamp','arrowFar');
-          assert(w.F('passed1')&&w.F('blocked')&&!w.F('passed2'));
-          await cast('arrowFar','ruf');
-        }
+          for(const id of C.ARROWS){assert.equal(w.step,k);await cast(id,'lumi');}
+        }else await copy('handLamp',{sel:['ak']});
         break;
       case 'j3': await cast('giftStar','ruf');break;
       case 'j4': await cast(full?'nils':['ami','nil'],'non nil');break;
@@ -95,6 +89,9 @@ async function walk({full=false,save,hook,lose=[]}={}) {
   assert.deepEqual(ctx.fights,C.parts().filter(q=>q.fight).map(q=>q.fight));
   const replies=['towerWindow','waveWindow','replyUp','replyDown','replyAgain','dormCall','waveWindow','dormJoy','welcomeLight'];
   assert.deepEqual(ctx.cues.filter(k=>replies.includes(k)),replies,'返事の順と回数');
+  const road=ctx.cues.filter(k=>['cart','sleigh','family','maren_run'].includes(k));
+  assert.deepEqual(road,['cart','sleigh','family','maren_run'],'西口の到着と再会の順');
+  assert(w.F('passed1')&&w.F('passed2'));
   assert(w.F('cleared')&&w.F('answered')&&w.F('white_pupilB')&&!w.has('pupilB')&&w.F('village_lit'));
   assert.deepEqual(S.words,origin.words.concat('mira'));
   assert.equal(JSON.stringify(origin),before,'秋の原本が変わった');

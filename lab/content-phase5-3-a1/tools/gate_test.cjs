@@ -5,7 +5,7 @@ const {C,stage}=require('./walk.cjs');
 const {walk}=require('./walk_test.cjs');
 async function check(route){
   const ctx=await walk({full:true,hook:async(k,ctx)=>{
-    const {S,w,cast,act,log,choose}=ctx;
+    const {S,H,w,cast,act,log,choose}=ctx;
     const stay=()=>assert.equal(w.step,k,'誤って通った '+k);
     switch(k){
       case 'w3':
@@ -105,13 +105,37 @@ async function check(route){
         assert(wick.wet&&!wick.fire);
         await cast('westPole','ig');assert(!wick.wet&&!wick.fire);
         await cast('westPole','ig');assert(!wick.wet&&wick.fire);
-        await cast('arrowFar','lumi');
-        assert(w.F('blocked')&&!w.F('passed2'));
-        for(const id of ['arrowFar','arrowNear','arrowFar']){
-          await cast(id,'ig');
-          assert(w.s(id).spare&&w.s(id).ice&&!w.s(id).light&&!w.s(id).fire);
+        const lit=n=>{assert.equal(C.arrowsLit(w),n);stay();};
+        lit(0);
+        // 火を写す・直接かける、砕く、水を打ち消す。どれも予備に替わり、暗い矢印に戻る。
+        for(const melt of [()=>cast('arrow4','ig'),()=>cast('arrow1','ig'),()=>cast('arrow4','non ak'),
+          ()=>cast('westPole','mira','arrow2','ig')]){
+          await melt();lit(0);
         }
-        assert(!w.F('passed1')&&!w.F('passed2'));stay();break;
+        for(const id of ['arrow1','arrow2','arrow4'])assert(w.s(id).spare&&w.s(id).ice&&!w.s(id).light&&!w.s(id).fire);
+        // 台から外れない。隠した矢印は、光っていても数えない。
+        await cast('arrow1','vel','arrow2');lit(0);assert(!C.moved(w.g('arrow1')));
+        await cast('handLamp','mira','arrow1','lumi');lit(1);
+        assert(!w.g('arrow1').copies&&w.F('arrowGlow'));
+        await cast('arrow1','nil');lit(0);
+        assert.match(C.part(k).hints(w)[1],/ノン・ニル/);
+        await cast('arrow1','non nil');lit(1);
+        await cast('arrow1','ig');lit(0);
+        // 写しの時間が過ぎても消えず、読み直しても残る。高さや大きさは問わない。
+        await cast('handLamp','mira','arrow1','lumi');
+        H.winter.clock+=500;C.fade(H,w);lit(1);
+        await cast('arrow1','mira','arrow2','lumi');lit(2);
+        await cast('arrow2','ruf');lit(2);
+        if(route==='順番'){
+          await cast('arrow2','mira','arrow3','lumi');lit(3);
+          await cast('arrow3','mira','arrow4','lumi');
+        }else if(route==='先に浮上'){
+          // ランプそのものを台のそばへ運ぶ。離せばまた暗い。
+          await cast('handLamp','vel','arrow3');lit(3);
+          await cast('handLamp','vel','arrow4');lit(3);
+          await cast('arrow1','mira','arrow3','lumi');
+        }else await cast(['ak'],'lumi');
+        assert.equal(w.step,'j3');break;
       }
       case 'j6b':
         await cast('nils','mira','greatmirror','nil');assert(!w.F('mirror3'));stay();break;
@@ -164,9 +188,9 @@ async function check(route){
     }
   }});
   assert(ctx.w.F('passed1')&&ctx.w.F('passed2'));
-  assert.deepEqual(ctx.cues.filter(k=>k.startsWith('replace_')),['replace_arrowFar','replace_arrowNear','replace_arrowFar']);
+  assert.deepEqual(ctx.cues.filter(k=>k.startsWith('replace_')),['replace_arrow4','replace_arrow1','replace_arrow4','replace_arrow2','replace_arrow1']);
 }
 (async()=>{
   for(const route of ['順番','先に浮上','複合'])await check(route);
-  console.log('名ざし、持ち物、鐘、直接点灯と転写の両順、西口の芯・予備、ランタンの点灯・消灯・先に浮上・複合、道の灯り、昼夜、点呼 OK');
+  console.log('名ざし、持ち物、鐘、直接点灯と転写の両順、西口の芯・予備・四つの矢印（一つずつ・運ぶ・一括）、ランタンの点灯・消灯・先に浮上・複合、道の灯り、昼夜、点呼 OK');
 })().catch(e=>{console.error(e);process.exitCode=1;});

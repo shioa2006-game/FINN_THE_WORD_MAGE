@@ -191,13 +191,28 @@
         }
       });
     }
-    // 冬至の街道。二つの小さな灯りの軌跡だけで、町の応答を追えるようにする。
-    if(options.travellers)for(let i=0;i<2;i++){
-      const step=lamps?1:call==='town'?H.clamp(((t%6)-2.4)*.42,0,1):0;
-      const x=335+8*i+15*Math.cos(2*t)*(1-step)+49*step;
-      const y=415-3*i+8*Math.sin(2*t)*(1-step);
-      glow(c,x,y,19,'#ff7e29',.94);
-      e(c,x,y,2.3,3.1,'#fff9ab',ink,.75);
+    // 地図は北が上。風車から町への道に、東を指す氷の矢印を一つの目印として置く。
+    // 本編の西口は南向きなので、同じ向きの矢印が画面の左を指す。
+    if(options.west){
+      const [x,y,cx,cy]=options.west;
+      const lead=[[x,y+10],[cx,cy-11]];
+      P.line(c,lead,ink,3.5);
+      P.line(c,lead,gold,1.7);
+      at(c,cx,cy,1,.26,()=>{
+        rr(c,-2,-3,4,15,1,'#935032',ink,1.3);
+        p(c,'M-12-8H1V-13L16-2L1 8V3H-12Z',options.arrived?gold:'#8ee7ff',ink,2);
+        p(c,'M-10-6H3L4-9L10-4',null,'#fff',1.8);
+      });
+    }
+    // 街灯がともるだけでは、二台は西口を通れない。画室の試写は演目に合わせて進める。
+    if(options.travellers){
+      const preview=lamps?1:call==='town'?H.clamp(((t%6)-2.4)*.42,0,1):0;
+      const q=Number(options.arrived??preview);
+      for(let i=0;i<2;i++){
+        const x=327-15*i+67*q+2*Math.cos(2*t)*(1-q),y=394-3*i+22*q;
+        glow(c,x,y,18,'#ff7e29',.9);
+        e(c,x,y,3.1,3.1,'#fff9ab',ink,.9);
+      }
     }
   }
   const cycle=(t,n)=>t/n%1;

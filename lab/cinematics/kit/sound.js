@@ -54,6 +54,25 @@
           n.frequency.exponentialRampToValueAtTime(1900+670*r,s+.13);
           layer(n,n,delay,.19,.017-i*.003,.031);
         }
+      }else if(name==='harness'||name==='answer'){
+        // 乾いた小さな鈴が二つ。帰り道へ向きを変えた時だけ、近くで長く響かせる。
+        const close=name==='answer';
+        for(const [delay,hz] of [[0,1314],[.136,1743]])for(const ratio of [1,1.49,2.15]){
+          const n=a.createOscillator();
+          n.frequency.value=hz*ratio;
+          layer(n,n,delay,(close?1.88:.67)/ratio,(close?.045:.017)/(ratio*ratio),.012);
+        }
+      }else if(name==='hoof'||name==='runner'){
+        // 蹄の沈み込みと後ろに抜ける粉雪。橇の刃は高い成分だけを残す。
+        const glide=name==='runner';
+        for(const d of glide?[0]:[0,.095,.264,.39]){
+          const n=a.createBufferSource(),f=a.createBiquadFilter();
+          n.buffer=this.noise;n.loop=true;n.connect(f);
+          f.type='bandpass';f.Q.value=glide?.5:1.4;
+          f.frequency.setValueAtTime(glide?2060:532,now+d);
+          f.frequency.exponentialRampToValueAtTime(glide?620:112,now+d+(glide?1.27:.13));
+          layer(n,f,d,glide?2.42:.26,glide?.099:d===0?.32:.218,glide?.33:.012);
+        }
       }else if(name==='bell'){
         // 遠い鐘一打。倍音をわずかに外し、高い成分から先に消す。
         for(const [hz,d,g] of [[202,5.6,.045],[406,4.6,.056],[483,3.9,.021],[609,3.2,.015],[818,2.4,.013],[1104,1.2,.01]]){

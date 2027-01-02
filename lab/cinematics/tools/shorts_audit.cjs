@@ -86,10 +86,10 @@ for (const kind in EXCLUDED) for (const id in EXCLUDED[kind]) if (!found[kind].h
 const KIND = {window: '金枠', stage: '舞台'};
 function table(chapter) {
   const rows = list.filter(e => e.chapter === chapter);
-  return ['| 管理ID | 名称 | 場面 | 映しかた | 秒 | 進行 | 本編の呼び出し位置 |', '|---|---|---|---|---:|---|---|',
+  return ['| 番号 | 管理ID | 名称 | 場面 | 映しかた | 秒 | 進行 | 本編の呼び出し位置 |', '|---|---|---|---|---|---:|---|---|',
     ...rows.map(e => {
       const calls = e.call.map(r => { const p = place(r); return `[${path.basename(p.file)}:${p.at}](../../../${p.file}#L${p.at})`; });
-      const cells = [`\`${e.id}\``, (e.side ? '◇ ' : '') + e.name, e.scene, KIND[e.kind], e.dur.toFixed(1), `\`${e.step}\``, calls.join('<br>')];
+      const cells = [e.number,`\`${e.id}\``, (e.side ? '◇ ' : '') + e.name, e.scene, KIND[e.kind], e.dur.toFixed(1), `\`${e.step}\``, calls.join('<br>')];
       return '| ' + cells.map(c => String(c).replace(/\|/g, '｜')).join(' | ') + ' |';
     })].join('\n');
 }

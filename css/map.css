@@ -70,7 +70,7 @@
   width:.8cqw;height:.8cqw;transform:translateX(-50%) rotate(45deg);
   background:#fff4cd;box-shadow:-.13cqw -.13cqw var(--rim-color);
 }
-.atlas [data-p=ruin2] .place-name::before{
+.atlas :is([data-p=ruin2],[data-p=west]) .place-name::before{
   top:auto;bottom:-.42cqw;transform:translateX(-50%) rotate(225deg);background:#ffe3ab;
 }
 #app .atlas .pin.here{

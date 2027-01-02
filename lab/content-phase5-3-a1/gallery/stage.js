@@ -27,17 +27,19 @@ window.SceneStage = (() => {
   };
   // 本編の小物と背景の描画のみを利用。制作室用の状態にセーブ機能は持たせない。
   const sample={}, context=H.world={};
-  H.stage={box:e=>e};
+  H.stage={box:e=>e,scaleOf:e=>e.k||1};
   H.objects={pos:H.stage.box}; // 一層の隠れた物の輪にも、制作室の配置座標を使う
   H.winter={ready:true,world:()=>sample};
   H.opts={calm:true};
   const backdrop=WinterGrounds.list.concat({id:'west',name:'ソルベリの西口',actions:['day','storm','night'],labels:{day:'昼',storm:'吹雪',night:'夜'}});
   const special=id=>id==='west';
   let layer;
-  const ready=async(id,act)=>{
+  const ready=async(id,act,w)=>{
     const art=H.winter.art;
     if(id==='lounge')await art?.yardLights?.();
     if(special(id,act)){
+      // 西口の市の灯りと雪どけは、背景を用意する段階で進行に合わせる。
+      sample.step=w?.step;
       const plate=await art.plate(id,act);
       layer={id,act,plate};return plate;
     }

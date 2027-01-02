@@ -402,14 +402,14 @@
 | <a id="ch02-02111"></a>[ch02-02111](../../../lab/content-phase5-3-a1/data/reacts.js#L61) | 氷の かたまり | ぱあん！ 氷の つぶが、朝日に とびちった。 | it.iceblock<br>shatter |
 | <a id="ch02-02112"></a>[ch02-02112](../../../lab/content-phase5-3-a1/data/reacts.js#L61) | 氷の かたまり | 氷が、よちよち 歩きだした。……すべって、ころんだ。 | it.iceblock<br>born |
 | <a id="ch02-02113"></a>[ch02-02113](../../../lab/content-phase5-3-a1/data/reacts.js#L61) | 氷の かたまり | 氷の 石像に なった。 | it.iceblock<br>petrify |
-| <a id="ch02-02114"></a>[ch02-02114](../../../lab/content-phase5-3-a1/data/reacts.js#L62) | 港からの 荷車 | 荷車が、わらの ひもごと つーーーっと すべっていった！ | it.wintercart<br>glide |
-| <a id="ch02-02115"></a>[ch02-02115](../../../lab/content-phase5-3-a1/data/reacts.js#L62) | 港からの 荷車 | 荷車が 浮いた！ 母さんの 笑い声だけ、下に のこった。 | it.wintercart<br>float |
-| <a id="ch02-02116"></a>[ch02-02116](../../../lab/content-phase5-3-a1/data/reacts.js#L62) | 港からの 荷車 | 荷車が、わらの ひもごと すべっていった！ | it.wintercart<br>fly |
-| <a id="ch02-02117"></a>[ch02-02117](../../../lab/content-phase5-3-a1/data/reacts.js#L62) | 港からの 荷車 | 荷車の 灯りが、二つに なった。 | it.wintercart<br>shine |
-| <a id="ch02-02118"></a>[ch02-02118](../../../lab/content-phase5-3-a1/data/reacts.js#L62) | 港からの 荷車 | 船板は、そう 簡単には もえない。父さんが、ちらりと 見た。 | it.wintercart<br>burn |
-| <a id="ch02-02119"></a>[ch02-02119](../../../lab/content-phase5-3-a1/data/reacts.js#L62) | 港からの 荷車 | 荷車が、船に 見えてきた。 | it.wintercart<br>grow |
-| <a id="ch02-02120"></a>[ch02-02120](../../../lab/content-phase5-3-a1/data/reacts.js#L62) | 港からの 荷車 | 荷車が、ちいさな 手押し車に なった。荷物が あふれた。 | it.wintercart<br>shrink |
-| <a id="ch02-02121"></a>[ch02-02121](../../../lab/content-phase5-3-a1/data/reacts.js#L62) | 港からの 荷車 | 車輪が 雪に うまっている。 | it.wintercart<br>stuck |
+| <a id="ch02-04095"></a>[ch02-04095](../../../lab/content-phase5-3-a1/data/reacts.js#L62) | 赤い帆布の そり | 赤いそりが、つーーーっと すべっていった！ | it.wintercart<br>glide |
+| <a id="ch02-04096"></a>[ch02-04096](../../../lab/content-phase5-3-a1/data/reacts.js#L62) | 赤い帆布の そり | 赤いそりが 浮いた！ 母さんの 笑い声だけ、下に のこった。 | it.wintercart<br>float |
+| <a id="ch02-04097"></a>[ch02-04097](../../../lab/content-phase5-3-a1/data/reacts.js#L62) | 赤い帆布の そり | 赤いそりが、つーーーっと すべっていった！ | it.wintercart<br>fly |
+| <a id="ch02-04098"></a>[ch02-04098](../../../lab/content-phase5-3-a1/data/reacts.js#L62) | 赤い帆布の そり | 赤いそりの 灯りが、二つに なった。 | it.wintercart<br>shine |
+| <a id="ch02-02118"></a>[ch02-02118](../../../lab/content-phase5-3-a1/data/reacts.js#L62) | 赤い帆布の そり | 船板は、そう 簡単には もえない。父さんが、ちらりと 見た。 | it.wintercart<br>burn |
+| <a id="ch02-04099"></a>[ch02-04099](../../../lab/content-phase5-3-a1/data/reacts.js#L62) | 赤い帆布の そり | 赤いそりが、船に 見えてきた。 | it.wintercart<br>grow |
+| <a id="ch02-04100"></a>[ch02-04100](../../../lab/content-phase5-3-a1/data/reacts.js#L62) | 赤い帆布の そり | 赤いそりが、ちいさな 雪ぞりに なった。荷物が あふれた。 | it.wintercart<br>shrink |
+| <a id="ch02-04101"></a>[ch02-04101](../../../lab/content-phase5-3-a1/data/reacts.js#L62) | 赤い帆布の そり | すべり板が 雪に うまっている。 | it.wintercart<br>stuck |
 | <a id="ch02-02122"></a>[ch02-02122](../../../lab/content-phase5-3-a1/data/reacts.js#L63) | 炉 | 炉の火が、ぱちんと はぜた。 | it.homehearth<br>burn |
 | <a id="ch02-02123"></a>[ch02-02123](../../../lab/content-phase5-3-a1/data/reacts.js#L63) | 炉 | 火が 大きくなって、みんなの顔が 赤くなった。 | it.homehearth<br>bigfire |
 | <a id="ch02-02124"></a>[ch02-02124](../../../lab/content-phase5-3-a1/data/reacts.js#L63) | 炉 | 炉の火が、ぱちんと はぜた。 | it.homehearth<br>already |
@@ -751,10 +751,10 @@
 | <a id="ch02-02449"></a>[ch02-02449](../../../lab/content-phase5-3-a1/data/reacts.js#L123) | ロッタ / lotta | まてー！ ……速い！ | see<br>氷の かたまり　glide |
 | <a id="ch02-02450"></a>[ch02-02450](../../../lab/content-phase5-3-a1/data/reacts.js#L123) | ロッタ / lotta | わたしも のる！ | see<br>紺の そり　glide |
 | <a id="ch02-02451"></a>[ch02-02451](../../../lab/content-phase5-3-a1/data/reacts.js#L123) | マーレン / maren | 薬箱は、ゆらさないでね。 | see<br>紺の そり　float |
-| <a id="ch02-02452"></a>[ch02-02452](../../../lab/content-phase5-3-a1/data/reacts.js#L123) | エイナル / einar | ……浮いた。……船だな。 | see<br>港からの 荷車　float |
-| <a id="ch02-02453"></a>[ch02-02453](../../../lab/content-phase5-3-a1/data/reacts.js#L123) | グレタ / greta | きゃー！ 荷物ーーー！ | see<br>港からの 荷車　glide |
-| <a id="ch02-02454"></a>[ch02-02454](../../../lab/content-phase5-3-a1/data/reacts.js#L123) | グレタ / greta | あなた、これ 港まで このまま 行けない！？ | see<br>港からの 荷車　float |
-| <a id="ch02-02455"></a>[ch02-02455](../../../lab/content-phase5-3-a1/data/reacts.js#L123) | エイナル / einar | ……もえん。……船の 板だ。 | see<br>港からの 荷車　burn |
+| <a id="ch02-02452"></a>[ch02-02452](../../../lab/content-phase5-3-a1/data/reacts.js#L123) | エイナル / einar | ……浮いた。……船だな。 | see<br>赤い帆布の そり　float |
+| <a id="ch02-02453"></a>[ch02-02453](../../../lab/content-phase5-3-a1/data/reacts.js#L123) | グレタ / greta | きゃー！ 荷物ーーー！ | see<br>赤い帆布の そり　glide |
+| <a id="ch02-02454"></a>[ch02-02454](../../../lab/content-phase5-3-a1/data/reacts.js#L123) | グレタ / greta | あなた、これ 港まで このまま 行けない！？ | see<br>赤い帆布の そり　float |
+| <a id="ch02-02455"></a>[ch02-02455](../../../lab/content-phase5-3-a1/data/reacts.js#L123) | エイナル / einar | ……もえん。……船の 板だ。 | see<br>赤い帆布の そり　burn |
 | <a id="ch02-02456"></a>[ch02-02456](../../../lab/content-phase5-3-a1/data/reacts.js#L124) | ティルダ / tilda | おにいちゃん！！ ばんごはん！！ | see<br>なべ　freeze |
 | <a id="ch02-02457"></a>[ch02-02457](../../../lab/content-phase5-3-a1/data/reacts.js#L124) | ティルダ / tilda | なべが とんだ！ 札も とんだ！ | see<br>なべ　float |
 | <a id="ch02-02458"></a>[ch02-02458](../../../lab/content-phase5-3-a1/data/reacts.js#L124) | ヨルン / yorn | おお、なべが……なべじゃ！ なべが 飛んどる！ | 同上 |
@@ -1113,11 +1113,12 @@
 | <a id="ch02-02814"></a>[ch02-02814](../../../lab/content-phase5-3-a1/data/things.js#L111) | できごと | {n}が、氷の上を つーーーっと すべっていった！ | EV.glide |
 | <a id="ch02-02815"></a>[ch02-02815](../../../lab/content-phase5-3-a1/data/things.js#L111) | できごと | {n}が、ちっく、ちっくと 動きだした。 | EV.tick |
 | <a id="ch02-02816"></a>[ch02-02816](../../../lab/content-phase5-3-a1/data/things.js#L112) | できごと | {n}が、ふっと まっくらに なって……また、もとに もどった。 | EV.blackout |
-| <a id="ch02-03736"></a>[ch02-03736](../../../lab/content-phase5-3-a1/data/act7.js#L56) | できごと | {n}が、ぴったり 持ち主のところへ！ | EV.deliver |
-| <a id="ch02-03737"></a>[ch02-03737](../../../lab/content-phase5-3-a1/data/act7.js#L57) | できごと | 「それ、ぼくのじゃないよ！」　{n}が 飛んで戻った。 | EV.returned |
-| <a id="ch02-04078"></a>[ch02-04078](../../../lab/content-phase5-3-a1/data/act7.js#L58) | できごと | 道の灯りは 揺るがない。帰ってくる人を 待っている。 | EV.guideLight |
-| <a id="ch02-03739"></a>[ch02-03739](../../../lab/content-phase5-3-a1/data/act7.js#L59) | できごと | {n}の端が ちりっと 焦げた。火は 熱すぎるみたい。 | EV.scorched |
-| <a id="ch02-03741"></a>[ch02-03741](../../../lab/content-phase5-3-a1/data/act7.js#L60) | できごと | 氷の矢印が なくなった！　オーレが 予備を取りつけた。 | EV.spare |
+| <a id="ch02-03736"></a>[ch02-03736](../../../lab/content-phase5-3-a1/data/act7.js#L58) | できごと | {n}が、ぴったり 持ち主のところへ！ | EV.deliver |
+| <a id="ch02-03737"></a>[ch02-03737](../../../lab/content-phase5-3-a1/data/act7.js#L59) | できごと | 「それ、ぼくのじゃないよ！」　{n}が 飛んで戻った。 | EV.returned |
+| <a id="ch02-04078"></a>[ch02-04078](../../../lab/content-phase5-3-a1/data/act7.js#L60) | できごと | 道の灯りは 揺るがない。帰ってくる人を 待っている。 | EV.guideLight |
+| <a id="ch02-03739"></a>[ch02-03739](../../../lab/content-phase5-3-a1/data/act7.js#L61) | できごと | {n}の端が ちりっと 焦げた。火は 熱すぎるみたい。 | EV.scorched |
+| <a id="ch02-03741"></a>[ch02-03741](../../../lab/content-phase5-3-a1/data/act7.js#L62) | できごと | 氷の矢印が なくなった！　オーレが 予備を取りつけた。 | EV.spare |
+| <a id="ch02-04102"></a>[ch02-04102](../../../lab/content-phase5-3-a1/data/act7.js#L63) | できごと | {n}は、台に しっかり はまっている。 | EV.mounted |
 
 <a id="fight"></a>
 

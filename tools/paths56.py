@@ -219,14 +219,18 @@ def paths():
     check("""await cast('westPole','ig');
       ok(!w.s('westPole').fire&&!w.s('westPole').wet,'乾いた芯');
       await cast('westPole','ig');
-      ok(w.s('westPole').fire && !w.F('passed1'),'街灯');
-      await cast('westPole','mira','arrowNear','ig');
-      await cast('arrowFar','ig');
-      await cast('arrowFar','non ak');
-      ok(['arrowNear','arrowFar'].every(k=>w.s(k).ice&&w.s(k).spare),'予備');
-      await cast('handLamp','vel','arrowNear');
-      ok(w.F('passed1')&&!w.F('passed2'),'台のランプ');
-      B.clock+=100;C.fade(H,w);ok(w.F('passed1'),'荷車の記録');""")
+      ok(w.s('westPole').fire && C.arrowsLit(w)===0,'街灯');
+      await cast('westPole','mira','arrow1','ig');
+      await cast('arrow2','ig');
+      await cast('arrow2','non ak');
+      ok(['arrow1','arrow2'].every(k=>w.s(k).ice&&w.s(k).spare)&&C.arrowsLit(w)===0,'予備');
+      await cast('handLamp','vel','arrow3');
+      ok(C.arrowsLit(w)===1&&!w.s('arrow3').light,'台のランプ');
+      await cast('handLamp','mira','arrow1','lumi');
+      B.clock+=100;C.fade(H,w);ok(w.s('arrow1').light&&C.arrowsLit(w)===2,'光の保持');
+      await cast('arrow1','mira','arrow2','lumi');
+      await cast('arrow2','mira','arrow4','lumi');
+      ok(w.step==='j3'&&w.F('passed1')&&w.F('passed2'),'運んだ灯りと写しで四つ');""")
     print('西口の街灯・予備・別の光源の移動 OK',flush=True)
     # 浮かせてから点火しても、返事を一回だけ受け取り「下ろす」へ進む。
     for initial in ('ruf ig','ig ruf','ruf'):

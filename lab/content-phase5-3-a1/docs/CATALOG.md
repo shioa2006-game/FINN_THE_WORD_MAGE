@@ -133,7 +133,7 @@
 | `laundry` | 洗濯かごの 山 | 1〜2 | `normal` ゆっくり、上がったり 下がったり、`still` 動かない | 190×134 | `lounge` |
 | `bonebox` | 標本の箱 | 1 | `normal` ふたが のっている、`open` ふたを あけた | 96×78 | `class` |
 | `icefountain` | 凍った 噴水 | 1 | `cold` しぶきの かたちのまま。芯の氷に、ミラの字、`melt` また、水がまわりだした | 210×176 | `court` |
-| `snowheap` | 雪かきの山 | 1〜2 | `cold` スコップが さしてある、`melt` とけた | 128×82 | `west` `court` `hill` `town` `village` |
+| `snowheap` | 雪かきの山 | 1〜2 | `cold` スコップが さしてある、`melt` とけた | 128×82 | `court` `hill` `town` `village` |
 | `snowman` | 雪だるま | 1〜7 | `cold` どれも、顔が ちがう、`melt` 少し やせた | 88×122 | `court` `village` |
 | `snowwork` | 広場の 雪の山 | 1 | `cold` これから、作品になる、`hard` かたく しまった、`bloom` 花が さいた、`melt` とけて ひくくなった | 190×130 | `town` |
 | `feastseat` | だれも すわらない席 | 1 | `normal` 灯りが 一つ、`bright` 灯りが 大きくなった、`out` 灯りが 消えている | 128×128 | `town` |
@@ -159,8 +159,7 @@
 | `starPaper` | 厚紙の星 | 104×100 | class / star1、class / star2、class / star3、town / giftStar |
 | `featherPen` | 浮いている羽根 | 64×89 | class / featherPen |
 | `wall5` | 壁の継ぎ目 | 196×155 | tw5 / wall5 |
-| `arrowNear` | 手前の氷の矢印 | 165×95 | west / arrowNear |
-| `arrowFar` | 奥の氷の矢印 | 165×95 | west / arrowFar |
+| `roadArrow` | 氷の矢印 | 165×95 | west / arrow1、west / arrow2、west / arrow3、west / arrow4 |
 | `marketLantern` | ランタン | 108×166 | tw7 / towerLamp、lounge / marketLamp |
 
 <a id="places"></a>
@@ -179,7 +178,7 @@
 | `tw7` | 七層　灯りの窓 | step>=j6 | 363, 618 | night mirror dawn morning | greatmirror〔!step>=j7〕 lampwindow〔!step>=j7〕 lampwindow〔step>=j7〕 kagebito〔step>=j7〕 towerLamp〔step>=j7〕 watchChair〔step>=j7b〕 |  |
 | `landing` | 影の踊り場 | step>=q4 | 360, 640 | idle dawn | oldmirror kage |  |
 | `lake` | みずうみ | lake | 330, 640 | morning reflection | icehole hegel〔step>=y2〕 iceboat〔!m_boat〕 boat〔m_boat〕 iceblock hidekids〔step>=y2〕 |  |
-| `west` | ソルベリの西口 | step>=e1b | 380, 620 | day night storm | lamper〔step=e1b\|step=j2〕 handLamp〔step=e1b\|step=j2〕 westPole arrowNear arrowFar roadSnow〔step=j2&!snowclear〕 wintercart〔step=j2&!passed1〕 sledge〔step=j2&!passed2〕 einar〔step=j2&passed1&passed2〕 greta〔step=j2&passed1&passed2〕 maren〔step=j2&passed1&passed2〕 |  |
+| `west` | ソルベリの西口 | step>=e1b | 380, 620 | day night storm | lamper〔step=e1b\|step=j2〕 handLamp〔step=e1b\|step=j2〕 westPole arrow1 arrow2 arrow3 arrow4 wintercart〔step=j2&!passed1〕 sledge〔step=j2&!passed2〕 einar〔step=j2&passed1&passed2〕 greta〔step=j2&passed1&passed2〕 maren〔step=j2&passed1&passed2〕 |  |
 | `home` | フィンの家 | step>=y2 | 379, 610 | evening morning | homehearth taggedpot grandchair oneseat heightpost wallclock yorn tilda einar〔step=y2〕 greta〔step=y2〕 maren〔step=xx〕 |  |
 | `lounge` | 談話室 | はじめから | 542, 592 | day original | frostpane tildaletter〔step=w1〕 memo2〔step>=m1&!memo2〕 laundry〔step=w4&!found〕 pupilA〔step=w4〕 pupilB〔step=w4&found\|step=o1\|step=o4\|step>=m1&!step>=e1\|step=x1&!night\|step=x1b〕 pupilB〔step>=w5&!step>=o1\|step>=e1&!step>=j1\|step>=j4&!step>=y1\|step=x1&night〕 marketLamp〔step>=w5&!step>=o1\|step>=e1&!step>=j1\|step>=j4&!step>=y1\|step=x1\|step=x1b\|step=xx〕 | fireplace musicbox lcup lcan |
 | `court` | 学院の中庭 | step>=w2 | 434, 593 | lit day night original | icefountain〔!night〕 memo1〔step>=m1&!memo1〕 m_star〔!night&knows:mira&!m_star〕 sm1〔step>w2〕 sm2〔step>w2〕 sm3〔step>w2〕 sm4〔step>w2〕 sm5〔step>w2〕 sm6〔step>w2〕 sm7〔step>w2〕 heap1〔!dug1〕 pupilA〔step=w2\|step>=w5&!step>=m1&!night〕 pupilC〔step=w2〕 axel〔step=w2\|step>=m1&!night&!step=x2&!step=xx〕 axel〔step=xx〕 morten〔step=w2&f_snowball&snow_morten〕 odile〔step=o1c\|step=j3b〕 brun〔step>=m1&!night〕 hidekids〔free&!q_hide&!night〕 hk1〔q_hide&!q_hide2&!night〕 hk2〔q_hide&!q_hide2&!night〕 hk3〔q_hide&!q_hide2&!night〕 hk4〔q_hide&!q_hide2&!night〕 hk5〔q_hide&!q_hide2&!night〕 hk6〔q_hide&!q_hide2&!night〕 hk7〔q_hide&!q_hide2&!night〕 towerdoor〔night&step>=o1c〕 noticeboard〔step>w2〕 | lion |
@@ -228,11 +227,11 @@
 | `q3` | night2 | tw4 | **光を集めるカラス** 光を集める カラスを 止めよう | 戦いが終わる（karasu） |
 | `q4` | night2 | landing | 鏡にしかない 杖を 本物にしよう | `w=>w.s('oldmirror').real\|\|w.F('staff_real')` |
 | `e1` | eve | town | **市のしたく** 屋台に 星を飾ろう | 到着して会話を読む |
-| `e1b` | eve | west | 西口の曲がり角を 覚えておこう | 到着して会話を読む |
+| `e1b` | eve | west | 西口の 道しるべを 覚えておこう | 到着して会話を読む |
 | `e1c` | eve | lounge | 明日の当番を 確かめよう | 到着して会話を読む |
 | `j1` | solstice | town | **忘れられた約束** 冬至の市が 始まった！ | 到着して会話を読む |
 | `j1b` | solstice | tw5 | 紙を握っている 石の指を ほどこう | 戦いが終わる（yubikiri） |
-| `j2` | solstice | west | **灯りが、道になる夜** （進みぐあいで かわる） | `w=>w.F('passed1')&&w.F('passed2')` |
+| `j2` | solstice | west | **灯りが、道になる夜** （進みぐあいで かわる） | `w=>C.arrowsLit(w)===4` |
 | `j3` | solstice | town | **父さんと母さんに見せたい魔法** 家族に 見せたい魔法を 唱えよう | `w=>w.F('shownMagic')` |
 | `j3b` | solstice | court | 中庭で ロッタか ニルスと 話して 塔へ | lotta / nils「三人で塔へ」 `w=>w.F('depart')` |
 | `j4` | solstice | court | **名札帳の空欄** ニルスの姿を 戻そう | `(w,c)=>C.hitBy(c,'nils')&&!w.s('nils').hid` |
@@ -429,6 +428,7 @@
 | `guideLight` | 道の灯りは 揺るがない。帰ってくる人を 待っている。 |
 | `scorched` | {n}の端が ちりっと 焦げた。火は 熱すぎるみたい。 |
 | `spare` | 氷の矢印が なくなった！　オーレが 予備を取りつけた。 |
+| `mounted` | {n}は、台に しっかり はまっている。 |
 
 <a id="cues"></a>
 ## 演出（`@cue`）
@@ -466,8 +466,8 @@
 | `staff_real` | q4 おわり | @give kage |
 | `letters` | e1b はじめ | @set read_marenletter |
 | `halfpaper` | j1b はじめ | nils:think\|紙の端が出てる。「お客の間」……あの部屋の名前だ。 |
-| `blizzard` | j1b おわり | よろい戸が開いた。夕方の街道に 吹雪。小さな灯りが 二つ、同じ角で 行ったり来たりしている。 |
-| `family` | j2 おわり | einar:happy\|フィン！　見えたぞ、おまえの灯り！ |
+| `blizzard` | j1b おわり | よろい戸が開いた。夕方の街道に 吹雪。小さな灯りが 二つ、同じ道の上で 行ったり来たりしている。 |
+| `family` | j2 おわり | 手綱を 置いて、父さんが そりから 飛び降りた。母さんの 両手が、フィンの頬の雪を ぬぐった。 |
 | `maren_run` | j2 おわり | maren:happy\|ニルス！ |
 | `nils_tag` | j4 おわり | ニルスが 自分で名前を書いて、空けてあった欄に とじた。 |
 | `chest` | j4 おわり | nils:think\|……あの人にも、名前を呼んでくれる人、いるのかな。 |
@@ -501,7 +501,6 @@
 |---|---|---|
 | `answered` | act5 |  |
 | `axel_back` | fights |  |
-| `blocked` | 進行側 | act4 |
 | `ch1` | 進行側 | ch2 sides carry |
 | `dawn` | act5 | ch2 places |
 | `day` | 進行側 | act7 |
@@ -547,8 +546,6 @@
 | `pale2` | 進行側 | act3 sides places |
 | `pale3` | 進行側 | sides places |
 | `paleAsk` | act3 | act3 |
-| `passed1` | 進行側 | act4 |
-| `passed2` | 進行側 | act4 |
 | `seen_frost` | act1 |  |
 | `seen_ice` | act1 |  |
 | `sentSock` | 進行側 | act2 |
@@ -557,7 +554,6 @@
 | `snow_morten` | fights |  |
 | `snowball_morten` | fights |  |
 | `snowbest` | 進行側 | sides |
-| `snowclear` | 進行側 | act7 |
 | `snowout` | act1 |  |
 | `sorted` | 進行側 | act1 act7 |
 | `spoon_kept` | 進行側 | sides |

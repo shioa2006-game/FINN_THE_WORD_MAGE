@@ -62,8 +62,10 @@
   };
   async function run(txt) {
     const lines = Array.isArray(txt) ? txt : C.flow(value(txt), w);
+    let shown = 0;
     for (const line of lines) {
       const q = C.parse(line), S = state(), [id,arg] = q.a || [];
+      if (shown && !q.cmd) { shown--; U.rememberLine(q.who === '-' ? '' : q.who,q.text,q); continue; }
       switch (q.cmd) {
         case 'look': if(id && !H.opts.calm) G.look(+id,+arg-382,+q.a[2]); else G.look(); break;
         case 'set': set(id); B.sight(); break;
@@ -71,6 +73,7 @@
         case 'coin': S.coin += +id; U.toast('コイン ＋' + id); break;
         case 'read': await B.read(id); break;
         case 'cue': await B.cue(id); break;
+        case 'movie': if (await film(id)) shown = +arg || 0; break;
         case 'map': case 'open': B.paper = q.cmd; break;
         case 'heal': H.audio.se('heal'); break; // 戦闘終了時に全快する
         case 'give': if (!S.bag.includes(id)) await ST.play(line); break;
@@ -84,6 +87,17 @@
     }
   }
   B.run = run;
+  // 上映は第一章と同じ js/movie.js。未登録・取得失敗・描画停止のときは、舞台の合図で同じ結果へ進める。
+  // 「@movie 演目 行数」の行数は、演目の中で話す続きの台詞。上映できた時は会話にせず、ログへだけ残す。
+  async function film(id) {
+    const q = C.films[id];
+    U.talkClose();
+    const r = await H.movie?.show(id), played = ['end','skip'].includes(r?.reason);
+    if (!played) for (const key of q.stage) await B.cue(key);
+    q.set.forEach(k => set(k));
+    sync();
+    return played;
+  }
   B.scene = txt => U.show(() => run(txt));
   const context = (kind,extra) => ({kind, place:w.place, R:[], words:[], who:{}, to:null, ...extra});
   B.event = context;

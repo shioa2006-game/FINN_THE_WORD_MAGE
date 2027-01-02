@@ -279,7 +279,8 @@ def boot(p):
         p.reload()
         p.locator('[data-g=cont]').wait_for()
         before=raw()
-        for name in ['ch2','ch2-side','ch2-art','ch2-acting']:
+        for name in ['ch2','ch2-side','ch2-art','ch2-acting','ch2-stage',
+                     'west-land','west-deer','west-sled','west-road']:
             mask='**/js/'+name+'.js*'
             p.route(mask, lambda r: r.abort())
             p.reload()
@@ -291,7 +292,7 @@ def boot(p):
     p.evaluate("localStorage.setItem('opw.beyond9.finn.ch2',JSON.stringify({v:2,ch:2}))")
     before=raw(); p.reload()
     assert 'あたらしい版' in p.locator('.ttl .m').inner_text() and raw()==before
-    print('C1 秋・冬どちらの後でも、台本の切断・再読込・将来版で記録を保護',flush=True)
+    print('C1 秋・冬どちらの後でも、台本と原画の切断・再読込・将来版で記録を保護',flush=True)
 
 
 def ending(p):

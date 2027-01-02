@@ -44,20 +44,23 @@
     if(down)return [first,'こちらが 下りたら、向こうは どうするかな？','灯りは そのままで、ランタンに ノン・ルフ。'];
     return [first,tower?'道の灯りは そのまま。そばに 小さなランタンが あるよ。':'灯りが 動いたら 気づいてくれるかも。',s.heavy?'重さを 取るのに ルフ。もう一度 ルフで 浮かべよう。':'ランタンに ルフを かけて、窓の外を 見よう。'];
   };
-  C.arrive = (w,n) => {
-    const id=n===1?'arrowNear':'arrowFar', arrow=w.g(id);
-    if(!arrow||arrow.s.hid||!arrow.s.ice)return '';
-    const marker=w.ents.some(e=>e.id!==id&&!e.s.hid&&!e.gone&&(e.s.light||e.s.fire)&&e.s.stand===id);
-    if(!arrow.s.light&&!marker)return '';
-    if(n===2&&!arrow.s.up&&!w.F('snowclear'))return 'blocked';
-    return 'pass';
+  // 西口の道しるべ。町に近い順。どう光らせたかは問わず、四つとも見えているかだけを数える。
+  C.ARROWS = ['arrow1','arrow2','arrow3','arrow4'];
+  C.arrowLit = (w,id) => {
+    const arrow=w.g(id);
+    return !!(arrow && !arrow.s.hid && arrow.s.ice && (arrow.s.light ||
+      w.ents.some(e=>e.s.stand===id&&!e.gone&&C.lit(e.s))));
   };
+  C.arrowsLit = w => C.ARROWS.filter(id=>C.arrowLit(w,id)).length;
+  // 上映する演目。まだ無い・読み込めないときは stage の合図を舞台で流す。set は到着後の印。
+  C.films = {road:{stage:['cart','sleigh'],set:['passed1','passed2']}};
   Object.assign(C.EV,{
     deliver:{t:'{n}が、ぴったり 持ち主のところへ！'},
     returned:{t:'「それ、ぼくのじゃないよ！」　{n}が 飛んで戻った。'},
     guideLight:{t:'道の灯りは 揺るがない。帰ってくる人を 待っている。'},
     scorched:{t:'{n}の端が ちりっと 焦げた。火は 熱すぎるみたい。'},
-    spare:{t:'氷の矢印が なくなった！　オーレが 予備を取りつけた。'}
+    spare:{t:'氷の矢印が なくなった！　オーレが 予備を取りつけた。'},
+    mounted:{t:'{n}は、台に しっかり はまっている。'}
   });
   const standard=C.special;
   C.special=(e,t,ctx)=>{
@@ -74,7 +77,8 @@
     }
     if(e.kind==='starPaper'&&k==='ig'&&!s.wet){s.burnt=1;return 'scorched';}
     if(e.d.iceArrow&&k==='ig')return 'spare';
-    if(ctx.place==='west'&&k==='vel'&&z&&['arrowNear','arrowFar'].includes(z.id)&&e.id!==z.id&&!e.d.fixed&&!e.d.person){
+    if(e.d.iceArrow&&k==='vel')return 'mounted';
+    if(ctx.place==='west'&&k==='vel'&&z?.d.iceArrow&&!e.d.fixed&&!e.d.person){
       e.x=z.x-86;e.y=z.y+8;e.s.stand=z.id;
       return 'drawn';
     }

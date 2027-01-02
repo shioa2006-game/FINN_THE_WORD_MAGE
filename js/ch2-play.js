@@ -15,6 +15,10 @@
   };
   B.visit = async () => {
     H.$('#log').replaceChildren();
+    // v0.8.6 までの西口は、二台の通過を別々に記録した。片方だけの記録は、四つの矢印から始める。
+    if(w.step==='j2'&&!w.F('passed1')!==!w.F('passed2')){
+      delete H.S.f.passed1;delete H.S.f.passed2;B.sync();
+    }
     if(w.place==='lounge'&&w.step==='x1'&&!w.F('in_x1')){
       const light=w.g('marketLamp');
       if(light){
@@ -135,7 +139,7 @@
     if(e.copies)info.note=Object.entries(e.copies).map(([k,p])=>H.WORDS[k].kana+'　あと '+Math.ceil(p.until-w.now)+'秒').join('　');
     if(e.kind==='marketLantern')info.note=e.s.hid?'姿が 見えないと、灯りも 届かない。':
       (e.s.fire?'芯に 火が ともっている。':e.s.light?'ガラスが 光っている。':e.s.wet?'芯が ぬれている。':'火の 気配は ない。')+(e.s.up?'　ふわふわ 浮かんでいる。':'');
-    if(k==='westPole')info.text=e.s.ice?'芯が 凍りついている。':e.s.wet?'芯が ぐっしょり ぬれている。まずは 乾かさなくちゃ。':e.s.fire?'芯に火がともった。雪に ふたすじの轍が 見える。':'芯は 乾いている。火をともせば、轍を照らせそうだ。';
+    if(k==='westPole')info.text=e.s.ice?'芯が 凍りついている。':e.s.wet?'芯が ぐっしょり ぬれている。まずは 乾かさなくちゃ。':e.s.fire?'芯に火がともった。町の入口が 明るい。':'芯は 乾いている。火をともせば、町の入口を照らせそうだ。';
     if(e.d.iceArrow&&e.s.spare)info.note='銅の留め具が目印。オーレの 予備の氷だ。';
     if(e.d.bell)info.note='水 '+e.s.level+'　音の ひくさ '+C.pitch(e);
     if(k==='snowwork')info.note='かけた言葉 '+(e.s.works||0)+'／3';
@@ -256,7 +260,7 @@
           G.poke(e,.08,L.EV[ev]?.bad?5:0);H.fx.ev(ev,H.objects.impact(e));
         }
         if(e.d.bell&&!e.s.hid)moving.push(B.ring(e));
-        if(ev==='spare'&&e.replacing==null)moving.push(B.art.replaceArrow(e));
+        if(ev==='spare'&&e.replacing==null)moving.push(B.art.replaceArrow(e, ['sana','gran'].includes(r.tok?.w)));
         if(C.SHADES.includes(e.id)&&ev==='reveal'&&C.when(w,C.leftover.shade.if)){
           set('shade_'+e.id);S.shade[e.id]=1;
         }
@@ -398,22 +402,19 @@
         break;
       }
       case 'j2': {
-        const snow=w.g('roadSnow');
-        if(!snow||!snow.s.ice||snow.s.up||snow.s.hid||C.moved(snow)||snow.size<snow.size0)commit('snowclear');
-        for(const n of [1,2]){
-          if(w.F('passed'+n))continue;
-          const r=C.arrive(w,n);
-          if(r==='blocked'){
-            if(!w.F('blocked')){set('blocked');await B.cue('low');}
-            U.say('nils','……そりからだと、雪のむこうが ぼんやり明るいだけだ。');
-          }else if(r==='pass'){
-            await B.cue(n===1?'cart':'sleigh');commit('passed'+n);
-            U.say('lamper','こっちは わしが守るぞ！');
-          }
-        }
+        // 模型の村の窓と同じ金具が光を留める。写しが薄れて消えるまでに急がせない。
+        for(const id of C.ARROWS)if(w.s(id).light)retain(w.g(id),'lumi');
+        const lit=C.arrowsLit(w);
+        if(lit===4)break;
+        H.movie?.prepare('road');
         if(has('spare'))U.say('lamper','氷だからなあ！　予備なら まだあるぞ。');
-        else if(hit('wintercart')||hit('sledge'))U.say('fin','顔が見えた！　あとは、曲がる向きが 分かれば……。');
-        B.sync();
+        else if(C.ARROWS.some(id=>hit(id)&&w.s(id).light)){
+          if(!w.F('arrowGlow')){
+            set('arrowGlow');
+            await scene('-|かちり。銅の金具が 光を留めた。雪の中に、帰り道の はしっこが 見えた！\nnils:wow|……鈴の音。こっちを 向いた。');
+          }
+          U.say('lotta','あと '+['','一つ','二つ','三つ'][4-lit]+'！');
+        }else if(hit('wintercart')||hit('sledge'))U.say('fin','顔が見えた！　あとは、帰り道が 見えれば……。');
         break;
       }
       case 'j3': {

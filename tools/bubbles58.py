@@ -186,8 +186,9 @@ def check():
         run("H.$('#where').classList.remove('unsaved')")
     conversation()
     start('j2')
-    run("""H.speed=5;await cast(['arrowFar','sledge'],'lumi');H.speed=1""")
-    sample('west',2)
+    run("""H.speed=5;await cast(['arrow4','sledge'],'lumi');H.speed=1;
+      U.say('lamper','氷だからなあ！　予備なら まだあるぞ。');U.say('nils','……鈴の音。')""")
+    sample('west',3)
     start('zz')
     run("H.speed=5;await cast(['lotta','nils'],'ruf');H.speed=1")
     sample('autumn',2)
