@@ -43,11 +43,11 @@
     }
   };
   // 一つの台詞を複数の字幕に分けても、ログと通常会話は元の台本単位。
-  async function movie(id, txt, counts = []) {
+  async function movie(id, txt, counts = [], keepDark = false) {
     const result = await HV.movie?.show(id);
     const played = result?.reason === 'end' || result?.reason === 'skip';
     if (played) X.clear();
-    if (HV.$('#fade').classList.contains('on')) await U.fade(0, 480);
+    if (!keepDark && HV.$('#fade').classList.contains('on')) await U.fade(0, 480);
     const rows = lines(txt);
     let offset = 0;
     for (const [i, row] of rows.entries()) {
@@ -82,11 +82,11 @@
     hints: ['空に うかんでいるものが、三つある。わたげ、凧、シャボン玉。', 'ひとつずつ さわると、札が ひらく。三つとも、おなじ字が 書いてあるようだ。', '三つ見つけたら、札の「この字を よみとく」を おす。こたえは「うかんでいる」。'],
     coach: () => '',
     intro: async () => {
-      await D(`
+      await movie('words', `
         -|火にも、風にも、道ばたの石ころにも、目に見えない字が 書いてある。
         -|字の名前を ひとつ言えれば、暮らしは まわる。粉ひきは「まわれ」。パン屋は「ふくらめ」。鍛冶屋は「もえろ」。\nそれぞれの家に ひとつずつ伝わる、家の言葉だ。
         -|ふたつ ならべて話せる人のことは、魔法使いと 呼ぶ。
-        -|——これは、ひとつも言えなかった 少年の話。`);
+        -|——これは、ひとつも言えなかった 少年の話。`, [1,3,1,1], true); // 暗幕は章題の直前で一度だけ開く。
       U.talkClose(); await U.fade(0, 900); await U.title('第一章', '塔は六つ、影は七つ');
       await D(`
         yorn:smile|おお、フィン。見てみい。空に、ほれ……ひらひらした……。なんじゃったかの。

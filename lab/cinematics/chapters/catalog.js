@@ -22,5 +22,14 @@
         'art/effects/letters.js?v=48b3','art/backgrounds/archive.js','art/backgrounds/valley.js',
         'art/backgrounds/orrery.js?v=48b3','art/characters/trio.js?v=48b3'
       ],'chapters/ch01/home.js?v=48b3']
+  },{
+    ...chapter,id:'words',name:'言葉のある世界',thumbVersion:'515a2',
+    files:[...common,
+      ...(!window.HV?.WORDS ? ['../../js/lexicon.js'] : []),
+      [
+        'art/characters/trio.js?v=48b3','art/backgrounds/highroad.js?v=48b3',
+        'art/backgrounds/mill.js','art/backgrounds/loaf.js','art/backgrounds/forge.js',
+        'art/backgrounds/wayside.js','art/characters/spell.js','art/characters/boy.js'
+      ],'chapters/ch01/words.js']
   }];
 })();

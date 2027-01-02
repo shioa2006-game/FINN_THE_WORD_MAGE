@@ -1,12 +1,12 @@
 # 言葉の魔法使いフィン　ムービー制作室
 
-**本編 v0.8.6**　[制作室を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　・　[「旅立ち」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&view=1&play=1)　・　[「言葉が帰る夜」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&view=1&play=1)
+**本編 v0.8.7**　[制作室を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　・　[「旅立ち」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure&view=1&play=1)　・　[「言葉が帰る夜」を最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=home&view=1&play=1)
 
-> 「言葉が帰る夜」は第一章の終盤に触れる。v0.4.0 から2本とも[本編で上映](../../docs/phase4-8/README.md)。この制作室では引き続き任意のカットを試写できる。
+> 「言葉が帰る夜」は第一章の終盤に触れる。「旅立ち」と「言葉が帰る夜」は [v0.4.0](../../docs/phase4-8/README.md) から、「言葉のある世界」は v0.8.7 から本編で上映。この制作室では引き続き任意のカットを試写できる。
 
 全章の**通常ムービー**（専用原画の上映）と**ショートムービー**（会話の中の短い動きと挿絵）を、ここで一元管理する。左上の「通常／ショート」で切り替える。
 
-- 通常ムービー　本編採用2作品と[冒頭の試写1作品](docs/WORDS.md)
+- 通常ムービー　第一章3作品 → [この下の一覧](#第一章言葉のある世界)
 - ショートムービー　第一章18作品・第二章92作品（計110作品） → [試写を開く](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html) ・ [一覧・確かめかた・足しかた](docs/SHORTS.md)
 
 ## 冬至の3作品を再生する
@@ -52,11 +52,11 @@ python -m http.server 8000 --bind 127.0.0.1
 
 重要な場面を数枚の専用原画と短い字幕で描く独立した研究室。原画から各時刻の光・人物・文字まで Canvas 2D で描く。画像ファイルは制作室のサムネイルと検証資料にだけ使用する。本編の記録、設定、進行は読み書きしない。
 
-## 第一章「言葉のある世界」　試写
+## 第一章「言葉のある世界」
 
-この作業ブランチの [制作室](index.html?movie=words) で確認する。4カット、22.4秒。上の公開版リンクは本編採用済みの作品用。新作は本編の進行や公開版には接続していない。
+4カット、22.4秒、字幕6区間。[制作室](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=words) の作品欄で「言葉のある世界」を選ぶ。
 
-[絵コンテ・試写と検証の記録](docs/WORDS.md) ・ [最初から鑑賞](index.html?movie=words&view=1&play=1)
+[絵コンテ・試写と検証の記録](docs/WORDS.md) ・ [最初から鑑賞](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=words&view=1&play=1)
 
 ## 第一章「ハルヴェルン魔法学院への旅立ち」
 

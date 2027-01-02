@@ -3,10 +3,10 @@
 {"id":"ch01-00002","part":"SCRIPT","group":"v1","tag":"hints","kind":"操作","who":"","mood":"","alias":"","text":"空に うかんでいるものが、三つある。わたげ、凧、シャボン玉。","when":"","file":"story","line":82}
 {"id":"ch01-00003","part":"SCRIPT","group":"v1","tag":"hints","kind":"操作","who":"","mood":"","alias":"","text":"ひとつずつ さわると、札が ひらく。三つとも、おなじ字が 書いてあるようだ。","when":"","file":"story","line":82}
 {"id":"ch01-00004","part":"SCRIPT","group":"v1","tag":"hints","kind":"操作","who":"","mood":"","alias":"","text":"三つ見つけたら、札の「この字を よみとく」を おす。こたえは「うかんでいる」。","when":"","file":"story","line":82}
-{"id":"ch01-00005","part":"SCRIPT","group":"v1","tag":"intro","kind":"地の文","who":"","mood":"","alias":"","text":"火にも、風にも、道ばたの石ころにも、目に見えない字が 書いてある。","when":"","file":"story","line":86}
-{"id":"ch01-00006","part":"SCRIPT","group":"v1","tag":"intro","kind":"地の文","who":"","mood":"","alias":"","text":"字の名前を ひとつ言えれば、暮らしは まわる。粉ひきは「まわれ」。パン屋は「ふくらめ」。鍛冶屋は「もえろ」。\nそれぞれの家に ひとつずつ伝わる、家の言葉だ。","when":"","file":"story","line":87}
-{"id":"ch01-00007","part":"SCRIPT","group":"v1","tag":"intro","kind":"地の文","who":"","mood":"","alias":"","text":"ふたつ ならべて話せる人のことは、魔法使いと 呼ぶ。","when":"","file":"story","line":88}
-{"id":"ch01-00008","part":"SCRIPT","group":"v1","tag":"intro","kind":"地の文","who":"","mood":"","alias":"","text":"——これは、ひとつも言えなかった 少年の話。","when":"","file":"story","line":89}
+{"id":"ch01-00005","part":"SCRIPT","group":"v1","tag":"intro","kind":"地の文","who":"","mood":"","alias":"","text":"火にも、風にも、道ばたの石ころにも、目に見えない字が 書いてある。","when":"上映 words・会話ログ","file":"story","line":86}
+{"id":"ch01-00006","part":"SCRIPT","group":"v1","tag":"intro","kind":"地の文","who":"","mood":"","alias":"","text":"字の名前を ひとつ言えれば、暮らしは まわる。粉ひきは「まわれ」。パン屋は「ふくらめ」。鍛冶屋は「もえろ」。\nそれぞれの家に ひとつずつ伝わる、家の言葉だ。","when":"上映 words・会話ログ","file":"story","line":87}
+{"id":"ch01-00007","part":"SCRIPT","group":"v1","tag":"intro","kind":"地の文","who":"","mood":"","alias":"","text":"ふたつ ならべて話せる人のことは、魔法使いと 呼ぶ。","when":"上映 words・会話ログ","file":"story","line":88}
+{"id":"ch01-00008","part":"SCRIPT","group":"v1","tag":"intro","kind":"地の文","who":"","mood":"","alias":"","text":"——これは、ひとつも言えなかった 少年の話。","when":"上映 words・会話ログ","file":"story","line":89}
 {"id":"ch01-00009","part":"SCRIPT","group":"v1","tag":"intro","kind":"演出","who":"","mood":"","alias":"","text":"U.fade(0, 900)","when":"","file":"story","line":90}
 {"id":"ch01-00010","part":"SCRIPT","group":"v1","tag":"intro","kind":"幕間","who":"","mood":"","alias":"","text":"第一章","when":"","file":"story","line":90}
 {"id":"ch01-00011","part":"SCRIPT","group":"v1","tag":"intro","kind":"幕間","who":"","mood":"","alias":"","text":"塔は六つ、影は七つ","when":"","file":"story","line":90}
