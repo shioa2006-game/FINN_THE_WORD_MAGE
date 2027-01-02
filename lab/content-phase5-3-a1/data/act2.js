@@ -13,7 +13,6 @@
   C.scene({id:'o1',ph:'night1',at:'lounge',title:'名前を聞く扉',parts:[{
     goal:'ゆうべの 塔のことを 聞いてみよう',test:()=>true,
     intro:`-|次の朝。
-      @cue dutySheet
       fin:happy|オーケ、当番表に ランタン 描いたんだね。塔のほうのも 描こうよ。
       pupilB:normal|これ、おれたちの「ここにいるよ」だろ。……塔って、どこの？
       lotta:wow|えっ！　ゆうべ、いっしょに 見てたじゃない！
@@ -50,8 +49,7 @@
     intro:`nils:think|……棚に 影が八つ。上に乗ってるはずのものは、どこだろう。`,
     test:w=>C.LOST.every(id=>w.g(id)&&!w.s(id).hid),
     near:(w,c)=>C.isCast(c)?['fin','think','棚に残った影は、あと '+C.LOST.filter(id=>w.s(id).hid).length+'つだ。']:null,
-    outro:`@cue shelf_color
-      lotta:wow|笛、片眼鏡、花のスプーン……うわっ、左右の手袋だけ 飛びだした！`
+    outro:`lotta:wow|笛、片眼鏡、花のスプーン……うわっ、左右の手袋だけ 飛びだした！`
   },{goal:'離ればなれの 手袋を 止めよう',fight:'katappo',test:w=>w.F('f_katappo')},
   {goal:'「オ」のくつ下を 送るか、かごに 入れよう',
     hints:['緑の大きな手袋は 別の品。くつ下の刺しゅうは「オ」。','くつ下に ヴェル。「どこへ」に 名札を置くと、つま先が 動くかも。','オーケの札へ 飛ばそう。あとで 手渡すなら、くつ下に さわって「かごに入れる」。'],
@@ -70,7 +68,6 @@
   C.scene({id:'o3',ph:'night1',at:'tw2',title:'二十六本のありがとう',parts:[{
     go:'声をたどって 塔の二層へ',goal:'びんから逃げた 声を つかまえよう',fight:'mogomogo',
     intro:`fin:wow|小びんが しゃべってる。金色の前髪の印だけで……二十六本！
-      @cue thanks26
       axel:angry|見るなーーーーっ！！
       lotta:wow|アクセル！　朝は、塔のこと 忘れてたのに！
       axel:normal|暗くなったら 思い出したんだ。先生に、夕食に呼びにいくって……おい、そのふた！`,
@@ -93,7 +90,6 @@
       -|ニルスは 名札帳の空欄を 指でなぞって、閉じた。
       lotta:brave|三層の戸に、鍵穴が四つ。……よし、この金具の型、取れた！
       @set towermap
-      @cue towermap
       axel:wow|しまった！　夕食に 呼びに来たんだった！　急げ！
       -|帰りぎわ、ニルスが 赤い革を巻いた ハンマーを ひょいと拾った。`
   }]});

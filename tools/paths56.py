@@ -61,6 +61,18 @@ def touch(k):
     p.touchscreen.tap(*q)
 
 
+def tower_map():
+    start('m1')
+    assert p.evaluate("HV.F('towermap')")
+    tap('[data-k=map]')
+    for _ in range(2):
+        tap('[data-p=tower]')
+        assert p.locator('[data-p=tw1]').is_visible()
+        assert p.locator('[data-p=tw2]').is_visible()
+        tap('[data-mode=region]')
+    print('二層の後、地図から名の塔の断面図を再閲覧 OK')
+
+
 def screen():
     start('m1')
     touch('readLamp')
@@ -276,6 +288,7 @@ with sync_playwright() as pw, pw.chromium.launch(channel='msedge') as browser:
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.goto((root/'index.html').as_uri())
     try:
+        tower_map()
         choices()
         screen()
         paths()

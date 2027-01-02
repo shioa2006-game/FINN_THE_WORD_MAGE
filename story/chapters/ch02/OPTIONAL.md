@@ -278,7 +278,6 @@
 | <a id="ch02-00999"></a>[ch02-00999](../../../lab/content-phase5-3-a1/data/tags.js#L16) | おぼえ書き | じいさまの歌を、三百番まで 歌える。 | 同上 |
 | <a id="ch02-01000"></a>[ch02-01000](../../../lab/content-phase5-3-a1/data/tags.js#L16) | おぼえ書き | 氷の上で、一度も ころばない。 | 同上 |
 | <a id="ch02-03918"></a>[ch02-03918](../../../lab/content-phase5-3-a1/data/tags.js#L15) | ロッタ / lotta / laugh | まかせて！　いちばん 大きく 書くからね！ | tag.lotta.ask<br>名札を書いてもらう |
-| <a id="ch02-03919"></a>[ch02-03919](../../../lab/content-phase5-3-a1/data/tags.js#L15) | 指示 | @cue lottaTag | 同上 |
 | <a id="ch02-03920"></a>[ch02-03920](../../../lab/content-phase5-3-a1/data/tags.js#L15) | 地の文 | 「ロッ」で、紙が いっぱいに なった。「タ」は、半分 はみだした。 | 同上 |
 | <a id="ch02-03921"></a>[ch02-03921](../../../lab/content-phase5-3-a1/data/tags.js#L15) | ニルス / nils / smile | ……「タ」の 続き、机に 書いてあるよ。 | 同上 |
 | <a id="ch02-01001"></a>[ch02-01001](../../../lab/content-phase5-3-a1/data/tags.js#L17) | 名札 | フィン | tag.fin<br>w4　談話室 |
@@ -288,9 +287,8 @@
 | <a id="ch02-01005"></a>[ch02-01005](../../../lab/content-phase5-3-a1/data/tags.js#L19) | おぼえ書き | 十七歳の 誕生日は、冬至の夜。 | 同上 |
 | <a id="ch02-01006"></a>[ch02-01006](../../../lab/content-phase5-3-a1/data/tags.js#L19) | おぼえ書き | 港の 父さんと 母さんは、船大工。 | 同上 |
 | <a id="ch02-03922"></a>[ch02-03922](../../../lab/content-phase5-3-a1/data/tags.js#L18) | フィン / fin / think | 自分の名前か。……なんだか、きんちょうする。 | tag.fin.ask<br>名札を書いてもらう |
-| <a id="ch02-03923"></a>[ch02-03923](../../../lab/content-phase5-3-a1/data/tags.js#L18) | 指示 | @cue finTag | 同上 |
 | <a id="ch02-03924"></a>[ch02-03924](../../../lab/content-phase5-3-a1/data/tags.js#L18) | 地の文 | 一画ずつ ていねいに。それでも、字は 少し ふるえた。 | 同上 |
-| <a id="ch02-03925"></a>[ch02-03925](../../../lab/content-phase5-3-a1/data/tags.js#L18) | ロッタ / lotta / think | 横のこれ、おたまじゃくし？ | 同上 |
+| <a id="ch02-03925"></a>[ch02-03925](../../../lab/content-phase5-3-a1/data/tags.js#L18) | ロッタ / lotta / think | 名前の 横の絵、おたまじゃくし？ | 同上 |
 | <a id="ch02-03926"></a>[ch02-03926](../../../lab/content-phase5-3-a1/data/tags.js#L18) | フィン / fin / shy | ……スプーン。 | 同上 |
 | <a id="ch02-01007"></a>[ch02-01007](../../../lab/content-phase5-3-a1/data/tags.js#L20) | 名札 | モルテン | tag.morten<br>w5　ウル語教室 |
 | <a id="ch02-01008"></a>[ch02-01008](../../../lab/content-phase5-3-a1/data/tags.js#L20) | 字の様子 | まるくて、パンくずの ついた字 | tag.morten |

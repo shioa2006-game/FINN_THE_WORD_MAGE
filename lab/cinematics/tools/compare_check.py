@@ -118,11 +118,11 @@ def check(page, base, key, short, shots):
             window.calls=new Set();
             h.draw=(g,id,t)=>{calls.add(id);return draw(g,id,t);};
         }""")
-        for number, shot in [('043','2-o4-hammer'),('061','2-j2-cheek'),('063','2-j3-share'),
+        for number, shot in [('061','2-j2-cheek'),('063','2-j3-share'),
                              ('067','2-j4-name'),('087','2-x1b-write'),('090','2-x2-white')]:
             page.click(f'#cuts [data-id="{shot}"]')
             page.wait_for_function('n=>calls.has(n)', arg=number)
-        print('本編の採用原画 043・061・063・067・087・090 の描画呼び出し OK')
+        print('本編の採用原画 061・063・067・087・090 の描画呼び出し OK')
     assert before == page.evaluate(snapshot)
     print(key, '固定・初稿・改善版・時刻・再生停止・速度・前後1コマ・参考画像・縦配置・保存不変 OK')
 

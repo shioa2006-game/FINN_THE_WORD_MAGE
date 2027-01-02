@@ -10,7 +10,7 @@
 
 | 公開デモ | 試作内容と案内 | 設計・制作資料 | 検証記録 |
 |---|---|---|---|
-| [ムービー制作室・ギャラリー](cinematics/index.html) | [長編6作品・ショート108作品](cinematics/README.md) | [物語順と作品番号](cinematics/docs/SEQUENCE.md)・[試写と比較](cinematics/docs/COMPARISON.md) | [v0.8.10 検証](../VERIFICATION.md#gallery516) |
+| [ムービー制作室・ギャラリー](cinematics/index.html) | [長編6作品・ショート91作品](cinematics/README.md) | [物語順と作品番号](cinematics/docs/SEQUENCE.md)・[試写と比較](cinematics/docs/COMPARISON.md) | [v0.8.11 検証](../VERIFICATION.md#staging516) |
 
 ## 人物と動作
 

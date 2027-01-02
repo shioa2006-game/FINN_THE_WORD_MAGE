@@ -263,7 +263,6 @@
       switch(show.name){
         case 'dormJoy':return .56+.44*cos((H.opts.calm?4:6)*PI*H.clamp((u-.18)/.67,0,1));
         case 'replyDown':return 1-ease((u-.30)/.35);
-        case 'towerWindow':return 0;
         case 'welcomeLight':return ease((u-.52)/.29);
         default:return ease((u-.32)/.36);
       }
@@ -285,9 +284,14 @@
       platform(g,now(t),q,false);
     }
     if(W.place!=='tw7')return;
+    if(A.tide)clip(g,'M563 417Q534 139 800 91Q1066 139 1037 417Z',()=>{
+      const u=A.tide();
+      if(!H.opts.calm)g.globalAlpha*=ease(Math.min(u,1-u)*5);
+      at(g,800,259,.88,0,()=>A.seascape(g,u));
+    });
     const q=w.g('towerLamp');
     if(!q)return;
-    if(['j7','j7b'].includes(w.step)&&style!=='dawn'&&!w.F('dawn')){
+    if(!A.tide&&['j7','j7b'].includes(w.step)&&style!=='dawn'&&!w.F('dawn')){
       // 高窓の内法。塔の原画 (grounds/tower.js の beacon) と同じ窓台まで雪を積もらせる。
       clip(g,'M563 417Q534 139 800 91Q1066 139 1037 417Z',()=>{
         patch(g,'snowbank',542,218,524,205,1.5,c=>{
@@ -302,6 +306,11 @@
         at(g,800,288,.84,0,()=>dorm(g,now(t),remote(moment()),!!w.F('answered')));
         snow(g,now(t),551,132,498,287,58);
       });
+    }
+    if(A.trail&&!H.opts.calm){
+      // 手振りから寮へ、室内の小さな反射だけを渡す。
+      const f=A.trail();
+      flare(g,655+145*f,394-106*f,104,now(t),.67*sin(PI*f));
     }
     platform(g,now(t),q,true);
     const road=w.g('lampwindow');
@@ -329,14 +338,35 @@
       clip(g,'M-62-152H-3V-85H-62ZM3-152H62V-85H3ZM-62-79H-3V-12H-62ZM3-79H62V-12H3Z',()=>{
         at(g,-28,-152,.26,0,()=>{g.translate(-800,0);court(g,now(t),passage,dark);});
         if(dark){
-          const y=-107-7*passage;
-          flare(g,-28,y,25,now(t),.9);
-          e(g,-28,y,2.9,3.2,light);
+          // 低い解像度でも軌跡の上下端と光源の芯を分ける。
+          const y=-107-14*passage;
+          p(g,'M-36-101V-123Q-28-132-20-123V-101Z','#221932','#bda066',1);
+          flare(g,-28,y,30,now(t),1);
+          e(g,-28,y,5,5.5,'#ffb238');
+          e(g,-28,y,3,4,light);
+          star(g,-28,y,7+4*sin(PI*passage),light);
           if(wake&&w.step==='w5'){
             g.fillStyle=grad(g,-151,139,P.a('#d78853',.67*(1-wake())),'#ffb96700');g.fillRect(-62,-152,124,140);
           }
         }
         if(w.ph!=='spring')snow(g,now(t),-61,-152,120,141,22);
+        if(A.thaw){
+          const u=A.thaw();
+          g.save();g.globalAlpha*=1-ease((u-.6)/.4);
+          const rim=-10-148*u;
+          g.fillStyle=grad(g,-152,140,'#effbff','#b7ddff','#effbff');
+          g.fillRect(-63,-154,126,Math.max(0,rim+154));
+          for(let i=0;i<19;i++){
+            const x=i*7-63,y=rim+5*sin(i*7)-8;
+            e(g,x,y,6,11,'#ddf5ff');
+            if(i%3===1){
+              const drop=y+10+38*((u*2+i*.7)%1);
+              e(g,x,drop,2.5,4,'#a2d4ec','#eefaff',1);
+            }
+            if(i%2===0)star(g,x,y-10,5,'#ffffff');
+          }
+          g.restore();
+        }
         if(near&&C.lanternLit(near)){
           const y=-29-.25*(near._h||0);
           flare(g,53,y,54,now(t),.82,!near.s.fire);
@@ -347,30 +377,6 @@
     });
   };
 
-  A.dutySheet=(g,u)=>{
-    at(g,0,-4,1,-.037,()=>{
-      rr(g,-268,-139,536,282,10,grad(g,-139,282,'#aa7348','#784238','#492237'),ink,4);
-      rr(g,-239,-133,478,265,7,lg(g,-240,0,240,0,'#e6ba7c','#fff6d4','#fff9dc','#ffedb3','#e2b17c'),ink,3);
-      rr(g,-227,-121,454,241,5,null,'#ac7a49',1.6);
-      for(const s of [-1,1]){
-        dot(g,255*s,-123,5);dot(g,255*s,121,5);dot(g,200*s,-99,6);
-      }
-      g.font=P.font(33);g.textAlign='center';g.fillStyle='#482539';g.fillText('冬至の市　飾り当番',0,-75);
-      rr(g,-202,-2,312,65,3,'#e7934225');
-      for(let i=0;i<4;i++)line(g,[[-199,-52+i*56],[103,-52+i*56]],'#a26948',1.5);
-      line(g,[[-116,-51],[-116,116]],'#a26948',1.5);
-      for(const y of [-27,91])for(let i=0;i<3;i++){
-        at(g,-185+i*104,y,1,0,()=>p(g,'M0 0q9-19 12-3l8-7 8 12 8-16 3 18 6-9 8 4',null,'#9168474d',5));
-      }
-      g.font=P.font(34);g.fillStyle='#552a3a';g.fillText('夜',-159,43);g.fillText('オーケ',-6,43);
-      at(g,157,42,.93,.15,()=>{
-        const pen='#663c39';
-        p(g,'M-11-30Q-12-52 0-51T10-29M-28-14L-12-29H13L27-13H-28L-19 25L-23 31L20 32L18 24L26-13M-20 24L18 24M-11-13L-9 24M10-12L9 24M0 17Q-8 14 1 0Q10 15 0 17',null,pen,3.6);
-        const y=-53-31*ease((u-.14)*2.4);
-        line(g,[[36,-30],[33,y+3],[32,y],[23,y+13],[32,y],[43,y+11]],pen,4);
-      });
-    });
-  };
   A.waveLotta=(g,q,t,pose)=>{
     const u=H.opts.calm?.42:.39+.145*sin((performance.now()-wave.start)*.011);
     const pts=Motion.draw(g,'lotta',0,0,G.dim(q)[1],{action:'joy',t:6*u,clock:t,gear:true,
@@ -384,15 +390,17 @@
     wave=null;
   };
   A.resetLantern=()=>{
-    A.endWave();wake=last=show=yard=null;waiting=false;scene={};plates.clear();
+    A.endWave();A.trail=null;wake=last=show=yard=null;waiting=false;scene={};plates.clear();
   };
-  const lengths={towerWindow:2410,replyUp:2030,replyDown:1740,replyAgain:1820,dormCall:2420,dormJoy:2970,welcomeLight:2380};
+  const lengths={replyUp:2030,replyDown:1740,replyAgain:1820,dormCall:2420,dormJoy:2970,welcomeLight:2380};
   A.lanternCue=async name=>{
     if(name==='waveWindow'){
+      if(W.place==='tw7')A.trail=A.beat(1120);
       const q=w.g('lotta');if(!q)return;
       wave={q,start:performance.now(),previous:q.winterPose};
       q.winterPose=name;return;
     }
+    if(name==='towerWindow'){wake=null;return;}
     if(name==='solsticeDusk'){wake=A.beat(2850);return;}
     if(name==='waitingWindow'){waiting=true;return;}
     if(W.place==='lounge'&&!yard)await A.yardLights();
@@ -497,7 +505,7 @@
     at(g,x,y,1.68,up*.043*sin(t*2.18+.33),()=>lantern(g,t,lit,q.s.fire));
   }
   A.lanternFrame=(g,t)=>{
-    if(!show)return;
+    if(!show||!['replyUp','dormCall','dormJoy'].includes(show.name))return;
     const u=moment(),top=G.pt({offsetX:0,offsetY:0}).y,k=H.clamp((606-top)/565,.53,1);
     g.save();
     if(!H.opts.calm)g.globalAlpha*=ease(Math.min(u*8,(1-u)*9));
@@ -512,5 +520,6 @@
       for(const s of [-1,1])NorthPaint.brush(g,336).rosette(s*522,0,21,8);
     });
     g.restore();
+    return true;
   };
 })(HV,Ch2,HV.winter);

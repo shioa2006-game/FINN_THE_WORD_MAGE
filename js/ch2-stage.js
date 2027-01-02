@@ -81,13 +81,16 @@
       const pts=a.art.draw(s,'nils',1.9+.25*Math.sin(t*1.7),'listen',{indoor:!B.cloaked()}).pts;
       A.cord(s,e.id,pts);
       const {x,y}=pts.wrist;
-      const fade=s.createRadialGradient(x,y,7,x,y,26);
+      const u=H.opts.calm?1:H.ease(H.clamp((t-e.winterStart)*H.speed*(H.opts.fast?3.8:1.8),0,1));
+      A.stillPen(s,x,y,u);
+      const fade=s.createRadialGradient(x,y,10,x,y,36);
       fade.addColorStop(0,'#000e');fade.addColorStop(1,'#0000');
       s.save();s.globalCompositeOperation='destination-out';s.fillStyle=fade;
-      s.globalAlpha=H.opts.calm?1:H.ease(H.clamp((t-e.winterStart)*H.speed*1.8,0,1));
+      s.globalAlpha=u;
       // 袖の端を中心に細長く抜き、抱えている本の背表紙を残す。
-      s.beginPath();s.ellipse(x,y,15,26,-.28,0,Math.PI*2);s.clip();
-      s.fillRect(x-26,y-26,52,52);s.restore();
+      s.beginPath();s.ellipse(x,y,24,35,-.28,0,Math.PI*2);s.clip();
+      s.fillRect(x-36,y-36,72,72);s.restore();
+      A.vanish(s,x,y,u);
       c.drawImage(s.canvas,-180,-410,360,450);
       if(pose)pose.eyes=pts.eyes;
       return pts.hand;
@@ -106,8 +109,10 @@
     const sec=action==='walk'&&hurry?(hurry-.18)*4:e.winterStart!=null?Math.min(5.9,(t-e.winterStart)*H.speed):t;
     const doorReach=e.doorReach?H.ease(H.clamp(((A.dusk?.u??1)-.58)*3,0,1)):0;
     if(a.id==='kagebito'&&!e.portrait&&w.step==='j7'&&action==='idle')action='lamp';
-    const pts=a.art.draw(c,a.id,sec,action,{indoor:!B.cloaked(),ice:e.s?.ice,left:a.id==='katappo'&&e.no===2,
+    const exchange=A.hammerPose(c,e);
+    const pts=a.art.draw(c,a.id,sec,action,{adjustArms:exchange?.adjustArms,indoor:!B.cloaked(),ice:e.s?.ice,left:a.id==='katappo'&&e.no===2,
       doorReach,gear:W.place!=='lounge'||w.step!=='o4'})?.pts;
+    if(pts)exchange?.grip(pts);
     if(a.trio&&pts&&!W.fighting)A.cord(c,e.id,pts);
     if(pose&&pts) pose.eyes=pts.eyes;
     return pts?.tip || pts?.hand || null;
@@ -314,13 +319,14 @@
     },
     white:()=>B.season(),
     winterdorm:()=>U.fade(0,950,'#fffcf2'),
-    // 窓の霜。何で消しても同じ寄りで、雪景色のあとに字だけが残る。室内の窓は消えたままにせず、溶けた姿へそろえる。
+    // 窓の霜。寄るのは雪景色に残った一字だけ。室内の窓は消えたままにせず、溶けた姿へそろえる。
     frost:async()=>{
       await A.yard();
       const e=get('frostpane');
       if(e){e.s.ice=0;e.s.hid=0;}
       se('reveal');
-      await vignette('frost',2650,true);
+      A.thaw=A.beat(1240);
+      try{await wait(1340);}finally{A.thaw=null;}
     },
     frostLetter:()=>A.frostLetter(),
     snowthrow:async()=>{
@@ -334,12 +340,14 @@
       if(!here){B.set('snow_morten');se('bell2');B.sync();}
       const e=get('morten');
       if(!e)return;
-      if(!here)e.x=1670;
-      await G.move(e,1432,566,here?900:1150,0,1);
+      if(here){
+        if(Math.hypot(e.x-1432,e.y-566)>2)G.move(e,1432,566,320,0,1);
+        return;
+      }
+      e.x=1670;
+      await G.move(e,1432,566,1150,0,1);
     },
     firstTag:()=>{H.illustrations.lineFrame=g=>A.cut(g,'firstTag',1);},
-    finTag:()=>{se('page');return Promise.all([vignette('finTag',2050,true),pose('fin','think',2050)]);},
-    lottaTag:()=>{se('page');return Promise.all([vignette('lottaTag',1900,true),pose('lotta','joy',1900)]);},
     dusk:async()=>{
       A.dusk ||= await A.twilight();
       A.dusk.start=performance.now();
@@ -360,9 +368,10 @@
     door_night:()=>{
       const e=get('odile');
       if(e){delete e.winterPose;delete e.doorReach;}
-      return Promise.all([pulse('towerdoor','life',1450),focus('towerdoor',1400),e&&G.move(e,e.d.x,e.d.y,850,2,true)]);
+      // 校長が手を引いた後も、扉自身が声を出す間は石枠を光らせる。
+      glow('towerdoor');
+      return e&&G.move(e,e.d.x,e.d.y,760,2,true);
     },
-    shelf_color:()=>spread(C.LOST),
     basket:async()=>{
       se('item');const list=C.LOST.filter(k=>k!=='lostsock'||!w.F('sentSock'));
       if(w.F('sentSock'))await G.move(get('lostsock'),1550,-128,730,145);
@@ -380,8 +389,6 @@
         return G.move(e,x,y,580+i*55,k==='lostspoon'?108:54);
       }));
     },
-    thanks26:()=>pulse('vialrow','down'),
-    towermap:()=>B.atlas('tower','visited'),
 
     bells4:async()=>{
       // 判定と同じ四つを左から。交換しても音階と揺れる個体を分離しない。
@@ -398,7 +405,11 @@
     village_lit:async()=>{await spread(C.HOMES);await light('tw4','lit');await vignette('meal',1890);},
     staff_real:async()=>{staffStart=G.t;await focus('oldmirror');staffStart=0;},
     field_gold:()=>{staffStart=null;return light('landing','dawn');},
-    halfpaper:()=>focus('halfpaper'),
+    halfpaper:()=>{
+      // 視点は台詞と同時に移し、送りで戻す。
+      if(!H.opts.calm)A.followPaper=true;
+      glow('halfpaper');
+    },
     blizzard:async()=>{await light('tw5','storm');await vignette('blizzard',1900);},
     cart:()=>pass('wintercart'), sleigh:()=>pass('sledge'),
     family:()=>A.welcome(pose),
@@ -410,7 +421,7 @@
       canvas.width=720;canvas.height=900;
       sleeve=canvas.getContext('2d');sleeve.setTransform(2,0,0,2,360,820);
       e.winterPose='listen';e.winterStart=G.t;
-      A.blank();
+
     },
     sleeveEnd:()=>{
       const e=get('nils');if(e){delete e.winterPose;delete e.winterStart;}
@@ -418,13 +429,9 @@
       if(w.step==='j4')A.footsteps=A.beat(620);
     },
     nils_tag:async()=>{
-      // 舞台の動作は従来の長さ。最後の払いから札をとじるまでは次の一行にも同じ時計を渡す。
-      const cut=A.hands?.cuts.sign;
-      if(!cut)return pose('nils','name',2110);
-      const clock=A.beat(cut.ms), show=g=>A.cut(g,'sign',clock());
-      curtain=show;
-      try{await pose('nils','name',2110);}finally{curtain=null;}
-      H.illustrations.lineFrame=show;
+      // 払いと綴じが済むまで、次の行や @tag には進まない。
+      const ms=A.hands?.cuts.sign?.ms??2110;
+      await Promise.all([pose('nils','name',ms),vignette('sign',ms,true)]);
     },
     mirror3:async()=>{
       const mirror=get('greatmirror');
@@ -433,11 +440,11 @@
     },
     soup:()=>{A.handed=true;return Promise.all([pose('pupilB','fade',2010),vignette('soup',2060,true)]);},
     tune:async()=>{
-      await Promise.all([vignette('tune',2140),pose('lotta','sing',1850),(async()=>{
+      await Promise.all([vignette('tune',1840),pose('lotta','sing',1850),(async()=>{
         for(const i of [1,2,3,4]){se('bell'+i);await wait(438);}
       })()]);
     },
-    letters:()=>vignette('letters',2200), dutySheet:()=>vignette('dutySheet',2100),
+    letters:()=>{se('page');A.unfold=A.beat(1270);},
     chest:()=>Promise.all([vignette('chest',1900),pose('fin','listen',2240)]),
     wick:()=>Promise.all([vignette('wick',2100),pose('fin','listen',2420)]),
     clasp:()=>vignette('clasp',2020),
@@ -465,9 +472,12 @@
       await pose('kagebito','listen',1250);
     },
     sunrise:async()=>{
-      await light('tw7','dawn');await wait(1190);
+      await light('tw7','dawn');
     },
-    sea:()=>vignette('sea',1980),
+    sea:async()=>{
+      A.tide=A.beat(2460);
+      try{await wait(2460);}finally{A.tide=null;}
+    },
     writeArm:()=>{
       // 窓辺の並びではオーケは左端。舞台上の本人の隣まで歩いてから筆を上げる。
       const x=G.box(get('pupilB')).x, ms=A.hands?.cuts.writeArm.ms??2060;
@@ -495,14 +505,6 @@
   };
   B.cue = async id => {U.talkClose();await cues[id]();};
 
-  B.atlas = async (id,style) => {
-    se('page');
-    curtain = (c,t) => {
-      c.save(); c.fillStyle='rgba(22,19,50,.5)';c.fillRect(0,0,1600,900); c.translate(300,100);
-      WinterMaps.draw(c,id,t,style,{...H.winterMagic.mapState(),nameplates:true}); c.restore();
-    };
-    await wait(1630); curtain=null;
-  };
   B.bleach = async () => {
     H.audio.stop();await vignette('bleach',A.hands?.cuts.bleach.ms??2720,true);A.principalWaiting=true;B.sync();
   };
