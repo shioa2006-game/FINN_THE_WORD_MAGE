@@ -62,6 +62,17 @@
           n.frequency.value=hz*ratio;
           layer(n,n,delay,(close?1.88:.67)/ratio,(close?.045:.017)/(ratio*ratio),.012);
         }
+      }else if(name==='foot'){
+        // 一歩ごとに、靴底が雪を押す低い音から、足を抜く細かな雪の擦れへ。
+        const weight=.85+HV.hash(t*17)*.3;
+        for(const [delay,from,to,len,level,attack] of [[0,480,125,.32,.198,.036],[.044,2410,780,.39,.046,.09]]){
+          const src=a.createBufferSource(),f=a.createBiquadFilter();
+          src.buffer=this.noise;src.playbackRate.value=weight;src.connect(f);
+          f.type='bandpass';f.Q.value=.82;
+          f.frequency.setValueAtTime(from,now+delay);
+          f.frequency.exponentialRampToValueAtTime(to,now+delay+len*.64);
+          layer(src,f,delay,len,level*weight,attack);
+        }
       }else if(name==='hoof'||name==='runner'){
         // 蹄の沈み込みと後ろに抜ける粉雪。橇の刃は高い成分だけを残す。
         const glide=name==='runner';

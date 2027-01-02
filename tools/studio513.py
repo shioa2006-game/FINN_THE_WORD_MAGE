@@ -16,7 +16,7 @@ from room import local
 OUT = Path(os.environ['TMPDIR'])
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--url', help='末尾が / の公開ゲームURL。省略時は手元で配信する')
-parser.add_argument('--full', action='store_true', help='通常4作品を最後まで再生する')
+parser.add_argument('--full', action='store_true', help='通常6作品を最後まで再生する')
 parser.add_argument('--all', action='store_true', help='全ショートをボタンから順に開いて最後まで再生する')
 parser.add_argument('--size', default='1366x768')
 args = parser.parse_args()
@@ -39,7 +39,7 @@ def check(page, base):
     snapshot = 'JSON.stringify(Object.entries(localStorage).sort())'
     before = page.evaluate(snapshot)
     catalog = page.evaluate('Film.catalog.map(({id,name,chapter})=>({id,name,chapter}))')
-    assert [item['id'] for item in catalog] == ['departure','home','words','road'], catalog
+    assert [item['id'] for item in catalog] == ['departure','home','words','autumn','road','founders'], catalog
     for movie in catalog:
         key = movie['id']
         if page.locator('#chapter').input_value() != movie['chapter']:
@@ -56,14 +56,25 @@ def check(page, base):
             page.click('#skip')
             page.wait_for_function('studio.player.finished')
         movie['duration'] = page.evaluate('studio.player.duration')
+        if key in ('autumn','founders'):
+            cuts=page.locator('#cuts .thumb')
+            assert cuts.count()==(5 if key=='autumn' else 6)
+            for i in range(cuts.count()):
+                cuts.nth(i).click()
+                assert page.evaluate("""i=>{
+                    const p=studio.player,c=p.film.cuts[i];
+                    return p.index===i && !p.playing && Math.abs(p.time-c.start-c.poster)<.001;
+                }""",i)
+            page.evaluate('Promise.all([...document.querySelectorAll("#cuts img")].map(img=>img.decode()))')
         print('通常',movie,'全編' if args.full else '開始・スキップ',flush=True)
     page.click('nav a[href="shorts.html"]')
     page.wait_for_function('window.Shorts?.list.length && document.querySelector("#cuts .thumb")')
     rows = page.evaluate('Shorts.list.map(({id,chapter,name,dur,number})=>({id,chapter,name,dur,number}))')
     ids = [r['id'] for r in rows]
-    assert len(ids)==len(set(ids))==109 and sum(r['chapter']==1 for r in rows)==18
-    assert [int(r['number']) for r in rows]==[i for i in range(1,111) if i!=57]
-    assert rows[56]['id']=='2-j2-cart' and rows[59]['id']=='2-j2-cheek'
+    assert len(ids)==len(set(ids))==108 and sum(r['chapter']==1 for r in rows)==18
+    assert [int(r['number']) for r in rows]==[i for i in range(1,111) if i not in (19,57)]
+    by_number = {int(r['number']): r['id'] for r in rows}
+    assert by_number[58]=='2-j2-cart' and by_number[61]=='2-j2-cheek'
     assert page.locator('#cuts .thumb').count()==len(rows)
     assert set(ids)=={f.stem for f in (ROOT/'lab/cinematics/images/shorts').glob('*.webp')}
     data = dict(normal=catalog, shorts=rows)
@@ -91,6 +102,9 @@ def check(page, base):
         if key in examples:
             page.screenshot(path=OUT/(key+'.jpg'))
         print('ショート 終端',key,flush=True)
+    page.goto(url+'shorts.html?id=2-w1-season&play=1')
+    page.wait_for_function('window.studio?.ready && studio.entry.id==="autumn" && studio.player.playing')
+    page.click('#skip')
     assert page.evaluate(snapshot)==before
     assert not errors,errors[:8]
     print('合格',url,'保存の変化、読込エラー、例外なし')

@@ -22,9 +22,10 @@
       const cy=y-53;
       c.font='bold 30px "Yu Mincho","Hiragino Mincho ProN",serif';
       c.fillStyle='#ffda92';c.fillText(line.who,800,cy);
+      const mark=Math.max(76,Math.ceil(c.measureText(line.who).width/2)+20);
       for(const d of [-1,1]){
         c.save();c.translate(800,cy);c.scale(d,1);
-        c.fillRect(88,0,75,1.5);c.translate(76,0);c.rotate(Math.PI/4);c.fillRect(-4,-4,8,8);c.restore();
+        c.fillRect(mark+12,0,75,1.5);c.translate(mark,0);c.rotate(Math.PI/4);c.fillRect(-4,-4,8,8);c.restore();
       }
     }
     c.fillStyle='#fffbed';
@@ -191,8 +192,9 @@
         const line=lines.find(l=>time>=l.start&&time<l.end);
         if(line)caption(c,line,ease(unit(Math.min((time-line.start)/.28,(line.end-time)/.33))),waiting);
       }
-      const opacity=(i===0 ? .22*unit(1-t/.95) : 0) + (i===cuts.length-1 ? .88*ease(unit(1-left/.9)) : 0);
-      if(opacity){c.save();c.globalAlpha=opacity;c.fillStyle='#060919';c.fillRect(0,0,W,H);c.restore();}
+      // 章題から白地へ戻す演目だけ、終端を本編の幕と同じ色で完全に覆う。
+      const opacity=(i===0 ? .22*unit(1-t/.95) : 0) + (i===cuts.length-1 ? (cut.endColor?1:.88)*ease(unit(1-left/.9)) : 0);
+      if(opacity){c.save();c.globalAlpha=opacity;c.fillStyle=cut.endColor||'#060919';c.fillRect(0,0,W,H);c.restore();}
     }
   }
   Film.Render=Render;

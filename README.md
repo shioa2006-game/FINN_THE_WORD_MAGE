@@ -1,6 +1,6 @@
 # 言葉の魔法使いフィン
 
-**ONE PROMPT WORLDS Beyond9　v0.8.8**　魔法言語アドベンチャーRPG
+**ONE PROMPT WORLDS Beyond9　v0.8.9**　魔法言語アドベンチャーRPG
 
 ### ▶ [ゲームを遊ぶ](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/)　｜　🎬 [ムービー制作室](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)　｜　🎞 [ショートムービー一覧](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html)
 
@@ -9,7 +9,7 @@
 火にも、風にも、道ばたの石にも、目に見えない字が書いてある世界。言葉をふたつならべて話せる人は、魔法使いと呼ばれます。
 家の言葉をひとつも持たない少年フィンは、字が「読める」ことに気づき、全寮制のハルヴェルン魔法学院へ。親友になる二人と、自分で組み立てた魔法で、学院と町に起きた小さな異変を追いかけます。
 
-第一章の[「言葉のある世界」](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=words&view=1&play=1)と第二章の[「灯りが、道になる夜」](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=road&view=1&play=1)は、制作室でも鑑賞できます。
+本編の長編ムービー全6作品は、[ムービー制作室](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)で章やカットを選んで鑑賞できます。
 
 ## 開発状況
 
@@ -19,7 +19,7 @@
 | 第二章『名の塔』 | 公開中。クリア後の寄り道と収集まで |
 | 第三章以降 | 構想中（未公開） |
 
-各版の変更点は [更新履歴](CHANGELOG.md) にあります。次は、初めて遊ぶ方の手ごたえと PC・iPad 実機での操作感の確認、ショートムービーの作画の磨き込み、第二章の通常ムービー制作を予定しています。
+各版の変更点は [更新履歴](CHANGELOG.md) にあります。今後は、初めて遊ぶ方の手ごたえと PC・iPad 実機での操作感の確認、ムービーの見直しを予定しています。
 
 ## ゲームの特徴
 

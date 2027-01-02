@@ -1,4 +1,4 @@
-{"chapter":"ch02","next":4103}
+{"chapter":"ch02","next":4104}
 {"id":"ch02-00001","part":"SCRIPT","group":"w1","tag":"w1.goal","kind":"めあて","who":"","mood":"","alias":"","text":"窓の霜を とかして、外を見よう","when":"","file":"act1","line":20}
 {"id":"ch02-00002","part":"SCRIPT","group":"w1","tag":"w1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"左の窓を さわってみよう。","when":"一つめ","file":"act1","line":21}
 {"id":"ch02-00003","part":"SCRIPT","group":"w1","tag":"w1.hints","kind":"しるべ","who":"","mood":"","alias":"","text":"霜は、うすい氷。とかす？　水ごと なくす？","when":"二つめ","file":"act1","line":21}
@@ -576,49 +576,50 @@
 {"id":"ch02-03452","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"fin","mood":"think","alias":"","text":"この学院を 建てたのは、七人だったんですか。","when":"はじめ","file":"act5","line":88}
 {"id":"ch02-03453","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"kagebito","mood":"normal","alias":"女性","text":"ええ。六人が、あの六つの塔を 建てて。わたしが、ここを。","when":"はじめ","file":"act5","line":89}
 {"id":"ch02-03454","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"指示","who":"","mood":"","alias":"","text":"@set master","when":"はじめ","file":"act5","line":90}
-{"id":"ch02-03455","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"kagebito","mood":"normal","alias":"名の塔の主","text":"学院ができた年の 冬ね。七人で、あそこまで 雪かきに行ったの。","when":"はじめ","file":"act5","line":91}
-{"id":"ch02-03456","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"kagebito","mood":"happy","alias":"名の塔の主","text":"帰りに吹雪いて、六人とも 道に迷った。自分で建てた学校が、見つからないのよ。","when":"はじめ","file":"act5","line":92}
-{"id":"ch02-00643","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"lotta","mood":"wow","alias":"","text":"六人とも！？","when":"はじめ","file":"act5","line":93}
-{"id":"ch02-03457","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"kagebito","mood":"happy","alias":"名の塔の主","text":"ふふ。わたしは 先に帰ってたから、この窓に ランプを置いたの。そしたらね……。","when":"はじめ","file":"act5","line":94}
-{"id":"ch02-03458","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"kagebito","mood":"normal","alias":"名の塔の主","text":"雪の中から、灯りが六つ、ひとつずつ、こっちへ 曲がってきたの。","when":"はじめ","file":"act5","line":95}
-{"id":"ch02-03459","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"fin","mood":"think","alias":"","text":"……父さんと、ニルスの母さんの そりみたいに。","when":"はじめ","file":"act5","line":96}
-{"id":"ch02-03460","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"kagebito","mood":"normal","alias":"名の塔の主","text":"それから何年かはね。最後のひとりが帰ったら、灯りを消して、わたしも 食堂に行ったわ。","when":"はじめ","file":"act5","line":97}
-{"id":"ch02-00644","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"nils","mood":"think","alias":"","text":"……今は？","when":"はじめ","file":"act5","line":98}
-{"id":"ch02-03461","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"kagebito","mood":"normal","alias":"名の塔の主","text":"三百年ほど前、わたしの名前も、この塔も 隠れたの。ここに残ったのは、この影だけ。","when":"はじめ","file":"act5","line":99}
-{"id":"ch02-03462","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"kagebito","mood":"normal","alias":"名の塔の主","text":"まだ、帰ってきていない人たちがいるの。いつ帰るか、わからないでしょう？","when":"はじめ","file":"act5","line":100}
-{"id":"ch02-03463","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"fin","mood":"think","alias":"","text":"……だから、毎晩。","when":"はじめ","file":"act5","line":101}
-{"id":"ch02-03464","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"kagebito","mood":"happy","alias":"名の塔の主","text":"うん。もし、それが今夜だったら、困るもの。","when":"はじめ","file":"act5","line":102}
-{"id":"ch02-03465","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"fin","mood":"think","alias":"","text":"どうして、名前まで 隠れたんですか？　学院に、「思い出せば、病ももどる」って 言いつけが……。","when":"はじめ","file":"act5","line":103}
-{"id":"ch02-03466","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"kagebito","mood":"normal","alias":"名の塔の主","text":"……そこは、まだ、うまく 言えないの。","when":"はじめ","file":"act5","line":104}
-{"id":"ch02-03467","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"地の文","who":"","mood":"normal","alias":"","text":"名前を 言おうとする唇が動いた。音が出ない。紙にも 何も残らない。フィンは 名札帳を そっと閉じた。","when":"はじめ","file":"act5","line":105}
-{"id":"ch02-04037","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"nils","mood":"wow","alias":"","text":"……あっ。","when":"はじめ","file":"act5","line":106}
-{"id":"ch02-04038","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"lotta","mood":"think","alias":"","text":"どうしたの？","when":"はじめ","file":"act5","line":107}
-{"id":"ch02-03468","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"nils","mood":"normal","alias":"","text":"寮の窓。見て。","when":"はじめ","file":"act5","line":108}
-{"id":"ch02-04039","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"指示","who":"","mood":"","alias":"","text":"@cue dormCall","when":"はじめ","file":"act5","line":109}
-{"id":"ch02-04040","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"fin","mood":"happy","alias":"","text":"……オーケだ。","when":"はじめ","file":"act5","line":110}
-{"id":"ch02-03469","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"kagebito","mood":"happy","alias":"名の塔の主","text":"あの晩、わたしが お返事に使ったのは、こっちの 小さなランタンよ。","when":"はじめ","file":"act5","line":111}
-{"id":"ch02-04041","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"fin","mood":"brave","alias":"","text":"……今度は、ぼくが。","when":"はじめ","file":"act5","line":112}
-{"id":"ch02-03475","part":"SCRIPT","group":"j7","tag":"j7.outro","kind":"指示","who":"","mood":"","alias":"","text":"@set answered","when":"できたあと","file":"act5","line":114}
-{"id":"ch02-04042","part":"SCRIPT","group":"j7","tag":"j7.outro","kind":"指示","who":"","mood":"","alias":"","text":"@cue waveWindow","when":"できたあと","file":"act5","line":115}
-{"id":"ch02-04043","part":"SCRIPT","group":"j7","tag":"j7.outro","kind":"台詞","who":"lotta","mood":"happy","alias":"","text":"おーーーーい！　ここにいるよー！","when":"できたあと","file":"act5","line":116}
-{"id":"ch02-04044","part":"SCRIPT","group":"j7","tag":"j7.outro","kind":"指示","who":"","mood":"","alias":"","text":"@cue dormJoy","when":"できたあと","file":"act5","line":117}
-{"id":"ch02-04045","part":"SCRIPT","group":"j7","tag":"j7.outro","kind":"台詞","who":"nils","mood":"happy","alias":"","text":"……あんなに、何回も。","when":"できたあと","file":"act5","line":118}
-{"id":"ch02-04046","part":"SCRIPT","group":"j7","tag":"j7.outro","kind":"台詞","who":"kagebito","mood":"happy","alias":"名の塔の主","text":"ふふ。……わたしも、もう一度 上げてくれたとき、ああしたかったわ。","when":"できたあと","file":"act5","line":119}
-{"id":"ch02-03476","part":"SCRIPT","group":"j7","tag":"j7.outro","kind":"指示","who":"","mood":"","alias":"","text":"@cue wick","when":"できたあと","file":"act5","line":120}
-{"id":"ch02-00650","part":"SCRIPT","group":"j7","tag":"j7b.goal","kind":"めあて","who":"","mood":"","alias":"","text":"今夜は 三人が 灯り番","when":"","file":"act5","line":121}
-{"id":"ch02-03477","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"台詞","who":"fin","mood":"normal","alias":"","text":"校長先生が、何か、足りないものは ありませんか、って。","when":"はじめ","file":"act5","line":122}
-{"id":"ch02-03478","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"台詞","who":"kagebito","mood":"happy","alias":"名の塔の主","text":"そうねえ。……話し相手を、三人。","when":"はじめ","file":"act5","line":123}
-{"id":"ch02-03479","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"指示","who":"","mood":"","alias":"","text":"@cue shift","when":"はじめ","file":"act5","line":124}
-{"id":"ch02-03480","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"地の文","who":"","mood":"normal","alias":"","text":"ロッタが ふたを取り、ニルスが いすを引いた。フィンは 窓に立った。スープの湯気が、背もたれの 影を通り抜ける。","when":"はじめ","file":"act5","line":125}
-{"id":"ch02-03481","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"台詞","who":"kagebito","mood":"normal","alias":"名の塔の主","text":"……あったかい。","when":"はじめ","file":"act5","line":126}
-{"id":"ch02-03482","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"台詞","who":"lotta","mood":"wow","alias":"","text":"まだ、ひとくちも 飲んでないよ？","when":"はじめ","file":"act5","line":127}
-{"id":"ch02-03483","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"台詞","who":"kagebito","mood":"happy","alias":"名の塔の主","text":"うん。……こっちを向いて 座ると、みんなの顔が 見えるのね。","when":"はじめ","file":"act5","line":128}
-{"id":"ch02-00666","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"指示","who":"","mood":"","alias":"","text":"@set dawn","when":"はじめ","file":"act5","line":129}
-{"id":"ch02-03484","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"指示","who":"","mood":"","alias":"","text":"@cue sunrise","when":"はじめ","file":"act5","line":130}
-{"id":"ch02-03485","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"台詞","who":"nils","mood":"normal","alias":"","text":"……つぎ、ぼくの番だから。","when":"はじめ","file":"act5","line":131}
-{"id":"ch02-03486","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"地の文","who":"","mood":"normal","alias":"","text":"夜が明けるまで 三人で交代した。窓の大きな灯りは、一度も 消えなかった。","when":"はじめ","file":"act5","line":132}
-{"id":"ch02-03487","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"台詞","who":"fin","mood":"happy","alias":"","text":"いす、ここに 置いていきます。また、来てもいいですか？","when":"はじめ","file":"act5","line":133}
-{"id":"ch02-03488","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"台詞","who":"kagebito","mood":"happy","alias":"名の塔の主","text":"……あしたも、窓、見てるから。","when":"はじめ","file":"act5","line":134}
+{"id":"ch02-04103","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"指示","who":"","mood":"","alias":"","text":"@movie founders 5","when":"はじめ","file":"act5","line":91}
+{"id":"ch02-03455","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"kagebito","mood":"normal","alias":"名の塔の主","text":"学院ができた年の 冬ね。七人で、あそこまで 雪かきに行ったの。","when":"はじめ","file":"act5","line":92}
+{"id":"ch02-03456","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"kagebito","mood":"happy","alias":"名の塔の主","text":"帰りに吹雪いて、六人とも 道に迷った。自分で建てた学校が、見つからないのよ。","when":"はじめ","file":"act5","line":93}
+{"id":"ch02-00643","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"lotta","mood":"wow","alias":"","text":"六人とも！？","when":"はじめ","file":"act5","line":94}
+{"id":"ch02-03457","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"kagebito","mood":"happy","alias":"名の塔の主","text":"ふふ。わたしは 先に帰ってたから、この窓に ランプを置いたの。そしたらね……。","when":"はじめ","file":"act5","line":95}
+{"id":"ch02-03458","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"kagebito","mood":"normal","alias":"名の塔の主","text":"雪の中から、灯りが六つ、ひとつずつ、こっちへ 曲がってきたの。","when":"はじめ","file":"act5","line":96}
+{"id":"ch02-03459","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"fin","mood":"think","alias":"","text":"……父さんと、ニルスの母さんの そりみたいに。","when":"はじめ","file":"act5","line":97}
+{"id":"ch02-03460","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"kagebito","mood":"normal","alias":"名の塔の主","text":"それから何年かはね。最後のひとりが帰ったら、灯りを消して、わたしも 食堂に行ったわ。","when":"はじめ","file":"act5","line":98}
+{"id":"ch02-00644","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"nils","mood":"think","alias":"","text":"……今は？","when":"はじめ","file":"act5","line":99}
+{"id":"ch02-03461","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"kagebito","mood":"normal","alias":"名の塔の主","text":"三百年ほど前、わたしの名前も、この塔も 隠れたの。ここに残ったのは、この影だけ。","when":"はじめ","file":"act5","line":100}
+{"id":"ch02-03462","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"kagebito","mood":"normal","alias":"名の塔の主","text":"まだ、帰ってきていない人たちがいるの。いつ帰るか、わからないでしょう？","when":"はじめ","file":"act5","line":101}
+{"id":"ch02-03463","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"fin","mood":"think","alias":"","text":"……だから、毎晩。","when":"はじめ","file":"act5","line":102}
+{"id":"ch02-03464","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"kagebito","mood":"happy","alias":"名の塔の主","text":"うん。もし、それが今夜だったら、困るもの。","when":"はじめ","file":"act5","line":103}
+{"id":"ch02-03465","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"fin","mood":"think","alias":"","text":"どうして、名前まで 隠れたんですか？　学院に、「思い出せば、病ももどる」って 言いつけが……。","when":"はじめ","file":"act5","line":104}
+{"id":"ch02-03466","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"kagebito","mood":"normal","alias":"名の塔の主","text":"……そこは、まだ、うまく 言えないの。","when":"はじめ","file":"act5","line":105}
+{"id":"ch02-03467","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"地の文","who":"","mood":"normal","alias":"","text":"名前を 言おうとする唇が動いた。音が出ない。紙にも 何も残らない。フィンは 名札帳を そっと閉じた。","when":"はじめ","file":"act5","line":106}
+{"id":"ch02-04037","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"nils","mood":"wow","alias":"","text":"……あっ。","when":"はじめ","file":"act5","line":107}
+{"id":"ch02-04038","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"lotta","mood":"think","alias":"","text":"どうしたの？","when":"はじめ","file":"act5","line":108}
+{"id":"ch02-03468","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"nils","mood":"normal","alias":"","text":"寮の窓。見て。","when":"はじめ","file":"act5","line":109}
+{"id":"ch02-04039","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"指示","who":"","mood":"","alias":"","text":"@cue dormCall","when":"はじめ","file":"act5","line":110}
+{"id":"ch02-04040","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"fin","mood":"happy","alias":"","text":"……オーケだ。","when":"はじめ","file":"act5","line":111}
+{"id":"ch02-03469","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"kagebito","mood":"happy","alias":"名の塔の主","text":"あの晩、わたしが お返事に使ったのは、こっちの 小さなランタンよ。","when":"はじめ","file":"act5","line":112}
+{"id":"ch02-04041","part":"SCRIPT","group":"j7","tag":"j7.intro","kind":"台詞","who":"fin","mood":"brave","alias":"","text":"……今度は、ぼくが。","when":"はじめ","file":"act5","line":113}
+{"id":"ch02-03475","part":"SCRIPT","group":"j7","tag":"j7.outro","kind":"指示","who":"","mood":"","alias":"","text":"@set answered","when":"できたあと","file":"act5","line":115}
+{"id":"ch02-04042","part":"SCRIPT","group":"j7","tag":"j7.outro","kind":"指示","who":"","mood":"","alias":"","text":"@cue waveWindow","when":"できたあと","file":"act5","line":116}
+{"id":"ch02-04043","part":"SCRIPT","group":"j7","tag":"j7.outro","kind":"台詞","who":"lotta","mood":"happy","alias":"","text":"おーーーーい！　ここにいるよー！","when":"できたあと","file":"act5","line":117}
+{"id":"ch02-04044","part":"SCRIPT","group":"j7","tag":"j7.outro","kind":"指示","who":"","mood":"","alias":"","text":"@cue dormJoy","when":"できたあと","file":"act5","line":118}
+{"id":"ch02-04045","part":"SCRIPT","group":"j7","tag":"j7.outro","kind":"台詞","who":"nils","mood":"happy","alias":"","text":"……あんなに、何回も。","when":"できたあと","file":"act5","line":119}
+{"id":"ch02-04046","part":"SCRIPT","group":"j7","tag":"j7.outro","kind":"台詞","who":"kagebito","mood":"happy","alias":"名の塔の主","text":"ふふ。……わたしも、もう一度 上げてくれたとき、ああしたかったわ。","when":"できたあと","file":"act5","line":120}
+{"id":"ch02-03476","part":"SCRIPT","group":"j7","tag":"j7.outro","kind":"指示","who":"","mood":"","alias":"","text":"@cue wick","when":"できたあと","file":"act5","line":121}
+{"id":"ch02-00650","part":"SCRIPT","group":"j7","tag":"j7b.goal","kind":"めあて","who":"","mood":"","alias":"","text":"今夜は 三人が 灯り番","when":"","file":"act5","line":122}
+{"id":"ch02-03477","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"台詞","who":"fin","mood":"normal","alias":"","text":"校長先生が、何か、足りないものは ありませんか、って。","when":"はじめ","file":"act5","line":123}
+{"id":"ch02-03478","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"台詞","who":"kagebito","mood":"happy","alias":"名の塔の主","text":"そうねえ。……話し相手を、三人。","when":"はじめ","file":"act5","line":124}
+{"id":"ch02-03479","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"指示","who":"","mood":"","alias":"","text":"@cue shift","when":"はじめ","file":"act5","line":125}
+{"id":"ch02-03480","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"地の文","who":"","mood":"normal","alias":"","text":"ロッタが ふたを取り、ニルスが いすを引いた。フィンは 窓に立った。スープの湯気が、背もたれの 影を通り抜ける。","when":"はじめ","file":"act5","line":126}
+{"id":"ch02-03481","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"台詞","who":"kagebito","mood":"normal","alias":"名の塔の主","text":"……あったかい。","when":"はじめ","file":"act5","line":127}
+{"id":"ch02-03482","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"台詞","who":"lotta","mood":"wow","alias":"","text":"まだ、ひとくちも 飲んでないよ？","when":"はじめ","file":"act5","line":128}
+{"id":"ch02-03483","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"台詞","who":"kagebito","mood":"happy","alias":"名の塔の主","text":"うん。……こっちを向いて 座ると、みんなの顔が 見えるのね。","when":"はじめ","file":"act5","line":129}
+{"id":"ch02-00666","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"指示","who":"","mood":"","alias":"","text":"@set dawn","when":"はじめ","file":"act5","line":130}
+{"id":"ch02-03484","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"指示","who":"","mood":"","alias":"","text":"@cue sunrise","when":"はじめ","file":"act5","line":131}
+{"id":"ch02-03485","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"台詞","who":"nils","mood":"normal","alias":"","text":"……つぎ、ぼくの番だから。","when":"はじめ","file":"act5","line":132}
+{"id":"ch02-03486","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"地の文","who":"","mood":"normal","alias":"","text":"夜が明けるまで 三人で交代した。窓の大きな灯りは、一度も 消えなかった。","when":"はじめ","file":"act5","line":133}
+{"id":"ch02-03487","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"台詞","who":"fin","mood":"happy","alias":"","text":"いす、ここに 置いていきます。また、来てもいいですか？","when":"はじめ","file":"act5","line":134}
+{"id":"ch02-03488","part":"SCRIPT","group":"j7","tag":"j7b.intro","kind":"台詞","who":"kagebito","mood":"happy","alias":"名の塔の主","text":"……あしたも、窓、見てるから。","when":"はじめ","file":"act5","line":135}
 {"id":"ch02-00671","part":"SCRIPT","group":"y1","tag":"y1.goal","kind":"めあて","who":"","mood":"","alias":"","text":"店先で 家族と合流しよう","when":"","file":"act6","line":7}
 {"id":"ch02-03489","part":"SCRIPT","group":"y1","tag":"y1.intro","kind":"台詞","who":"greta","mood":"happy","alias":"","text":"灯り番さん、よく がんばったね。","when":"はじめ","file":"act6","line":8}
 {"id":"ch02-03490","part":"SCRIPT","group":"y1","tag":"y1.intro","kind":"台詞","who":"tilda","mood":"happy","alias":"","text":"にいちゃん、早く！　じいちゃんちまで いっしょに 帰ろ！","when":"はじめ","file":"act6","line":9}

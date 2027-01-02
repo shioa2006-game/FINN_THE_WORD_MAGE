@@ -32,13 +32,19 @@
         'art/backgrounds/wayside.js','art/characters/spell.js','art/characters/boy.js'
       ],'chapters/ch01/words.js']
   },{
-    chapter:'ch02',chapterName:'第二章　名の塔',id:'road',name:'灯りが、道になる夜',thumbVersion:'0.8.8',
+    chapter:'ch02',chapterName:'第二章　名の塔',id:'autumn',name:'秋から初雪へ',thumbVersion:'0.8.9',
+    files:[...common,['art/backgrounds/academy.js?v=48b3','art/backgrounds/autumn.js?v=0.8.9'],'chapters/ch02/autumn.js?v=0.8.9']
+  },{
+    chapter:'ch02',chapterName:'第二章　名の塔',id:'road',name:'灯りが、道になる夜',thumbVersion:'0.8.9',
     files:[...common,[
-      ...(!window.HV?.westLand?['../../js/west-land.js?v=0.8.8']:[]),
-      ...(!window.HV?.westDeer?['../../js/west-deer.js?v=0.8.8']:[]),
-      ...(!window.HV?.westSled?['../../js/west-sled.js?v=0.8.8']:[]),
-      ...(!window.HV?.west?['../../js/west-road.js?v=0.8.8']:[]),
+      ...(!window.HV?.westLand?['../../js/west-land.js?v=0.8.9']:[]),
+      ...(!window.HV?.westDeer?['../../js/west-deer.js?v=0.8.9']:[]),
+      ...(!window.HV?.westSled?['../../js/west-sled.js?v=0.8.9']:[]),
+      ...(!window.HV?.west?['../../js/west-road.js?v=0.8.9']:[]),
       'art/characters/trio.js?v=48b3'
-    ],'art/backgrounds/snowfield.js?v=0.8.8','chapters/ch02/road.js?v=0.8.8']
+    ],'art/backgrounds/snowfield.js?v=0.8.9','chapters/ch02/road.js?v=0.8.9']
+  },{
+    chapter:'ch02',chapterName:'第二章　名の塔',id:'founders',name:'七人の魔法使いと、最初の冬',thumbVersion:'0.8.9',
+    files:[...common,'art/backgrounds/founders.js?v=0.8.9','chapters/ch02/founders.js?v=0.8.9']
   }];
 })();

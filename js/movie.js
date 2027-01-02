@@ -9,7 +9,7 @@
     if(scripts.has(path))return scripts.get(path);
     const task=new Promise((resolve,reject)=>{
       const tag=document.createElement('script');
-      tag.src=new URL(path+'?v=0.8.8',root);
+      tag.src=new URL(path+'?v=0.8.9',root);
       tag.onload=resolve;
       tag.onerror=()=>{scripts.delete(path);tag.remove();reject(new Error(path));};
       document.head.appendChild(tag);
@@ -59,14 +59,16 @@
       canvas=layer.querySelector('canvas');
       const [auto,pause,skip]=layer.querySelectorAll('button'), spoken=layer.querySelector('span');
       const controls=[canvas,auto,pause,skip];
-      let finish,closed=false,read=0;
+      let finish,closed=false,read=0,lastCutTime=0;
       const done=new Promise(r=>{finish=reason=>{
         if(closed)return;
         closed=true;
-        r({reason,read:film.lines.slice(0,read).map(l=>l.text)});
+        r({reason,read:film.lines.slice(0,read).map(l=>l.text),lastCutTime});
       };});
       const fail=()=>finish('error');
       function update(p){
+        // skip が合成する最終フレームは、実際に見た章題の時間に含めない。
+        if(!p.finished)lastCutTime=Math.max(0,p.time-film.cuts.at(-1).start);
         const label=p.playing?'一時停止':p.waiting?'つぎへ':'再開';
         if(pause.textContent!==label)pause.textContent=label;
         const line=film.lines.find(l=>p.time>=l.start&&p.time<l.end);

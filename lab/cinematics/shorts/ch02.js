@@ -7,11 +7,6 @@
   Shorts.add(2,[
   // ---- 雪 ----
   {
-    id:'2-w1-season', name:'秋から初雪へ', place:'lounge', step:'w1', kind:'stage', canvas:'.turn-season',
-    scene:'第一章の中庭から、寮の窓ごしに葉が落ち、初雪がふるまで。そのまま章題へ。',
-    run:{part:'intro'}, start:{cue:'white'}, dur:22, poster:15,
-    art:[cues+'B.season = async',art+'A.firstSnow'], call:[data+'act1.js#@cue white']
-  },{
     id:'2-w1-frost', name:'霜がほどける窓', place:'lounge', step:'w1', kind:'window',
     scene:'左の窓の霜がとけ、雪をかぶった中庭の噴水と塔が見える。',
     run:{part:'outro'}, start:{cue:'frost'}, dur:3.2, poster:2.4,

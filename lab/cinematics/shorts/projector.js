@@ -215,13 +215,16 @@
     if(r.secret)return C.secrets[r.secret].txt;
     return C.part(e.step)[r.part];
   }
-  // 一行ずつ本編の進行役に渡す。行に合わせて出る絵も、始まりの合図を待ってから始まる。
+  // 挿絵の合図を拾うため通常は一行ずつ渡す。長編だけは字幕の原文も同じ B.run に渡し、
+  // スキップした台詞を本編と同じくログへ送り、次のショートの手前で再演しない。
   async function read(source){
-    const w=B.world();
-    for(const text of C.flow(typeof source==='function'?source(w):source,w)){
-      const q=C.parse(text);
+    const w=B.world(),lines=C.flow(typeof source==='function'?source(w):source,w);
+    for(let i=0;i<lines.length;){
+      const q=C.parse(lines[i]);
       if(q.text)await mark('line',q.text);
-      await B.run([text]);
+      const end=i+1+(q.cmd==='movie'?Number(q.a[1])||0:0);
+      await B.run(lines.slice(i,end));
+      i=end;
     }
   }
   function action(e){
@@ -250,7 +253,7 @@
       aborting=true;H.speed=40;hush(true);
       gate?.();gate=null;
       const done=await Clock.drain(6000,()=>{
-        finishMoves();$('.turn-season')?.click();
+        finishMoves();
         if(W.scene)G.draw(.05);
         if(U._next){U._next();U._next?.();}
         U._pick?.(0);
@@ -261,7 +264,6 @@
       job=null;
     }
     phase='idle';shown=0;gate=null;picture=null;
-    $('.turn-season')?.remove();
     for(const id of ['#toast','#log','#bubs','#top'])$(id).replaceChildren();
     for(const id of ['#top','#over','#fade'])$(id).classList.remove('on');
     H.lock=0;U.cine=0;U._next=U._pick=null;H.illustrations.lineFrame=null;

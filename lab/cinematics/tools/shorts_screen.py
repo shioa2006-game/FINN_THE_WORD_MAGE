@@ -240,6 +240,16 @@ def check(s, shots):
         if shots:
             p.screenshot(path=shots/f'{w}x{h}.png')
     p.set_viewport_size({'width': 1600, 'height': 900})
+    # 回想直後のショートを単独で開いた時、長編の字幕だけは舞台に出さず会話ログへ一度ずつ渡す。
+    s.go('?id=2-j7-call&t=1.91')
+    memory = p.evaluate("""()=>{const w=document.querySelector('#stage iframe').contentWindow;
+      const C=w.Ch2,lines=C.lines(C.part('j7').intro).map(C.parse);
+      const i=lines.findIndex(q=>q.cmd==='movie'&&q.a[0]==='founders');
+      if(i<0)return false;
+      return +lines[i].a[1]>0 && lines.slice(i+1,i+1+Number(lines[i].a[1])).every(({text})=>
+        !w.Projector.lines.some(l=>l.text===text) && w.HV.ui.history.filter(l=>l[1]===text).length===1);
+    }""")
+    ok('長編⑥の字幕をショートで再演しない', memory)
     # ---- 通常ムービーとの行き来・記録 ----
     p.click('.reels a:first-child')
     p.wait_for_function('window.studio?.ready')

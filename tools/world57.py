@@ -68,7 +68,7 @@ def start():
       HV.auto=true; HV.speed=60; HV.opts.fast=1; HV.autoPick=0; HV.opts.bgm=HV.opts.se=0;
     })""")
     page.goto(url)
-    assert page.locator('meta[name=version]').get_attribute('content') == ('0.6.0' if args.before else '0.8.8')
+    assert page.locator('meta[name=version]').get_attribute('content') == ('0.6.0' if args.before else '0.8.9')
     return page
 
 

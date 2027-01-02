@@ -309,7 +309,7 @@ with local() as base, sync_playwright() as pw:
     p.on('response',lambda r:errors.append(r.url) if r.status>=400 else None)
     p.goto(urljoin(base,opts.url))
     try:
-        assert p.locator('meta[name=version]').get_attribute('content')==('0.6.1' if old else '0.8.8')
+        assert p.locator('meta[name=version]').get_attribute('content')==('0.6.1' if old else '0.8.9')
         for case in opts.only or ['tower','bell','west','roll','sleeve']:
             globals()[case]()
         assert not errors, errors[:4]
