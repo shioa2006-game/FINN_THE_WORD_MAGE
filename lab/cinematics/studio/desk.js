@@ -92,6 +92,7 @@
   }
   function here(){
     const u=new URL(location.href);
+    u.hash='';
     u.search=new URLSearchParams({chapter:entry.chapter,movie:entry.id,t:player.time.toFixed(3)});
     if(!player.options.text)u.searchParams.set('text','0');
     return u.href;
@@ -126,7 +127,7 @@
       const pos=use('t')!==null&&use('t')!==undefined?Number(use('t')):cut?cut.start+(run?0:cut.poster):0;
       controls();player.seek(pos); $('status').hidden=true;
       if(use('view')==='1')view(true);
-      else thumbnails();
+      else if(!Studio.quick)thumbnails();
       if(run){player.play();wake();}
       document.querySelector('main').inert=false;
       window.studio.ready=performance.now();
@@ -136,7 +137,7 @@
     $('chapter').value=f.chapter;
     $('movie').replaceChildren(...Film.catalog.filter(x=>x.chapter===f.chapter).map(x=>new Option(x.name,x.id)));
     $('movie').value=f.id;
-    if(!query)history.replaceState(null,'','?movie='+encodeURIComponent(f.id));
+    if(!query)history.replaceState(null,'','?movie='+encodeURIComponent(f.id)+Studio.back);
     open(f,query);
   }
   for(const [k,name] of new Map(Film.catalog.map(x=>[x.chapter,x.chapterName])))$('chapter').add(new Option(name,k));
@@ -185,6 +186,7 @@
   canvas.onclick=()=>{if(scale===1){player.advance();wake();}};
   document.addEventListener('keydown',e=>{
     if(!player||e.ctrlKey||e.altKey||e.metaKey)return;
+    if(Studio.quick&&![' ','Enter'].includes(e.key))return;
     if(e.key==='Escape'){if(!opts.hidden)shut();else if(viewing())view(false);return;}
     if(e.target.matches('select,input')||e.target.matches('button')&&[' ','Enter'].includes(e.key))return;
     const fn={' ':toggle,Enter:()=>player.advance(),ArrowRight:()=>show(player.index+1),ArrowLeft:()=>show(player.index-1),

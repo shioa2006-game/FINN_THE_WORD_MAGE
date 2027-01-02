@@ -19,8 +19,9 @@
     const reply=await fetch('index.html',{cache:'no-store'});
     if(!reply.ok)throw Error('本編の index.html を読めません（'+reply.status+'）');
     const page=new DOMParser().parseFromString(await reply.text(),'text/html');
-    // 直した原画をすぐ映すため、毎回あたらしい名前で取りにいく。
-    const fresh=src=>src+(src.includes('?')?'&':'?')+'studio='+stamp;
+    // 簡易再生は本編の配信版をキャッシュから再利用。個別試写だけは毎回最新の原画を取る。
+    const quick=new URLSearchParams(location.search).has('quick');
+    const fresh=src=>quick?src:src+(src.includes('?')?'&':'?')+'studio='+stamp;
     const sheets=[...page.querySelectorAll('link[rel=stylesheet]')].map(l=>fresh(l.getAttribute('href')));
     // 表紙と記録を開く main.js だけは動かさない。
     const files=[...page.querySelectorAll('script[src]')].map(s=>s.getAttribute('src')).filter(s=>!/^js\/main\.js/.test(s));

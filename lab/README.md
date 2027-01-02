@@ -10,7 +10,7 @@
 
 | 公開デモ | 試作内容と案内 | 設計・制作資料 | 検証記録 |
 |---|---|---|---|
-| [ムービー制作室](cinematics/index.html) | [通常6作品](cinematics/README.md)・[ショート108作品](cinematics/shorts.html) | [作品一覧と試写手順](cinematics/docs/SHORTS.md) | [④⑥の試写](../docs/phase5-15/README.md#winter-films)・[v0.8.9 検証](../VERIFICATION.md#winter515f) |
+| [ムービー制作室・ギャラリー](cinematics/index.html) | [長編6作品・ショート108作品](cinematics/README.md) | [物語順と作品番号](cinematics/docs/SEQUENCE.md)・[試写と比較](cinematics/docs/COMPARISON.md) | [v0.8.10 検証](../VERIFICATION.md#gallery516) |
 
 ## 人物と動作
 

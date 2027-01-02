@@ -1,6 +1,13 @@
 /* 通常ムービーとショートムービーの画面で共有する小物。 */
 window.Studio=(() => {
   'use strict';
+  const quick=window.parent!==window&&new URLSearchParams(location.search).get('quick')==='1';
+  if(quick)document.body.classList.add('quick');
+  const back=location.hash.startsWith('#gallery&')?location.hash:'';
+  if(back){
+    document.querySelector('.gallery-link').href='./'+back;
+    for(const a of document.querySelectorAll('.reels a'))a.hash=back;
+  }
   const icons={
     play:'M6 3L21 12 6 21Z',pause:'M5 4H10V20H5ZM14 4H19V20H14Z',
     again:'M3 11a9 9 0 1 1 2 7 M3 4v7h7',
@@ -31,5 +38,5 @@ window.Studio=(() => {
   }
   const pad=n=>String(n).padStart(2,'0'), time=t=>pad(Math.floor(t/60))+':'+pad(Math.floor(t%60));
   document.querySelectorAll('[data-icon]').forEach(b=>icon(b,b.dataset.icon));
-  return {icon,pad,time};
+  return {icon,pad,time,quick,back};
 })();

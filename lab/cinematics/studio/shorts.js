@@ -3,6 +3,7 @@
   'use strict';
   const $=id=>document.getElementById(id), q=new URLSearchParams(location.search), {icon}=Studio;
   const STEP=1/60, CHAPTER={1:'第一章',2:'第二章'}, KIND={window:'金枠の挿絵',stage:'舞台の芝居'};
+  for(const e of Shorts.list)CHAPTER[e.chapter]??='第'+e.chapter+'章';
   const SIZE={'1600x900':'PC　1600×900','1366x768':'PC　1366×768','1024x768':'タブレット　1024×768','844x390':'スマホ横　844×390'};
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), body=document.body, frame=$('frame'), glass=$('glass'), opts=$('inspect');
   const viewing=()=>body.classList.contains('watching');
@@ -43,7 +44,8 @@
   }
   async function load(){
     unmount();
-    reel=document.createElement('iframe');reel.title='試写の舞台';reel.tabIndex=-1;reel.src='shorts/stage.html?v=0.8.9';
+    reel=document.createElement('iframe');reel.title='試写の舞台';reel.tabIndex=-1;
+    reel.src='shorts/stage.html?v=0.8.10'+(Studio.quick?'&quick=1':'');
     const loaded=new Promise(r=>{reel.onload=r;});
     $('stage').append(reel);fit();
     await loaded;
@@ -257,9 +259,9 @@
     if(mode!==(entry.view||'art'))p.set('mode',mode);
     if(mode==='play'&&size!=='1600x900')p.set('size',size);
     for(const key of ['calm','fast'])if(options[key]&&t!==undefined)p.set(key,'1');
-    u.search=p;return u.href;
+    u.search=p;u.hash=t===undefined?Studio.back:'';return u.href;
   }
-  const address=()=>{if(entry)history.replaceState(null,'',link());};
+  const address=()=>{if(entry&&!Studio.quick)history.replaceState(null,'',link());};
 
   // ---- 操作 ----
   const idle=async()=>{pause();while(busy)await new Promise(requestAnimationFrame);};
@@ -351,6 +353,7 @@
   document.addEventListener('pointermove',wake);
   document.addEventListener('keydown',e=>{
     if(!entry||e.ctrlKey||e.altKey||e.metaKey)return;
+    if(Studio.quick&&![' ','Enter'].includes(e.key))return;
     if(e.key==='Escape'){if(!opts.hidden)shut();else if(viewing())view(false);return;}
     if(e.target.matches('select,input')||e.target.matches('button,summary')&&[' ','Enter'].includes(e.key))return;
     const fn={' ':toggle,ArrowRight:()=>neighbor(1),ArrowLeft:()=>neighbor(-1),Home:()=>go(0,true),
@@ -369,7 +372,11 @@
   }
   const first=Shorts.get(q.get('id'));
   if(CHAPTER[q.get('chapter')])$('chapter').value=q.get('chapter');
-  list();controls();
+  if(Studio.quick){
+    // ギャラリーで隣のショートへ送るときは、台本と舞台を載せた映写機を使い回す。
+    window.nextShort=id=>select(Shorts.get(id),0,true);
+  }else list();
+  controls();
   if(location.protocol==='file:'){
     info('ショートムービーは本編のコードを読み込んで映します。READMEの手順で配信を始め、http://127.0.0.1:8000/lab/cinematics/shorts.html を開いてください。',0);
     return;
