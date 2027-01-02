@@ -71,9 +71,10 @@ def check(page, base):
     page.wait_for_function('window.Shorts?.list.length && document.querySelector("#cuts .thumb")')
     rows = page.evaluate('Shorts.list.map(({id,chapter,name,dur,number})=>({id,chapter,name,dur,number}))')
     ids = [r['id'] for r in rows]
-    assert len(ids)==len(set(ids))==91 and sum(r['chapter']==1 for r in rows)==18
-    assert [int(r['number']) for r in rows]==[i for i in range(1,111) if i not in (19,26,27,35,37,39,41,42,48,57,64,65,68,75,78,82,83,85,104)]
-    by_number = {int(r['number']): r['id'] for r in rows}
+    assert len(ids)==len(set(ids))==94 and sum(r['chapter']==1 for r in rows)==21
+    # 旧番号は既存の作品だけが持つ。あとから足した作品は管理IDで探す。
+    by_number = {int(r['number']): r['id'] for r in rows if r['number']}
+    assert sorted(by_number)==[i for i in range(1,111) if i not in (19,26,27,35,37,39,41,42,48,57,64,65,68,75,78,82,83,85,104)]
     assert by_number[58]=='2-j2-cart' and by_number[61]=='2-j2-cheek'
     assert page.locator('#cuts .thumb').count()==len(rows)
     assert set(ids)=={f.stem for f in (ROOT/'lab/cinematics/images/shorts').glob('*.webp')}

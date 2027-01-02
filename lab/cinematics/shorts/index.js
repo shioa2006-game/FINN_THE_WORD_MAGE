@@ -2,7 +2,7 @@
 window.Shorts={
   list:[],
   // 一覧の絵を撮り直したら替える。
-  thumbs:'0.8.11',
+  thumbs:'0.8.12',
   add(chapter,entries){
     // number は過去のレビューで使用した固定番号。以後の追加分には付けない。
     for(const e of entries)this.list.push({chapter,number:'',lines:1,poster:e.dur*.6,...e});

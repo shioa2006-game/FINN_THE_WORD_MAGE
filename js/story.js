@@ -10,6 +10,7 @@
   // 「名前:表情|せりふ」「-|地の文」「@命令 …」
   const C = {
     rope: () => HV.illustrations?.rope(),
+    act: a => HV.ch1Scenes?.cue(a[0], a[1]),
     bowdeer: () => HV.castArt.cue(g('shika'),'lower',2.2),
     healdeer: () => HV.castArt.cue(g('shika'),'calm',1.85),
     wait: a => HV.wait(+a[0]), se: a => se(a[0]), shake: a => { G.shake = +a[0]; }, flash: a => { G.flash = +(a[0] || .6); }, mood: a => { const e = g(a[0]); if (e) e.mood = a[1]; }, move: a => G.move(g(a[0]), +a[1], +a[2], +a[3] || 700, +a[4] || 0, 1), go: a => { G.move(g(a[0]), +a[1], +a[2], +a[3] || 700, +a[4] || 0, 1); },
@@ -407,13 +408,19 @@
       uncle:sad|おう……ロッタか。わりいな、いま 火が ねえんだ。
       lotta:wow|え？
       uncle:sad|じいさまの代から 三代、いちども 消えなかった炉だ。それが けさ、まっしろよ。……『もえろ』って言いてえのに、うちの言葉が、出てこねえ。
+      @act hearth ready
       lotta:brave|だ、だいじょうぶ！ わたしが 言える！ 『イグ』！！
+      @act hearth first
       -|小さな火が ぽっとついて……白い炉の上で、すべって消えた。
+      @act hearth again
       lotta:worry|なんで？ ちゃんと 言ったのに。『イグ』！ 『イグ』！
-      fin:think|火をつけるんじゃない。炉から ぬけた字を、もとの場所に 呼びもどすんだ。……ここの、この まんなか。`,
+      @act hearth gap
+      fin:think|火をつけるんじゃない。炉から ぬけた字を、もとの場所に 呼びもどすんだ。……ここの、この まんなか。
+      @act hearth rest`,
     test: () => HV.S.white.forge,
     outro: async () => {
       await D(`
+        @act hearth wake
         -|ごうっ！！\n三代ぶんの炎が、いっぺんに 目をさました。
         uncle:laugh|うおおお！ 『イグ』だ！ 『イグ』！ 言える、言えるぞ！！
         fin:happy|（もどってきた。……もどせるんだ。なくした言葉は）
@@ -555,12 +562,17 @@
         nils:worry|……ロッタ。手、見せて。
         lotta:worry|な、なんでもない！ ハンマーの まめ！
         nils:calm|……ハンマーなら、手のひら。そこは、ペンだこ。……つぶれてる。
+        @act papers hush
+        @act papers bring
         -|ロッタは、しばらく だまっていた。それから、机の下から 紙のたばを 出した。おなじ字が、何百も 書いてあった。
         lotta:sad|……わたしね。字が、読めないの。
+        @act papers swim
         lotta:sad|じっと見てると、字が 泳ぐの。ぐにゃって。となりの字と くっついて、逃げちゃう。みんなは、止まって見えるんでしょ？
+        @act papers still
         lotta:cry|だから、ぜんぶ 耳でおぼえてる。先生の話も、教科書も、いちど聞いたら ぜったい わすれないように。……でも、読めって言われたら、おわり。
         fin:sad|（だから、一行目のとき……）
         nils:calm|……ぼくの、家の言葉。うちの母さんが、毎晩 言ってた。……フィンも、言えるようになって。
+        @act papers rest
         @word sana`);
     },
     test: () => !s('lotta').hurt,
@@ -568,6 +580,7 @@
     outro: async () => {
       set('handok');
       await D(`
+        @act papers healed
         lotta:wow|……あ。いたく、ない。
         lotta:shy|へへ。……読めない魔法使いなんて、へんだよね。
         fin:brave|へんじゃない。ロッタは いちど聞いたら わすれないんだろ。それ、すごいことだよ。ぼくは、書いてないと おぼえられない。
@@ -584,6 +597,7 @@
         lotta:angry|じゃあ わたしが、毎朝 さけぶ！ 寮じゅうに 聞こえるように！ ニルスーーーー！！ って！
         nils:shy|……それは、ちょっと、はずかしい。
         fin:smile|ぼくのは、もう 知ってるよね。……じいちゃんの言葉を、ひろいに来たんだ。
+        @act papers gather
         -|三人は、すこしのあいだ なにも言わずに ココアを 飲んだ。\n……三人の 肩のあたりに、いつのまにか、おなじ字が うかんでいた。`);
       ['fin', 'lotta', 'nils'].forEach((i, k) => { g(i).s.pal = 1; X.add('glyph', g(i).x, G.head(g(i)).y - 26, { w: 'ami', r: 56, col: '#e88b3e', life: 3.4, vy: -8 }); X.burst('spark', g(i).x, G.body(g(i)).cy, 10, { col: ['#ffcf8a', '#fff'], v: 140, r: 10 }); });
     } });
@@ -875,14 +889,20 @@
         lotta:laugh|やったーーーー！！ ニルスーーーー！！ フィーーーン！！
         hegel:calm|……しーっ。……いえ、今夜は、けっこうです。
         mogo:laugh|さあ食え食え！ 大カブの スープじゃ！
+        @act cords arrive
         -|その夜、フィンに 一通の手紙が とどいた。`);
       U.talkClose(); await letter();
       await D(`
+        @act cords read
         fin:cry|…………っ。
         lotta:worry|フィン？ ……わるい知らせ？
+        @act cords hug
         fin:laugh|ううん。……ううん！
+        @act cords open
         -|小さな包みには、糸を編んだ ひもが 三本。へたっぴで、色も ばらばらで、三本 そろっていた。
+        @act cords tie
         @give ring
+        @act cords share
         @exp 10`);
     }, test: () => true });
   const letter = () => new Promise(r => { se('page'); const o = U.modal(`<div class="letter"><p>おにいちゃんへ</p><p>げんきですか。わたしは げんきです。うしも げんきです。もう とびません。</p><p>きのうの よる、おじいちゃんが きゅうに「スプーン」って いいました。<br>みんなで はくしゅ しました。</p><p>それから、「フィンは げんきか」って いいました。<br>「フィン」って いったよ。</p><p>おじいちゃんが ないてたのは ないしょです。</p><p>おともだちが ふたり できたと かいてあったので、三つ あみました。</p><p style="text-align:right">ティルダ</p></div><div class="opts"><button type="button" class="btn gold" data-x>てがみを とじる</button></div>`, '', '', () => r()); if (HV.auto) setTimeout(() => o.close && o.close(), 0); });

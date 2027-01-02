@@ -39,7 +39,7 @@
     rest.splice(i,0,...moved);
     group.items=rest;
   }
-  before(1,'1-n1-pals',id=>id==='1-s-cat');
+  before(1,'1-n1-papers',id=>id==='1-s-cat');
   before(2,'2-w4-found',id=>id==='2-w4-first-tag');
   const errands=new Set(Shorts.list.filter(e=>e.chapter===2&&e.step==='e1'&&e.side).map(e=>e.id));
   before(2,'2-e1b-letters',id=>errands.has(id));
