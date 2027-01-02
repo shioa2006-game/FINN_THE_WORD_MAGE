@@ -1,12 +1,12 @@
 # 言葉の魔法使いフィン　ムービー制作室
 
-**本編 v0.8.10**　[ギャラリー](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/) ・ [長編の個別試写](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure) ・ [ショートの個別試写](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html)
+**本編 v0.8.11**　[ギャラリー](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/) ・ [長編の個別試写](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/?movie=departure) ・ [ショートの個別試写](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html)
 
 > 「言葉が帰る夜」は第一章の終盤に触れる。「旅立ち」と「言葉が帰る夜」は [v0.4.0](../../docs/phase4-8/README.md) から、「言葉のある世界」は v0.8.7 から本編で上映。この制作室では引き続き任意のカットを試写できる。
 
 ## ギャラリーで探す
 
-**両章の結末を含みます。** 第一章21作品、第二章93作品を物語順に掲載。金のフィルムは長編、青緑の幕は舞台型ショート、紫の額はポップアップ型ショート。「任意」「分岐」「代替」は、その場面が本編で現れる条件を示す。
+**両章の結末を含みます。** 第一章21作品、第二章76作品を物語順に掲載。金のフィルムは長編、青緑の幕は舞台型ショート、紫の額はポップアップ型ショート。「任意」「分岐」「代替」は、その場面が本編で現れる条件を示す。
 
 1. 章と種類を選ぶ。検索は章内番号（`1-06`）、旧番号（`②`・`043`）、タイトル、管理ID、場面の言葉に対応。空白で区切るとすべてを含む作品に絞る。番号は絞り込みで変わらない。
 2. サムネイルを押すと、その場で一本だけ再生する。時刻バーで移動し、音はスピーカーで入れる。前後のボタンと左右キーは、絞り込んだ結果の順に送る。閉じるボタンか Esc で一覧へ戻る。
@@ -15,7 +15,7 @@
 [物語順・番号・ラベルの決め方と追加手順](docs/SEQUENCE.md) ・ [ギャラリーの検証記録](../../VERIFICATION.md#gallery516)
 
 - 通常ムービー　第一章3作品・第二章3作品（計6作品、すべて本編で上映）
-- ショートムービー　第一章18作品・第二章90作品（計108作品、019・057は欠番） → [試写を開く](shorts.html) ・ [一覧・確かめかた・足しかた](docs/SHORTS.md)
+- ショートムービー　第一章18作品・第二章73作品（計91作品、[統合と欠番](../../docs/phase5-16-b2/README.md)） → [試写を開く](shorts.html) ・ [一覧・確かめかた・足しかた](docs/SHORTS.md)
 
 ## 第二章の冒頭と回想
 
@@ -120,7 +120,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | [ギャラリーの台帳](docs/SEQUENCE.md) | 長編とショートを物語順に並べる基準、旧番号、追加手順 |
 | [作画・演出設計](docs/ART.md) | 絵コンテ、原画との比較、初稿からの修正、評価のお願い |
 | [制作ガイド](docs/GUIDE.md) | 全章に共通の制作の原則、登録、カメラ、作画、字幕、音、撮影 |
-| [ショートムービー](docs/SHORTS.md) | 108作品の一覧、確かめかた、足しかた、検査、v0.8.2の統合結果 |
+| [ショートムービー](docs/SHORTS.md) | 91作品の一覧、確かめかた、足しかた、検査、v0.8.2の統合結果 |
 | [技術検証](docs/VERIFICATION.md) | 動作、測定条件、メモリ、未確認点 |
 | [Phase 4.8-B-2の軽量化](docs/PERFORMANCE.md) | 2作品の同条件比較、画素検査、先読みの条件とメモリの上限 |
 | [本編統合ガイド](docs/INTEGRATION.md) | 本編からの呼び出し、終了時の復帰、失敗時の扱い |

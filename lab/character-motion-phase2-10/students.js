@@ -236,6 +236,8 @@
      m.x+=55*f;m.y-=148*f;m.ex+=9*f;m.ey+=43*f;
      m.roll-=f*(1.23+.22*sin(beat*7));m.front=true;
    }
+   // 受け渡しの手は、袖・肘・指先の支点を記録する前に合わせる。
+   a.adjustArms?.(arms);
    return {o,arms};
  }
  for(const [i,id] of U.ids.slice(0,3).entries())M.rigs[id]=(c,a,pin)=>{

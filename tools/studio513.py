@@ -21,7 +21,7 @@ parser.add_argument('--all', action='store_true', help='全ショートをボタ
 parser.add_argument('--size', default='1366x768')
 args = parser.parse_args()
 width, height = map(int, args.size.split('x'))
-examples = ['1-v2-rope', '2-w1-frost', '2-w2-snowthrow', '2-w4-lotta', '2-w5b-up', '2-j7-joy', '2-x1-welcome',
+examples = ['1-v2-rope', '2-w1-frost', '2-w2-snowthrow', '2-w4-sleeve', '2-w5b-up', '2-j7-wave', '2-x1-welcome',
             '2-o4-hammer', '2-e1b-letters', '2-j1b-blizzard', '2-j2-arrow', '2-j2-cart', '2-j2-sleigh',
             '2-j2-family', '2-j2-cheek', '2-j2-maren', '2-j3-share', '2-j4-name', '2-x1b-write', '2-x2-white']
 
@@ -71,8 +71,8 @@ def check(page, base):
     page.wait_for_function('window.Shorts?.list.length && document.querySelector("#cuts .thumb")')
     rows = page.evaluate('Shorts.list.map(({id,chapter,name,dur,number})=>({id,chapter,name,dur,number}))')
     ids = [r['id'] for r in rows]
-    assert len(ids)==len(set(ids))==108 and sum(r['chapter']==1 for r in rows)==18
-    assert [int(r['number']) for r in rows]==[i for i in range(1,111) if i not in (19,57)]
+    assert len(ids)==len(set(ids))==91 and sum(r['chapter']==1 for r in rows)==18
+    assert [int(r['number']) for r in rows]==[i for i in range(1,111) if i not in (19,26,27,35,37,39,41,42,48,57,64,65,68,75,78,82,83,85,104)]
     by_number = {int(r['number']): r['id'] for r in rows}
     assert by_number[58]=='2-j2-cart' and by_number[61]=='2-j2-cheek'
     assert page.locator('#cuts .thumb').count()==len(rows)

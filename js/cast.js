@@ -502,10 +502,13 @@ HV.castArt = (() => {
     }
     try {
       if (a?.trio && (e.winterPose || !e.portrait && HV.winter.seated?.(e))) return HV.winter.draw(c,e,a,t,pose);
+      const exchange=a?.trio&&!HV.world.fighting&&HV.winter.art.hammerPose?.(c,e);
+      if(exchange)o.adjustArms=exchange.adjustArms;
       const pts=Motion.rigs[id] ? Motion.draw(c,id,0,0,h,o).pts :
         heroes.has(id) ? supporting(c,id,h,o) : companion(c,e,id,h,o);
       // 魔法が避ける位置は帽子の先ではなく、姿勢を反映した両目の中心。
       if (pose) pose.eyes=pts.eyes;
+      if(exchange)exchange.grip(pts);
       if (a?.trio && !HV.world.fighting) HV.winter.art.cord(c,id,pts);
       if (id==='fin' && e.staff==='shade' && pts.tip) {
         const {x,y}=pts.tip;

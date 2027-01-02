@@ -7,10 +7,10 @@
   Shorts.add(2,[
   // ---- 雪 ----
   {
-    id:'2-w1-frost', number:'020', name:'霜がほどける窓', place:'lounge', step:'w1', kind:'window',
-    scene:'左の窓の霜がとけ、雪をかぶった中庭の噴水と塔が見える。',
-    run:{part:'outro'}, start:{cue:'frost'}, dur:3.2, poster:2.4,
-    art:[art+'function frostView('], call:[data+'act1.js#@cue frost',cues+'frost:async']
+    id:'2-w1-frost', number:'020', name:'霜がほどける窓', place:'lounge', step:'w1', kind:'stage', focus:[15,15,784,441],
+    scene:'左の窓で霜がほどけ、中庭の噴水が見える。',
+    run:{part:'outro'}, start:{cue:'frost'}, dur:1.34, poster:1.1,
+    art:[light+'if(A.thaw)'], call:[data+'act1.js#@cue frost',cues+'frost:async']
   },{
     id:'2-w1-letter', number:'021', name:'ガラスに残った字', place:'lounge', step:'w1', kind:'window',
     scene:'霜がとけた窓に、まだ習っていない字だけが浮かぶ。フィンが帳面に写す。',
@@ -37,20 +37,8 @@
     run:{part:'intro'}, start:{cue:'firstTag'}, dur:2.6, poster:1,
     art:[art+'function card('], call:[data+'act1.js#@cue firstTag',cues+'firstTag:()=>']
   },{
-    id:'2-w4-fin', number:'026', name:'フィンのスプーン', place:'lounge', step:'w4', kind:'window',
-    scene:'フィンが一画ずつ自分の名前を書く。ふるえる線の横に小さなスプーン。',
-    fixture:{flags:['found','okeReply']},
-    run:{act:'signature',who:'fin'}, start:{cue:'finTag'}, dur:2.6, poster:1.96,
-    art:[art+'function ownTag('], call:[data+'tags.js#@cue finTag',cues+'finTag:()=>']
-  },{
-    id:'2-w4-lotta', number:'027', name:'紙からはみ出すロッタの字', place:'lounge', step:'w4', kind:'window',
-    scene:'思いきり大きなロッタの名前。最後の一文字が名札を飛び出す。',
-    fixture:{flags:['found','okeReply'],tags:['fin']},
-    run:{act:'signature',who:'lotta'}, start:{cue:'lottaTag'}, dur:2.5, poster:1.8,
-    art:[art+'function ownTag('], call:[data+'tags.js#@cue lottaTag',cues+'lottaTag:()=>']
-  },{
-    id:'2-w4-sleeve', number:'028', name:'空欄と透ける袖', place:'lounge', step:'w4', kind:'window',
-    scene:'名札を書きかけたニルスの袖口が、すうっと透けていく。舞台の立ち姿の手も同時に透ける。',
+    id:'2-w4-sleeve', number:'028', name:'空欄と透ける袖', place:'lounge', step:'w4', kind:'stage', focus:[73,260,518,291],
+    scene:'ペンが空欄の上で止まり、ニルスの袖が透ける。',
     run:{part:'outro'}, start:{cue:'sleeve'}, dur:3.4, poster:2,
     art:[cues+'sleeve=canvas.getContext',cues+'let sleeve;'], call:[data+'act1.js#@cue sleeve',cues+'sleeve:()=>']
   },
@@ -61,10 +49,10 @@
     run:{part:'intro'}, start:{cue:'solsticeDusk'}, dur:3.1, poster:.35,
     art:[light+'A.lanternUnder='], call:[data+'act1.js#@cue solsticeDusk']
   },{
-    id:'2-w5-tower', number:'030', name:'雪の中庭のむこう', place:'lounge', step:'w5', kind:'stage', focus:frame,
+    id:'2-w5-tower', number:'030', name:'雪の中庭のむこう', place:'lounge', step:'w5', kind:'stage', focus:[0,15,1320,743],
     scene:'朝の窓からもう一度、中庭をのぞく。噴水の向こうに七つ目の塔の灯り。',
     run:{part:'intro'}, start:{cue:'towerWindow'}, dur:2.8, poster:1.43,
-    art:[light+'function court(',light+'function closeWindow('], call:[data+'act1.js#@cue towerWindow']
+    art:[light+'function court(',light+'A.lanternOver='], call:[data+'act1.js#@cue towerWindow']
   },{
     id:'2-w5-wave', number:'031', name:'窓に向かって手を振る', place:'lounge', step:'w5', kind:'stage', focus:[116,40,1056,594],
     scene:'遠くの誰かに見えるだろうか。ロッタが手を振って声を張り上げる。',
@@ -76,65 +64,39 @@
     run:{part:'outro'}, start:{cue:'replyUp'}, dur:2.4, poster:1.56,
     art:[light+'function remote(',light+'function closeWindow('], call:[data+'act1.js#@cue replyUp']
   },{
-    id:'2-w5c-down', number:'033', name:'また、ぼくたちのあとだ', place:'lounge', step:'w5c', kind:'stage', focus:frame,
+    id:'2-w5c-down', number:'033', name:'また、ぼくたちのあとだ', place:'lounge', step:'w5c', kind:'stage', focus:[0,40,960,540],
     scene:'ノン・ルフで下ろしたランタン。塔の灯りも少し遅れて下りる。',
     run:{part:'outro'}, start:{cue:'replyDown'}, dur:2.1, poster:1.31,
-    art:[light+'function remote(',light+'function closeWindow('], call:[data+'act1.js#@cue replyDown']
+    art:[light+'function remote(',light+'A.lanternOver='], call:[data+'act1.js#@cue replyDown']
   },{
-    id:'2-w5d-again', number:'034', name:'もう一度、ふわっと', place:'lounge', step:'w5d', kind:'stage', focus:frame,
+    id:'2-w5d-again', number:'034', name:'もう一度、ふわっと', place:'lounge', step:'w5d', kind:'stage', focus:[0,40,960,540],
     scene:'もう一度上げると向こうも上がる。オーケが、返事だと気づく。',
     run:{part:'outro'}, start:{cue:'replyAgain'}, dur:2.3, poster:1.07,
-    art:[light+'function remote(',light+'function closeWindow('], call:[data+'act1.js#@cue replyAgain']
-  },{
-    id:'2-o1-duty', number:'035', name:'オーケが描いたランタン', place:'lounge', step:'o1', kind:'window',
-    scene:'次の朝。当番表に、ゆうべ決めた「ここにいるよ」の合図が描いてある。',
-    run:{part:'intro'}, start:{cue:'dutySheet'}, dur:2.6, poster:1.4,
-    art:[light+'A.dutySheet='], call:[data+'act2.js#@cue dutySheet',cues+'dutySheet:()=>']
+    art:[light+'function remote(',light+'A.lanternOver='], call:[data+'act1.js#@cue replyAgain']
   },
   // ---- 塔の夜（一〜二層） ----
   {
     id:'2-o1c-dusk', number:'036', name:'日暮れに扉が立つ', place:'court', step:'o1c', kind:'stage', focus:[330,40,1060,596],
-    scene:'中庭が昼から夜へ沈み、噴水のあった場所に石の枠の扉があらわれる。校長が手を当てる。',
+    scene:'日暮れの中庭。校長が手を引くと、石の扉が名前を尋ねる。',
     fixture:{without:['in_o1c']},
-    run:{part:'intro'}, start:{cue:'dusk'}, dur:3, poster:.9,
-    art:[art+'A.twilight'], call:[data+'act2.js#@cue dusk',cues+'dusk:async']
+    run:{part:'intro'}, start:{cue:'dusk'}, lines:2, dur:5.45, poster:1.5,
+    art:[art+'A.twilight',cues+'door_night:()=>'], call:[data+'act2.js#@cue dusk',cues+'dusk:async',data+'act2.js#@cue door_night']
   },{
-    id:'2-o1c-door', number:'037', name:'名前を聞く扉', place:'court', step:'o1c', kind:'stage', focus:[330,40,1060,596],
-    scene:'扉が脈うつように光り、三人に名前をたずねる。',
-    run:{part:'intro'}, start:{cue:'door_night'}, dur:2.8, poster:.8,
-    art:[cues+'door_night:()=>'], call:[data+'act2.js#@cue door_night']
-  },{
-    id:'2-o1c-press', number:'038', name:'三つの手形', place:'court', step:'o1c', kind:'window',
-    scene:'三人が石の枠に手を重ねる。手形が残り、二度めはそっと押すだけで扉が開く。',
+    id:'2-o1c-press', number:'038', name:'三つの手形', place:'court', step:'o1c', kind:'stage', focus:[410,185,832,468],
+    scene:'三人の呼びかけに応えて、石の枠に三つの手形が残る。',
     run:{part:'outro'}, start:{line:'三つの手形が'}, dur:3.4, poster:.8,
-    art:[acting+'press(g'], call:[acting+"text.includes('手形')",data+'act2.js#三つの手形が']
+    art:[art+'door.printTime'], call:[acting+"text.includes('手形')",data+'act2.js#三つの手形が']
   },{
-    id:'2-o2-colors', number:'039', name:'落としものに色がもどる', place:'tw1', step:'o2', kind:'stage',
-    scene:'一層の棚。影から色をとりもどした八つの品が、左から順に光る。',
-    fixture:{stage:(H,C)=>{for(const k of C.LOST)if(H.world.get(k))H.world.get(k).s.hid=0;}},
-    run:{part:'outro'}, start:{cue:'shelf_color'}, dur:2.6, poster:.9,
-    art:[cues+'shelf_color:()=>'], call:[data+'act2.js#@cue shelf_color']
-  },{
-    id:'2-o2c-basket', number:'040', name:'かごにおさまる八つの品', place:'tw1', step:'o2c', kind:'stage', focus:[220,110,960,540],
+    id:'2-o2c-basket', number:'040', name:'かごにおさまる落としもの', place:'tw1', step:'o2c', kind:'stage', focus:[220,110,960,540],
     scene:'落としものが弧をえがいて、次々にかごへおさまる。花のスプーンがいちばん上。',
     fixture:{stage:(H,C)=>{for(const k of C.LOST)if(H.world.get(k))H.world.get(k).s.hid=0;}},
-    run:{part:'outro'}, start:{cue:'basket'}, dur:2.8, poster:.5,
+    run:{part:'outro'}, start:{cue:'basket'}, dur:2, poster:1.12,
     art:[cues+'basket:async'], call:[data+'act2.js#@cue basket']
   },{
-    id:'2-o3-thanks', number:'041', name:'二十六本のありがとう', place:'tw2', step:'o3', kind:'stage', focus:[330,110,1060,596],
-    scene:'二層の小びんの列がことりと沈み、アクセルが飛びこんでくる直前。',
-    run:{part:'intro'}, start:{cue:'thanks26'}, dur:1.8, poster:1.6,
-    art:[cues+"thanks26:()=>"], call:[data+'act2.js#@cue thanks26']
-  },{
-    id:'2-o3b-map', number:'042', name:'塔の断面図', place:'tw2', step:'o3b', kind:'stage', focus:[290,60,1020,574],
-    scene:'ロッタが写しとった、塔の断面図がひろがる。',
-    run:{part:'outro'}, start:{cue:'towermap'}, dur:1.6, poster:.8,
-    art:[cues+'B.atlas = async','lab/visual-phase5-3-a2/atlas/tower.js#'], call:[data+'act2.js#@cue towermap']
-  },{
-    id:'2-o4-hammer', number:'043', name:'ハンマーの受け渡し', place:'lounge', step:'o4', kind:'window',
+    id:'2-o4-hammer', number:'043', name:'ハンマーの受け渡し', place:'lounge', step:'o4', kind:'stage', focus:[325,240,624,351],
     scene:'ニルスが拾っておいたロッタのハンマーを、手から手へ。',
-    run:{part:'intro'}, start:{after:'あっ。ハンマー。'}, dur:2.4, poster:.82,
-    art:["lab/cinematics/study/hammer.js#register('043'",art+'A.hands='], call:[acting+'A.hands.draw',data+'act2.js#nils:happy|……はい。']
+    run:{part:'intro'}, start:{after:'あっ。ハンマー。'}, lines:2, dur:1.55, poster:0.37,
+    art:[art+'function passHammer('], call:[acting+'A.transfer=A.beat',data+'act2.js#nils:happy|……はい。']
   },{
     id:'2-o4-soup', number:'044', name:'スープと腕の名前', place:'lounge', step:'o4', kind:'window',
     scene:'スープを受けとるオーケの腕に、自分で書いた名前。最後の線だけが消えかけている。',
@@ -153,16 +115,11 @@
   },
   // ---- 塔の夜（三〜四層・踊り場） ----
   {
-    id:'2-q1-bells', number:'047', name:'四つの鐘', place:'tw3', step:'q1', kind:'stage',
-    scene:'低い順に並んだ四つの鐘が、左から鳴る。',
+    id:'2-q1-bells', number:'047', name:'四つの鐘と歌の続き', place:'tw3', step:'q1', kind:'stage',
+    scene:'四音を聞いてフィンが気づく。ロッタが続きを歌うと、五つ目の鐘が光る。',
     fixture:{stage:H=>H.world.ents.filter(e=>e.d.bell&&e.d.bell<5).sort((a,b)=>a.x-b.x).forEach((e,i)=>{e.s.level=i;})},
-    run:{part:'outro'}, start:{cue:'bells4'}, dur:2.2, poster:1,
-    art:[cues+'bells4:async'], call:[data+'act3.js#@cue bells4']
-  },{
-    id:'2-q1-fifth', number:'048', name:'続きを歌うロッタ', place:'tw3', step:'q1', kind:'stage', focus:[150,40,1280,720],
-    scene:'忘れられていた五つ目の音。ロッタが続きを歌い、鐘が光る。',
-    run:{part:'outro'}, start:{cue:'lotta_fifth'}, dur:2.2, poster:.7,
-    art:[cues+'lotta_fifth:async'], call:[data+'act3.js#@cue lotta_fifth']
+    run:{part:'outro'}, start:{cue:'bells4'}, lines:2, dur:5.2, poster:3.08,
+    art:[cues+'bells4:async',cues+'lotta_fifth:async'], call:[data+'act3.js#@cue bells4',data+'act3.js#@cue lotta_fifth']
   },{
     id:'2-q2-village', number:'049', name:'灯りがともる村と九つの食卓', place:'tw4', step:'q2', kind:'window',
     scene:'九軒の窓に順に灯りがともり、窓のむこうの食卓へ寄る。どの家にも空いたいすが一つ。',
@@ -183,16 +140,16 @@
   },
   // ---- 冬至の前 ----
   {
-    id:'2-e1b-letters', number:'052', name:'二通の手紙', place:'west', step:'e1b', kind:'window',
+    id:'2-e1b-letters', number:'052', name:'二通の手紙', place:'west', step:'e1b', kind:'stage', focus:[114,215,724,407],
     scene:'父の赤い幌そりと、母の鈴のそり。明日の夕方に西口で、と書かれた手紙。',
-    run:{part:'intro'}, start:{cue:'letters'}, dur:2.2, poster:1.1,
+    run:{part:'intro'}, start:{cue:'letters'}, lines:2, dur:3.5, poster:1.55,
     art:[art+"if(id==='letters')"], call:[data+'act4.js#@cue letters',cues+"letters:()=>"]
   },
   // ---- 冬至 ----
   {
     id:'2-j1b-fist', number:'053', name:'紙をにぎる石の手', place:'tw5', step:'j1b', kind:'stage', focus:[300,40,1000,562],
     scene:'五層の円卓に残る、半分の紙へ寄る。',
-    run:{part:'intro'}, start:{cue:'halfpaper'}, dur:1.8, poster:.7,
+    run:{part:'intro'}, start:{cue:'halfpaper'}, dur:2, poster:1.14,
     art:[cues+"halfpaper:()=>"], call:[data+'act4.js#@cue halfpaper']
   },{
     id:'2-j1b-unfold', number:'054', name:'ほどけた指と開いた紙', place:'tw5', step:'j1b', kind:'stage', focus:[420,120,760,428],
@@ -241,32 +198,16 @@
     run:{part:'outro'}, start:{line:'半分こ'}, dur:2.4, poster:.8,
     art:["lab/cinematics/study/share.js#register('063'",art+'A.hands='], call:[details+"text.includes('半分こ')",data+'act4.js#半分こ']
   },{
-    id:'2-j3b-scroll', number:'064', name:'言いつけの続き', place:'court', step:'j3b', kind:'window',
-    scene:'校長の手にある古い紙。「思い出せば、病ももどる」。',
-    run:{part:'intro'}, start:{line:'古い紙'}, dur:2.6, poster:1,
-    art:[acting+'scroll('], call:[acting+"text.includes('古い紙')",data+'act4.js#古い紙']
-  },{
-    id:'2-j4-sleeve', number:'065', name:'もう一度、空欄の前で', place:'court', step:'j4', kind:'window',
-    scene:'中庭の雪の上。ペン先が空欄で止まり、袖口からニルスの指が透けていく。',
-    run:{part:'intro'}, start:{cue:'sleeve'}, dur:3.4, poster:2,
-    art:[cues+'sleeve=canvas.getContext',cues+'let sleeve;'], call:[data+'act5.js#@cue sleeve',cues+'sleeve:()=>']
-  },{
     id:'2-j4-steps', number:'066', name:'二歩だけの足跡', place:'court', step:'j4', kind:'stage', focus:[60,230,720,405],
-    scene:'姿の消えたニルスの足跡が、フィンのすぐとなりで止まる。',
-    run:{part:'intro'}, start:{cue:'sleeveEnd'}, dur:2.6, poster:.5,
-    art:[art+'A.footsteps'], call:[data+'act5.js#@cue sleeveEnd',cues+'sleeveEnd:()=>']
+    scene:'空欄を前に手を止めたニルスが気持ちを打ち明け、雪に二歩だけ足跡を残す。',
+    run:{part:'intro'}, start:{cue:'sleeve'}, lines:3, dur:4.55, poster:4.1,
+    art:[art+'A.footsteps',acting+'A.stillPen='], call:[data+'act5.js#@cue sleeveEnd',cues+'sleeveEnd:()=>']
   },{
     id:'2-j4-name', number:'067', name:'自分で書く名前', place:'court', step:'j4', kind:'window',
-    scene:'ニルスが自分の手で名札を書く。',
+    scene:'ニルスが書いた札をとじる。胸の札に小さな印が見える。',
     fixture:{stage:H=>{H.world.get('nils').s.hid=0;}},
-    run:{part:'outro'}, start:{cue:'nils_tag'}, dur:3, poster:2.2,
-    art:["lab/cinematics/study/sign.js#register('067'",art+'A.hands='], call:[data+'act5.js#@cue nils_tag',cues+"nils_tag:async()=>"]
-  },{
-    id:'2-j4-chest', number:'068', name:'胸にしまう名札', place:'court', step:'j4', kind:'window',
-    scene:'ニルスの名札を受けとり、胸の帳面へ。',
-    fixture:{stage:H=>{H.world.get('nils').s.hid=0;}},
-    run:{part:'outro'}, start:{cue:'chest'}, dur:2.4, poster:1,
-    art:[art+"if(id==='chest')"], call:[data+'act5.js#@cue chest',cues+"chest:()=>"]
+    run:{part:'outro'}, start:{cue:'nils_tag'}, lines:2, dur:6.5, poster:2.23,
+    art:["lab/cinematics/study/sign.js#register('067'",art+'A.hands=',art+"if(id==='chest')"], call:[data+'act5.js#@cue nils_tag',cues+"nils_tag:async()=>",data+'act5.js#@cue chest']
   },{
     id:'2-j5b-clasp', number:'069', name:'留め金に映る顔', place:'tw6', step:'j5b', kind:'window',
     scene:'来客帳に三人の名前。銀の留め金に、ニルスの顔が字と重なって映る。',
@@ -293,15 +234,10 @@
     run:{part:'intro'}, start:{cue:'dormCall'}, dur:2.9, poster:1.91,
     art:[light+'function dorm(',light+'function closeWindow('], call:[data+'act5.js#@cue dormCall']
   },{
-    id:'2-j7-wave', number:'074', name:'塔から手を振るロッタ', place:'tw7', step:'j7', kind:'stage', focus:[0,38,1032,580],
-    scene:'フィンが塔の小さなランタンを浮かせると、ロッタがオーケに向かって手を振る。',
-    run:{part:'outro'}, start:{cue:'waveWindow'}, dur:2.2, poster:1.2,
-    art:[light+'A.waveLotta='], call:[data+'act5.js#@cue waveWindow']
-  },{
-    id:'2-j7-joy', number:'075', name:'うれしくて何度も', place:'tw7', step:'j7', kind:'stage', focus:frame,
-    scene:'左手前のランタンに返事をもらったオーケ。右奥の窓で灯りが何度もはずむ。',
-    run:{part:'outro'}, start:{cue:'dormJoy'}, dur:3.4, poster:1.64,
-    art:[light+'function remote(',light+'function closeWindow('], call:[data+'act5.js#@cue dormJoy']
+    id:'2-j7-wave', number:'074', name:'塔から手を振るロッタと寮の返事', place:'tw7', step:'j7', kind:'stage', focus:[128,18,1344,756],
+    scene:'塔から手を振るロッタ。答えるように寮の灯りが何度も跳ねる。',
+    run:{part:'outro'}, start:{cue:'waveWindow'}, lines:2, dur:4.55, poster:3.06,
+    art:[light+'A.waveLotta=',light+'function closeWindow('], call:[data+'act5.js#@cue waveWindow',data+'act5.js#@cue dormJoy']
   },{
     id:'2-j7-wick', number:'076', name:'いちばん遠い灯り', place:'tw7', step:'j7', kind:'window',
     scene:'オーケの合図を見とどけて、窓のランプの芯に寄る。',
@@ -309,24 +245,19 @@
     art:[art+'function token('], call:[data+'act5.js#@cue wick',cues+"wick:()=>"]
   },{
     id:'2-j7b-shift', number:'077', name:'塔の主のためのいす', place:'tw7', step:'j7b', kind:'stage', focus:[420,120,1000,562],
-    scene:'ロッタが器を運び、ニルスがいすを引く。塔の主がはじめて腰をおろす。',
-    run:{part:'intro'}, start:{cue:'shift'}, dur:3, poster:2.6,
+    scene:'いすを引くニルスと器を運ぶロッタ。主が座ると影を湯気が抜ける。',
+    run:{part:'intro'}, start:{cue:'shift'}, dur:4.05, poster:3.45,
     art:[acting+'A.towerServing'], call:[data+'act5.js#@cue shift',cues+'shift:async']
-  },{
-    id:'2-j7b-uncover', number:'078', name:'ふたを取ったスープ', place:'tw7', step:'j7b', kind:'window',
-    scene:'運んできた器のふたが開き、湯気があがる。',
-    run:{part:'intro'}, start:{line:'ふたを取り'}, dur:3, poster:1,
-    art:[acting+'uncover('], call:[acting+"text.includes('ふたを取り')",data+'act5.js#ふたを取り']
   },{
     id:'2-j7b-sunrise', number:'079', name:'灯り番の夜明け', place:'tw7', step:'j7b', kind:'stage',
     scene:'窓のむこうの雪原が、夜明けの色に変わる。',
-    run:{part:'intro'}, start:{cue:'sunrise'}, dur:2.6, poster:1,
+    run:{part:'intro'}, start:{cue:'sunrise'}, dur:1.7, poster:1.02,
     art:[cues+'const light=async'], call:[data+'act5.js#@cue sunrise',cues+'sunrise:async']
   },{
-    id:'2-j7b-sea', number:'080', name:'窓辺のいすから見る海', side:'寄り道', place:'tw7', step:'x1', kind:'window',
+    id:'2-j7b-sea', number:'080', name:'窓辺のいすから見る海', side:'寄り道', place:'tw7', step:'x1', kind:'stage', focus:[340,72,1040,585],
     scene:'後日、塔の窓辺のいすで「海を眺める」を選ぶと、雪原が一度だけ海に見える。',
-    run:{act:'sea',who:'watchChair'}, start:{cue:'sea'}, dur:2, poster:1,
-    art:[art+"if(id==='sea')"], call:["js/ch2-play.js#await B.cue('sea')",cues+"sea:()=>"]
+    run:{act:'sea',who:'watchChair'}, start:{cue:'sea'}, dur:2.45, poster:1.21,
+    art:[art+"if(id==='sea')"], call:["js/ch2-play.js#await B.cue('sea')",cues+"sea:async()=>"]
   },
   // ---- 家 ----
   {
@@ -335,34 +266,17 @@
     run:{call:async(H,C,top)=>{await top();await H.winterMagic.answer();}}, start:{top:true}, dur:1.5, poster:1.2,
     art:[magic+'M.answer=','lab/visual-phase5-3-a2/atlas/region.js#'], call:["js/ch2-play.js#await H.winterMagic.answer(c)"]
   },{
-    id:'2-y2-label', number:'082', name:'なべの札をおさえる兄妹', side:'寄り道', place:'home', step:'y2', kind:'window',
-    scene:'湯気でめくれた札をかわかし、兄妹で紙の両はしをおさえる。',
-    fixture:{flags:['q_homework','q_homework2']},
-    run:{side:'homework'}, start:{line:'紙の両はし'}, dur:2.4, poster:.8,
-    art:[acting+'label('], call:[acting+"text.includes('紙の両はし')",data+'sides.js#紙の両はし']
-  },{
-    id:'2-y2-faces', number:'083', name:'札に足した似顔絵', side:'寄り道', place:'home', step:'y2', kind:'window',
-    scene:'ティルダが札のすみに、二人の小さな似顔絵をかき足す。',
-    fixture:{flags:['q_homework','q_homework2']},
-    run:{side:'homework'}, start:{line:'似顔絵'}, dur:2.4, poster:1,
-    art:[acting+'label('], call:[acting+"text.includes('似顔絵')",data+'sides.js#似顔絵']
-  },{
     id:'2-y2-spoon', number:'084', name:'花のスプーンをたどる指', side:'寄り道', place:'home', step:'y2', kind:'window',
     scene:'じいちゃんが、名前を思い出せない花のほりものを親指でたどる。',
     run:{secret:'spoon'}, start:{line:'親指で 花びら'}, dur:2.6, poster:1,
     art:[acting+'spoon('], call:[acting+"text.includes('親指で 花びら')",data+'sides.js#親指で 花びら']
-  },{
-    id:'2-y2-hands', number:'085', name:'スプーンごと包む手', side:'寄り道', place:'home', step:'y2', kind:'window',
-    scene:'祖父のあたたかい手が、スプーンごとフィンの手を包む。',
-    run:{secret:'spoon'}, start:{line:'スプーンごと'}, dur:2.4, poster:1,
-    art:[acting+'spoon('], call:[acting+"text.includes('スプーンごと')",data+'sides.js#スプーンごと']
   },
   // ---- 返事のない朝 ----
   {
-    id:'2-x1-welcome', number:'086', name:'帰ってきた夜', place:'lounge', step:'x1', kind:'stage', focus:frame,
+    id:'2-x1-welcome', number:'086', name:'帰ってきた夜', place:'lounge', step:'x1', kind:'stage', focus:[0,36,1008,567],
     scene:'談話室でオーケがランタンを上げてみせる。塔から今夜も返事が届く。',
-    run:{part:'intro'}, start:{cue:'welcomeLight'}, dur:2.9, poster:1.58,
-    art:[light+'function remote(',light+'function closeWindow('], call:[data+'act6.js#@cue waitingWindow',data+'act6.js#@cue welcomeLight']
+    run:{part:'intro'}, start:{cue:'welcomeLight'}, dur:2.8, poster:2.09,
+    art:[light+'function remote(',light+'A.lanternOver='], call:[data+'act6.js#@cue waitingWindow',data+'act6.js#@cue welcomeLight']
   },{
     id:'2-x1b-write', number:'087', name:'腕への代筆', place:'lounge', step:'x1b', kind:'window',
     scene:'フィンが、名札をお手本にオーケの腕へ名前を書く。最後の線を手首までのばす。',
@@ -409,9 +323,9 @@
     run:{part:'outro'}, start:{cue:'curtain'}, dur:3.8, poster:2.4,
     art:['js/ui.js#U.title = async'], call:[data+'act6.js#@cue curtain',cues+'curtain:async']
   },{
-    id:'2-xx-beside', number:'096', name:'四皿のスープ', place:'class', step:'xx', kind:'window',
+    id:'2-xx-beside', number:'096', name:'四皿のスープ', place:'class', step:'xx', kind:'stage', focus:[0,215,784,441],
     scene:'自由時間。オーケのそばに座ると、四人の前に四皿のスープ。',
-    run:{act:'sit',who:'pupilB'}, start:{cue:'beside'}, dur:3.4, poster:1.4,
+    run:{act:'sit',who:'pupilB'}, start:{cue:'beside'}, dur:2.4, poster:1.25,
     art:[acting+'A.beside='], call:["js/ch2-play.js#\\n@cue beside\\n",cues+"beside:()=>"]
   },
   // ---- 寄り道（放課後から遊べる順） ----
@@ -440,7 +354,7 @@
     run:{side:'kittens',on:4}, start:{line:'はしごの てっぺん'}, dur:1.8, poster:.9,
     art:[details+"if(kit&&W.place==='town')"], call:[details+"text.includes('はしごの てっぺん')",data+'sides.js#はしごの てっぺん']
   },{
-    id:'2-s-paws', number:'101', name:'帳面にのこる足あと', side:'寄り道', place:'town', step:'e1', kind:'window',
+    id:'2-s-paws', number:'101', name:'帳面にのこる足あと', side:'寄り道', place:'town', step:'e1', kind:'stage', focus:[326,234,863,485],
     scene:'ミケと三匹の子ネコが、名札帳に前足をのせる。',
     fixture:{flags:['q_kittens','q_kittens2','kit1','kit2','kit_right','kit3']},
     run:{side:'kittens'}, start:{line:'フィンの帳面に'}, dur:2.4, poster:1.4,
@@ -458,17 +372,11 @@
     run:{side:'reel',gift:'reel'}, start:{top:true}, dur:2.4, poster:1,
     art:[magic+'function parcel(c,b)'], call:["js/ch2.js#B.showGift={id,start:G.t}",data+'sides.js#小包だ！']
   },{
-    id:'2-s-crown', number:'104', name:'星のない七本目', side:'寄り道', place:'hall', step:'e1', kind:'window',
-    scene:'校長の髪かざり。七本目の先だけ、針金がむきだしになっている。',
-    fixture:{flags:['took','back_lostcrown']},
-    run:{side:'crown',part:'ask'}, start:{line:'七本目の先'}, dur:2, poster:1,
-    art:[details+'function crown(g,t,restored)'], call:[details+"text.includes('七本目')",data+'sides.js#七本目の先。']
-  },{
-    id:'2-s-crown-star', number:'105', name:'七本目にもどる星', side:'寄り道', place:'hall', step:'e1', kind:'window',
+    id:'2-s-crown-star', number:'105', name:'七本目にもどる星', side:'寄り道', place:'hall', step:'e1', kind:'stage', focus:[420,93,784,441],
     scene:'氷の中で見つけた小さな星を、校長が七本目の先へつける。',
     fixture:{flags:['took','back_lostcrown','q_crown','q_crown2','m_star']},
     run:{side:'crown'}, start:{line:'七本目を'}, dur:2.6, poster:.9,
-    art:[details+'function crown(g,t,restored)'], call:[details+"text.includes('七本目')",data+'sides.js#七本目を、']
+    art:[details+'function crown(g,t)'], call:[details+"text.includes('星を つけた 七本目')",data+'sides.js#七本目を、']
   },{
     id:'2-s-page', number:'106', name:'もどった字と返る本', side:'寄り道', place:'library', step:'e1', kind:'stage', focus:[680,300,860,484],
     scene:'うすれた見出しに「アク」の字がもどり、本が見習い司書リブラのもとへ飛んで帰る。',

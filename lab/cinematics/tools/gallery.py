@@ -17,6 +17,7 @@ ORDER = {
         *numbers(52, 56), '⑤', *numbers(58, 72), '⑥', *numbers(73, 79),
         *numbers(81, 86), '080', *numbers(87, 96)],
 }
+ORDER[2] = [v for v in ORDER[2] if v not in set('026 027 035 037 039 041 042 048 064 065 068 075 078 082 083 085 104'.split())]
 CARDS = '#gallery button.work[data-id]'
 VISIBLE = f"""() => Array.from(document.querySelectorAll('{CARDS}'))
     .filter(b=>b.getClientRects().length).map(b=>b.dataset.id)"""
@@ -27,14 +28,18 @@ def check_catalog(page):
     page.wait_for_selector(CARDS)
     rows = page.evaluate('window.GalleryEntries')
     ids = [r['id'] for r in rows]
-    assert len(ids) == len(set(ids)) == 114
-    assert Counter(r['kind'] for r in rows) == {'stage': 72, 'window': 36, 'film': 6}
-    assert [r['chapter'] for r in rows] == [1]*21 + [2]*93
+    assert len(ids) == len(set(ids)) == 97
+    assert Counter(r['kind'] for r in rows) == {'stage': 75, 'window': 16, 'film': 6}
+    assert [r['chapter'] for r in rows] == [1]*21 + [2]*76
+    winter = [r for r in rows if r['chapter']==2]
+    assert Counter(r['kind'] for r in winter)=={'stage':58,'window':15,'film':3}
+    assert [r['legacy'] for r in winter if r['kind']=='window']==(
+        '021 025 044 049 055 061 063 067 069 076 084 087 089 090 094'.split())
     for ch, expected in ORDER.items():
         section = [r for r in rows if r['chapter'] == ch]
         assert [r['legacy'] for r in section] == expected, [r['legacy'] for r in section]
         assert [r['number'] for r in section] == [f'{n:02}' for n in range(1, len(section)+1)]
-    labels = {'任意': ['018', *numbers(80, 85), *numbers(96, 110)],
+    labels = {'任意': ['018', '080', '081', '084', *numbers(96, 103), *numbers(105, 110)],
               '分岐': ['012', '013', '014', '023', '056', '070'], '代替': ['058', '059']}
     for tag, expected in labels.items():
         assert sorted(r['legacy'] for r in rows if tag in r['tags']) == expected, tag
@@ -94,7 +99,7 @@ def filters(page, rows, all_items):
     search.fill('2-o4-hammer')
     page.wait_for_function(f"({VISIBLE})().join()==='2-o4-hammer'")
     search.fill('')
-    page.wait_for_function(f'({VISIBLE})().length===114')
+    page.wait_for_function(f'({VISIBLE})().length===97')
     print('章と種類の12組・検索', len(selected), '作品（題名・旧番号・表示番号）・管理ID OK', flush=True)
 
 
@@ -133,6 +138,15 @@ def watch(page, row, finish):
     page.wait_for_function(f"""()=>{{const p=({CLOCK})();return p && Math.abs(p.d-p.t-.2)<.02}}""")
     frame.locator('#play').click()
     page.wait_for_function(f"""()=>{{const p=({CLOCK})();return p && p.t>=p.d-.01}}""")
+    # 統合した6組は後半の合図が実際に台本から呼ばれたかを見る。
+    pairs = {'036': ['dusk','door_night'], '047': ['bells4','lotta_fifth'],
+             '066': ['sleeve','sleeveEnd'], '067': ['nils_tag','chest'],
+             '074': ['waveWindow','dormJoy'], '077': ['shift','ふたを取り']}
+    expected = pairs.get(row['legacy'])
+    if expected:
+        lines = frame.locator('#stage iframe').evaluate(
+            "e=>e.contentWindow.Projector.lines.filter(l=>l.t>=0).map(l=>l.cue||l.text)")
+        assert expected[0] == lines[0] and any(expected[1] in l for l in lines[1:]), (key,lines)
     print('簡易再生・末尾', key, flush=True)
 
 

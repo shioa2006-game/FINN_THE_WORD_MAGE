@@ -20,10 +20,10 @@
       return ratio;
     };
   };
-  let parents,maren,principal,hammer,handoff;
+  let parents,maren,principal,hammer;
   A.resetActing=()=>{
     A.principalWaiting=false;
-    parents=maren=principal=hammer=handoff=A.footsteps=A.walkToSeat=A.seatMaster=A.settle=null;
+    parents=maren=principal=hammer=A.followPaper=A.footsteps=A.walkToSeat=A.seatMaster=A.settle=null;
   };
   // 中庭に着いたフィンへの一球。雪玉は絵だけで、舞台の物には加えない（選択にも記録にも残らない）。
   const flakes=(c,x,y,f)=>{
@@ -246,47 +246,27 @@
       e(g,209,74,8,9,gold,ink,3);
     });
   }
-  function blank(g,u){
-    rr(g,-261,-129,474,256,23,'#813e42',gold,5);
-    rr(g,-240,-111,433,222,7,shade(g,-111,221,pearl,'#f8d48b'),ink,3);
-    rr(g,-223,-96,397,192,6,null,'#c08243',2.8);
-    for(const y of [-71,-10,57])line(g,[[-195,y],[124,y]],'#b78c67',2.5);
-    for(const y of [-38,28]){
-      star(g,-174,y,11,'#985947');
-      for(let i=0;i<3;i++)rr(g,-128+i*58,y-6,43,11,4,'#c09368');
-    }
-    const a=ease(u*2.8);
-    at(g,-31-80*(1-a),48-46*(1-a),.88,-.19,()=>{
-      g.save();g.globalAlpha*=1-.58*ease((u-.46)*2.3);
-      A.penHand(g);g.restore();
+  // 同じ空欄と同じペンを、二度ともニルスの手首を支点に置く。
+  A.stillPen=(g,x,y,u)=>{
+    at(g,x-12,y+23,1,-.08,()=>{
+      rr(g,-46,-10,91,47,5,shade(g,-10,47,'#fffbdf','#f5cc87'),ink,2.7);
+      rr(g,-40,-5,79,36,3,'#fff7de','#ac6946',1.6);
+      line(g,[[-29,22],[28,22]],'#bb8952',1.6);
+      star(g,-33,3,4,gold);
     });
-    e(g,-31,56,8,2.7,'#8d674b99');
-  }
-  function label(g,u,faces){
-    const f=ease(u*1.9);
-    const curl=faces?0:1-ease((u-.24)*2.45);
-    g.save();g.beginPath();
-    g.moveTo(-300,-120);g.lineTo(284,-120);g.lineTo(284,90-62*curl);
-    g.lineTo(248,90-62*curl);g.lineTo(248-67*curl,90);g.lineTo(248-67*curl,125);g.lineTo(-300,125);g.clip();
-    rr(g,-249,-79,498,169,17,shade(g,-79,169,'#dfa466',pearl,'#e2aa6a'),ink,5);
-    rr(g,-233,-65,466,138,10,null,'#9c5c41',3);
-    g.restore();
-    if(curl)at(g,248,90,curl,0,()=>{
-      p(g,'M0-62L-69 0L-78-52Z','#8b523777');
-      p(g,'M0-62Q-30-58-64-64Q-56-26-67 0Z',lg(g,-58,-56,-33,-28,'#ae6043','#fdedb1','#c98055'),outline,3);
+    at(g,x-19+4*u,y+19+6*u,1,.64,()=>{
+      rr(g,-4,-76,8,64,4,lg(g,-4,0,4,0,'#102440','#5597a4','#141b3b'),ink,1.7);
+      p(g,'M-5-14H5L0 0Z',gold,outline,1.5);
+      rr(g,-5,-65,10,6,2,gold,ink,1.4);
     });
-    g.font=H.pen.font(79);g.textAlign='center';g.fillStyle=ink;g.fillText('なべ',-31,29);
-    if(faces){
-      for(const sign of [-1,1])at(g,123+sign*31,12+sign*6,.78,0,()=>{
-        e(g,0,6,34,37,null,outline,3);
-        p(g,'M-31 0L-21-13L-15-6L-3-15L5-9L17-16L32-2M-18 5V11M15 6V11M-6 25Q0 29 9 23',null,outline,4);
-        if(sign<0)p(g,'M-45-12L-6-66L13-60L43-12Z',null,outline,4);
-        else for(const s of [-1,1])e(g,s*34,2,9,19,null,outline,4);
-      });
-    }
-    for(const s of [-1,1])thumb(g,s*((faces?173:122)+134*(1-f)),16-16*f,[s*(s<0?.92:.76),s<0?.92:.76],s*-.17,s<0?'#394778':'#bf6740');
-  }
-  function spoon(g,u,hold){
+    e(g,x+3,y,10,8,skin(g,y-7,14),outline,1.7);
+    for(let j=0;j<3;j++)rr(g,x-6+j*4,y-5,5,11,2.5,'#ffcc9d',outline,1);
+  };
+  A.vanish=(g,x,y,u)=>{
+    glow(g,x,y,38,'#c0faff',.49*u);
+    for(let i=0;i<5;i++)star(g,x+24*cos(i*2),y+14*sin(i*2)-16*u,(2+i%3)*u,'#eeffff');
+  };
+  function spoon(g,u){
     const t=ease(u*1.4);
     thumb(g,-7,34,[-1.12,1.12],.12);
     at(g,-217,8,5.55,PI/2,()=>ObjectArt.paint(g,'lostspoon',1,{state:'normal',mag:1,lod:2,role:'target',dark:false}));
@@ -294,12 +274,8 @@
       rr(g,-12,-22+i*1.5,27,53,11,skin(g,-21,53),outline,2.5);
       rr(g,-8,-17+i*1.5,17,18,6,'#ffdfbc','#c78360',1.6);
     });
-    const x=hold?107-157*t:148+24*cos(t*PI*2),y=hold?107-69*t:43+17*sin(t*PI*2);
+    const x=148+24*cos(t*PI*2),y=43+17*sin(t*PI*2);
     thumb(g,x,y,1.29,.02,'#8b5541');
-    if(hold)for(let j=0;j<3;j++)at(g,43-111*t,70+j*18,1-j*.07,-.16,()=>{
-      rr(g,0,-10,151,34,17,skin(g,-10,33),outline,3);
-      rr(g,10,-4,27,16,7,'#f9c598','#a85b45',2);
-    });
   }
   function finger(g,u){
     const bend=sin(PI*ease((u-.1)*1.35));
@@ -315,103 +291,27 @@
     e(g,-190,-11,10,11,pearl,ink,3);
     glow(g,223,-12-21*bend,81,'#ffd97c',.32*bend);
   }
-  function hammers(g,u){
-    const f=ease(u*1.53),x=-61+136*f,y=6-27*sin(PI*f);
-    thumb(g,x+9-130*ease((u-.57)*3),y+22,[-1.05,1.05],-.05);
-    at(g,x,y,.94,.29-.54*f,()=>{
-      rr(g,-19,-85,38,222,9,lg(g,-19,0,19,0,'#582439','#c23936','#ff8362','#77263a'),ink,4);
-      for(let i=-72;i<=119;i+=15)line(g,[[-16,i],[15,i+10]],'#ffbd78',2.5);
-      rr(g,-95,-117,191,63,12,shade(g,-116,63,'#fff8c9','#8cabc5','#344370'),ink,5);
-      for(const i of [-72,72])rr(g,i-6,-115,12,59,3,gold,ink,2);
-      e(g,0,-87,18,17,gold,ink,4);star(g,0,-87,12,pearl);
-    });
-    at(g,x+110*(1-f),y,1,.29-.54*f,()=>{
-      for(let i=0;i<3;i++)rr(g,-31,8+17*i,64,21,10,skin(g,8+17*i,21),outline,2.5);
-      thumb(g,-21,-6,1,.16);
-    });
-  }
-  function press(g,u){
-    const trio=u<.56, approach=trio?ease(u*4):ease((u-.58)*4);
-    p(g,'M-380-173H380V174H-380Z',shade(g,-175,350,'#60415b','#3d1b2b','#9b5840'));
-    for(let i=-4;i<=4;i++)rr(g,74*i-32,-176,71,362,3,null,'#32152c',4);
-    const gap=trio?0:42*approach;
-    rr(g,293-gap,-172,gap+1,351,2,'#fff1ad');
-    if(gap)glow(g,269,0,132,'#ffdf77',gap/50);
-    for(const i of [-1,0,1])at(g,i*141,2,1,0,()=>{
-      e(g,0,2,52,59,'#32162d',gold,4);
-      e(g,0,0,24,28,'#eaba68');
-      for(let j=-2;j<=2;j++)e(g,j*11,-31+j*j*3,5,14,'#eaba68');
-      if(!trio&&i!==0)return;
-      at(g,0,94*(1-approach),1,i*.18,()=>{
-        for(let j=-2;j<=1;j++)rr(g,j*17,-65+6*Math.abs(j),17,76,9,skin(g,-65,76),outline,3);
-        p(g,'M-34-22L-51-38Q-73-44-50-11L-37 21Q-30 42-22 47L26 45Q36 17 34-20',skin(g,-31,75),outline,3);
-        rr(g,-35,39,69,143,11,'#182040',ink,4);
-        rr(g,-39,36,77,18,7,['#ef7a7c','#f6ce5c','#85e4ed'][i+1],ink,3);
-      });
-    });
-  }
-  function scroll(g,u){
-    const spread=47+147*ease(u*1.65);
-    at(g,0,0,[spread/194,1],0,()=>{
-      p(g,'M-206-114H26L39-108L45-114H197V112H-83L-100 103L-107 112H-208Z',
-        lg(g,-206,0,197,0,'#894537','#f0bc6f','#fff2bc','#e8b461','#813d34'),outline,4);
-      rr(g,-179,-101,357,193,7,null,'#c78749',2);
-      for(let j=0;j<6;j++)for(let i=0;i<10;i++){
-        const x=-154+i*31,y=-71+j*26,l=H.hash(i+j*71);
-        if(l>.84||i>6&&j>2)continue;
-        p(g,`M${x} ${y}l6 ${-7*l}l-3 11l${19*l+2} -6`,null,'#84503d',2.9);
-      }
-      e(g,116,39,29,31,shade(g,9,58,'#ff9272','#aa373e','#682039'),outline,3);
-      e(g,116,39,23,24,null,'#ffc276',2.2);star(g,116,39,18,'#ffbd71');
-    });
-    for(const side of [-1,1])at(g,side*spread,0,[side,1],0,()=>{
-      rr(g,-18,-132,41,264,13,lg(g,-18,0,23,0,'#a1653e','#ffdc8e','#fff1bd','#bd7547','#763936'),outline,4);
-      for(const y of [-120,113])rr(g,-19,y,43,9,4,gold,ink,2);
-      thumb(g,-31,12,.86,.23,'#765789');
-    });
-  }
-  function uncover(g,u){
-    const f=ease(u*1.73);
-    thumb(g,-79,62,[-1,1],-.28,'#445388');
-    A.plateOfSoup(g,-50,98,3.36,u*1.41,false,3);
-    at(g,-50+119*f,-13-49*f,1,.37*f,()=>{
-      e(g,0,0,129,46,shade(g,-46,92,pearl,'#ffe8a9','#c78145'),ink,5);
-      p(g,'M-117 14Q-73 52 51 36Q100 27 113 14',null,'#1b817d',6);
-      p(g,'M-101-9Q-77-29-55-29',null,'#fff9e1',7);
-      e(g,0,-47,24,25,shade(g,-72,50,'#fffdfc','#9ee5ff','#374581'),ink,4);
-      thumb(g,-7,-48,.91,-.21,'#85546a');
-    });
-  }
   function soup(g,u){
-    // 四人と四皿の中心をそろえる。オーケはニルスの隣で、腕を見た時の姿勢。
-    const seats=['lotta','fin','nils','pupilB'],place=i=>(i-1.5)*161;
-    for(const [i,id] of seats.entries()){
-      const x=place(i);
-      rr(g,x-69,-37,138,181,32,shade(g,-37,181,'#843a42','#412336'),gold,4);
-      at(g,x,203-8*ease(u*2),1.24,i===0?.05:i===3?-.05:0,()=>WinterPeople.draw(g,id,2.15,id==='pupilB'?'blank':'worry',{gear:false,indoor:true}));
-    }
-    p(g,'M-373 58H376L415 170H-424Z',shade(g,56,121,'#482333','#9f5b39','#63363a'),ink,5);
-    const t=H.opts.calm?1.25:H.stage.t;
-    for(const [i,id] of seats.entries()){
-      const x=place(i);
-      A.plateOfSoup(g,x,127,1.47,t+i,false,i);
-      if(id==='pupilB'){
-        // 待っている間も最後の皿から湯気が続く。顔にかからないよう、両脇へ逃がす。
-        for(const s of [-1,1])at(g,x+24*s,78,[s,1],0,()=>{
-          const shift=6*sin(2.3*t+s);
-          p(g,`M0 0Q-13-16 3-32T${shift+8}-68`,null,'#fff6dbac',4.5);
-        });
-      }
-    }
+    // 教室の四人はそのまま。椅子の足元に同じ机を一本だけ足す。
+    const seats=['lotta','fin','nils','pupilB'].map(id=>w.g(id));
+    if(seats.some(q=>!q))return;
+    const xs=seats.map(q=>G.box(q).x),x=xs[0]-56,y=562+14*(1-ease(u*3));
+    const width=xs[3]+60-x;
+    rr(g,x,y,width,49,9,shade(g,y,49,'#eca269','#804039','#432438'),ink,3);
+    rr(g,x,y,width,24,8,shade(g,y,24,'#ffce8a','#b96b43'),outline,2);
+    line(g,[[x+7,y+32],[x+width-7,y+32]],gold,2);
+    xs.forEach((v,i)=>A.plateOfSoup(g,v,y+15,.95,H.opts.calm?1.2:G.t+i,false,i));
   }
   function insert(draw,ms=1120){
     const clock=A.beat(ms);
     H.illustrations.lineFrame=g=>H.illustrations.window(g,1,()=>draw(g,clock()));
   }
   // 台詞本文に依存しない、合図から次の一行だけの寄り。
-  A.beside=()=>insert(soup,2020);
+  A.beside=()=>{
+    const clock=A.beat(730);
+    H.illustrations.lineFrame=g=>soup(g,clock());
+  };
   A.finger=()=>insert(finger,1200);
-  A.blank=()=>insert(blank);
   // 挿絵は該当の一行だけ。送りやすさと発生条件を保ち、台詞が変わっても別の行へ持ち越さない。
   B.stageLine=({text,who})=>{
     if(!text)return;
@@ -429,34 +329,34 @@
       case 'j2':
         if(text.includes('頬の雪'))A.hands?.line('cheek');
         break;
-      case 'j3b':
-        if(text.includes('古い紙'))insert(scroll,1160);
+      case 'e1b':
+        if(A.unfold&&['nils','fin'].includes(who))H.illustrations.lineFrame=g=>A.letters(g,A.unfold());
         break;
-      case 'j7b':
-        if(text.includes('ふたを取り'))insert(uncover,1240);
+      case 'j1b':
+        if(A.followPaper){
+          const paper=w.g('halfpaper');
+          if(paper){const b=G.body(paper);G.look(b.cx,b.cy-385,1.38);}
+        }
         break;
       case 'o1c':
-        if(text.includes('手形'))insert(press,2210);
+        if(text.includes('手形')){
+          const door=w.g('towerdoor');
+          if(door)door.imprint=true;
+        }
+        if(text==='……名前を。'){
+          const clock=A.beat(1060);
+          H.illustrations.lineFrame=g=>{
+            const b=G.box(w.g('towerdoor')),u=clock();
+            glow(g,b.x,b.y-b.h*.48,148,'#ffcc65',.22+.56*sin(PI*u));
+          };
+        }
         break;
       case 'o4':
         if(who==='lotta'&&text.includes('ハンマー'))hammer=true;
         if(hammer&&who==='nils'){
           hammer=false;
-          if(A.hands){
-            const clock=A.beat(A.hands.cuts.hammer.ms);
-            const show=g=>{
-              const t=clock();
-              if(t>=.5)A.handed=true;
-              A.hands.draw(g,'hammer',t);
-            };
-            handoff=()=>clock()<1?show:null;
-            H.illustrations.lineFrame=show;
-          }else{A.handed=true;insert(hammers);}
-        }else if(handoff){
-          // 「……はい。」が短いので、早く送られたら「ほらな。」まで同じ時計で続ける。
-          if(who==='pupilB')H.illustrations.lineFrame=handoff();
-          handoff=null;
-        }
+          A.transfer=A.beat(740);
+        }else if(A.transfer&&who==='pupilB')A.handed=true;
         if(text.includes('余分に出した'))A.served=A.beat(520);
         break;
       case 'q2':
@@ -472,10 +372,7 @@
         break;
     }
     if(W.place==='home'){
-      if(text.includes('親指で 花びら'))insert((g,u)=>spoon(g,u,false),1540);
-      if(text.includes('スプーンごと'))insert((g,u)=>spoon(g,u,true));
-      if(text.includes('紙の両はし'))insert((g,u)=>label(g,u,false));
-      if(text.includes('似顔絵'))insert((g,u)=>label(g,u,true));
+      if(text.includes('親指で 花びら'))insert(spoon,1540);
     }
   };
 })(HV,HV.winter);

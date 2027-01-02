@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / 'lab/visual-phase5-3-a2/tools'))
 from room import local
 
 parser = argparse.ArgumentParser()
-parser.add_argument('records', type=Path, help='v0.8.1 の通し試験で出力した記録のディレクトリ')
+parser.add_argument('records', type=Path, help='winter56.py の記録。resume のみ v0.8.1 を使用')
 parser.add_argument('--size', default='1280x720')
 parser.add_argument('--scene', nargs='+', choices=['w5', 'j7'], default=['w5', 'j7'])
 parser.add_argument('--mode', choices=['normal', 'fast', 'calm', 'resume'], default='normal')
@@ -93,7 +93,12 @@ class Recorder:
 def open_record(scene):
     data = json.loads((args.records/(scene+'.json')).read_text(encoding='utf8'))
     old = json.loads(data['opw.beyond9.finn.ch2'])
-    assert old['step']==scene and not old['f'].get('lanternScene'), 'v0.8.1 の資料を指定'
+    assert old['step']==scene
+    if old['f'].get('lanternScene'):
+        assert args.mode!='resume', '移行試験は v0.8.1 の資料を指定'
+        # 現行の操作直前のテスト記録から、導入の会話も再生する。
+        old['f'].pop('in_'+scene,None)
+        data['opw.beyond9.finn.ch2']=json.dumps(old,ensure_ascii=False)
     p.evaluate('d=>{HV.store.close?.();localStorage.clear();Object.assign(localStorage,d)}',data)
     p.reload()
     return old
@@ -104,14 +109,19 @@ def start(mode):
         const H=HV,B=H.winter;
         H.opts.fast=+(mode==='fast');H.opts.calm=+(mode==='calm');
         H.speed=mode==='resume'?50:1;H.auto=mode!=='normal';H.autoPick=0;
-        window.trace=[];
+        window.trace=[];window.zoomed=[];
+        let current;
+        const frame=B.art.lanternFrame;
+        B.art.lanternFrame=(...a)=>{
+          if(frame(...a)&&!zoomed.includes(current))zoomed.push(current);
+        };
         const mark=(k,s)=>trace.push([Date.now()/1000,H.S?.step,k,s]);
         const cue=B.cue;
         window.welcome=[];
         const raised=()=>!!B.world().g('marketLamp')?.s.up;
         B.cue=async id=>{
           if(id==='welcomeLight')welcome.push(raised());
-          mark('開始',id);await cue(id);mark('終了',id);
+          current=id;mark('開始',id);await cue(id);mark('終了',id);current=null;
           if(id==='welcomeLight')welcome.push(raised());
         };
         const line=H.ui.line;
@@ -198,8 +208,11 @@ def perform(scene):
     p.wait_for_timeout(1200)
     events=p.evaluate('trace')
     shots=[v for _,_,k,v in events if k=='開始']
-    expected=['towerWindow','replyUp','replyDown','replyAgain','dutySheet'] if scene=='w5' else ['dormCall','dormJoy','wick','shift','sunrise']
+    expected=['towerWindow','replyUp','replyDown','replyAgain'] if scene=='w5' else ['dormCall','dormJoy','wick','shift','sunrise']
     assert [x for x in shots if x in expected]==expected,shots
+    zoomed=p.evaluate('zoomed')
+    print('窓の拡大',zoomed)
+    assert zoomed==(['replyUp'] if scene=='w5' else ['dormCall','dormJoy']),zoomed
     origin=rec.origin if rec else events[0][0]
     (out/(scene+'.tsv')).write_text(''.join(f'{t-origin:.2f}\t{k}\t{cue}\t{line}\n' for t,k,cue,line in events),encoding='utf8')
     if rec:rec.finish()
