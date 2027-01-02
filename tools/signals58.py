@@ -221,33 +221,31 @@ def west():
             start('j2',reload=True)
     light="k=>cast(k,'lumi')" if run("return H.S.words.includes('lumi')") else "k=>cast('handLamp','mira',k,'lumi')"
     log('矢印の点灯',light)
-    run("await ("+light+")('arrowFar');U.clearSpell();U.closeCard();U.refresh()")
-    assert run("return !w.F('passed2')&&w.F('blocked')")
+    run("await ("+light+")('arrow4');U.clearSpell();U.closeCard();U.refresh()")
+    assert run("return w.step==='j2'&&C.arrowsLit(w)===1")
     shot('arrow-lit')
-    run("H.speed=a?1:.28;H.opts.fast=0;window.pending58=cast('arrowFar','ig')",old)
+    run("H.speed=a?1:.28;H.opts.fast=0;window.pending58=cast('arrow4','ig')",old)
     if not old:
-        p.wait_for_function("HV.world.get('arrowFar').replacing!=null",timeout=14000)
+        p.wait_for_function("HV.world.get('arrow4').replacing!=null",timeout=14000)
         for ms,stage in [(120,'drip'),(412,'gap'),(734,'mount')]:
-            p.wait_for_function("ms=>performance.now()-HV.world.get('arrowFar').replacing>ms",arg=ms/.28,timeout=5200)
+            p.wait_for_function("ms=>performance.now()-HV.world.get('arrow4').replacing>ms",arg=ms/.28,timeout=5200)
             shot('arrow-'+stage)
     run("await pending58;H.speed=80;H.opts.fast=1")
     shot('arrow-spare')
-    log('予備',run("return [w.s('arrowFar').spare,w.s('arrowFar').ice,w.s('arrowFar').light]"))
+    log('予備',run("return [w.s('arrow4').spare,w.s('arrow4').ice,w.s('arrow4').light]"))
     if not old:
         start('j2',reload=True)
-        assert run("return w.s('arrowFar').spare && w.s('arrowFar').ice && !w.s('arrowFar').light")
-        assert run("""await cast('handLamp','mira','arrowFar','lumi');
+        assert run("return w.s('arrow4').spare && w.s('arrow4').ice && !w.s('arrow4').light")
+        assert run("""await cast('handLamp','mira','arrow4','lumi');
         H.speed=1;H.opts.fast=0;
-        await cast('arrowFar','ig');H.speed=80;H.opts.fast=1;return w.s('arrowFar').ice&&!w.s('arrowFar').light""")
-        assert run("const light="+light+""";await light('arrowNear');await light('arrowFar');
-            return w.F('passed1')&&!w.F('passed2')""")
-        assert run("await cast('arrowFar','ruf');return w.F('passed2')&&w.step==='j3'")
+        await cast('arrow4','ig');H.speed=80;H.opts.fast=1;return w.s('arrow4').ice&&!w.s('arrow4').light""")
+        assert run("const light="+light+""";for(const id of C.ARROWS.slice(0,3))await light(id);
+            return C.arrowsLit(w)===3&&w.step==='j2'&&!w.F('passed1')""")
+        assert run("await cast('arrow3','mira','arrow4','lumi');return w.F('passed1')&&w.F('passed2')&&w.step==='j3'")
         start('j2')
-        assert run("""await cast('arrowFar','ig');await cast('roadSnow','ig');
-            await cast('handLamp','mira','arrowFar','lumi');
-            await cast('handLamp','mira','arrowNear','lumi');
+        assert run("""await cast('handLamp','mira',{sel:['ak']},'lumi');
             return w.F('passed1')&&w.F('passed2')&&w.step==='j3'""")
-        log('予備再交換・浮遊・除雪・二台通過 OK')
+        log('予備再交換・一つずつ・一括・二台の到着 OK')
 
 
 def sleeve():

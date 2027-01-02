@@ -19,7 +19,7 @@ function hintsOf(p) {
   if(typeof p.hints!=='function')return [].concat(p.hints||[]).map((t,i)=>[i,t]);
   const out=[],seen=new Set();
   function sample(flags=[],tags=[],s={},lumi=false) {
-    const w={step:p.id,place:'lounge',F:k=>flags.includes(k),has:k=>tags.includes(k),
+    const w={step:p.id,place:'lounge',ents:[],F:k=>flags.includes(k),has:k=>tags.includes(k),
       s:()=>s,g:()=>({s}),knows:k=>k==='lumi'&&lumi};
     const hints=p.hints(w);
     if(!Array.isArray(hints)||hints.length!==3)throw Error('しるべの段数 '+p.id);
@@ -35,7 +35,7 @@ function hintsOf(p) {
       sample();sample(['okeReply']);sample(['okeReply'],['fin'],{hid:1});
       sample(['okeReply'],['fin','lotta']);break;
     case 'm1':sample(['paleAsk']);sample();sample(['starLit']);break;
-    case 'j2':sample();sample([],[],{wet:1});sample([],[],{fire:1});sample(['blocked']);break;
+    case 'j2':sample();sample([],[],{hid:1});sample([],[],{ice:1,light:1});break;
     case 'w5':case 'w5b':case 'w5c':case 'w5d':case 'j7':
       for(const s of [{fire:+(p.id!=='w5'),up:+(p.id==='w5c')},{fire:1},{fire:1,heavy:1},{},{up:1},{wet:1},{ice:1},{hid:1}]){
         sample([],[],s);sample([],[],s,true);

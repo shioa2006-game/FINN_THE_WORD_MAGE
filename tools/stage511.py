@@ -129,7 +129,7 @@ def tests():
     if not args.before and selected('winter'):
         # 本編の合図と地の文を連続で走らせる。作画の時計は固定しない。
         for key,step,place,phrase in [('061','j2','west','頬の雪'),('063','j3','town','半分こ'),('067','j4','court','自分で名前')]:
-            land(step,place,'doorOpen','snowclear','passed1','passed2')
+            land(step,place,'doorOpen','passed1','passed2')
             if step=='j2':
                 page.evaluate("""async()=>{
                   const H=HV;H.speed=30;
@@ -166,7 +166,7 @@ def tests():
     if selected('j2'):
         # 西口での判定後の合図をどちらの順番でも試す。
         for first, second in [('cart','sleigh'), ('sleigh','cart')]:
-            land('j2','west','snowclear')
+            land('j2','west')
             for cue in [first,second]:
                 page.evaluate("""async name=>{
                   const B=HV.winter;

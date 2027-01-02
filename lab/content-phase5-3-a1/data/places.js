@@ -56,16 +56,15 @@
   place('lake', 'みずうみ', { map: [150, 210], landmark: [150, 170, 210, 120], open: 'lake', time: 'day', party: [330, 640], ice: 1, ents: [
     ['icehole', 'icehole', 1240, 600], ['hegel', 'hegel', 1330, 560, { if: 'step>=y2', mood: 'calm' }], ['iceboat', 'iceboat', 760, 610, { if: '!m_boat', z: 210 }], ['iceboat', 'boat', 760, 610, { if: 'm_boat', mirage: 0, name: '小舟', t: '氷の上でも、よく すべる 小舟。これなら、沖まで 行ける。' }], ['iceblock', 'iceblock', 560, 640], ['hidekids', 'hidekids', 960, 476, { if: 'step>=y2' }],
   ] });
-  // 西口の矢印は台だけを背景へ残す。車が去っても、通った方の道標と轍は残る。
+  // 西口の矢印 arrow1〜4 は町に近い順。家族が着いたあとも、光ったまま残る。
   place('west','ソルベリの西口',{ map:[328,445], landmark:[347,393,76,52], open:'step>=e1b', party:[380,620], time, bgm:'town', ents:[
     ['lamper','lamper',563,586,{if:'step=e1b|step=j2',art:'keeper'}],
     ['rlamp','handLamp',563,462,{if:'step=e1b|step=j2',name:'オーレのランプ',t:'手の中の、小さな光。火は使っていない。',k:1.12,noShadow:1,z:590}],
-    ['pole','westPole',743,591,{name:'西口の街灯',t:'芯が乾けば火がつく。轍を照らせそうだ。',then:[['step=j2',{st:{wet:1,fire:0}}],['step>j2',{st:{wet:0,fire:1}}]]}],
-    ['arrowNear','arrowNear',992,534,{then:[['passed1',{st:{light:1}}]]}],
-    ['arrowFar','arrowFar',830,341,{then:[['passed2',{st:{light:1}}]]}],
-    ['snowheap','roadSnow',966,393,{if:'step=j2&!snowclear',name:'そりの前の吹きだまり',t:'そりのすわる所より高い。',k:1.16}],
-    ['wintercart','wintercart',1365,567,{if:'step=j2&!passed1',art:'coveredCart',fixed:1,t:'荷台に赤い帆布。すぐ先の角で道が二つに分かれている。'}],
-    ['sledge','sledge',1200,344,{if:'step=j2&!passed2',art:'bellSleigh',fixed:1,t:'鈴が二つ。座席は赤い荷車よりずっと低い。'}],
+    ['pole','westPole',743,591,{name:'西口の街灯',t:'芯が乾けば火がつく。町の入口を照らせそうだ。',then:[['step=j2',{st:{wet:1,fire:0}}],['step>j2',{st:{wet:0,fire:1}}]]}],
+    ...[[868,338],[892,438],[992,534],[1152,574]].map(([x,y],i)=>
+      ['roadArrow','arrow'+(i+1),x,y,{then:[['step>j2',{st:{light:1}}]]}]),
+    ['wintercart','wintercart',1365,567,{if:'step=j2&!passed1',art:'coveredCart',fixed:1,t:'赤い帆布の幌。手綱を にぎった父さんが、雪の中で 道をさがしている。'}],
+    ['sledge','sledge',1200,344,{if:'step=j2&!passed2',art:'bellSleigh',fixed:1,t:'鈴が二つ。手綱を引いて、マーレンさんが トナカイを 休ませている。'}],
     ['einar','einar',1260,568,{if:'step=j2&passed1&passed2'}], ['greta','greta',1113,599,{if:'step=j2&passed1&passed2'}],
     ['maren','maren',1448,591,{if:'step=j2&passed1&passed2'}]
   ] });
