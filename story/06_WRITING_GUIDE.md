@@ -149,6 +149,8 @@
 
 ## 台本形式と演出の確認
 
+動きや挿絵、ムービーを台本に書き足す前に、[演出とムービーの使用原則](../GAME_DESIGN.md#staging)で必要かどうかを確かめ、章の SCENES に書いた演出方法と照らす。
+
 [第1章 v1](chapters/ch01/SCRIPT.md#v1) と [台本処理](../js/story.js) の `ST.play` で確認できる例。
 
 ```text
