@@ -2,6 +2,8 @@
 
 [制作室](../README.md) ・ [ショート台帳](SHORTS.md) ・ [旧版の全評価](REVIEW_513C.md) ・ [QA整理の申し送り](QA_HANDOFF.md)
 
+[5.13-Fの3作品](WINTER_513F.md)は、ショートのURLに `compare=3` を付けると現行版・初稿・自己修正版で開く。「改善版と比較」からも開ける。3列を使う場合は案の `first` と `improved` を両方用意し、同じ登録に `triple: true` を指定する。ほかの作品は従来どおり2列。
+
 ## 比べる
 
 1. [通常](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/)では上部の演目、[ショート](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html)では作品一覧から選ぶ。鑑賞モードからは Esc で戻る。

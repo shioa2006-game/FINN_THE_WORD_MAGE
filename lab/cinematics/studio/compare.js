@@ -99,7 +99,7 @@ Studio.comparison = hooks => {
     if(still&&lastStill?.canvas===still&&lastStill.key===key)return;
     lastStill=still?{canvas:still,key}:null;
     $('pairName').textContent=label+(key==='held'?'　'+held.label:still?'':'　'+stamp(s));
-    const note=still?'右は静止画です。':s.mode==='play'?'右は舞台の作画のみです。':'同じ時刻を表示しています。';
+    const note=still?'右は静止画です。':three&&s.mode==='play'?'中央と右は作画の試写です。':s.mode==='play'?'右は舞台の作画のみです。':'同じ時刻を表示しています。';
     if($('pairNote').textContent!==note)$('pairNote').textContent=note;
     if(three){
       $('firstName').textContent='初稿　'+stamp(s);

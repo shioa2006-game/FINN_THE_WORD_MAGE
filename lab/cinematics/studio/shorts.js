@@ -18,7 +18,7 @@
       if(!active)return {id:entry.id};
       // 拡大中も案の座標系は固定し、左右に同じ表示変換を与える。
       const source=mode==='art'&&z===1?reel.contentDocument.getElementById('solo'):J.still(1600);
-      return {id:entry.id,source,time:J.time,duration:entry.dur,fps:60,mode,options,drawActor:reel.contentWindow.Motion.draw,
+      return {id:entry.id,source,time:J.time,duration:entry.dur,fps:60,mode,options,drawActor:reel.contentWindow.Motion?.draw,
         transform:'translate('+100*x+'%,'+100*y+'%) scale('+z+')'};
     },
     resize:fit
@@ -253,7 +253,7 @@
   function link(t){
     const u=new URL(location.href),p=new URLSearchParams({id:entry.id});
     if(t!==undefined)p.set('t',t.toFixed(3));
-    if(compare.triple())p.set('compare','3');
+    if(Studio.drafts[entry.id]?.triple && (compare.triple() || (t===undefined && q.get('compare')==='3')))p.set('compare','3');
     if(mode!==(entry.view||'art'))p.set('mode',mode);
     if(mode==='play'&&size!=='1600x900')p.set('size',size);
     for(const key of ['calm','fast'])if(options[key]&&t!==undefined)p.set(key,'1');
