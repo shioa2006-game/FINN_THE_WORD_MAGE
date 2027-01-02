@@ -18,7 +18,7 @@ from shorts import catalog, page_scripts, serve
 
 SIZE = {'width': 1600, 'height': 900}
 BEGIN = """async()=>{
-  const H=HV;H.noSave=true;H.movie.show=async()=>null;H.speed=30;H.auto=true;
+  const H=HV;H.noSave=true;H.movie.show=async()=>({reason:'skip'});H.speed=30;H.auto=true;
   await H.begin({...H.newState(),phase:'free',step:'zz',place:'class',f:{sel:1,tower7:1}});
   await document.fonts.ready;
 }"""

@@ -13,9 +13,8 @@
   add('marketLantern','ランタン','',1,108,166,'冬至の市に 飾るランタン。真ちゅうの取っ手に、細いリボンが 結んである。',{art:'marketLantern',fireBody:1,tough:1,noShadow:1});
   prop('starPaper','厚紙の星','',104,100,'銀紙と厚紙を貼り合わせた星。火を近づけると焦げそうだ。');
   prop('featherPen','浮いている羽根','ruf',64,89,'机の上をふわふわ。羽根の軸に、ういている字。');
-  // 描画の登録（ch2-art.js）が寸法を読む。Phase 5.15-B で roadArrow の絵に替えたら、この二つは消す。
-  for(const id of ['arrowNear','arrowFar'])prop(id,'氷の矢印','ak',165,95,'町へ 帰る道の しるし。');
-  prop('roadArrow','氷の矢印','ak',165,95,'町へ 帰る道の しるし。模型の村の窓と 同じ、銅の金具が ついている。',{st:{ice:1},iceArrow:1,art:'arrowNear'});
+  // 四本とも同じ外形。予備は追加の銅帯で見分ける。
+  prop('roadArrow','氷の矢印','ak',165,95,'町へ 帰る道の しるし。模型の村の窓と 同じ、銅の金具が ついている。',{st:{ice:1},iceArrow:1});
   prop('wall5','壁の継ぎ目','nil',196,155,'かすかな曲線が壁をふちどっている。向こうから薪のはぜる音。',{fixed:1,noSize:1});
 
   // ---- 塔　扉と一層 ----

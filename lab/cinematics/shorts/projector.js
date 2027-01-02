@@ -106,7 +106,7 @@
     H.audio.blip=f=>{if(held)held.push(()=>H.audio.blip(f));else if(loud())blip(f);};
     H.audio.play=()=>{};
     // 長いムービーの上映は通常ムービー側で確認する。ここでは台詞だけを続ける。
-    Object.assign(H.movie,{prepare(){},show:async()=>null});
+    Object.assign(H.movie,{prepare(){},show:async()=>({reason:'skip'})});
     const act=H.castArt.cue;
     H.castArt.cue=(e,action,...rest)=>{
       const wait=match('call','cast:'+action);
@@ -139,7 +139,7 @@
   const done={
     w3c:{lessonDone:1},w4:{found:1,okeReply:1,nilsBlank:1},o1c:{doorOpen:1},o2c:{packed:1},o3b:{voice_sent:1},
     m1:{starLit:1,pale2:1,stars:[{light:1,fly:1},{light:1,fly:1},{light:1,fly:1}]},
-    q2:{copiedLight:1,catchLight:1},q4:{staff_real:1},j2:{snowclear:1,passed1:1,passed2:1},j3:{shownMagic:1},j3b:{depart:1},
+    q2:{copiedLight:1,catchLight:1},q4:{staff_real:1},j2:{passed1:1,passed2:1},j3:{shownMagic:1},j3b:{depart:1},
     j5b:{signed:1},j6b:{mirror3:1},j7:{staffWorn:1},y2:{leaveHome:1},x1:{lastDay:1},x1b:{wroteArm:1},x2:{awake:1,white_pupilB:1}
   };
   const mornings=['o1','m1','e1','j1','y1','x1','x1b','x2'];
@@ -181,6 +181,10 @@
     // 魔法をかけた直後の台本。向こうの反応は本編側で進行段階と合図から描く。
     if(['w5b','w5c','w5d'].includes(e.step))
       s.ents.lounge={marketLamp:{s:{fire:1,up:+(e.step!=='w5c')}}};
+    if(e.step==='j2'&&e.id!=='2-j2-arrow'){
+      s.ents.west=Object.fromEntries(C.ARROWS.map(k=>[k,{s:{light:1}}]));
+      if(e.run.cue==='sleigh')put('passed1');
+    }
     if((e.step==='j7'&&e.run.part==='outro')||e.step==='j7b')
       s.ents.tw7={towerLamp:{s:{fire:1,up:1}}};
     if(e.step==='x1'||e.step==='x1b')

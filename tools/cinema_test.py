@@ -111,7 +111,7 @@ def compare(browser,args):
     from PIL import Image,ImageChops
     game,lab=browser.new_page(),browser.new_page()
     game.goto(args.url)
-    for movie in ['words','departure','home']:
+    for movie in ['words','departure','home','road']:
         lab.goto(args.url.rstrip('/')+'/lab/cinematics/?movie='+movie+'&view=1')
         lab.wait_for_function('window.studio?.ready')
         game.evaluate("id=>{window.showing=HV.movie.show(id)}", movie)

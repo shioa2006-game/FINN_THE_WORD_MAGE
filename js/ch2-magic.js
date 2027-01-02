@@ -450,6 +450,8 @@
     return {
       nameplates:false, current:W.place, goal:H.story.where(), open,
       night:C.night(w),
+      west:C.openNow(w,'west')&&[...C.places.west.map,...C.places.west.landmark],
+      arrived:H.F('passed1')&&H.F('passed2'),
       travellers:w.step==='j2', lamps:C.when(w,'step>=j1'),
       lake:H.F('lake'), drifts:false, end:w.step==='xx', dawn:w.step==='y1',
       returned:Object.keys(window.WinterMaps.windows).filter(k=>H.F('back_'+k)),
@@ -536,7 +538,7 @@
         put(id,data);
       }
       if(canVisit('home'))put('home',['フィンの家',108,484]);
-      if(canVisit('west'))put('west',['町の西口',350,337]);
+      if(opt.west)put('west',['町の西口',...opt.west]);
       if(!opt.lake&&C.when(w,'step>='+C.mapArt.compass.from))put('compass',['羅針盤',92,260,92,190,108,112]);
     }
     paint();

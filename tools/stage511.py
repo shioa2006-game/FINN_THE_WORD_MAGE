@@ -167,6 +167,8 @@ def tests():
         # 西口での判定後の合図をどちらの順番でも試す。
         for first, second in [('cart','sleigh'), ('sleigh','cart')]:
             land('j2','west')
+            if not args.before:
+                page.evaluate("Ch2.ARROWS.forEach(id=>HV.world.get(id).s.light=1);HV.ui.refresh()")
             for cue in [first,second]:
                 page.evaluate("""async name=>{
                   const B=HV.winter;

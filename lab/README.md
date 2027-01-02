@@ -10,7 +10,7 @@
 
 | 公開デモ | 試作内容と案内 | 設計・制作資料 | 検証記録 |
 |---|---|---|---|
-| [ムービー制作室](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/) | [通常3作品](cinematics/README.md)・[ショート110作品](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html) | [作品一覧と試写手順](cinematics/docs/SHORTS.md) | [統合検証](../docs/phase5-13-b/README.md) |
+| [ムービー制作室](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/) | [通常4作品](cinematics/README.md)・[ショート109作品](https://shioa2006-game.github.io/FINN_THE_WORD_MAGE/lab/cinematics/shorts.html) | [作品一覧と試写手順](cinematics/docs/SHORTS.md) | [統合検証](../docs/phase5-13-b/README.md) |
 
 ## 人物と動作
 

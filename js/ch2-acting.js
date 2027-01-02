@@ -103,28 +103,34 @@
     const fall=A.beat(1500);
     H.illustrations.lineFrame=c=>caked(c,fin,calm?0:(fall()-.45)*1.8);
   };
-  A.stop={wintercart:[1256,547,1],sledge:[1014,329,.84]};
-  A.disembarking=id=>!!(id==='wintercart'?parents:maren);
+  A.stop=H.west.stop;
   A.welcome=async pose=>{
-    parents=A.beat(2170);
-    await Promise.all([pose('einar','smile',2160),pose('greta','greet',2170),pose('fin','happy',2160)]);
+    parents=A.beat(2570);
+    await Promise.all([pose('einar','smile',2570),pose('greta','greet',2570),pose('fin','happy',2570)]);
   };
   A.meet=async pose=>{
-    maren=A.beat(1810);
-    await Promise.all([pose('maren','run',2360),pose('nils','beam',2310)]);
+    maren=A.beat(1970);
+    await Promise.all([pose('maren','run',2460),pose('nils','beam',2410)]);
   };
-  // 乗り口と乗客の肩を静止画に合わせる。そりは奥から回り込み、父は踏み板から飛び降りる。
+  // 着席原画の顔の中心から逆算した足位置。父が左に抜けてから、母が手前へ降りる。
   const riders={
-    einar:[1196,593,1088,602,.625,0,.55],greta:[1258,587,925,626,.638,.23,.77],
-    maren:[1007,370,565,624,.564,0,1]
+    einar:[693,382,382,628,.53,0,.60],greta:[749,386,676,639,.56,.36,.64],
+    maren:[1263,400,1100,632,.57,0,1]
   };
   function descent(id){
-    const [x,y,u,v,z,delay,length]=riders[id], clock=id==='maren'?maren:parents;
+    const [seatX,seatY,u,v,scale,delay,length]=riders[id], blue=id==='maren',clock=blue?maren:parents;
+    const [cx,cy,k]=H.west.dock(blue,A.roadDrop());
+    const [,base,h]=H.west.dock(blue), ratio=k/h;
+    const x=cx+(seatX-cx)*ratio,y=cy+(seatY-base)*ratio,z=scale*ratio;
     const f=clock?H.clamp((clock()-delay)/length,0,1):0;
-    // 足元の基準を地面に置いたまま体だけを跳ね上げる。影と着地点を一致させる。
-    const lift=(id==='maren'?18:id==='einar'?67:39)*sin(PI*f);
-    return {x:H.lerp(x,u,ease(f)),y:H.lerp(y,v,ease(f)),z,clock,f,lift};
+    const jump=ease((f-.08)/.54),hit=Math.sin(PI*ease((f-.6)/.16));
+    const lift=(id==='einar'?73:32)*sin(PI*jump)-10*hit;
+    return {x:H.lerp(x,u,ease(f)),y:H.lerp(y,v,.62*jump+.38*ease(f)),z,clock,f,lift,hit};
   }
+  A.riding=()=>({
+    father:1-ease(descent('einar').f*9),mother:1-ease(descent('greta').f*9),
+    maren:1-ease(descent('maren').f*9)
+  });
   // 夜明けの直後に場面を再構築しても、腰と椅子は同じ支点に戻す。
   const seatX=1190;
   const finalPose=()=>w.F('dawn')?1:0;
@@ -207,16 +213,21 @@
       }
     }
     if(W.place==='west'&&w.step==='j2'&&riders[a.id]){
-      const {z,clock,f,lift}=descent(a.id);
-      if(!clock)return true;
-      if(f<1){
-        const k=H.lerp(z/(q._k||1),1,ease(f));
-        at(g,0,-lift/(q._k||1),k,-.07*sin(PI*f),()=>{
-          g.beginPath();g.rect(-149,-343,298,175+168*ease(f*2.3));g.clip();
-          // 既存の駆け足の膝と腕を使い、父は踏み板を蹴る一歩を大きくする。
-          WinterPeople.draw(g,a.id,a.id==='einar'?1.33*f:2.3*f,'run');
-        });return true;
+      const {z,clock,f,lift,hit}=descent(a.id);
+      if(!clock||!f)return true;
+      if(f>=1){
+        // 台詞を待つ間も到着時の笑顔を保つ。
+        WinterPeople.draw(g,a.id,2.57+.19*sin(t*2),a.id==='einar'?'smile':'greet');
+        return true;
       }
+      const k=H.lerp(z/(q._k||1),1,ease(f*1.22));
+      at(g,0,-lift/(q._k||1),[k,k*(1-.06*hit)],.11*sin(PI*f),()=>{
+        g.globalAlpha*=ease(f*9);
+        g.beginPath();g.rect(-165,-354,330,235+128*ease(f*4.5));g.clip();
+        WinterPeople.draw(g,a.id,2.52*f,'run');
+      });
+      if(hit>0)for(let i=-3;i<=3;i++)e(g,i*14,-hit*(10+9*cos(i*8)),hit*7,hit*4,'#f2fcffcb');
+      return true;
     }
     return false;
   };

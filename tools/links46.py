@@ -107,8 +107,11 @@ def main():
             for href in MARKDOWN.findall(src):
                 check(origin, href, 'Markdown')
         if ext in ('.html', '.md'):
+            # iframe の試写ページも、ブラウザ同様に base の相対位置で読む。
+            base_tag = re.search(r"""<base\b[^>]*?\bhref=["']([^"']+)""", src, re.I) if ext == '.html' else None
+            base = posix.join(posix.dirname(origin), base_tag[1]) if base_tag else None
             for href in HTML.findall(src):
-                check(origin, href, 'HTML')
+                check(origin, href, 'HTML', base)
         if ext in ('.html', '.css'):
             for href in CSS.findall(src):
                 if not href.startswith('#'):
@@ -121,7 +124,7 @@ def main():
                 if href.startswith('#') or '${' in href.split('?')[0]:
                     continue
                 base = posix.dirname(origin)
-                if origin == 'lab/magic-polish-phase4-3/gallery/app.js':
+                if origin in ('lab/magic-polish-phase4-3/gallery/app.js', 'lab/cinematics/studio/shorts.js'):
                     base = posix.dirname(base)
                 check(origin, href, 'JS', base)
         if origin == 'lab/character-art/motion.js':
@@ -137,7 +140,7 @@ def main():
                 if href == 'js/watch.js' and origin == 'lab/magic-polish-phase4-3/tools/trial.py':
                     continue  # 試験用コピーに同じスクリプトが生成
                 base = origin.split('/tools/')[0] if '/tools/' in origin else ''
-                if href.startswith(('js/', 'lab/', '/lab/', 'css/')):
+                if href.startswith(('/', 'js/', 'lab/', 'css/')):
                     base = ''
                 elif href == 'sheet.html':
                     base = 'tools'

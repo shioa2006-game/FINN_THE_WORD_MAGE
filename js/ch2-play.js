@@ -260,7 +260,7 @@
           G.poke(e,.08,L.EV[ev]?.bad?5:0);H.fx.ev(ev,H.objects.impact(e));
         }
         if(e.d.bell&&!e.s.hid)moving.push(B.ring(e));
-        if(ev==='spare'&&e.replacing==null)moving.push(B.art.replaceArrow(e));
+        if(ev==='spare'&&e.replacing==null)moving.push(B.art.replaceArrow(e, ['sana','gran'].includes(r.tok?.w)));
         if(C.SHADES.includes(e.id)&&ev==='reveal'&&C.when(w,C.leftover.shade.if)){
           set('shade_'+e.id);S.shade[e.id]=1;
         }

@@ -1508,136 +1508,132 @@
 {"id":"ch02-03686","part":"OPTIONAL","group":"things","tag":"thing.starPaper","kind":"説明","who":"","mood":"","alias":"","text":"銀紙と厚紙を貼り合わせた星。火を近づけると焦げそうだ。","when":"","file":"things","line":14}
 {"id":"ch02-03687","part":"OPTIONAL","group":"things","tag":"thing.featherPen","kind":"名","who":"","mood":"","alias":"","text":"浮いている羽根","when":"","file":"things","line":15}
 {"id":"ch02-03688","part":"OPTIONAL","group":"things","tag":"thing.featherPen","kind":"説明","who":"","mood":"","alias":"","text":"机の上をふわふわ。羽根の軸に、ういている字。","when":"","file":"things","line":15}
-{"id":"ch02-03689","part":"OPTIONAL","group":"things","tag":"thing.arrowNear","kind":"名","who":"","mood":"","alias":"","text":"氷の矢印","when":"","file":"things","line":17}
-{"id":"ch02-03690","part":"OPTIONAL","group":"things","tag":"thing.arrowNear","kind":"説明","who":"","mood":"","alias":"","text":"町へ 帰る道の しるし。","when":"","file":"things","line":17}
-{"id":"ch02-03691","part":"OPTIONAL","group":"things","tag":"thing.arrowFar","kind":"名","who":"","mood":"","alias":"","text":"氷の矢印","when":"","file":"things","line":18}
-{"id":"ch02-03692","part":"OPTIONAL","group":"things","tag":"thing.arrowFar","kind":"説明","who":"","mood":"","alias":"","text":"町へ 帰る道の しるし。","when":"","file":"things","line":18}
 {"id":"ch02-04093","part":"OPTIONAL","group":"things","tag":"thing.roadArrow","kind":"名","who":"","mood":"","alias":"","text":"氷の矢印","when":"","file":"things","line":17}
-{"id":"ch02-04094","part":"OPTIONAL","group":"things","tag":"thing.roadArrow","kind":"説明","who":"","mood":"","alias":"","text":"町へ 帰る道の しるし。模型の村の窓と 同じ、銅の金具が ついている。","when":"","file":"things","line":18}
-{"id":"ch02-03693","part":"OPTIONAL","group":"things","tag":"thing.wall5","kind":"名","who":"","mood":"","alias":"","text":"壁の継ぎ目","when":"","file":"things","line":19}
-{"id":"ch02-03694","part":"OPTIONAL","group":"things","tag":"thing.wall5","kind":"説明","who":"","mood":"","alias":"","text":"かすかな曲線が壁をふちどっている。向こうから薪のはぜる音。","when":"","file":"things","line":19}
-{"id":"ch02-01530","part":"OPTIONAL","group":"things","tag":"thing.towerdoor","kind":"名","who":"","mood":"","alias":"","text":"塔の扉","when":"","file":"things","line":22}
-{"id":"ch02-01531","part":"OPTIONAL","group":"things","tag":"thing.towerdoor","kind":"説明","who":"","mood":"","alias":"","text":"取っ手が ない。まんなかに、耳のような まるい もようが 一つ。","when":"","file":"things","line":22}
-{"id":"ch02-01532","part":"OPTIONAL","group":"things","tag":"thing.lostsock","kind":"名","who":"","mood":"","alias":"","text":"片方のくつ下","when":"","file":"things","line":23}
-{"id":"ch02-01533","part":"OPTIONAL","group":"things","tag":"thing.lostsock","kind":"説明","who":"","mood":"","alias":"","text":"はき口に、書きかけの「オ」。","when":"","file":"things","line":23}
-{"id":"ch02-01534","part":"OPTIONAL","group":"things","tag":"thing.lostglove","kind":"名","who":"","mood":"","alias":"","text":"片方の手袋","when":"","file":"things","line":24}
-{"id":"ch02-01535","part":"OPTIONAL","group":"things","tag":"thing.lostglove","kind":"説明","who":"","mood":"","alias":"","text":"苔の編み目。フィンの頭が、すっぽり 入る。","when":"","file":"things","line":24}
-{"id":"ch02-01536","part":"OPTIONAL","group":"things","tag":"thing.lostcrown","kind":"名","who":"","mood":"","alias":"","text":"塔の髪かざり","when":"","file":"things","line":25}
-{"id":"ch02-01537","part":"OPTIONAL","group":"things","tag":"thing.lostcrown","kind":"説明","who":"","mood":"","alias":"","text":"子どもの作った、紙と針金の 塔の列。……七本 ある。","when":"","file":"things","line":25}
-{"id":"ch02-01538","part":"OPTIONAL","group":"things","tag":"thing.lostflute","kind":"名","who":"","mood":"","alias":"","text":"木の笛","when":"","file":"things","line":26}
-{"id":"ch02-01539","part":"OPTIONAL","group":"things","tag":"thing.lostflute","kind":"説明","who":"","mood":"","alias":"","text":"パンの形。吹くと「ぷう」と 鳴る。","when":"","file":"things","line":26}
-{"id":"ch02-01540","part":"OPTIONAL","group":"things","tag":"thing.lostlens","kind":"名","who":"","mood":"","alias":"","text":"片眼鏡","when":"","file":"things","line":27}
-{"id":"ch02-01541","part":"OPTIONAL","group":"things","tag":"thing.lostlens","kind":"説明","who":"","mood":"","alias":"","text":"のぞくと、どこかで「しーっ」と 言う。","when":"","file":"things","line":27}
-{"id":"ch02-01542","part":"OPTIONAL","group":"things","tag":"thing.losthammer","kind":"名","who":"","mood":"","alias":"","text":"金づち","when":"","file":"things","line":28}
-{"id":"ch02-01543","part":"OPTIONAL","group":"things","tag":"thing.losthammer","kind":"説明","who":"","mood":"","alias":"","text":"柄に ほってある。「高いところ きんし」","when":"","file":"things","line":28}
-{"id":"ch02-01544","part":"OPTIONAL","group":"things","tag":"thing.lostreel","kind":"名","who":"","mood":"","alias":"","text":"凧の糸まき","when":"","file":"things","line":29}
-{"id":"ch02-01545","part":"OPTIONAL","group":"things","tag":"thing.lostreel","kind":"説明","who":"","mood":"","alias":"","text":"名前が 半分だけ ほってある。海の においが する。","when":"","file":"things","line":29}
-{"id":"ch02-01546","part":"OPTIONAL","group":"things","tag":"thing.lostspoon","kind":"名","who":"","mood":"","alias":"","text":"花のスプーン","when":"","file":"things","line":30}
-{"id":"ch02-01547","part":"OPTIONAL","group":"things","tag":"thing.lostspoon","kind":"説明","who":"","mood":"","alias":"","text":"柄の先に、小さな花の ほりもの。よく 使いこんである。","when":"","file":"things","line":30}
-{"id":"ch02-01548","part":"OPTIONAL","group":"things","tag":"thing.vialrow","kind":"名","who":"","mood":"","alias":"","text":"前髪のしるしの 小びん","when":"","file":"things","line":33}
-{"id":"ch02-01549","part":"OPTIONAL","group":"things","tag":"thing.vialrow","kind":"説明","who":"","mood":"","alias":"","text":"棚の一列が、まるごと 金色の前髪の印。二十六本。","when":"","file":"things","line":33}
-{"id":"ch02-01550","part":"OPTIONAL","group":"things","tag":"thing.vialbread","kind":"名","who":"","mood":"","alias":"","text":"粉のついた 小びん","when":"","file":"things","line":34}
-{"id":"ch02-01551","part":"OPTIONAL","group":"things","tag":"thing.vialbread","kind":"説明","who":"","mood":"","alias":"","text":"札の字は「ほんとうは、」。ふたに、パン粉が ついている。","when":"","file":"things","line":34}
-{"id":"ch02-01552","part":"OPTIONAL","group":"things","tag":"thing.vialseven","kind":"名","who":"","mood":"","alias":"","text":"古い 小びん","when":"","file":"things","line":35}
-{"id":"ch02-01553","part":"OPTIONAL","group":"things","tag":"thing.vialseven","kind":"説明","who":"","mood":"","alias":"","text":"札の字は「ほんとうは、」。ふたの蝋に、塔が 七本 おしてある。","when":"","file":"things","line":35}
-{"id":"ch02-01554","part":"OPTIONAL","group":"things","tag":"thing.vialsea","kind":"名","who":"","mood":"","alias":"","text":"潮のしみた 小びん","when":"","file":"things","line":36}
-{"id":"ch02-01555","part":"OPTIONAL","group":"things","tag":"thing.vialsea","kind":"説明","who":"","mood":"","alias":"","text":"札の字は「ほんとうは、」。ひもの結びかたが、船の綱と おなじだ。","when":"","file":"things","line":36}
-{"id":"ch02-01556","part":"OPTIONAL","group":"things","tag":"thing.vialhush","kind":"名","who":"","mood":"","alias":"","text":"札のない 小びん","when":"","file":"things","line":37}
-{"id":"ch02-01557","part":"OPTIONAL","group":"things","tag":"thing.vialhush","kind":"説明","who":"","mood":"","alias":"","text":"ふたの内がわで、だれかが 小さく 息をすった。……それきり。","when":"","file":"things","line":37}
-{"id":"ch02-01558","part":"OPTIONAL","group":"things","tag":"thing.bell1","kind":"名","who":"","mood":"","alias":"","text":"一の鐘","when":"","file":"things","line":41}
-{"id":"ch02-01559","part":"OPTIONAL","group":"things","tag":"thing.bell1","kind":"説明","who":"","mood":"","alias":"","text":"いちばん うすい段の 上に つってある。","when":"","file":"things","line":41}
-{"id":"ch02-01560","part":"OPTIONAL","group":"things","tag":"thing.bell2","kind":"名","who":"","mood":"","alias":"","text":"二の鐘","when":"","file":"things","line":42}
-{"id":"ch02-01561","part":"OPTIONAL","group":"things","tag":"thing.bell2","kind":"説明","who":"","mood":"","alias":"","text":"二ばんめに うすい段の 上に つってある。","when":"","file":"things","line":42}
-{"id":"ch02-01562","part":"OPTIONAL","group":"things","tag":"thing.bell3","kind":"名","who":"","mood":"","alias":"","text":"三の鐘","when":"","file":"things","line":43}
-{"id":"ch02-01563","part":"OPTIONAL","group":"things","tag":"thing.bell3","kind":"説明","who":"","mood":"","alias":"","text":"三ばんめの段の 上に つってある。","when":"","file":"things","line":43}
-{"id":"ch02-01564","part":"OPTIONAL","group":"things","tag":"thing.bell4","kind":"名","who":"","mood":"","alias":"","text":"四の鐘","when":"","file":"things","line":44}
-{"id":"ch02-01565","part":"OPTIONAL","group":"things","tag":"thing.bell4","kind":"説明","who":"","mood":"","alias":"","text":"いちばん あつい段の 上に つってある。","when":"","file":"things","line":44}
-{"id":"ch02-01566","part":"OPTIONAL","group":"things","tag":"thing.bell5","kind":"名","who":"","mood":"","alias":"","text":"五つ目の鐘","when":"","file":"things","line":45}
-{"id":"ch02-01567","part":"OPTIONAL","group":"things","tag":"thing.bell5","kind":"説明","who":"","mood":"","alias":"","text":"段の印が、すりきれて 読めない。……どの高さが 正しいのだろう。","when":"","file":"things","line":45}
-{"id":"ch02-01568","part":"OPTIONAL","group":"things","tag":"thing.bellbeam","kind":"名","who":"","mood":"","alias":"","text":"鐘つり台","when":"","file":"things","line":46}
-{"id":"ch02-01569","part":"OPTIONAL","group":"things","tag":"thing.bellbeam","kind":"説明","who":"","mood":"","alias":"","text":"ほってある。「息をするものには、はじめから書いてある」","when":"","file":"things","line":46}
-{"id":"ch02-01570","part":"OPTIONAL","group":"things","tag":"thing.housea","kind":"名","who":"","mood":"","alias":"","text":"模型の家","when":"","file":"things","line":50}
-{"id":"ch02-01571","part":"OPTIONAL","group":"things","tag":"thing.housea","kind":"説明","who":"","mood":"","alias":"","text":"手のひらに のる家。のぞくと、食卓に いすが 並んでいる。……人の数より、一つ 多い。","when":"","file":"things","line":50}
-{"id":"ch02-01572","part":"OPTIONAL","group":"things","tag":"thing.houseb","kind":"名","who":"","mood":"","alias":"","text":"模型の 二階家","when":"","file":"things","line":51}
-{"id":"ch02-01573","part":"OPTIONAL","group":"things","tag":"thing.houseb","kind":"説明","who":"","mood":"","alias":"","text":"二階の窓に、小さな小さな カーテン。食卓の いすは、やっぱり 一つ 多い。","when":"","file":"things","line":51}
-{"id":"ch02-01574","part":"OPTIONAL","group":"things","tag":"thing.housec","kind":"名","who":"","mood":"","alias":"","text":"模型の 船小屋","when":"","file":"things","line":52}
-{"id":"ch02-01575","part":"OPTIONAL","group":"things","tag":"thing.housec","kind":"説明","who":"","mood":"","alias":"","text":"船が 一そう 入る家。いすが 一つ、海のほうを 向いている。","when":"","file":"things","line":52}
-{"id":"ch02-01576","part":"OPTIONAL","group":"things","tag":"thing.everflame","kind":"名","who":"","mood":"","alias":"","text":"消えないろうそく","when":"","file":"things","line":53}
-{"id":"ch02-01577","part":"OPTIONAL","group":"things","tag":"thing.everflame","kind":"説明","who":"","mood":"","alias":"","text":"蝋が へっていない。「ひ」と「ひかり」、二つの字が 書いてある。","when":"","file":"things","line":53}
-{"id":"ch02-01578","part":"OPTIONAL","group":"things","tag":"thing.basin","kind":"名","who":"","mood":"","alias":"","text":"石の水盤","when":"","file":"things","line":54}
-{"id":"ch02-01579","part":"OPTIONAL","group":"things","tag":"thing.basin","kind":"説明","who":"","mood":"","alias":"","text":"水の中に、ろうそくが もう一本 ともっている。……うつっているだけだ。","when":"","file":"things","line":54}
-{"id":"ch02-01580","part":"OPTIONAL","group":"things","tag":"thing.oldmirror","kind":"名","who":"","mood":"","alias":"","text":"立てかけた 古い鏡","when":"","file":"things","line":57}
-{"id":"ch02-01581","part":"OPTIONAL","group":"things","tag":"thing.oldmirror","kind":"説明","who":"","mood":"","alias":"","text":"鏡の中に、杖が 一本 立てかけてある。鏡の前には、なにも ない。","when":"","file":"things","line":57}
-{"id":"ch02-01582","part":"OPTIONAL","group":"things","tag":"thing.roundtable","kind":"名","who":"","mood":"","alias":"","text":"円い卓","when":"","file":"things","line":58}
-{"id":"ch02-01583","part":"OPTIONAL","group":"things","tag":"thing.roundtable","kind":"説明","who":"","mood":"","alias":"","text":"まんなかが すりへって、七つの くぼみが ある。","when":"","file":"things","line":58}
-{"id":"ch02-01584","part":"OPTIONAL","group":"things","tag":"thing.sevenchair","kind":"名","who":"","mood":"","alias":"","text":"塔のしるしの いす","when":"","file":"things","line":59}
-{"id":"ch02-01585","part":"OPTIONAL","group":"things","tag":"thing.sevenchair","kind":"説明","who":"","mood":"","alias":"","text":"背もたれに、塔の しるし。","when":"","file":"things","line":59}
-{"id":"ch02-01586","part":"OPTIONAL","group":"things","tag":"thing.halfpaper","kind":"名","who":"","mood":"","alias":"","text":"約束の紙","when":"","file":"things","line":60}
-{"id":"ch02-01587","part":"OPTIONAL","group":"things","tag":"thing.halfpaper","kind":"説明","who":"","mood":"","alias":"","text":"端から「お客の間」と読める。","when":"","file":"things","line":60}
-{"id":"ch02-01588","part":"OPTIONAL","group":"things","tag":"thing.seventea","kind":"名","who":"","mood":"","alias":"","text":"七つの茶わん","when":"","file":"things","line":61}
-{"id":"ch02-01589","part":"OPTIONAL","group":"things","tag":"thing.seventea","kind":"説明","who":"","mood":"","alias":"","text":"まだ 湯気が 立っている。だれも、口を つけていない。","when":"","file":"things","line":61}
-{"id":"ch02-01590","part":"OPTIONAL","group":"things","tag":"thing.guestbook","kind":"名","who":"","mood":"","alias":"","text":"来客の帳面","when":"","file":"things","line":62}
-{"id":"ch02-01591","part":"OPTIONAL","group":"things","tag":"thing.guestbook","kind":"説明","who":"","mood":"","alias":"","text":"古い名前は、にじんで 読めない。新しい ページは、まっしろだ。","when":"","file":"things","line":62}
-{"id":"ch02-01592","part":"OPTIONAL","group":"things","tag":"thing.lampwindow","kind":"名","who":"","mood":"","alias":"","text":"道の灯り","when":"","file":"things","line":63}
-{"id":"ch02-01593","part":"OPTIONAL","group":"things","tag":"thing.lampwindow","kind":"説明","who":"","mood":"","alias":"","text":"雪で道を見失っても、この灯りだけは遠くから見える。","when":"","file":"things","line":63}
-{"id":"ch02-01594","part":"OPTIONAL","group":"things","tag":"thing.greatmirror","kind":"名","who":"","mood":"","alias":"","text":"塔の 大鏡","when":"","file":"things","line":64}
-{"id":"ch02-01595","part":"OPTIONAL","group":"things","tag":"thing.greatmirror","kind":"説明","who":"","mood":"","alias":"","text":"灯りと 窓を うつしている。……その前に 立っているはずの人だけ、うつっていない。","when":"","file":"things","line":64}
-{"id":"ch02-01596","part":"OPTIONAL","group":"things","tag":"thing.greyletters","kind":"名","who":"","mood":"","alias":"","text":"灰色の 小さな字","when":"","file":"things","line":65}
-{"id":"ch02-01597","part":"OPTIONAL","group":"things","tag":"thing.greyletters","kind":"説明","who":"","mood":"","alias":"","text":"窓辺に、ひと山。まるくなって、眠っているようだ。","when":"","file":"things","line":65}
-{"id":"ch02-01598","part":"OPTIONAL","group":"things","tag":"thing.iceboat","kind":"名","who":"","mood":"","alias":"","text":"小舟","when":"","file":"things","line":68}
-{"id":"ch02-01599","part":"OPTIONAL","group":"things","tag":"thing.iceboat","kind":"説明","who":"","mood":"","alias":"","text":"氷の中に、小舟が うつっている。氷の上には、なにも ない。","when":"","file":"things","line":68}
-{"id":"ch02-01600","part":"OPTIONAL","group":"things","tag":"thing.icehole","kind":"名","who":"","mood":"","alias":"","text":"釣りの穴","when":"","file":"things","line":69}
-{"id":"ch02-01601","part":"OPTIONAL","group":"things","tag":"thing.icehole","kind":"説明","who":"","mood":"","alias":"","text":"まるく あけた穴。ヘーゲル先生の いすと、読みかけの本。糸は、たれていない。","when":"","file":"things","line":69}
-{"id":"ch02-01602","part":"OPTIONAL","group":"things","tag":"thing.sledge","kind":"名","who":"","mood":"","alias":"","text":"紺の そり","when":"","file":"things","line":70}
-{"id":"ch02-01603","part":"OPTIONAL","group":"things","tag":"thing.sledge","kind":"説明","who":"","mood":"","alias":"","text":"マーレンさんの そり。トナカイが 一頭。薬箱が きっちり つんである。","when":"","file":"things","line":70}
-{"id":"ch02-01604","part":"OPTIONAL","group":"things","tag":"thing.iceblock","kind":"名","who":"","mood":"","alias":"","text":"氷の かたまり","when":"","file":"things","line":71}
-{"id":"ch02-01605","part":"OPTIONAL","group":"things","tag":"thing.iceblock","kind":"説明","who":"","mood":"","alias":"","text":"切りだした まま 忘れられた 氷。中に、泡が 一列 ならんでいる。","when":"","file":"things","line":71}
-{"id":"ch02-01606","part":"OPTIONAL","group":"things","tag":"thing.wintercart","kind":"名","who":"","mood":"","alias":"","text":"赤い帆布の そり","when":"","file":"things","line":72}
-{"id":"ch02-01607","part":"OPTIONAL","group":"things","tag":"thing.wintercart","kind":"説明","who":"","mood":"","alias":"","text":"港から来た、父さんと 母さんの そり。船の板で なおしてある。トナカイが 一頭。","when":"","file":"things","line":72}
-{"id":"ch02-01608","part":"OPTIONAL","group":"things","tag":"thing.homehearth","kind":"名","who":"","mood":"","alias":"","text":"炉","when":"","file":"things","line":75}
-{"id":"ch02-01609","part":"OPTIONAL","group":"things","tag":"thing.homehearth","kind":"説明","who":"","mood":"","alias":"","text":"自在かぎに、なべが つってある。火のそばの石が、三人ぶん すりへっている。","when":"","file":"things","line":75}
-{"id":"ch02-01610","part":"OPTIONAL","group":"things","tag":"thing.grandchair","kind":"名","who":"","mood":"","alias":"","text":"じいちゃんの いす","when":"","file":"things","line":76}
-{"id":"ch02-01611","part":"OPTIONAL","group":"things","tag":"thing.grandchair","kind":"説明","who":"","mood":"","alias":"","text":"ひじかけの 右だけ、つやつやしている。","when":"","file":"things","line":76}
-{"id":"ch02-01612","part":"OPTIONAL","group":"things","tag":"thing.oneseat","kind":"名","who":"","mood":"","alias":"","text":"だれの席でもない いす","when":"","file":"things","line":77}
-{"id":"ch02-01613","part":"OPTIONAL","group":"things","tag":"thing.oneseat","kind":"説明","who":"","mood":"","alias":"","text":"むかしから ここにある。どうして 置いてあるのか、じいちゃんも 知らない。","when":"","file":"things","line":77}
-{"id":"ch02-01614","part":"OPTIONAL","group":"things","tag":"thing.heightpost","kind":"名","who":"","mood":"","alias":"","text":"背くらべの 柱","when":"","file":"things","line":78}
-{"id":"ch02-01615","part":"OPTIONAL","group":"things","tag":"thing.heightpost","kind":"説明","who":"","mood":"","alias":"","text":"「フィン 六つ」「ティルダ 三つ」……いちばん上に、「じいちゃん（ちぢんだ）」。","when":"","file":"things","line":78}
-{"id":"ch02-01616","part":"OPTIONAL","group":"things","tag":"thing.taggedpot","kind":"名","who":"","mood":"","alias":"","text":"なべ","when":"","file":"things","line":75}
-{"id":"ch02-01617","part":"OPTIONAL","group":"things","tag":"thing.taggedpot","kind":"説明","who":"","mood":"","alias":"","text":"「なべ」と、ティルダの字の札。ぐつぐつ いっている。","when":"","file":"things","line":79}
-{"id":"ch02-01618","part":"OPTIONAL","group":"things","tag":"thing.wallclock","kind":"名","who":"","mood":"","alias":"","text":"とけい","when":"","file":"things","line":80}
-{"id":"ch02-01619","part":"OPTIONAL","group":"things","tag":"thing.wallclock","kind":"説明","who":"","mood":"","alias":"","text":"「とけい」と、ティルダの字の札。ふりこが 止まっている。","when":"","file":"things","line":80}
-{"id":"ch02-01622","part":"OPTIONAL","group":"things","tag":"thing.frostpane","kind":"名","who":"","mood":"","alias":"","text":"霜の窓","when":"","file":"things","line":83}
-{"id":"ch02-01623","part":"OPTIONAL","group":"things","tag":"thing.frostpane","kind":"説明","who":"","mood":"","alias":"","text":"霜の花が、びっしり。……一つだけ、花ではない かたちが ある。","when":"","file":"things","line":83}
-{"id":"ch02-01624","part":"OPTIONAL","group":"things","tag":"thing.laundry","kind":"名","who":"","mood":"","alias":"","text":"ソファの毛布","when":"","file":"things","line":84}
-{"id":"ch02-01625","part":"OPTIONAL","group":"things","tag":"thing.laundry","kind":"説明","who":"","mood":"","alias":"","text":"……ゆっくり、上がったり 下がったり している。はしから、髪がひと房。","when":"","file":"things","line":84}
-{"id":"ch02-01626","part":"OPTIONAL","group":"things","tag":"thing.bonebox","kind":"名","who":"","mood":"","alias":"","text":"標本の箱","when":"","file":"things","line":85}
-{"id":"ch02-01627","part":"OPTIONAL","group":"things","tag":"thing.bonebox","kind":"説明","who":"","mood":"","alias":"","text":"「骨・われもの」。わらを つめた、そっくりな 木箱。","when":"","file":"things","line":85}
-{"id":"ch02-01628","part":"OPTIONAL","group":"things","tag":"thing.icefountain","kind":"名","who":"","mood":"","alias":"","text":"凍った 噴水","when":"","file":"things","line":86}
-{"id":"ch02-01629","part":"OPTIONAL","group":"things","tag":"thing.icefountain","kind":"説明","who":"","mood":"","alias":"","text":"水しぶきの かたちのまま、凍っている。中に、霜の窓と おなじ字。","when":"","file":"things","line":86}
-{"id":"ch02-01630","part":"OPTIONAL","group":"things","tag":"thing.snowheap","kind":"名","who":"","mood":"","alias":"","text":"雪かきの山","when":"","file":"things","line":87}
-{"id":"ch02-01631","part":"OPTIONAL","group":"things","tag":"thing.snowheap","kind":"説明","who":"","mood":"","alias":"","text":"だれかが かきよせた 雪。道が せまくなっている。","when":"","file":"things","line":87}
-{"id":"ch02-01632","part":"OPTIONAL","group":"things","tag":"thing.snowman","kind":"名","who":"","mood":"","alias":"","text":"雪だるま","when":"","file":"things","line":88}
-{"id":"ch02-01633","part":"OPTIONAL","group":"things","tag":"thing.snowman","kind":"説明","who":"","mood":"","alias":"","text":"六つと、一つ。どれも、顔が ちがう。","when":"","file":"things","line":88}
-{"id":"ch02-01634","part":"OPTIONAL","group":"things","tag":"thing.snowwork","kind":"名","who":"","mood":"","alias":"","text":"広場の 雪の山","when":"","file":"things","line":89}
-{"id":"ch02-01635","part":"OPTIONAL","group":"things","tag":"thing.snowwork","kind":"説明","who":"","mood":"","alias":"","text":"雪像くらべの 雪。三つまで 言葉を かけて、作品にする。","when":"","file":"things","line":89}
-{"id":"ch02-01636","part":"OPTIONAL","group":"things","tag":"thing.feastseat","kind":"名","who":"","mood":"","alias":"","text":"だれも すわらない席","when":"","file":"things","line":90}
-{"id":"ch02-01637","part":"OPTIONAL","group":"things","tag":"thing.feastseat","kind":"説明","who":"","mood":"","alias":"","text":"いすと、皿と、灯りが 一つ。来られなかった人の席。","when":"","file":"things","line":90}
-{"id":"ch02-01638","part":"OPTIONAL","group":"things","tag":"thing.icefall","kind":"名","who":"","mood":"","alias":"","text":"氷の柱","when":"","file":"things","line":91}
-{"id":"ch02-01639","part":"OPTIONAL","group":"things","tag":"thing.icefall","kind":"説明","who":"","mood":"","alias":"","text":"滝が、半分だけ 凍っている。奥に、霜の窓と おなじ字。うらに、だれかが ぬぐった あと。","when":"","file":"things","line":91}
+{"id":"ch02-04094","part":"OPTIONAL","group":"things","tag":"thing.roadArrow","kind":"説明","who":"","mood":"","alias":"","text":"町へ 帰る道の しるし。模型の村の窓と 同じ、銅の金具が ついている。","when":"","file":"things","line":17}
+{"id":"ch02-03693","part":"OPTIONAL","group":"things","tag":"thing.wall5","kind":"名","who":"","mood":"","alias":"","text":"壁の継ぎ目","when":"","file":"things","line":18}
+{"id":"ch02-03694","part":"OPTIONAL","group":"things","tag":"thing.wall5","kind":"説明","who":"","mood":"","alias":"","text":"かすかな曲線が壁をふちどっている。向こうから薪のはぜる音。","when":"","file":"things","line":18}
+{"id":"ch02-01530","part":"OPTIONAL","group":"things","tag":"thing.towerdoor","kind":"名","who":"","mood":"","alias":"","text":"塔の扉","when":"","file":"things","line":21}
+{"id":"ch02-01531","part":"OPTIONAL","group":"things","tag":"thing.towerdoor","kind":"説明","who":"","mood":"","alias":"","text":"取っ手が ない。まんなかに、耳のような まるい もようが 一つ。","when":"","file":"things","line":21}
+{"id":"ch02-01532","part":"OPTIONAL","group":"things","tag":"thing.lostsock","kind":"名","who":"","mood":"","alias":"","text":"片方のくつ下","when":"","file":"things","line":22}
+{"id":"ch02-01533","part":"OPTIONAL","group":"things","tag":"thing.lostsock","kind":"説明","who":"","mood":"","alias":"","text":"はき口に、書きかけの「オ」。","when":"","file":"things","line":22}
+{"id":"ch02-01534","part":"OPTIONAL","group":"things","tag":"thing.lostglove","kind":"名","who":"","mood":"","alias":"","text":"片方の手袋","when":"","file":"things","line":23}
+{"id":"ch02-01535","part":"OPTIONAL","group":"things","tag":"thing.lostglove","kind":"説明","who":"","mood":"","alias":"","text":"苔の編み目。フィンの頭が、すっぽり 入る。","when":"","file":"things","line":23}
+{"id":"ch02-01536","part":"OPTIONAL","group":"things","tag":"thing.lostcrown","kind":"名","who":"","mood":"","alias":"","text":"塔の髪かざり","when":"","file":"things","line":24}
+{"id":"ch02-01537","part":"OPTIONAL","group":"things","tag":"thing.lostcrown","kind":"説明","who":"","mood":"","alias":"","text":"子どもの作った、紙と針金の 塔の列。……七本 ある。","when":"","file":"things","line":24}
+{"id":"ch02-01538","part":"OPTIONAL","group":"things","tag":"thing.lostflute","kind":"名","who":"","mood":"","alias":"","text":"木の笛","when":"","file":"things","line":25}
+{"id":"ch02-01539","part":"OPTIONAL","group":"things","tag":"thing.lostflute","kind":"説明","who":"","mood":"","alias":"","text":"パンの形。吹くと「ぷう」と 鳴る。","when":"","file":"things","line":25}
+{"id":"ch02-01540","part":"OPTIONAL","group":"things","tag":"thing.lostlens","kind":"名","who":"","mood":"","alias":"","text":"片眼鏡","when":"","file":"things","line":26}
+{"id":"ch02-01541","part":"OPTIONAL","group":"things","tag":"thing.lostlens","kind":"説明","who":"","mood":"","alias":"","text":"のぞくと、どこかで「しーっ」と 言う。","when":"","file":"things","line":26}
+{"id":"ch02-01542","part":"OPTIONAL","group":"things","tag":"thing.losthammer","kind":"名","who":"","mood":"","alias":"","text":"金づち","when":"","file":"things","line":27}
+{"id":"ch02-01543","part":"OPTIONAL","group":"things","tag":"thing.losthammer","kind":"説明","who":"","mood":"","alias":"","text":"柄に ほってある。「高いところ きんし」","when":"","file":"things","line":27}
+{"id":"ch02-01544","part":"OPTIONAL","group":"things","tag":"thing.lostreel","kind":"名","who":"","mood":"","alias":"","text":"凧の糸まき","when":"","file":"things","line":28}
+{"id":"ch02-01545","part":"OPTIONAL","group":"things","tag":"thing.lostreel","kind":"説明","who":"","mood":"","alias":"","text":"名前が 半分だけ ほってある。海の においが する。","when":"","file":"things","line":28}
+{"id":"ch02-01546","part":"OPTIONAL","group":"things","tag":"thing.lostspoon","kind":"名","who":"","mood":"","alias":"","text":"花のスプーン","when":"","file":"things","line":29}
+{"id":"ch02-01547","part":"OPTIONAL","group":"things","tag":"thing.lostspoon","kind":"説明","who":"","mood":"","alias":"","text":"柄の先に、小さな花の ほりもの。よく 使いこんである。","when":"","file":"things","line":29}
+{"id":"ch02-01548","part":"OPTIONAL","group":"things","tag":"thing.vialrow","kind":"名","who":"","mood":"","alias":"","text":"前髪のしるしの 小びん","when":"","file":"things","line":32}
+{"id":"ch02-01549","part":"OPTIONAL","group":"things","tag":"thing.vialrow","kind":"説明","who":"","mood":"","alias":"","text":"棚の一列が、まるごと 金色の前髪の印。二十六本。","when":"","file":"things","line":32}
+{"id":"ch02-01550","part":"OPTIONAL","group":"things","tag":"thing.vialbread","kind":"名","who":"","mood":"","alias":"","text":"粉のついた 小びん","when":"","file":"things","line":33}
+{"id":"ch02-01551","part":"OPTIONAL","group":"things","tag":"thing.vialbread","kind":"説明","who":"","mood":"","alias":"","text":"札の字は「ほんとうは、」。ふたに、パン粉が ついている。","when":"","file":"things","line":33}
+{"id":"ch02-01552","part":"OPTIONAL","group":"things","tag":"thing.vialseven","kind":"名","who":"","mood":"","alias":"","text":"古い 小びん","when":"","file":"things","line":34}
+{"id":"ch02-01553","part":"OPTIONAL","group":"things","tag":"thing.vialseven","kind":"説明","who":"","mood":"","alias":"","text":"札の字は「ほんとうは、」。ふたの蝋に、塔が 七本 おしてある。","when":"","file":"things","line":34}
+{"id":"ch02-01554","part":"OPTIONAL","group":"things","tag":"thing.vialsea","kind":"名","who":"","mood":"","alias":"","text":"潮のしみた 小びん","when":"","file":"things","line":35}
+{"id":"ch02-01555","part":"OPTIONAL","group":"things","tag":"thing.vialsea","kind":"説明","who":"","mood":"","alias":"","text":"札の字は「ほんとうは、」。ひもの結びかたが、船の綱と おなじだ。","when":"","file":"things","line":35}
+{"id":"ch02-01556","part":"OPTIONAL","group":"things","tag":"thing.vialhush","kind":"名","who":"","mood":"","alias":"","text":"札のない 小びん","when":"","file":"things","line":36}
+{"id":"ch02-01557","part":"OPTIONAL","group":"things","tag":"thing.vialhush","kind":"説明","who":"","mood":"","alias":"","text":"ふたの内がわで、だれかが 小さく 息をすった。……それきり。","when":"","file":"things","line":36}
+{"id":"ch02-01558","part":"OPTIONAL","group":"things","tag":"thing.bell1","kind":"名","who":"","mood":"","alias":"","text":"一の鐘","when":"","file":"things","line":40}
+{"id":"ch02-01559","part":"OPTIONAL","group":"things","tag":"thing.bell1","kind":"説明","who":"","mood":"","alias":"","text":"いちばん うすい段の 上に つってある。","when":"","file":"things","line":40}
+{"id":"ch02-01560","part":"OPTIONAL","group":"things","tag":"thing.bell2","kind":"名","who":"","mood":"","alias":"","text":"二の鐘","when":"","file":"things","line":41}
+{"id":"ch02-01561","part":"OPTIONAL","group":"things","tag":"thing.bell2","kind":"説明","who":"","mood":"","alias":"","text":"二ばんめに うすい段の 上に つってある。","when":"","file":"things","line":41}
+{"id":"ch02-01562","part":"OPTIONAL","group":"things","tag":"thing.bell3","kind":"名","who":"","mood":"","alias":"","text":"三の鐘","when":"","file":"things","line":42}
+{"id":"ch02-01563","part":"OPTIONAL","group":"things","tag":"thing.bell3","kind":"説明","who":"","mood":"","alias":"","text":"三ばんめの段の 上に つってある。","when":"","file":"things","line":42}
+{"id":"ch02-01564","part":"OPTIONAL","group":"things","tag":"thing.bell4","kind":"名","who":"","mood":"","alias":"","text":"四の鐘","when":"","file":"things","line":43}
+{"id":"ch02-01565","part":"OPTIONAL","group":"things","tag":"thing.bell4","kind":"説明","who":"","mood":"","alias":"","text":"いちばん あつい段の 上に つってある。","when":"","file":"things","line":43}
+{"id":"ch02-01566","part":"OPTIONAL","group":"things","tag":"thing.bell5","kind":"名","who":"","mood":"","alias":"","text":"五つ目の鐘","when":"","file":"things","line":44}
+{"id":"ch02-01567","part":"OPTIONAL","group":"things","tag":"thing.bell5","kind":"説明","who":"","mood":"","alias":"","text":"段の印が、すりきれて 読めない。……どの高さが 正しいのだろう。","when":"","file":"things","line":44}
+{"id":"ch02-01568","part":"OPTIONAL","group":"things","tag":"thing.bellbeam","kind":"名","who":"","mood":"","alias":"","text":"鐘つり台","when":"","file":"things","line":45}
+{"id":"ch02-01569","part":"OPTIONAL","group":"things","tag":"thing.bellbeam","kind":"説明","who":"","mood":"","alias":"","text":"ほってある。「息をするものには、はじめから書いてある」","when":"","file":"things","line":45}
+{"id":"ch02-01570","part":"OPTIONAL","group":"things","tag":"thing.housea","kind":"名","who":"","mood":"","alias":"","text":"模型の家","when":"","file":"things","line":49}
+{"id":"ch02-01571","part":"OPTIONAL","group":"things","tag":"thing.housea","kind":"説明","who":"","mood":"","alias":"","text":"手のひらに のる家。のぞくと、食卓に いすが 並んでいる。……人の数より、一つ 多い。","when":"","file":"things","line":49}
+{"id":"ch02-01572","part":"OPTIONAL","group":"things","tag":"thing.houseb","kind":"名","who":"","mood":"","alias":"","text":"模型の 二階家","when":"","file":"things","line":50}
+{"id":"ch02-01573","part":"OPTIONAL","group":"things","tag":"thing.houseb","kind":"説明","who":"","mood":"","alias":"","text":"二階の窓に、小さな小さな カーテン。食卓の いすは、やっぱり 一つ 多い。","when":"","file":"things","line":50}
+{"id":"ch02-01574","part":"OPTIONAL","group":"things","tag":"thing.housec","kind":"名","who":"","mood":"","alias":"","text":"模型の 船小屋","when":"","file":"things","line":51}
+{"id":"ch02-01575","part":"OPTIONAL","group":"things","tag":"thing.housec","kind":"説明","who":"","mood":"","alias":"","text":"船が 一そう 入る家。いすが 一つ、海のほうを 向いている。","when":"","file":"things","line":51}
+{"id":"ch02-01576","part":"OPTIONAL","group":"things","tag":"thing.everflame","kind":"名","who":"","mood":"","alias":"","text":"消えないろうそく","when":"","file":"things","line":52}
+{"id":"ch02-01577","part":"OPTIONAL","group":"things","tag":"thing.everflame","kind":"説明","who":"","mood":"","alias":"","text":"蝋が へっていない。「ひ」と「ひかり」、二つの字が 書いてある。","when":"","file":"things","line":52}
+{"id":"ch02-01578","part":"OPTIONAL","group":"things","tag":"thing.basin","kind":"名","who":"","mood":"","alias":"","text":"石の水盤","when":"","file":"things","line":53}
+{"id":"ch02-01579","part":"OPTIONAL","group":"things","tag":"thing.basin","kind":"説明","who":"","mood":"","alias":"","text":"水の中に、ろうそくが もう一本 ともっている。……うつっているだけだ。","when":"","file":"things","line":53}
+{"id":"ch02-01580","part":"OPTIONAL","group":"things","tag":"thing.oldmirror","kind":"名","who":"","mood":"","alias":"","text":"立てかけた 古い鏡","when":"","file":"things","line":56}
+{"id":"ch02-01581","part":"OPTIONAL","group":"things","tag":"thing.oldmirror","kind":"説明","who":"","mood":"","alias":"","text":"鏡の中に、杖が 一本 立てかけてある。鏡の前には、なにも ない。","when":"","file":"things","line":56}
+{"id":"ch02-01582","part":"OPTIONAL","group":"things","tag":"thing.roundtable","kind":"名","who":"","mood":"","alias":"","text":"円い卓","when":"","file":"things","line":57}
+{"id":"ch02-01583","part":"OPTIONAL","group":"things","tag":"thing.roundtable","kind":"説明","who":"","mood":"","alias":"","text":"まんなかが すりへって、七つの くぼみが ある。","when":"","file":"things","line":57}
+{"id":"ch02-01584","part":"OPTIONAL","group":"things","tag":"thing.sevenchair","kind":"名","who":"","mood":"","alias":"","text":"塔のしるしの いす","when":"","file":"things","line":58}
+{"id":"ch02-01585","part":"OPTIONAL","group":"things","tag":"thing.sevenchair","kind":"説明","who":"","mood":"","alias":"","text":"背もたれに、塔の しるし。","when":"","file":"things","line":58}
+{"id":"ch02-01586","part":"OPTIONAL","group":"things","tag":"thing.halfpaper","kind":"名","who":"","mood":"","alias":"","text":"約束の紙","when":"","file":"things","line":59}
+{"id":"ch02-01587","part":"OPTIONAL","group":"things","tag":"thing.halfpaper","kind":"説明","who":"","mood":"","alias":"","text":"端から「お客の間」と読める。","when":"","file":"things","line":59}
+{"id":"ch02-01588","part":"OPTIONAL","group":"things","tag":"thing.seventea","kind":"名","who":"","mood":"","alias":"","text":"七つの茶わん","when":"","file":"things","line":60}
+{"id":"ch02-01589","part":"OPTIONAL","group":"things","tag":"thing.seventea","kind":"説明","who":"","mood":"","alias":"","text":"まだ 湯気が 立っている。だれも、口を つけていない。","when":"","file":"things","line":60}
+{"id":"ch02-01590","part":"OPTIONAL","group":"things","tag":"thing.guestbook","kind":"名","who":"","mood":"","alias":"","text":"来客の帳面","when":"","file":"things","line":61}
+{"id":"ch02-01591","part":"OPTIONAL","group":"things","tag":"thing.guestbook","kind":"説明","who":"","mood":"","alias":"","text":"古い名前は、にじんで 読めない。新しい ページは、まっしろだ。","when":"","file":"things","line":61}
+{"id":"ch02-01592","part":"OPTIONAL","group":"things","tag":"thing.lampwindow","kind":"名","who":"","mood":"","alias":"","text":"道の灯り","when":"","file":"things","line":62}
+{"id":"ch02-01593","part":"OPTIONAL","group":"things","tag":"thing.lampwindow","kind":"説明","who":"","mood":"","alias":"","text":"雪で道を見失っても、この灯りだけは遠くから見える。","when":"","file":"things","line":62}
+{"id":"ch02-01594","part":"OPTIONAL","group":"things","tag":"thing.greatmirror","kind":"名","who":"","mood":"","alias":"","text":"塔の 大鏡","when":"","file":"things","line":63}
+{"id":"ch02-01595","part":"OPTIONAL","group":"things","tag":"thing.greatmirror","kind":"説明","who":"","mood":"","alias":"","text":"灯りと 窓を うつしている。……その前に 立っているはずの人だけ、うつっていない。","when":"","file":"things","line":63}
+{"id":"ch02-01596","part":"OPTIONAL","group":"things","tag":"thing.greyletters","kind":"名","who":"","mood":"","alias":"","text":"灰色の 小さな字","when":"","file":"things","line":64}
+{"id":"ch02-01597","part":"OPTIONAL","group":"things","tag":"thing.greyletters","kind":"説明","who":"","mood":"","alias":"","text":"窓辺に、ひと山。まるくなって、眠っているようだ。","when":"","file":"things","line":64}
+{"id":"ch02-01598","part":"OPTIONAL","group":"things","tag":"thing.iceboat","kind":"名","who":"","mood":"","alias":"","text":"小舟","when":"","file":"things","line":67}
+{"id":"ch02-01599","part":"OPTIONAL","group":"things","tag":"thing.iceboat","kind":"説明","who":"","mood":"","alias":"","text":"氷の中に、小舟が うつっている。氷の上には、なにも ない。","when":"","file":"things","line":67}
+{"id":"ch02-01600","part":"OPTIONAL","group":"things","tag":"thing.icehole","kind":"名","who":"","mood":"","alias":"","text":"釣りの穴","when":"","file":"things","line":68}
+{"id":"ch02-01601","part":"OPTIONAL","group":"things","tag":"thing.icehole","kind":"説明","who":"","mood":"","alias":"","text":"まるく あけた穴。ヘーゲル先生の いすと、読みかけの本。糸は、たれていない。","when":"","file":"things","line":68}
+{"id":"ch02-01602","part":"OPTIONAL","group":"things","tag":"thing.sledge","kind":"名","who":"","mood":"","alias":"","text":"紺の そり","when":"","file":"things","line":69}
+{"id":"ch02-01603","part":"OPTIONAL","group":"things","tag":"thing.sledge","kind":"説明","who":"","mood":"","alias":"","text":"マーレンさんの そり。トナカイが 一頭。薬箱が きっちり つんである。","when":"","file":"things","line":69}
+{"id":"ch02-01604","part":"OPTIONAL","group":"things","tag":"thing.iceblock","kind":"名","who":"","mood":"","alias":"","text":"氷の かたまり","when":"","file":"things","line":70}
+{"id":"ch02-01605","part":"OPTIONAL","group":"things","tag":"thing.iceblock","kind":"説明","who":"","mood":"","alias":"","text":"切りだした まま 忘れられた 氷。中に、泡が 一列 ならんでいる。","when":"","file":"things","line":70}
+{"id":"ch02-01606","part":"OPTIONAL","group":"things","tag":"thing.wintercart","kind":"名","who":"","mood":"","alias":"","text":"赤い帆布の そり","when":"","file":"things","line":71}
+{"id":"ch02-01607","part":"OPTIONAL","group":"things","tag":"thing.wintercart","kind":"説明","who":"","mood":"","alias":"","text":"港から来た、父さんと 母さんの そり。船の板で なおしてある。トナカイが 一頭。","when":"","file":"things","line":71}
+{"id":"ch02-01608","part":"OPTIONAL","group":"things","tag":"thing.homehearth","kind":"名","who":"","mood":"","alias":"","text":"炉","when":"","file":"things","line":74}
+{"id":"ch02-01609","part":"OPTIONAL","group":"things","tag":"thing.homehearth","kind":"説明","who":"","mood":"","alias":"","text":"自在かぎに、なべが つってある。火のそばの石が、三人ぶん すりへっている。","when":"","file":"things","line":74}
+{"id":"ch02-01610","part":"OPTIONAL","group":"things","tag":"thing.grandchair","kind":"名","who":"","mood":"","alias":"","text":"じいちゃんの いす","when":"","file":"things","line":75}
+{"id":"ch02-01611","part":"OPTIONAL","group":"things","tag":"thing.grandchair","kind":"説明","who":"","mood":"","alias":"","text":"ひじかけの 右だけ、つやつやしている。","when":"","file":"things","line":75}
+{"id":"ch02-01612","part":"OPTIONAL","group":"things","tag":"thing.oneseat","kind":"名","who":"","mood":"","alias":"","text":"だれの席でもない いす","when":"","file":"things","line":76}
+{"id":"ch02-01613","part":"OPTIONAL","group":"things","tag":"thing.oneseat","kind":"説明","who":"","mood":"","alias":"","text":"むかしから ここにある。どうして 置いてあるのか、じいちゃんも 知らない。","when":"","file":"things","line":76}
+{"id":"ch02-01614","part":"OPTIONAL","group":"things","tag":"thing.heightpost","kind":"名","who":"","mood":"","alias":"","text":"背くらべの 柱","when":"","file":"things","line":77}
+{"id":"ch02-01615","part":"OPTIONAL","group":"things","tag":"thing.heightpost","kind":"説明","who":"","mood":"","alias":"","text":"「フィン 六つ」「ティルダ 三つ」……いちばん上に、「じいちゃん（ちぢんだ）」。","when":"","file":"things","line":77}
+{"id":"ch02-01616","part":"OPTIONAL","group":"things","tag":"thing.taggedpot","kind":"名","who":"","mood":"","alias":"","text":"なべ","when":"","file":"things","line":74}
+{"id":"ch02-01617","part":"OPTIONAL","group":"things","tag":"thing.taggedpot","kind":"説明","who":"","mood":"","alias":"","text":"「なべ」と、ティルダの字の札。ぐつぐつ いっている。","when":"","file":"things","line":78}
+{"id":"ch02-01618","part":"OPTIONAL","group":"things","tag":"thing.wallclock","kind":"名","who":"","mood":"","alias":"","text":"とけい","when":"","file":"things","line":79}
+{"id":"ch02-01619","part":"OPTIONAL","group":"things","tag":"thing.wallclock","kind":"説明","who":"","mood":"","alias":"","text":"「とけい」と、ティルダの字の札。ふりこが 止まっている。","when":"","file":"things","line":79}
+{"id":"ch02-01622","part":"OPTIONAL","group":"things","tag":"thing.frostpane","kind":"名","who":"","mood":"","alias":"","text":"霜の窓","when":"","file":"things","line":82}
+{"id":"ch02-01623","part":"OPTIONAL","group":"things","tag":"thing.frostpane","kind":"説明","who":"","mood":"","alias":"","text":"霜の花が、びっしり。……一つだけ、花ではない かたちが ある。","when":"","file":"things","line":82}
+{"id":"ch02-01624","part":"OPTIONAL","group":"things","tag":"thing.laundry","kind":"名","who":"","mood":"","alias":"","text":"ソファの毛布","when":"","file":"things","line":83}
+{"id":"ch02-01625","part":"OPTIONAL","group":"things","tag":"thing.laundry","kind":"説明","who":"","mood":"","alias":"","text":"……ゆっくり、上がったり 下がったり している。はしから、髪がひと房。","when":"","file":"things","line":83}
+{"id":"ch02-01626","part":"OPTIONAL","group":"things","tag":"thing.bonebox","kind":"名","who":"","mood":"","alias":"","text":"標本の箱","when":"","file":"things","line":84}
+{"id":"ch02-01627","part":"OPTIONAL","group":"things","tag":"thing.bonebox","kind":"説明","who":"","mood":"","alias":"","text":"「骨・われもの」。わらを つめた、そっくりな 木箱。","when":"","file":"things","line":84}
+{"id":"ch02-01628","part":"OPTIONAL","group":"things","tag":"thing.icefountain","kind":"名","who":"","mood":"","alias":"","text":"凍った 噴水","when":"","file":"things","line":85}
+{"id":"ch02-01629","part":"OPTIONAL","group":"things","tag":"thing.icefountain","kind":"説明","who":"","mood":"","alias":"","text":"水しぶきの かたちのまま、凍っている。中に、霜の窓と おなじ字。","when":"","file":"things","line":85}
+{"id":"ch02-01630","part":"OPTIONAL","group":"things","tag":"thing.snowheap","kind":"名","who":"","mood":"","alias":"","text":"雪かきの山","when":"","file":"things","line":86}
+{"id":"ch02-01631","part":"OPTIONAL","group":"things","tag":"thing.snowheap","kind":"説明","who":"","mood":"","alias":"","text":"だれかが かきよせた 雪。道が せまくなっている。","when":"","file":"things","line":86}
+{"id":"ch02-01632","part":"OPTIONAL","group":"things","tag":"thing.snowman","kind":"名","who":"","mood":"","alias":"","text":"雪だるま","when":"","file":"things","line":87}
+{"id":"ch02-01633","part":"OPTIONAL","group":"things","tag":"thing.snowman","kind":"説明","who":"","mood":"","alias":"","text":"六つと、一つ。どれも、顔が ちがう。","when":"","file":"things","line":87}
+{"id":"ch02-01634","part":"OPTIONAL","group":"things","tag":"thing.snowwork","kind":"名","who":"","mood":"","alias":"","text":"広場の 雪の山","when":"","file":"things","line":88}
+{"id":"ch02-01635","part":"OPTIONAL","group":"things","tag":"thing.snowwork","kind":"説明","who":"","mood":"","alias":"","text":"雪像くらべの 雪。三つまで 言葉を かけて、作品にする。","when":"","file":"things","line":88}
+{"id":"ch02-01636","part":"OPTIONAL","group":"things","tag":"thing.feastseat","kind":"名","who":"","mood":"","alias":"","text":"だれも すわらない席","when":"","file":"things","line":89}
+{"id":"ch02-01637","part":"OPTIONAL","group":"things","tag":"thing.feastseat","kind":"説明","who":"","mood":"","alias":"","text":"いすと、皿と、灯りが 一つ。来られなかった人の席。","when":"","file":"things","line":89}
+{"id":"ch02-01638","part":"OPTIONAL","group":"things","tag":"thing.icefall","kind":"名","who":"","mood":"","alias":"","text":"氷の柱","when":"","file":"things","line":90}
+{"id":"ch02-01639","part":"OPTIONAL","group":"things","tag":"thing.icefall","kind":"説明","who":"","mood":"","alias":"","text":"滝が、半分だけ 凍っている。奥に、霜の窓と おなじ字。うらに、だれかが ぬぐった あと。","when":"","file":"things","line":90}
 {"id":"ch02-01640","part":"OPTIONAL","group":"things","tag":"thing.reflection","kind":"名","who":"","mood":"","alias":"","text":"うつりもの","when":"","file":"things","line":2}
-{"id":"ch02-01641","part":"OPTIONAL","group":"things","tag":"thing.reflection","kind":"説明","who":"","mood":"","alias":"","text":"うつっている。……けれど、うつっているはずの ものが、どこにも ない。","when":"","file":"things","line":92}
-{"id":"ch02-01642","part":"OPTIONAL","group":"things","tag":"thing.einar","kind":"名","who":"","mood":"","alias":"","text":"父さん","when":"","file":"things","line":72}
-{"id":"ch02-01643","part":"OPTIONAL","group":"things","tag":"thing.einar","kind":"説明","who":"","mood":"","alias":"","text":"フィンの父。遠い港の 船大工。口より、手が よく動く。","when":"","file":"things","line":96}
-{"id":"ch02-01644","part":"OPTIONAL","group":"things","tag":"thing.greta","kind":"名","who":"","mood":"","alias":"","text":"母さん","when":"","file":"things","line":72}
-{"id":"ch02-01645","part":"OPTIONAL","group":"things","tag":"thing.greta","kind":"説明","who":"","mood":"","alias":"","text":"フィンの母。船大工。笑いながら 泣く。","when":"","file":"things","line":97}
-{"id":"ch02-01646","part":"OPTIONAL","group":"things","tag":"thing.maren","kind":"名","who":"","mood":"","alias":"","text":"マーレンさん","when":"","file":"things","line":70}
-{"id":"ch02-01647","part":"OPTIONAL","group":"things","tag":"thing.maren","kind":"説明","who":"","mood":"","alias":"","text":"ニルスの母。看護人。手編みの 手袋。","when":"","file":"things","line":98}
-{"id":"ch02-01648","part":"OPTIONAL","group":"things","tag":"thing.kagebito","kind":"名","who":"","mood":"","alias":"","text":"影のひと","when":"","file":"things","line":99}
-{"id":"ch02-01649","part":"OPTIONAL","group":"things","tag":"thing.kagebito","kind":"説明","who":"","mood":"","alias":"","text":"灯りの前に いる、影だけの 女の人。","when":"","file":"things","line":99}
-{"id":"ch02-01650","part":"OPTIONAL","group":"things","tag":"thing.hidekids","kind":"名","who":"","mood":"","alias":"","text":"かくれんぼ組","when":"","file":"things","line":100}
-{"id":"ch02-01651","part":"OPTIONAL","group":"things","tag":"thing.hidekids","kind":"説明","who":"","mood":"","alias":"","text":"一年生の 六人組。いつも いっしょ。","when":"","file":"things","line":100}
-{"id":"ch02-01652","part":"OPTIONAL","group":"things","tag":"thing.kitten","kind":"名","who":"","mood":"","alias":"","text":"子ネコ","when":"","file":"things","line":101}
-{"id":"ch02-01653","part":"OPTIONAL","group":"things","tag":"thing.kitten","kind":"説明","who":"","mood":"","alias":"","text":"ミケの 三匹の だれか。","when":"","file":"things","line":101}
+{"id":"ch02-01641","part":"OPTIONAL","group":"things","tag":"thing.reflection","kind":"説明","who":"","mood":"","alias":"","text":"うつっている。……けれど、うつっているはずの ものが、どこにも ない。","when":"","file":"things","line":91}
+{"id":"ch02-01642","part":"OPTIONAL","group":"things","tag":"thing.einar","kind":"名","who":"","mood":"","alias":"","text":"父さん","when":"","file":"things","line":71}
+{"id":"ch02-01643","part":"OPTIONAL","group":"things","tag":"thing.einar","kind":"説明","who":"","mood":"","alias":"","text":"フィンの父。遠い港の 船大工。口より、手が よく動く。","when":"","file":"things","line":95}
+{"id":"ch02-01644","part":"OPTIONAL","group":"things","tag":"thing.greta","kind":"名","who":"","mood":"","alias":"","text":"母さん","when":"","file":"things","line":71}
+{"id":"ch02-01645","part":"OPTIONAL","group":"things","tag":"thing.greta","kind":"説明","who":"","mood":"","alias":"","text":"フィンの母。船大工。笑いながら 泣く。","when":"","file":"things","line":96}
+{"id":"ch02-01646","part":"OPTIONAL","group":"things","tag":"thing.maren","kind":"名","who":"","mood":"","alias":"","text":"マーレンさん","when":"","file":"things","line":69}
+{"id":"ch02-01647","part":"OPTIONAL","group":"things","tag":"thing.maren","kind":"説明","who":"","mood":"","alias":"","text":"ニルスの母。看護人。手編みの 手袋。","when":"","file":"things","line":97}
+{"id":"ch02-01648","part":"OPTIONAL","group":"things","tag":"thing.kagebito","kind":"名","who":"","mood":"","alias":"","text":"影のひと","when":"","file":"things","line":98}
+{"id":"ch02-01649","part":"OPTIONAL","group":"things","tag":"thing.kagebito","kind":"説明","who":"","mood":"","alias":"","text":"灯りの前に いる、影だけの 女の人。","when":"","file":"things","line":98}
+{"id":"ch02-01650","part":"OPTIONAL","group":"things","tag":"thing.hidekids","kind":"名","who":"","mood":"","alias":"","text":"かくれんぼ組","when":"","file":"things","line":99}
+{"id":"ch02-01651","part":"OPTIONAL","group":"things","tag":"thing.hidekids","kind":"説明","who":"","mood":"","alias":"","text":"一年生の 六人組。いつも いっしょ。","when":"","file":"things","line":99}
+{"id":"ch02-01652","part":"OPTIONAL","group":"things","tag":"thing.kitten","kind":"名","who":"","mood":"","alias":"","text":"子ネコ","when":"","file":"things","line":100}
+{"id":"ch02-01653","part":"OPTIONAL","group":"things","tag":"thing.kitten","kind":"説明","who":"","mood":"","alias":"","text":"ミケの 三匹の だれか。","when":"","file":"things","line":100}
 {"id":"ch02-01654","part":"OPTIONAL","group":"things","tag":"place.tw1","kind":"場所の名","who":"","mood":"","alias":"","text":"一層　なくしたもの","when":"","file":"places","line":17}
 {"id":"ch02-01655","part":"OPTIONAL","group":"things","tag":"place.tw1.granstone","kind":"名","who":"","mood":"","alias":"","text":"ふくらんだ小石","when":"","file":"places","line":20}
 {"id":"ch02-01656","part":"OPTIONAL","group":"things","tag":"place.tw1.granstone","kind":"説明","who":"","mood":"","alias":"","text":"小石のはずなのに、ひと抱え ある。どまんなかに、字が 一つ。","when":"","file":"places","line":20}
@@ -1682,7 +1678,7 @@
 {"id":"ch02-03714","part":"OPTIONAL","group":"things","tag":"place.west.westPole","kind":"説明","who":"","mood":"","alias":"","text":"芯が乾けば火がつく。町の入口を照らせそうだ。","when":"","file":"places","line":63}
 {"id":"ch02-03717","part":"OPTIONAL","group":"things","tag":"place.west.wintercart","kind":"説明","who":"","mood":"","alias":"","text":"赤い帆布の幌。手綱を にぎった父さんが、雪の中で 道をさがしている。","when":"step=j2&!passed1","file":"places","line":66}
 {"id":"ch02-03718","part":"OPTIONAL","group":"things","tag":"place.west.sledge","kind":"説明","who":"","mood":"","alias":"","text":"鈴が二つ。手綱を引いて、マーレンさんが トナカイを 休ませている。","when":"step=j2&!passed2","file":"places","line":67}
-{"id":"ch02-01679","part":"OPTIONAL","group":"things","tag":"place.home","kind":"場所の名","who":"","mood":"","alias":"","text":"フィンの家","when":"","file":"things","line":74}
+{"id":"ch02-01679","part":"OPTIONAL","group":"things","tag":"place.home","kind":"場所の名","who":"","mood":"","alias":"","text":"フィンの家","when":"","file":"things","line":73}
 {"id":"ch02-03719","part":"OPTIONAL","group":"things","tag":"place.lounge.tildaletter","kind":"名","who":"","mood":"","alias":"","text":"ティルダの手紙","when":"step=w1","file":"places","line":83}
 {"id":"ch02-03720","part":"OPTIONAL","group":"things","tag":"place.lounge.tildaletter","kind":"説明","who":"","mood":"","alias":"","text":"おとうさんと おかあさん、ことしも とうじに かえってくるって！　にいちゃんの まほう、たのしみだって！","when":"step=w1","file":"places","line":83}
 {"id":"ch02-01680","part":"OPTIONAL","group":"things","tag":"place.lounge.memo2","kind":"名","who":"","mood":"","alias":"","text":"アクセルの字の紙きれ","when":"step>=m1&!memo2","file":"places","line":84}
@@ -1730,7 +1726,7 @@
 {"id":"ch02-03729","part":"OPTIONAL","group":"things","tag":"place.town.pole4","kind":"名","who":"","mood":"","alias":"","text":"街灯Ｄ","when":"!step=j3&!step=y1","file":"ch2","line":1}
 {"id":"ch02-03730","part":"OPTIONAL","group":"things","tag":"place.town.pole5","kind":"名","who":"","mood":"","alias":"","text":"街灯Ｅ","when":"!step=j3&!step=y1","file":"ch2","line":1}
 {"id":"ch02-03731","part":"OPTIONAL","group":"things","tag":"place.town.pole6","kind":"名","who":"","mood":"","alias":"","text":"街灯Ｆ","when":"!step=j3&!step=y1","file":"ch2","line":1}
-{"id":"ch02-01713","part":"OPTIONAL","group":"things","tag":"place.town.mike","kind":"名","who":"","mood":"","alias":"","text":"ミケ","when":"!step=j3&!step=y1","file":"things","line":101}
+{"id":"ch02-01713","part":"OPTIONAL","group":"things","tag":"place.town.mike","kind":"名","who":"","mood":"","alias":"","text":"ミケ","when":"!step=j3&!step=y1","file":"things","line":100}
 {"id":"ch02-01714","part":"OPTIONAL","group":"things","tag":"place.town.m_bread","kind":"名","who":"","mood":"","alias":"","text":"窓の中のかご","when":"knows:mira&!m_bread&!step=j3&!step=y1","file":"places","line":145}
 {"id":"ch02-01715","part":"OPTIONAL","group":"things","tag":"place.town.olad","kind":"名","who":"","mood":"","alias":"","text":"オーレのはしご","when":"!step=j3&!step=y1","file":"places","line":148}
 {"id":"ch02-01716","part":"OPTIONAL","group":"things","tag":"place.town.olad","kind":"説明","who":"","mood":"","alias":"","text":"街灯の火を見るためのはしご。いちばん上に、だれかいる気配。","when":"!step=j3&!step=y1","file":"places","line":148}
@@ -2778,28 +2774,28 @@
 {"id":"ch02-02792","part":"REACTIONS","group":"copy","tag":"copyOf.gran","kind":"写した時","who":"","mood":"","alias":"","text":"{a}の「おおきい」が 写って、{n}が ふくらんだ。","when":"","file":"reacts","line":76}
 {"id":"ch02-02793","part":"REACTIONS","group":"copy","tag":"copyOf.small","kind":"写した時","who":"","mood":"","alias":"","text":"{a}の「ちいさい」が 写って、{n}が ちぢんだ。","when":"","file":"reacts","line":76}
 {"id":"ch02-02794","part":"REACTIONS","group":"copy","tag":"copyOf.name","kind":"写した時","who":"","mood":"","alias":"","text":"{a}の 名前が、{n}に うつった。","when":"","file":"reacts","line":76}
-{"id":"ch02-02795","part":"REACTIONS","group":"copy","tag":"EV.called","kind":"できごと","who":"","mood":"","alias":"","text":"{n}から、返事が あった。","when":"","file":"things","line":105}
-{"id":"ch02-02796","part":"REACTIONS","group":"copy","tag":"EV.faint","kind":"できごと","who":"","mood":"","alias":"","text":"……声が、とおい。{n}の返事は、かすれて 聞こえた。","when":"","file":"things","line":105}
-{"id":"ch02-02797","part":"REACTIONS","group":"copy","tag":"EV.noname","kind":"できごと","who":"","mood":"","alias":"","text":"言葉は、あて先を さがして……もどってきた。名前が、書いてない。","when":"","file":"things","line":106}
-{"id":"ch02-03735","part":"REACTIONS","group":"copy","tag":"EV.far","kind":"できごと","who":"","mood":"","alias":"","text":"とおくて、字が かすれた。","when":"","file":"things","line":106}
-{"id":"ch02-02799","part":"REACTIONS","group":"copy","tag":"EV.copy","kind":"できごと","who":"","mood":"","alias":"","text":"{n}に「{w}」が 写った。もとの字は、消えていない。","when":"","file":"things","line":107}
-{"id":"ch02-02800","part":"REACTIONS","group":"copy","tag":"EV.renew","kind":"できごと","who":"","mood":"","alias":"","text":"{n}の「{w}」の写しが、また 濃くなった。","when":"","file":"things","line":107}
-{"id":"ch02-02801","part":"REACTIONS","group":"copy","tag":"EV.clear","kind":"できごと","who":"","mood":"","alias":"","text":"{n}から、写した字が 消えた。","when":"","file":"things","line":107}
-{"id":"ch02-02802","part":"REACTIONS","group":"copy","tag":"EV.fade","kind":"できごと","who":"","mood":"","alias":"","text":"{n}の 写した字が、うすれて 消えた。","when":"","file":"things","line":108}
-{"id":"ch02-02803","part":"REACTIONS","group":"copy","tag":"EV.real","kind":"できごと","who":"","mood":"","alias":"","text":"うつっていただけの ものが、ことん、と そこに あった。","when":"","file":"things","line":108}
-{"id":"ch02-02804","part":"REACTIONS","group":"copy","tag":"EV.nocopy","kind":"できごと","who":"","mood":"","alias":"","text":"その字は、写せない。","when":"","file":"things","line":108}
-{"id":"ch02-02805","part":"REACTIONS","group":"copy","tag":"EV.drawn","kind":"できごと","who":"","mood":"","alias":"","text":"{n}が、くいっと 引かれた！","when":"","file":"things","line":109}
-{"id":"ch02-02806","part":"REACTIONS","group":"copy","tag":"EV.undrawn","kind":"できごと","who":"","mood":"","alias":"","text":"{n}は、ぴくりとも しない。……ちがう人の ようだ。","when":"","file":"things","line":109}
-{"id":"ch02-02807","part":"REACTIONS","group":"copy","tag":"EV.lower","kind":"できごと","who":"","mood":"","alias":"","text":"{n}に 水が 入って、音が ひくくなった。","when":"","file":"things","line":110}
-{"id":"ch02-02808","part":"REACTIONS","group":"copy","tag":"EV.raise","kind":"できごと","who":"","mood":"","alias":"","text":"{n}の 水が へって、音が 高くなった。","when":"","file":"things","line":110}
-{"id":"ch02-02809","part":"REACTIONS","group":"copy","tag":"EV.brim","kind":"できごと","who":"","mood":"","alias":"","text":"{n}は もう いっぱい。水が こぼれた。","when":"","file":"things","line":110}
-{"id":"ch02-02810","part":"REACTIONS","group":"copy","tag":"EV.swap","kind":"できごと","who":"","mood":"","alias":"","text":"{n}と となりの鐘が、入れかわった。","when":"","file":"things","line":110}
-{"id":"ch02-02811","part":"REACTIONS","group":"copy","tag":"EV.nooil","kind":"できごと","who":"","mood":"","alias":"","text":"{n}の窓に、ぽっと ともって……すぐ 消えた。油が、ない。","when":"","file":"things","line":111}
-{"id":"ch02-02812","part":"REACTIONS","group":"copy","tag":"EV.singe","kind":"できごと","who":"","mood":"","alias":"","text":"{n}の 屋根が、ちりちり こげた！","when":"","file":"things","line":111}
-{"id":"ch02-02813","part":"REACTIONS","group":"copy","tag":"EV.unquenched","kind":"できごと","who":"","mood":"","alias":"","text":"{n}は、ゆれただけ。……消えない。","when":"","file":"things","line":111}
-{"id":"ch02-02814","part":"REACTIONS","group":"copy","tag":"EV.glide","kind":"できごと","who":"","mood":"","alias":"","text":"{n}が、氷の上を つーーーっと すべっていった！","when":"","file":"things","line":112}
-{"id":"ch02-02815","part":"REACTIONS","group":"copy","tag":"EV.tick","kind":"できごと","who":"","mood":"","alias":"","text":"{n}が、ちっく、ちっくと 動きだした。","when":"","file":"things","line":112}
-{"id":"ch02-02816","part":"REACTIONS","group":"copy","tag":"EV.blackout","kind":"できごと","who":"","mood":"","alias":"","text":"{n}が、ふっと まっくらに なって……また、もとに もどった。","when":"","file":"things","line":113}
+{"id":"ch02-02795","part":"REACTIONS","group":"copy","tag":"EV.called","kind":"できごと","who":"","mood":"","alias":"","text":"{n}から、返事が あった。","when":"","file":"things","line":104}
+{"id":"ch02-02796","part":"REACTIONS","group":"copy","tag":"EV.faint","kind":"できごと","who":"","mood":"","alias":"","text":"……声が、とおい。{n}の返事は、かすれて 聞こえた。","when":"","file":"things","line":104}
+{"id":"ch02-02797","part":"REACTIONS","group":"copy","tag":"EV.noname","kind":"できごと","who":"","mood":"","alias":"","text":"言葉は、あて先を さがして……もどってきた。名前が、書いてない。","when":"","file":"things","line":105}
+{"id":"ch02-03735","part":"REACTIONS","group":"copy","tag":"EV.far","kind":"できごと","who":"","mood":"","alias":"","text":"とおくて、字が かすれた。","when":"","file":"things","line":105}
+{"id":"ch02-02799","part":"REACTIONS","group":"copy","tag":"EV.copy","kind":"できごと","who":"","mood":"","alias":"","text":"{n}に「{w}」が 写った。もとの字は、消えていない。","when":"","file":"things","line":106}
+{"id":"ch02-02800","part":"REACTIONS","group":"copy","tag":"EV.renew","kind":"できごと","who":"","mood":"","alias":"","text":"{n}の「{w}」の写しが、また 濃くなった。","when":"","file":"things","line":106}
+{"id":"ch02-02801","part":"REACTIONS","group":"copy","tag":"EV.clear","kind":"できごと","who":"","mood":"","alias":"","text":"{n}から、写した字が 消えた。","when":"","file":"things","line":106}
+{"id":"ch02-02802","part":"REACTIONS","group":"copy","tag":"EV.fade","kind":"できごと","who":"","mood":"","alias":"","text":"{n}の 写した字が、うすれて 消えた。","when":"","file":"things","line":107}
+{"id":"ch02-02803","part":"REACTIONS","group":"copy","tag":"EV.real","kind":"できごと","who":"","mood":"","alias":"","text":"うつっていただけの ものが、ことん、と そこに あった。","when":"","file":"things","line":107}
+{"id":"ch02-02804","part":"REACTIONS","group":"copy","tag":"EV.nocopy","kind":"できごと","who":"","mood":"","alias":"","text":"その字は、写せない。","when":"","file":"things","line":107}
+{"id":"ch02-02805","part":"REACTIONS","group":"copy","tag":"EV.drawn","kind":"できごと","who":"","mood":"","alias":"","text":"{n}が、くいっと 引かれた！","when":"","file":"things","line":108}
+{"id":"ch02-02806","part":"REACTIONS","group":"copy","tag":"EV.undrawn","kind":"できごと","who":"","mood":"","alias":"","text":"{n}は、ぴくりとも しない。……ちがう人の ようだ。","when":"","file":"things","line":108}
+{"id":"ch02-02807","part":"REACTIONS","group":"copy","tag":"EV.lower","kind":"できごと","who":"","mood":"","alias":"","text":"{n}に 水が 入って、音が ひくくなった。","when":"","file":"things","line":109}
+{"id":"ch02-02808","part":"REACTIONS","group":"copy","tag":"EV.raise","kind":"できごと","who":"","mood":"","alias":"","text":"{n}の 水が へって、音が 高くなった。","when":"","file":"things","line":109}
+{"id":"ch02-02809","part":"REACTIONS","group":"copy","tag":"EV.brim","kind":"できごと","who":"","mood":"","alias":"","text":"{n}は もう いっぱい。水が こぼれた。","when":"","file":"things","line":109}
+{"id":"ch02-02810","part":"REACTIONS","group":"copy","tag":"EV.swap","kind":"できごと","who":"","mood":"","alias":"","text":"{n}と となりの鐘が、入れかわった。","when":"","file":"things","line":109}
+{"id":"ch02-02811","part":"REACTIONS","group":"copy","tag":"EV.nooil","kind":"できごと","who":"","mood":"","alias":"","text":"{n}の窓に、ぽっと ともって……すぐ 消えた。油が、ない。","when":"","file":"things","line":110}
+{"id":"ch02-02812","part":"REACTIONS","group":"copy","tag":"EV.singe","kind":"できごと","who":"","mood":"","alias":"","text":"{n}の 屋根が、ちりちり こげた！","when":"","file":"things","line":110}
+{"id":"ch02-02813","part":"REACTIONS","group":"copy","tag":"EV.unquenched","kind":"できごと","who":"","mood":"","alias":"","text":"{n}は、ゆれただけ。……消えない。","when":"","file":"things","line":110}
+{"id":"ch02-02814","part":"REACTIONS","group":"copy","tag":"EV.glide","kind":"できごと","who":"","mood":"","alias":"","text":"{n}が、氷の上を つーーーっと すべっていった！","when":"","file":"things","line":111}
+{"id":"ch02-02815","part":"REACTIONS","group":"copy","tag":"EV.tick","kind":"できごと","who":"","mood":"","alias":"","text":"{n}が、ちっく、ちっくと 動きだした。","when":"","file":"things","line":111}
+{"id":"ch02-02816","part":"REACTIONS","group":"copy","tag":"EV.blackout","kind":"できごと","who":"","mood":"","alias":"","text":"{n}が、ふっと まっくらに なって……また、もとに もどった。","when":"","file":"things","line":112}
 {"id":"ch02-03736","part":"REACTIONS","group":"copy","tag":"EV.deliver","kind":"できごと","who":"","mood":"","alias":"","text":"{n}が、ぴったり 持ち主のところへ！","when":"","file":"act7","line":58}
 {"id":"ch02-03737","part":"REACTIONS","group":"copy","tag":"EV.returned","kind":"できごと","who":"","mood":"","alias":"","text":"「それ、ぼくのじゃないよ！」　{n}が 飛んで戻った。","when":"","file":"act7","line":59}
 {"id":"ch02-04078","part":"REACTIONS","group":"copy","tag":"EV.guideLight","kind":"できごと","who":"","mood":"","alias":"","text":"道の灯りは 揺るがない。帰ってくる人を 待っている。","when":"","file":"act7","line":60}

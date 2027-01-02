@@ -12,10 +12,13 @@
   // 接地点の補正。物語の座標や移動したあとの位置は変えない。
   const lesson={fin:[324,550],lotta:[553,551],nils:[135,568]};
   const near={fin:[421,604],lotta:[151,562],nils:[282,606]};
-  const family={fin:[806,631],lotta:[278,581],nils:[434,617],lamper:[119,561],handLamp:[119,437]};
+  const waiting={fin:[509,643],lotta:[245,609],nils:[375,622]};
+  const family={fin:[552,650],lotta:[207,599],nils:[974,643]};
   const recess={lotta:[104,549],fin:[242,597],nils:[381,591],pupilB:[502,594],pupilA:[649,572],memo5:[1256,655]};
   const supper={nils:[543,590],lotta:[697,590],fin:[862,594],pupilB:[1017,598],lcup:[346,572]};
   const byWindow={pupilB:[602,563],lotta:[882,569],fin:[1052,592],nils:[1215,564],lcup:[736,624],memo2:[772,659]};
+  // 横長では操作列の下まで遠景を下ろす。近い側の雪原で奥行きを吸収する。
+  A.roadDrop=()=>H.clamp(G.view.oy-38,0,104);
   B.point = e => {
     if(W.place==='hill'&&e.id==='korobi'&&!W.fighting)return B.depart?.(e);
     const spot=A.stagePoint?.(e);
@@ -40,7 +43,21 @@
     if(W.place==='court'&&e.id==='hidekids')return [554,562];
     if(W.place==='court'&&/^hk[1-7]$/.test(e.id))return B.seekSpot?.(e);
     if(W.place==='court'&&e.id==='axel'&&w.step==='xx'&&!w.F('q_hide'))return [1118,585];
-    if(W.place==='west'&&w.step==='j2'&&w.F('passed1')&&w.F('passed2'))return family[e.id];
+    if(W.place==='west'){
+      const drop=A.roadDrop();
+      if(e.id==='wintercart'||e.id==='sledge')return [e.x,e.y+drop,1-drop*.0016];
+      if(e.id==='arrow4')return [e.x,e.y+drop*.53];
+      if(e.id==='arrow1')return [e.x,e.y+drop*.28];
+      const here=waiting[e.id],there=family[e.id];
+      if(!here||!there)return;
+      if(w.step==='j2'&&w.F('passed1')&&w.F('passed2'))return there;
+      // 上映できない時は、後続のそりが着く間に出迎えの場所へ走る。
+      if(A.approach?.sledge){
+        const f=H.ease(H.clamp((A.approach.sledge()-.18)/.78,0,1));
+        return [H.lerp(here[0],there[0],f),H.lerp(here[1],there[1],f)-Math.abs(Math.sin(f*19))*12];
+      }
+      return here;
+    }
     if(W.place==='tw7'&&e.id==='lampwindow'&&w.g('towerLamp'))return [1218,414,1.34];
     if(W.place==='tw7'&&w.step==='j7b')return {fin:[695,624],lotta:[445,627],nils:[896,617]}[e.id];
     if(W.place==='tw1'&&e.id==='lostsock'&&H.sp.to?.name==='pupilB'&&H.sp.who?.id==='lostsock')
@@ -77,6 +94,8 @@
     }
     if(a.draw){a.draw(c,e,t);return null;}
     let action=e.winterPose || e.temp || e.mood || 'idle';
+    const hurry=!e.portrait&&W.place==='west'&&a.id==='nils'&&A.approach?.sledge?.();
+    if(hurry>.18&&hurry<.96)action='walk';
     if (a.art===WinterCreatures) {
       if (e.gone || e.down || e.calmed) action='finish';
       else if(e.s?.ice || e.s?.sleep) action=e.s.ice?'ice':'sleep';
@@ -84,7 +103,7 @@
       else if(!e.winterPose) action=e._tw || e.cast?'attack':e.kind==='yubikiriL'?'left':'idle';
     } else if (!e.winterPose && a.id==='pupilB' && w.step==='x2') action=w.F('awake')||w.F('white_pupilB')?'blank':'sleep';
     if(!a.actions.includes(action)) action='idle';
-    const sec=e.winterStart!=null?Math.min(5.9,(t-e.winterStart)*H.speed):t;
+    const sec=action==='walk'&&hurry?(hurry-.18)*4:e.winterStart!=null?Math.min(5.9,(t-e.winterStart)*H.speed):t;
     const doorReach=e.doorReach?H.ease(H.clamp(((A.dusk?.u??1)-.58)*3,0,1)):0;
     if(a.id==='kagebito'&&!e.portrait&&w.step==='j7'&&action==='idle')action='lamp';
     const pts=a.art.draw(c,a.id,sec,action,{indoor:!B.cloaked(),ice:e.s?.ice,left:a.id==='katappo'&&e.no===2,
@@ -219,7 +238,12 @@
     }
     if(shown){
       view=shown.style;
-      if(shown.id==='west')c.drawImage(shown.plate,0,0);
+      if(shown.id==='west'){
+        const d=A.roadDrop();
+        c.drawImage(shown.plate,0,0,1600,300,0,d,1600,300);
+        c.drawImage(shown.plate,0,300,1600,315,0,300+d,1600,315-d);
+        c.drawImage(shown.plate,0,615,1600,285,0,615,1600,285);
+      }
       else grounds.draw(c,shown.id,t,view,{snow:false,plate:shown.plate});
       A.under(c,t,view);
     }
@@ -228,7 +252,7 @@
   B.foreground = (c,t) => {
     if(W.place==='tw3' && !W.fighting)
       for(const e of W.ents)if(e.d.bell && !e.gone && !e.s.hid)water(c,e);
-    if(B.cloaked() && !H.opts.calm && !['x1b','x2','xx'].includes(w.step)) NorthPaint.flakes(c,t,view==='night'||view==='lit'||view==='festival');
+    if(B.cloaked() && !H.opts.calm && !['x1b','x2','xx'].includes(w.step)&&!(W.place==='west'&&w.step==='x1')) NorthPaint.flakes(c,t,view==='night'||view==='lit'||view==='festival');
     A.over(c,t,view);
     H.winterMagic?.foreground?.(c,t);
     if(!W.fighting)B.details?.(c,t);
@@ -261,13 +285,11 @@
   const light=async (id,style) => { await A.plate(id,style); cueGround=style; G.flash=.43; await wait(750); cueGround=null; };
   const spread=async (ids,sound='light') => {for(const id of ids){glow(id);se(sound);await wait(145);}};
   async function pass(id){
-    const near=id==='wintercart',q=C.places.west.ents.find(e=>e[1]===id),prev=get(id);
-    const e=prev||W.add(H.thing(q[0],id,q[2],q[3],q[4]));
-    if(!near)se('bell3');
-    const [x,y]=A.stop[id];
-    await G.move(e,x,y,1060,near?9:6);
-    await wait(180);
-    if(!prev)W.drop(id);
+    // 上映不能時の二台。先に着いた赤いそりも、台本が両方の印を立てるまで待つ。
+    A.approach ||= {};
+    A.approach[id]=A.beat(2370);
+    se(id==='sledge'?'bell3':'slide');
+    await wait(2530);
   }
   async function vignette(id,ms,hold=false){
     // 待機と同じ実時間を使う。低いフレームレートでも「消え切る前に終わる」を避ける。
@@ -379,7 +401,6 @@
     halfpaper:()=>focus('halfpaper'),
     blizzard:async()=>{await light('tw5','storm');await vignette('blizzard',1900);},
     cart:()=>pass('wintercart'), sleigh:()=>pass('sledge'),
-    low:()=>vignette('low',1950),
     family:()=>A.welcome(pose),
     maren_run:()=>A.meet(pose),
     room6:async()=>{se('open');await U.fade(1,650);},

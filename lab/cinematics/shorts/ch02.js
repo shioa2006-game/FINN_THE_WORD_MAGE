@@ -189,7 +189,7 @@
   // ---- 冬至の前 ----
   {
     id:'2-e1b-letters', name:'二通の手紙', place:'west', step:'e1b', kind:'window',
-    scene:'父の赤い荷車と、母の鈴のそり。明日の夕方に西口で、と書かれた手紙。',
+    scene:'父の赤い幌そりと、母の鈴のそり。明日の夕方に西口で、と書かれた手紙。',
     run:{part:'intro'}, start:{cue:'letters'}, dur:2.2, poster:1.1,
     art:[art+"if(id==='letters')"], call:[data+'act4.js#@cue letters',cues+"letters:()=>"]
   },
@@ -212,28 +212,23 @@
   },{
     id:'2-j2-arrow', name:'氷の矢印のつけかえ', place:'west', step:'j2', kind:'stage', focus:[690,320,600,338],
     scene:'手前の氷の矢印がとけて台だけになり、銅の帯のついた予備が溝におさまる。',
-    run:{call:async(H,C,top)=>{const e=H.world.get('arrowNear');await H.hold(async()=>{await top();await H.winter.art.replaceArrow(e);e.s.spare=1;});}},
+    run:{call:async(H,C,top)=>{const e=H.world.get('arrow3');await H.hold(async()=>{await top();await H.winter.art.replaceArrow(e);e.s.spare=1;});}},
     start:{top:true}, dur:1.6, poster:.8,
-    art:[art+'const arrow='], call:["js/ch2-play.js#B.art.replaceArrow(e)",art+'A.replaceArrow=async']
+    art:[art+'const arrow='], call:["js/ch2-play.js#B.art.replaceArrow(e,",art+'A.replaceArrow=async']
   },{
-    id:'2-j2-low', name:'低いそりからの目線', place:'west', step:'j2', kind:'window',
-    scene:'そりの高さから見た曲がり角。雪の山のむこうが、ぼんやり明るいだけ。',
-    run:{cue:'low'}, start:{cue:'low'}, dur:2, poster:1,
-    art:[art+'function road('], call:["js/ch2-play.js#await B.cue('low')",cues+"low:()=>"]
+    id:'2-j2-cart', name:'赤い幌そりの到着', place:'west', step:'j2', kind:'stage', focus:[241,48,1344,756],
+    scene:'四つの矢印を頼りに、赤い帆布のそりが西口へ。長編を上映できない時の舞台。',
+    run:{cue:'cart'}, start:{cue:'cart'}, dur:2.7, poster:2.23,
+    art:[cues+'async function pass(id)','js/west-road.js#D.arrive='], call:["js/ch2.js#for (const key of q.stage)",cues+"cart:()=>pass"]
   },{
-    id:'2-j2-cart', name:'動きだす赤い荷車', place:'west', step:'j2', kind:'stage', focus:[420,80,1160,652],
-    scene:'矢印が明るく見えると、父の赤い荷車が屋根の下から曲がり角へ進んでくる。', fixture:{flags:['snowclear']},
-    run:{cue:'cart'}, start:{cue:'cart'}, dur:1.5, poster:.6,
-    art:[cues+'async function pass(id)'], call:["js/ch2-play.js#await B.cue(n===1?'cart':'sleigh')",cues+"cart:()=>pass"]
+    id:'2-j2-sleigh', name:'二つの鈴と紺のそりの到着', place:'west', step:'j2', kind:'stage', focus:[241,48,1344,756],
+    scene:'赤いそりを追い、薬箱を積んだ紺のそりが着く。長編を上映できない時の舞台。',
+    run:{cue:'sleigh'}, start:{cue:'sleigh'}, dur:2.7, poster:2.23,
+    art:[cues+'async function pass(id)','js/west-road.js#D.arrive='], call:["js/ch2.js#for (const key of q.stage)",cues+"sleigh:()=>pass"]
   },{
-    id:'2-j2-sleigh', name:'動きだす鈴のそり', place:'west', step:'j2', kind:'stage', focus:[420,80,1160,652],
-    scene:'鈴の音とともに、母のそりが奥の道の角へすべりだす。', fixture:{flags:['snowclear']},
-    run:{cue:'sleigh'}, start:{cue:'sleigh'}, dur:1.5, poster:.6,
-    art:[cues+'async function pass(id)'], call:["js/ch2-play.js#await B.cue(n===1?'cart':'sleigh')",cues+"sleigh:()=>pass"]
-  },{
-    id:'2-j2-family', name:'荷車から飛びおりる父と母', place:'west', step:'j2', kind:'stage', focus:[620,160,900,506],
+    id:'2-j2-family', name:'そりから降りる父と母', place:'west', step:'j2', kind:'stage', focus:[160,140,960,540],
     scene:'父が踏み板から飛びおり、母がおりてくる。笑って迎えるフィン。',
-    run:{part:'outro'}, start:{cue:'family'}, dur:3, poster:.7,
+    run:{part:'outro'}, start:{cue:'family'}, dur:3, poster:1.19,
     art:[acting+'A.welcome=async',acting+'function descent(id)'], call:[data+'act4.js#@cue family',cues+"family:()=>"]
   },{
     id:'2-j2-cheek', name:'頬の雪をぬぐう母の手', place:'west', step:'j2', kind:'window',
@@ -241,7 +236,7 @@
     run:{part:'outro'}, start:{line:'頬の雪'}, dur:3, poster:.7,
     art:["lab/cinematics/study/snow.js#register('061'",art+'A.hands='], call:[acting+"text.includes('頬の雪')",data+'act4.js#頬の雪']
   },{
-    id:'2-j2-maren', name:'駆けよるマーレン', place:'west', step:'j2', kind:'stage', focus:[260,160,900,506],
+    id:'2-j2-maren', name:'駆けよるマーレン', place:'west', step:'j2', kind:'stage', focus:[580,140,960,540],
     scene:'そりをおりた母マーレンが、ニルスのもとへ走る。',
     run:{part:'outro'}, start:{cue:'maren_run'}, dur:3.2, poster:.9,
     art:[acting+'A.meet=async',acting+'function descent(id)'], call:[data+'act4.js#@cue maren_run',cues+"maren_run:()=>"]

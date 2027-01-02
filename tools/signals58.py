@@ -228,7 +228,7 @@ def west():
     if not old:
         p.wait_for_function("HV.world.get('arrow4').replacing!=null",timeout=14000)
         for ms,stage in [(120,'drip'),(412,'gap'),(734,'mount')]:
-            p.wait_for_function("ms=>performance.now()-HV.world.get('arrow4').replacing>ms",arg=ms/.28,timeout=5200)
+            p.wait_for_function("ms=>performance.now()-HV.world.get('arrow4').replacing.start>ms",arg=ms/.28,timeout=5200)
             shot('arrow-'+stage)
     run("await pending58;H.speed=80;H.opts.fast=1")
     shot('arrow-spare')

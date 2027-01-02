@@ -159,6 +159,7 @@
 | `starPaper` | 厚紙の星 | 104×100 | class / star1、class / star2、class / star3、town / giftStar |
 | `featherPen` | 浮いている羽根 | 64×89 | class / featherPen |
 | `wall5` | 壁の継ぎ目 | 196×155 | tw5 / wall5 |
+| `roadArrow` | 氷の矢印 | 165×95 | west / arrow1、west / arrow2、west / arrow3、west / arrow4 |
 | `marketLantern` | ランタン | 108×166 | tw7 / towerLamp、lounge / marketLamp |
 
 <a id="places"></a>

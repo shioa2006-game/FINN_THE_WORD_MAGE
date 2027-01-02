@@ -31,5 +31,14 @@
         'art/backgrounds/mill.js','art/backgrounds/loaf.js','art/backgrounds/forge.js',
         'art/backgrounds/wayside.js','art/characters/spell.js','art/characters/boy.js'
       ],'chapters/ch01/words.js']
+  },{
+    chapter:'ch02',chapterName:'第二章　名の塔',id:'road',name:'灯りが、道になる夜',thumbVersion:'515b',
+    files:[...common,[
+      ...(!window.HV?.westLand?['../../js/west-land.js?v=515b']:[]),
+      ...(!window.HV?.westDeer?['../../js/west-deer.js?v=515b']:[]),
+      ...(!window.HV?.westSled?['../../js/west-sled.js?v=515b']:[]),
+      ...(!window.HV?.west?['../../js/west-road.js?v=515b']:[]),
+      'art/characters/trio.js?v=48b3'
+    ],'art/backgrounds/snowfield.js','chapters/ch02/road.js']
   }];
 })();

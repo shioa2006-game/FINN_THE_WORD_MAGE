@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 from playwright.sync_api import sync_playwright
+from world512 import stage
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'lab/visual-phase5-3-a2/tools'))
@@ -60,10 +61,24 @@ CALL = 'フィン！　見えたぞ、おまえの灯り！'
 LAMP = "await cast('handLamp','mira',{sel:['ak']},'lumi');"
 
 
-def finish():
+def finish(mode="end"):
     """四つを照らし、家族との再会までの合図と台詞を返す。"""
-    run(LAMP)
+    # 実プレイヤーが開いてから操作する。描画失敗も実際の canvas から伝える。
+    run("""const show=H.movie.show;
+      H.movie.show=async id=>{flow.push('上映 '+id);
+        const r=await show(id);flow.push('終了 '+r.reason);return r;};
+      if(a==='skip'||a==='error')H.speed=4;
+      window.crossing=(async()=>{""" + LAMP + "})();", mode)
+    if mode in ('skip','error'):
+        page.wait_for_function("HV.movie.player?.playing && HV.movie.player.time>.18")
+        if mode=='skip':
+            page.locator('[data-film="skip"]').click()
+        else:
+            run("document.querySelector('.cinema canvas').dispatchEvent(new Event('contextlost'))")
     page.wait_for_function("HV.S.step==='j3'&&!HV.busy()")
+    run('await crossing')
+    assert run("return flow.filter(s=>s==='上映 road').length===1 && flow.includes('終了 '+a)", 'error' if mode=='missing' else mode)
+    assert not page.locator('.cinema').count()
     assert run("return w.F('passed1')&&w.F('passed2')") and not errors, errors
     got = run('return flow')
     return [s for s in got if s in ('@cart', '@sleigh', '@family', '@maren_run') or CALL in s]
@@ -78,6 +93,11 @@ with sync_playwright() as pw, local() as url:
 
     start()
     shot('lit0')
+    for key in ('arrow1','arrow2','arrow3','arrow4','wintercart','sledge','handLamp','westPole'):
+        stage(page,key,size[0] <= 1180)
+        page.wait_for_function('id=>HV.ui.cardOf?.id===id',arg=key,timeout=3500)
+        run('H.ui.closeCard();H.ui.clearSpell()')
+    print('画面から矢印4本・そり2台・手元のランプ・街灯を選択 OK',flush=True)
     boxes = run("""H.stage.snap();H.stage.draw(0);
       return C.ARROWS.map(id=>{
         const e=w.g(id),b=H.stage.box(e);let hit=0;
@@ -98,25 +118,33 @@ with sync_playwright() as pw, local() as url:
     print('三つ点けて時間経過・再読込しても三つのまま OK', flush=True)
 
     expect = ['@cart', '@sleigh', CALL, '@family', '@maren_run']
-    got = finish()
-    assert got == expect, got
+    shown = ['ログ ' + CALL, '@family', '@maren_run']
+    assert finish() == shown
     shot('after')
-    print('ムービー未登録：舞台の到着で進行 OK', flush=True)
-
-    for reason in ('end', 'skip', 'error'):
+    for reason in ('skip','error','missing'):
         start()
-        run("H.movie.show=async id=>{flow.push('上映 '+id);return {reason:a,read:[]}}", reason)
-        got = finish()
-        want = expect if reason == 'error' else ['ログ ' + CALL, '@family', '@maren_run']
-        assert got == want, [reason, got]
-        assert run("return flow.filter(s=>s==='上映 road').length") == 1
-    print('ムービーの完走・スキップ・途中停止 OK', flush=True)
+        if reason=='missing':
+            page.route('**/chapters/ch02/road.js*', lambda route: route.abort())
+        got = finish(reason)
+        assert got == (shown if reason=='skip' else expect), [reason, got]
+    page.unroute('**/chapters/ch02/road.js*')
+    print('実上映の完走・スキップ・描画停止・読込失敗 OK', flush=True)
 
+    start()
+    assert run("await cast('handLamp','mira','arrow1','lumi');return C.arrowLit(w,'arrow1')")
+    assert run("await cast('arrow1','non lumi');return !C.arrowLit(w,'arrow1')&&!w.s('arrow1').spare")
+    run("""const swap=B.art.replaceArrow;window.fracture=[];
+      B.art.replaceArrow=(q,broken)=>{fracture.push(broken);return swap(q,broken)};""")
+    for spell in ('gran', 'non sana', 'ig', 'non ak'):
+        assert run("""await cast('arrow1',a);const s=w.s('arrow1');
+          return s.spare&&s.ice&&!C.arrowLit(w,'arrow1')&&!w.g('arrow1').replacing""", spell), spell
+    assert run('return fracture') == [True,True,False,False]
+    print('消灯・破片としずくの描き分け・連続交換 OK',flush=True)
     light = {'s': {'light': 1}}
     for flags in ({'passed1': 1, 'blocked': 1}, {'passed2': 1, 'snowclear': 1}, {'snowclear': 1}):
         start(flags, {'arrowNear': light, 'arrowFar': light, 'roadSnow': {'gone': 1}})
         assert run("return !w.F('passed1')&&!w.F('passed2')&&C.arrowsLit(w)===0&&!!w.g('wintercart')&&!!w.g('sledge')")
-        assert finish() == expect
+        assert finish() == shown
     print('旧版の途中の記録（父だけ・母だけ・除雪だけ）から完了 OK', flush=True)
     browser.close()
 assert not errors, errors
