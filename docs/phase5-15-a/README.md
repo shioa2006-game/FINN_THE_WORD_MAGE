@@ -1,6 +1,6 @@
 # Phase 5.15-A　西口の帰り道を照らす四つの矢印
 
-2027-01-02。制作・検証用。**第二章の攻略と結末を含む。** 比較元は v0.8.6（`1ded372`）、作業ブランチは `phase5-15-a/west-road`。`main` への統合、版の更新、公開は Phase 5.15-B の完了後に行う。
+2027-01-02。制作・検証用。**第二章の攻略と結末を含む。** 比較元は v0.8.6（`1ded372`）、作業ブランチは `phase5-15-a/west-road`。`main` への統合、版の更新、公開は Phase 5.15-C で行う。制作の計画と進捗は [Phase 5.15 の計画](../phase5-15/README.md)にまとめ、ここには 5.15-A の結果と接続の仕様だけを置く。
 
 決定は [DEC-176・177](../../story/07_DECISIONS.md#west515)、場面は [S17](../../story/chapters/ch02/SCENES.md#west58)、魔法の判定は [MAGIC](../../story/chapters/ch02/MAGIC.md#mira)。
 
@@ -53,17 +53,20 @@
 | 父の台詞 | `1` は「続く台詞1行を演目の中で話す」の意味。上映できたら会話にせずログへ残す。演目に入れないなら `1` を消すと、上映後の会話で出る |
 | 上映できないとき | 未登録・読み込み失敗・途中停止では、舞台の `cart` → `sleigh` と会話で同じ結果へ進む。完走とスキップでは `cart`・`sleigh` は流れない |
 
-### 描画とショートで直す所
+<a id="refs"></a>
+### コードで直す所
+
+何をどう作るかは[西口の刷新](../phase5-15/README.md#b)と[ショートの対応](../phase5-15/README.md#shorts)。ここは、今のコードのどこに残っているかの控え。
 
 - `js/ch2-art.js`：乗り物二つをトナカイのそりへ。`iceSign` の `arrowFar` の分岐。`corner()` の二本の轍を一本の街道へ、`roadSnow`・`arrowFar`・`C.arrive` を読む部分（物がないので今は動かない）を削除。背景の屋根二つと台も、一本の道に合わせる。
 - `js/ch2-acting.js`：停車位置 `A.stop` と降りる位置 `riders`。今の赤い車体は四つ目の矢印と重なる。
 - `js/ch2-stage.js`：`cart`・`sleigh` は代替の到着として残す。`low` は本編から呼ばなくなったので、絵と一緒に消せる。
 - 挿絵 `letters`・`blizzard`：荷車をそりに、二つの灯りを同じ道に。
-- `lab/cinematics/shorts/ch02.js`：下の5件。直したら `SHORTS.md` を作り直す。
+- `lab/cinematics/shorts/ch02.js`：下の作品の参照。
 
-| 作品 | 状態 |
+| 作品 | 参照の状態 |
 |---|---|
-| `2-j2-low` | 目印切れ。場面が廃止されたので、登録を外す |
+| `2-j2-low` | 目印切れ。本編からはもう呼ばれない |
 | `2-j2-cart`・`2-j2-sleigh` | 目印切れ。呼び出しは `js/ch2.js` の `for (const key of q.stage) await B.cue(key)` へ移った |
 | `2-j2-arrow` | 台帳検査では出ないが、`H.world.get('arrowNear')` がもうないので再生できない。`arrow3` などへ |
 | `2-e1b-letters`・`2-j2-family` など | 題と説明の「荷車」 |
