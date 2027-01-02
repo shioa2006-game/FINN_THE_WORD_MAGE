@@ -111,7 +111,7 @@ def compare(browser,args):
     from PIL import Image,ImageChops
     game,lab=browser.new_page(),browser.new_page()
     game.goto(args.url)
-    for movie in ['departure','home']:
+    for movie in ['words','departure','home']:
         lab.goto(args.url.rstrip('/')+'/lab/cinematics/?movie='+movie+'&view=1')
         lab.wait_for_function('window.studio?.ready')
         game.evaluate("id=>{window.showing=HV.movie.show(id)}", movie)
@@ -153,7 +153,7 @@ def case(browser, args, movie, mode, word):
     p.on('requestfailed', lambda r: errors.append(r.url) if mode != 'missing' else None)
     p.on('console', lambda m: errors.append(m.text) if m.type=='error' and mode!='missing' else None)
     p.goto(args.url)
-    assert not any('/lab/cinematics/' in u for u in requests)
+    assert not any('/lab/cinematics/' in u and '/cinematics/study/' not in u for u in requests)
     if mode=='missing':
         path = 'kit/player.js' if day else 'art/backgrounds/orrery.js'
         p.route('**/lab/cinematics/'+path+'*', lambda r: r.abort(), times=1)

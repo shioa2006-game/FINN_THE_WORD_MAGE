@@ -11,7 +11,7 @@
 |---|---|
 |ある場面に入る条件、前後関係、解法で変わる結末や獲得品を調べる|[SCENES.md](SCENES.md)|
 |話者・表情・台詞原文・地の文・演出とコードを突き合わせる|[SCRIPT.md](SCRIPT.md)|
-|第1章の二つのムービーで、字幕と会話ログの区切りを比べる|[字幕と会話ログ](SCRIPT.md#movies) ・ [照合記録](VERIFICATION.md#movies)|
+|第1章の三つのムービーで、字幕と会話ログの区切りを比べる|[字幕と会話ログ](SCRIPT.md#movies) ・ [照合記録](VERIFICATION.md#movies)|
 |通常会話、依頼、決闘、物の説明、クリア後の会話を探す|[OPTIONAL.md](OPTIONAL.md)|
 |魔法を使ったときの返事、失敗、戦闘の発話や助言を探す|[REACTIONS.md](REACTIONS.md)|
 |誰が何を知っているか、何が未解決かを引き継ぐ|[END_STATE.md](END_STATE.md)|

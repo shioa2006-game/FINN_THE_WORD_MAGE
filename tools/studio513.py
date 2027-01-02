@@ -16,7 +16,7 @@ from room import local
 OUT = Path(os.environ['TMPDIR'])
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--url', help='末尾が / の公開ゲームURL。省略時は手元で配信する')
-parser.add_argument('--full', action='store_true', help='通常2作品を最後まで再生する')
+parser.add_argument('--full', action='store_true', help='通常3作品を最後まで再生する')
 parser.add_argument('--all', action='store_true', help='全ショートをボタンから順に開いて最後まで再生する')
 parser.add_argument('--size', default='1366x768')
 args = parser.parse_args()
@@ -38,7 +38,7 @@ def check(page, base):
     snapshot = 'JSON.stringify(Object.entries(localStorage).sort())'
     before = page.evaluate(snapshot)
     catalog = page.evaluate('Film.catalog.map(({id,name})=>({id,name}))')
-    assert [item['id'] for item in catalog] == ['departure','home'], catalog
+    assert [item['id'] for item in catalog] == ['departure','home','words'], catalog
     for movie in catalog:
         key = movie['id']
         if page.locator('#movie').input_value() != key:

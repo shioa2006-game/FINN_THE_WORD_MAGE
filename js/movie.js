@@ -9,7 +9,7 @@
     if(scripts.has(path))return scripts.get(path);
     const task=new Promise((resolve,reject)=>{
       const tag=document.createElement('script');
-      tag.src=new URL(path+'?v=0.4.0',root);
+      tag.src=new URL(path+'?v=0.8.7',root);
       tag.onload=resolve;
       tag.onerror=()=>{scripts.delete(path);tag.remove();reject(new Error(path));};
       document.head.appendChild(tag);

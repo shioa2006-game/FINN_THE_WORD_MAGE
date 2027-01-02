@@ -121,6 +121,26 @@ async function cinema() {
   };
   H.gain = n => rewards.push(n);
   try {
+    // 冒頭は字幕2〜4を元の第2段落にまとめる。途中で失敗したら未読分だけを表示する。
+    const opening=step('v1');
+    enter('village');
+    let original, parts;
+    const film = require.resolve('../../lab/cinematics/chapters/ch01/words.js');
+    require('node:vm').runInNewContext(require('node:fs').readFileSync(film,'utf8'), {
+      CineArt:{}, Film:{register:(_,cuts)=>{ parts=cuts.flatMap(c=>c.lines.map(l=>l[2].replaceAll('\n',''))); }}
+    });
+    for(let count=0;count<=parts.length;count++) {
+      calls.length=log.length=seen.length=0;
+      H.movie={show:id=>{
+        assert.equal(id,'words');
+        return {reason:'error', read:parts.slice(0,count)};
+      }};
+      await opening.intro();
+      original ??= log.slice();
+      assert.deepEqual(log,original);
+      assert.deepEqual(calls,[['第一章','塔は六つ、影は七つ']]);
+      if(count)assert.equal(seen.join('').replaceAll('\n',''),parts.slice(count).join('')+original.slice(4).map(l=>l[1]).join(''));
+    }
     for(const id of ['departure','home']) {
       const home=id==='home', scene=step(home?'b2':'a1');
       enter(home?'ruin2':'court');
@@ -154,7 +174,7 @@ async function cinema() {
     Object.assign(H.ui,{line,title,rememberLine});
     Object.assign(H,{movie,gain});
   }
-  console.log('上映　完走・スキップ・読込失敗・途中失敗で両作のログ・報酬・復帰位置 OK');
+  console.log('上映　冒頭の全字幕境界での復帰、完走・スキップ・読込失敗・途中失敗で旅立ち・夜のログ・報酬・復帰位置 OK');
 }
 async function rewards() {
   step('h1'); enter('hill');

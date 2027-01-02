@@ -179,8 +179,8 @@ def check(browser, touch):
             # 導入の実画面。時間だけ短縮し、読み取り後の台詞に入るまで保存や自動応答を行わない。
             page.evaluate('()=>{HV.noSave=true; HV.speed=8;}')
             press('[data-g=new]')
-            press('#talk [data-t=ff]')
-            page.wait_for_function("document.querySelector('#talk .nm').textContent.includes('ヨルン')")
+            press('.cinema [data-film=skip]')
+            page.wait_for_function("document.querySelector('#talk .nm')?.textContent.includes('ヨルン')")
             press('#talk [data-t=ff]')
             page.wait_for_function("!HV.busy() && HV.S.step==='v1' && HV.ui._next===null")
             shot('village')
