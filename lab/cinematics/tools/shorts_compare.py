@@ -37,11 +37,12 @@ GAME = """async([id,saved,text,until])=>{
   for(let smooth=0,last=performance.now();smooth<20;){
     const now=await new Promise(requestAnimationFrame);smooth=now-last<60?smooth+1:0;last=now;
   }
-  let begun;const start=new Promise(f=>{begun=f;});
+  let begun,said=0;const start=new Promise(f=>{begun=f;});
   const go=()=>{if(begun){H.speed=1;H.auto=false;const f=begun;begun=null;f();}};
   const line=U.line,cue=B.cue,title=U.title,act=H.castArt.cue,rope=H.illustrations.rope;
   U.line=(k,m,t,o)=>{
     if(want.line&&t.includes(want.line))go();
+    if(!begun||want.top)said++;
     const p=line(k,m,t,o);
     return want.after&&t.includes(want.after)?p.then(v=>{go();return v;}):p;
   };
@@ -69,7 +70,8 @@ GAME = """async([id,saved,text,until])=>{
   // 制作室と同じ間合いで、読み終えた台詞を送る。
   const from=performance.now();let turned=0,nextAt=0;
   while(performance.now()-from<until*1000){
-    if(turned<(e.lines||1)-1&&U._next&&!H.$('#talk p s:not(.v)')){
+    // 台詞のない「間」も送れる場面がある。試写と同じく、合図のあとに始まった台詞だけを数える。
+    if(turned<(e.lines||1)-1&&said>turned&&U._next&&!H.$('#talk p s:not(.v)')){
       // 読むための待ち時間の途中に見どころが来たら、次の台詞へ送る前に撮る。
       if(!nextAt)nextAt=performance.now()+(e.read||.7)*1000;
       if(performance.now()>=nextAt){turned++;nextAt=0;U._next();}

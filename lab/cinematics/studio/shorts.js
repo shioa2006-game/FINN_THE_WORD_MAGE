@@ -194,7 +194,7 @@
       const b=document.createElement('button'),img=new Image(320,180),row=document.createElement('span');
       b.className='thumb';b.dataset.id=e.id;b.title=e.scene;
       img.loading='lazy';img.decoding='async';img.alt='';img.src='images/shorts/'+e.id+'.webp?v='+Shorts.thumbs;
-      for(const [tag,text,to] of [['small',e.number+'　'+e.id,row],['time',e.dur.toFixed(1)+'秒',row],['strong',(e.side?'◇ ':'')+e.name,b]]){
+      for(const [tag,text,to] of [['small',(e.number?e.number+'　':'')+e.id,row],['time',e.dur.toFixed(1)+'秒',row],['strong',(e.side?'◇ ':'')+e.name,b]]){
         const o=document.createElement(tag);o.textContent=text;to.append(o);
       }
       // 混んだサーバーに断られた絵は、少し待って取りなおす。

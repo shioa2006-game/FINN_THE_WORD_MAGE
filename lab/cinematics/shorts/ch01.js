@@ -46,6 +46,25 @@ Shorts.add(1,[
     run:{part:'outro'}, start:{after:'ぽっかり穴が あいた'}, lines:2, dur:4.6, poster:1.6, read:.2,
     art:["js/story.js#W.add(HV.thing('shimi', 'bug'"], call:["js/story.js#W.add(HV.thing('shimi', 'bug'"]
   },{
+    id:'1-t1-slip', name:'白い炉をすべる火', place:'town', step:'t1', kind:'stage', focus:[0,54,1120,630],
+    scene:'ロッタの「イグ」でついた小さな火が、白い炉に乗れずにすべって消える。炉から抜けた字を呼びもどすと、三代ぶんの炎が立ちあがる。',
+    // 唱えた火と、字を取り戻した火を続けて見比べる。間の操作は本編の「取り戻す」処理をそのまま呼ぶ。
+    run:{call:H=>H.hold(()=>H.ui.show(async()=>{
+      const q=H.story.steps.find(s=>s.id==='t1'),forge=H.world.get('forge');
+      await H.story.play(q.intro);
+      H.ui.talkClose();forge.lost=[];forge.s.fire=1;await H.play.regain(forge,'ig');
+      await q.outro({});
+    }))},
+    start:{line:'わたしが 言える'}, lines:5, read:2.2, dur:21, poster:4.8,
+    art:["js/ch1-scenes.js#define('hearth'",'js/ch1-scenes.js#function slip','js/ch1-scenes.js#function awaken'],
+    call:['js/story.js#@act hearth first','js/story.js#@act hearth wake']
+  },{
+    id:'1-n1-papers', name:'ロッタの練習用紙', place:'lounge', step:'n1', kind:'stage', focus:[240,54,1120,630],
+    scene:'ロッタがためらいながら机の下から束を出す。机いちめんに広がる紙に、同じ字が何百も並び、やがて泳ぎだす。',
+    run:{part:'intro'}, start:{after:'そこは、ペンだこ'}, lines:4, read:2.2, dur:14, poster:6.3,
+    art:["js/ch1-scenes.js#define('papers'",'js/ch1-scenes.js#const letters','js/ch1-scenes.js#function table'],
+    call:['js/story.js#@act papers bring','js/story.js#@act papers swim']
+  },{
     id:'1-n1-pals', number:'010', name:'三人にうかぶ同じ字', place:'lounge', step:'n1', kind:'stage', focus:[300,120,1000,562],
     scene:'ココアを飲む三人の肩の上に、仲間の字「アミ」がうかぶ。',
     run:{part:'outro'}, start:{after:'おなじ字が うかんでいた'}, dur:3.4, poster:.8,
@@ -77,6 +96,12 @@ Shorts.add(1,[
     fixture:{words:['ruf','ig','ak','gran','vita','ami','vel','sana','som','tera','tor','non','nil']},
     run:{part:'outro'}, start:{after:'ゼンブ、カエス'}, dur:5, poster:2.6,
     art:["js/story.js#for (let i = 0; i < 168; i++)"], call:["js/story.js#for (let i = 0; i < 168; i++)"]
+  },{
+    id:'1-e1-cords', name:'ティルダの三本のひも', place:'hall', step:'e1', kind:'stage', focus:[130,54,1120,630],
+    scene:'手紙を胸に抱いたフィンが、小さな包みをほどく。太さも編み目もふぞろいな三本のひもを、三人がそれぞれの手首につける。',
+    run:{part:'intro'}, start:{line:'…………っ。'}, lines:5, read:1.6, dur:15, poster:8.6,
+    art:["js/ch1-scenes.js#define('cords'",'js/ch1-scenes.js#function braid','js/ch1-scenes.js#function crayon'],
+    call:['js/story.js#@act cords read','js/story.js#@act cords tie']
   },{
     id:'1-s2-tower', number:'016', name:'七つめの塔があらわれる', place:'court', step:'s2', kind:'stage',
     scene:'鐘とともに中庭の空がひらけ、だれも見ていなかった七つめの塔が立つ。',

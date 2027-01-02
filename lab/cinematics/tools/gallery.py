@@ -10,9 +10,10 @@ def numbers(first, last):
     return [f'{n:03}' for n in range(first, last + 1)]
 
 
-# 台帳から並びを引き写さず、物語上の差し込み位置を旧番号で固定する。
+# 台帳から並びを引き写さず、物語上の差し込み位置を旧番号（ない作品は管理ID）で固定する。
 ORDER = {
-    1: ['①', *numbers(1, 4), '②', *numbers(5, 9), '018', *numbers(10, 15), '③', '016', '017'],
+    1: ['①', *numbers(1, 4), '②', *numbers(5, 9), '1-t1-slip', '018', '1-n1-papers', *numbers(10, 15),
+        '③', '1-e1-cords', '016', '017'],
     2: ['④', *numbers(20, 23), '025', '024', *numbers(26, 46), '097', *numbers(47, 51), *numbers(98, 110),
         *numbers(52, 56), '⑤', *numbers(58, 72), '⑥', *numbers(73, 79),
         *numbers(81, 86), '080', *numbers(87, 96)],
@@ -27,12 +28,13 @@ def check_catalog(page):
     page.wait_for_selector(CARDS)
     rows = page.evaluate('window.GalleryEntries')
     ids = [r['id'] for r in rows]
-    assert len(ids) == len(set(ids)) == 114
-    assert Counter(r['kind'] for r in rows) == {'stage': 72, 'window': 36, 'film': 6}
-    assert [r['chapter'] for r in rows] == [1]*21 + [2]*93
+    assert len(ids) == len(set(ids)) == 117
+    assert Counter(r['kind'] for r in rows) == {'stage': 75, 'window': 36, 'film': 6}
+    assert [r['chapter'] for r in rows] == [1]*24 + [2]*93
     for ch, expected in ORDER.items():
         section = [r for r in rows if r['chapter'] == ch]
-        assert [r['legacy'] for r in section] == expected, [r['legacy'] for r in section]
+        order = [r['legacy'] or r['id'] for r in section]
+        assert order == expected, order
         assert [r['number'] for r in section] == [f'{n:02}' for n in range(1, len(section)+1)]
     labels = {'任意': ['018', *numbers(80, 85), *numbers(96, 110)],
               '分岐': ['012', '013', '014', '023', '056', '070'], '代替': ['058', '059']}
@@ -80,10 +82,12 @@ def filters(page, rows, all_items):
     search = page.locator('#search')
     search.fill('存在しない作品_000000')
     page.wait_for_function(f'({VISIBLE})().length===0')
-    selected = rows if all_items else [r for r in rows if r['legacy'] in ('①', '⑤', '006', '043', '087', '110')]
+    selected = rows if all_items else [r for r in rows if r['legacy'] in ('①', '⑤', '006', '043', '087', '110') or not r['legacy']]
     # 各作品の検索の前後を異なる作品にし、直前のヒットが残っただけでは通らないようにする。
     for field in ('name', 'legacy', 'number'):
         for row in selected:
+            if not row[field]:
+                continue
             query = f"{row['chapter']}-{row['number']}" if field == 'number' else row[field]
             search.fill(query)
             try:
@@ -94,7 +98,7 @@ def filters(page, rows, all_items):
     search.fill('2-o4-hammer')
     page.wait_for_function(f"({VISIBLE})().join()==='2-o4-hammer'")
     search.fill('')
-    page.wait_for_function(f'({VISIBLE})().length===114')
+    page.wait_for_function(f'({VISIBLE})().length===117')
     print('章と種類の12組・検索', len(selected), '作品（題名・旧番号・表示番号）・管理ID OK', flush=True)
 
 
@@ -153,6 +157,12 @@ def playback(page, rows, all_items):
         for ch in ORDER:
             for kind in ('film', 'stage', 'window'):
                 row = next(r for r in rows if r['chapter'] == ch and r['kind'] == kind)
+                card(page, row).click()
+                watch(page, row, True)
+                page.click('#dismiss')
+        # 旧番号のない新作は、毎回すべて末尾まで送る。
+        for row in rows:
+            if not row['legacy']:
                 card(page, row).click()
                 watch(page, row, True)
                 page.click('#dismiss')
